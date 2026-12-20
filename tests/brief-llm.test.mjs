@@ -117,7 +117,7 @@ function makeLLM(responder) {
 describe('buildWhyMattersPrompt', () => {
   it('includes all story fields in the user prompt', () => {
     const { system, user } = buildWhyMattersPrompt(story());
-    assert.match(system, /WorldMonitor Brief/);
+    assert.match(system, /Penoptes Brief/);
     assert.match(system, /One sentence only/);
     assert.match(user, /Headline: Iran threatens/);
     assert.match(user, /Source: Guardian/);

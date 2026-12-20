@@ -139,7 +139,7 @@ describe('open data chokepoint snapshot schema', () => {
     assert.deepEqual(snapshot.license, { spdx: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/' });
     assert.deepEqual(snapshot.license, { ...LICENSE });
     assert.equal(snapshot.attribution, ATTRIBUTION);
-    assert.match(ATTRIBUTION, /^WorldMonitor \(https:\/\/app\.penoptes\.space\)\./);
+    assert.match(ATTRIBUTION, /^Penoptes \(https:\/\/app\.penoptes\.space\)\./);
     const { license, attribution } = buildJsonSchema().properties;
     assert.deepEqual(license.required, ['spdx', 'url']);
     assert.equal(license.additionalProperties, false);

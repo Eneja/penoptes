@@ -16,7 +16,7 @@ let bgNotionOAuthListenerAttached = false;
 
 function isTrustedOAuthMessageOrigin(origin: string): boolean {
   return origin === window.location.origin
-    || /^https:\/\/(?:(?:www|app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/.test(origin);
+    || /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/.test(origin);
 }
 
 function ensureBgNotionOAuthListener(): void {
@@ -3277,7 +3277,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
 
       const onMessage = (e: MessageEvent): void => {
         const trustedOrigin = e.origin === window.location.origin ||
-          /^https:\/\/(?:(?:www|app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/.test(e.origin);
+          /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/.test(e.origin);
         const fromSlack = slackOAuthPopup !== null && e.source === slackOAuthPopup;
         const fromDiscord = discordOAuthPopup !== null && e.source === discordOAuthPopup;
         const fromNotion = activeNotionOAuthPopup !== null

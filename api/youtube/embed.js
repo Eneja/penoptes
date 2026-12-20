@@ -12,7 +12,7 @@ function sanitizeVideoId(value) {
 
 const ALLOWED_ORIGINS = [
   // App hosts only: clerk and abacus are vendor CNAMEs, not trusted parents.
-  /^https:\/\/(www\.|app\.|api\.|tech\.|finance\.|commodity\.|happy\.|energy\.)?penoptes\.space$/,
+  /^https:\/\/(app\.|api\.|tech\.|finance\.|commodity\.|happy\.|energy\.)?penoptes\.space$/,
   /^https?:\/\/localhost(:\d+)?$/,
   /^https?:\/\/127\.0\.0\.1(:\d+)?$/,
   /^tauri:\/\/localhost$/,

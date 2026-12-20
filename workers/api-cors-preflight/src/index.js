@@ -35,7 +35,7 @@ import { maybeServeBootstrapFromKv } from './kv-serve.js';
 // reaches api.penoptes.space.
 // App-serving hosts only; sibling vendor hosts do not inherit browser trust.
 // Keep aligned with convex/payments/returnUrlOrigin.ts and CORS parity tests.
-const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:www|app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
+const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
 const MAX_ORIGIN_BYTES = 300;
 const ORIGIN_ENCODER = new TextEncoder();
 

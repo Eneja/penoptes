@@ -284,7 +284,7 @@ describe('push path carries no origin literal', () => {
   // a SCHEME-BEARING literal only, because the worker names both generic hosts
   // as bare hostnames by design — a bare-hostname ban would forbid in one place
   // what another requires.
-  const ORIGIN_LITERAL = /https:\/\/(?:www\.)?penoptes\.space/;
+  const ORIGIN_LITERAL = /https:\/\/(?:app\.)?penoptes\.space/;
 
   const relaySource = () => {
     const { readFileSync } = require('node:fs');

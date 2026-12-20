@@ -48,7 +48,7 @@ describe('Mintlify OpenAPI download contract', () => {
         // Generated service specs target the API host; the hand-authored
         // commerce spec targets www, where those plain functions run.
         assert.ok(doc.servers?.length, spec);
-        for (const server of doc.servers) assert.match(server.url, /^https:\/\/(?:api|www)\.penoptes\.space$/, spec);
+        for (const server of doc.servers) assert.match(server.url, /^https:\/\/(?:api|app)\.penoptes\.space$/, spec);
       }
     }
   });

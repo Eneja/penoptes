@@ -21,7 +21,7 @@
 export const CANONICAL_API_BASE = 'https://api.penoptes.space/api';
 
 const PRODUCTION_DIRECT_API_HOST_RE =
-  /^(?:www|app|api|tech|finance|commodity|happy|energy)\.penoptes\.space$/i;
+  /^(?:app|api|tech|finance|commodity|happy|energy)\.penoptes\.space$/i;
 
 const PREVIEW_API_HOST_RE =
   /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i;

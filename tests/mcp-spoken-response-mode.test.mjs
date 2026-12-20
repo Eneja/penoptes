@@ -452,7 +452,7 @@ describe('spoken narrators build 2-3 plain sentences from the structured payload
     const old = { ...FORECASTS, cached_at: iso(NOW - 3 * 60 * MIN), stale: true, data: { predictions: { ...FORECASTS.data.predictions, generatedAt: NOW - 3 * 60 * MIN } } };
     const out = narrate('get_forecast_predictions', spokenForecastPredictions, old);
     assertSpeakable(out, 'forecasts stale');
-    assert.match(out.spoken, /^WorldMonitor currently publishes 2 forecasts, generated about 3 hours ago; /);
+    assert.match(out.spoken, /^Penoptes currently publishes 2 forecasts, generated about 3 hours ago; /);
     assert.match(out.spoken, / These forecasts are older than their usual refresh, so treat them as the last known picture\.$/);
     assert.equal(out.stale, true);
     const flagged = structuredClone(FORECASTS);

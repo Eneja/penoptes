@@ -612,7 +612,7 @@ Versions 2.6.5 to 2.8.0 were never tagged, so the work they shipped is listed he
 - **Runtime**: route all /api/* calls through CDN edge instead of direct Vercel (#780)
 - **Desktop**: detect Linux node target from host arch (#742), harden Windows installer update path + map resize (#739), close update toast after clicking download (#738), only open valid http(s) links externally (#723)
 - **Webcams**: replace dead Tel Aviv live stream (#732), replace stale Jerusalem feed (#849)
-- Story header uses full domain WORLDMONITOR.APP (#799)
+- Story header uses full domain PENOPTES.SPACE (#799)
 - Open variant nav links in same window instead of new tab (#721)
 - Suppress map renders during resize drag (#728)
 - Append deduction panel to DOM after async import resolves (#764)

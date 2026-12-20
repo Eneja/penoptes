@@ -184,7 +184,7 @@
     { "source": "/docs/mcp/server-card", "destination": "/.well-known/mcp/docs-server-card.json" },
     { "source": "/mcp/server-card", "destination": "/.well-known/mcp/server-card.json" },
     { "source": "/", "has": [{ "type": "query", "key": "mode", "value": "agent" }], "destination": "/agent-view.json" },
-    { "source": "/", "has": [{ "type": "host", "value": "^(?:www\\.)?penoptes\\.space$" }], "destination": "/pro/welcome.html" },
+    { "source": "/", "has": [{ "type": "host", "value": "^(?:app\\.)?penoptes\\.space$" }], "destination": "/pro/welcome.html" },
     { "source": "/index.md", "destination": "/pro/home.md" },
     { "source": "/:mdPath((?!api/).+).md", "destination": "/api/md-twin?path=:mdPath" },
     { "source": "/pro", "destination": "/pro/index.html" },
@@ -576,82 +576,10 @@
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "^(?:www|tech|finance|commodity|happy|energy)\\.penoptes\\.space$" }],
+      "has": [{ "type": "host", "value": "^(?:app|tech|finance|commodity|happy|energy)\\.penoptes\\.space$" }],
       "headers": [
         { "key": "Origin-Agent-Cluster", "value": "?1" }
       ]
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "^app\\.penoptes\\.space$" }],
-      "missing": [{ "type": "query", "key": "mode", "value": "agent" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AkRPnYRaVj6aZeA6j4uewmGcRG4oYdE4BGh65uU4z99YSHi9/Vplg/MM+G3H8K5EqaXs2WDmFclXBYwwG/2vTAEAAABUeyJvcmlnaW4iOiJodHRwczovL3d3dy53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
-    },
-    {
-      "source": "/(es|pt|ru|fr|de|ar|id|ja)/",
-      "has": [{ "type": "host", "value": "^app\\.penoptes\\.space$" }],
-      "missing": [{ "type": "query", "key": "mode", "value": "agent" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AkRPnYRaVj6aZeA6j4uewmGcRG4oYdE4BGh65uU4z99YSHi9/Vplg/MM+G3H8K5EqaXs2WDmFclXBYwwG/2vTAEAAABUeyJvcmlnaW4iOiJodHRwczovL3d3dy53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
-    },
-    {
-      "source": "/dashboard",
-      "has": [{ "type": "host", "value": "^app\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AkRPnYRaVj6aZeA6j4uewmGcRG4oYdE4BGh65uU4z99YSHi9/Vplg/MM+G3H8K5EqaXs2WDmFclXBYwwG/2vTAEAAABUeyJvcmlnaW4iOiJodHRwczovL3d3dy53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
-    },
-    {
-      "source": "/dashboard.html",
-      "has": [{ "type": "host", "value": "^app\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AkRPnYRaVj6aZeA6j4uewmGcRG4oYdE4BGh65uU4z99YSHi9/Vplg/MM+G3H8K5EqaXs2WDmFclXBYwwG/2vTAEAAABUeyJvcmlnaW4iOiJodHRwczovL3d3dy53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
-    },
-    {
-      "source": "/dashboard",
-      "has": [{ "type": "host", "value": "^finance\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AtHzkYIMm3/bbuOrr1LEKW1JRNjrBIuY1pLJHOqGTDQkx719gQG0kkvuj5KvaixtqxOjWUDuCcVvZX8RoyLXoQYAAABYeyJvcmlnaW4iOiJodHRwczovL2ZpbmFuY2Uud29ybGRtb25pdG9yLmFwcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==" }]
-    },
-    {
-      "source": "/dashboard.html",
-      "has": [{ "type": "host", "value": "^finance\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AtHzkYIMm3/bbuOrr1LEKW1JRNjrBIuY1pLJHOqGTDQkx719gQG0kkvuj5KvaixtqxOjWUDuCcVvZX8RoyLXoQYAAABYeyJvcmlnaW4iOiJodHRwczovL2ZpbmFuY2Uud29ybGRtb25pdG9yLmFwcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==" }]
-    },
-    {
-      "source": "/dashboard",
-      "has": [{ "type": "host", "value": "^tech\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AubV8Dz1PlCT2I4Bn7zzJsle+F3M3Wqcq7Z3uSHDC45DEi+A6/ZtKGr9ioUUvbzc+PvgBAyDP5YwZIO7xoQyMQYAAABVeyJvcmlnaW4iOiJodHRwczovL3RlY2gud29ybGRtb25pdG9yLmFwcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==" }]
-    },
-    {
-      "source": "/dashboard.html",
-      "has": [{ "type": "host", "value": "^tech\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AubV8Dz1PlCT2I4Bn7zzJsle+F3M3Wqcq7Z3uSHDC45DEi+A6/ZtKGr9ioUUvbzc+PvgBAyDP5YwZIO7xoQyMQYAAABVeyJvcmlnaW4iOiJodHRwczovL3RlY2gud29ybGRtb25pdG9yLmFwcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==" }]
-    },
-    {
-      "source": "/dashboard",
-      "has": [{ "type": "host", "value": "^commodity\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AhC3/4rE68OsNcanP+I9dhFhf5f/VPJzWuYd/JsO6DS5UFefqf4L2zE4TnFyfkeF967e2N5fE6cmA3WrNLCmiwoAAABaeyJvcmlnaW4iOiJodHRwczovL2NvbW1vZGl0eS53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
-    },
-    {
-      "source": "/dashboard.html",
-      "has": [{ "type": "host", "value": "^commodity\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AhC3/4rE68OsNcanP+I9dhFhf5f/VPJzWuYd/JsO6DS5UFefqf4L2zE4TnFyfkeF967e2N5fE6cmA3WrNLCmiwoAAABaeyJvcmlnaW4iOiJodHRwczovL2NvbW1vZGl0eS53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
-    },
-    {
-      "source": "/dashboard",
-      "has": [{ "type": "host", "value": "^happy\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AhU2HE6plrGYdNc8Xn9iS1tUh8fvhU7cJHs3crIAciIK0jz4M4r8Rr4CWkGzhnmg+K1X9Re/IRCYlSr7ov5EDgEAAABWeyJvcmlnaW4iOiJodHRwczovL2hhcHB5LndvcmxkbW9uaXRvci5hcHA6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMH0=" }]
-    },
-    {
-      "source": "/dashboard.html",
-      "has": [{ "type": "host", "value": "^happy\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AhU2HE6plrGYdNc8Xn9iS1tUh8fvhU7cJHs3crIAciIK0jz4M4r8Rr4CWkGzhnmg+K1X9Re/IRCYlSr7ov5EDgEAAABWeyJvcmlnaW4iOiJodHRwczovL2hhcHB5LndvcmxkbW9uaXRvci5hcHA6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMH0=" }]
-    },
-    {
-      "source": "/dashboard",
-      "has": [{ "type": "host", "value": "^energy\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AuCXuVDK3hZkPQ08HW7gbY6uLk4btX+6pMLZK6pqaCTR5yp0fNlTAbtuKq7tvF0oHVlS1ICLNHBDE8F+Ipo0yg4AAABXeyJvcmlnaW4iOiJodHRwczovL2VuZXJneS53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
-    },
-    {
-      "source": "/dashboard.html",
-      "has": [{ "type": "host", "value": "^energy\\.penoptes\\.space$" }],
-      "headers": [{ "key": "Origin-Trial", "value": "AuCXuVDK3hZkPQ08HW7gbY6uLk4btX+6pMLZK6pqaCTR5yp0fNlTAbtuKq7tvF0oHVlS1ICLNHBDE8F+Ipo0yg4AAABXeyJvcmlnaW4iOiJodHRwczovL2VuZXJneS53b3JsZG1vbml0b3IuYXBwOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9" }]
     },
     {
       "source": "/((?!docs|embed|embed\\.html|wm-widget-sandbox\\.html).*)",
@@ -665,7 +593,7 @@
         { "key": "Cross-Origin-Opener-Policy-Report-Only", "value": "same-origin; report-to=\"wm-coop-coep\"" },
         { "key": "Cross-Origin-Embedder-Policy-Report-Only", "value": "require-corp; report-to=\"wm-coop-coep\"" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self), accelerometer=(), autoplay=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), bluetooth=(), display-capture=(), encrypted-media=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\"), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), midi=(), payment=(self \"https://checkout.dodopayments.com\" \"https://test.checkout.dodopayments.com\" \"https://pay.google.com\" \"https://hooks.stripe.com\" \"https://js.stripe.com\"), picture-in-picture=(self \"https://www.youtube.com\" \"https://www.youtube-nocookie.com\" \"https://challenges.cloudflare.com\"), unload=(*), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(\"https://challenges.cloudflare.com\"), tools=(self)" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https: wss: blob: data: https://*.ingest.sentry.io https://*.ingest.us.sentry.io; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'strict-dynamic' 'nonce-wm-static-bootstrap' 'sha256-yE0t3VWMfftx3+d3d/Ey61vXxfbezf/jK8NwrZkcgMg=' 'sha256-Z5TaQuwFMHlxoFSQYuTWfxuPE5RUOpVsZOttUGCcRNE=' 'sha256-3PWuIssdfuDujMhrhEWjxlVeDwhtcFGyoskrwdULPWc=' 'sha256-XhnmW1qnNWYSP2ymR86tjEGo47ItZZDpWZcFAXdJ3DU=' 'sha256-roOemWhEmW8UlmpgHCUfsnJ1s6HiVAPc70DMJuIPtDk=' 'sha256-sMkhxXs3qUW2IR01a4d3tL1e2XQV0XUwxXAeL31nDjM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; media-src 'self' data: blob: https:; frame-src 'self' https://app.penoptes.space https://penoptes.space https://tech.penoptes.space https://finance.penoptes.space https://commodity.penoptes.space https://happy.penoptes.space https://energy.penoptes.space https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://webcams.windy.com https://challenges.cloudflare.com https://*.clerk.accounts.dev https://clerk.penoptes.space https://vercel.live https://*.dodopayments.com https://checkout.dodopayments.com https://test.checkout.dodopayments.com https://*.hs.dodopayments.com https://*.custom.hs.dodopayments.com https://pay.google.com https://hooks.stripe.com https://js.stripe.com; frame-ancestors 'self' https://app.penoptes.space https://tech.penoptes.space https://finance.penoptes.space https://commodity.penoptes.space https://happy.penoptes.space https://energy.penoptes.space https://penoptes.space https://vercel.live; base-uri 'self'; object-src 'none'; form-action 'self' https://api.penoptes.space" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https: wss: blob: data: https://*.ingest.sentry.io https://*.ingest.us.sentry.io; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'strict-dynamic' 'nonce-wm-static-bootstrap' 'sha256-yE0t3VWMfftx3+d3d/Ey61vXxfbezf/jK8NwrZkcgMg=' 'sha256-8L9aJrkiZIEal0B66Hg1ggviVtE44/QT05QvlHUZGoQ=' 'sha256-3PWuIssdfuDujMhrhEWjxlVeDwhtcFGyoskrwdULPWc=' 'sha256-XhnmW1qnNWYSP2ymR86tjEGo47ItZZDpWZcFAXdJ3DU=' 'sha256-w76tPNMW6XeMp6E324uJsM56wW1DC1qvy/rf1lVSJgM=' 'sha256-sMkhxXs3qUW2IR01a4d3tL1e2XQV0XUwxXAeL31nDjM=' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; media-src 'self' data: blob: https:; frame-src 'self' https://app.penoptes.space https://penoptes.space https://tech.penoptes.space https://finance.penoptes.space https://commodity.penoptes.space https://happy.penoptes.space https://energy.penoptes.space https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://webcams.windy.com https://challenges.cloudflare.com https://*.clerk.accounts.dev https://clerk.penoptes.space https://vercel.live https://*.dodopayments.com https://checkout.dodopayments.com https://test.checkout.dodopayments.com https://*.hs.dodopayments.com https://*.custom.hs.dodopayments.com https://pay.google.com https://hooks.stripe.com https://js.stripe.com; frame-ancestors 'self' https://app.penoptes.space https://tech.penoptes.space https://finance.penoptes.space https://commodity.penoptes.space https://happy.penoptes.space https://energy.penoptes.space https://penoptes.space https://vercel.live; base-uri 'self'; object-src 'none'; form-action 'self' https://api.penoptes.space" }
       ]
     },
     {

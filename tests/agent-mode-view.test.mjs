@@ -57,7 +57,7 @@ describe('agent-mode view (/?mode=agent)', () => {
       ['go', 'javascript', 'python', 'ruby'],
     );
     assert.equal(sdks.python.install, 'pip install worldmonitor-sdk');
-    assert.match(sdks.go.install, /^go get github\.com\/koala73\/worldmonitor\/sdk\/go$/);
+    assert.match(sdks.go.install, /^go get github\.com\/Eneja\/penoptes\/sdk\/go$/);
     for (const key of ['javascript', 'python', 'ruby', 'go']) {
       assert.match(sdks[key].url, /^https:\/\//, `sdks.${key}.url must be a registry URL`);
     }

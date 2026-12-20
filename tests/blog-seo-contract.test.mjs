@@ -26,7 +26,7 @@ const guideFiles = ['best'].flatMap((category) =>
 // Filtering penoptes.space alone let a github.com/Eneja/penoptes
 // permalink satisfy the external-citation assertion below, and nine posts
 // shipped with no third-party source while this suite stayed green (#10880).
-const SELF_REPOSITORY_URL = /^https?:\/\/(?:www\.)?github\.com\/koala73\/worldmonitor(?:[/?#]|$)/i;
+const SELF_REPOSITORY_URL = /^https?:\/\/(?:www\.)?github\.com\/Eneja\/penoptes(?:[/?#]|$)/i;
 
 function isSelfReference(url) {
   return /(^|\.)penoptes\.space$/.test(url.hostname) || SELF_REPOSITORY_URL.test(url.href);

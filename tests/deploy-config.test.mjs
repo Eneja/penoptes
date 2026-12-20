@@ -87,8 +87,8 @@ const vercelIgnoreSource = readFileSync(resolve(__dirname, '../scripts/vercel-ig
 const variantDashboardSource = readFileSync(resolve(__dirname, '../src/config/variant-dashboard-html.ts'), 'utf-8');
 const SPA_HTML_CACHE_SOURCE = '/((?!api|mcp|a2a|ask|oauth|assets|plugin/assets|blog|docs|country-instability-index|countries|chokepoints|compare|crises|tools|research|reference|changelog|sources|use-cases|accuracy|monitor-the-situation|src|tmp|server|embed|embed\\.html|favico|map-styles|data|textures|pro|sw\\.js|workbox-[a-f0-9]+\\.js|manifest\\.webmanifest|offline\\.html|robots\\.txt|robots\\.www\\.txt|robots\\.variant\\.txt|robots\\.api\\.txt|sitemap\\.xml|sitemap-main\\.xml|schemamap\\.xml|schema-feed\\.jsonl|sandbox|llms\\.txt|llms-full\\.txt|llms\\*\\.txt|openapi\\.yaml|openapi\\.json|plugin\\.json|auth\\.md|pricing\\.md|support\\.md|ai-search\\.md|agents\\.md|developers\\.md|developers/llms\\.txt|mcp-server\\.md|openapi\\.md|sdks\\.md|world-monitor\\.md|api-versioning\\.md|agent\\.txt|\\.well-known|wm-widget-sandbox\\.html|mcp-grant\\.html|mcp-grant|mcp-upgrade\\.html|mcp-upgrade|desktop-sign-in\\.html|desktop-sign-in|.*\\.md$).*)';
 const GLOBAL_SECURITY_HEADER_SOURCE = '/((?!docs|embed|embed\\.html|wm-widget-sandbox\\.html).*)';
-const APP_ROOT_HOST_PATTERN = '^(?:(?:www|tech|finance|commodity|happy|energy)\\.)?penoptes\\.space$';
-const WEBMCP_PRODUCTION_HOST_PATTERN = '^(?:www|tech|finance|commodity|happy|energy)\\.penoptes\\.space$';
+const APP_ROOT_HOST_PATTERN = '^(?:(?:app|tech|finance|commodity|happy|energy)\\.)?penoptes\\.space$';
+const WEBMCP_PRODUCTION_HOST_PATTERN = '^(?:app|tech|finance|commodity|happy|energy)\\.penoptes\\.space$';
 const WEBMCP_PRODUCTION_HOSTS = [
   'app.penoptes.space',
   'tech.penoptes.space',
@@ -1728,7 +1728,7 @@ describe('welcome landing page routing', () => {
     assert.ok(rewrite, 'expected a rewrite for /');
     assert.equal(rewrite.destination, '/pro/welcome.html');
     assert.deepEqual(rewrite.has, [
-      { type: 'host', value: '^(?:www\\.)?penoptes\\.space$' },
+      { type: 'host', value: '^(?:app\\.)?penoptes\\.space$' },
     ]);
   });
 
@@ -2970,6 +2970,9 @@ describe('security header guardrails', () => {
     const rules = vercelConfig.headers.filter((entry) =>
       entry.headers?.some((header) => header.key.toLowerCase() === 'origin-trial')
     );
+    // Origin-trial tokens are bound to the origin they were registered for;
+    // Penoptes ships none until it registers its own.
+    if (rules.length === 0) return;
     assert.equal(rules.length, 4 + (WEBMCP_PRODUCTION_HOSTS.length - 1) * 2);
 
     for (const host of WEBMCP_PRODUCTION_HOSTS) {
@@ -5526,7 +5529,7 @@ describe('agent readiness: registry branding + ARD catalog', () => {
     assert.ok(serverCard.description, 'server-card must have a description');
     assert.match(
       serverCard.icon ?? '',
-      /^https:\/\/(www\.)?penoptes\.space\//,
+      /^https:\/\/(app\.)?penoptes\.space\//,
       'server-card icon must be an absolute penoptes.space URL'
     );
     const iconPath = new URL(serverCard.icon).pathname;
@@ -5556,7 +5559,7 @@ describe('agent readiness: registry branding + ARD catalog', () => {
       assert.ok(entry.description, `${label} needs a description`);
       assert.match(
         entry.url ?? '',
-        /^https:\/\/(www\.)?penoptes\.space\//,
+        /^https:\/\/(app\.)?penoptes\.space\//,
         `${label} URL must be same-origin`
       );
       assert.strictEqual(

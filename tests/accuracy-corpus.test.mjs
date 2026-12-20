@@ -2049,7 +2049,7 @@ describe('accuracy record under audit (#8990)', () => {
     const { html } = rendered;
     const text = visibleText(rendered);
     assert.ok(text.includes(NOTICE), 'the notice must read in full');
-    assert.match(html, /<a href="https:\/\/github\.com\/koala73\/worldmonitor\/issues\/8990">issue #8990<\/a>/);
+    assert.match(html, /<a href="https:\/\/github\.com\/Eneja\/penoptes\/issues\/8990">issue #8990<\/a>/);
     for (const marker of [
       'data-accuracy-verdict', 'data-accuracy-result', 'aria-label="Headline forecast accuracy metrics"', 'data-accuracy-headline',
       'data-ledger-totals', 'data-maturity-funnel', 'data-calibration', 'data-by-domain', 'data-by-origin', 'data-accuracy-definitions',
@@ -2126,7 +2126,7 @@ describe('accuracy record under audit (#8990)', () => {
     const llms = renderAccuracyLlmsSection(FULL, AUDIT);
     assert.match(llms, /^## Forecast accuracy$/m);
     assert.ok(llms.includes(accuracyAuditNotice(AUDIT, 'on that page')));
-    assert.match(llms, /https:\/\/github\.com\/koala73\/worldmonitor\/issues\/8990/);
+    assert.match(llms, /https:\/\/github\.com\/Eneja\/penoptes\/issues\/8990/);
     assert.doesNotMatch(llms, /Brier|0\.118|confidence intervals/);
   });
 
@@ -2153,7 +2153,7 @@ describe('accuracy record under audit (#8990)', () => {
     assert.match(note, /some forecasts were counted more than once/);
     assert.match(note, /some were scored at a probability other than the one first published/);
     assert.match(note, /The figures in this post are not reliable, and the method described above was not always followed\./);
-    assert.match(note, /\(https:\/\/github\.com\/koala73\/worldmonitor\/issues\/8990\)/);
+    assert.match(note, /\(https:\/\/github\.com\/Eneja\/penoptes\/issues\/8990\)/);
   });
 
   it('qualifies every method claim in the July post that the audit disproved', () => {

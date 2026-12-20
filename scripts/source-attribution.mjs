@@ -1475,7 +1475,7 @@ const PROVIDER_OVERRIDES = {
 // a provider-bearing override a separate, explicit lifecycle event instead of
 // something `--write` can silently normalize into the manifest.
 export const PROVIDER_IDENTITY_REVIEW = Object.freeze({
-  // 2026-12-20 (Penoptes fork): first-party hosts renamed from worldmonitor.app to
+  // 2026-12-20 (Penoptes fork): first-party hosts renamed from penoptes.space to
   // penoptes.space and provider labels rebranded; no external provider changed.
   // 2026-12-20 (PR #12724): add EMSC-CSEM SeismicPortal (www.seismicportal.eu)
   // for earthquakes; its terms page grants CC BY 4.0, commercial use included.

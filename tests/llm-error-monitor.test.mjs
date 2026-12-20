@@ -471,7 +471,7 @@ describe('Telegram notifications', () => {
     const text = formatTelegramAlertText({ kind: 'threshold-exceeded', report, runUrl });
     assert.ok(text.length <= 3800, `length ${text.length}`);
     assert.match(text, /x{57}7z: 0 of 100000 calls succeeded/);
-    assert.match(text, /Run: https:\/\/github\.com\/koala73\/worldmonitor\/actions\/runs\/123456789$/);
+    assert.match(text, /Run: https:\/\/github\.com\/Eneja\/penoptes\/actions\/runs\/123456789$/);
     assert.match(text, /more failing scope\(s\)/);
   });
 
@@ -489,10 +489,10 @@ describe('Telegram notifications', () => {
       window: { from: '2026-12-08T08:00:00.000Z', to: '2026-12-08T12:00:00.000Z' },
     });
     const text = formatTelegramAlertText({ kind: 'threshold-exceeded', report, runUrl });
-    assert.match(text, /WorldMonitor LLM Error Alert \(4h, >=10\.0%\)/);
+    assert.match(text, /Penoptes LLM Error Alert \(4h, >=10\.0%\)/);
     assert.match(text, /google\/gemini-2\.5-flash injected/);
     assert.match(text, /critical_signals bad: 10\/10 \(100\.0%\) \[404:10\]/);
-    assert.match(text, /Run: https:\/\/github\.com\/koala73\/worldmonitor\/actions\/runs\/123456789/);
+    assert.match(text, /Run: https:\/\/github\.com\/Eneja\/penoptes\/actions\/runs\/123456789/);
     assert.ok(text.length <= 3800);
   });
 

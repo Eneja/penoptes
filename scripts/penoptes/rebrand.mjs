@@ -53,7 +53,15 @@ function domainRules(source) {
 
 const brandRules = [
   ...SOURCE_DOMAINS.flatMap(domainRules),
+  [/WWW\.WORLDMONITOR\.APP/g, APP_HOST.toUpperCase()],
+  [/WORLDMONITOR\.APP/g, APEX.toUpperCase()],
   [/(raw\.githubusercontent\.com|github\.com)\/koala73\/worldmonitor/g, '$1/Eneja/penoptes'],
+  [/github\\\.com\\\/koala73\\\/worldmonitor/g, 'github\\.com\\/Eneja\\/penoptes'],
+  // Brand matchers written as regex source.
+  [/world\\s\*monitor/g, 'penoptes'],
+  [/wm\\s\+analyst/g, 'penoptes\\s+analyst'],
+  [/World \?Monitor/g, 'Penoptes'],
+  [/(?<=[/^])WorldMonitor(?= )/g, 'Penoptes'],
   [/ghcr\.io\/koala73\/worldmonitor-/g, 'ghcr.io/eneja/penoptes-'],
   [/WORLD MONITOR/g, 'PENOPTES'],
   [/World Monitor/g, 'Penoptes'],
@@ -67,6 +75,14 @@ const brandRules = [
   [/(?<=[\s(>"“‘`])WorldMonitor(?=[\s,;:!?)<"”’]|'s|’s|\.(?=\s|$|["<]))/g, 'Penoptes'],
   [/(?<=')WorldMonitor(?= )/g, 'Penoptes'],
   [/\bPenoptess\b/g, "Penoptes'"],
+  // Host regex groups such as (?:www\.)?<domain> or (?:www|tech)\.<domain>:
+  // upstream's www host is the app host here.
+  [/\((\?:)?([^()]*\bwww\b[^()]*)\)(?=(?:(?:\\)*\.\))?\??(?:\\)*\.?penoptes(?:\\)*\.space)/g, (_m, nc = '', inner) => {
+    const tokens = inner.split('|');
+    const mapped = tokens.map((t) => t.replace(/^www\b/, 'app'));
+    const deduped = mapped.filter((t, i) => mapped.indexOf(t) === i);
+    return `(${nc}${deduped.join('|')})`;
+  }],
 ];
 const localeRules = [[/(?<![A-Za-z0-9_\-./])WorldMonitor(?![A-Za-z0-9_\-/])/g, 'Penoptes']];
 

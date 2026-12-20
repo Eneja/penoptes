@@ -63,7 +63,7 @@ describe('middleware docs locale SEO proxy', () => {
     try {
       for (const [host, noindex] of [
         ['app.penoptes.space', false],
-        ['WWW.WORLDMONITOR.APP:443', false],
+        ['APP.PENOPTES.SPACE:443', false],
         ['copy.example', true],
         ['worldmonitor-preview.vercel.app', true],
         ['app.penoptes.space.copy.example', true],

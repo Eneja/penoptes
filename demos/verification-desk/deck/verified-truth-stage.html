@@ -1187,7 +1187,7 @@ addScene({id:"method",title:"How Penoptes does it",sub:"Tiers · rule · CRED",g
 
 /* ---------- TOUR ---------- */
 addScene({id:"tour",title:"Inside Penoptes",sub:"Live site screenshots",globe:"off",steps:DATA.tour.length,factual:false,voice:()=>"tour",
-  build(root){root.innerHTML=`<div class="head"><div class="kick"><span class="n">PRODUCT</span>WORLDMONITOR.APP · CAPTURED FRI 9 OCT 2026</div><div class="h1"></div><div class="d"></div></div>
+  build(root){root.innerHTML=`<div class="head"><div class="kick"><span class="n">PRODUCT</span>PENOPTES.SPACE · CAPTURED FRI 9 OCT 2026</div><div class="h1"></div><div class="d"></div></div>
     <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="u"></span></div><div class="vp">${DATA.tour.map((t,i)=>`<div class="shot ${t.kb}" data-i="${i}"><img alt=""></div>`).join("")}</div></div><div class="capnote">SCREENSHOTS OF THE LIVE SITE · ~20:40 GST, 9 OCT</div>`;
     $$(".shot",root).forEach((s,i)=>{const t=DATA.tour[i],img=s.querySelector("img");img.onload=()=>layoutShot(s,img,t);img.src=ASSETS.img[t.img];});},
   render(root,step){const t=DATA.tour[step];root.querySelector(".h1").textContent=t.t;root.querySelector(".d").textContent=t.d;root.querySelector(".u").textContent=t.url;

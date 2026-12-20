@@ -427,7 +427,7 @@ function play(root, r, { setSt, parsed, lanes, vd, cl, run }) {
     setSt(4);
     const ul = root.querySelector('.issues ul');
     // The card's flags, without the two lines the tiles and dial already show.
-    const flags = (r.verdict?.reasons ?? []).filter((x) => !/^Reported by|^WorldMonitor credibility/.test(x));
+    const flags = (r.verdict?.reasons ?? []).filter((x) => !/^Reported by|^Penoptes credibility/.test(x));
     (flags.length ? flags : ['Nothing flagged.']).slice(0, 4).forEach((x, i) => { const li = h('li', '', esc(x)); ul.appendChild(li); at(120 + i * 300, () => li.classList.add('in')); });
   });
   t += 1100;

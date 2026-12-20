@@ -363,7 +363,7 @@ describe('realtime relay Teams dispatch', () => {
     const { relay, posts } = setup();
     await relay.processWelcome({ userId: 'owner', channelType: 'teams', welcomeId: 'teams-channel' });
     assert.equal(posts.length, 1);
-    assert.match(renderedText(cardOf(posts[0].body)), /WorldMonitor connected/);
+    assert.match(renderedText(cardOf(posts[0].body)), /Penoptes connected/);
     await relay.processWelcome({ userId: 'owner', channelType: 'teams', welcomeId: 'some-other-channel' });
     assert.equal(posts.length, 1, 'a welcome for a replaced channel is not delivered');
   });
@@ -470,7 +470,7 @@ describe('digest cron Teams dispatch', () => {
     assert.equal(sends.length, 1);
     assert.equal(sends[0].url, TEAMS_URL);
     const text = renderedText(cardOf(sends[0].payload));
-    assert.match(text, /WorldMonitor Daily Digest — October 17, 2026/);
+    assert.match(text, /Penoptes Daily Digest — October 17, 2026/);
     assert.match(text, /Synthetic digest story/);
     assert.doesNotMatch(text, /Synthetic digest story - Reuters/, 'titles get the formatDigest source-suffix strip');
     assert.equal(metadata[0].sentCount, 1);

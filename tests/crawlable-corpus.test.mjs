@@ -1260,7 +1260,7 @@ function assertFreeOsintAnswer(outDir, snapshot) {
   assert.match(lede, /It does not look up people, usernames, email addresses or domains\./);
   assert.equal(new URL(decodeHtmlAttribute(page.match(/<ul data-free-osint-free>[\s\S]*?href="([^"]*)"/)[1])).pathname, '/dashboard', 'the page links the free dashboard');
   assert.match(page, /href="\/docs\/mcp-quickstart"/);
-  assert.match(page, /href="https:\/\/github\.com\/koala73\/worldmonitor"/);
+  assert.match(page, /href="https:\/\/github\.com\/Eneja\/penoptes"/);
   assert.match(page, /href="\/tools\/"/, 'the page links back to the tools hub');
   const livePulse = snapshot;
   const activeWars = normalizeActiveWars(snapshot.activeWars, snapshot.capturedAt);
@@ -8429,7 +8429,7 @@ describe('GEO residue #7616 (U2a citations and prose)', () => {
     );
     assert.match(
       generator,
-      /github\.com\/koala73\/worldmonitor\/blob\/main\/scripts\/shared\/crawlable-crises\.json/,
+      /github\.com\/Eneja\/penoptes\/blob\/main\/scripts\/shared\/crawlable-crises\.json/,
       'crisis scope citations must point at the versioned registry location',
     );
   });

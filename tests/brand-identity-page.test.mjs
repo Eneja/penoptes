@@ -67,7 +67,7 @@ describe('Penoptes brand-identity page', () => {
     assert.deepEqual([...new Set(llmsLine.match(hostRe))].sort(), brandHosts);
     assert.ok(brandHosts.includes('theworldmonitor.com') && brandHosts.includes('worldwidemonitor.com'), brandHosts.join(', '));
     assert.match(llmsLine, /copies of the code under other GitHub accounts/);
-    assert.match(llms, /^The canonical site is https:\/\/app\.penoptes\.space; the MCP server and OAuth run on the apex, penoptes\.space\. The maintained source is https:\/\/github\.com\/koala73\/worldmonitor\.$/m);
+    assert.match(llms, /^The canonical site is https:\/\/app\.penoptes\.space; the MCP server and OAuth run on the apex, penoptes\.space\. The maintained source is https:\/\/github\.com\/Eneja\/penoptes\.$/m);
   });
 
   it('cites press mentions that already name Penoptes and link the product', () => {

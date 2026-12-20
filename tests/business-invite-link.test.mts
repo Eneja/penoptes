@@ -55,7 +55,7 @@ function unservedPageLinks(src: string): string[] {
   });
   // Take the whole URL up to a delimiter or a template hole, then let URL
   // parsing decide the pathname.
-  for (const m of expanded.matchAll(/https:\/\/(?:www\.)?penoptes\.space(?:(?!\$\{)[^\s"'<>`)\\])*/g)) {
+  for (const m of expanded.matchAll(/https:\/\/(?:app\.)?penoptes\.space(?:(?!\$\{)[^\s"'<>`)\\])*/g)) {
     const page = new URL(m[0]).pathname.replace(/\/+$/, '') || '/';
     if (/\.[a-z0-9]{2,5}$/i.test(page) || page.startsWith('/api/')) continue;
     if (!isKnownPublicPagePath(page)) pages.push(page);

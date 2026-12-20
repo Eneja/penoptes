@@ -294,7 +294,7 @@ function datasetAround(records) {
 function stubFetch({ fail = () => false, pu = '0.25' } = {}) {
   const calls = { token: 0, statistics: [] };
   const fetchImpl = async (url, init) => {
-    assert.match(init.headers['User-Agent'], /^WorldMonitor seed-no2-activity/);
+    assert.match(init.headers['User-Agent'], /^Penoptes seed-no2-activity/);
     if (url === CDSE_TOKEN_URL) {
       calls.token++;
       const form = new URLSearchParams(init.body);

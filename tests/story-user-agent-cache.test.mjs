@@ -68,7 +68,7 @@ for (const key of ['c', 't', 'ts', 's', 'l']) {
     const crawler = requestStory('Twitterbot/1.0', query);
     assert.equal(browser.statusCode, 302);
     assert.equal(crawler.statusCode, 200);
-    const links = [...crawler.body.matchAll(/(?:content|href)="(https:\/\/(?:www\.)?penoptes\.space[^" ]*)"/g)]
+    const links = [...crawler.body.matchAll(/(?:content|href)="(https:\/\/(?:app\.)?penoptes\.space[^" ]*)"/g)]
       .map((match) => match[1].replaceAll('&amp;', '&'));
     // og:image, og:url, twitter:image, canonical, "View live analysis" — plus
     // the corpus link and canonical target, which only exist when `c` survives

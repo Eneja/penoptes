@@ -361,7 +361,7 @@ describe('GEO residue #7616 (U1 agent surfaces)', () => {
       );
       assert.match(
         body,
-        /\(https:\/\/github\.com\/koala73\/worldmonitor\/blob\/main\/docs\/documentation\.mdx\)/,
+        /\(https:\/\/github\.com\/Eneja\/penoptes\/blob\/main\/docs\/documentation\.mdx\)/,
         `${label} must link the real documentation.mdx location`,
       );
     }

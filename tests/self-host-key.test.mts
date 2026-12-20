@@ -405,7 +405,7 @@ describe('self-host key save and remove', () => {
 
 it('the hosted site never probes the self-host route', async () => {
   const { isHostedWorldMonitorHost } = await import('../src/services/self-host-key.ts');
-  for (const host of ['penoptes.space', 'app.penoptes.space', 'tech.penoptes.space', 'WWW.WORLDMONITOR.APP']) {
+  for (const host of ['penoptes.space', 'app.penoptes.space', 'tech.penoptes.space', 'APP.PENOPTES.SPACE']) {
     assert.equal(isHostedWorldMonitorHost(host), true, host);
   }
   for (const host of ['localhost', '192.168.1.20', 'worldmonitor.example.org', 'notpenoptes.space', 'penoptes.space.evil.test', undefined]) {

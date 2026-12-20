@@ -13,7 +13,7 @@
  * variant list, and why both patterns are anchored (#6545, WORLDMONITOR-K7 / -Q4).
  */
 export const SENTRY_ALLOW_URLS: RegExp[] = [
-  /^https?:\/\/(www\.|app\.|api\.|tech\.|finance\.|commodity\.|happy\.|energy\.)?penoptes\.space(?=[:/?#]|$)/,
+  /^https?:\/\/(app\.|api\.|tech\.|finance\.|commodity\.|happy\.|energy\.)?penoptes\.space(?=[:/?#]|$)/,
   /^https?:\/\/[^/]*\.vercel\.app(?=[:/?#]|$)/,
   // Clerk Frontend API. Both apps load Clerk as UMD scripts from here (/pro since
   // #11671), so errors inside Clerk's own code carry this host as their innermost

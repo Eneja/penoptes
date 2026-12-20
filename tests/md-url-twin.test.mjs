@@ -629,7 +629,7 @@ describe('api/md-twin.ts', () => {
     assert.doesNotMatch(res.headers.get('link') ?? '', /rel="canonical"/);
     const body = await res.text();
     assert.match(body, /^# /m);
-    assert.match(body, /github\.com\/koala73\/worldmonitor\/releases\/latest/);
+    assert.match(body, /github\.com\/Eneja\/penoptes\/releases\/latest/);
     assert.doesNotMatch(body, /^canonical:/m);
   });
 

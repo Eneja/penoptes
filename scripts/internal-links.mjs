@@ -137,7 +137,7 @@ function sitePages() {
     const file = join(ROOT, 'public', route, 'index.html');
     if (!existsSync(file)) continue;
     const html = readFileSync(file, 'utf8');
-    const title = textOf(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/\s*[|–—]\s*World ?Monitor.*$/i, '').trim();
+    const title = textOf(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/\s*[|–—]\s*Penoptes.*$/i, '').trim();
     const about = textOf(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
     const h1 = textOf(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
     const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';

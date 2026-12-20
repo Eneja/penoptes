@@ -45,7 +45,7 @@ function transition(before: Release, after: Release, approvals: Exception[]) {
     for (const code of countries) {
       if (after.families[family].includes(code)) continue;
       assert.ok(approvals.some(a => (a.from === before.step || a.from === after.step) && a.to === after.step && a.family === family && a.country === code
-        && a.ruling.trim().length > 0 && /^https:\/\/github\.com\/koala73\/worldmonitor\/(issues|pull)\/\d+/.test(a.url)),
+        && a.ruling.trim().length > 0 && /^https:\/\/github\.com\/Eneja\/penoptes\/(issues|pull)\/\d+/.test(a.url)),
       `Expected ${family} country removed without owner ruling: ${code}`);
     }
   }

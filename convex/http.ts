@@ -43,7 +43,7 @@ import {
 import { extractConvexErrorCode, parseConvexErrorData } from "./lib/convexErrorData";
 
 // App-serving hosts only, aligned with api/_cors.js and server/cors.ts.
-const APP_ORIGIN = /^https:\/\/(?:(?:www|app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
+const APP_ORIGIN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
 const TRUSTED_ORIGINS = [
   APP_ORIGIN,
   /^https:\/\/worldmonitor-[a-z0-9-]+-eliewm\.vercel\.app$/,
