@@ -121,7 +121,7 @@ export async function resumePendingBillingPortal(
     if (result.outcome === 'open-failed') {
       deps.notify('Could not open the billing portal. Please allow pop-ups and try again.');
     } else if (result.outcome === 'no-customer') {
-      deps.notify('Billing portal unavailable. Email support@worldmonitor.app for help.');
+      deps.notify('Billing portal unavailable. Email support@penoptes.space for help.');
     }
     return result.outcome === 'opened';
   } finally {

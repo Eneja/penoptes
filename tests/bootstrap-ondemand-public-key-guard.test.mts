@@ -46,7 +46,7 @@ beforeEach(() => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     requested.push(url);
     // Mirror production: reuse the server's public single-key classifier.
-    const parsed = new URL(url, 'https://api.worldmonitor.app');
+    const parsed = new URL(url, 'https://api.penoptes.space');
     const key = parsed.searchParams.get('keys') ?? '';
     if (classifyPublicBootstrapUrl(parsed)?.authKind !== 'public-on-demand') {
       return new Response(JSON.stringify({ error: 'API key required' }), { status: 401 });
@@ -102,7 +102,7 @@ describe('ensureHydrated public on-demand key guard (WORLDMONITOR-XP)', () => {
       assert.deepEqual(await ensureHydrated(key), { ok: true }, `${key} must hydrate`);
     }
     assert.deepEqual(
-      requested.map((url) => new URL(url, 'https://api.worldmonitor.app').searchParams.get('keys')),
+      requested.map((url) => new URL(url, 'https://api.penoptes.space').searchParams.get('keys')),
       moved,
       'each demanded dataset gets one independently cacheable request',
     );

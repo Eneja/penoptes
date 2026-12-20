@@ -37,7 +37,7 @@ function worldMonitorRows() {
   return [
     ...COMPARISON_HUB_MATRIX_ROWS,
     ...COMPARISON_PAGES.flatMap((page) => page.matrixRows),
-  ].filter((row) => row[0].startsWith('World Monitor'));
+  ].filter((row) => row[0].startsWith('Penoptes'));
 }
 
 function worldMonitorCompareCopy() {
@@ -89,7 +89,7 @@ const tpl = {
 
 function renderedComparePages() {
   const lastmod = '2026-09-05';
-  const baseUrl = 'https://www.worldmonitor.app';
+  const baseUrl = 'https://app.penoptes.space';
   const snapshotDate = '2026-09-04';
   return [
     ['hub', __test.renderCompareHub({ tpl, baseUrl, lastmod, snapshotDate })],
@@ -111,9 +111,9 @@ describe('#7744 compare pages agree with reconciled product facts', () => {
     );
   });
 
-  it('puts the live provider count in every World Monitor source-count cell', () => {
+  it('puts the live provider count in every Penoptes source-count cell', () => {
     const rows = worldMonitorRows();
-    assert.ok(rows.length > 0, 'compare matrices must include World Monitor rows');
+    assert.ok(rows.length > 0, 'compare matrices must include Penoptes rows');
     for (const row of rows) {
       assert.equal(
         row[SOURCE_COUNT_COLUMN],
@@ -184,7 +184,7 @@ describe('#7744 compare pages agree with reconciled product facts', () => {
     }
   });
 
-  it('does not publish other World Monitor inventory figures that disagree with the registry', () => {
+  it('does not publish other Penoptes inventory figures that disagree with the registry', () => {
     const copy = worldMonitorCompareCopy();
     for (const claim of INVENTORY_CLAIMS) {
       claim.re.lastIndex = 0;

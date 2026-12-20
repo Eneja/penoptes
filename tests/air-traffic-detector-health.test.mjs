@@ -89,7 +89,7 @@ test('a blind or stopped detector moves the overall /api/health verdict', async 
     if (op === 'LLEN') return { result: 1 };
     return { result: 'OK' };
   }))));
-  const read = async () => (await handler(new Request('https://api.worldmonitor.app/api/health?compact=1'))).json();
+  const read = async () => (await handler(new Request('https://api.penoptes.space/api/health?compact=1'))).json();
   detectorMeta = { fetchedAt: now - 5 * 60_000, recordCount: 6, blind: [] };
   const healthy = await read();
   assert.equal(healthy.problems?.[name], undefined);

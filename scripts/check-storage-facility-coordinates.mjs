@@ -51,7 +51,7 @@ const CLUSTER_LINK_KM = 0.4;
 // Other public mirrors (kumi, private.coffee, mail.ru) returned database or
 // gateway errors when this script was written, so only the main one is used.
 const OVERPASS_ENDPOINT = 'https://overpass-api.de/api/interpreter';
-const USER_AGENT = 'worldmonitor-storage-registry-check/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'worldmonitor-storage-registry-check/1.0 (+https://app.penoptes.space)';
 
 /**
  * @typedef {{ lat: number, lon: number, areaM2: number, tags: Record<string, string> }} Tank

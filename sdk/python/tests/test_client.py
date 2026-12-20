@@ -86,7 +86,7 @@ class TestClientConfig(unittest.TestCase):
     def test_user_agent_carries_version(self):
         self.assertIn(__version__, USER_AGENT)
         self.assertTrue(USER_AGENT.startswith("worldmonitor-python/"))
-        self.assertIn("+https://worldmonitor.app", USER_AGENT)
+        self.assertIn("+https://penoptes.space", USER_AGENT)
 
     def test_api_key_header_matches_wire_contract(self):
         self.assertEqual(API_KEY_HEADER, EXPECTED_API_KEY_HEADER)

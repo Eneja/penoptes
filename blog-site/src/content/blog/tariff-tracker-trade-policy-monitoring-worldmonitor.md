@@ -1,7 +1,7 @@
 ---
 title: "Track Tariffs and Trade Policy Before They Hit Your Costs"
-description: "Track WTO tariff baselines, US customs revenue, food-price indices, and trade news in WorldMonitor to spot policy shifts before they reach invoices."
-metaTitle: "Tariff Tracker & Trade Policy Monitoring | WorldMonitor"
+description: "Track WTO tariff baselines, US customs revenue, food-price indices, and trade news in Penoptes to spot policy shifts before they reach invoices."
+metaTitle: "Tariff Tracker & Trade Policy Monitoring | Penoptes"
 keywords: "tariff tracker, trade policy monitoring, US tariff trends, customs revenue data, trade war dashboard, tariff data API, import tariffs"
 audience: "Importers and exporters, procurement teams, supply-chain analysts, macro traders, trade researchers"
 heroImage: "/blog/images/blog/tariff-tracker-trade-policy-monitoring-worldmonitor.jpg"
@@ -11,7 +11,7 @@ modifiedDate: "2026-07-22"
 
 Tariffs are the rare geopolitical instrument with a direct line item on your invoice. A new duty schedule doesn't just signal intent like a speech does — it reprices goods on a date certain, and everyone in the affected supply chain either saw it coming or didn't.
 
-WorldMonitor's trade-policy surface is built for seeing it coming.
+Penoptes's trade-policy surface is built for seeing it coming.
 
 ## What the Trade Policy tracker shows
 
@@ -50,7 +50,7 @@ Use the [WTO World Tariff Profiles](https://www.wto.org/english/res_e/reser_e/ta
 
 **Can I look up the tariff on a specific product?**
 
-Not at HS-line granularity for every country pair. The tracker covers WTO MFN baselines, US [tariff trends](https://www.worldmonitor.app/docs/api-reference/tradeservice/gettarifftrends), and customs revenue — the macro picture. Product-level filings still need the official schedule for the importing country.
+Not at HS-line granularity for every country pair. The tracker covers WTO MFN baselines, US [tariff trends](https://app.penoptes.space/docs/api-reference/tradeservice/gettarifftrends), and customs revenue — the macro picture. Product-level filings still need the official schedule for the importing country.
 
 **How is this different from reading trade news?**
 

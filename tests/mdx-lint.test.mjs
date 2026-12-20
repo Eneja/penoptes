@@ -138,7 +138,7 @@ describe('MDX lint covers the whole published tree', () => {
     const cases = [
       'BIS claims <5% GDP',
       '| `gate-2-country-drift` | <= 15 |',
-      'Report: <https://www.worldmonitor.app/research/>',
+      'Report: <https://app.penoptes.space/research/>',
     ];
     for (const line of cases) {
       assert.equal(

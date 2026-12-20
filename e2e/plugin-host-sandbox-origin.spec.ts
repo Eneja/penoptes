@@ -4,15 +4,15 @@ import { buildPluginShell } from '../api/mcp/ui/_plugin-loader';
 
 // Claude serves an MCP Apps view from its own sandbox origin
 // (<hash>.claudemcpcontent.com) with a CSP that blocks <base>, so the shell's
-// <base href="https://www.worldmonitor.app/"> is ignored there. Any asset or
+// <base href="https://app.penoptes.space/"> is ignored there. Any asset or
 // data path the view resolves against the document then points at the sandbox
 // origin and 404s: the map stylesheet failed, deck.gl fell back to the SVG map,
-// and the SVG map drew no countries. This spec serves WorldMonitor files only
+// and the SVG map drew no countries. This spec serves Penoptes files only
 // from the asset origin and runs the view on a separate origin that blocks <base>.
 
 test.use({ serviceWorkers: 'block' });
 
-const ASSET_ORIGIN = 'https://www.worldmonitor.app';
+const ASSET_ORIGIN = 'https://app.penoptes.space';
 const SANDBOX_ORIGIN = 'https://view.sandbox.test';
 const ARTICLE = { title: 'Controlled earthquake report in Japan', source: 'Fixture publisher', link: 'https://example.com/news', publishedAt: Date.now(), location: { latitude: 35, longitude: 139 }, isAlert: true };
 const VIEW = { country: 'JP' };
@@ -57,7 +57,7 @@ async function installSandboxedHost(page: Page) {
     sandboxRequests.push(pathname);
     return route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
   });
-  await page.route('**/sandbox-host-test', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><title>Sandboxed host</title><body style="margin:0"><iframe title="WorldMonitor news and maps" sandbox="allow-scripts allow-same-origin" style="width:1100px;height:1050px;border:0;display:block"></iframe>' }));
+  await page.route('**/sandbox-host-test', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><title>Sandboxed host</title><body style="margin:0"><iframe title="Penoptes news and maps" sandbox="allow-scripts allow-same-origin" style="width:1100px;height:1050px;border:0;display:block"></iframe>' }));
   await page.exposeFunction('hostCall', async (method: string) => {
     if (method === 'ui/initialize') {
       return { hostCapabilities: { serverTools: {} }, hostContext: { theme: 'dark', displayMode: 'inline', containerDimensions: { width: 1100, maxHeight: 6000 } } };

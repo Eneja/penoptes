@@ -11,7 +11,7 @@ import { installFontStub } from './fixtures/brief-carousel-fonts/stub.mjs';
 import { CAROUSEL_FIXTURES } from './fixtures/brief-carousel-fonts/envelopes.mjs';
 
 const SECRET = 'carousel-cache-test-secret';
-const PATH = 'https://worldmonitor.app/api/brief/carousel/user_test/2026-04-18-0800/0';
+const PATH = 'https://penoptes.space/api/brief/carousel/user_test/2026-04-18-0800/0';
 
 const originalFetch = globalThis.fetch;
 const originalSecret = process.env.BRIEF_URL_SIGNING_SECRET;
@@ -199,7 +199,7 @@ describe('api/brief/carousel cache policy', () => {
 });
 
 describe('api/brief/carousel render failures', () => {
-  const ROUTE = 'https://worldmonitor.app/api/brief/carousel/user_test/2026-04-18-0800';
+  const ROUTE = 'https://penoptes.space/api/brief/carousel/user_test/2026-04-18-0800';
   const canonical = CAROUSEL_FIXTURES.en;
   let n = 0;
 

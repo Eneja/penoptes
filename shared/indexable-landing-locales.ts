@@ -12,7 +12,7 @@
  * and the dashboard it links to stays English.
  */
 
-export const INDEXABLE_LANDING_ORIGIN = 'https://www.worldmonitor.app' as const;
+export const INDEXABLE_LANDING_ORIGIN = 'https://app.penoptes.space' as const;
 
 export interface IndexableLandingLocale {
   readonly id: string;

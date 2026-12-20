@@ -675,12 +675,12 @@ describe('probeHlsCandidate', () => {
     const { verdict } = await probeHlsCandidate(hls(), {
       fetch: async (url, init) => {
         origins.push(init.headers.origin);
-        return { ok: true, status: 200, url, headers: headersOf({ 'access-control-allow-origin': 'https://www.worldmonitor.app' }), text: async () => bodies[Math.min(origins.length, 2) - 1] };
+        return { ok: true, status: 200, url, headers: headersOf({ 'access-control-allow-origin': 'https://app.penoptes.space' }), text: async () => bodies[Math.min(origins.length, 2) - 1] };
       },
       delay: async () => {},
     });
     assert.deepEqual(verdict, { verdict: 'live', video: null });
-    assert.deepEqual(origins, ['https://www.worldmonitor.app', 'https://www.worldmonitor.app'], 'the first fetch and the reload both send it');
+    assert.deepEqual(origins, ['https://app.penoptes.space', 'https://app.penoptes.space'], 'the first fetch and the reload both send it');
   });
 
   it('names what is wrong with a body that cannot be live', async () => {

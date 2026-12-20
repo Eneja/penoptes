@@ -234,7 +234,7 @@ describe('China documentation contract', () => {
         'IMF PortWatch',
         'AviationStack',
         'Hong Kong Observatory',
-        'WorldMonitor energy spine',
+        'Penoptes energy spine',
         'UN Comtrade',
         'Shanghai Shipping Exchange',
       ],

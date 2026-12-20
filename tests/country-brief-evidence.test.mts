@@ -209,7 +209,7 @@ const EXPECTED_IRAN: CountryBriefEvidenceItem[] = [
     kind: 'advisory',
     label: 'Travel advisory',
     value: 'Do Not Travel',
-    factText: 'The most severe government travel advisory World Monitor tracks for Iran is Do Not Travel, as of Sep 21, 2026.',
+    factText: 'The most severe government travel advisory Penoptes tracks for Iran is Do Not Travel, as of Sep 21, 2026.',
     asOf: new Date(NOW - HOUR).toISOString(),
   },
   {
@@ -265,9 +265,9 @@ const EXPECTED_IRAN: CountryBriefEvidenceItem[] = [
     kind: 'chokepoint',
     label: 'Chokepoint tracker',
     value: 'Strait of Hormuz',
-    factText: 'Strait of Hormuz is a shipping chokepoint World Monitor tracks for Iran.',
+    factText: 'Strait of Hormuz is a shipping chokepoint Penoptes tracks for Iran.',
     asOf: new Date(NOW).toISOString(),
-    url: 'https://www.worldmonitor.app/chokepoints/strait-of-hormuz/',
+    url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/',
   },
   {
     id: 'E10',
@@ -289,11 +289,11 @@ const EXPECTED_IRAN: CountryBriefEvidenceItem[] = [
   {
     id: 'E12',
     kind: 'forecast',
-    label: 'World Monitor forecast',
+    label: 'Penoptes forecast',
     value: '62%',
-    factText: 'A World Monitor forecast related to Iran, "Iran nuclear talks resume", gives a 62% probability by Oct 31, 2026, as of Sep 21, 2026.',
+    factText: 'A Penoptes forecast related to Iran, "Iran nuclear talks resume", gives a 62% probability by Oct 31, 2026, as of Sep 21, 2026.',
     asOf: new Date(NOW - 2 * HOUR).toISOString(),
-    url: 'https://www.worldmonitor.app/accuracy/',
+    url: 'https://app.penoptes.space/accuracy/',
   },
 ];
 

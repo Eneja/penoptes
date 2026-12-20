@@ -89,7 +89,7 @@ function installFetchMock() {
 function ctxFor(airports: string[]) {
   const query = airports.map((a) => `airports=${a}`).join('&');
   return {
-    request: new Request(`https://worldmonitor.app/api/aviation/v1/get-carrier-ops?${query}`, {
+    request: new Request(`https://penoptes.space/api/aviation/v1/get-carrier-ops?${query}`, {
       headers: { 'X-WorldMonitor-Key': 'test-key' },
     }),
     pathParams: {},

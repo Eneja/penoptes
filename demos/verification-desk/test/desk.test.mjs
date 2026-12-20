@@ -1,4 +1,4 @@
-// Run with: npm test (node --import tsx, so WorldMonitor's TypeScript modules load).
+// Run with: npm test (node --import tsx, so Penoptes's TypeScript modules load).
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -205,7 +205,7 @@ const snapshotDesk = () => ({
   anchor,
 });
 
-test('the bridge calls WorldMonitor, it does not re-implement it', () => {
+test('the bridge calls Penoptes, it does not re-implement it', () => {
   // Same composition as the dashboard's resolveCredibilityScore.
   for (const name of ['AP News', 'Daily Sabah', 'RT', 'Hacker News', 'Some Unlisted Blog']) {
     assert.equal(sourceCredibility(name, 3), computeCredibilityScore({
@@ -214,7 +214,7 @@ test('the bridge calls WorldMonitor, it does not re-implement it', () => {
   }
   // The dashboard's badge bands.
   assert.deepEqual([39, 40, 69, 70].map(credibilityBand), ['low', 'medium', 'medium', 'high']);
-  // WorldMonitor's own UI wording.
+  // Penoptes's own UI wording.
   assert.equal(WM_TEXT.singlePublisher, 'Single publisher');
   assert.equal(WM_TEXT.tier4Only, 'Low-tier sources only');
 });
@@ -244,7 +244,7 @@ test('generated anchor scripts must pass WorldMonitor\'s brief validators', () =
 });
 
 test('verdict card is WorldMonitor\'s judgments, arranged', () => {
-  assert.equal(computeVerdict({ found: false }).word, 'Not in WorldMonitor’s sources');
+  assert.equal(computeVerdict({ found: false }).word, 'Not in Penoptes’s sources');
   assert.match(computeVerdict({ found: false, sourcesUnreachable: true }).reasons[0], /could not reach/);
   const single = computeVerdict({ found: true, coverage: { state: 'single-publisher', publishers: 1 } });
   assert.equal(single.word, WM_TEXT.singlePublisher);
@@ -257,7 +257,7 @@ test('retrieval: paraphrases match, unrelated headlines do not', () => {
   assert.ok(heuristicSearchTerms('Trump strikes diesel deal with Putin').includes('Trump'));
 });
 
-// Real WorldMonitor data captured 2026-10-09 (snapshots/).
+// Real Penoptes data captured 2026-10-09 (snapshots/).
 test('real snapshot: split clusters, ungrounded figures, state media, single publishers', async () => {
   const deps = snapshotDesk();
   const diesel = await gradeToResult('Trump strikes diesel deal with Putin', deps);
@@ -280,7 +280,7 @@ test('real snapshot: split clusters, ungrounded figures, state media, single pub
   assert.equal(none.verdict.key, 'not-found');
 });
 
-test('reveal: WorldMonitor counts six iHeart station sites as one publisher', async () => {
+test('reveal: Penoptes counts six iHeart station sites as one publisher', async () => {
   const [top] = await findRevealCandidates(snapshotDesk().source);
   assert.equal(top.pattern, 'syndication');
   assert.equal(top.headlineCount, 6);
@@ -395,7 +395,7 @@ test('committed snapshots never age out; rolling archives do', async () => {
   assert.ok(clusters.length > 0, 'the offline board has data whatever the date');
 });
 
-test('a failed snapshot load is remembered for a minute, then WorldMonitor is asked again', async () => {
+test('a failed snapshot load is remembered for a minute, then Penoptes is asked again', async () => {
   const { FAILURE_TTL_MS } = await import('../lib/sources.mjs');
   let calls = 0;
   const mcp = { async callTool() { calls += 1; throw new Error('fetch failed'); } };
@@ -406,7 +406,7 @@ test('a failed snapshot load is remembered for a minute, then WorldMonitor is as
   assert.equal(calls, 1, 'the failure is cached: no second timeout on the next check');
   live.snapshots.get('markets').at -= FAILURE_TTL_MS + 1;
   await live.markets(['x']).catch(() => {});
-  assert.equal(calls, 2, 'after the failure TTL WorldMonitor is asked again');
+  assert.equal(calls, 2, 'after the failure TTL Penoptes is asked again');
   // A refresh that fails keeps the last good value instead of throwing.
   let ok = true;
   const flaky = { async callTool() { if (!ok) throw new Error('fetch failed'); return { topStories: [{ primaryTitle: 'A' }] }; } };
@@ -425,7 +425,7 @@ test('an over-budget tool result is an error, never an empty board', async () =>
     return new Response(JSON.stringify({ jsonrpc: '2.0', id: body.id, result: { content: [{ type: 'text', text: JSON.stringify(envelope) }], structuredContent: envelope } }), { headers: { 'content-type': 'application/json' } });
   };
   const mcp = new WorldMonitorMcp({ apiKey: 'k', fetchImpl });
-  await assert.rejects(() => mcp.callTool('get_news_intelligence', { limit: 0 }), /exceeds WorldMonitor's tool output budget/);
+  await assert.rejects(() => mcp.callTool('get_news_intelligence', { limit: 0 }), /exceeds Penoptes's tool output budget/);
   // The whole-snapshot tools are capped so the budget is not reached in the first place.
   const seen = [];
   const capped = { async callTool(name, args) { seen.push([name, args.limit]); return name === 'get_news_intelligence' ? { topStories: [] } : { clusters: [] }; } };
@@ -439,7 +439,7 @@ test('an over-budget tool result is an error, never an empty board', async () =>
 test('a board that is not live is narrated as a dated snapshot, never as "right now"', async () => {
   const { templateBoard } = await import('../lib/anchor.mjs');
   const b = { totals: { stories: 12, corroborated: 6, singlePublisher: 6 }, supported: [], thin: [], asOf: '2026-10-09T21:10:10.756Z' };
-  assert.match(templateBoard({ ...b, from: 'live' }), /^Good evening.*Right now WorldMonitor is tracking 12 stories/);
+  assert.match(templateBoard({ ...b, from: 'live' }), /^Good evening.*Right now Penoptes is tracking 12 stories/);
   const archived = templateBoard({ ...b, from: 'archive' });
   assert.doesNotMatch(archived, /right now|today/i);
   assert.match(archived, /last snapshot, from Saturday 10 October at 01:10/);
@@ -458,7 +458,7 @@ test('the grade stream stops at the next step once the browser is gone', async (
   await it.return();
   const after = calls.length;
   assert.equal((await it.next()).done, true);
-  assert.equal(calls.length, after, 'no further WorldMonitor calls after the stream is abandoned');
+  assert.equal(calls.length, after, 'no further Penoptes calls after the stream is abandoned');
 });
 
 test('the repo .env.local backs the demo .env, and an empty assignment never blocks it', async () => {

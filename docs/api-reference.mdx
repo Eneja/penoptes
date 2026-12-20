@@ -1,27 +1,27 @@
 ---
 title: "API Reference"
-description: "Catalog of documented World Monitor REST service groups. Every endpoint follows /api/<service>/v1/<rpc-name> and returns consistent envelopes."
+description: "Catalog of documented Penoptes REST service groups. Every endpoint follows /api/<service>/v1/<rpc-name> and returns consistent envelopes."
 ---
 
-WorldMonitor exposes its data through a family of versioned REST services. Every endpoint follows the same shape:
+Penoptes exposes its data through a family of versioned REST services. Every endpoint follows the same shape:
 
 ```
-https://api.worldmonitor.app/api/<service>/v1/<rpc-name>
+https://api.penoptes.space/api/<service>/v1/<rpc-name>
 ```
 
 `<rpc-name>` is kebab-case (e.g. `list-ucdp-events`, `get-chokepoint-status`, `get-resilience-ranking`). Query parameters use the name shown in each operation's spec. The country parameter is `country_code` on most services and `countryCode` on the Resilience and Scorecard services; every GET endpoint accepts either spelling. Auth is the same on every service — pass a user API key such as `X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567`, an operator-issued enterprise key, or use the dashboard's browser session where supported. See [Authentication](/usage-auth) for details.
 
 The grouped pages in the left sidebar render OpenAPI specs — request parameters, response schemas, and try-it-out — for the documented service groups. The bundled spec remains the complete machine-readable source.
 
-Prefer an SDK or the terminal? Install the official clients directly (`pip install worldmonitor-sdk` for Python — note that PyPI's `worldmonitor` package is unrelated; `npm install worldmonitor` for the JavaScript library; `gem install worldmonitor`; `go get github.com/koala73/worldmonitor/sdk/go`; `cargo add worldmonitor` — see [Official SDKs](/sdks)), or run the [`worldmonitor` CLI](/cli) with `npm install -g worldmonitor` or `npx worldmonitor` (`worldmonitor get /api/<service>/v1/<rpc-name>`, `worldmonitor list`).
+Prefer an SDK or the terminal? Install the official clients directly (`pip install worldmonitor-sdk` for Python — note that PyPI's `worldmonitor` package is unrelated; `npm install worldmonitor` for the JavaScript library; `gem install worldmonitor`; `go get github.com/Eneja/penoptes/sdk/go`; `cargo add worldmonitor` — see [Official SDKs](/sdks)), or run the [`worldmonitor` CLI](/cli) with `npm install -g worldmonitor` or `npx worldmonitor` (`worldmonitor get /api/<service>/v1/<rpc-name>`, `worldmonitor list`).
 
 Start with a runnable task snippet (each includes a zero-key sandbox or CC BY 4.0 open-data path): [Armed Conflicts by Country in Python](/armed-conflicts-python) · [Shipping Chokepoint Status API](/chokepoint-status-api).
 
 ## Machine-readable discovery
 
-Building an agent or codegen pipeline? Point at `https://www.worldmonitor.app/` and follow the `Link:` header — every OpenAPI spec, MCP server card, OAuth endpoint, and agent-skill bundle is discoverable from one root URL via standard `.well-known` paths. See [Agent Discovery](/agent-discovery) for the full walkthrough.
+Building an agent or codegen pipeline? Point at `https://app.penoptes.space/` and follow the `Link:` header — every OpenAPI spec, MCP server card, OAuth endpoint, and agent-skill bundle is discoverable from one root URL via standard `.well-known` paths. See [Agent Discovery](/agent-discovery) for the full walkthrough.
 
-The single bundled spec is at [`/openapi.yaml`](https://www.worldmonitor.app/openapi.yaml) — feed it to any OpenAPI generator to produce typed clients for **the generated domain services** in one pass. Platform endpoints documented in prose only (`/api/bootstrap`, `/api/health`, `/api/product-catalog`, the brief/notification/commerce routes, …) are not in the bundle. `CompanyMonitoringService` is a further exception: it is published as a contract only and is not routed yet, so generated clients for its operations will not receive a response.
+The single bundled spec is at [`/openapi.yaml`](https://app.penoptes.space/openapi.yaml) — feed it to any OpenAPI generator to produce typed clients for **the generated domain services** in one pass. Platform endpoints documented in prose only (`/api/bootstrap`, `/api/health`, `/api/product-catalog`, the brief/notification/commerce routes, …) are not in the bundle. `CompanyMonitoringService` is a further exception: it is published as a contract only and is not routed yet, so generated clients for its operations will not receive a response.
 
 For compatibility guarantees, advance-notice periods, and the response headers
 used when a version is retired, see [API versioning and deprecation](/api-versioning).
@@ -47,7 +47,7 @@ Open any group in the sidebar to browse its operations.
 Acting on many items? `POST /api/batch/v1/execute` accepts an **array of operations** and runs up to 20 documented GET endpoints concurrently in a single request, returning per-operation statuses and bodies:
 
 ```bash
-curl -X POST https://api.worldmonitor.app/api/batch/v1/execute \
+curl -X POST https://api.penoptes.space/api/batch/v1/execute \
   -H "X-WorldMonitor-Key: wm_..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -83,7 +83,7 @@ Important non-equivalences:
 | `GET /api/research/v1/list-arxiv-papers`, `GET /api/research/v1/list-trending-repos`, `GET /api/research/v1/list-hackernews-items` | REST-only. `get_research_signals` declares `list-tech-events` only. |
 | `GET /api/aviation/v1/list-airport-delays`, `GET /api/aviation/v1/get-flight-status` | REST-only. MCP aviation coverage is via `get_airspace`, flight-search tools, and cache-backed `get_aviation_status`, not these routes. |
 
-Always cross-check against [the bundled OpenAPI spec](https://www.worldmonitor.app/openapi.yaml) for REST path names, parameters, and response shapes, and against [MCP API coverage](/mcp-overview#api-coverage) for MCP exposure.
+Always cross-check against [the bundled OpenAPI spec](https://app.penoptes.space/openapi.yaml) for REST path names, parameters, and response shapes, and against [MCP API coverage](/mcp-overview#api-coverage) for MCP exposure.
 
 ## Platform endpoints
 
@@ -109,10 +109,10 @@ cloud proxy because the local sidecar does not hold Railway seeds.
 ## ACLED conflict snapshot
 
 `GET /api/conflict/v1/list-acled-events` reads the Railway snapshot only; requests
-never fetch ACLED on demand. worldmonitor.app has no ACLED credentials, so the
+never fetch ACLED on demand. penoptes.space has no ACLED credentials, so the
 producer fills the snapshot with GDELT conflict articles instead of ACLED events.
 Those articles carry no coordinates and the route omits them, so on
-worldmonitor.app this route returns no events. A self-hosted deployment with ACLED
+penoptes.space this route returns no events. A self-hosted deployment with ACLED
 credentials gets ACLED events from the last 30 days. Country and date filters
 cannot retrieve history outside the available snapshot.
 

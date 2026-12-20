@@ -307,7 +307,7 @@ instead of accumulating there.
 
 **Decision 13. The private disclosure path never depends on this channel
 admitting the report.** The advisory URL
-(`https://github.com/koala73/worldmonitor/security/advisories/new`) appears in
+(`https://github.com/Eneja/penoptes/security/advisories/new`) appears in
 four places:
 
 - The `report_issue` tool description, so an agent has it before calling.

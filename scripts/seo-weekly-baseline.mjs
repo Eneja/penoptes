@@ -65,7 +65,7 @@ export const AI_SURFACE_REASON = 'Not observed: the manual AI-answer panel was d
 /**
  * The Google AI Overview surface stays unavailable for the reviewed queries even
  * when the aio/ snapshot exists: that snapshot counts searches DataForSEO saw
- * cite worldmonitor.app, not observations of the reviewed queries, and marking
+ * cite penoptes.space, not observations of the reviewed queries, and marking
  * the surface available would add query/platform pairs nobody observed to the
  * coverage target. The reason points the reader to the count instead.
  */
@@ -73,7 +73,7 @@ export function aiOverviewSurfaceReason(aio) {
   if (!aio) return AI_SURFACE_REASON;
   const date = aio.observedAt.slice(0, 10);
   const bound = aio.availability === 'available' ? '' : ' at least';
-  return `Reviewed queries not observed. Keyword-level count in [aio/${date}.md](../aio/${date}.md): DataForSEO Labs reports${bound} ${aio.totalCitations} US Google searches whose AI Overview cites worldmonitor.app, across ${aio.uniqueUrls} URLs (a modeled SERP index, not Google's own report).`;
+  return `Reviewed queries not observed. Keyword-level count in [aio/${date}.md](../aio/${date}.md): DataForSEO Labs reports${bound} ${aio.totalCitations} US Google searches whose AI Overview cites penoptes.space, across ${aio.uniqueUrls} URLs (a modeled SERP index, not Google's own report).`;
 }
 
 export const RUN_LIMITATIONS = Object.freeze([

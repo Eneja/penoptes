@@ -320,7 +320,7 @@ export class ProPreviewSection {
         panelKey: this.props.panelKey,
       });
     } catch {
-      window.open('https://worldmonitor.app/pro', '_blank', 'noopener,noreferrer');
+      window.open('https://penoptes.space/pro', '_blank', 'noopener,noreferrer');
     }
   }
 }

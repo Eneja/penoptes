@@ -4,22 +4,22 @@ This runbook covers domain setup, canary verification, live wave operation, and 
 
 ## 1. Subdomain DNS Verification (5-Minute Setup)
 
-Marketing broadcasts default to `WorldMonitor <news@mail.worldmonitor.app>` (overridable via `BROADCAST_FROM_EMAIL`), keeping transactional email on `noreply@worldmonitor.app` isolated on its own sending reputation.
+Marketing broadcasts default to `Penoptes <news@mail.penoptes.space>` (overridable via `BROADCAST_FROM_EMAIL`), keeping transactional email on `noreply@penoptes.space` isolated on its own sending reputation.
 
-1. In Resend Dashboard -> **Domains** -> **Add Domain**, add `mail.worldmonitor.app`.
-2. In Cloudflare DNS for `worldmonitor.app`, create the records Resend provides for `mail.worldmonitor.app`:
-   - **DKIM** (`TXT` records under `resend._domainkey.mail.worldmonitor.app` or as shown by Resend)
-   - **SPF / Return-Path** (`MX` and `TXT` on `send.mail.worldmonitor.app`)
-   - **DMARC** (`TXT` on `_dmarc.mail.worldmonitor.app`, e.g. `v=DMARC1; p=quarantine; rua=mailto:dmarc@worldmonitor.app`)
+1. In Resend Dashboard -> **Domains** -> **Add Domain**, add `mail.penoptes.space`.
+2. In Cloudflare DNS for `penoptes.space`, create the records Resend provides for `mail.penoptes.space`:
+   - **DKIM** (`TXT` records under `resend._domainkey.mail.penoptes.space` or as shown by Resend)
+   - **SPF / Return-Path** (`MX` and `TXT` on `send.mail.penoptes.space`)
+   - **DMARC** (`TXT` on `_dmarc.mail.penoptes.space`, e.g. `v=DMARC1; p=quarantine; rua=mailto:dmarc@penoptes.space`)
 3. Click **Verify DNS Records** in Resend and confirm status is **Verified** (usually under 5 minutes on Cloudflare).
 4. Confirm Convex production environment variables are set:
    - `RESEND_API_KEY` (transactional/send key used by `POST /emails/batch` and Resend Logs reconciliation once Marketing Broadcasts is cancelled; legacy `RESEND_BROADCASTS_API_KEY` is not used by the batch runner)
    - `RESEND_WEBHOOK_SECRET` (matching the Resend webhook signing secret for `/resend-webhook`)
    - `EMAIL_UNSUBSCRIBE_SECRET`
    - `CONVEX_SITE_URL` (`https://...`)
-   - Optional: `BROADCAST_FROM_EMAIL` (defaults to `WorldMonitor <news@mail.worldmonitor.app>`)
+   - Optional: `BROADCAST_FROM_EMAIL` (defaults to `Penoptes <news@mail.penoptes.space>`)
 5. Confirm Resend webhook delivery to `/resend-webhook` is enabled for `email.delivered`, `email.bounced`, `email.complained`, `email.opened`, `email.clicked`, `email.delivery_delayed`, `email.suppressed`, `email.failed`, and (while legacy Resend Marketing opt-outs remain possible) `contact.updated`. Verify a signed test event lands in `broadcastEvents` before relying on the mid-wave kill gate, and confirm a new Resend opt-out records in `emailSuppressions` and is excluded from dry runs.
-   - **Open & click tracking (optional)**: Resend disables open and click tracking on new domains by default. If you want `email.opened` and `email.clicked` metrics, enable open and click tracking in Resend Dashboard -> **Domains** -> `mail.worldmonitor.app` only (leave tracking disabled on the transactional root domain).
+   - **Open & click tracking (optional)**: Resend disables open and click tracking on new domains by default. If you want `email.opened` and `email.clicked` metrics, enable open and click tracking in Resend Dashboard -> **Domains** -> `mail.penoptes.space` only (leave tracking disabled on the transactional root domain).
 6. Before the first live canary, complete a one-time import of existing Resend Marketing opt-outs into Convex `emailSuppressions` with `reason: "unsubscribe"`: export globally unsubscribed contacts from Resend Dashboard -> **Audiences / Contacts** (filtered to `unsubscribed = true`) and record each address via `npx convex run --prod emailSuppressions:suppress '{"email": "<address>", "reason": "unsubscribe", "source": "resend-marketing-optout-import"}'`. Do **not** use `scripts/import-bounced-emails.mjs` or `reason: "bounce"`, because `bounce` blocks transactional mail. After importing, verify a previously unsubscribed address is excluded by dry-run.
 
 ## 2. Dry-Run Preview (Default Mode)
@@ -31,18 +31,18 @@ npx convex run --prod broadcast/batchRunner:startBatchBroadcast '{
   "campaignId": "q2_2026_launch",
   "waveId": "q2_2026_canary",
   "source": "registrations",
-  "subject": "WorldMonitor Q2 Update",
-  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>WorldMonitor FZ LLC, Dubai - United Arab Emirates</p>",
+  "subject": "Penoptes Q2 Update",
+  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>Penoptes FZ LLC, Dubai - United Arab Emirates</p>",
   "textTemplate": "...\nUnsubscribe: {{UNSUBSCRIBE_URL}}\nWorldMonitor FZ LLC, Dubai - United Arab Emirates",
-  "physicalAddress": "WorldMonitor FZ LLC, Dubai - United Arab Emirates",
+  "physicalAddress": "Penoptes FZ LLC, Dubai - United Arab Emirates",
   "maxRecipients": 250
 }'
 ```
 
 Verify from the output:
 
-- `from` is `WorldMonitor <news@mail.worldmonitor.app>`
-- `replyTo` is `support@worldmonitor.app`
+- `from` is `Penoptes <news@mail.penoptes.space>`
+- `replyTo` is `support@penoptes.space`
 - `eligibleCount`, `skippedInvalidCount`, `skippedSuppressedCount`, `skippedDeletingCount`, and `estimatedChunks` match expectations.
 
 ## 3. Canary Verification Before Plan Downgrade
@@ -54,10 +54,10 @@ npx convex run --prod broadcast/batchRunner:startBatchBroadcast '{
   "campaignId": "q2_2026_launch",
   "waveId": "q2_2026_canary",
   "source": "registrations",
-  "subject": "WorldMonitor Q2 Update",
-  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>WorldMonitor FZ LLC, Dubai - United Arab Emirates</p>",
+  "subject": "Penoptes Q2 Update",
+  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>Penoptes FZ LLC, Dubai - United Arab Emirates</p>",
   "textTemplate": "...\nUnsubscribe: {{UNSUBSCRIBE_URL}}\nWorldMonitor FZ LLC, Dubai - United Arab Emirates",
-  "physicalAddress": "WorldMonitor FZ LLC, Dubai - United Arab Emirates",
+  "physicalAddress": "Penoptes FZ LLC, Dubai - United Arab Emirates",
   "maxRecipients": 250,
   "dryRun": false
 }'
@@ -65,11 +65,11 @@ npx convex run --prod broadcast/batchRunner:startBatchBroadcast '{
 
 Confirm all five checks on the canary before sending larger waves or cancelling Resend Marketing:
 
-1. **Sender & Auth**: Received message shows `From: news@mail.worldmonitor.app`, `Reply-To: support@worldmonitor.app`, and SPF/DKIM/DMARC `PASS`.
+1. **Sender & Auth**: Received message shows `From: news@mail.penoptes.space`, `Reply-To: support@penoptes.space`, and SPF/DKIM/DMARC `PASS`.
 2. **One-Click Unsubscribe**: Message carries `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. `GET /email/unsubscribe?t=...` renders the confirmation page without mutating `emailSuppressions`; `POST /email/unsubscribe?t=...` records a `reason: "unsubscribe"` row in `emailSuppressions`. Verify the token contains no email PII.
-3. **Webhook Telemetry**: `broadcast/metrics:getBroadcastStats` for `broadcastId: "batch_wave:q2_2026_canary"` reports `delivered`, `bounced`, and `complained` counts populated via `tags.wave_id` (namespaced under `batch_wave:` separately from legacy Resend `broadcast_id`s); if open/click tracking was enabled on `mail.worldmonitor.app`, confirm `opened` and `clicked` populate as well.
+3. **Webhook Telemetry**: `broadcast/metrics:getBroadcastStats` for `broadcastId: "batch_wave:q2_2026_canary"` reports `delivered`, `bounced`, and `complained` counts populated via `tags.wave_id` (namespaced under `batch_wave:` separately from legacy Resend `broadcast_id`s); if open/click tracking was enabled on `mail.penoptes.space`, confirm `opened` and `clicked` populate as well.
 4. **Kill Gate Health**: Canary bounce rate is `< 4%` and complaint rate is `< 0.08%`.
-5. **Transactional Headroom**: Observe zero elevated 429 failures on concurrent transactional emails (`noreply@worldmonitor.app`) during the canary wave while batch traffic is paced at `<= 3 req/s` (batch pacing caps batch request rate rather than reserving team-wide Resend API quota).
+5. **Transactional Headroom**: Observe zero elevated 429 failures on concurrent transactional emails (`noreply@penoptes.space`) during the canary wave while batch traffic is paced at `<= 3 req/s` (batch pacing caps batch request rate rather than reserving team-wide Resend API quota).
 
 ## 4. Operating, Pausing, and Resuming a Wave
 

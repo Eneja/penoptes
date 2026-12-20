@@ -15,7 +15,7 @@ import { discoverProtoServiceNames, loadUnifiedOpenApiSpec } from './_lib/openap
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const apiDir = resolve(root, 'docs/api');
 
-const EXPECTED_URL = 'https://api.worldmonitor.app';
+const EXPECTED_URL = 'https://api.penoptes.space';
 
 const serviceJsonSpecs = readdirSync(apiDir)
   .filter((f) => /Service\.openapi\.json$/.test(f))

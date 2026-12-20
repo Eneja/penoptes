@@ -619,7 +619,7 @@ describe('durable activation lifecycle (#4927 re-review P1)', () => {
         });
         return new Response(JSON.stringify(results), { status: 200 });
       };
-      const res = await seedHealthHandler(new Request('https://api.worldmonitor.app/api/seed-health', {
+      const res = await seedHealthHandler(new Request('https://api.penoptes.space/api/seed-health', {
         headers: { 'X-WorldMonitor-Key': 'test-completeness-key' },
       }));
       return (await res.json()).seeds['news:feed-health'];

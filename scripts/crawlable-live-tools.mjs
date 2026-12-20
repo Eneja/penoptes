@@ -295,7 +295,7 @@ function officialCountSentences(official, name, { through }) {
 // the year-earlier level, not a pre-crisis normal (Bab el-Mandeb's was
 // already depressed), so the top band reads "Steady", not "Normal". Answer engines
 // cite the trackers that lead with a status; the 2026-11-05 AI visibility
-// audit found 0 of 10 Hormuz answers naming World Monitor while straits.live
+// audit found 0 of 10 Hormuz answers naming Penoptes while straits.live
 // ranked #1 with the same PortWatch figure and a verdict.
 export const TRAFFIC_STATUS_BANDS = Object.freeze([
   Object.freeze({ below: 10, label: 'Severely restricted' }),
@@ -436,7 +436,7 @@ export function chokepointEvidenceNarrative({
     const officialClause = officialCountSentences(official, name, { through: false })
       ?? 'No IMF PortWatch daily transit count is published for this snapshot.';
     const caveat = trafficStatus === null
-      ? 'World Monitor cannot verify operational passage status from this snapshot.'
+      ? 'Penoptes cannot verify operational passage status from this snapshot.'
       : 'The status compares traffic with its year-earlier level; it is not an official open or closed declaration.';
     const coverage = lead === null
       ? `${snapshotLead}, source coverage for ${name} is partial.`
@@ -1787,13 +1787,13 @@ const ANSWER_DESCRIPTION_TAILS = ['', ' See warnings.', ' Plus navigation warnin
 
 function answerDescription({ traffic, name, share, day, score, band }) {
   const scores = [
-    ` World Monitor disruption score: ${score}/100 (${band}).`,
+    ` Penoptes disruption score: ${score}/100 (${band}).`,
     ` Disruption score: ${score}/100 (${band}).`,
     ` Disruption score ${score}/100 (${band}).`,
-    ` World Monitor disruption score: ${score} of 100 (${band}).`,
-    ` Its World Monitor disruption score is ${score}/100 (${band}).`,
-    ` World Monitor score: ${score}/100 (${band}).`,
-    ` World Monitor's score: ${score}/100 (${band}).`,
+    ` Penoptes disruption score: ${score} of 100 (${band}).`,
+    ` Its Penoptes disruption score is ${score}/100 (${band}).`,
+    ` Penoptes score: ${score}/100 (${band}).`,
+    ` Penoptes's score: ${score}/100 (${band}).`,
   ];
   for (const scoreClause of scores) {
     for (const days of ['seven days', '7 days']) {

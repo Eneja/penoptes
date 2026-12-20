@@ -90,7 +90,7 @@ test('persistPreclassifierSummary writes summary key and clears failure sentinel
     const result = await persistPreclassifierSummary({
       day: '2026-11-30',
       summaryPath: file,
-      runUrl: 'https://github.com/koala73/worldmonitor/actions/runs/123',
+      runUrl: 'https://github.com/Eneja/penoptes/actions/runs/123',
       redisUrl: 'https://redis.example.test',
       redisToken: 'tok',
       fetchImpl: async (_url, init) => {
@@ -122,7 +122,7 @@ test('persistPreclassifierSummary writes failure sentinel without overwriting su
     const resMissing = await persistPreclassifierSummary({
       day: '2026-11-30',
       summaryPath: join(dir, 'does-not-exist.json'),
-      runUrl: 'https://github.com/koala73/worldmonitor/actions/runs/999',
+      runUrl: 'https://github.com/Eneja/penoptes/actions/runs/999',
       redisUrl: 'https://redis.example.test',
       redisToken: 'tok',
       fetchImpl: fetchStub,
@@ -135,7 +135,7 @@ test('persistPreclassifierSummary writes failure sentinel without overwriting su
     const sentinel = JSON.parse(sent[0][0][2]);
     assert.equal(sentinel.status, 'failed');
     assert.equal(sentinel.day, '2026-11-30');
-    assert.equal(sentinel.runUrl, 'https://github.com/koala73/worldmonitor/actions/runs/999');
+    assert.equal(sentinel.runUrl, 'https://github.com/Eneja/penoptes/actions/runs/999');
 
     // Day mismatch must also write failure sentinel and never touch summaryKey
     const badFile = join(dir, 'wrong-day.json');

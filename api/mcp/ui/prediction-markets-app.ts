@@ -28,7 +28,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title">Prediction Markets</div>
-    <div class="badge">WorldMonitor Markets</div>
+    <div class="badge">Penoptes Markets</div>
   </div>
   <div class="empty" id="empty">Waiting for market odds…</div>
   <div id="card" style="display:none">

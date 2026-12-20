@@ -5,7 +5,7 @@
  * clear scene before the event and the first clear scene at or after it; Sentinel-2 is tried first
  * and Sentinel-1 radar, which sees through cloud and smoke, when the optical pair is incomplete.
  * Everything runs in the browser against the public archives, so the event's point never reaches
- * WorldMonitor.
+ * Penoptes.
  */
 import type { GeoPoint } from '../../../shared/orbital/pass-geometry.js';
 import type { ArchiveRequestOptions } from './archive-result';

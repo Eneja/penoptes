@@ -32,9 +32,9 @@ const VERIFIER = 'dBjftJeZ4CVP-mJ92ZcbaYWHQjSNNSSzSRDf8nB25o4';
 const CHALLENGE = createHash('sha256').update(VERIFIER).digest('base64url');
 
 function post(path: string, body: unknown): Request {
-  return new Request(`https://api.worldmonitor.app/api/desktop-auth/${path}`, {
+  return new Request(`https://api.penoptes.space/api/desktop-auth/${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Origin: 'https://www.worldmonitor.app' },
+    headers: { 'Content-Type': 'application/json', Origin: 'https://app.penoptes.space' },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 }
@@ -213,7 +213,7 @@ describe('POST /api/desktop-auth/authorize', () => {
 
   it('only accepts POST', async () => {
     const response = await desktopAuthAuthorizeHandler(
-      new Request('https://api.worldmonitor.app/api/desktop-auth/authorize'),
+      new Request('https://api.penoptes.space/api/desktop-auth/authorize'),
       authorizeDeps(),
     );
     assert.equal(response.status, 405);
@@ -407,7 +407,7 @@ describe('POST /api/desktop-auth/token', () => {
 
 describe('desktop-auth helpers', () => {
   it('audits the hardened client IP, never a spoofable cf-connecting-ip or x-forwarded-for', () => {
-    const request = new Request('https://api.worldmonitor.app/api/desktop-auth/token', {
+    const request = new Request('https://api.penoptes.space/api/desktop-auth/token', {
       headers: {
         'cf-connecting-ip': '203.0.113.9',
         'x-forwarded-for': '198.51.100.7',

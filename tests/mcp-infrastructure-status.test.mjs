@@ -35,7 +35,7 @@ const iodaCountries = () => [
   ...Array.from({ length: 36 }, (_, i) => iodaCountry(`${String.fromCharCode(81 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`, `Fixture ${i}`, 'normal', signal('normal', 1, 0.5), signal('normal', 1, 0.5))),
 ];
 const tool = () => TOOL_REGISTRY.find(candidate => candidate.name === 'get_infrastructure_status');
-const mcpCall = (name, args, headers = { 'X-WorldMonitor-Key': 'wm_infra_fixture' }) => handler(new Request('https://worldmonitor.app/mcp', {
+const mcpCall = (name, args, headers = { 'X-WorldMonitor-Key': 'wm_infra_fixture' }) => handler(new Request('https://penoptes.space/mcp', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', ...headers },
   body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),

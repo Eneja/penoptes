@@ -70,7 +70,7 @@ function mergeDigests(...digests: ListFeedDigestResponse[]): ListFeedDigestRespo
 
 function digestFetch(byEdition: Record<string, ListFeedDigestResponse>) {
   return vi.fn(async (input: RequestInfo | URL) => {
-    const url = new URL(String(input), 'https://www.worldmonitor.app');
+    const url = new URL(String(input), 'https://app.penoptes.space');
     if (!url.pathname.endsWith('/list-feed-digest')) throw new Error(`unexpected direct fetch ${url}`);
     const body = byEdition[url.searchParams.get('variant') ?? ''];
     if (!body) return new Response('', { status: 503 });

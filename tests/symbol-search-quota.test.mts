@@ -12,7 +12,7 @@ after(() => { globalThis.fetch = originalFetch; });
 beforeEach(() => { __resetRateLimitForTest(); });
 
 function request(query: string, ip = '192.0.2.1') {
-  return new Request(`https://worldmonitor.app/api/symbol-search?q=${query}`, {
+  return new Request(`https://penoptes.space/api/symbol-search?q=${query}`, {
     headers: { 'X-WorldMonitor-Key': 'synthetic-search-key', 'x-real-ip': ip },
   });
 }
@@ -91,7 +91,7 @@ it('limits cold queries per IP before shared admission even when anonymous sessi
   };
   const anonymousRequest = async (query: string, ip = '192.0.2.10') => {
     const { token } = await issueSessionToken();
-    return new Request(`https://worldmonitor.app/api/symbol-search?q=${query}`, {
+    return new Request(`https://penoptes.space/api/symbol-search?q=${query}`, {
       headers: { Cookie: `wm-session=${token}`, 'x-real-ip': ip },
     });
   };

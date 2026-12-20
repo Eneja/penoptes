@@ -389,13 +389,13 @@ describe('live topic sections', () => {
   it('labels built fallback pages with a published reading eyebrow and non-live subtitle', () => {
     const debt = page('national-debt-clock');
     const debtRecord = liveTopicReading(debt, debtPayload(), NOW);
-    const builtDebt = renderLiveTopicPage({ page: debt, record: debtRecord, baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-10-18', tpl: pageTpl });
+    const builtDebt = renderLiveTopicPage({ page: debt, record: debtRecord, baseUrl: 'https://app.penoptes.space', lastmod: '2026-10-18', tpl: pageTpl });
     assert.match(builtDebt, /<p class="eyebrow">Published reading · Oct 18, 2026<\/p>/);
     assert.doesNotMatch(builtDebt, /<p class="eyebrow">Live data<\/p>/);
     assert.doesNotMatch(builtDebt, /<p class="lede">[^<]*updated live/i);
 
     for (const topic of LIVE_TOPIC_PAGES) {
-      const builtEmpty = renderLiveTopicPage({ page: topic, record: null, baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-10-18', tpl: pageTpl });
+      const builtEmpty = renderLiveTopicPage({ page: topic, record: null, baseUrl: 'https://app.penoptes.space', lastmod: '2026-10-18', tpl: pageTpl });
       assert.match(builtEmpty, /<p class="eyebrow">No current reading<\/p>/, topic.slug);
       assert.doesNotMatch(builtEmpty, /<p class="eyebrow">Live data<\/p>/, topic.slug);
       assert.doesNotMatch(builtEmpty, /<p class="lede">[^<]*latest published reading/i, topic.slug);
@@ -421,7 +421,7 @@ describe('live topic sections', () => {
     assert.match(liveSection, /latest confirmed disruption ended on Oct 15, 2026/i);
     assert.match(liveSection, /No ongoing disruptions/);
 
-    const built = renderLiveTopicPage({ page: topic, record, baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-10-18', tpl: pageTpl });
+    const built = renderLiveTopicPage({ page: topic, record, baseUrl: 'https://app.penoptes.space', lastmod: '2026-10-18', tpl: pageTpl });
     assert.doesNotMatch(built, /<p class="eyebrow">Live data<\/p>/);
     assert.doesNotMatch(built, /Live reading/);
     assert.doesNotMatch(built, /right now/i);
@@ -435,7 +435,7 @@ describe('live topic sections', () => {
     assert.match(emptyLiveSection, /No ongoing disruptions/);
 
     const legacyEnded = { asOf: new Date(NOW).toISOString(), total: 1, ongoing: 0, countries: 1, oldest: new Date(NOW - 4 * DAY).toISOString(), outages: [{ country: 'Namibia', severity: 'Nationwide', cause: 'Power outage', detectedAt: new Date(NOW - 4 * DAY).toISOString(), ongoing: false, description: '', link: null }] };
-    const legacyBuilt = renderLiveTopicPage({ page: topic, record: legacyEnded, baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-10-18', tpl: pageTpl });
+    const legacyBuilt = renderLiveTopicPage({ page: topic, record: legacyEnded, baseUrl: 'https://app.penoptes.space', lastmod: '2026-10-18', tpl: pageTpl });
     assert.doesNotMatch(legacyBuilt, /<p class="eyebrow">Live data<\/p>/);
     assert.doesNotMatch(legacyBuilt, /Invalid Date|Live reading|right now/i);
 
@@ -471,7 +471,7 @@ describe('internet outages scope', () => {
     const ongoing = liveTopicReading(topic, outagesPayload(), NOW);
     const none = liveTopicReading(topic, { fetchedAt: NOW, outages: [] }, NOW);
     for (const record of [ongoing, none, null]) {
-      assert.match(topic.renderSection(record, { live: true }), /href="https:\/\/tech\.worldmonitor\.app\/dashboard">Service Status panel/);
+      assert.match(topic.renderSection(record, { live: true }), /href="https:\/\/tech\.penoptes\.space\/dashboard">Service Status panel/);
     }
   });
 });
@@ -480,9 +480,9 @@ describe('live topic public shapes', () => {
   it('opens exactly the registry routes to anonymous reads, and only as the bare public=1 shape', () => {
     assert.deepEqual([...LIVE_TOPIC_RPC_PATHS].sort(), LIVE_TOPIC_PAGES.map(liveTopicRpcPath).sort());
     for (const topic of LIVE_TOPIC_PAGES) {
-      assert.ok(isPublicSharedRpcRequest(`https://www.worldmonitor.app${topic.statusPath}`), topic.statusPath);
-      assert.ok(!isPublicSharedRpcRequest(`https://www.worldmonitor.app${liveTopicRpcPath(topic)}`));
-      assert.ok(!isPublicSharedRpcRequest(`https://www.worldmonitor.app${topic.statusPath}&country=US`));
+      assert.ok(isPublicSharedRpcRequest(`https://app.penoptes.space${topic.statusPath}`), topic.statusPath);
+      assert.ok(!isPublicSharedRpcRequest(`https://app.penoptes.space${liveTopicRpcPath(topic)}`));
+      assert.ok(!isPublicSharedRpcRequest(`https://app.penoptes.space${topic.statusPath}&country=US`));
       assert.equal(liveTopicPageForPath(topic.path), topic);
     }
   });
@@ -490,7 +490,7 @@ describe('live topic public shapes', () => {
 
 describe('live topic pages through the middleware', () => {
   const topic = page('fear-and-greed-index');
-  const pageUrl = `https://www.worldmonitor.app${topic.path}`;
+  const pageUrl = `https://app.penoptes.space${topic.path}`;
   const builtUrl = `${pageUrl}?wm-built=1`;
   const builtHtml = `<!doctype html><html><body><main><h1>${topic.h1}</h1>
 ${topic.renderSection(null, { live: false })}
@@ -524,7 +524,7 @@ ${topic.renderSection(null, { live: false })}
     assert.equal(response.headers.get('x-wm-live-page'), topic.slug);
     assert.equal(response.headers.get('cache-control'), 'public, max-age=300, must-revalidate');
     assert.equal(response.headers.get('etag'), null);
-    assert.match(html, /World Monitor Fear &amp; Greed Index reads 56\.8 out of 100/);
+    assert.match(html, /Penoptes Fear &amp; Greed Index reads 56\.8 out of 100/);
     const statusCall = calls.find((url) => url.includes(liveTopicRpcPath(topic)));
     assert.equal(new URL(statusCall!).search, '?public=1');
   });
@@ -549,7 +549,7 @@ ${topic.renderSection(null, { live: false })}
 
   it('swaps the page eyebrow and subtitle to live copy on a fresh read, and keeps published copy on fallback', async () => {
     const debt = page('national-debt-clock');
-    const debtUrl = `https://www.worldmonitor.app${debt.path}`;
+    const debtUrl = `https://app.penoptes.space${debt.path}`;
     const debtBuiltUrl = `${debtUrl}?wm-built=1`;
     const tpl = {
       escapeHtml: (value: string) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
@@ -558,7 +558,7 @@ ${topic.renderSection(null, { live: false })}
       pageDocument: ({ body }: { body: string }) => `<!doctype html><html><body><main>${body}</main></body></html>`,
     };
     const frozenRecord = liveTopicReading(debt, debtPayload(), NOW);
-    const builtPage = renderLiveTopicPage({ page: debt, record: frozenRecord, baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-10-18', tpl });
+    const builtPage = renderLiveTopicPage({ page: debt, record: frozenRecord, baseUrl: 'https://app.penoptes.space', lastmod: '2026-10-18', tpl });
 
     mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
       const url = String(input instanceof Request ? input.url : input);
@@ -587,7 +587,7 @@ ${topic.renderSection(null, { live: false })}
 
   it('serves internet-outages with ended-disruption copy when middleware fetches zero ongoing outages', async () => {
     const outages = page('internet-outages');
-    const outagesUrl = `https://www.worldmonitor.app${outages.path}`;
+    const outagesUrl = `https://app.penoptes.space${outages.path}`;
     const outagesBuiltUrl = `${outagesUrl}?wm-built=1`;
     const tpl = {
       escapeHtml: (value: string) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
@@ -595,7 +595,7 @@ ${topic.renderSection(null, { live: false })}
       breadcrumbLd: () => ({}),
       pageDocument: ({ title, body }: { title: string; body: string }) => `<!doctype html><html><head><title>${title}</title><meta name="description" content="built"><meta property="og:title" content="built"><meta property="og:description" content="built"><meta name="twitter:title" content="built"><meta name="twitter:description" content="built"></head><body><main>${body}</main></body></html>`,
     };
-    const builtPage = renderLiveTopicPage({ page: outages, record: null, baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-10-18', tpl });
+    const builtPage = renderLiveTopicPage({ page: outages, record: null, baseUrl: 'https://app.penoptes.space', lastmod: '2026-10-18', tpl });
     const endedAt = Date.now() - 2 * DAY;
     const livePayload = {
       fetchedAt: Date.now() - 10 * 60_000,
@@ -621,7 +621,7 @@ ${topic.renderSection(null, { live: false })}
 
   it('stamps live title and description on fear-and-greed and national-debt when fresh, keeping meta lengths bounded', async () => {
     const fg = page('fear-and-greed-index');
-    const fgUrl = `https://www.worldmonitor.app${fg.path}`;
+    const fgUrl = `https://app.penoptes.space${fg.path}`;
     const fgBuiltUrl = `${fgUrl}?wm-built=1`;
     const headTpl = {
       escapeHtml: (value: string) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
@@ -630,9 +630,9 @@ ${topic.renderSection(null, { live: false })}
       pageDocument: ({ title, description, body }: { title: string; description: string; body: string }) =>
         `<!doctype html><html><head><title>${headTpl.escapeHtml(title)}</title><meta name="description" content="${headTpl.escapeHtml(description)}"><meta property="og:title" content="${headTpl.escapeHtml(title)}"><meta property="og:description" content="${headTpl.escapeHtml(description)}"><meta name="twitter:title" content="${headTpl.escapeHtml(title)}"><meta name="twitter:description" content="${headTpl.escapeHtml(description)}"></head><body><main>${body}</main></body></html>`,
     };
-    const builtFg = renderLiveTopicPage({ page: fg, record: null, baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-10-18', tpl: headTpl });
+    const builtFg = renderLiveTopicPage({ page: fg, record: null, baseUrl: 'https://app.penoptes.space', lastmod: '2026-10-18', tpl: headTpl });
     assert.match(builtFg, /data-wm-content-link[^>]+data-umami-event="corpus-product-cta-click"/);
-    assert.match(builtFg, /href="https:\/\/www\.worldmonitor\.app\/pro\?[^"]*wm_content_destination=pro[^"]*#pricing"/);
+    assert.match(builtFg, /href="https:\/\/app\.penoptes\.space\/pro\?[^"]*wm_content_destination=pro[^"]*#pricing"/);
     mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
       const url = String(input instanceof Request ? input.url : input);
       if (url === fgBuiltUrl) return new Response(builtFg, { status: 200, headers: { 'content-type': 'text/html' } });
@@ -681,7 +681,7 @@ ${topic.renderSection(null, { live: false })}
       cnnLabel: '',
       vix: 0,
     }, NOW))!;
-    assert.equal(noCnnMeta.title, 'Fear & Greed Index: 56.8 (Neutral) | World Monitor');
+    assert.equal(noCnnMeta.title, 'Fear & Greed Index: 56.8 (Neutral) | Penoptes');
     assert.ok(noCnnMeta.title.length <= 60);
     assert.ok(noCnnMeta.description.length >= 120 && noCnnMeta.description.length <= 160, `no-CNN desc length ${noCnnMeta.description.length}`);
 
@@ -699,7 +699,7 @@ ${topic.renderSection(null, { live: false })}
     const debtLiveMeta = (debt as { liveMeta?: (record: unknown) => { title: string; description: string } | null }).liveMeta;
     const imfDebtMeta = debtLiveMeta?.(debt.record(debtPayload(new Date(Date.now() - 2 * 3_600_000).toISOString()), NOW));
     assert.ok(imfDebtMeta, 'nationalDebtPage exposes liveMeta');
-    assert.match(imfDebtMeta!.title, /^US National Debt Clock: \$43\.\d{2}T Today \| World Monitor$/);
+    assert.match(imfDebtMeta!.title, /^US National Debt Clock: \$43\.\d{2}T Today \| Penoptes$/);
     assert.ok(imfDebtMeta!.title.length <= 60, `debt title length ${imfDebtMeta!.title.length}`);
     assert.match(imfDebtMeta!.description, /^US government debt right now: \$43\.\d+ trillion \(128\.7% of GDP\)/);
     assert.ok(imfDebtMeta!.description.length <= 160, `debt desc length ${imfDebtMeta!.description.length}`);
@@ -711,7 +711,7 @@ ${topic.renderSection(null, { live: false })}
     assert.doesNotMatch(treasuryDebtMeta!.description, /% of GDP/);
     assert.ok(treasuryDebtMeta!.description.length <= 160, `treasury debt desc length ${treasuryDebtMeta!.description.length}`);
 
-    assert.match(html, /role="img" aria-label="Fear &amp; Greed spectrum: World Monitor 56\.8/);
+    assert.match(html, /role="img" aria-label="Fear &amp; Greed spectrum: Penoptes 56\.8/);
 
     const outagesPage = page('internet-outages');
     const outagesLiveMeta = (outagesPage as { liveMeta?: (record: unknown) => { title: string; description: string } | null }).liveMeta!;
@@ -747,7 +747,7 @@ ${topic.renderSection(null, { live: false })}
     const marketsPage = page('prediction-markets');
     const marketsLiveMeta = (marketsPage as { liveMeta?: (record: unknown) => { title: string; description: string } | null }).liveMeta!;
     const marketsMeta = marketsLiveMeta(marketsPage.record(marketsPayload(NOW - 30 * 60_000), NOW))!;
-    assert.match(marketsMeta.title, /^Prediction Markets: 2 Live Odds \| World Monitor$/);
+    assert.match(marketsMeta.title, /^Prediction Markets: 2 Live Odds \| Penoptes$/);
     assert.ok(marketsMeta.title.length <= 60);
     assert.ok(marketsMeta.description.length <= 160);
     assert.match(marketsMeta.description, /14\.5% yes/);
@@ -1012,7 +1012,7 @@ ${topic.renderSection(null, { live: false })}
       observations: [epaRow('Boston', 1 * HOUR), epaRow('Honolulu', 25 * HOUR), fukushima],
     }, NOW);
     const html = rad.renderSection(record, { live: true });
-    const answer = html.match(/World Monitor reads[^<]*/)?.[0] ?? '';
+    const answer = html.match(/Penoptes reads[^<]*/)?.[0] ?? '';
     assert.match(answer, /2 locations in the United States from EPA RadNet within the last 14 days/, answer);
     assert.doesNotMatch(answer.split('more monitored location')[0], /Japan|Safecast/, answer);
     assert.match(answer, /1 more monitored location \(Fukushima, Japan\) has no reading in the last 14 days/, answer);
@@ -1096,7 +1096,7 @@ ${topic.renderSection(null, { live: false })}
     }, NOW);
     const agedHtml = eq.renderSection(aged, { live: true });
     assert.doesNotMatch(agedHtml, /Expired Trench|M7\.4/);
-    assert.match(agedHtml, /Over the past 7 days World Monitor lists 1 \(/);
+    assert.match(agedHtml, /Over the past 7 days Penoptes lists 1 \(/);
     assert.match(agedHtml, /None of the past 7 days of events occurred within 100 km/);
   });
 });

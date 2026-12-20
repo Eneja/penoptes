@@ -51,7 +51,7 @@ describe('scripts/lib/email-unsubscribe.cjs', () => {
   });
 
   it('falls back to a visible Settings link and appends when no slot exists', () => {
-    assert.equal(SETTINGS_URL, 'https://www.worldmonitor.app/dashboard?settings=notifications');
+    assert.equal(SETTINGS_URL, 'https://app.penoptes.space/dashboard?settings=notifications');
     const out = injectUnsubscribeFooterHtml('<div>body</div>', null, 'Unsubscribe');
     assert.ok(out.startsWith('<div>body</div>'));
     assert.ok(out.includes(SETTINGS_URL));

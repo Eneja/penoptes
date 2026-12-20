@@ -25,7 +25,7 @@
     "noiseTitle": "Saznajte prvi",
     "noiseDesc": "AIS anomalija → skok Brenta → vaš Slack za manje od minute. Signal, ne naslovi.",
     "fasterTitle": "Pitajte bilo što",
-    "fasterDesc": "Razgovori sa istim Live Services što ih tvoj dashboard vidi. WM Analyst, stalno uključen.",
+    "fasterDesc": "Razgovori sa istim Live Services što ih tvoj dashboard vidi. Penoptes Analyst, stalno uključen.",
     "controlTitle": "Izgradite bilo što",
     "controlDesc": "Custom widget builder (HTML/CSS/JS + AI) i MCP za vaše vlastite AI radne tokove.",
     "deeperTitle": "Probudite se informirani",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Pitajte ga",
-    "askItDesc": "WM Analyst chat. Live Services koje možeš upitati na običnom engleskom jeziku.",
+    "askItDesc": "Penoptes Analyst chat. Live Services koje možeš upitati na običnom engleskom jeziku.",
     "subscribeIt": "Pretplatite se",
     "subscribeItDesc": "AI sažetak prema vašem rasporedu — dnevno, dvaput dnevno ili tjedno. Slack, Teams, Discord, Telegram, e-pošta, webhook.",
     "buildOnIt": "Gradite na njemu",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · E-pošta · Webhook · AES-256 šifrirano · Mirni sati"
   },
   "livePreview": {
-    "windowTitle": "worldmonitor.app — Nadzorna ploča uživo",
+    "windowTitle": "penoptes.space — Nadzorna ploča uživo",
     "openFullScreen": "Otvori preko cijelog zaslona",
     "tryLiveDashboard": "Isprobajte nadzornu ploču uživo",
-    "iframeTitle": "World Monitor — Obavještajna nadzorna ploča uživo",
+    "iframeTitle": "Penoptes — Obavještajna nadzorna ploča uživo",
     "description": "3D WebGL globus · interaktivni slojevi karte · podaci o tržištu, makroekonomiji, geopolitici, energiji i infrastrukturi u stvarnom vremenu"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Dosegnute zemlje"
   },
   "audience": {
-    "title": "Za koga je World Monitor napravljen?",
+    "title": "Za koga je Penoptes napravljen?",
     "investorsTitle": "Investitori i upravitelji portfelja",
     "investorsDesc": "Pratite globalne dionice, ciljne cijene analitičara, metrike vrednovanja i makro pokazatelje uz signale geopolitičkog rizika.",
     "tradersTitle": "Trgovci energijom i robama",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "API RAZINA",
-    "title": "Kako API-ji i agenti koriste World Monitor?",
-    "subtitle": "Za developere, analitičare i timove koji grade na World Monitor podacima. Odvojeno od Pro plana — koristite oboje ili jedno.",
+    "title": "Kako API-ji i agenti koriste Penoptes?",
+    "subtitle": "Za developere, analitičare i timove koji grade na Penoptes podacima. Odvojeno od Pro plana — koristite oboje ili jedno.",
     "restApi": "REST API preko domena servisa — službeni SDK za JavaScript, Python, Ruby, Go",
     "authenticated": "Autentificirano po ključu, ograničeno po razini",
     "structured": "Strukturirani JSON s cache zaglavljima i OpenAPI 3.1 dokumentacijom",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "ENTERPRISE RAZINA",
-    "title": "Što uključuje World Monitor Enterprise?",
+    "title": "Što uključuje Penoptes Enterprise?",
     "subtitle": "Za vlade, institucije, trgovačke deskove i organizacije kojima treba cijela platforma s maksimalnom sigurnošću, AI agentima, TV aplikacijama i dubinom podataka.",
     "security": "Sigurnost državne razine, ugovorom",
     "securityDesc": "Ugovorom: implementacija izolirana od mreže, lokalni Docker, namjenski cloud tenant, SSO/MFA, potpuni revizijski trag i put prema SOC 2 Type II.",
     "aiAgents": "AI agenti i MCP",
-    "aiAgentsDesc": "Autonomni obavještajni agenti s investitorskim personama. Povežite World Monitor kao alat s Claudeom, GPT-om ili vlastitim LLM-ovima preko MCP-a.",
+    "aiAgentsDesc": "Autonomni obavještajni agenti s investitorskim personama. Povežite Penoptes kao alat s Claudeom, GPT-om ili vlastitim LLM-ovima preko MCP-a.",
     "dataLayers": "Prošireni podatkovni slojevi",
     "dataLayersDesc": "Desetci tisuća infrastrukturnih objekata mapirani diljem svijeta. Satelitske snimke s otkrivanjem promjena i SAR, ugovorom.",
     "connectors": "Konektori podataka",
@@ -157,10 +157,10 @@
     "submitContact": "Pošalji poruku",
     "contactSending": "Slanje...",
     "contactSent": "Poruka poslana. Javit ćemo se.",
-    "contactFailed": "Slanje nije uspjelo. Pišite na enterprise@worldmonitor.app"
+    "contactFailed": "Slanje nije uspjelo. Pišite na enterprise@penoptes.space"
   },
   "pricingTable": {
-    "title": "Kako se World Monitor planovi međusobno razlikuju?",
+    "title": "Kako se Penoptes planovi međusobno razlikuju?",
     "feature": "Značajka",
     "rowPrice": "Cijena",
     "rowLicense": "Licenca",
@@ -192,8 +192,8 @@
     "noteBelow": "Temeljna platforma ostaje besplatna. Plaćeni planovi otključavaju istraživanje dionica, makro analitiku, AI sažetke i organizacijsku upotrebu."
   },
   "faq": {
-    "title": "Često postavljana pitanja o World Monitor Pro",
-    "q1": "Je li World Monitor i dalje besplatan?",
+    "title": "Često postavljana pitanja o Penoptes Pro",
+    "q1": "Je li Penoptes i dalje besplatan?",
     "a1": "Da. Osnovna platforma ostaje besplatna. Pro dodaje istraživanje kapitala, makro analitiku i AI sažetke. Pro Business dodaje komercijalnu licenciju i izvoz podataka. Enterprise dodaje timske implementacije i TV aplikacije.",
     "q2": "Zašto platiti Pro?",
     "a2": "Pro je za investitore, analitičare i profesionalce koji žele monitoring dionica, geopolitičku analizu, ekonomsku analitiku i AI dnevne sažetke — sve unutar jednog računa.",
@@ -202,17 +202,17 @@
     "q4": "Mogu li početi s Pro planom i kasnije nadograditi?",
     "a4": "Da. Pro je za osobnu upotrebu. Pro Business (49,99 €/mj) dodaje komercijalnu licenciju, izvoz podataka, 25 nadzornih ploča i 250 MCP poziva/dan. API planovi pokrivaju programatski pristup, a Enterprise pokriva prilagođene implementacije. Za prijelaz s Pro na Pro Business odaberite Pro Business dok ste prijavljeni: pretplata se prebacuje, prije potvrde vidite današnji iznos, a obračunsko razdoblje počinje ispočetka tog dana.",
     "q5": "Je li ovo samo za monitoring sukoba?",
-    "a5": "Ne. World Monitor je prvenstveno globalna obavještajna platforma koja pokriva burze, makroekonomiju, geopolitičku analizu, energiju, infrastrukturu i više. Praćenje sukoba samo je jedna od mnogih sposobnosti — nije fokus.",
+    "a5": "Ne. Penoptes je prvenstveno globalna obavještajna platforma koja pokriva burze, makroekonomiju, geopolitičku analizu, energiju, infrastrukturu i više. Praćenje sukoba samo je jedna od mnogih sposobnosti — nije fokus.",
     "q6": "Zašto temeljnu platformu zadržati besplatnom?",
     "a6": "Zato što je javni pristup važan. Plaćeni planovi financiraju dublje radne tokove za ozbiljne korisnike i organizacije.",
     "q7": "Mogu li i dalje koristiti vlastite API ključeve?",
-    "a7": "Da. Samohostana kopija ili desktop aplikacija radi sa vlastitim ključevima bez našeg plana, uključujući tvoju AI: OpenRouter, lokalnu Ollamu, ili na samohosting kopiji bilo koju OpenAI-kompatibilnu krajnju točku kao što je tvoj vlastiti OpenAI API. Na worldmonitor.app, Pro znači da se ne moraš registrirati za odvojene usluge.",
+    "a7": "Da. Samohostana kopija ili desktop aplikacija radi sa vlastitim ključevima bez našeg plana, uključujući tvoju AI: OpenRouter, lokalnu Ollamu, ili na samohosting kopiji bilo koju OpenAI-kompatibilnu krajnju točku kao što je tvoj vlastiti OpenAI API. Na penoptes.space, Pro znači da se ne moraš registrirati za odvojene usluge.",
     "q8": "Što je MCP?",
-    "a8": "MCP omogućava AI agentima — Claude, GPT, prilagođenim LLM — da koriste World Monitor kao alat, upitujući registrirane servise. Uključeno u Pro. Enterprise dodaje privatne MCP servere i prilagođene implementacije.",
+    "a8": "MCP omogućava AI agentima — Claude, GPT, prilagođenim LLM — da koriste Penoptes kao alat, upitujući registrirane servise. Uključeno u Pro. Enterprise dodaje privatne MCP servere i prilagođene implementacije.",
     "q9": "Mogu li izgraditi vlastite panele?",
     "a9": "Da. Pro uključuje Custom Widget Builder — gradite panele iz HTML-a, CSS-a i JavaScripta uz izmjene potpomognute AI-jem.",
-    "q10": "Mogu li povezati Claude ili GPT s World Monitorom?",
-    "a10": "Da. MCP je uključen u Pro — povežite World Monitor s Claudeom, GPT-om ili bilo kojim MCP-kompatibilnim LLM-om kao živim alatom.",
+    "q10": "Mogu li povezati Claude ili GPT s Penoptesom?",
+    "a10": "Da. MCP je uključen u Pro — povežite Penoptes s Claudeom, GPT-om ili bilo kojim MCP-kompatibilnim LLM-om kao živim alatom.",
     "q11": "Koliko je sažetak personaliziran?",
     "a11": "Odaberi ritam — dnevno, dva puta dnevno ili tjedno. Ponovno ocjenjujemo svaki praćeni članak prema tvojim pravilima upozorenja i watchlisti, deduplicirajmo kroz izvore i šaljemo do 30 rangiranih stavki s AI Procjenom i Signalima za praćenje napisanim u tvoj kontekst. Upozorenja u stvarnom vremenu su dostupna i za kritične događaje.",
     "q12": "Koja je stopa osvježavanja?",
@@ -220,11 +220,11 @@
     "q13": "Kamo idu moji podaci?",
     "a13": "Kanali obavijesti šifrirani su AES-256 u mirovanju. Sažeci nikada ne napuštaju naš obradni tok bez uklanjanja osjetljivih podataka.",
     "q14": "Već plaćam ChatGPT ili Claude. Što Pro dodaje?",
-    "a14": "Podatke koje tvoj model nema. Pro ti daje feedove uživo, praćenje brodova i zrakoplova, podatke o tržištima i konfliktima, korelirane i ocijenjene, plus upozorenja i pretraživanu povijest. Poveži svoj ChatGPT ili Claude preko MCP-a i radi sa tim podacima. Radije bi sve pokretao na vlastitim ključevima? Samohostaj World Monitor besplatno."
+    "a14": "Podatke koje tvoj model nema. Pro ti daje feedove uživo, praćenje brodova i zrakoplova, podatke o tržištima i konfliktima, korelirane i ocijenjene, plus upozorenja i pretraživanu povijest. Poveži svoj ChatGPT ili Claude preko MCP-a i radi sa tim podacima. Radije bi sve pokretao na vlastitim ključevima? Samohostaj Penoptes besplatno."
   },
   "finalCta": {
     "title": "Kako mogu početi s Pro ili razgovarati sa prodajom?",
-    "subtitle": "Nastavite koristiti World Monitor besplatno ili nadogradite za istraživanje dionica, makro analitiku i AI sažetke. Ako vašoj organizaciji trebaju timski pristup, TV aplikacije ili API podrška, javite nam se.",
+    "subtitle": "Nastavite koristiti Penoptes besplatno ili nadogradite za istraživanje dionica, makro analitiku i AI sažetke. Ako vašoj organizaciji trebaju timski pristup, TV aplikacije ili API podrška, javite nam se.",
     "talkToSales": "Razgovarajte s prodajom"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "Uskoro",
   "meta": {
-    "title": "World Monitor Pro | AI obavještajni podaci i MCP",
-    "description": "World Monitor Pro dodaje AI analitičara, zakazane izvještaje obavještajnih podataka, prilagođene widgete, tržišna istraživanja i MCP pristup uživo geopolitičkim i financijskim podacima.",
-    "ogTitle": "World Monitor Pro | Geopolitički AI",
-    "ogDescription": "Pitaj je, pretplati se na nju, razvija na njoj. WM Analyst chat, AI sažetak po tvojoj shemi (dnevno, dva puta dnevno ili tjedno), prilagođeni widget builder i MCP za Claude/GPT — preko Live Services unutar jednog računa."
+    "title": "Penoptes Pro | AI obavještajni podaci i MCP",
+    "description": "Penoptes Pro dodaje AI analitičara, zakazane izvještaje obavještajnih podataka, prilagođene widgete, tržišna istraživanja i MCP pristup uživo geopolitičkim i financijskim podacima.",
+    "ogTitle": "Penoptes Pro | Geopolitički AI",
+    "ogDescription": "Pitaj je, pretplati se na nju, razvija na njoj. Penoptes Analyst chat, AI sažetak po tvojoj shemi (dnevno, dva puta dnevno ili tjedno), prilagođeni widget builder i MCP za Claude/GPT — preko Live Services unutar jednog računa."
   },
   "pricing": {
     "suffixForever": "zauvijek",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/god",
     "amountCustom": "Prilagođeno",
     "opening": "Otvaranje…",
-    "headerTitle": "Koliko stoji World Monitor?",
+    "headerTitle": "Koliko stoji Penoptes?",
     "headerSubtitle": "Od monitoringa u stvarnom vremenu do pune obavještajne infrastrukture. Odaberite razinu koja odgovara vašoj misiji.",
     "billingMonthly": "Mjesečno",
     "billingAnnual": "Godišnje",
@@ -270,12 +270,12 @@
         "description": "Puna obavještajna nadzorna ploča",
         "features": [
           "Sve iz Besplatnog plana — paneli, izvori i pratene zemlje bez ograničenja",
-          "WM Analyst chat + AI analiza dionica i backtesting",
+          "Penoptes Analyst chat + AI analiza dionica i backtesting",
           "Modeliranje šoka troškova i testovi stresa u lancu opskrbe",
           "Intel memorija — povijesna pretraga, vremenske linije i slični događaji",
           "Divergencija fizičkih metala, koncentracija minerala i podaci o suverenoj dugu",
           "Zakazani AI sažetak + sustav pravila za upozorenja",
-          "Podaci World Monitora uživo unutar ChatGPT-a, Claude Desktopu i drugih AI klijenta (MCP, 50 poziva/dan)",
+          "Podaci Penoptesa uživo unutar ChatGPT-a, Claude Desktopu i drugih AI klijenta (MCP, 50 poziva/dan)",
           "Prilagođeni widgeti i 10 nadzornih ploča (nasuprot 3)",
           "Ključ za desktop aplikaciju (2 ključa)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Kontaktirajte prodaju"
       },
       "apiBusiness": {
-        "description": "Pokrenite vlastiti proizvod na podacima World Monitora",
+        "description": "Pokrenite vlastiti proizvod na podacima Penoptesa",
         "features": [
           "Sve iz API Startera",
           "R1–R3 prava redistribucije za proizvode usmjerene prema kupcima",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Pokreni sam, besplatno",
-      "body": "World Monitor je open source (AGPL-3.0). Samohostaj dashboard bez troškova i poveži svoju AI: tvoj OpenAI API, OpenRouter, lokalnu Ollamu ili bilo koju OpenAI-kompatibilnu krajnju točku. Nije potreban račun niti plan. Pro značajke iz naše cloud infrastrukture i dalje zahtijevaju Pro ključ za desktop.",
+      "body": "Penoptes je open source (AGPL-3.0). Samohostaj dashboard bez troškova i poveži svoju AI: tvoj OpenAI API, OpenRouter, lokalnu Ollamu ili bilo koju OpenAI-kompatibilnu krajnju točku. Nije potreban račun niti plan. Pro značajke iz naše cloud infrastrukture i dalje zahtijevaju Pro ključ za desktop.",
       "link": "Vodič za samohosting"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "World Monitor: Besplatna geopolitička obavještajna ploča",
-      "description": "World Monitor: geopolitička obavještajna ploča u stvarnom vremenu. Besplatna karta uživo: sukobi, pomorstvo, letovi, tržišta i kibernetika, s API-jem i MCP-om.",
-      "ogTitle": "World Monitor: Besplatna geopolitička obavještajna ploča",
-      "ogDescription": "World Monitor: geopolitička obavještajna ploča u stvarnom vremenu. Besplatna karta uživo: sukobi, pomorstvo, letovi, tržišta i kibernetika, s API-jem i MCP-om."
+      "title": "Penoptes: Besplatna geopolitička obavještajna ploča",
+      "description": "Penoptes: geopolitička obavještajna ploča u stvarnom vremenu. Besplatna karta uživo: sukobi, pomorstvo, letovi, tržišta i kibernetika, s API-jem i MCP-om.",
+      "ogTitle": "Penoptes: Besplatna geopolitička obavještajna ploča",
+      "ogDescription": "Penoptes: geopolitička obavještajna ploča u stvarnom vremenu. Besplatna karta uživo: sukobi, pomorstvo, letovi, tržišta i kibernetika, s API-jem i MCP-om."
     },
     "nav": {
       "useCases": "Primjeri upotrebe",
@@ -419,23 +419,23 @@
       "ctaFree": "Besplatno · Bez prijave · Učitava se u sekundama",
       "trustUsers": "2M+ korisnika",
       "trustOpenSource": "Otvoreni kod · AGPL-3.0",
-      "screenshotAlt": "World Monitor živa obavještajna nadzorna ploča — globalna karta sa slojevima sukoba, transporta i tržišta",
+      "screenshotAlt": "Penoptes živa obavještajna nadzorna ploča — globalna karta sa slojevima sukoba, transporta i tržišta",
       "plateNote": "Snimka nadzorne ploče — otvori kartu uživo",
       "trustBuild": "Izgradi na njoj:",
-      "positioningLink": "World Monitor nije otvoreni kod Palantira",
+      "positioningLink": "Penoptes nije otvoreni kod Palantira",
       "asOf": "Stanje od {{date}}",
-      "whatIsTitle": "Što je World Monitor?",
-      "whatIsBody": "World Monitor je besplatna ($0), open-source (AGPL-3.0) kontrolna ploča koju koristi 2M+ osoba. Streamira {{feeds}} vijesti i OSINT izvore od {{providers}} atribuiranih pružatelja na jednu živu svjetsku kartu s {{mapLayers}} vrsta slojeva karte, pokrivajući geopolitiku, tržišta, brodarstvo, zrakoplovstvo i cyber sigurnost. Usklađuje ih tako da se konvergentni eventi pojave prije naslova. Svaki podatak je dokumentiran i svaka metoda izvora je navedena.",
+      "whatIsTitle": "Što je Penoptes?",
+      "whatIsBody": "Penoptes je besplatna ($0), open-source (AGPL-3.0) kontrolna ploča koju koristi 2M+ osoba. Streamira {{feeds}} vijesti i OSINT izvore od {{providers}} atribuiranih pružatelja na jednu živu svjetsku kartu s {{mapLayers}} vrsta slojeva karte, pokrivajući geopolitiku, tržišta, brodarstvo, zrakoplovstvo i cyber sigurnost. Usklađuje ih tako da se konvergentni eventi pojave prije naslova. Svaki podatak je dokumentiran i svaka metoda izvora je navedena.",
       "whatIsBestFor": "Najbolje za analitičare, novinare, tradere i developere kojima trebaju geopolitički signali uživo.",
       "ctaPro": "Pro od {{price}}/mjesec"
     },
     "live": {
       "eyebrow": "Uživo sada",
       "title": "Koje uživo podatke prikazuje ova stranica upravo sada?",
-      "subtitle": "Četiri od stotinu-plus signala koje World Monitor prati 24/7.",
+      "subtitle": "Četiri od stotinu-plus signala koje Penoptes prati 24/7.",
       "liveBadge": "Uživo",
       "pulseBadge": "Objavljeni pregled {{date}}",
-      "refreshNote": "Omogućite JavaScript za osvježavanje — objavljeni pregled World Monitora ostaje dostupan bez njega.",
+      "refreshNote": "Omogućite JavaScript za osvježavanje — objavljeni pregled Penoptesa ostaje dostupan bez njega.",
       "cardHeadlines": "Vrhunski signali",
       "cardCii": "Indeks nestabilnosti",
       "ciiNote": "12 fuzioniranih signala po zemlji",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Mehanizam za korelaciju",
-      "title": "Kako World Monitor korelira signale?",
+      "title": "Kako Penoptes korelira signale?",
       "sub": "Stavlja {{mapLayers}} tipova slojeva mape na jednu površinu kako bi se geopolitika, brodarstvo, robe, makro, tržišta, vremenski uvjeti, infrastruktura, cyber, vijesti i rizik zemlje međusobno objasnili. Svatko može prikupiti izvore; vidjeti kako se kreću zajedno na jednoj karti čini razliku.",
       "signalStack": "Fuzioniranih signala",
       "correlation": "Korelacija",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Ispod haube",
-      "title": "Kako detaljno je World Monitor model podataka?",
-      "sub": "Svaki broj modela podataka World Monitora je uživo na dashboardu danas — nije to roadmap.",
+      "title": "Kako detaljno je Penoptes model podataka?",
+      "sub": "Svaki broj modela podataka Penoptesa je uživo na dashboardu danas — nije to roadmap.",
       "s1l": "Vrste slojeva karte",
       "s2l": "Vijesti i OSINT izvori",
       "s3l": "Pripisani davatelji",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Za graditelje i AI agente",
-      "title": "Kako mogu graditi na World Monitor iz vlastitog stacka?",
+      "title": "Kako mogu graditi na Penoptes iz vlastitog stacka?",
       "sub": "Sve na karti dostupno je i kao API. Povežite ga s Claudeom preko MCP-a s {{mcpTools}} živih alata, pozovite REST krajnje točke s bilo kojeg mjesta ili instalirajte nativni klijent za Python, Ruby, Go ili JavaScript — vaš kod istražuje s živim podacima umjesto sjećanja iz podataka za treniranje. Besplatni račun dobiva do 5 MCP poziva iz predmemorije dnevno. Pro podiže ograničenje i otključava alate s podacima uživo, od ${{proMonthlyPrice}}/mj.",
       "b1": "{{mcpTools}} MCP alata — ocjene rizika, uska grla, konflikti, tržišta, izvještaji",
       "b2": "Dokumentirani REST API — jedna OpenAPI 3.1 specifikacija, jedan ključ",
@@ -600,44 +600,44 @@
       "freeF3": "Uska grla, kabeli, analiza kaskade",
       "freeF4": "Pipelina s kritičnim upozorenjem i liste praćenja",
       "proTitle": "Plan Pro",
-      "proDesc": "Djelujte na temelju signala uživo s World Monitor Pro:",
-      "proF1": "WM Analyst — razgovor preko Live Services, s citatima",
+      "proDesc": "Djelujte na temelju signala uživo s Penoptes Pro:",
+      "proF1": "Penoptes Analyst — razgovor preko Live Services, s citatima",
       "proF2": "Scenario engine & Route Explorer — simuliraj prekide prije nego što se dogode",
       "proF3": "Osobni AI sažetak — dnevno, dva puta dnevno ili tjedno, na Slack, Telegram ili email",
       "proF4": "MCP pristup za Claude, ChatGPT i AI klijente (50 live poziva/dan) + 2 desktop ključa",
       "proF5": "Prilagođeni builder widgeta za vlastite panele",
       "cta": "Pogledaj planove i cijene",
       "note": "Od $39,99/mj · 3 mjeseca besplatno pri godišnjoj naplati",
-      "disclaimer": "World Monitor služi isključivo u informativne svrhe i ne predstavlja financijske, investicijske ni pravne savjete, kao ni savjete o sigurnosti. Provjerite ono što vidite i posavjetujte se s kvalificiranim stručnjakom prije donošenja odluka pri kojima bi pogreška mogla prouzročiti gubitak ili štetu."
+      "disclaimer": "Penoptes služi isključivo u informativne svrhe i ne predstavlja financijske, investicijske ni pravne savjete, kao ni savjete o sigurnosti. Provjerite ono što vidite i posavjetujte se s kvalificiranim stručnjakom prije donošenja odluka pri kojima bi pogreška mogla prouzročiti gubitak ili štetu."
     },
     "faq": {
       "eyebrow": "Bez skrivenih troškova",
-      "title": "Koja su česta pitanja o World Monitor?",
-      "q1": "Je li World Monitor stvarno besplatan?",
-      "a1": "Da. Aktivna karta košta $0 bez registracije i bez vremenskog ograničenja: {{mapLayers}} tipova kartografskih slojeva, svi osim Resilience sloja, plus kurirane feed-ove, kratke preglede po zemljama, breaking upozorenja i površine za praćenje. Pro plaća feed-ove: dodaje WM Analyst, scenarijski engine, Route Explorer, zakazane digeste, MCP pristup s višim ograničenjima za AI klijente (besplatni račun dobiva do 5 poziva iz predmemorije dnevno) i Resilience kartografski sloj. Bez oglasa, a bez računa znači da nema korisničkih podataka za prodaju.",
+      "title": "Koja su česta pitanja o Penoptes?",
+      "q1": "Je li Penoptes stvarno besplatan?",
+      "a1": "Da. Aktivna karta košta $0 bez registracije i bez vremenskog ograničenja: {{mapLayers}} tipova kartografskih slojeva, svi osim Resilience sloja, plus kurirane feed-ove, kratke preglede po zemljama, breaking upozorenja i površine za praćenje. Pro plaća feed-ove: dodaje Penoptes Analyst, scenarijski engine, Route Explorer, zakazane digeste, MCP pristup s višim ograničenjima za AI klijente (besplatni račun dobiva do 5 poziva iz predmemorije dnevno) i Resilience kartografski sloj. Bez oglasa, a bez računa znači da nema korisničkih podataka za prodaju.",
       "q2": "Što je globalni intelligence dashboard?",
-      "a2": "Jedan živu prikaz koji spaja signale koje većina alata čuva odvojeno: događaje sukoba, praćenje brodova i zrakoplova, trgovačke uske grlo, satelite, podmorske kabele, cjevovode, tržišta i cyber prijetnje — na jednoj karta u stvarnom vremenu, s AI ocjenom i sažecima na vrhu. World Monitor je besplatan.",
+      "a2": "Jedan živu prikaz koji spaja signale koje većina alata čuva odvojeno: događaje sukoba, praćenje brodova i zrakoplova, trgovačke uske grlo, satelite, podmorske kabele, cjevovode, tržišta i cyber prijetnje — na jednoj karta u stvarnom vremenu, s AI ocjenom i sažecima na vrhu. Penoptes je besplatan.",
       "q3": "Gdje dolaze podaci?",
       "a3": "Od {{providers}} atribuiranih davatelja. Imenovani uključuju GDELT i UCDP za konflikte, AISStream za brodove u realnom vremenu, OpenSky za zrakoplove, NASA FIRMS za požare, USGS za potrese, IMF, BIS, FRED i Finnhub za tržišta i makro — plus kurirane vijesti feedove. Svaka ploča navodi svoje izvore i vremenske oznake u redu.",
       "q4": "Mogu li pratiti uska grla poput Hormuza ili Bab el-Mandeba u stvarnom vremenu?",
       "a4": "Da. {{chokepoints}} uskih grla, i tjesnaci i kanali, od Hormoza i Bab el-Mandeba do Sueske, prate se s izvještajima o broju brodova u realnom vremenu putem AIS-a, promjenom tranzita tjedan za tjedan i ocjenom poremećaja — a anomalije u gustoći se označavaju prema tekućoj liniji svakog uskog grla.",
       "q5": "Kako se ovo razlikuje od konfliktne karte kao što je Liveuamap?",
-      "a5": "Konflikt je jedan sloj karte. World Monitor fuzionira konflikte s pomorskim transportom, vojnim letovima, infrastrukturom, tržištima i cyberom — zatim AI ocjenjuje konvergenciju: indekse nestabilnosti, eskalaciju vrućih točaka, potvrđene hitne obavijesti i dnevne izvještaje. Usporedite World Monitor s Liveuamap-om i drugim konfliktnim kartama: worldmonitor.app/compare/liveuamap-alternatives. Za šire mogućnosti nadzora, pogledajte worldmonitor.app/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Konflikt je jedan sloj karte. Penoptes fuzionira konflikte s pomorskim transportom, vojnim letovima, infrastrukturom, tržištima i cyberom — zatim AI ocjenjuje konvergenciju: indekse nestabilnosti, eskalaciju vrućih točaka, potvrđene hitne obavijesti i dnevne izvještaje. Usporedite Penoptes s Liveuamap-om i drugim konfliktnim kartama: penoptes.space/compare/liveuamap-alternatives. Za šire mogućnosti nadzora, pogledajte penoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "Zašto bih trebao vjerovati upozoru?",
       "a6": "Jer banner mora proći fiksne provjere. Aktivira se za vijesti klasificirane kao kritična ili visoka prijetnja i za službene sirene civilne zaštite. Novinsko upozorenje mora biti mlađe od 15 minuta, ista se vijest zadržava 30 minuta, a nakon svakog upozorenja slijedi razdoblje mirovanja od 60 sekundi, osim ako je novo upozorenje ozbiljnije. Podudaranja samo po ključnim riječima iz izvora nižeg ranga također trebaju potvrdu AI-ja. Sirene preskaču provjere starosti i razdoblja mirovanja jer su vremenski kritične.",
       "q7": "Mogu li AI agenti kao Claude ili GPT koristiti?",
-      "a7": "Da. MCP server World Monitora izlaže {{mcpTools}} živih alata, pa Claude, GPT ili bilo koji MCP-kompatibilan agent može upitati ocjene rizika, status uskog grla, konflikte, tržišta i izvještaje — sa JMESPath projekcijom kako bi agenti dohvatili točno ono što trebaju.",
+      "a7": "Da. MCP server Penoptesa izlaže {{mcpTools}} živih alata, pa Claude, GPT ili bilo koji MCP-kompatibilan agent može upitati ocjene rizika, status uskog grla, konflikte, tržišta i izvještaje — sa JMESPath projekcijom kako bi agenti dohvatili točno ono što trebaju.",
       "q8": "Trebam li račun?",
       "a8": "Ne. Dashboard radi odmah bez prijave. Račun je bitan samo kada nadogradiš na Pro ili želiš sinkronizirati postavke na više uređaja.",
       "q9": "Je li to open source?",
       "a9": "Da — otvoreni kod pod AGPL-3.0 na GitHubu: čitajte kod, hostajte ga sami ili ga proširite. Pro i Pro Business uključuju desktop ključeve, tako da vaša vlastita desktop verzija može učitati Pro cloud podatke; Docker kopije se izvršavaju s vlastitim podacima. Dostupne su i native desktop aplikacije za Windows, macOS i Linux, plus Android TV aplikacija za prikaz na zidovima uz Enterprise ugovor.",
-      "q10": "Zašto World Monitor nije Palantir?",
-      "a10": "Palantir čini podatke institucije operativnima unutar te institucije. World Monitor počinje s druge strane: skuplja, normalizira, korelira i prati javne podatke svijeta, a zatim objavljuje taj sloj obavještajnih podataka kroz besplatnu nadzornu ploču i kod otvorenog koda. Drugi zadatak, drugi proizvod.",
-      "q11": "Koju licencu World Monitora trebam?",
-      "a11": "Odaberite prema tome tko će koristiti rezultat. Osobna licenca Pro namijenjena je jednoj osobi koja koristi World Monitor za vlastito istraživanje i odluke. Pro Business dopušta jednom licenciranom korisniku da ga koristi za rad tvrtke ili klijenta, interne alate i izvještaje. API Starter pokriva uporabu API-ja unutar jedne organizacije, bez redistribucije klijentima. API Business toj organizaciji dopušta da ugradi podatke World Monitora u proizvode i usluge za svoje klijente. Enterprise pokriva prilagođena mjesta, White-label i implementacije. Ove pretplatničke licence odvojene su od licenci izvornog koda AGPL/MIT. Potpuni uvjeti: worldmonitor.app/docs/terms.",
+      "q10": "Zašto Penoptes nije Palantir?",
+      "a10": "Palantir čini podatke institucije operativnima unutar te institucije. Penoptes počinje s druge strane: skuplja, normalizira, korelira i prati javne podatke svijeta, a zatim objavljuje taj sloj obavještajnih podataka kroz besplatnu nadzornu ploču i kod otvorenog koda. Drugi zadatak, drugi proizvod.",
+      "q11": "Koju licencu Penoptesa trebam?",
+      "a11": "Odaberite prema tome tko će koristiti rezultat. Osobna licenca Pro namijenjena je jednoj osobi koja koristi Penoptes za vlastito istraživanje i odluke. Pro Business dopušta jednom licenciranom korisniku da ga koristi za rad tvrtke ili klijenta, interne alate i izvještaje. API Starter pokriva uporabu API-ja unutar jedne organizacije, bez redistribucije klijentima. API Business toj organizaciji dopušta da ugradi podatke Penoptesa u proizvode i usluge za svoje klijente. Enterprise pokriva prilagođena mjesta, White-label i implementacije. Ove pretplatničke licence odvojene su od licenci izvornog koda AGPL/MIT. Potpuni uvjeti: penoptes.space/docs/terms.",
       "sub": "{{answers}} izravnih odgovora o cijeni, podacima, upozorenjima i AI pristupu. Kraće rečeno: dashboard košta $0, ne trebate račun, a kod je otvorenog koda pod licencom AGPL-3.0.",
       "q12": "Koji je najbolji softver za praćenje globalnih kriza i poremećaja u vijestima?",
-      "a12": "World Monitor je besplatna opcija otvorenog koda: prenosi {{feeds}} izvora vijesti i OSINT-a od {{providers}} navedenih pružatelja na jednu živu kartu svijeta s {{mapLayers}} vrsta slojeva karte, pokrivajući geopolitiku, tržišta, pomorski promet, zrakoplovstvo i kibernetičku sigurnost. Povezuje ih tako da se poremećaji koji se podudaraju pokažu prije nego što dospiju u naslove. Za usporedbu s drugim alatima pogledajte worldmonitor.app/compare/best-geopolitical-risk-dashboards."
+      "a12": "Penoptes je besplatna opcija otvorenog koda: prenosi {{feeds}} izvora vijesti i OSINT-a od {{providers}} navedenih pružatelja na jednu živu kartu svijeta s {{mapLayers}} vrsta slojeva karte, pokrivajući geopolitiku, tržišta, pomorski promet, zrakoplovstvo i kibernetičku sigurnost. Povezuje ih tako da se poremećaji koji se podudaraju pokažu prije nego što dospiju u naslove. Za usporedbu s drugim alatima pogledajte penoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Karta svijeta ne čeka na vas.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Njihovim riječima",
-      "title": "Što ljudi kažu o World Monitoru",
-      "sub": "{{users}} ljudi u {{countries}} zemalja koristilo je World Monitor. The Atlantic pisao je o njemu 14. ožujka 2026., a El País dva dana poslije. O njemu su izvještavali i WIRED, The Economic Times, Arabian Business i L'Orient Today. Evo što su rekli mediji i neki korisnici.",
+      "title": "Što ljudi kažu o Penoptesu",
+      "sub": "{{users}} ljudi u {{countries}} zemalja koristilo je Penoptes. The Atlantic pisao je o njemu 14. ožujka 2026., a El País dva dana poslije. O njemu su izvještavali i WIRED, The Economic Times, Arabian Business i L'Orient Today. Evo što su rekli mediji i neki korisnici.",
       "translatedJa": "Prevedeno s japanskog",
       "prev": "Prethodni citati",
       "next": "Još citata"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Dnevnik dostave",
-    "title": "Što je novo u World Monitoru",
+    "title": "Što je novo u Penoptesu",
     "subtitle": "Nove funkcije iz posljednjih 30 dana — ispravke i tehnički rad nisu uključeni.",
     "proTag": "Pro",
-    "m1": "Aplikacija za ChatGPT — World Monitor u ChatGPT-u s prikazima vijesti i zemalja preko cijelog zaslona, uz prikaze u bočnom panelu za Claude i dodatak Antigravity",
+    "m1": "Aplikacija za ChatGPT — Penoptes u ChatGPT-u s prikazima vijesti i zemalja preko cijelog zaslona, uz prikaze u bočnom panelu za Claude i dodatak Antigravity",
     "m2": "Orbital Watch — preleti satelita za snimanje iznad bilo koje točke, s arhivskim snimkama, usporedbom prije i poslije te putanjama preleta na karti",
     "m3": "AIS nadzor Hormuškog tjesnaca i Bab el-Mandeba uživo — prolazi tankera, obilazni tokovi preko Fudžaire i sloj na karti za pretovar s broda na brod u Omanskom zaljevu",
     "m4": "Plutajući AI analitičar — uvijek uz kartu, otvara panele, prebacuje slojeve i zumira zemlje s ugrađenom opcijom Poništi, uz besplatni pregled",

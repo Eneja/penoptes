@@ -32,12 +32,12 @@ describe('rootless Mintlify route canonicalization', () => {
       redirects: [{ source: '/old-future-page', destination: '/future-page' }],
     });
 
-    assert.equal(routes.get('/future-page'), 'https://www.worldmonitor.app/docs/future-page');
+    assert.equal(routes.get('/future-page'), 'https://app.penoptes.space/docs/future-page');
     assert.equal(
       routes.get('/future-section/future-page'),
-      'https://www.worldmonitor.app/docs/future-section/future-page'
+      'https://app.penoptes.space/docs/future-section/future-page'
     );
-    assert.equal(routes.get('/old-future-page'), 'https://www.worldmonitor.app/docs/future-page');
+    assert.equal(routes.get('/old-future-page'), 'https://app.penoptes.space/docs/future-page');
   });
 
   it('covers every published string page in docs.json without a hand-maintained allowlist', () => {
@@ -90,11 +90,11 @@ describe('rootless Mintlify route canonicalization', () => {
 
   it('redirects registered root and nested docs routes on every host', () => {
     for (const [host, path, expected] of [
-      ['www.worldmonitor.app', '/api-brief', 'https://www.worldmonitor.app/docs/api-brief'],
-      ['happy.worldmonitor.app', '/mcp-tools-reference/', 'https://www.worldmonitor.app/docs/mcp-tools-reference'],
-      ['api.worldmonitor.app', '/architecture', 'https://www.worldmonitor.app/docs/architecture'],
-      ['finance.worldmonitor.app', '/methodology/chokepoints', 'https://www.worldmonitor.app/docs/methodology/chokepoints'],
-      ['commodity.worldmonitor.app', '/panels/forecast', 'https://www.worldmonitor.app/docs/panels/forecast'],
+      ['app.penoptes.space', '/api-brief', 'https://app.penoptes.space/docs/api-brief'],
+      ['happy.penoptes.space', '/mcp-tools-reference/', 'https://app.penoptes.space/docs/mcp-tools-reference'],
+      ['api.penoptes.space', '/architecture', 'https://app.penoptes.space/docs/architecture'],
+      ['finance.penoptes.space', '/methodology/chokepoints', 'https://app.penoptes.space/docs/methodology/chokepoints'],
+      ['commodity.penoptes.space', '/panels/forecast', 'https://app.penoptes.space/docs/panels/forecast'],
     ] as const) {
       const response = middleware(new Request(`https://${host}${path}?source=gsc`, {
         headers: { host, 'user-agent': 'Googlebot' },
@@ -108,25 +108,25 @@ describe('rootless Mintlify route canonicalization', () => {
   it('does not intercept product routes or non-read methods', () => {
     for (const path of ['/pricing', '/changelog', '/sandbox', '/sandbox/', '/sandbox/index.json']) {
       assert.equal(
-        middleware(new Request(`https://www.worldmonitor.app${path}`, {
-          headers: { host: 'www.worldmonitor.app', 'user-agent': 'Googlebot' },
+        middleware(new Request(`https://app.penoptes.space${path}`, {
+          headers: { host: 'app.penoptes.space', 'user-agent': 'Googlebot' },
         })),
         undefined,
         `${path} must keep the product sandbox/Vercel contract`
       );
     }
     assert.equal(
-      middleware(new Request('https://www.worldmonitor.app/api-brief', {
+      middleware(new Request('https://app.penoptes.space/api-brief', {
         method: 'POST',
-        headers: { host: 'www.worldmonitor.app', 'user-agent': 'Mozilla/5.0' },
+        headers: { host: 'app.penoptes.space', 'user-agent': 'Mozilla/5.0' },
       })),
       undefined
     );
   });
 
   it('lets the agent-friendly 404 handle unknown extensionless routes', () => {
-    const response = middleware(new Request('https://www.worldmonitor.app/country-intel', {
-      headers: { host: 'www.worldmonitor.app', 'user-agent': 'Googlebot' },
+    const response = middleware(new Request('https://app.penoptes.space/country-intel', {
+      headers: { host: 'app.penoptes.space', 'user-agent': 'Googlebot' },
     }));
     assert.ok(response instanceof Response, '/country-intel is not a product route and must 404');
     assert.equal(response.status, 404);

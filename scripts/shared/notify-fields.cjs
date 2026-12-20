@@ -18,7 +18,7 @@
 const NOTIFY_TITLE_MAX_LENGTH = 200;
 const NOTIFY_SOURCE_MAX_LENGTH = 120;
 const NOTIFY_DESCRIPTION_MAX_LENGTH = 400;
-const NOTIFY_DASHBOARD_URL = 'https://worldmonitor.app/';
+const NOTIFY_DASHBOARD_URL = 'https://penoptes.space/';
 const NOTIFY_COMMUNITY_TITLE_PREFIX = 'Community alert: ';
 
 const FIRST_PARTY_SOURCE_MARKERS = ['worldmonitor', 'wmsecurity'];
@@ -146,7 +146,7 @@ function classifyNotificationLink(value) {
 
 function isFirstPartyNotificationHost(host) {
   const normalized = host.toLowerCase();
-  return normalized === 'worldmonitor.app' || normalized.endsWith('.worldmonitor.app');
+  return normalized === 'penoptes.space' || normalized.endsWith('.penoptes.space');
 }
 
 function sanitizeUserNotificationLinkUrl(value) {
@@ -166,7 +166,7 @@ function sanitizeNotificationLinkUrl(value) {
 }
 
 // Referrer tag for an outbound article link in an alert, so a publisher can
-// attribute the visit to WorldMonitor: utm_source=worldmonitor,
+// attribute the visit to Penoptes: utm_source=worldmonitor,
 // utm_medium=alert, utm_campaign=<channel>. Same rule as the brief's
 // buildTrackedSourceUrl (server/_shared/brief-render.js): a parameter the link
 // already carries is kept as the publisher set it.

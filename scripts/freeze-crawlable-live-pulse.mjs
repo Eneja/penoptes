@@ -9,7 +9,7 @@
 // docs/snapshots/crawlable-live-pulse-<YYYY-MM-DD>.json.
 //
 // Usage:
-//   API_BASE=https://www.worldmonitor.app node scripts/freeze-crawlable-live-pulse.mjs
+//   API_BASE=https://app.penoptes.space node scripts/freeze-crawlable-live-pulse.mjs
 //   WORLDMONITOR_API_KEY=<tier-1+ key> API_BASE=... node scripts/freeze-crawlable-live-pulse.mjs
 //
 // Uses the anonymous wm-session mint path (same contract as live-tools.js),
@@ -80,7 +80,7 @@ function serviceApiKey() {
   return process.env.WM_API_KEY || process.env.WORLDMONITOR_API_KEY || '';
 }
 
-const API_BASE = (process.env.API_BASE || 'https://www.worldmonitor.app').replace(/\/$/, '');
+const API_BASE = (process.env.API_BASE || 'https://app.penoptes.space').replace(/\/$/, '');
 const USER_AGENT = process.env.USER_AGENT
   || 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 // `Number(env || fallback)` only substitutes the fallback for unset/empty. A typo
@@ -513,7 +513,7 @@ function briefRecord(payload, digestUrls) {
   };
 }
 
-// World Monitor data points an evidence-grounded brief cites. Claims were
+// Penoptes data points an evidence-grounded brief cites. Claims were
 // validated against factText server-side; the corpus re-checks against the
 // same text, so it is frozen verbatim. A non-https link is dropped, not the
 // item: the value stands without it.
@@ -1634,7 +1634,7 @@ export async function freezeCrawlableLivePulse({
       briefCountryCount: Object.values(countries)
         .filter((row) => row.developments?.brief != null).length,
       // Evidence-grounded briefs (the server returned an evidence array), the
-      // ones among them citing at least one World Monitor data point, and the
+      // ones among them citing at least one Penoptes data point, and the
       // ones a page shows beyond Situation (which "Recent developments" covers).
       briefEvidenceFormatCount: evidenceFormatBriefs(countries).length,
       briefEvidenceCitedCount: evidenceFormatBriefs(countries)
@@ -1783,7 +1783,7 @@ export async function freezeCrawlableLivePulse({
       formatCount: snapshot.coverage.briefEvidenceFormatCount,
       citedCount: snapshot.coverage.briefEvidenceCitedCount,
     });
-    const evidenceMessage = `${snapshot.coverage.briefEvidenceFormatCount} evidence-grounded briefs cited no World Monitor data point`;
+    const evidenceMessage = `${snapshot.coverage.briefEvidenceFormatCount} evidence-grounded briefs cited no Penoptes data point`;
     if (evidenceVerdict === 'fail') {
       throw new Error(`Pulse freeze: ${evidenceMessage}; the evidence pack is unavailable`);
     }

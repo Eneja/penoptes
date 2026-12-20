@@ -13,7 +13,7 @@ import { __resetKeyPrefixCacheForTests } from '../server/_shared/redis.ts';
 
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
-const BASE = 'https://api.worldmonitor.app';
+const BASE = 'https://api.penoptes.space';
 const REDIS = 'https://webcam-redis.invalid';
 const ctx = { kind: 'env_key', apiKey: 'synthetic-key' };
 const bounds = { bound_w: 4, bound_s: 51, bound_e: 5, bound_n: 52, zoom: 9 };
@@ -271,7 +271,7 @@ for (const tool of [find, media]) {
     failRoute = 503;
     failRouteHeaders = { 'X-Billing-Verification': 'entitlement_verification_unavailable', 'Retry-After': '17' };
     const response = await dispatchToolsCall(
-      new Request('https://worldmonitor.app/mcp', { method: 'POST' }), ctx,
+      new Request('https://penoptes.space/mcp', { method: 'POST' }), ctx,
       { redisPipeline: async () => [{ result: 1 }, { result: 1 }] },
       { id: 1, params: { name: tool.name, arguments: tool === find ? bounds : { webcam_id: '123' } } }, {},
     );
@@ -300,7 +300,7 @@ it('rejects missing, non-finite, oversized and invalid input before any network 
 
 it('applies normal JMESPath through dispatch and retains Windy courtesy and image linking', async () => {
   const response = await dispatchToolsCall(
-    new Request('https://worldmonitor.app/mcp', { method: 'POST' }), ctx,
+    new Request('https://penoptes.space/mcp', { method: 'POST' }), ctx,
     { redisPipeline: async () => [{ result: 1 }, { result: 1 }] },
     { id: 1, params: { name: 'get_webcam_media', arguments: { webcam_id: '123', jmespath: '{image: thumbnailUrl, captured: lastUpdated}' } } }, {},
   );

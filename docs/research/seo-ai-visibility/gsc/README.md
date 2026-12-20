@@ -100,7 +100,7 @@ by-property number directly, and the window `totals` are labelled
 compare the site with the chart, never one with the other.
 
 **Brand and non-brand are split with one pattern.** `BRAND_QUERY_PATTERN` in
-the collector names World Monitor and its misspellings, including the
+the collector names Penoptes and its misspellings, including the
 `worldmoniter` family Bing reports. Google applies
 it as a query filter; the snapshot applies the same source to its own top
 queries. A query filter drops anonymized queries, so the site table reports
@@ -207,10 +207,10 @@ the whole window, not one URL, and it holds no inspection result for an
 undeclared URL. The 2026-09-25 snapshot recorded `/zh/map-engine` with 9,486
 impressions at position 1.18. A separate check on 2026-09-29 ran URL
 Inspection and Search Analytics filtered to that page, by query and by week
-([results on #8700](https://github.com/koala73/worldmonitor/issues/8700#issuecomment-5886812477)).
+([results on #8700](https://github.com/Eneja/penoptes/issues/8700#issuecomment-5886812477)).
 It found the following:
 
-- Every impression came from a brand query such as "world monitor", at
+- Every impression came from a brand query such as "penoptes", at
   position 1.0 to 1.2. That is the same slot as the homepage and its other
   sitelinks.
 - Google's canonical for the URL is its 308 destination,

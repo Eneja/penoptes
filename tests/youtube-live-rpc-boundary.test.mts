@@ -53,7 +53,7 @@ afterEach(() => {
   __resetRateLimitForTest();
 });
 function request(params: Record<string, string> = {}) {
-  return new Request(`https://api.worldmonitor.app${PATH}?${new URLSearchParams(params)}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.1' } });
+  return new Request(`https://api.penoptes.space${PATH}?${new URLSearchParams(params)}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.1' } });
 }
 function ctx() { return { request: request(), pathParams: {}, headers: {} }; }
 const providers = () => calls.filter(url => url.hostname !== 'redis.example');

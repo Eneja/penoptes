@@ -306,7 +306,7 @@ function installHealthPipelineMock(recordCount, {
 
 async function readProductionHealth(recordCount) {
   const mock = installHealthPipelineMock(recordCount);
-  const response = await handleHealth(new Request('https://api.worldmonitor.app/api/health', {
+  const response = await handleHealth(new Request('https://api.penoptes.space/api/health', {
     headers: { 'x-worldmonitor-key': 'fred-health-test-key' },
   }), undefined, { now: DEPLOYED_AT });
   return { body: await response.json(), getSweepCommands: mock.getSweepCommands };
@@ -368,7 +368,7 @@ test('compact handler contains one metadata-backed warning and dedupes its incid
     const ctx = { waitUntil: (promise) => pending.push(Promise.resolve(promise)) };
     const read = async () => {
       const response = await handler(
-        new Request('https://api.worldmonitor.app/api/health?compact=1'),
+        new Request('https://api.penoptes.space/api/health?compact=1'),
         ctx,
       );
       const body = await response.json();
@@ -412,7 +412,7 @@ test('handler contains multiple served warnings up to the 3% fleet boundary', as
   Date.now = () => DEPLOYED_AT;
   const pending = [];
   const read = async () => {
-    const response = await handler(new Request('https://api.worldmonitor.app/api/health?compact=1'),
+    const response = await handler(new Request('https://api.penoptes.space/api/health?compact=1'),
       { waitUntil: (promise) => pending.push(Promise.resolve(promise)) });
     const body = await response.json();
     await Promise.all(pending.splice(0));
@@ -546,7 +546,7 @@ test('seed-health reports partial at 18 FRED records and OK at all 24 records', 
         });
       };
 
-      const response = await handleSeedHealth(new Request('https://api.worldmonitor.app/api/seed-health', {
+      const response = await handleSeedHealth(new Request('https://api.penoptes.space/api/seed-health', {
         headers: { 'x-worldmonitor-key': 'fred-health-test-key' },
       }), { now: DEPLOYED_AT });
       const body = await response.json();

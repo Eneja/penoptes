@@ -560,7 +560,7 @@ function setFooterStatus(container: HTMLElement, text: string, tone: 'muted' | '
 }
 
 function renderPreviewState(container: HTMLElement, phase: PreviewPhase, detail = ''): void {
-  // Web search, page reads and the source check are not WorldMonitor data.
+  // Web search, page reads and the source check are not Penoptes data.
   const webStep = phase === 'fetching' && /^(search|read|verify):/.test(detail);
   const heading = webStep ? t('widgets.phaseFetching') : getPreviewHeading(phase);
   const copy = detail || getPreviewCopy(phase);

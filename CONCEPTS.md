@@ -439,7 +439,7 @@ The indexed country pages that carry no dated development in a given weekly capt
 
 ### Comparison Page
 
-A generated, crawlable page that sets World Monitor beside named competitors on a shared set of matrix columns (price, update latency, domains, signup, REST API, MCP server, licence, sources, archive), with prose on where each competitor wins. Competitor cells are claims about another company's product, so each one must trace to a source a reader can open; when no source states a value the cell says it is not published or unverified rather than guessing, and an MCP cell reads unverified unless the product is on a test allowlist, which should only be extended once public documentation for the server exists.
+A generated, crawlable page that sets Penoptes beside named competitors on a shared set of matrix columns (price, update latency, domains, signup, REST API, MCP server, licence, sources, archive), with prose on where each competitor wins. Competitor cells are claims about another company's product, so each one must trace to a source a reader can open; when no source states a value the cell says it is not published or unverified rather than guessing, and an MCP cell reads unverified unless the product is on a test allowlist, which should only be extended once public documentation for the server exists.
 
 One vendor appears in several comparison pages at once — the hub matrix, its head-to-head page, alternatives and topic pages, and narrative prose — and nothing reconciles them automatically, so a correction to one vendor's facts is only complete when every page that names it agrees.
 
@@ -1208,7 +1208,7 @@ Before the anchor the clock counts up to the figure. A country in surplus is the
 
 ## Physical Verification
 
-Cross-Modal Physical Verification evaluates whether World Monitor's live domain sensors (`orbital`, `thermal`, `maritime`, `aviation`, `outage`, `seismic`) and historical media fingerprints corroborate a physical-event claim within resolved spacetime. It reports sensor observability (`PHYSICAL_VERDICT_CAVEAT`), never a truth ruling. See `docs/methodology/physical-verification.mdx`.
+Cross-Modal Physical Verification evaluates whether Penoptes's live domain sensors (`orbital`, `thermal`, `maritime`, `aviation`, `outage`, `seismic`) and historical media fingerprints corroborate a physical-event claim within resolved spacetime. It reports sensor observability (`PHYSICAL_VERDICT_CAVEAT`), never a truth ruling. See `docs/methodology/physical-verification.mdx`.
 
 ### VerdictTrace
 

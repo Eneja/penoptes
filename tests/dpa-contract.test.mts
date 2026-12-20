@@ -104,7 +104,7 @@ describe('the DPA is obtainable', () => {
   });
 
   it('gives a data protection contact', () => {
-    assert.match(dpa, /privacy@worldmonitor\.app/);
+    assert.match(dpa, /privacy@penoptes\.space/);
   });
 
   it('is reachable from the documents a customer starts at', () => {

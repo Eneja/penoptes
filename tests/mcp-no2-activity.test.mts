@@ -23,7 +23,7 @@ assert.ok(tool, 'get_no2_activity must be registered');
 if (tool._execute === undefined) throw new Error('get_no2_activity must be an _execute tool');
 const execute = tool._execute;
 
-const BASE = 'https://api.worldmonitor.app';
+const BASE = 'https://api.penoptes.space';
 const CTX = { kind: 'env_key', apiKey: 'test' } as Parameters<typeof execute>[2];
 const DAY_MS = 86_400_000;
 const ajv = new Ajv2020({ strict: false, validateFormats: false });

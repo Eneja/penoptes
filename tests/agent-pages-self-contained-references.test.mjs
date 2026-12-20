@@ -3,7 +3,7 @@
 // "the endpoint below") loses its referent once it is quoted alone, so the
 // citation is either dropped or wrong. The agent-facing Markdown pages and the
 // English /pro copy name the thing instead: "the product MCP server at
-// https://worldmonitor.app/mcp", "World Monitor's 10 signal domains".
+// https://penoptes.space/mcp", "Penoptes's 10 signal domains".
 //
 // Quantity uses stay legal ("usage above the quota", "below 20", "above 0"):
 // a positional reference is "above"/"below" that is not followed by a number,

@@ -25,9 +25,9 @@ test('preserves Windy path and query player variants and options', () => {
 
 test('rejects unsafe destinations, endpoint confusion and mismatched IDs with a known fallback', () => {
   for (const url of [
-    'javascript:parent.__webcamCanary=true', 'data:text/html,canary', 'blob:https://worldmonitor.app/canary',
+    'javascript:parent.__webcamCanary=true', 'data:text/html,canary', 'blob:https://penoptes.space/canary',
     '/dashboard', '//webcams.windy.com/webcams/public/embed/player/123/day',
-    'https://worldmonitor.app/dashboard', 'https://www.youtube.com/embed/test',
+    'https://penoptes.space/dashboard', 'https://www.youtube.com/embed/test',
     `http://webcams.windy.com/webcams/public/embed/player/123/day`,
     `${base.replace('webcams.windy.com', 'webcams.windy.com.evil.example')}/123/day`,
     `${base.replace('webcams.windy.com', 'user:pass@webcams.windy.com')}/123/day`,

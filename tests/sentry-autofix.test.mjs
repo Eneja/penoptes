@@ -110,16 +110,16 @@ describe('event trimming', () => {
     title: 'TypeError: x is undefined',
     user: { id: 'user_123', email: 'someone@example.com', ip_address: '203.0.113.9' },
     tags: [
-      { key: 'url', value: 'https://www.worldmonitor.app/dashboard?key=secret-token' },
+      { key: 'url', value: 'https://app.penoptes.space/dashboard?key=secret-token' },
       { key: 'user', value: 'id:user_123' },
       { key: 'runtime', value: 'edge' },
     ],
     entries: [
       { type: 'exception', data: { values: [{ type: 'TypeError', value: 'x is undefined', stacktrace: { frames: [
-        { filename: 'src/app/a.ts', absPath: 'https://www.worldmonitor.app/assets/a.js?v=1', function: 'f', lineNo: 3, colNo: 9, inApp: true },
+        { filename: 'src/app/a.ts', absPath: 'https://app.penoptes.space/assets/a.js?v=1', function: 'f', lineNo: 3, colNo: 9, inApp: true },
       ] } }] } },
       { type: 'breadcrumbs', data: { values: [{ category: 'fetch', message: 'GET /api/x', data: { url: '/api/x?token=abc' } }] } },
-      { type: 'request', data: { url: 'https://api.worldmonitor.app/api/x?apiKey=k', data: { password: 'p' }, cookies: [['wm', 'c']] } },
+      { type: 'request', data: { url: 'https://api.penoptes.space/api/x?apiKey=k', data: { password: 'p' }, cookies: [['wm', 'c']] } },
     ],
   };
 
@@ -130,18 +130,18 @@ describe('event trimming', () => {
       assert.ok(!json.includes(leaked), `${leaked} leaked into the trimmed event`);
     }
     assert.equal(trimmed.release, '7266f6e2d4f99bf50cd61b04f2d8169cec3f1e32');
-    assert.equal(trimmed.exceptions[0].frames[0].absPath, 'https://www.worldmonitor.app/assets/a.js');
-    assert.equal(trimmed.requestUrl, 'https://api.worldmonitor.app/api/x');
+    assert.equal(trimmed.exceptions[0].frames[0].absPath, 'https://app.penoptes.space/assets/a.js');
+    assert.equal(trimmed.requestUrl, 'https://api.penoptes.space/api/x');
     assert.equal(trimmed.issue.count, 3);
   });
 
   it('strips query strings from URLs inside frame filenames, messages and breadcrumb text', () => {
     const withUrls = {
       ...event,
-      message: 'failed https://api.worldmonitor.app/x?apiKey=SECRETM',
+      message: 'failed https://api.penoptes.space/x?apiKey=SECRETM',
       entries: [
         { type: 'exception', data: { values: [{ type: 'Error', value: 'GET https://a.example/p?token=SECRETV failed', stacktrace: { frames: [
-          { filename: 'https://www.worldmonitor.app/assets/b.js?sig=SECRETF', lineNo: 1 },
+          { filename: 'https://app.penoptes.space/assets/b.js?sig=SECRETF', lineNo: 1 },
         ] } }] } },
         { type: 'breadcrumbs', data: { values: [{ category: 'fetch', message: 'GET https://b.example/q?key=SECRETC#SECRETH done' }] } },
       ],
@@ -149,7 +149,7 @@ describe('event trimming', () => {
     const trimmed = trimEvent(withUrls, { shortId: 'WORLDMONITOR-1', title: 'Error: GET https://c.example/r?q=SECRETI failed' });
     const json = JSON.stringify(trimmed);
     for (const leaked of ['SECRETM', 'SECRETV', 'SECRETF', 'SECRETC', 'SECRETH', 'SECRETI']) assert.ok(!json.includes(leaked), `${leaked} leaked`);
-    assert.equal(trimmed.exceptions[0].frames[0].filename, 'https://www.worldmonitor.app/assets/b.js');
+    assert.equal(trimmed.exceptions[0].frames[0].filename, 'https://app.penoptes.space/assets/b.js');
     assert.equal(trimmed.breadcrumbs[0].message, 'GET https://b.example/q done');
     assert.equal(trimmed.issue.title, 'Error: GET https://c.example/r failed');
   });

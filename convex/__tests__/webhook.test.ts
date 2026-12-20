@@ -506,11 +506,11 @@ describe("webhook processWebhookEvent", () => {
       });
 
     // The customer gets only the welcome-back; admin gets the returning alert.
-    const customer = sends.filter((send) => send.to[0] !== "elie@worldmonitor.app");
+    const customer = sends.filter((send) => send.to[0] !== "elie@penoptes.space");
     expect(customer).toHaveLength(1);
     expect(customer[0]?.to).toEqual(["test@example.com"]);
     expect(customer[0]?.subject).toContain("Welcome back");
-    expect(sends.filter((send) => send.to[0] === "elie@worldmonitor.app").map((send) => send.subject))
+    expect(sends.filter((send) => send.to[0] === "elie@penoptes.space").map((send) => send.subject))
       .toEqual(["[WM] New User Subscribed to Pro (Monthly) — returning customer"]);
     expect(customer[0]?.html).toContain("subscription is active again");
   });
@@ -555,11 +555,11 @@ describe("webhook processWebhookEvent", () => {
       });
 
     // The customer gets only the welcome-back; admin gets the returning alert.
-    const customer = sends.filter((send) => send.to[0] !== "elie@worldmonitor.app");
+    const customer = sends.filter((send) => send.to[0] !== "elie@penoptes.space");
     expect(customer).toHaveLength(1);
     expect(customer[0]?.to).toEqual(["test@example.com"]);
     expect(customer[0]?.subject).toContain("Welcome back");
-    expect(sends.filter((send) => send.to[0] === "elie@worldmonitor.app").map((send) => send.subject))
+    expect(sends.filter((send) => send.to[0] === "elie@penoptes.space").map((send) => send.subject))
       .toEqual(["[WM] New User Subscribed to Pro (Monthly) — returning customer"]);
   });
 
@@ -607,7 +607,7 @@ describe("webhook processWebhookEvent", () => {
       });
 
     const customer = sends.filter((send) => send.to[0] === "test@example.com");
-    expect(customer.map((send) => send.subject)).toEqual(["Welcome back to World Monitor Pro (Monthly)"]);
+    expect(customer.map((send) => send.subject)).toEqual(["Welcome back to Penoptes Pro (Monthly)"]);
     const admin = sends.filter((send) => send.subject.startsWith("[WM] New User Subscribed"));
     expect(admin).toHaveLength(1);
     expect(admin[0]?.subject).toBe("[WM] New User Subscribed to Pro (Monthly) — returning customer");
@@ -787,11 +787,11 @@ describe("webhook processWebhookEvent", () => {
       });
 
     // The customer gets only the welcome-back; admin gets the returning alert.
-    const customer = sends.filter((send) => send.to[0] !== "elie@worldmonitor.app");
+    const customer = sends.filter((send) => send.to[0] !== "elie@penoptes.space");
     expect(customer).toHaveLength(1);
     expect(customer[0]?.to).toEqual(["test@example.com"]);
     expect(customer[0]?.subject).toContain("Welcome back");
-    expect(sends.filter((send) => send.to[0] === "elie@worldmonitor.app").map((send) => send.subject))
+    expect(sends.filter((send) => send.to[0] === "elie@penoptes.space").map((send) => send.subject))
       .toEqual(["[WM] New User Subscribed to Pro (Monthly) — returning customer"]);
   });
 
@@ -846,7 +846,7 @@ describe("webhook processWebhookEvent", () => {
       });
 
     expect(subjects).toHaveLength(2);
-    expect(subjects.some((subject) => subject.startsWith("Welcome to World Monitor"))).toBe(true);
+    expect(subjects.some((subject) => subject.startsWith("Welcome to Penoptes"))).toBe(true);
     expect(subjects.some((subject) => subject.startsWith("[WM] New User Subscribed"))).toBe(true);
     expect(subjects.every((subject) => !subject.includes("Welcome back"))).toBe(true);
   });
@@ -884,13 +884,13 @@ describe("webhook processWebhookEvent", () => {
         html: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["test@example.com"]);
-    expect(welcome?.subject).toBe("Welcome to World Monitor Pro Business (Monthly)");
+    expect(welcome?.subject).toBe("Welcome to Penoptes Pro Business (Monthly)");
     // Pro shell markers — headline, CTA, and a Pro-only feature card.
     expect(welcome?.html).toContain("your intel, delivered");
     expect(welcome?.html).toContain("Set Up Your Daily Brief");
-    expect(welcome?.html).toContain("WM Analyst");
+    expect(welcome?.html).toContain("Penoptes Analyst");
     // The generic fallback grid must not appear.
     expect(welcome?.html).not.toContain("Full API Access");
   });
@@ -944,7 +944,7 @@ describe("webhook processWebhookEvent", () => {
     expect(sends).toHaveLength(3);
 
     // Welcome goes to the address that can actually sign in, and names it.
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["login@example.com"]);
     expect(welcome?.html).toContain("login@example.com");
 
@@ -1004,7 +1004,7 @@ describe("webhook processWebhookEvent", () => {
     // Exactly the historical pair: user welcome + admin notification. No
     // pointer email, no duplicate sends.
     expect(sends).toHaveLength(2);
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["test@example.com"]);
   });
 
@@ -1045,7 +1045,7 @@ describe("webhook processWebhookEvent", () => {
         subject: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["login@example.com"]);
     // Welcome + admin only — the empty checkout email must not produce a
     // pointer send.
@@ -1105,7 +1105,7 @@ describe("webhook processWebhookEvent", () => {
     // ever sent), and despite its rejection the welcome and the admin
     // notification both fired.
     expect(sends.some((send) => send.to[0] === "checkout@example.com")).toBe(true);
-    expect(sends.some((send) => send.subject.startsWith("Welcome to World Monitor"))).toBe(true);
+    expect(sends.some((send) => send.subject.startsWith("Welcome to Penoptes"))).toBe(true);
     expect(sends.some((send) => send.subject.startsWith("[WM] New User Subscribed"))).toBe(true);
   });
 
@@ -1170,7 +1170,7 @@ describe("webhook processWebhookEvent", () => {
     const pointer = sends.find((send) => send.to[0] === "checkout@example.com");
     expect(pointer).toBeDefined();
     expect(pointer?.html).toContain("l•••@example.com");
-    const admin = sends.filter((send) => send.to[0] === "elie@worldmonitor.app");
+    const admin = sends.filter((send) => send.to[0] === "elie@penoptes.space");
     expect(admin.map((send) => send.subject)).toEqual(["[WM] New User Subscribed to Pro (Monthly) — returning customer"]);
     expect(sends).toHaveLength(3);
   });
@@ -1219,7 +1219,7 @@ describe("webhook processWebhookEvent", () => {
     // Same inbox in different casing is NOT a divergence: welcome + admin
     // only, no pointer, no third email into the user's own inbox.
     expect(sends).toHaveLength(2);
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["login@example.com"]);
   });
 
@@ -1258,7 +1258,7 @@ describe("webhook processWebhookEvent", () => {
       });
 
     expect(sends).toHaveLength(2);
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["test@example.com"]);
   });
 
@@ -1324,7 +1324,7 @@ describe("webhook processWebhookEvent", () => {
         html: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["fresh@example.com"]);
     expect(welcome?.html).toContain("fresh@example.com");
     // The abandoned address receives nothing at all.
@@ -1398,7 +1398,7 @@ describe("webhook processWebhookEvent", () => {
         subject: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["newest@example.com"]);
     expect(sends.every((send) => send.to[0] !== "abandoned@example.com")).toBe(true);
   });
@@ -1462,7 +1462,7 @@ describe("webhook processWebhookEvent", () => {
         subject: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["newest@example.com"]);
     expect(sends.every((send) => send.to[0] !== "abandoned@example.com")).toBe(true);
   });
@@ -1525,7 +1525,7 @@ describe("webhook processWebhookEvent", () => {
 
     // Welcome + admin only — one inbox, so no sign-in pointer.
     expect(sends).toHaveLength(2);
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["checkout@example.com"]);
   });
 
@@ -1641,7 +1641,7 @@ describe("webhook processWebhookEvent", () => {
         subject: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["login@example.com"]);
     // Whitelist rather than blacklist: every recipient must be one of the three
     // legitimate inboxes (login, checkout pointer, admin alert), so no
@@ -1649,7 +1649,7 @@ describe("webhook processWebhookEvent", () => {
     // arrived in (padding included).
     expect([...new Set(sends.map((send) => send.to[0]))].sort()).toEqual([
       "checkout@example.com",
-      "elie@worldmonitor.app",
+      "elie@penoptes.space",
       "login@example.com",
     ]);
   });
@@ -1713,7 +1713,7 @@ describe("webhook processWebhookEvent", () => {
         to: string[];
         subject: string;
       });
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["current@example.com"]);
 
     // And it did so silently. Pinning the ABSENCE of the tamper warning is the
@@ -1787,7 +1787,7 @@ describe("webhook processWebhookEvent", () => {
         subject: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["login@example.com"]);
   });
 
@@ -2069,7 +2069,7 @@ describe("webhook processWebhookEvent", () => {
 
     // ...and so did the welcome. The anon-signed address never verifies against
     // the reassigned userId, so it cannot redirect a real account's mail.
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["realowner@example.com"]);
     expect(sends.every((send) => send.to[0] !== "anon-typed@example.com")).toBe(true);
   });
@@ -2118,7 +2118,7 @@ describe("webhook processWebhookEvent", () => {
         subject: string;
       });
 
-    const welcome = sends.find((send) => send.subject.startsWith("Welcome to World Monitor"));
+    const welcome = sends.find((send) => send.subject.startsWith("Welcome to Penoptes"));
     expect(welcome?.to).toEqual(["fresh@example.com"]);
   });
 
@@ -3007,7 +3007,7 @@ describe("webhook processWebhookEvent", () => {
       .filter((send) => send.subject.startsWith("[WM] Chargeback"));
     expect(alerts).toHaveLength(1);
     const [alert] = alerts;
-    expect(alert.to).toEqual(["elie@worldmonitor.app"]);
+    expect(alert.to).toEqual(["elie@penoptes.space"]);
     expect(alert.subject).toBe(`${subjectPrefix}: $68.93 AUD, Dispute <b>Customer</b> (fraudulent)`);
     for (const value of ["disputer@example.com", "dp_alert_001", "pay_dispute_alert", "sub_dispute_alert", userId, "Pro (Monthly)"]) {
       expect(alert.html).toContain(value);

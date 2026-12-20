@@ -37,30 +37,30 @@ function quiet(fn) {
 
 describe('scripts/lib/resend-send.cjs', () => {
   it('defaults Reply-To to support@ for brief@ and alerts@ senders', () => {
-    assert.equal(DEFAULT_REPLY_TO, 'support@worldmonitor.app');
-    for (const from of ['WorldMonitor Brief <brief@worldmonitor.app>', 'WorldMonitor <alerts@worldmonitor.app>']) {
+    assert.equal(DEFAULT_REPLY_TO, 'support@penoptes.space');
+    for (const from of ['Penoptes Brief <brief@penoptes.space>', 'Penoptes <alerts@penoptes.space>']) {
       const payload = buildResendEmailPayload({ from, to: 'a@example.com', subject: 's', text: 't' });
-      assert.equal(payload.replyTo, 'support@worldmonitor.app');
+      assert.equal(payload.replyTo, 'support@penoptes.space');
     }
   });
 
   it('an explicit replyTo wins, null omits it, and empty html is not sent', () => {
-    const base = { from: 'x <x@worldmonitor.app>', to: 'a@example.com', subject: 's', text: 't' };
-    assert.equal(buildResendEmailPayload({ ...base, replyTo: 'elie@worldmonitor.app' }).replyTo, 'elie@worldmonitor.app');
+    const base = { from: 'x <x@penoptes.space>', to: 'a@example.com', subject: 's', text: 't' };
+    assert.equal(buildResendEmailPayload({ ...base, replyTo: 'elie@penoptes.space' }).replyTo, 'elie@penoptes.space');
     assert.equal('replyTo' in buildResendEmailPayload({ ...base, replyTo: null }), false);
     assert.equal('html' in buildResendEmailPayload({ ...base, html: undefined }), false);
   });
 
   it('passes headers through when provided', () => {
     const payload = buildResendEmailPayload({
-      from: 'x <x@worldmonitor.app>', to: 'a@example.com', subject: 's', text: 't',
+      from: 'x <x@penoptes.space>', to: 'a@example.com', subject: 's', text: 't',
       headers: { 'X-Test': '1' },
     });
     assert.deepEqual(payload.headers, { 'X-Test': '1' });
   });
 
   it('passes valid send tags through and drops the whole set when one is invalid', async () => {
-    const base = { from: 'x <x@worldmonitor.app>', to: 'a@example.com', subject: 's', text: 't' };
+    const base = { from: 'x <x@penoptes.space>', to: 'a@example.com', subject: 's', text: 't' };
     const tags = [{ name: 'wm_uid', value: 'user_2abcDEF-9' }, { name: 'wm_kind', value: 'brief' }];
     assert.deepEqual(buildResendEmailPayload({ ...base, tags }).tags, tags);
     assert.equal('tags' in buildResendEmailPayload(base), false);
@@ -80,7 +80,7 @@ describe('scripts/lib/resend-send.cjs', () => {
     const client = fakeClient({ data: { id: 'email_1' }, error: null });
     const result = await sendResendEmail(client, { from: 'x', to: 'a@example.com', subject: 's', text: 't' });
     assert.deepEqual(result, { ok: true, id: 'email_1' });
-    assert.equal(client.calls[0].replyTo, 'support@worldmonitor.app');
+    assert.equal(client.calls[0].replyTo, 'support@penoptes.space');
   });
 
   it('treats a resolved { error } as a failed send (resend@4 does not throw)', async () => {
@@ -218,7 +218,7 @@ it('forwards a stable idempotency key alongside the send deadline', async () => 
     attempts.push(options);
     return { data: { id: 'same-email' } };
   } } };
-  const payload = { from: 'alerts@worldmonitor.app', to: 'fixture@example.com', subject: 'held', text: 'same batch' };
+  const payload = { from: 'alerts@penoptes.space', to: 'fixture@example.com', subject: 'held', text: 'same batch' };
   await sendResendEmail(client, payload, { idempotencyKey: 'quiet-held-fixture' });
   await sendResendEmail(client, payload, { idempotencyKey: 'quiet-held-fixture' });
   assert.deepEqual(attempts.map(options => options.idempotencyKey), ['quiet-held-fixture', 'quiet-held-fixture']);

@@ -92,7 +92,7 @@ p75 ≈ 0.8 s. Over the window the brief displaced the skeleton as the winning L
 on an extra 14 points of desktop traffic, and each converted page view swaps a 0.8 s
 measurement for a 3.5 s one.
 
-Measured live on `https://www.worldmonitor.app/dashboard` at 1680×910 (buffered
+Measured live on `https://app.penoptes.space/dashboard` at 1680×910 (buffered
 `PerformanceObserver`, `largest-contentful-paint`):
 
 - winning skeleton LCP entry: **16,824 px²**, at 1008 ms

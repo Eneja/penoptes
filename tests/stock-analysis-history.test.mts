@@ -30,7 +30,7 @@ import { validationFailure } from './helpers/validation-failure.mts';
 // The gateway always hands the handler its Request; the handler marks
 // provider acceptance on it for the direct-LLM quota.
 function handlerCtx() {
-  return { request: new Request('https://www.worldmonitor.app/api/market/v1/analyze-stock') } as never;
+  return { request: new Request('https://app.penoptes.space/api/market/v1/analyze-stock') } as never;
 }
 
 const originalFetch = globalThis.fetch;
@@ -606,7 +606,7 @@ describe('server-backed stock analysis history', () => {
       return state.fetch(input, init);
     }) as typeof fetch;
     const ctx = {
-      request: new Request('https://worldmonitor.app/api/market/v1/analyze-stock', { headers: { 'x-user-id': 'user_restricted' } }),
+      request: new Request('https://penoptes.space/api/market/v1/analyze-stock', { headers: { 'x-user-id': 'user_restricted' } }),
       pathParams: {},
       headers: {},
     };
@@ -813,7 +813,7 @@ for (const failure of ['http', 'command', 'malformed', 'item-http']) {
       if (failure === 'malformed') return Response.json([{}]);
       return new Response('', { status: 503 });
     };
-    await assert.rejects(() => getStockAnalysisHistory({ request: new Request('https://worldmonitor.app'), headers: {}, pathParams: {} }, {
+    await assert.rejects(() => getStockAnalysisHistory({ request: new Request('https://penoptes.space'), headers: {}, pathParams: {} }, {
       symbols: ['AAPL'], includeNews: false, limitPerSymbol: 4,
     }), (error: any) => error.statusCode === 503);
   });
@@ -823,7 +823,7 @@ it('keeps a confirmed empty stock history successful', async () => {
   process.env.UPSTASH_REDIS_REST_URL = 'https://history-redis.invalid';
   process.env.UPSTASH_REDIS_REST_TOKEN = 'fixture';
   globalThis.fetch = async () => Response.json([{ result: [] }]);
-  assert.deepEqual(await getStockAnalysisHistory({ request: new Request('https://worldmonitor.app'), headers: {}, pathParams: {} }, {
+  assert.deepEqual(await getStockAnalysisHistory({ request: new Request('https://penoptes.space'), headers: {}, pathParams: {} }, {
     symbols: ['AAPL'], includeNews: false, limitPerSymbol: 4,
   }), { items: [] });
 });

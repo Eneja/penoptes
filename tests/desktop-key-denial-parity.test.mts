@@ -103,11 +103,11 @@ afterEach(() => {
 
 const withUa = (headers: Record<string, string>, userAgent?: string) => (userAgent ? { ...headers, 'User-Agent': userAgent } : headers);
 const viaGateway = (key: string, userAgent?: string) => gateway(
-  new Request(`https://www.worldmonitor.app${REGULAR}`, { headers: withUa({ 'X-Api-Key': key }, userAgent) }),
+  new Request(`https://app.penoptes.space${REGULAR}`, { headers: withUa({ 'X-Api-Key': key }, userAgent) }),
   { waitUntil: () => {} },
 );
 const viaBootstrap = (key: string, userAgent?: string) => bootstrap(
-  new Request('https://api.worldmonitor.app/api/bootstrap?keys=marketQuotes', { headers: withUa({ 'X-WorldMonitor-Key': key }, userAgent) }),
+  new Request('https://api.penoptes.space/api/bootstrap?keys=marketQuotes', { headers: withUa({ 'X-WorldMonitor-Key': key }, userAgent) }),
 );
 
 const COMPARED_HEADERS = ['Retry-After', 'Cache-Control', 'RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset', 'RateLimit-Policy', 'RateLimit', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset', 'X-RateLimit-Mode'];
@@ -216,7 +216,7 @@ describe('desktop-key denials are identical on the gateway and bootstrap', () =>
     const { resolvePremiumCallerIdentity } = await import('../server/_shared/premium-check.ts');
     const key = mintDesktopKey(0);
     const ask = (userAgent: string) => resolvePremiumCallerIdentity(
-      new Request(`https://www.worldmonitor.app${REGULAR}`, { headers: { 'X-WorldMonitor-Key': key, 'User-Agent': userAgent } }),
+      new Request(`https://app.penoptes.space${REGULAR}`, { headers: { 'X-WorldMonitor-Key': key, 'User-Agent': userAgent } }),
     );
     const script = await ask('curl/8.7.1');
     assert.equal(script.isPremium, false);
@@ -231,14 +231,14 @@ describe('desktop-key denials are identical on the gateway and bootstrap', () =>
     const key = mintDesktopKey(0);
     const headers = { 'X-WorldMonitor-Key': key, 'User-Agent': 'python-requests/2.32.3', 'Content-Type': 'application/json' };
     const chatAnalyst = (await import('../api/chat-analyst.ts')).default as (req: Request) => Promise<Response>;
-    const chat = await chatAnalyst(new Request('https://api.worldmonitor.app/api/chat-analyst', {
+    const chat = await chatAnalyst(new Request('https://api.penoptes.space/api/chat-analyst', {
       method: 'POST', headers, body: JSON.stringify({ query: 'hello' }),
     }));
     assert.equal(chat.status, 403, await chat.clone().text());
     assert.deepEqual(await chat.json(), { error: DESKTOP_KEY_CLIENT_ERROR });
 
     const { handler: mcpProxy } = await import('../api/mcp-proxy.js') as { handler: (req: Request, ctx: unknown) => Promise<Response> };
-    const mcp = await mcpProxy(new Request('https://api.worldmonitor.app/api/mcp-proxy?action=list-tools&serverUrl=https%3A%2F%2Fmcp.example.com', { headers }), { waitUntil: () => {} });
+    const mcp = await mcpProxy(new Request('https://api.penoptes.space/api/mcp-proxy?action=list-tools&serverUrl=https%3A%2F%2Fmcp.example.com', { headers }), { waitUntil: () => {} });
     assert.equal(mcp.status, 403, await mcp.clone().text());
     assert.deepEqual(await mcp.json(), { error: DESKTOP_KEY_CLIENT_ERROR });
   });

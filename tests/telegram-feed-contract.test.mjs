@@ -24,9 +24,9 @@ const SESSION_SECRET = 'x'.repeat(48);
  */
 async function makeRequest(path = '/api/telegram-feed?limit=50') {
   const { token } = await issueSessionToken();
-  return new Request(`https://worldmonitor.app${path}`, {
+  return new Request(`https://penoptes.space${path}`, {
     method: 'GET',
-    headers: { origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': token },
+    headers: { origin: 'https://penoptes.space', 'X-WorldMonitor-Key': token },
   });
 }
 
@@ -445,7 +445,7 @@ describe('api/telegram-feed first-party boundary', () => {
 
   async function get(headers) {
     const handler = (await import(`../api/telegram-feed.js?t=${Date.now()}`)).default;
-    return handler(new Request('https://worldmonitor.app/api/telegram-feed?limit=200', {
+    return handler(new Request('https://penoptes.space/api/telegram-feed?limit=200', {
       method: 'GET',
       headers,
     }));
@@ -456,14 +456,14 @@ describe('api/telegram-feed first-party boundary', () => {
   // rejections stop proving anything.
   it('serves post bodies to a credentialed first-party caller', async () => {
     const { token } = await issueSessionToken();
-    const res = await get({ origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': token });
+    const res = await get({ origin: 'https://penoptes.space', 'X-WorldMonitor-Key': token });
     assert.equal(res.status, 200);
     assert.match(await res.text(), /SECRET BODY/);
   });
 
   it('rejects a credential-less request that sends no Origin at all', async () => {
     // The reported hole: isDisallowedOrigin returns false on an absent Origin,
-    // so `curl https://worldmonitor.app/api/telegram-feed?limit=200` collected
+    // so `curl https://penoptes.space/api/telegram-feed?limit=200` collected
     // every body. CORS is browser-enforced only and never gated this.
     const res = await get({});
     assert.equal(res.status, 401);
@@ -474,7 +474,7 @@ describe('api/telegram-feed first-party boundary', () => {
   it('rejects a credential-less request that forges an allowed Origin', async () => {
     // The reason the gate is not Origin-based: Origin is client-controlled at
     // the wire level, so an Origin-only fix costs an attacker one curl -H.
-    const res = await get({ origin: 'https://worldmonitor.app' });
+    const res = await get({ origin: 'https://penoptes.space' });
     assert.equal(res.status, 401);
     assert.doesNotMatch(await res.text(), /SECRET BODY/);
   });
@@ -482,8 +482,8 @@ describe('api/telegram-feed first-party boundary', () => {
   it('applies the same credential boundary to custom-channel reads', async () => {
     const handler = (await import(`../api/telegram-feed.js?t=${Date.now()}`)).default;
     const res = await handler(new Request(
-      'https://worldmonitor.app/api/telegram-feed?mode=channel&username=warintel',
-      { headers: { origin: 'https://worldmonitor.app' } },
+      'https://penoptes.space/api/telegram-feed?mode=channel&username=warintel',
+      { headers: { origin: 'https://penoptes.space' } },
     ));
 
     assert.equal(res.status, 401);
@@ -493,7 +493,7 @@ describe('api/telegram-feed first-party boundary', () => {
 
   it('rejects a credential-less request that forges Sec-Fetch-Site: same-origin', async () => {
     // Issue #3541 / closed PR #3554: no header-only browser signal is trusted.
-    const res = await get({ origin: 'https://worldmonitor.app', 'sec-fetch-site': 'same-origin' });
+    const res = await get({ origin: 'https://penoptes.space', 'sec-fetch-site': 'same-origin' });
     assert.equal(res.status, 401);
     assert.doesNotMatch(await res.text(), /SECRET BODY/);
   });
@@ -501,7 +501,7 @@ describe('api/telegram-feed first-party boundary', () => {
   it('rejects a tampered session token', async () => {
     const { token } = await issueSessionToken();
     const tampered = `${token.slice(0, -2)}${token.slice(-2) === 'AA' ? 'BB' : 'AA'}`;
-    const res = await get({ origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': tampered });
+    const res = await get({ origin: 'https://penoptes.space', 'X-WorldMonitor-Key': tampered });
     assert.equal(res.status, 401);
     assert.doesNotMatch(await res.text(), /SECRET BODY/);
   });
@@ -510,9 +510,9 @@ describe('api/telegram-feed first-party boundary', () => {
     // The gate sits after the OPTIONS branch on purpose: a browser cannot
     // attach credentials to a preflight, so gating it would break the panel.
     const handler = (await import(`../api/telegram-feed.js?t=${Date.now()}`)).default;
-    const res = await handler(new Request('https://worldmonitor.app/api/telegram-feed', {
+    const res = await handler(new Request('https://penoptes.space/api/telegram-feed', {
       method: 'OPTIONS',
-      headers: { origin: 'https://worldmonitor.app' },
+      headers: { origin: 'https://penoptes.space' },
     }));
     assert.equal(res.status, 204);
   });

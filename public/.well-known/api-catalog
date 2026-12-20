@@ -1,142 +1,142 @@
 {
   "linkset": [
     {
-      "anchor": "https://worldmonitor.app/.well-known/api-catalog",
+      "anchor": "https://penoptes.space/.well-known/api-catalog",
       "item": [
         {
-          "href": "https://api.worldmonitor.app/",
-          "title": "World Monitor REST API"
+          "href": "https://api.penoptes.space/",
+          "title": "Penoptes REST API"
         },
         {
-          "href": "https://worldmonitor.app/mcp",
-          "title": "World Monitor MCP server"
+          "href": "https://penoptes.space/mcp",
+          "title": "Penoptes MCP server"
         },
         {
-          "href": "https://www.worldmonitor.app/docs/mcp",
-          "title": "World Monitor docs MCP server (documentation search & retrieval)"
+          "href": "https://app.penoptes.space/docs/mcp",
+          "title": "Penoptes docs MCP server (documentation search & retrieval)"
         },
         {
-          "href": "https://www.worldmonitor.app/",
-          "title": "World Monitor agent skills"
+          "href": "https://app.penoptes.space/",
+          "title": "Penoptes agent skills"
         }
       ]
     },
     {
-      "anchor": "https://api.worldmonitor.app/",
+      "anchor": "https://api.penoptes.space/",
       "service-desc": [
         {
-          "href": "https://www.worldmonitor.app/openapi.yaml",
+          "href": "https://app.penoptes.space/openapi.yaml",
           "type": "application/vnd.oai.openapi"
         },
         {
-          "href": "https://www.worldmonitor.app/openapi.json",
+          "href": "https://app.penoptes.space/openapi.json",
           "type": "application/json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://www.worldmonitor.app/docs/documentation",
+          "href": "https://app.penoptes.space/docs/documentation",
           "type": "text/html"
         }
       ],
       "service-meta": [
         {
-          "href": "https://www.worldmonitor.app/pricing.md",
+          "href": "https://app.penoptes.space/pricing.md",
           "type": "text/markdown",
           "title": "Pricing, plans & limits (machine-readable)"
         },
         {
-          "href": "https://www.worldmonitor.app/api/product-catalog",
+          "href": "https://app.penoptes.space/api/product-catalog",
           "type": "application/json",
           "title": "Live product catalog (tiers, prices, product IDs)"
         },
         {
-          "href": "https://www.worldmonitor.app/docs/openapi/CommerceService.openapi.yaml",
+          "href": "https://app.penoptes.space/docs/openapi/CommerceService.openapi.yaml",
           "type": "application/vnd.oai.openapi",
           "title": "Commerce/pricing endpoints OpenAPI (separate from the root bundle)"
         },
         {
-          "href": "https://www.worldmonitor.app/support.md",
+          "href": "https://app.penoptes.space/support.md",
           "type": "text/markdown",
           "title": "Support channels & contact (machine-readable)"
         },
         {
-          "href": "https://www.worldmonitor.app/agents.md",
+          "href": "https://app.penoptes.space/agents.md",
           "type": "text/markdown",
           "title": "Agent operations guide (surfaces, auth, crawl policy)"
         },
         {
-          "href": "https://www.worldmonitor.app/developers.md",
+          "href": "https://app.penoptes.space/developers.md",
           "type": "text/markdown",
-          "title": "World Monitor Developer Portal — links every developer resource by name"
+          "title": "Penoptes Developer Portal — links every developer resource by name"
         },
         {
-          "href": "https://www.worldmonitor.app/mcp-server.md",
+          "href": "https://app.penoptes.space/mcp-server.md",
           "type": "text/markdown",
-          "title": "World Monitor MCP Server — endpoint, tools, auth (machine-readable)"
+          "title": "Penoptes MCP Server — endpoint, tools, auth (machine-readable)"
         },
         {
-          "href": "https://www.worldmonitor.app/openapi.md",
+          "href": "https://app.penoptes.space/openapi.md",
           "type": "text/markdown",
-          "title": "World Monitor OpenAPI Specification — REST API contract (machine-readable)"
+          "title": "Penoptes OpenAPI Specification — REST API contract (machine-readable)"
         },
         {
-          "href": "https://www.worldmonitor.app/sdks.md",
+          "href": "https://app.penoptes.space/sdks.md",
           "type": "text/markdown",
-          "title": "World Monitor SDKs — Python, Ruby, Go, JavaScript (machine-readable)"
+          "title": "Penoptes SDKs — Python, Ruby, Go, JavaScript (machine-readable)"
         },
         {
-          "href": "https://www.worldmonitor.app/world-monitor.md",
+          "href": "https://app.penoptes.space/world-monitor.md",
           "type": "text/markdown",
-          "title": "World Monitor brand identity — official name, NAP, canonical domain"
+          "title": "Penoptes brand identity — official name, NAP, canonical domain"
         },
         {
-          "href": "https://www.worldmonitor.app/api-versioning.md",
+          "href": "https://app.penoptes.space/api-versioning.md",
           "type": "text/markdown",
-          "title": "World Monitor REST versioning and deprecation policy (machine-readable)"
+          "title": "Penoptes REST versioning and deprecation policy (machine-readable)"
         },
         {
-          "href": "https://www.worldmonitor.app/plugin.json",
+          "href": "https://app.penoptes.space/plugin.json",
           "type": "application/json",
-          "title": "World Monitor Agent Plugins manifest (plugin.json)"
+          "title": "Penoptes Agent Plugins manifest (plugin.json)"
         }
       ],
       "status": [
         {
-          "href": "https://api.worldmonitor.app/api/health?compact=1",
+          "href": "https://api.penoptes.space/api/health?compact=1",
           "type": "application/json"
         }
       ]
     },
     {
-      "anchor": "https://worldmonitor.app/mcp",
+      "anchor": "https://penoptes.space/mcp",
       "service-desc": [
         {
-          "href": "https://worldmonitor.app/.well-known/mcp/server-card.json",
+          "href": "https://penoptes.space/.well-known/mcp/server-card.json",
           "type": "application/json"
         }
       ]
     },
     {
-      "anchor": "https://www.worldmonitor.app/docs/mcp",
+      "anchor": "https://app.penoptes.space/docs/mcp",
       "service-desc": [
         {
-          "href": "https://www.worldmonitor.app/.well-known/mcp/docs-server-card.json",
+          "href": "https://app.penoptes.space/.well-known/mcp/docs-server-card.json",
           "type": "application/json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://www.worldmonitor.app/docs/documentation",
+          "href": "https://app.penoptes.space/docs/documentation",
           "type": "text/html"
         }
       ]
     },
     {
-      "anchor": "https://www.worldmonitor.app/",
+      "anchor": "https://app.penoptes.space/",
       "agent-skills-index": [
         {
-          "href": "https://worldmonitor.app/.well-known/agent-skills/index.json",
+          "href": "https://penoptes.space/.well-known/agent-skills/index.json",
           "type": "application/json"
         }
       ]

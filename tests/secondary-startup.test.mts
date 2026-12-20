@@ -23,7 +23,7 @@ const activeMarkup = indexHtml.replace(/<!--[\s\S]*?-->/g, '');
 describe('secondary dashboard startup', () => {
   it('keeps analytics, auth, Sentry, and font fetches out of index.html startup tags', () => {
     assert.equal(
-      /<script\b[^>]+src=["']https:\/\/abacus\.worldmonitor\.app\/script\.js["']/i.test(activeMarkup),
+      /<script\b[^>]+src=["']https:\/\/abacus\.penoptes\.space\/script\.js["']/i.test(activeMarkup),
       false,
       'Umami must be injected by the deferred dashboard loader, not index.html',
     );
@@ -38,7 +38,7 @@ describe('secondary dashboard startup', () => {
       'Sentry ingest preconnect must not compete with initial dashboard paint',
     );
     assert.equal(
-      /<link\b[^>]+rel=["']dns-prefetch["'][^>]+href=["']https:\/\/clerk\.worldmonitor\.app["']/i.test(activeMarkup),
+      /<link\b[^>]+rel=["']dns-prefetch["'][^>]+href=["']https:\/\/clerk\.penoptes\.space["']/i.test(activeMarkup),
       false,
       'Clerk dns-prefetch must not run before the deferred Clerk loader',
     );
@@ -57,7 +57,7 @@ describe('secondary dashboard startup', () => {
   it('keeps secondary startup script hosts out of the dashboard script-src allowlist', () => {
     const scriptSrc = dashboardCsp.match(/script-src\s+([^;]+)/)?.[1] ?? '';
     assert.match(scriptSrc, /'strict-dynamic'/);
-    assert.doesNotMatch(scriptSrc, /https:\/\/abacus\.worldmonitor\.app/);
+    assert.doesNotMatch(scriptSrc, /https:\/\/abacus\.penoptes\.space/);
     assert.doesNotMatch(scriptSrc, /https:\/\/cdn\.debugbear\.com/);
     assert.doesNotMatch(scriptSrc, /https:\/\/static\.cloudflareinsights\.com/);
     assert.doesNotMatch(dashboardCsp, /style-src[^;]*https:\/\/fonts\.googleapis\.com/);
@@ -167,7 +167,7 @@ describe('deferred Umami loader', () => {
       assert.equal(appendedScripts.length, 1);
       const firstScript = appendedScripts[0]!;
       assert.equal(firstScript.async, true);
-      assert.equal(firstScript.src, 'https://abacus.worldmonitor.app/script.js');
+      assert.equal(firstScript.src, 'https://abacus.penoptes.space/script.js');
       assert.equal(firstScript.dataset.websiteId, 'e8800335-c853-46a8-8497-c993ed2f58bc');
       // Deferred URL credentials must not enter Umami payloads, while UTM
       // params (campaign attribution) must survive — so redact per payload
@@ -179,8 +179,8 @@ describe('deferred Umami loader', () => {
         (type: string, payload: Record<string, unknown>) => Record<string, unknown>;
       assert.equal(typeof hook, 'function');
       const redacted = hook('event', {
-        url: 'https://www.worldmonitor.app/settings?accept-business-invite=g1&token=tok123&utm_source=x',
-        referrer: 'https://www.worldmonitor.app/?__clerk_ticket=tkt_1&ref=abc',
+        url: 'https://app.penoptes.space/settings?accept-business-invite=g1&token=tok123&utm_source=x',
+        referrer: 'https://app.penoptes.space/?__clerk_ticket=tkt_1&ref=abc',
         name: 'pageview',
       });
       const url = new URL(redacted.url as string);
@@ -191,14 +191,14 @@ describe('deferred Umami loader', () => {
       assert.equal(referrer.searchParams.get('__clerk_ticket'), null);
       assert.equal(referrer.searchParams.get('ref'), null);
       assert.equal(redacted.name, 'pageview');
-      const clean = { url: 'https://www.worldmonitor.app/?utm_source=x', referrer: '' };
+      const clean = { url: 'https://app.penoptes.space/?utm_source=x', referrer: '' };
       assert.equal(hook('event', clean), clean, 'clean payloads pass through untouched');
       // www MUST stay listed (#4931): the apex 301s to www in production and
       // the tracker's data-domains check is an exact hostname match — without
       // www, analytics on the canonical host are silently disabled.
       assert.equal(
         firstScript.dataset.domains,
-        'worldmonitor.app,www.worldmonitor.app,tech.worldmonitor.app,finance.worldmonitor.app,commodity.worldmonitor.app,happy.worldmonitor.app,energy.worldmonitor.app',
+        'penoptes.space,app.penoptes.space,tech.penoptes.space,finance.penoptes.space,commodity.penoptes.space,happy.penoptes.space,energy.penoptes.space',
       );
       assert.deepEqual(calls, []);
       firstScript.listeners.get('error')?.();

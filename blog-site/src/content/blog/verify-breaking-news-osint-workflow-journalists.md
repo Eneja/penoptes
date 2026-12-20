@@ -1,7 +1,7 @@
 ---
 title: "Best Practices for Verifying OSINT Feeds During Breaking Events"
 description: "A 7-step OSINT verification framework for breaking news: rapid triage, reverse image search, source rooting, chronolocation, geolocation, media forensics, echo-chamber checks, and live telemetry cross-verification."
-metaTitle: "OSINT Verification Best Practices for Breaking Events | World Monitor"
+metaTitle: "OSINT Verification Best Practices for Breaking Events | Penoptes"
 keywords: "OSINT verification best practices, verify OSINT feeds breaking events, OSINT verification techniques, verify breaking news, OSINT for journalists, open source verification workflow, chronolocation geolocation"
 audience: "Journalists and newsroom editors, OSINT analysts and researchers, fact-checkers, corporate security teams"
 heroImage: "/blog/images/blog/verify-breaking-news-osint-workflow-journalists.jpg"
@@ -63,7 +63,7 @@ Generative AI images, cloned voices, and spliced audio increasingly appear durin
 True corroboration requires **independent evidence chains**. Ten websites and fifty social accounts quoting the exact same unverified Telegram post count as **one source**, not sixty.
 
 - Check whether outlets cite distinct witnesses, different physical sensors, or simply syndicate the same wire copy.
-- Treat multi-feed [geographic convergence](/blog/posts/osint-multi-feed-signal-correlation-early-warning/) (documented in World Monitor's open [convergence implementation](https://github.com/koala73/worldmonitor/blob/5c50df116c/shared/analysis-geo-convergence.ts)) as a **triage lead** that tells you where to investigate next, never as automatic proof of causation.
+- Treat multi-feed [geographic convergence](/blog/posts/osint-multi-feed-signal-correlation-early-warning/) (documented in Penoptes's open [convergence implementation](https://github.com/Eneja/penoptes/blob/5c50df116c/shared/analysis-geo-convergence.ts)) as a **triage lead** that tells you where to investigate next, never as automatic proof of causation.
 
 ## 7. Archive volatile evidence immediately and state confidence explicitly
 
@@ -73,9 +73,9 @@ Maintain a concise **evidence ledger** noting what is confirmed, probable, unver
 
 > *Status: Unconfirmed.* Two news items repeat one unattributed post. AIS shows slower arrivals near the anchorage but does not confirm a full shutdown. Regional connectivity is normal. *Next check:* official port-authority notice and geolocated media with a verified UTC window.
 
-## How World Monitor speeds up OSINT verification triage
+## How Penoptes speeds up OSINT verification triage
 
-World Monitor brings breaking international reporting, explicit outlet **editorial tiers (1–4)**, **propaganda-risk and state-affiliation badges**, independent-publisher corroboration counts (on the [trust page](https://www.worldmonitor.app/trust/)), live ADS-B flights, AIS vessels, NASA FIRMS fires, seismic feeds, and internet outages onto one free map at [worldmonitor.app/dashboard](https://www.worldmonitor.app/dashboard). Use the [Verify breaking news workflow](/use-cases/verify-breaking-news/) to organize leads rapidly — while keeping final human verification and primary archiving outside any single dashboard.
+Penoptes brings breaking international reporting, explicit outlet **editorial tiers (1–4)**, **propaganda-risk and state-affiliation badges**, independent-publisher corroboration counts (on the [trust page](https://app.penoptes.space/trust/)), live ADS-B flights, AIS vessels, NASA FIRMS fires, seismic feeds, and internet outages onto one free map at [penoptes.space/dashboard](https://app.penoptes.space/dashboard). Use the [Verify breaking news workflow](/use-cases/verify-breaking-news/) to organize leads rapidly — while keeping final human verification and primary archiving outside any single dashboard.
 
 ## Frequently Asked Questions
 
@@ -83,9 +83,9 @@ World Monitor brings breaking international reporting, explicit outlet **editori
 
 Split claims into separate who/what/where/when parts, run reverse-image/video checks for recycled clips, trace posts back to the original uploader, verify timestamps and shadows (chronolocation), match landmarks on satellite maps (geolocation), screen for AI-generated artifacts, verify true source independence rather than counting reposts, and archive evidence with explicit confidence labels.
 
-**Can World Monitor verify that a breaking-news claim is true?**
+**Can Penoptes verify that a breaking-news claim is true?**
 
-World Monitor helps organize attributed reporting, outlet tier/state-affiliation labels, corroboration counts, and live flight/vessel/outage/thermal telemetry in one place, but it does not issue human verification verdicts. Analysts and journalists must still evaluate primary evidence before publication.
+Penoptes helps organize attributed reporting, outlet tier/state-affiliation labels, corroboration counts, and live flight/vessel/outage/thermal telemetry in one place, but it does not issue human verification verdicts. Analysts and journalists must still evaluate primary evidence before publication.
 
 **Do several data types or outlets automatically count as independent corroboration?**
 

@@ -32,7 +32,7 @@ transactionally in bounded Durable Object state.
 `/v1/watchdog/status` is the only authenticated GET route. Mutation, verifier,
 watchdog mutation, and operator routes are POST-only and accept closed JSON
 schemas. The Worker has no CORS route and is served only from
-`railway-reconcile-control.worldmonitor.app`. The shipped client rejects every
+`railway-reconcile-control.penoptes.space`. The shipped client rejects every
 other origin before signing a request.
 
 Rotate a role secret only after automatic recovery is disabled, authenticated

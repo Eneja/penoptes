@@ -20,7 +20,7 @@ if (!replay) {
   let html: string | undefined;
   try {
     const response = await fetch(EIA_SCHEDULE_URL, {
-      headers: { 'User-Agent': 'worldmonitor-oil-calendar-check/1.0 (+https://www.worldmonitor.app)' },
+      headers: { 'User-Agent': 'worldmonitor-oil-calendar-check/1.0 (+https://app.penoptes.space)' },
       signal: AbortSignal.timeout(30_000),
     });
     if (response.ok) html = await response.text();

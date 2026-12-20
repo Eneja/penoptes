@@ -50,7 +50,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title">Conflict Events</div>
-    <div class="badge">WorldMonitor Conflict</div>
+    <div class="badge">Penoptes Conflict</div>
   </div>
   <div class="empty" id="empty">Waiting for conflict data…</div>
   <div id="card" style="display:none">

@@ -40,7 +40,7 @@ function briefPayload(overrides: Record<string, unknown> = {}) {
 }
 
 async function render(payload: Record<string, unknown>) {
-  const win: any = new Window({ url: 'https://worldmonitor.app/' });
+  const win: any = new Window({ url: 'https://penoptes.space/' });
   win.document.write(WORLD_BRIEF_APP_HTML);
   await win.happyDOM.waitUntilComplete();
 

@@ -1,7 +1,7 @@
 ---
 title: "How OSINT Analysts Correlate Multi-Feed Signals for Geopolitical Early Warning"
 description: "A methodology guide to multi-feed OSINT signal correlation, spatial-temporal convergence, baseline anomaly detection, and echo-chamber filtering for early crisis warning."
-metaTitle: "OSINT Multi-Feed Signal Correlation & Early Warning Guide | World Monitor"
+metaTitle: "OSINT Multi-Feed Signal Correlation & Early Warning Guide | Penoptes"
 keywords: "OSINT signal correlation, geopolitical early warning system, multi-feed convergence, spatial-temporal convergence, crisis detection OSINT, geographic convergence alerts, focal point detection"
 audience: "OSINT analysts and researchers, geopolitical risk analysts, corporate security teams, macro traders"
 heroImage: "/blog/images/blog/track-global-conflicts-in-real-time.jpg"
@@ -59,14 +59,14 @@ The most dangerous trap in automated OSINT fusion is mistaking **syndicated repe
 
 For step-by-step verification once a convergence cluster fires, follow our [breaking-news OSINT verification workflow](/blog/posts/verify-breaking-news-osint-workflow-journalists/).
 
-## How to run multi-signal convergence early warning in World Monitor
+## How to run multi-signal convergence early warning in Penoptes
 
 You do not have to wire an entire ingestion pipeline from scratch to apply multi-feed convergence operationally:
 
-1. **Inspect live geographic convergence:** Open World Monitor's free [Signal Convergence tool](https://www.worldmonitor.app/tools/signal-convergence/) or toggle convergence overlays on the [live dashboard](https://www.worldmonitor.app/dashboard) to see where multiple independent event categories overlap within a geographic cell and time window (the underlying [geographic convergence methodology](/docs/geographic-convergence) is public and open source).
+1. **Inspect live geographic convergence:** Open Penoptes's free [Signal Convergence tool](https://app.penoptes.space/tools/signal-convergence/) or toggle convergence overlays on the [live dashboard](https://app.penoptes.space/dashboard) to see where multiple independent event categories overlap within a geographic cell and time window (the underlying [geographic convergence methodology](/docs/geographic-convergence) is public and open source).
 2. **Track composite deltas, not just raw pins:** Monitor the [Country Instability Index](/blog/posts/country-instability-index-methodology-explained/) (which fuses conflict, unrest, information, and security families plus bounded boosts for outages, disasters, sanctions, and AIS disruptions) sorted by 24-hour change.
-3. **Configure targeted early-warning alerts:** Free accounts support email and browser-push alerts for up to three countries. **World Monitor Pro** ($39.99/month personal; $49.99/month Pro Business commercial) adds custom country, event-type, severity, and [chokepoint disruption alert rules](/docs/api-notifications) delivered to Slack, Microsoft Teams, Discord, Telegram, email, or HMAC-SHA256 webhooks — plus daily/twice-daily AI digests.
-4. **Automate triage in AI agents:** Query convergence, world briefs, and country risk deltas programmatically through the [World Monitor MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/) or REST API.
+3. **Configure targeted early-warning alerts:** Free accounts support email and browser-push alerts for up to three countries. **Penoptes Pro** ($39.99/month personal; $49.99/month Pro Business commercial) adds custom country, event-type, severity, and [chokepoint disruption alert rules](/docs/api-notifications) delivered to Slack, Microsoft Teams, Discord, Telegram, email, or HMAC-SHA256 webhooks — plus daily/twice-daily AI digests.
+4. **Automate triage in AI agents:** Query convergence, world briefs, and country risk deltas programmatically through the [Penoptes MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/) or REST API.
 
 ## Frequently Asked Questions
 
@@ -76,7 +76,7 @@ Analysts map independent streams — geospatial telemetry (ADS-B flights, AIS sh
 
 **How can I get an early warning when multiple geopolitical signals converge in a region?**
 
-Use a platform with built-in multi-domain geographic convergence and threshold alerting. World Monitor provides a free live [Signal Convergence tool](https://www.worldmonitor.app/tools/signal-convergence/) and multi-layer map, free-account alerts for up to three countries, and Pro alert rules ($39.99/month) that deliver regional escalations and chokepoint anomalies to Slack, Teams, Telegram, Discord, email, or signed webhooks.
+Use a platform with built-in multi-domain geographic convergence and threshold alerting. Penoptes provides a free live [Signal Convergence tool](https://app.penoptes.space/tools/signal-convergence/) and multi-layer map, free-account alerts for up to three countries, and Pro alert rules ($39.99/month) that deliver regional escalations and chokepoint anomalies to Slack, Teams, Telegram, Discord, email, or signed webhooks.
 
 **Does multi-feed signal convergence prove a crisis is confirmed?**
 

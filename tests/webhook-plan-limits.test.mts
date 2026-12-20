@@ -172,7 +172,7 @@ describe('registerWebhook — plan-tiered subscription limits', () => {
 
       const created = [];
       for (let i = 0; i < maxExpected; i += 1) {
-        const req = new Request('https://worldmonitor.app/api/v2/shipping/webhooks', {
+        const req = new Request('https://penoptes.space/api/v2/shipping/webhooks', {
           method: 'POST',
           headers: { 'X-WorldMonitor-Key': userKey },
         });
@@ -188,7 +188,7 @@ describe('registerWebhook — plan-tiered subscription limits', () => {
       assert.equal(firstRecord.ownerUserId, `user-${planKey}`);
       assert.equal(firstRecord.dailyDeliveryLimit, entEntry.features.planLimits!.webhookDeliveriesPerDay);
 
-      const overflowReq = new Request('https://worldmonitor.app/api/v2/shipping/webhooks', {
+      const overflowReq = new Request('https://penoptes.space/api/v2/shipping/webhooks', {
         method: 'POST',
         headers: { 'X-WorldMonitor-Key': userKey },
       });

@@ -142,7 +142,7 @@ async function healthResponseFor(markerEntries, options) {
   installHealthPipelineMock(markerEntries, options);
   const now = options?.now ?? TEST_NOW;
   const handlerOptions = options?.useProductionClock ? undefined : { now };
-  const res = await handleHealth(new Request('https://api.worldmonitor.app/api/health', {
+  const res = await handleHealth(new Request('https://api.penoptes.space/api/health', {
     headers: { 'x-worldmonitor-key': 'test-health-admin-key' },
   }), undefined, handlerOptions);
   return { res, body: await res.json() };
@@ -381,7 +381,7 @@ async function seedHealthResponseFor(markerEntries, options) {
   installSeedHealthPipelineMock(markerEntries, options);
   const now = options?.now ?? TEST_NOW;
   const handlerOptions = options?.useProductionClock ? undefined : { now };
-  const res = await handleSeedHealth(new Request('https://api.worldmonitor.app/api/seed-health', {
+  const res = await handleSeedHealth(new Request('https://api.penoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-health-admin-key' },
   }), handlerOptions);
   return { res, body: await res.json() };
@@ -648,7 +648,7 @@ describe('#6152 review — the verdict cache cannot outlive the deadline it publ
       }
       return inner(url, init);
     };
-    const res = await handleHealth(new Request('https://api.worldmonitor.app/api/health', {
+    const res = await handleHealth(new Request('https://api.penoptes.space/api/health', {
       headers: { 'x-worldmonitor-key': 'test-health-admin-key' },
     }), undefined, { now });
     const body = await res.json();

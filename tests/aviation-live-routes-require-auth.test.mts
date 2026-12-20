@@ -88,7 +88,7 @@ function installFetchMock() {
 
 function ctx(headers: Record<string, string> = {}) {
   return {
-    request: new Request('https://api.worldmonitor.app/api/aviation/v1/x', { headers }),
+    request: new Request('https://api.penoptes.space/api/aviation/v1/x', { headers }),
     pathParams: {},
     headers: {},
   };

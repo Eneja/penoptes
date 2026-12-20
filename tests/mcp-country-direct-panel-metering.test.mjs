@@ -30,7 +30,7 @@ describe('direct country paid original reuse', () => {
     delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
     brief = nativeBrief(); digest = nativeDigest(); risk = nativeRisk();
     globalThis.fetch = async (input, options = {}) => {
-      const url = new URL(String(input)); assert.equal(url.origin, 'https://api.worldmonitor.app');
+      const url = new URL(String(input)); assert.equal(url.origin, 'https://api.penoptes.space');
       assert.ok(options.headers['User-Agent']); assert.ok(options.signal);
       const body = options.body ? JSON.parse(options.body) : undefined;
       calls.push({ path: url.pathname, search: url.search, method: options.method ?? 'GET', body });

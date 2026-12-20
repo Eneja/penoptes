@@ -1,14 +1,14 @@
 import { safeStorageGet, safeStorageSet } from '@/utils/safe-storage';
 
-const COOKIE_DOMAIN = '.worldmonitor.app';
+const COOKIE_DOMAIN = '.penoptes.space';
 const MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
 
 function usesCookies(): boolean {
-  return location.hostname.endsWith('worldmonitor.app');
+  return location.hostname.endsWith('penoptes.space');
 }
 
 export function getDismissed(key: string): boolean {
-  // The shared cookie carries a dismissal across *.worldmonitor.app. A browser
+  // The shared cookie carries a dismissal across *.penoptes.space. A browser
   // that drops that write still keeps the same-origin copy in localStorage.
   if (usesCookies() && document.cookie.split('; ').some((c) => c === `${key}=1`)) {
     return true;

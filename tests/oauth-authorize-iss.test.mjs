@@ -12,8 +12,8 @@
  * The metadata `issuer` is host-derived (api/_agent-metadata.ts), but the
  * authorization response can leave from a different host than the one the
  * client discovered: the consent form's native submit targets
- * api.worldmonitor.app, and the Pro flow always lands on
- * api.worldmonitor.app/oauth/authorize-pro. So the issuer is captured on the
+ * api.penoptes.space, and the Pro flow always lands on
+ * api.penoptes.space/oauth/authorize-pro. So the issuer is captured on the
  * GET /oauth/authorize that starts the flow (the host whose metadata named that
  * endpoint), stored in the server-held nonce, and replayed from there.
  */
@@ -101,7 +101,7 @@ async function startFlow(host) {
   }).toString();
   const res = await authorizeHandler(new Request(url, { headers: { host } }));
   // Our hosts hand off to the grant page; elsewhere the consent page renders.
-  const ours = host === 'worldmonitor.app' || host.endsWith('.worldmonitor.app');
+  const ours = host === 'penoptes.space' || host.endsWith('.penoptes.space');
   assert.equal(res.status, ours ? 302 : 200, 'authorize starts the flow');
   flowCookie = (res.headers.get('Set-Cookie') ?? '').split(';')[0];
   const nonceKey = [...store.keys()].find((k) => k.startsWith('oauth:nonce:'));
@@ -109,7 +109,7 @@ async function startFlow(host) {
   return { nonce: nonceKey.slice('oauth:nonce:'.length), nonceData: JSON.parse(store.get(nonceKey)) };
 }
 
-function submitConsent(nonce, { host = 'api.worldmonitor.app', xhr = false, apiKey = ENTERPRISE_KEY, cookie = flowCookie } = {}) {
+function submitConsent(nonce, { host = 'api.penoptes.space', xhr = false, apiKey = ENTERPRISE_KEY, cookie = flowCookie } = {}) {
   const body = new URLSearchParams({ api_key: apiKey, _nonce: nonce, ...(xhr ? { _js: '1' } : {}) });
   return authorizeHandler(new Request(`https://${host}/oauth/authorize`, {
     method: 'POST',
@@ -121,7 +121,7 @@ function submitConsent(nonce, { host = 'api.worldmonitor.app', xhr = false, apiK
 describe('RFC 9207 — authorization server metadata', () => {
   it('advertises authorization_response_iss_parameter_supported on every host', async () => {
     const { default: asHandler } = await import('../api/oauth-authorization-server.ts');
-    for (const host of ['worldmonitor.app', 'www.worldmonitor.app', 'api.worldmonitor.app']) {
+    for (const host of ['penoptes.space', 'app.penoptes.space', 'api.penoptes.space']) {
       const res = await asHandler(new Request(`https://${host}/.well-known/oauth-authorization-server`, { headers: { host } }));
       const json = await res.json();
       assert.equal(json.authorization_response_iss_parameter_supported, true, host);
@@ -132,7 +132,7 @@ describe('RFC 9207 — authorization server metadata', () => {
 describe('OpenID Connect prompt=create — authorization server metadata', () => {
   it('lists only the prompt values /oauth/authorize honours, on every host', async () => {
     const { default: asHandler } = await import('../api/oauth-authorization-server.ts');
-    for (const host of ['worldmonitor.app', 'www.worldmonitor.app', 'api.worldmonitor.app']) {
+    for (const host of ['penoptes.space', 'app.penoptes.space', 'api.penoptes.space']) {
       const res = await asHandler(new Request(`https://${host}/.well-known/oauth-authorization-server`, { headers: { host } }));
       const json = await res.json();
       assert.deepEqual(json.prompt_values_supported, ['consent', 'create'], host);
@@ -143,17 +143,17 @@ describe('OpenID Connect prompt=create — authorization server metadata', () =>
 describe('RFC 9207 — issuer captured when the flow starts', () => {
   it('derives the same origin as the AS metadata issuer, including spoofed-Host fallback', () => {
     const hosts = [
-      'worldmonitor.app', 'www.worldmonitor.app', 'api.worldmonitor.app', 'tech.worldmonitor.app',
-      'API.WorldMonitor.app', 'evil.com', 'worldmonitor.app.evil.com', 'evilworldmonitor.app',
-      'x.y.worldmonitor.app', 'api.worldmonitor.app:443',
+      'penoptes.space', 'app.penoptes.space', 'api.penoptes.space', 'tech.penoptes.space',
+      'API.WorldMonitor.app', 'evil.com', 'penoptes.space.evil.com', 'evilpenoptes.space',
+      'x.y.penoptes.space', 'api.penoptes.space:443',
     ];
     for (const host of hosts) {
-      const req = new Request('https://worldmonitor.app/oauth/authorize', { headers: { host } });
+      const req = new Request('https://penoptes.space/oauth/authorize', { headers: { host } });
       assert.equal(resolveAuthorizationIssuer(req), resolveMetadataOrigin(req), host);
     }
   });
 
-  for (const host of ['worldmonitor.app', 'www.worldmonitor.app', 'api.worldmonitor.app']) {
+  for (const host of ['penoptes.space', 'app.penoptes.space', 'api.penoptes.space']) {
     it(`GET on ${host} stores iss=https://${host} in the nonce`, async () => {
       installRedisStub();
       registerClient();
@@ -167,39 +167,39 @@ describe('RFC 9207 — API-key consent redirect carries iss', () => {
   it('native form submit landing on api.* returns the issuer the client discovered (www)', async () => {
     installRedisStub();
     registerClient();
-    const { nonce } = await startFlow('www.worldmonitor.app');
-    const res = await submitConsent(nonce, { host: 'api.worldmonitor.app' });
+    const { nonce } = await startFlow('app.penoptes.space');
+    const res = await submitConsent(nonce, { host: 'api.penoptes.space' });
     assert.equal(res.status, 302);
     const loc = new URL(res.headers.get('Location'));
     assert.equal(loc.origin + loc.pathname, REDIRECT_URI);
     assert.ok(loc.searchParams.get('code'));
     assert.equal(loc.searchParams.get('state'), 'state_abc');
-    assert.equal(loc.searchParams.get('iss'), 'https://www.worldmonitor.app');
+    assert.equal(loc.searchParams.get('iss'), 'https://app.penoptes.space');
   });
 
   it('JS (XHR) submit returns a location carrying iss', async () => {
     installRedisStub();
     registerClient();
-    const { nonce } = await startFlow('worldmonitor.app');
-    const res = await submitConsent(nonce, { host: 'worldmonitor.app', xhr: true });
+    const { nonce } = await startFlow('penoptes.space');
+    const res = await submitConsent(nonce, { host: 'penoptes.space', xhr: true });
     assert.equal(res.status, 200);
     const { location } = await res.json();
-    assert.equal(new URL(location).searchParams.get('iss'), 'https://worldmonitor.app');
+    assert.equal(new URL(location).searchParams.get('iss'), 'https://penoptes.space');
   });
 
   it('a bad-key retry mints a fresh nonce that still carries the original issuer', async () => {
     installRedisStub();
     registerClient();
-    const { nonce } = await startFlow('www.worldmonitor.app');
-    const retry = await submitConsent(nonce, { host: 'www.worldmonitor.app', xhr: true, apiKey: 'not-a-valid-key' });
+    const { nonce } = await startFlow('app.penoptes.space');
+    const retry = await submitConsent(nonce, { host: 'app.penoptes.space', xhr: true, apiKey: 'not-a-valid-key' });
     assert.equal(retry.status, 400);
     const { error, nonce: retryNonce } = await retry.json();
     assert.equal(error, 'invalid_key');
     assert.ok(retryNonce && retryNonce !== nonce);
 
-    const res = await submitConsent(retryNonce, { host: 'api.worldmonitor.app' });
+    const res = await submitConsent(retryNonce, { host: 'api.penoptes.space' });
     assert.equal(res.status, 302);
-    assert.equal(new URL(res.headers.get('Location')).searchParams.get('iss'), 'https://www.worldmonitor.app');
+    assert.equal(new URL(res.headers.get('Location')).searchParams.get('iss'), 'https://app.penoptes.space');
   });
 
   it('a nonce stored before the deploy (no iss) redirects without an iss param', async () => {

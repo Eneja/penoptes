@@ -13,12 +13,12 @@ export const MCP_ATTRIBUTION_SOURCE = MCP_UPGRADE_UTM_CAMPAIGN;
 export const MCP_UPGRADE_WEB_ATTRIBUTION_SOURCE = 'mcp-upgrade-web';
 
 export const MCP_UPGRADE_URL =
-  `https://worldmonitor.app/pro`
+  `https://penoptes.space/pro`
   + `?utm_source=${MCP_UPGRADE_UTM_SOURCE}`
   + `&utm_medium=${MCP_UPGRADE_UTM_MEDIUM}`
   + `&utm_campaign=${MCP_UPGRADE_UTM_CAMPAIGN}`;
 
-export const MCP_FREE_UPGRADE_BASE_URL = 'https://www.worldmonitor.app/mcp-upgrade';
+export const MCP_FREE_UPGRADE_BASE_URL = 'https://app.penoptes.space/mcp-upgrade';
 export const MCP_FREE_UPGRADE_RETURN_URL = `${MCP_FREE_UPGRADE_BASE_URL}?checkout=success`;
 export const MCP_ELIGIBLE_USER_TTL_SECONDS = 30 * 24 * 60 * 60;
 

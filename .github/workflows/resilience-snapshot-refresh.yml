@@ -67,7 +67,7 @@ jobs:
       - name: Capture the current full-universe ranking
         if: steps.reconcile.outputs.skip != 'true'
         env:
-          API_BASE: https://api.worldmonitor.app
+          API_BASE: https://api.penoptes.space
           WORLDMONITOR_API_KEY: ${{ secrets.WORLDMONITOR_API_KEY }}
         run: |
           if [ -z "$WORLDMONITOR_API_KEY" ]; then

@@ -30,7 +30,7 @@ describe('checkout retry after authentication', () => {
   const tier = { monthlyProductId: 'pdt_A', annualProductId: 'pdt_B' };
   for (const productId of [tier.monthlyProductId, tier.annualProductId]) {
     it(`keeps ${productId} selected after the return URL is consumed`, () => {
-      const url = new URL(buildCheckoutReturnUrl('https://www.worldmonitor.app/pro#pricing', productId));
+      const url = new URL(buildCheckoutReturnUrl('https://app.penoptes.space/pro#pricing', productId));
       const intent = parseCheckoutIntentFromSearch(url.search);
       url.search = stripCheckoutIntentFromSearch(url.search);
       assert.equal(parseCheckoutIntentFromSearch(url.search), null);
@@ -180,7 +180,7 @@ describe('stripCheckoutIntentFromSearch', () => {
 
 describe('buildCheckoutReturnUrl', () => {
   it('appends checkout params to a clean current URL', () => {
-    const returnUrl = buildCheckoutReturnUrl('https://worldmonitor.app/pro', 'pro_monthly');
+    const returnUrl = buildCheckoutReturnUrl('https://penoptes.space/pro', 'pro_monthly');
     const url = new URL(returnUrl);
     assert.equal(url.searchParams.get(CHECKOUT_PRODUCT_PARAM), 'pro_monthly');
     assert.equal(url.searchParams.get(CHECKOUT_REF_PARAM), null);
@@ -190,7 +190,7 @@ describe('buildCheckoutReturnUrl', () => {
   it('overwrites stale checkout params when the user clicks a different tier', () => {
     // User clicks Pro, dismisses sign-in, clicks Enterprise. returnUrl
     // for the second click must not carry Pro's intent.
-    const firstClick = buildCheckoutReturnUrl('https://worldmonitor.app/pro', 'pro_monthly');
+    const firstClick = buildCheckoutReturnUrl('https://penoptes.space/pro', 'pro_monthly');
     const secondClick = buildCheckoutReturnUrl(firstClick, 'enterprise');
     const url = new URL(secondClick);
     assert.equal(url.searchParams.get(CHECKOUT_PRODUCT_PARAM), 'enterprise');
@@ -199,7 +199,7 @@ describe('buildCheckoutReturnUrl', () => {
   });
 
   it('includes referralCode + discountCode when provided', () => {
-    const returnUrl = buildCheckoutReturnUrl('https://worldmonitor.app/pro', 'pro_annual', {
+    const returnUrl = buildCheckoutReturnUrl('https://penoptes.space/pro', 'pro_annual', {
       referralCode: 'abc',
       discountCode: 'SAVE20',
     });
@@ -211,7 +211,7 @@ describe('buildCheckoutReturnUrl', () => {
 
   it('preserves unrelated query params on the current URL (utm, etc.)', () => {
     const returnUrl = buildCheckoutReturnUrl(
-      'https://worldmonitor.app/pro?utm_source=email',
+      'https://penoptes.space/pro?utm_source=email',
       'pro_monthly',
     );
     const url = new URL(returnUrl);
@@ -221,7 +221,7 @@ describe('buildCheckoutReturnUrl', () => {
 
   it('preserves pathname and hash (e.g., returning to /pro#enterprise)', () => {
     const returnUrl = buildCheckoutReturnUrl(
-      'https://worldmonitor.app/pro#pricing',
+      'https://penoptes.space/pro#pricing',
       'pro_monthly',
     );
     const url = new URL(returnUrl);
@@ -230,7 +230,7 @@ describe('buildCheckoutReturnUrl', () => {
   });
 
   it('carries preview attribution and desktop handoff through sign-in', () => {
-    const returnUrl = buildCheckoutReturnUrl('https://worldmonitor.app/pro', 'pro_monthly', {
+    const returnUrl = buildCheckoutReturnUrl('https://penoptes.space/pro', 'pro_monthly', {
       checkoutAttribution: {
         missionId: 'crisis-desk',
         panelKey: 'cii',
@@ -253,7 +253,7 @@ describe('buildCheckoutReturnUrl', () => {
 describe('reviewer scenario coverage (regression guards)', () => {
   it('scenario 1: click paid tier signed-out → sign in → checkout auto-resumes', () => {
     // 1. Signed-out click builds returnUrl with intent
-    const returnUrl = buildCheckoutReturnUrl('https://worldmonitor.app/pro', 'pro_monthly', {
+    const returnUrl = buildCheckoutReturnUrl('https://penoptes.space/pro', 'pro_monthly', {
       referralCode: 'abc',
     });
     // 2. Clerk redirects user to returnUrl after successful sign-in

@@ -1270,7 +1270,7 @@ test('a curated exclusion keeps its reviewer-written credit', () => {
   const curated = {
     host: 'api.axiom.co',
     provider: 'Axiom',
-    license: 'Excluded: World Monitor operational telemetry, not an external data provider',
+    license: 'Excluded: Penoptes operational telemetry, not an external data provider',
     attribution: 'Not an upstream dataset.',
     observed: true,
     kind: 'structured',

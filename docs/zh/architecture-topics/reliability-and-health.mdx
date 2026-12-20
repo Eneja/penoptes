@@ -1,9 +1,9 @@
 ---
 title: "可靠性、健康与新鲜度"
-description: "World Monitor 的错误追踪、熔断器、优雅降级、系统健康指示器、数据新鲜度等级与服务状态监控，说明仪表盘如何向用户明确展示数据缺口、过期来源与降级状态，而不是默默显示陈旧数据，面向评估平台的工程师与希望参与贡献的开发者阅读。"
+description: "Penoptes 的错误追踪、熔断器、优雅降级、系统健康指示器、数据新鲜度等级与服务状态监控，说明仪表盘如何向用户明确展示数据缺口、过期来源与降级状态，而不是默默显示陈旧数据，面向评估平台的工程师与希望参与贡献的开发者阅读。"
 ---
 
-本页属于[设计哲学](/zh/architecture)指南，该页索引全部主题。部署拓扑、目录结构与 CI/CD 请参阅 [`ARCHITECTURE.md`](https://github.com/koala73/worldmonitor/blob/main/ARCHITECTURE.md)。
+本页属于[设计哲学](/zh/architecture)指南，该页索引全部主题。部署拓扑、目录结构与 CI/CD 请参阅 [`ARCHITECTURE.md`](https://github.com/Eneja/penoptes/blob/main/ARCHITECTURE.md)。
 
 ---
 
@@ -15,7 +15,7 @@ Sentry SDK 初始化包含 `beforeSend` 钩子和 `ignoreErrors` 列表，抑制
 
 ### 错误追踪与生产强化
 
-Sentry 在生产环境中捕获未处理异常和 Promise 拒绝，具备环境感知路由（生产环境在 `worldmonitor.app`，预览环境在 `*.vercel.app`，localhost 和 Tauri 桌面端禁用）。
+Sentry 在生产环境中捕获未处理异常和 Promise 拒绝，具备环境感知路由（生产环境在 `penoptes.space`，预览环境在 `*.vercel.app`，localhost 和 Tauri 桌面端禁用）。
 
 配置包含 30+ 个 `ignoreErrors` 模式，抑制以下噪声：
 
@@ -222,7 +222,7 @@ If core sources unavailable:
 
 ## 服务状态监控
 
-服务状态面板追踪 WorldMonitor 用户可能依赖的外部服务的运行健康度。
+服务状态面板追踪 Penoptes 用户可能依赖的外部服务的运行健康度。
 
 ### 受监控服务
 

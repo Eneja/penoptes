@@ -78,7 +78,7 @@ describe('resilience score trace generations', () => {
     }
 
     const response = await getResilienceIndicators(
-      { request: new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-indicators?countryCode=NO') } as never,
+      { request: new Request('https://penoptes.space/api/resilience/v1/get-resilience-indicators?countryCode=NO') } as never,
       { countryCode: 'NO' },
     );
     for (const dimension of response.dimensions) {

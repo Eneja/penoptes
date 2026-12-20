@@ -1320,7 +1320,7 @@ describe('a prolonged relay rejection is visible in /api/seed-health', () => {
   }
 
   async function readSeedHealth() {
-    const res = await seedHealthHandler(new Request('https://api.worldmonitor.app/api/seed-health', {
+    const res = await seedHealthHandler(new Request('https://api.penoptes.space/api/seed-health', {
       headers: { 'X-WorldMonitor-Key': 'test-key' },
     }));
     return { res, body: await res.json() };

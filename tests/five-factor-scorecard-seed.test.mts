@@ -260,7 +260,7 @@ describe('five-factor atomic snapshot', () => {
         init = requestInit;
         return new Response(JSON.stringify([{ result: null }]), { status: 200 });
       });
-      assert.equal((init?.headers as Record<string, string>)['User-Agent'], 'WorldMonitor-Seed/1.0 (https://worldmonitor.app)');
+      assert.equal((init?.headers as Record<string, string>)['User-Agent'], 'WorldMonitor-Seed/1.0 (https://penoptes.space)');
       await assert.rejects(() => redisPipeline([['GET', 'key']], async () => new Response('', { status: 503 })), /HTTP 503/);
     } finally {
       if (originalUrl == null) delete process.env.UPSTASH_REDIS_REST_URL;

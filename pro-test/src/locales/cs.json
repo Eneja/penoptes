@@ -25,7 +25,7 @@
     "noiseTitle": "Vězte první",
     "noiseDesc": "AIS anomálie → skok Brent → váš Slack za méně než minutu. Signál, ne titulky.",
     "fasterTitle": "Zeptejte se na cokoli",
-    "fasterDesc": "Chatujte se stejnými živými službami, které vidí váš dashboard. WM Analyst, nepřetržitě.",
+    "fasterDesc": "Chatujte se stejnými živými službami, které vidí váš dashboard. Penoptes Analyst, nepřetržitě.",
     "controlTitle": "Postavte cokoli",
     "controlDesc": "Custom widget builder (HTML/CSS/JS + AI) plus MCP pro vlastní AI workflow.",
     "deeperTitle": "Probuďte se informovaní",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Zeptejte se",
-    "askItDesc": "WM Analyst chat. Živé služby dotazovatelné v běžné angličtině.",
+    "askItDesc": "Penoptes Analyst chat. Živé služby dotazovatelné v běžné angličtině.",
     "subscribeIt": "Odebírejte",
     "subscribeItDesc": "AI digest ve vašem tempu: denně, dvakrát denně nebo týdně. Slack, Teams, Discord, Telegram, E-mail, webhook.",
     "buildOnIt": "Stavte na tom",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · E-mail · Webhook · AES-256 šifrované · Tiché hodiny"
   },
   "livePreview": {
-    "windowTitle": "worldmonitor.app — Živý dashboard",
+    "windowTitle": "penoptes.space — Živý dashboard",
     "openFullScreen": "Otevřít na celé obrazovce",
     "tryLiveDashboard": "Vyzkoušejte živý dashboard",
-    "iframeTitle": "World Monitor — Živý zpravodajský dashboard",
+    "iframeTitle": "Penoptes — Živý zpravodajský dashboard",
     "description": "Globus 3D WebGL · interaktivní mapové vrstvy · data trhu, makra, geopolitiky, energetiky a infrastruktury v reálném čase"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Dosažené země"
   },
   "audience": {
-    "title": "Pro koho je World Monitor určen?",
+    "title": "Pro koho je Penoptes určen?",
     "investorsTitle": "Investoři a správci portfolií",
     "investorsDesc": "Sledujte globální akcie, cíle analytiků, oceňovací metriky a makro ukazatele spolu s geopolitickými rizikovými signály.",
     "tradersTitle": "Obchodníci s energií a komoditami",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "API ÚROVEŇ",
-    "title": "Jak API a agenti používají World Monitor?",
-    "subtitle": "Pro vývojáře, analytiky a týmy stavějící na datech World Monitor. Samostatné od Pro — použijte obě nebo jen jedno.",
+    "title": "Jak API a agenti používají Penoptes?",
+    "subtitle": "Pro vývojáře, analytiky a týmy stavějící na datech Penoptes. Samostatné od Pro — použijte obě nebo jen jedno.",
     "restApi": "REST API napříč doménami služeb — oficiální SDK pro JavaScript, Python, Ruby, Go",
     "authenticated": "Ověřeno klíčem, rate-limited dle úrovně",
     "structured": "Strukturované JSON s cache hlavičkami a OpenAPI 3.1 dokumentací",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "ENTERPRISE ÚROVEŇ",
-    "title": "Co obsahuje World Monitor Enterprise?",
+    "title": "Co obsahuje Penoptes Enterprise?",
     "subtitle": "Pro vlády, instituce, trading desky a organizace potřebující plnou platformu s maximálním zabezpečením, AI agenty, TV aplikacemi a hloubkou dat.",
     "security": "Zabezpečení na vládní úrovni, na základě smlouvy",
     "securityDesc": "Na základě smlouvy: nasazení bez připojení k síti, on-premises Docker, vyhrazený cloudový tenant, SSO/MFA, úplný auditní záznam a cesta k SOC 2 Type II.",
     "aiAgents": "AI agenti a MCP",
-    "aiAgentsDesc": "Autonomní zpravodajští agenti s investor personami. Připojte World Monitor jako nástroj ke Claude, GPT nebo vlastním LLM přes MCP.",
+    "aiAgentsDesc": "Autonomní zpravodajští agenti s investor personami. Připojte Penoptes jako nástroj ke Claude, GPT nebo vlastním LLM přes MCP.",
     "dataLayers": "Rozšířené datové vrstvy",
     "dataLayersDesc": "Desítky tisíc infrastrukturních objektů zmapovaných po celém světě. Satelitní snímky s detekcí změn a SAR na základě smlouvy.",
     "connectors": "Datové konektory",
@@ -157,10 +157,10 @@
     "submitContact": "Odeslat zprávu",
     "contactSending": "Odesílání...",
     "contactSent": "Zpráva odeslána. Budeme v kontaktu.",
-    "contactFailed": "Odeslání selhalo. Napište na enterprise@worldmonitor.app"
+    "contactFailed": "Odeslání selhalo. Napište na enterprise@penoptes.space"
   },
   "pricingTable": {
-    "title": "Jak se plány World Monitor srovnávají?",
+    "title": "Jak se plány Penoptes srovnávají?",
     "feature": "Funkce",
     "rowPrice": "Cena",
     "rowLicense": "Licence",
@@ -192,8 +192,8 @@
     "noteBelow": "Jádro platformy zůstává zdarma. Placené plány odemykají equity research, makro analytiku, AI briefingy a organizační použití."
   },
   "faq": {
-    "title": "Často kladené otázky o World Monitor Pro",
-    "q1": "Je World Monitor stále zdarma?",
+    "title": "Často kladené otázky o Penoptes Pro",
+    "q1": "Je Penoptes stále zdarma?",
     "a1": "Ano. Základní platforma zůstává zdarma. Pro přidává akciový výzkum, makroanalytiku a AI briefingy. Pro Business přidává komerční licenci a export dat. Enterprise přidává nasazení týmu a TV aplikace.",
     "q2": "Proč platit za Pro?",
     "a2": "Pro je pro investory, analytiky a profesionály, kteří chtějí monitoring akcií, geopolitickou analýzu, ekonomickou analytiku a denní AI briefingy — vše v jednom účtu.",
@@ -202,17 +202,17 @@
     "q4": "Mohu začít s Pro a upgradovat později?",
     "a4": "Ano. Pro je pro osobní použití. Pro Business (49,99 USD/měsíc) přidává komerční licenci, export dat, 25 dashboardů a 250 volání MCP/den. Plány API pokrývají programatický přístup a Enterprise pokrývá vlastní nasazení. Pro přechod z Pro na Pro Business zvolte Pro Business, když jste přihlášeni: předplatné se převede, před potvrzením uvidíte dnešní částku a fakturační období začne znovu od toho dne.",
     "q5": "Je to jen pro monitoring konfliktů?",
-    "a5": "Ne. World Monitor je především globální zpravodajská platforma pokrývající akciové trhy, makroekonomii, geopolitickou analýzu, energii, infrastrukturu a další. Sledování konfliktů je jedna z mnoha schopností — ne hlavní zaměření.",
+    "a5": "Ne. Penoptes je především globální zpravodajská platforma pokrývající akciové trhy, makroekonomii, geopolitickou analýzu, energii, infrastrukturu a další. Sledování konfliktů je jedna z mnoha schopností — ne hlavní zaměření.",
     "q6": "Proč udržovat jádro platformy zdarma?",
     "a6": "Protože veřejný přístup je důležitý. Placené plány financují hlubší workflow pro vážné uživatele a organizace.",
     "q7": "Mohu stále používat své vlastní API klíče?",
-    "a7": "Ano. Lokální kopie nebo desktopová aplikace běží na vašich vlastních klíčích bez našeho plánu, včetně vašeho AI: OpenRouter, lokální Ollama, nebo na lokální kopii jakýkoli kompatibilní endpoint, například vaše vlastní OpenAI API. Na worldmonitor.app Pro znamená, že si nemusíte registrovat u oddělených služeb.",
+    "a7": "Ano. Lokální kopie nebo desktopová aplikace běží na vašich vlastních klíčích bez našeho plánu, včetně vašeho AI: OpenRouter, lokální Ollama, nebo na lokální kopii jakýkoli kompatibilní endpoint, například vaše vlastní OpenAI API. Na penoptes.space Pro znamená, že si nemusíte registrovat u oddělených služeb.",
     "q8": "Co je MCP?",
-    "a8": "MCP umožňuje AI agentům — Claude, GPT, vlastním LLM — používat World Monitor jako nástroj, dotazování registrovaných služeb. Zahrnuto v Pro. Enterprise přidává privátní MCP servery a vlastní nasazení.",
+    "a8": "MCP umožňuje AI agentům — Claude, GPT, vlastním LLM — používat Penoptes jako nástroj, dotazování registrovaných služeb. Zahrnuto v Pro. Enterprise přidává privátní MCP servery a vlastní nasazení.",
     "q9": "Mohu stavět vlastní panely?",
     "a9": "Ano. Pro obsahuje Custom Widget Builder — stavte panely z HTML, CSS a JavaScriptu s úpravami pomocí AI.",
-    "q10": "Mohu připojit Claude nebo GPT k World Monitor?",
-    "a10": "Ano. MCP je v ceně Pro — připojte World Monitor ke Claude, GPT nebo jakémukoliv LLM kompatibilnímu s MCP jako živý nástroj.",
+    "q10": "Mohu připojit Claude nebo GPT k Penoptes?",
+    "a10": "Ano. MCP je v ceně Pro — připojte Penoptes ke Claude, GPT nebo jakémukoliv LLM kompatibilnímu s MCP jako živý nástroj.",
     "q11": "Jak personalizovaný je digest?",
     "a11": "Zvolte si svůj rytmus — denně, dvakrát denně nebo týdně. Přehodnocujeme každý sledovaný příspěvek podle vašich pravidel upozornění a sledovacího seznamu, deduplikujeme napříč zdroji a posíláme až 30 řazených položek s AI vyhodnocením a signály k monitorování zapsanými do vašeho kontextu. Upozornění v reálném čase jsou také dostupná pro kritické události.",
     "q12": "Jaká je frekvence obnovování?",
@@ -220,11 +220,11 @@
     "q13": "Kam jdou má data?",
     "a13": "Notifikační kanály jsou šifrovány AES-256 v klidu. Digesty nikdy neopouštějí naši pipeline bez redakce.",
     "q14": "Již platím za ChatGPT nebo Claude. Co Pro přidává?",
-    "a14": "Data, která váš model nemá. Pro vám dává živé kanály, sledování lodí a letadel, údaje o trzích a konfliktech, korelované a skórované, plus upozornění a prohledávatelnou historii. Připojte svůj vlastní ChatGPT nebo Claude přes MCP a funguje s těmito daty. Raději provozujete vše na vlastních klíčích? Spusťte si World Monitor zdarma."
+    "a14": "Data, která váš model nemá. Pro vám dává živé kanály, sledování lodí a letadel, údaje o trzích a konfliktech, korelované a skórované, plus upozornění a prohledávatelnou historii. Připojte svůj vlastní ChatGPT nebo Claude přes MCP a funguje s těmito daty. Raději provozujete vše na vlastních klíčích? Spusťte si Penoptes zdarma."
   },
   "finalCta": {
     "title": "Jak začít s Pro nebo mluvit se prodejním týmem?",
-    "subtitle": "Používejte World Monitor zdarma, nebo upgradujte pro equity research, makro analytiku a AI briefingy. Pokud vaše organizace potřebuje týmový přístup, TV aplikace nebo API podporu, pojďme si promluvit.",
+    "subtitle": "Používejte Penoptes zdarma, nebo upgradujte pro equity research, makro analytiku a AI briefingy. Pokud vaše organizace potřebuje týmový přístup, TV aplikace nebo API podporu, pojďme si promluvit.",
     "talkToSales": "Kontaktovat prodej"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "Brzy",
   "meta": {
-    "title": "World Monitor Pro | AI zpravodajství a MCP",
-    "description": "World Monitor Pro přidává AI analytika, plánované zpravodajské přehledy, vlastní widgety, průzkum trhu a přístup MCP k živým geopolitickým a finančním datům.",
-    "ogTitle": "World Monitor Pro | Geopolitická AI",
-    "ogDescription": "Ptejte se, přihlašte se k odběru, stavte na tom. WM Analyst chat, AI souhrn podle vašeho rozvrhu (denně, dvakrát denně nebo týdně), vlastní stavitel widgetů a MCP pro Claude/GPT — napříč živými službami v jednom účtu."
+    "title": "Penoptes Pro | AI zpravodajství a MCP",
+    "description": "Penoptes Pro přidává AI analytika, plánované zpravodajské přehledy, vlastní widgety, průzkum trhu a přístup MCP k živým geopolitickým a finančním datům.",
+    "ogTitle": "Penoptes Pro | Geopolitická AI",
+    "ogDescription": "Ptejte se, přihlašte se k odběru, stavte na tom. Penoptes Analyst chat, AI souhrn podle vašeho rozvrhu (denně, dvakrát denně nebo týdně), vlastní stavitel widgetů a MCP pro Claude/GPT — napříč živými službami v jednom účtu."
   },
   "pricing": {
     "suffixForever": "navždy",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/rok",
     "amountCustom": "Vlastní",
     "opening": "Otevírání…",
-    "headerTitle": "Kolik stojí World Monitor?",
+    "headerTitle": "Kolik stojí Penoptes?",
     "headerSubtitle": "Od monitorování v reálném čase až po kompletní infrastrukturu pro zpravodajství. Zvolte úroveň, která vyhovuje vaší misi.",
     "billingMonthly": "Měsíčně",
     "billingAnnual": "Ročně",
@@ -270,12 +270,12 @@
         "description": "Kompletní dashboard pro zpravodajství",
         "features": [
           "Vše z bezplatné verze — panely, zdroje a sledované země bez omezení",
-          "WM Analyst chat + AI analýza akcií a backtesting",
+          "Penoptes Analyst chat + AI analýza akcií a backtesting",
           "Modelování nákladových šoků a testy zátěže supply chain",
           "Historické vyhledávání v paměti, časové osy a podobné události",
           "Divergence fyzických kovů, koncentrace minerálů a data o státního dluhu",
           "Plánovaný AI přehled + stroj s pravidly upozornění",
-          "Živá data World Monitor v ChatGPT, Claude Desktop a dalších AI klientech (MCP, 50 volání/den)",
+          "Živá data Penoptes v ChatGPT, Claude Desktop a dalších AI klientech (MCP, 50 volání/den)",
           "Vlastní widgety a 10 dashboardů (vs 3)",
           "Klíč pro desktopovou aplikaci (2 klíče)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Kontaktujte prodej"
       },
       "apiBusiness": {
-        "description": "Spusťte vlastní produkt na datech World Monitoru",
+        "description": "Spusťte vlastní produkt na datech Penoptesu",
         "features": [
           "Vše z API Starter",
           "Práva na redistribuci R1–R3 pro produkty určené zákazníkům",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Spusťte si to sami, zdarma",
-      "body": "World Monitor je open source (AGPL-3.0). Spusťte si dashboard sami bez poplatků a připojte svůj vlastní AI: vaše OpenAI API, OpenRouter, lokální Ollama nebo jakýkoli kompatibilní endpoint. Není potřeba účet ani plán. Pro funkce obsluhované z našeho cloudu stále vyžadují klíč Pro.",
+      "body": "Penoptes je open source (AGPL-3.0). Spusťte si dashboard sami bez poplatků a připojte svůj vlastní AI: vaše OpenAI API, OpenRouter, lokální Ollama nebo jakýkoli kompatibilní endpoint. Není potřeba účet ani plán. Pro funkce obsluhované z našeho cloudu stále vyžadují klíč Pro.",
       "link": "Průvodce self-hostingem"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "World Monitor: Bezplatný geopolitický zpravodajský dashboard",
-      "description": "World Monitor: geopolitický zpravodajský dashboard v reálném čase. Bezplatná živá mapa konfliktů, lodní dopravy, letů, trhů a kybernetiky, s API a MCP serverem.",
-      "ogTitle": "World Monitor: Bezplatný geopolitický zpravodajský dashboard",
-      "ogDescription": "World Monitor: geopolitický zpravodajský dashboard v reálném čase. Bezplatná živá mapa konfliktů, lodní dopravy, letů, trhů a kybernetiky, s API a MCP serverem."
+      "title": "Penoptes: Bezplatný geopolitický zpravodajský dashboard",
+      "description": "Penoptes: geopolitický zpravodajský dashboard v reálném čase. Bezplatná živá mapa konfliktů, lodní dopravy, letů, trhů a kybernetiky, s API a MCP serverem.",
+      "ogTitle": "Penoptes: Bezplatný geopolitický zpravodajský dashboard",
+      "ogDescription": "Penoptes: geopolitický zpravodajský dashboard v reálném čase. Bezplatná živá mapa konfliktů, lodní dopravy, letů, trhů a kybernetiky, s API a MCP serverem."
     },
     "nav": {
       "useCases": "Případy použití",
@@ -419,23 +419,23 @@
       "ctaFree": "Zdarma · Bez registrace · Načte se během sekund",
       "trustUsers": "2M+ uživatelů",
       "trustOpenSource": "Otevřený kód · AGPL-3.0",
-      "screenshotAlt": "World Monitor live zpravodajský dashboard — globální mapa s vrstvami konfliktů, lodní dopravy a trhů",
+      "screenshotAlt": "Penoptes live zpravodajský dashboard — globální mapa s vrstvami konfliktů, lodní dopravy a trhů",
       "plateNote": "Snímek dashboardu — otevřete živou mapu",
       "trustBuild": "Postavte na tom:",
-      "positioningLink": "World Monitor není open-source Palantir",
+      "positioningLink": "Penoptes není open-source Palantir",
       "asOf": "K {{date}}",
-      "whatIsTitle": "Co je World Monitor?",
-      "whatIsBody": "World Monitor je bezplatný ($0), open-source (AGPL-3.0) dashboard, který používá 2M+ lidí. Streamuje {{feeds}} zpravodajských a OSINT zdrojů z {{providers}} atribuovaných poskytovatelů na jednu živou mapu světa s {{mapLayers}} typy mapových vrstev, která pokrývá geopolitiku, trhy, námořní dopravu, letectví a kybernetiku. Koreluje je tak, aby se sbíhající se události objevily dříve než se dostanou na titulky. Každá údaj má uvedený zdroj a každá metoda je zdokumentovaná.",
+      "whatIsTitle": "Co je Penoptes?",
+      "whatIsBody": "Penoptes je bezplatný ($0), open-source (AGPL-3.0) dashboard, který používá 2M+ lidí. Streamuje {{feeds}} zpravodajských a OSINT zdrojů z {{providers}} atribuovaných poskytovatelů na jednu živou mapu světa s {{mapLayers}} typy mapových vrstev, která pokrývá geopolitiku, trhy, námořní dopravu, letectví a kybernetiku. Koreluje je tak, aby se sbíhající se události objevily dříve než se dostanou na titulky. Každá údaj má uvedený zdroj a každá metoda je zdokumentovaná.",
       "whatIsBestFor": "Nejlépe se hodí pro analytiky, novináře, tradery a vývojáře, kteří potřebují živé geopolitické signály.",
       "ctaPro": "Pro od {{price}}/měsíc"
     },
     "live": {
       "eyebrow": "Live právě teď",
       "title": "Jaká živá data tato stránka právě nyní zobrazuje?",
-      "subtitle": "Čtyři z více než sto signálů, které World Monitor neustále sleduje.",
+      "subtitle": "Čtyři z více než sto signálů, které Penoptes neustále sleduje.",
       "liveBadge": "Live",
       "pulseBadge": "Publikovaný pulse {{date}}",
-      "refreshNote": "Povolte JavaScript pro obnovení — publikovaný pulse World Monitor zůstane dostupný i bez něj.",
+      "refreshNote": "Povolte JavaScript pro obnovení — publikovaný pulse Penoptes zůstane dostupný i bez něj.",
       "cardHeadlines": "Hlavní signály",
       "cardCii": "Index nestability",
       "ciiNote": "12 sloučených signálů na zemi",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Korelační engine",
-      "title": "Jak World Monitor koreluje signály?",
+      "title": "Jak Penoptes koreluje signály?",
       "sub": "Umisťuje {{mapLayers}} typů mapových vrstev na jednu plochu, takže si geopolitika, lodní doprava, komodity, makro, trhy, počasí, infrastruktura, kyber, zpravodajství a riziko v jednotlivých zemích mohou navzájem vysvětlit. Kdokoli může sbírat feedy; jejich pohyb společně na jedné mapě je rozdíl.",
       "signalStack": "Signály sloučeny",
       "correlation": "Korelace",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Pod kapotou",
-      "title": "Jak hluboký je datový model World Monitor?",
-      "sub": "Každé číslo v datovém modelu World Monitor je dnes živě na dashboardu — nejde o plán do budoucna.",
+      "title": "Jak hluboký je datový model Penoptes?",
+      "sub": "Každé číslo v datovém modelu Penoptes je dnes živě na dashboardu — nejde o plán do budoucna.",
       "s1l": "Typy vrstev mapy",
       "s2l": "Kanály zpráv a OSINT",
       "s3l": "Přiřazení poskytovatelé",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Pro tvůrce a AI agenty",
-      "title": "Jak vytvářím na World Monitor ze svého vlastního stacku?",
+      "title": "Jak vytvářím na Penoptes ze svého vlastního stacku?",
       "sub": "Všechno na mapě je také API. Propojte to s Claude přes MCP s {{mcpTools}} živými nástroji, volajte REST endpointy odkudkoliv, nebo nainstalujte nativního klienta pro Python, Ruby, Go nebo JavaScript — váš kód provádí výzkum s živými daty místo pamětí z trénovacích dat. Bezplatný účet má až 5 MCP volání z mezipaměti denně. Pro limit zvyšuje a odemyká nástroje s živými daty, za ${{proMonthlyPrice}}/měsíc.",
       "b1": "{{mcpTools}} nástrojů MCP – skóre rizika, úzká místa, konflikty, trhy, briefingy",
       "b2": "Dokumentované REST API — jedna specifikace OpenAPI 3.1, jeden klíč",
@@ -600,44 +600,44 @@
       "freeF3": "Kritické průchody, kabely, analýza kaskád",
       "freeF4": "Pipeline prolomujících výstrah a sledovací seznamy",
       "proTitle": "Plán Pro",
-      "proDesc": "Reagujte na živé signály pomocí World Monitor Pro:",
-      "proF1": "WM Analyst — chat přes živé služby s citacemi",
+      "proDesc": "Reagujte na živé signály pomocí Penoptes Pro:",
+      "proF1": "Penoptes Analyst — chat přes živé služby s citacemi",
       "proF2": "Scenario engine & Route Explorer — simuluj narušení dříve, než se stanou",
       "proF3": "Osobní AI digest — denně, dvakrát denně nebo týdně, do Slack, Telegram nebo e-mailu",
       "proF4": "MCP přístup pro Claude, ChatGPT a AI klienty (50 živých volání/den) + 2 desktopové klíče",
       "proF5": "Vlastní konstruktor widgetů pro vaše vlastní panely",
       "cta": "Zobrazit plány a ceny",
       "note": "Od $39,99/měs · 3 měsíce zdarma při roční fakturaci",
-      "disclaimer": "World Monitor slouží pouze k informačním účelům a nepředstavuje finanční, investiční ani právní poradenství ani poradenství v oblasti zabezpečení nebo bezpečnosti. Ověřujte si to, co vidíte, a před rozhodnutími, při nichž by chyba mohla způsobit ztrátu nebo újmu, se poraďte s kvalifikovaným odborníkem."
+      "disclaimer": "Penoptes slouží pouze k informačním účelům a nepředstavuje finanční, investiční ani právní poradenství ani poradenství v oblasti zabezpečení nebo bezpečnosti. Ověřujte si to, co vidíte, a před rozhodnutími, při nichž by chyba mohla způsobit ztrátu nebo újmu, se poraďte s kvalifikovaným odborníkem."
     },
     "faq": {
       "eyebrow": "Bez háčku",
-      "title": "Jaké jsou běžné otázky o World Monitor?",
-      "q1": "Je World Monitor opravdu zdarma?",
-      "a1": "Ano. Live mapa je zdarma bez registrace a bez zkušební doby: {{mapLayers}} typů map layers, všechny kromě Resilience, plus kurátované zdroje, briefy o zemích, breaking alerts a monitoring surfaces. Pro financuje zdroje: přidává WM Analyst, scenario engine, Route Explorer, naplánované digesty, přístup přes MCP s vyššími limity pro AI klienty (bezplatný účet má až 5 volání z mezipaměti denně) a mapu layer Resilience. Bez reklam a bez účtu znamená, že není žádná uživatelská data k prodeji.",
+      "title": "Jaké jsou běžné otázky o Penoptes?",
+      "q1": "Je Penoptes opravdu zdarma?",
+      "a1": "Ano. Live mapa je zdarma bez registrace a bez zkušební doby: {{mapLayers}} typů map layers, všechny kromě Resilience, plus kurátované zdroje, briefy o zemích, breaking alerts a monitoring surfaces. Pro financuje zdroje: přidává Penoptes Analyst, scenario engine, Route Explorer, naplánované digesty, přístup přes MCP s vyššími limity pro AI klienty (bezplatný účet má až 5 volání z mezipaměti denně) a mapu layer Resilience. Bez reklam a bez účtu znamená, že není žádná uživatelská data k prodeji.",
       "q2": "Co je globální inteligentní panel?",
-      "a2": "Jediné živé zobrazení, které spojuje signály, které většina nástrojů drží odděleně: konfliktní události, sledování lodí a letadel, kritická místa v přepravě, satelity, podmořské kabely, potrubí, trhy a kybernetické hrozby — na jedné mapě světa v reálném čase s AI skórováním a souhrny. World Monitor je ten zdarma.",
+      "a2": "Jediné živé zobrazení, které spojuje signály, které většina nástrojů drží odděleně: konfliktní události, sledování lodí a letadel, kritická místa v přepravě, satelity, podmořské kabely, potrubí, trhy a kybernetické hrozby — na jedné mapě světa v reálném čase s AI skórováním a souhrny. Penoptes je ten zdarma.",
       "q3": "Odkud data pocházejí?",
       "a3": "Od {{providers}} atribuovaných poskytovatelů. Pojmenovaní poskytovatelé zahrnují GDELT a UCDP pro konflikty, AISStream pro živé lodě, OpenSky pro letadla, NASA FIRMS pro požáry, USGS pro zemětřesení, IMF, BIS, FRED a Finnhub pro trhy a makro – plus kurátorské zpravodajské zdroje. Každý panel cituje své zdroje a časové značky přímo v textu.",
       "q4": "Mohu sledovat kritická místa jako Hormuz nebo Bab el-Mandeb v reálném čase?",
       "a4": "Ano. {{chokepoints}} kritických bodů, jak průlivy tak kanály, od Hormuzského průlivu a Babelmandebského průlivu až po Suez, jsou sledovány s živými počty plavidel z AIS, změnami tranzitu týden na týden a skóre narušení — a anomálie hustoty jsou označeny vůči základní linii každého kritického bodu.",
       "q5": "Jak se liší od mapy konfliktů jako Liveuamap?",
-      "a5": "Konflikt je jedna vrstva mapy. World Monitor spojuje konflikty se námořní dopravou, vojenským letectvem, infrastrukturou, trhy a kyberbezpečností — a pak AI vyhodnocuje jejich konvergenci: indexy nestability, eskalaci horkých míst, potvrzená urgentní hlášení a denní briefy. Porovnejte World Monitor s Liveuamap a dalšími konflikčními mapami: worldmonitor.app/compare/liveuamap-alternatives. Další možnosti monitorování najdete na worldmonitor.app/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Konflikt je jedna vrstva mapy. Penoptes spojuje konflikty se námořní dopravou, vojenským letectvem, infrastrukturou, trhy a kyberbezpečností — a pak AI vyhodnocuje jejich konvergenci: indexy nestability, eskalaci horkých míst, potvrzená urgentní hlášení a denní briefy. Porovnejte Penoptes s Liveuamap a dalšími konflikčními mapami: penoptes.space/compare/liveuamap-alternatives. Další možnosti monitorování najdete na penoptes.space/compare/best-geopolitical-risk-dashboards.",
       "a6": "Protože zpráva musí projít pevnými kontrolními body. Spustí se pro zprávy klasifikované jako kritická nebo vysoká hrozba a pro oficiální sirény civilní obrany. Výstraha zprávy musí být starší méně než 15 minut, stejná zpráva se zadržuje po dobu 30 minut a po jakékoli výstraze následuje 60sekundové zpoždění, pokud není nová výstraha vážnější. Shody pouze na základě klíčových slov z nižších zdrojů také potřebují potvrzení AI. Sirény přeskakují věková a zpoždění, protože jsou časově kritické.",
       "q7": "Mohou jej používat AI agenti jako Claude nebo GPT?",
-      "a7": "Ano. Server MCP World Monitoru odhaluje {{mcpTools}} živých nástrojů, takže Claude, GPT nebo jakýkoliv agent kompatibilní s MCP může dotazovat skóre rizika, stav úzkých míst, konflikty, trhy a briefingy – s JMESPath projekcí, aby agenti načetli přesně to, co potřebují.",
+      "a7": "Ano. Server MCP Penoptesu odhaluje {{mcpTools}} živých nástrojů, takže Claude, GPT nebo jakýkoliv agent kompatibilní s MCP může dotazovat skóre rizika, stav úzkých míst, konflikty, trhy a briefingy – s JMESPath projekcí, aby agenti načetli přesně to, co potřebují.",
       "q8": "Potřebuji účet?",
       "a8": "Ne. Dashboard funguje okamžitě bez registrace. Účet je důležitý pouze pokud upgradujete na Pro nebo chcete synchronizovat nastavení mezi zařízeními.",
       "q9": "Je to open source?",
       "a9": "Ano — open source pod licencí AGPL-3.0 na GitHubu: prohlédněte si kód, hostujte jej sami nebo na něm stavějte. Pro a Pro Business obsahují desktopové klíče, takže vaše vlastní desktopová verze může načítat data z cloudu Pro; Docker kontejnery běží s vlastními daty. Dostupné jsou také nativní desktopové aplikace pro Windows, macOS a Linux a aplikace Android TV pro nástěnné displeje na základě smlouvy Enterprise.",
       "q6": "Proč bych měl důvěřovat upozornění?",
-      "q10": "Proč není World Monitor Palantir?",
-      "a10": "Palantir zprovozňuje vlastní data instituce uvnitř té instituce. World Monitor začíná z druhé strany: shromažďuje, normalizuje, koreluje a monitoruje data veřejného světa, poté publikuje tuto inteligenční vrstvu přes bezplatný dashboard a open-source kód. Jiná úloha, jiný produkt.",
-      "q11": "Kterou licenci World Monitor potřebuji?",
-      "a11": "Vyberte podle toho, kdo bude výstup používat. Osobní licence Pro je pro jednu osobu, která používá World Monitor pro vlastní výzkum a rozhodnutí. Pro Business umožňuje jednomu licencovanému uživateli používat ho pro firemní nebo klientskou práci, interní nástroje a reporty. API Starter pokrývá použití API uvnitř jedné organizace, bez redistribuce zákazníkům. API Business umožňuje této organizaci vložit data World Monitor do produktů a služeb pro její zákazníky. Enterprise pokrývá vlastní místa, White-label a nasazení. Tyto licence předplatného jsou oddělené od licencí ke zdrojovému kódu AGPL/MIT. Úplné podmínky: worldmonitor.app/docs/terms.",
+      "q10": "Proč není Penoptes Palantir?",
+      "a10": "Palantir zprovozňuje vlastní data instituce uvnitř té instituce. Penoptes začíná z druhé strany: shromažďuje, normalizuje, koreluje a monitoruje data veřejného světa, poté publikuje tuto inteligenční vrstvu přes bezplatný dashboard a open-source kód. Jiná úloha, jiný produkt.",
+      "q11": "Kterou licenci Penoptes potřebuji?",
+      "a11": "Vyberte podle toho, kdo bude výstup používat. Osobní licence Pro je pro jednu osobu, která používá Penoptes pro vlastní výzkum a rozhodnutí. Pro Business umožňuje jednomu licencovanému uživateli používat ho pro firemní nebo klientskou práci, interní nástroje a reporty. API Starter pokrývá použití API uvnitř jedné organizace, bez redistribuce zákazníkům. API Business umožňuje této organizaci vložit data Penoptes do produktů a služeb pro její zákazníky. Enterprise pokrývá vlastní místa, White-label a nasazení. Tyto licence předplatného jsou oddělené od licencí ke zdrojovému kódu AGPL/MIT. Úplné podmínky: penoptes.space/docs/terms.",
       "sub": "{{answers}} přímých odpovědí na cenu, data, upozornění a přístup k AI. Stručně: dashboard stojí $0, nevyžaduje účet a kód je open source pod licencí AGPL-3.0.",
       "q12": "Jaký je nejlepší software pro sledování globálních krizí a otřesů ve zprávách?",
-      "a12": "World Monitor je bezplatná možnost s otevřeným zdrojovým kódem: streamuje {{feeds}} zpravodajských a OSINT zdrojů od {{providers}} uvedených poskytovatelů na jednu živou mapu světa s {{mapLayers}} typy mapových vrstev, pokrývající geopolitiku, trhy, lodní dopravu, letectví a kybernetiku. Propojuje je tak, aby se souběžné otřesy ukázaly dříve, než se objeví v titulcích. Pokud jej chcete porovnat s jinými nástroji, podívejte se na worldmonitor.app/compare/best-geopolitical-risk-dashboards."
+      "a12": "Penoptes je bezplatná možnost s otevřeným zdrojovým kódem: streamuje {{feeds}} zpravodajských a OSINT zdrojů od {{providers}} uvedených poskytovatelů na jednu živou mapu světa s {{mapLayers}} typy mapových vrstev, pokrývající geopolitiku, trhy, lodní dopravu, letectví a kybernetiku. Propojuje je tak, aby se souběžné otřesy ukázaly dříve, než se objeví v titulcích. Pokud jej chcete porovnat s jinými nástroji, podívejte se na penoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Světová mapa na tebe nečeká.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Jejich slovy",
-      "title": "Co lidé říkají o World Monitor",
-      "sub": "{{users}} lidí ve {{countries}} zemích použilo World Monitor. The Atlantic o něm psal 14. března 2026 a El País o dva dny později. Věnovaly se mu také WIRED, The Economic Times, Arabian Business a L'Orient Today. Zde je to, co řekl tisk a někteří uživatelé.",
+      "title": "Co lidé říkají o Penoptes",
+      "sub": "{{users}} lidí ve {{countries}} zemích použilo Penoptes. The Atlantic o něm psal 14. března 2026 a El País o dva dny později. Věnovaly se mu také WIRED, The Economic Times, Arabian Business a L'Orient Today. Zde je to, co řekl tisk a někteří uživatelé.",
       "translatedJa": "Přeloženo z japonštiny",
       "prev": "Předchozí citace",
       "next": "Další citace"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Lodní deník",
-    "title": "Co je nového ve World Monitor",
+    "title": "Co je nového ve Penoptes",
     "subtitle": "Nové funkce z posledních 30 dní — opravy a údržba nejsou součástí seznamu.",
     "proTag": "Pro",
-    "m1": "Aplikace pro ChatGPT — World Monitor v ChatGPT s celoobrazovkovým zobrazením zpráv a zemí, plus zobrazení v bočním panelu pro Claude a doplněk Antigravity",
+    "m1": "Aplikace pro ChatGPT — Penoptes v ChatGPT s celoobrazovkovým zobrazením zpráv a zemí, plus zobrazení v bočním panelu pro Claude a doplněk Antigravity",
     "m2": "Orbital Watch — kdy nad libovolným bodem přelétají zobrazovací satelity, s archivními snímky, srovnáním před a po a trasami přeletů na mapě",
     "m3": "Živý AIS monitor Hormuzského průlivu a průlivu Bab el-Mandeb — proplutí tankerů, obchvatné toky přes Fudžajru a mapová vrstva překládek z lodi na loď v Ománském zálivu",
     "m4": "Plovoucí AI analytik — vždy vedle mapy, otevírá panely, přepíná vrstvy a přibližuje země s přímou volbou Zpět, plus bezplatná ukázka",

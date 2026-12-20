@@ -65,7 +65,7 @@ const USE_CASE_STRUCTURED_DATA = {
   'country-risk': {
     faq: [
       faqQuestion(
-        'How do you monitor country risk with World Monitor?',
+        'How do you monitor country risk with Penoptes?',
         'Establish a baseline with the Country Instability Index and Country Resilience Index, review live instability and forecasts, check corroborating economic and security signals, record uncertainty, then set the follow-up or escalation into an exact product state.',
       ),
       faqQuestion(
@@ -74,7 +74,7 @@ const USE_CASE_STRUCTURED_DATA = {
       ),
       faqQuestion(
         'What is the expected output of a country-risk watch?',
-        'A dated monitoring note with baseline, live pressure, corroboration, uncertainty, and the next action, continuing into an exact World Monitor country brief rather than a generic homepage.',
+        'A dated monitoring note with baseline, live pressure, corroboration, uncertainty, and the next action, continuing into an exact Penoptes country brief rather than a generic homepage.',
       ),
     ],
     itemListName: 'Country-risk end-to-end workflow',
@@ -89,15 +89,15 @@ const USE_CASE_STRUCTURED_DATA = {
   'breaking-news': {
     faq: [
       faqQuestion(
-        'How do you verify breaking news with World Monitor?',
-        'Treat a viral claim as a hypothesis: capture the exact claim and window, assess the source chain, test only the World Monitor signal families that can support or contradict it, record contradictions and coverage gaps, then assign a qualified outcome before you brief anyone.',
+        'How do you verify breaking news with Penoptes?',
+        'Treat a viral claim as a hypothesis: capture the exact claim and window, assess the source chain, test only the Penoptes signal families that can support or contradict it, record contradictions and coverage gaps, then assign a qualified outcome before you brief anyone.',
       ),
       faqQuestion(
         'Who is the breaking-news verification workflow for?',
         'Newsroom researchers, OSINT analysts, duty-of-care officers, and desk editors who need a bounded verification record in minutes — not a rewritten article and not a generic homepage tour.',
       ),
       faqQuestion(
-        'What can World Monitor not prove about a breaking claim?',
+        'What can Penoptes not prove about a breaking claim?',
         'That a quiet map means nothing happened, or that repeated headlines are independent confirmations. Correlated sensors are evidence, not certainty, and this workflow does not certify that an event is true.',
       ),
     ],
@@ -114,7 +114,7 @@ const USE_CASE_STRUCTURED_DATA = {
   'supply-chain': {
     faq: [
       faqQuestion(
-        'How do you monitor supply-chain disruptions with World Monitor?',
+        'How do you monitor supply-chain disruptions with Penoptes?',
         'Define the exposure first, keep a routine baseline, then switch to incident mode only when a signal can touch that exposure. Separate observed evidence, forecasts, and analyst inference before you escalate.',
       ),
       faqQuestion(
@@ -122,7 +122,7 @@ const USE_CASE_STRUCTURED_DATA = {
         'Routine monitoring defines exposure, establishes a baseline, runs the daily scan, and sets watch thresholds. Incident response identifies the first-order constraint, tests exposure fit, maps transmission paths, separates evidence classes, and records stale or contradictory sources before escalating.',
       ),
       faqQuestion(
-        'What can World Monitor not prove about a disruption?',
+        'What can Penoptes not prove about a disruption?',
         'That an event will cause a specific price, shortage, delay, or customer impact. Market moves are confirmation signals, not causal proof.',
       ),
     ],
@@ -178,7 +178,7 @@ function executeHandoffPreserve(incomingSearch, initialHrefs) {
     URLSearchParams,
     window: {
       location: {
-        origin: 'https://www.worldmonitor.app',
+        origin: 'https://app.penoptes.space',
         search: incomingSearch,
       },
     },
@@ -206,7 +206,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
     manifest = await buildCorpus({
       rootDir: repoRoot,
       outDir,
-      baseUrl: 'https://www.worldmonitor.app',
+      baseUrl: 'https://app.penoptes.space',
     });
     hubHtml = readFileSync(join(outDir, 'use-cases', 'index.html'), 'utf8');
     countryRiskHtml = readFileSync(
@@ -270,7 +270,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
       const desc = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
       assert.ok(desc, `${label} missing description`);
       if (label === 'hub') {
-        const hubDescription = 'Step-by-step World Monitor workflows for monitoring supply-chain disruption, country risk and breaking news, with sources, limits and clear next steps.';
+        const hubDescription = 'Step-by-step Penoptes workflows for monitoring supply-chain disruption, country risk and breaking news, with sources, limits and clear next steps.';
         assert.equal(desc, hubDescription);
         assert.ok(desc.length >= 120 && desc.length <= 160, `${label} description length ${desc.length}`);
       } else {
@@ -278,7 +278,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
       }
       assert.match(
         html,
-        new RegExp(`rel="canonical" href="https://www\\.worldmonitor\\.app${canonical.replaceAll('/', '\\/')}"`),
+        new RegExp(`rel="canonical" href="https://app\\.penoptes\\.space${canonical.replaceAll('/', '\\/')}"`),
       );
       assert.match(html, /name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/);
       const [ld] = jsonLdObjects(html);
@@ -289,7 +289,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
     const [hubLd] = jsonLdObjects(hubHtml);
     const [pageLd] = jsonLdObjects(supplyChainHtml);
     assert.equal(hubLd['@type'], 'CollectionPage');
-    assert.equal(hubLd['@id'], 'https://www.worldmonitor.app/use-cases/#webpage');
+    assert.equal(hubLd['@id'], 'https://app.penoptes.space/use-cases/#webpage');
     assert.deepEqual(hubLd.speakable, {
       '@type': 'SpeakableSpecification',
       cssSelector: ['h1', '.lede'],
@@ -302,7 +302,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
       ['supply-chain', supplyChainHtml, '/use-cases/monitor-supply-chain-disruptions/'],
     ]) {
       const expected = USE_CASE_STRUCTURED_DATA[label];
-      const pageUrl = `https://www.worldmonitor.app${canonical}`;
+      const pageUrl = `https://app.penoptes.space${canonical}`;
       const objects = jsonLdObjects(html);
       const types = new Set(objects.map((ld) => ld['@type']));
       assert.ok(types.has('WebPage'), `${label} missing WebPage JSON-LD`);
@@ -313,7 +313,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
       assert.deepEqual(faq.mainEntity, expected.faq, `${label} FAQPage questions`);
       const webPage = objects.find((ld) => ld['@type'] === 'WebPage');
       assert.equal(webPage['@id'], `${pageUrl}#webpage`, `${label} WebPage @id`);
-      assert.deepEqual(webPage.isPartOf, { '@id': 'https://www.worldmonitor.app/#website' });
+      assert.deepEqual(webPage.isPartOf, { '@id': 'https://app.penoptes.space/#website' });
       assert.deepEqual(webPage.publisher, WORLD_MONITOR_ORG);
       assert.deepEqual(webPage.breadcrumb, { '@id': `${pageUrl}#breadcrumb` });
       assert.deepEqual(webPage.speakable, {
@@ -385,7 +385,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
           assert.equal(attributes[`data-umami-event-content-${field}`], value, label);
         }
 
-        const url = new URL(attributes.href, 'https://www.worldmonitor.app');
+        const url = new URL(attributes.href, 'https://app.penoptes.space');
         assert.equal(url.pathname, expectedPaths[destination], label);
         // The published href carries wm_content_* attribution only. A utm_*
         // key here is a redirect hop: middleware strips index-noise query
@@ -402,7 +402,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
 
       const dashboardUrl = new URL(
         handoffForDestination(html, 'dashboard').href,
-        'https://www.worldmonitor.app',
+        'https://app.penoptes.space',
       );
       for (const [name, value] of Object.entries(dashboardParams)) {
         assert.equal(dashboardUrl.searchParams.get(name), value, label);
@@ -420,7 +420,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
         'http://[',
       ],
     );
-    const dashboardUrl = new URL(dashboardHref, 'https://www.worldmonitor.app');
+    const dashboardUrl = new URL(dashboardHref, 'https://app.penoptes.space');
     assert.equal(dashboardUrl.searchParams.get('utm_source'), 'destination');
     assert.equal(dashboardUrl.searchParams.get('utm_medium'), 'existing');
     assert.equal(dashboardUrl.searchParams.get('utm_campaign'), 'x'.repeat(100));
@@ -429,7 +429,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
     assert.equal(dashboardUrl.searchParams.has('ref'), false);
     assert.equal(dashboardUrl.searchParams.has('wm_referral'), false);
 
-    const proUrl = new URL(proHref, 'https://www.worldmonitor.app');
+    const proUrl = new URL(proHref, 'https://app.penoptes.space');
     assert.equal(proUrl.searchParams.get('utm_source'), 'inbound');
     assert.equal(proUrl.searchParams.get('utm_campaign'), 'page');
     assert.equal(proUrl.searchParams.has('ref'), false);
@@ -460,8 +460,8 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
       const html = readFileSync(join(outDir, path, 'index.html'), 'utf8');
       assert.ok(hubHtml.includes(`href="${path}"`), `${path} absent from hub`);
       assert.ok(manifest.sections.useCases.routes.includes(path));
-      assert.ok(discovered.some((entry) => entry.loc === `https://www.worldmonitor.app${path}`), 'missing sitemap discovery');
-      assert.ok(html.includes(`rel="canonical" href="https://www.worldmonitor.app${path}"`));
+      assert.ok(discovered.some((entry) => entry.loc === `https://app.penoptes.space${path}`), 'missing sitemap discovery');
+      assert.ok(html.includes(`rel="canonical" href="https://app.penoptes.space${path}"`));
       assert.equal((html.match(/<h1>/g) || []).length, 1);
       const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
       assert.ok(description?.length >= 155 && description.length <= 160);
@@ -484,7 +484,7 @@ describe('use-cases corpus (#6849, #6850, #6851)', () => {
       assert.match(html, /class="cta"[^>]*data-use-case-handoff/);
       assert.match(html, /data-umami-event="use-case-product-cta-click"/);
       const href = html.match(/href="([^"]+)"[^>]*data-use-case-handoff/)?.[1].replaceAll('&amp;', '&');
-      const handoff = new URL(href, 'https://www.worldmonitor.app');
+      const handoff = new URL(href, 'https://app.penoptes.space');
       assert.equal(handoff.pathname, '/dashboard');
       assert.equal(handoff.searchParams.get('wm_content_campaign'), page.slug);
       assert.equal(handoff.searchParams.get('layers'), new URL(page.dashboard, handoff).searchParams.get('layers'));

@@ -153,10 +153,10 @@ describe('frozen titles and descriptions (#12620)', () => {
 
   it('reads glossary heads as the page prints them, without the weekly counts', () => {
     const [cri] = heads.get('/blog/glossary/country-resilience-index/');
-    assert.equal(cri.title, 'CRI Definition | World Monitor');
+    assert.equal(cri.title, 'CRI Definition | Penoptes');
     assert.match(cri.description, /ranking # of # countries\.$/);
     const [risk] = heads.get('/blog/glossary/strategic-risk/');
-    assert.equal(risk.title, 'Strategic Risk Definition | World Monitor');
+    assert.equal(risk.title, 'Strategic Risk Definition | Penoptes');
     assert.ok(risk.description.length <= 160 && risk.description.endsWith('...'), risk.description);
   });
 
@@ -216,10 +216,10 @@ describe('frozen titles and descriptions (#12620)', () => {
         rows[index].title = title;
         return rows;
       };
-      assert.deepEqual(found(drift('/tools/fear-and-greed-index/', retitle(1, 'Fear & Greed Index: 56.8 (Neutral) | World Monitor'))), ['tools /tools/fear-and-greed-index/']);
-      assert.deepEqual(found(drift('/tools/internet-outages/', retitle(3, 'Internet Outages Worldwide: 0 Ongoing | World Monitor'))), ['tools /tools/internet-outages/']);
+      assert.deepEqual(found(drift('/tools/fear-and-greed-index/', retitle(1, 'Fear & Greed Index: 56.8 (Neutral) | Penoptes'))), ['tools /tools/fear-and-greed-index/']);
+      assert.deepEqual(found(drift('/tools/internet-outages/', retitle(3, 'Internet Outages Worldwide: 0 Ongoing | Penoptes'))), ['tools /tools/internet-outages/']);
       assert.deepEqual(found(drift('/blog/glossary/pentagon-pizza-index/', (rows) => rows.slice(0, 1))), ['blog /blog/glossary/pentagon-pizza-index/']);
-      assert.deepEqual(found(drift('/monitor-the-situation/', retitle(0, 'Monitor the Situation: World Monitor Live Conflict Board'))), ['crises /monitor-the-situation/']);
+      assert.deepEqual(found(drift('/monitor-the-situation/', retitle(0, 'Monitor the Situation: Penoptes Live Conflict Board'))), ['crises /monitor-the-situation/']);
     });
 
     it('catches a changed description, a control page and a removed page', () => {

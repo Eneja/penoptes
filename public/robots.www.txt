@@ -1,10 +1,10 @@
-# World Monitor - protect API routes from crawlers
+# Penoptes - protect API routes from crawlers
 #
 # Four-tier AI crawler policy (#4952):
 #   1. `User-agent: *` — default rules + Content-Signal usage preferences.
 #   2. Autonomous AI crawlers of vendors whose assistants cite us — both their
 #      search indexers and their training crawlers. Training is welcome
-#      (ai-train=yes): a model that already knows World Monitor names it
+#      (ai-train=yes): a model that already knows Penoptes names it
 #      before it searches. A named group REPLACES `*`, so it restates the full
 #      rule set.
 #   3. User-triggered assistant fetchers — same bounded path rules, but shared
@@ -160,7 +160,7 @@ User-agent: CCBot
 User-agent: Bytespider
 Disallow: /
 
-Sitemap: https://www.worldmonitor.app/sitemap.xml
-Sitemap: https://www.worldmonitor.app/blog/sitemap-index.xml
+Sitemap: https://app.penoptes.space/sitemap.xml
+Sitemap: https://app.penoptes.space/blog/sitemap-index.xml
 # Mintlify owns the documentation index, including /docs/zh/ translations.
-Sitemap: https://www.worldmonitor.app/docs/sitemap.xml
+Sitemap: https://app.penoptes.space/docs/sitemap.xml

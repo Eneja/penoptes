@@ -1,7 +1,7 @@
 ---
 title: "How Reliable Are AI Intelligence Summaries?"
-description: "Check AI intelligence summaries against their sources, timestamps and evidence. A practical review workflow for WorldMonitor briefs and geopolitical research."
-metaTitle: "AI Intelligence Summary Reliability | WorldMonitor"
+description: "Check AI intelligence summaries against their sources, timestamps and evidence. A practical review workflow for Penoptes briefs and geopolitical research."
+metaTitle: "AI Intelligence Summary Reliability | Penoptes"
 keywords: "AI intelligence reliability, AI geopolitical summaries, source grounded intelligence, verify AI news summaries"
 audience: "Analysts, researchers and journalists"
 heroImage: "/blog/images/blog/daily-intelligence-briefing-workflow-15-minutes.jpg"
@@ -10,7 +10,7 @@ pubDate: "2026-10-26"
 
 AI intelligence summaries are useful for finding the reports that deserve your attention. Their reliability depends on whether the sources support each claim, whether the information is current enough for your question, and whether the summary keeps reporting separate from inference. A citation helps you check a sentence; it does not make the sentence true.
 
-WorldMonitor combines news, map context and AI briefing tools so you can move from a summary to the underlying evidence. This guide explains how to review that output before using it in a research note or team briefing.
+Penoptes combines news, map context and AI briefing tools so you can move from a summary to the underlying evidence. This guide explains how to review that output before using it in a research note or team briefing.
 
 *The cover illustrates a monitoring workspace; it is not a live briefing or evidence of current conditions.*
 
@@ -26,13 +26,13 @@ The first is an attributed report. The second is an inference that needs its ass
 
 A useful summary preserves these differences. Read the sentence that matters to your decision and ask what evidence would support it. Do not accept a stronger claim just because it appears next to a valid link.
 
-This is also why reliability needs more than one score. NIST's [Generative AI Risk Management Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) provides a framework for evaluating generative AI risks. It is not a certification of WorldMonitor or any individual summary.
+This is also why reliability needs more than one score. NIST's [Generative AI Risk Management Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) provides a framework for evaluating generative AI risks. It is not a certification of Penoptes or any individual summary.
 
-## What WorldMonitor's safeguards do
+## What Penoptes's safeguards do
 
-The [news digest and briefing methodology](https://www.worldmonitor.app/docs/methodology/news-digest-and-briefing) describes a pipeline that groups stories, ranks them and produces briefing prose. In that pipeline, publisher names, article URLs and publication times come from structured inputs. Grounding checks and deterministic fallbacks constrain generated text.
+The [news digest and briefing methodology](https://app.penoptes.space/docs/methodology/news-digest-and-briefing) describes a pipeline that groups stories, ranks them and produces briefing prose. In that pipeline, publisher names, article URLs and publication times come from structured inputs. Grounding checks and deterministic fallbacks constrain generated text.
 
-Country intelligence briefs have their own [source and evidence checks](https://github.com/koala73/worldmonitor/blob/0e64055aad55aeedf38136f0322905054a014b38/server/worldmonitor/intelligence/v1/get-country-intel-brief.ts): different sections require different combinations of reporting and structured evidence. Claims that fail the checks can be removed. Those checks reduce some errors; they cannot establish that an upstream report is correct or that all relevant reports were collected.
+Country intelligence briefs have their own [source and evidence checks](https://github.com/Eneja/penoptes/blob/0e64055aad55aeedf38136f0322905054a014b38/server/worldmonitor/intelligence/v1/get-country-intel-brief.ts): different sections require different combinations of reporting and structured evidence. Claims that fail the checks can be removed. Those checks reduce some errors; they cannot establish that an upstream report is correct or that all relevant reports were collected.
 
 The distinction matters when switching between features. A news summary, a country brief and a forecast answer different questions. Do not assume that a safeguard documented for one applies to every AI output.
 
@@ -57,7 +57,7 @@ Read the source, not just its headline. Check whether the cited passage supports
 
 ### 3. Separate independent reporting from repetition
 
-Several links can repeat the same statement or wire report. WorldMonitor's [news credibility methodology](https://www.worldmonitor.app/docs/methodology/news-credibility) distinguishes credibility from importance. A story can be urgent and poorly supported at the same time.
+Several links can repeat the same statement or wire report. Penoptes's [news credibility methodology](https://app.penoptes.space/docs/methodology/news-credibility) distinguishes credibility from importance. A story can be urgent and poorly supported at the same time.
 
 Where coverage labels are available, use them to understand how widely a claim is reported. A multi-publisher or “confirmed” label is not a guarantee of accuracy. Ask whether the reports add independent evidence or simply quote the same original source.
 
@@ -87,9 +87,9 @@ This note is more useful than a confident paragraph that hides the missing evide
 
 ## Use the dashboard to investigate, then keep a record
 
-Open [WorldMonitor](https://www.worldmonitor.app/) to compare reporting with the relevant country or map context. Preserve the source URLs, timestamps and your review note outside the changing dashboard. A shared map view is not an immutable record of what you saw.
+Open [WorldMonitor](https://app.penoptes.space/) to compare reporting with the relevant country or map context. Preserve the source URLs, timestamps and your review note outside the changing dashboard. A shared map view is not an immutable record of what you saw.
 
-The public dashboard and AI features have different access requirements; check [current plans](https://www.worldmonitor.app/docs/pricing) for the specific briefing or integration you intend to use. For a broader daily routine, follow the [15-minute intelligence briefing workflow](/blog/posts/daily-intelligence-briefing-workflow-15-minutes/).
+The public dashboard and AI features have different access requirements; check [current plans](https://app.penoptes.space/docs/pricing) for the specific briefing or integration you intend to use. For a broader daily routine, follow the [15-minute intelligence briefing workflow](/blog/posts/daily-intelligence-briefing-workflow-15-minutes/).
 
 ## Frequently Asked Questions
 

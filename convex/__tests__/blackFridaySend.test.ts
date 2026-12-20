@@ -577,11 +577,11 @@ describe("Black Friday send against the database", () => {
     const broadcast = calls.find((c) => c.url.endsWith("/broadcasts"))!.body!;
     expect(broadcast).toMatchObject({
       segment_id: started.segmentId,
-      subject: "WorldMonitor has changed since you signed up",
-      from: "Elie from WorldMonitor <news@worldmonitor.app>",
+      subject: "Penoptes has changed since you signed up",
+      from: "Elie from Penoptes <news@penoptes.space>",
     });
     expect(broadcast.html).toContain('href="{{{RESEND_UNSUBSCRIBE_URL}}}"');
-    expect(broadcast.html).toContain("You are receiving this email because you have a WorldMonitor account.");
+    expect(broadcast.html).toContain("You are receiving this email because you have a Penoptes account.");
     expect(broadcast.text).toContain("{{{RESEND_UNSUBSCRIBE_URL}}}");
 
     // Stamps: the three English free accounts, on `users`, for the launch send only.
@@ -803,8 +803,8 @@ describe("Black Friday send against the database", () => {
     expect(canary).toMatchObject({ picked: 1, toSend: 2 });
     await driveToHold(t, canary.runId);
     const broadcast = calls.filter((c) => c.url.endsWith("/broadcasts")).at(-1)!.body!;
-    expect(broadcast.html).toContain("because you joined the WorldMonitor waitlist");
-    expect(broadcast.html).toContain("Checkout asks you to create a WorldMonitor account first.");
+    expect(broadcast.html).toContain("because you joined the Penoptes waitlist");
+    expect(broadcast.html).toContain("Checkout asks you to create a Penoptes account first.");
 
     const after = await stamps(t);
     const stampedRegs = Object.entries(after.registrations).filter(([, s]) => s.launch !== undefined);

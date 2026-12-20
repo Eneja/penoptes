@@ -40,7 +40,7 @@ export function buildPanelNames() {
   ]));
 }
 
-/** Legacy layer names kept so existing WM Analyst commands still resolve after label alignment. */
+/** Legacy layer names kept so existing Penoptes Analyst commands still resolve after label alignment. */
 const LAYER_LABEL_ALIASES = {
   gpsJamming: ['GPS Jamming'],
 };

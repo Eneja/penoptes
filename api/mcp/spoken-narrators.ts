@@ -155,7 +155,7 @@ export const spokenCountryRisk: SpokenNarrator = (result, args, now, lang = 'en'
   const fetchedMs = toEpochMs(result.fetchedAt);
   const cii = record(result.cii);
   const version = text(cii?.methodologyVersion);
-  const indexSource = `WorldMonitor Composite Instability Index${version ? ` (${version})` : ''}`;
+  const indexSource = `Penoptes Composite Instability Index${version ? ` (${version})` : ''}`;
   if (result.upstreamUnavailable === true) {
     return {
       sentences: [...say.unavailable(name)],
@@ -255,7 +255,7 @@ export const spokenWorldBrief: SpokenNarrator = (result, _args, now, lang = 'en'
         stale,
       };
     });
-  if (citations.length === 0) citations.push({ source: 'WorldMonitor world brief', asOf, stale });
+  if (citations.length === 0) citations.push({ source: 'Penoptes world brief', asOf, stale });
   return { sentences, citations, stale, asOf };
 };
 
@@ -442,7 +442,7 @@ export const spokenChokepointStatus: SpokenNarrator = (result, _args, now, lang 
     caveat = narratesFlow ? say.someStaleFlow : say.someStale;
   }
   const stale = caveat !== undefined;
-  const citations: SpokenCitation[] = [{ source: 'WorldMonitor chokepoint monitor (AIS relay and IMF PortWatch)', asOf, stale }];
+  const citations: SpokenCitation[] = [{ source: 'Penoptes chokepoint monitor (AIS relay and IMF PortWatch)', asOf, stale }];
   const baselines = record(data['chokepoint-baselines']);
   const baselineSource = text(baselines?.source);
   if (baselineSource) citations.push({ source: baselineSource, asOf: toIso(baselines?.updatedAt), stale: failed !== null && failed.includes(CHOKEPOINT_BASELINES_CHECK) });
@@ -545,7 +545,7 @@ export const spokenPredictionMarkets: SpokenNarrator = (result, _args, now, lang
     markets: (Array.isArray(bootstrap[bucket]) ? bootstrap[bucket] as unknown[] : []).map(record).filter((m): m is Record<string, unknown> => m !== null),
   }));
   const total = buckets.reduce((sum, entry) => sum + entry.markets.length, 0);
-  const fallback: SpokenCitation = { source: 'WorldMonitor prediction markets', asOf: freshness.asOf, stale: freshness.stale };
+  const fallback: SpokenCitation = { source: 'Penoptes prediction markets', asOf: freshness.asOf, stale: freshness.stale };
   if (total === 0) {
     return {
       sentences: [...say.empty(ago)],
@@ -598,7 +598,7 @@ const FORECAST_PHRASES = {
     change: (points: string) => `, ${points} in the past day`,
     empty: ['No published forecasts match those filters right now.', 'Try another domain or region, or call again without filters.'],
     emptyStale: 'The forecast set is older than its usual refresh, so this may not be the latest picture.',
-    total: (count: number, ago: string) => `WorldMonitor currently publishes ${spokenCount(count, 'forecast')}, generated ${ago}; these are AI assessments, not guarantees.`,
+    total: (count: number, ago: string) => `Penoptes currently publishes ${spokenCount(count, 'forecast')}, generated ${ago}; these are AI assessments, not guarantees.`,
     highest: (clause: string) => `The highest probability is ${clause}.`,
     next: (clause: string) => `Next is ${clause}.`,
     stale: 'These forecasts are older than their usual refresh, so treat them as the last known picture.',
@@ -611,7 +611,7 @@ const FORECAST_PHRASES = {
     change: (points: string) => `، ${points} خلال اليوم الماضي`,
     empty: ['لا توجد توقعات منشورة تطابق هذه المعايير حاليًا.', 'جرّب مجالًا أو منطقة أخرى، أو أعد الطلب دون معايير.'],
     emptyStale: 'مجموعة التوقعات أقدم من موعد تحديثها المعتاد، لذا قد لا تكون هذه أحدث صورة.',
-    total: (count: number, ago: string) => `عدد التوقعات التي ينشرها WorldMonitor حاليًا ${spokenInteger(count)}، وقد أُعدّت ${ago}؛ وهي تقييمات صادرة عن الذكاء الاصطناعي وليست ضمانات.`,
+    total: (count: number, ago: string) => `عدد التوقعات التي ينشرها Penoptes حاليًا ${spokenInteger(count)}، وقد أُعدّت ${ago}؛ وهي تقييمات صادرة عن الذكاء الاصطناعي وليست ضمانات.`,
     highest: (clause: string) => `أعلى احتمال هو ${clause}.`,
     next: (clause: string) => `يليه ${clause}.`,
     stale: 'هذه التوقعات أقدم من موعد تحديثها المعتاد، لذا اعتبرها آخر صورة معروفة.',
@@ -653,7 +653,7 @@ export const spokenForecastPredictions: SpokenNarrator = (result, _args, now, la
     .map(record)
     .filter((row): row is Record<string, unknown> => row !== null)
     .sort((a, b) => (finite(b.probability) ?? -1) - (finite(a.probability) ?? -1));
-  const source = 'WorldMonitor forecasts';
+  const source = 'Penoptes forecasts';
   if (rows.length === 0) {
     return {
       sentences: [...say.empty],
@@ -718,7 +718,7 @@ export const spokenMediaPerspective: SpokenNarrator = (result, args, _now, lang 
   const asOf = toIso(result.readAt);
   const state = text(result.state);
   const windowPhrase = say.window(finite(result.windowHours));
-  const fallback: SpokenCitation = { source: 'WorldMonitor media perspective', asOf, stale: state !== 'complete' };
+  const fallback: SpokenCitation = { source: 'Penoptes media perspective', asOf, stale: state !== 'complete' };
   if (state === 'unavailable') {
     return { sentences: [...say.unavailable(name)], citations: [fallback], stale: true, asOf };
   }
@@ -758,7 +758,7 @@ export const spokenMediaPerspective: SpokenNarrator = (result, args, _now, lang 
     say.coverage(windowPhrase, total, outlets, name, say.countPhrase(own), say.countPhrase(foreignFacing), say.countPhrase(outside)),
   ];
   const labelled = framing.favorable + framing.neutral + framing.critical + framing.hostile;
-  // Stance is a model's reading of each headline, not WorldMonitor's view;
+  // Stance is a model's reading of each headline, not Penoptes's view;
   // the sentence says so, as the tool description does.
   sentences.push(labelled === 0
     ? say.noStance
@@ -847,7 +847,7 @@ export const spokenResilienceIndicators: SpokenNarrator = (result, args, _now, l
   const name = countryName(code, undefined, lang);
   const dataVersion = text(result.dataVersion);
   const asOf = toIso(dataVersion);
-  const citations: SpokenCitation[] = [{ source: 'WorldMonitor resilience score', asOf, stale: false }];
+  const citations: SpokenCitation[] = [{ source: 'Penoptes resilience score', asOf, stale: false }];
   const dimensions = (Array.isArray(result.dimensions) ? result.dimensions : [])
     .map(record)
     .filter((d): d is Record<string, unknown> => d !== null && d.active !== false && d.reconciliationAvailable !== false && finite(d.score) !== null)

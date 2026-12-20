@@ -14,19 +14,20 @@ Goal: a private, rebranded copy of World Monitor (AGPL-3.0) called **Penoptes**,
 | AI | OpenRouter |
 | Rename depth | Everything users see, plus domains, app IDs and Docker images; internal identifiers kept |
 | Logo | Neutral text placeholder ("P") for now |
-| Domain | Placeholder `penoptes.example` until purchased |
+| Domain | `penoptes.space` (owned). App at `app.penoptes.space`; the apex is reserved for a separate marketing site. Upstream `www.` maps to `app.`; every other subdomain keeps its label (`api.`, `tech.`, `finance.`, `commodity.`, `happy.`, `energy.`, `clerk.`, `mail.`) |
 | Upstream sync | No |
 
 ## Phase 0: Preparation
 - Node 24, `npm ci`, baseline build and tests.
 - `penoptes` branch.
-- Prune upstream-only CI (releases, desktop, SDK publishing); keep CI and the Convex deploy.
+- Upstream-only CI (releases, desktop, SDK publishing, monitors) stays in the repo but is disabled in the GitHub Actions settings; about 58 test files read those workflow files, so deleting them would break the suite. Keep enabled: `test`, `typecheck`, `lint-code`, `proto-check`, `convex-deploy`, `codeql`, `security-audit`.
 - About 10 GB more free disk space needed.
 
 ## Phase 1: Rebrand
 - Central brand config: name, short name, domain, support email. Used by `index.html` meta, the installable-app manifest, `src/config/variant-meta.ts`, the SEO configs and edition names.
 - Replace "World Monitor" in all 29 `src/locales/*.json` files.
-- Domain placeholder covering `api.`, `tech.`, `finance.`, `commodity.`, `happy.`, `energy.`, plus every hard-coded origin: CORS (`api/_cors.js`, `server/cors.ts`), CSP (`vercel.json`, `docker/nginx*`), `src/services/runtime.ts`, `src/config/web-origin.ts`, `convex/payments/returnUrlOrigin.ts`, and `api/widget-agent.ts` (proxy URL becomes a setting).
+- Rebrand script: `scripts/penoptes/rebrand.mjs` (idempotent; text between `<!-- keep-upstream -->` markers is preserved). Placeholder icons: `scripts/penoptes/generate-placeholder-icons.mjs`.
+- Domains applied repo-wide, including every hard-coded origin: CORS (`api/_cors.js`, `server/cors.ts`), CSP (`vercel.json`, `docker/nginx*`), `src/services/runtime.ts`, `src/config/web-origin.ts`, `convex/payments/returnUrlOrigin.ts`, and `api/widget-agent.ts` (proxy URL becomes a setting).
 - Remove links to the original's servers: Umami analytics, the self-host key relay to `api.worldmonitor.app`, desktop download links, install script, X handle, Sentry and DebugBear, docs links.
 - Replace the trademarked logos and icons (`public/favico`, `public/favicon.ico`) with neutral placeholders.
 - Short README rewrite with "Based on World Monitor (AGPL-3.0)" and a link to the public source code.
@@ -76,7 +77,7 @@ Add keys as they come in. A missing key just leaves its panel empty.
 - Check `/api/health` for data coverage.
 
 ## Phase 7: Domain
-DNS for the domain and edition subdomains, update the domain setting, verify the domain for email in Resend, update the OAuth redirect URLs.
+DNS on `penoptes.space` for `app.`, `api.` and the edition subdomains (`tech.`, `finance.`, `commodity.`, `happy.`, `energy.`) pointing at Vercel, `clerk.` for Clerk, and `mail.` plus the apex for Resend. Then update the OAuth redirect URLs. The apex itself stays free for the marketing site.
 
 ## What's needed from you (Phase 4 onward)
 - **Required:** Vercel (`vercel login`), Upstash, Convex, Clerk, Railway, OpenRouter.

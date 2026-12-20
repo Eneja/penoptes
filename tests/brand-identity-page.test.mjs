@@ -12,7 +12,7 @@ const BRAND_PAGE = 'public/world-monitor.md';
 // One host, not two: /world-monitor.md is not on the Cloudflare apex-exemption
 // list, so the api-catalog and the sitemap must both name www or a crawler
 // following the catalog pays for a 301 the sitemap does not (#7660).
-const BRAND_URL = 'https://www.worldmonitor.app/world-monitor.md';
+const BRAND_URL = 'https://app.penoptes.space/world-monitor.md';
 
 function organizationBlocks(html) {
   return [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
@@ -20,30 +20,30 @@ function organizationBlocks(html) {
     .filter((block) => block['@type'] === 'Organization');
 }
 
-describe('World Monitor brand-identity page', () => {
+describe('Penoptes brand-identity page', () => {
   it('opens with the brand-named H1 and a NAP table crawlers can quote', () => {
     const body = read(BRAND_PAGE);
-    assert.match(body, /^---\n[\s\S]*?\n---\n+# World Monitor\n/, 'world-monitor.md must retain its brand H1 after metadata');
+    assert.match(body, /^---\n[\s\S]*?\n---\n+# Penoptes\n/, 'world-monitor.md must retain its brand H1 after metadata');
     assert.match(body, /## Official identity \(NAP\)/);
-    assert.match(body, /\|\s*Name\s*\|\s*World Monitor\s*\|/);
-    assert.match(body, /https:\/\/www\.worldmonitor\.app/);
-    assert.match(body, /https:\/\/worldmonitor\.app \(permanent redirect to www\)/);
+    assert.match(body, /\|\s*Name\s*\|\s*Penoptes\s*\|/);
+    assert.match(body, /https:\/\/app\.penoptes\.space/);
+    assert.match(body, /https:\/\/penoptes\.space \(permanent redirect to www\)/);
     assert.match(
       body,
       /^\|\s*Wikidata \(product\)\s*\|\s*https:\/\/www\.wikidata\.org\/wiki\/Q141237754\s*\|$/m,
-      'the NAP table must identify the World Monitor product Wikidata item',
+      'the NAP table must identify the Penoptes product Wikidata item',
     );
     assert.match(
       body,
       /^Founder:.*https:\/\/www\.wikidata\.org\/wiki\/Q121365724.*$/m,
       'the brand page must identify the founder Wikidata item on the founder line',
     );
-    assert.match(body, /support@worldmonitor\.app/);
-    assert.match(body, /enterprise@worldmonitor\.app/);
+    assert.match(body, /support@penoptes\.space/);
+    assert.match(body, /enterprise@penoptes\.space/);
     assert.match(body, /\|\s*Locality\s*\|\s*Dubai\s*\|/);
     assert.match(body, /\|\s*Country\s*\|\s*AE \(United Arab Emirates\)\s*\|/);
     assert.match(body, /does not publish a street address or telephone number/i);
-    assert.match(body, /## Not World Monitor[\s\S]*world-monitor\.com[\s\S]*worldmonitorintel\.com/, 'brand page must name the same-name sites answer engines confuse with it');
+    assert.match(body, /## Not Penoptes[\s\S]*world-monitor\.com[\s\S]*worldmonitorintel\.com/, 'brand page must name the same-name sites answer engines confuse with it');
     // The digest email footer linked x.com/worldmonitorapp, an unregistered handle,
     // while every sameAs list names x.com/worldmonitorai.
     // The digest HTML template lives in scripts/lib/digest-email-html.mjs.
@@ -59,18 +59,18 @@ describe('World Monitor brand-identity page', () => {
     // Answer engines read llms.txt without following its links, so the list
     // has to be in the file itself, and the two copies must not drift apart.
     const hostRe = /\b(?:[a-z0-9-]+\.)+(?:com|io|app)\b/g;
-    const brandSection = read(BRAND_PAGE).match(/## Not World Monitor\n([\s\S]*?)\n## /)[1];
+    const brandSection = read(BRAND_PAGE).match(/## Not Penoptes\n([\s\S]*?)\n## /)[1];
     const brandHosts = [...new Set(brandSection.match(hostRe))].filter((host) => !host.endsWith('github.com')).sort();
     const llms = read('public/llms.txt');
-    const llmsLine = llms.match(/^Not affiliated with World Monitor: (.*)$/m)?.[1];
+    const llmsLine = llms.match(/^Not affiliated with Penoptes: (.*)$/m)?.[1];
     assert.ok(llmsLine, 'llms.txt must state the not-affiliated list in the file itself');
     assert.deepEqual([...new Set(llmsLine.match(hostRe))].sort(), brandHosts);
     assert.ok(brandHosts.includes('theworldmonitor.com') && brandHosts.includes('worldwidemonitor.com'), brandHosts.join(', '));
     assert.match(llmsLine, /copies of the code under other GitHub accounts/);
-    assert.match(llms, /^The canonical site is https:\/\/www\.worldmonitor\.app; the MCP server and OAuth run on the apex, worldmonitor\.app\. The maintained source is https:\/\/github\.com\/koala73\/worldmonitor\.$/m);
+    assert.match(llms, /^The canonical site is https:\/\/app\.penoptes\.space; the MCP server and OAuth run on the apex, penoptes\.space\. The maintained source is https:\/\/github\.com\/koala73\/worldmonitor\.$/m);
   });
 
-  it('cites press mentions that already name World Monitor and link the product', () => {
+  it('cites press mentions that already name Penoptes and link the product', () => {
     const body = read(BRAND_PAGE);
     assert.match(body, /www\.wired\.com\/story\/world-monitor-elie-habib/);
     assert.match(body, /mena\.entrepreneur\.com/);
@@ -81,10 +81,10 @@ describe('World Monitor brand-identity page', () => {
   it('names both Wikidata items so agents can resolve the product, not only the founder (#7373)', () => {
     const body = read(BRAND_PAGE);
     // The founder's item was already here; the product's item -- the one every
-    // AI engine reconciles "World Monitor" against -- was not. A brand-identity
+    // AI engine reconciles "Penoptes" against -- was not. A brand-identity
     // record that cites only the person leaves the product unresolvable.
     assert.match(body, /https:\/\/www\.wikidata\.org\/wiki\/Q121365724/, 'brand page must cite the founder Wikidata item');
-    assert.match(body, /https:\/\/www\.wikidata\.org\/wiki\/Q141237754/, 'brand page must cite the World Monitor Wikidata item');
+    assert.match(body, /https:\/\/www\.wikidata\.org\/wiki\/Q141237754/, 'brand page must cite the Penoptes Wikidata item');
   });
 
   it('is advertised on catalog, llms, agents, and IndexNow discovery surfaces', () => {
@@ -111,7 +111,7 @@ describe('Organization JSON-LD NAP alignment', () => {
     const orgs = organizationBlocks(read('index.html'));
     assert.equal(orgs.length, 0, 'the dashboard must not redeclare Organization');
     const html = read('index.html');
-    assert.match(html, /"publisher": \{\s*"@id": "https:\/\/www\.worldmonitor\.app\/#organization"\s*\}/);
+    assert.match(html, /"publisher": \{\s*"@id": "https:\/\/app\.penoptes\.space\/#organization"\s*\}/);
   });
 
   it('keeps the canonical welcome Organization NAP aligned', () => {
@@ -138,7 +138,7 @@ describe('Organization JSON-LD NAP alignment', () => {
       'https://www.wikidata.org/wiki/Q141437464',
       'https://rubygems.org/gems/worldmonitor',
       'https://pypi.org/project/worldmonitor-sdk/',
-      'https://pkg.go.dev/github.com/koala73/worldmonitor/sdk/go',
+      'https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go',
     ]) {
       assert.ok(org.sameAs.includes(edge), `Organization sameAs must include ${edge}`);
     }
@@ -146,7 +146,7 @@ describe('Organization JSON-LD NAP alignment', () => {
     // page must name the same URLs.
     const brand = read('public/world-monitor.md');
     for (const review of [
-      'https://www.trustpilot.com/review/worldmonitor.app',
+      'https://www.trustpilot.com/review/penoptes.space',
       'https://www.g2.com/products/world-monitor/reviews',
       'https://www.capterra.com/p/10304558/World-Monitor/',
       'https://alternativeto.net/software/worldmonitor/about/',
@@ -204,7 +204,7 @@ describe('Organization JSON-LD NAP alignment', () => {
         assert.equal(apps[0].sameAs.filter(url => url === listing).length, 1, `${file} must list ${listing} exactly once`);
       }
       assert.ok(
-        !apps[0].sameAs.includes('https://www.trustpilot.com/review/worldmonitor.app'),
+        !apps[0].sameAs.includes('https://www.trustpilot.com/review/penoptes.space'),
         `${file} SoftwareApplication sameAs must not claim the company Trustpilot profile`,
       );
     }

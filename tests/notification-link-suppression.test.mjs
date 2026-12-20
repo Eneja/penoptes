@@ -77,10 +77,10 @@ describe('notification link suppression matcher (#8401)', () => {
   });
 
   it('credential-bearing candidates do not smuggle a trusted read', () => {
-    // https://worldmonitor.app@evil.example/ has a real host of evil.example;
+    // https://penoptes.space@evil.example/ has a real host of evil.example;
     // normalization drops credentials so the host entry still catches it.
     const p = parsed(`${HOST_ENTRY_PREFIX}evil.example`);
-    assert.equal(isLinkSuppressed('https://worldmonitor.app@evil.example/', p), true);
+    assert.equal(isLinkSuppressed('https://penoptes.space@evil.example/', p), true);
   });
 
   it('one malformed operator entry does not disable the set', () => {

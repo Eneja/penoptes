@@ -150,7 +150,7 @@ test('a provider response survives publication envelope, Redis decoding and both
   delete process.env.LOCAL_API_MODE;
   for (const spine of [null, { coverage: { hasMix: true }, sources: { mixYear: 2025 }, mix: { coalShare: 10 } }]) {
     installRedis({ 'energy:regional:pgcb:v1': published, 'energy:spine:v1:BD': spine });
-    const response = await getCountryEnergyProfile({ request: new Request('https://www.worldmonitor.app'), pathParams: {}, headers: {} }, { countryCode: 'BD' });
+    const response = await getCountryEnergyProfile({ request: new Request('https://app.penoptes.space'), pathParams: {}, headers: {} }, { countryCode: 'BD' });
     assert.equal(response.mixAvailable, spine !== null);
     const pgcb = response.regionalEnergyFeeds.find(f => f.sourceId === 'pgcb')!;
     assert.equal(pgcb.observations.find(p => p.metric === 'generation')!.value, 15636);
@@ -180,7 +180,7 @@ test('optional cache failures disable response caching and recovery clears the m
     };
     for (const expectedError of [true, false]) {
       failing = expectedError;
-      const request = new Request('https://www.worldmonitor.app');
+      const request = new Request('https://app.penoptes.space');
       const response = await getCountryEnergyProfile({ request, pathParams: {}, headers: {} }, { countryCode: 'BD' });
       assert.equal(response.mixAvailable, spine !== null);
       assert.equal(response.regionalEnergyFeeds[0].sourceId, 'pgcb');

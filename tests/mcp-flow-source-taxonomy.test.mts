@@ -238,7 +238,7 @@ describe('get_chokepoint_status narrows source end-to-end through tools/call (#6
   it('serves no source value outside the declared enum', async () => {
     const mod = await import(`../api/mcp.ts?t=${Date.now()}-${Math.random()}`);
 
-    const res = await mod.default(new Request('https://worldmonitor.app/mcp', {
+    const res = await mod.default(new Request('https://penoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({
@@ -279,7 +279,7 @@ describe('get_chokepoint_status narrows source end-to-end through tools/call (#6
     };
 
     const mod = await import(`../api/mcp.ts?t=${Date.now()}-${Math.random()}`);
-    const res = await mod.default(new Request('https://worldmonitor.app/mcp', {
+    const res = await mod.default(new Request('https://penoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({

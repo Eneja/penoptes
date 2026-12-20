@@ -6,8 +6,8 @@ export declare const PRO_USER_ID: 'user_pro_xyz';
 export declare const PRO_TOKEN_ID: 'k57mcptokenid';
 export declare const PRO_BEARER: 'pro-bearer-uuid';
 export declare const HMAC_SECRET: 'test-secret-mcp-internal-32-bytes-1234';
-export declare const BASE_URL: 'https://worldmonitor.app/mcp';
-export declare const ANON_DISCOVERY_URL: 'https://worldmonitor.app/.well-known/mcp';
+export declare const BASE_URL: 'https://penoptes.space/mcp';
+export declare const ANON_DISCOVERY_URL: 'https://penoptes.space/.well-known/mcp';
 
 export interface PipelineMockOptions {
   initialCount?: number;

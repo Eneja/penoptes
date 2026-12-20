@@ -39,12 +39,12 @@ function call(
   init: { method?: string; ua?: string; accept?: string } = {},
 ): Response | void {
   const headers: Record<string, string> = {
-    host: 'www.worldmonitor.app',
+    host: 'app.penoptes.space',
     'user-agent': init.ua ?? CURL_UA,
   };
   if (init.accept !== undefined) headers.accept = init.accept;
   return middleware(
-    new Request(`https://www.worldmonitor.app${path}`, {
+    new Request(`https://app.penoptes.space${path}`, {
       method: init.method ?? 'GET',
       headers,
     }),
@@ -121,7 +121,7 @@ describe('agent-friendly 404s (orank agent-friendly-404)', () => {
     assert.match(body, /Page not found/i);
     assert.doesNotMatch(body, /^# Not found/m);
     assert.ok(body.includes('/dashboard'));
-    assert.ok(body.includes(AGENT_NOT_FOUND_INDEXES.docs.replace('https://www.worldmonitor.app', '')));
+    assert.ok(body.includes(AGENT_NOT_FOUND_INDEXES.docs.replace('https://app.penoptes.space', '')));
   });
 
   it('answers browser HEAD with 404 HTML and no body', async () => {

@@ -28,10 +28,10 @@ test.describe('desktop runtime routing guardrails', () => {
 
         calls.push(url);
 
-        if (url.includes('worldmonitor.app/api/fred-data')) {
+        if (url.includes('penoptes.space/api/fred-data')) {
           return responseJson({ observations: [{ value: '321.5' }] }, 200);
         }
-        if (url.includes('worldmonitor.app/api/stablecoin-markets')) {
+        if (url.includes('penoptes.space/api/stablecoin-markets')) {
           return responseJson({ stablecoins: [{ symbol: 'USDT' }] }, 200);
         }
 
@@ -93,8 +93,8 @@ test.describe('desktop runtime routing guardrails', () => {
     expect(result.stableStatus).toBe(200);
     expect(result.stableSymbol).toBe('USDT');
 
-    expect(result.calls.some((url) => url.includes('worldmonitor.app/api/fred-data'))).toBe(true);
-    expect(result.calls.some((url) => url.includes('worldmonitor.app/api/stablecoin-markets'))).toBe(true);
+    expect(result.calls.some((url) => url.includes('penoptes.space/api/fred-data'))).toBe(true);
+    expect(result.calls.some((url) => url.includes('penoptes.space/api/stablecoin-markets'))).toBe(true);
     expect(result.proxiedPaths.some((path) => path.startsWith('/api/fred-data'))).toBe(true);
     expect(result.proxiedPaths.some((path) => path.startsWith('/api/stablecoin-markets'))).toBe(true);
   });
@@ -170,8 +170,8 @@ test.describe('desktop runtime routing guardrails', () => {
     expect(result.validateError).toContain('native proxy rejected /api/local-validate-secret');
     expect(result.proxiedPaths).toContain('/api/local-env-update');
     expect(result.proxiedPaths).toContain('/api/local-validate-secret');
-    expect(result.calls.some((url) => url.includes('worldmonitor.app/api/local-env-update'))).toBe(false);
-    expect(result.calls.some((url) => url.includes('worldmonitor.app/api/local-validate-secret'))).toBe(false);
+    expect(result.calls.some((url) => url.includes('penoptes.space/api/local-env-update'))).toBe(false);
+    expect(result.calls.some((url) => url.includes('penoptes.space/api/local-validate-secret'))).toBe(false);
   });
 
   test('runtime fetch patch preserves Request abort signals', async ({ page }) => {
@@ -226,7 +226,7 @@ test.describe('desktop runtime routing guardrails', () => {
         __TAURI__?: { core?: { invoke?: (command: string) => Promise<unknown> } };
       };
       const previousTauri = globalWindow.__TAURI__;
-      const releaseUrl = 'https://github.com/koala73/worldmonitor/releases/latest';
+      const releaseUrl = 'https://github.com/Eneja/penoptes/releases/latest';
 
       const updaterProto = DesktopUpdater.prototype as unknown as {
         resolveUpdateDownloadUrl: (releaseUrl: string) => Promise<string>;
@@ -288,13 +288,13 @@ test.describe('desktop runtime routing guardrails', () => {
     // No `variant` under the one-binary model (#5908): one published binary, so
     // OS/arch fully determines the asset. Host and platform id below match what
     // the updater actually emits — the previous expectations asserted
-    // `worldmonitor.app` and `windows-exe` while the code had long produced
-    // `api.worldmonitor.app` and `windows-msi`; this spec is in no workflow, so
+    // `penoptes.space` and `windows-exe` while the code had long produced
+    // `api.penoptes.space` and `windows-msi`; this spec is in no workflow, so
     // nothing caught the drift.
-    expect(result.macArm).toBe('https://api.worldmonitor.app/api/download?platform=macos-arm64');
-    expect(result.windowsX64).toBe('https://api.worldmonitor.app/api/download?platform=windows-msi');
-    expect(result.linuxX64).toBe('https://api.worldmonitor.app/api/download?platform=linux-appimage');
-    expect(result.probeFailureFallback).toBe('https://github.com/koala73/worldmonitor/releases/latest');
+    expect(result.macArm).toBe('https://api.penoptes.space/api/download?platform=macos-arm64');
+    expect(result.windowsX64).toBe('https://api.penoptes.space/api/download?platform=windows-msi');
+    expect(result.linuxX64).toBe('https://api.penoptes.space/api/download?platform=linux-appimage');
+    expect(result.probeFailureFallback).toBe('https://github.com/Eneja/penoptes/releases/latest');
   });
 
   test('MapContainer paints a mobile shell before heavy map renderer resources', async ({ page }) => {
@@ -1274,7 +1274,7 @@ test.describe('desktop runtime routing guardrails', () => {
     expect(result.svgWrapperCount).toBe(1);
   });
 
-  test('cloud fallback blocked without WorldMonitor API key', async ({ page }) => {
+  test('cloud fallback blocked without Penoptes API key', async ({ page }) => {
     await page.goto('/tests/runtime-harness.html');
 
     const result = await page.evaluate(async () => {
@@ -1300,7 +1300,7 @@ test.describe('desktop runtime routing guardrails', () => {
 
         calls.push(url);
 
-        if (url.includes('worldmonitor.app/api/fred-data')) {
+        if (url.includes('penoptes.space/api/fred-data')) {
           return responseJson({ observations: [{ value: '999' }] }, 200);
         }
         return responseJson({ ok: true }, 200);
@@ -1330,7 +1330,7 @@ test.describe('desktop runtime routing guardrails', () => {
           fetchError = err instanceof Error ? err.message : String(err);
         }
 
-        const cloudCalls = calls.filter(u => u.includes('worldmonitor.app'));
+        const cloudCalls = calls.filter(u => u.includes('penoptes.space'));
 
         return {
           fetchError,
@@ -1353,7 +1353,7 @@ test.describe('desktop runtime routing guardrails', () => {
     expect(result.localCalls).toBeGreaterThan(0);
   });
 
-  test('cloud fallback allowed with valid WorldMonitor API key', async ({ page }) => {
+  test('cloud fallback allowed with valid Penoptes API key', async ({ page }) => {
     await page.goto('/tests/runtime-harness.html');
 
     const result = await page.evaluate(async () => {
@@ -1381,13 +1381,13 @@ test.describe('desktop runtime routing guardrails', () => {
 
         calls.push(url);
 
-        if (url.includes('worldmonitor.app') && init?.headers) {
+        if (url.includes('penoptes.space') && init?.headers) {
           const h = new Headers(init.headers);
           const wmKey = h.get('X-WorldMonitor-Key');
           if (wmKey) capturedHeaders['X-WorldMonitor-Key'] = wmKey;
         }
 
-        if (url.includes('worldmonitor.app/api/market/v1/test')) {
+        if (url.includes('penoptes.space/api/market/v1/test')) {
           return responseJson({ quotes: [] }, 200);
         }
         return responseJson({ ok: true }, 200);
@@ -1419,7 +1419,7 @@ test.describe('desktop runtime routing guardrails', () => {
         return {
           status: response.status,
           hasQuotes: Array.isArray(body.quotes),
-          cloudCalls: calls.filter(u => u.includes('worldmonitor.app')).length,
+          cloudCalls: calls.filter(u => u.includes('penoptes.space')).length,
           wmKeyHeader: capturedHeaders['X-WorldMonitor-Key'] || null,
           proxiedPaths,
         };

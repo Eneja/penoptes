@@ -53,7 +53,7 @@ function install(fixtures: Record<string, unknown>, failSeed = false) {
   return redis;
 }
 async function request(query = '') {
-  const req = new Request(`https://api.worldmonitor.app/api/conflict/v1/list-acled-events${query}`);
+  const req = new Request(`https://api.penoptes.space/api/conflict/v1/list-acled-events${query}`);
   const response = await route.handler(req);
   responseHeaders = drainResponseHeaders(req);
   assert.equal(response.status, 200);
@@ -158,7 +158,7 @@ test('ISO filtering includes the ACLED spelling of DR Congo without matching Con
 
 test('public composed conflict embeds do not cache failed seeds and recover on the next read', async () => {
   const redis = install({});
-  const url = 'https://worldmonitor.app/api/embed/map-frame?layers=conflicts&public=1';
+  const url = 'https://penoptes.space/api/embed/map-frame?layers=conflicts&public=1';
   const response = await handleEmbedMapFrame(new Request(url));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Cache-Control'), 'private, no-store');

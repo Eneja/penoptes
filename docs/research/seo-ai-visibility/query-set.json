@@ -6,19 +6,19 @@
   "queries": [
     {
       "id": "q01",
-      "query": "world monitor",
+      "query": "penoptes",
       "intent": "branded_entity",
-      "targetAudience": "Returning and brand-aware users searching for World Monitor",
+      "targetAudience": "Returning and brand-aware users searching for Penoptes",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Reach the official site and launch the dashboard",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor GitHub repository",
-          "url": "https://github.com/koala73/worldmonitor"
+          "name": "Penoptes GitHub repository",
+          "url": "https://github.com/Eneja/penoptes"
         }
       ]
     },
@@ -29,43 +29,43 @@
       "targetAudience": "Returning and brand-aware users typing the single-word brand",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Reach the official site and launch the dashboard",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor GitHub repository",
-          "url": "https://github.com/koala73/worldmonitor"
+          "name": "Penoptes GitHub repository",
+          "url": "https://github.com/Eneja/penoptes"
         }
       ]
     },
     {
       "id": "q03",
-      "query": "world monitor api",
+      "query": "penoptes api",
       "intent": "developer_agent",
-      "targetAudience": "Developers integrating World Monitor geopolitical and market data",
+      "targetAudience": "Developers integrating Penoptes geopolitical and market data",
       "targetPage": {
         "family": "developer_mcp",
-        "url": "https://www.worldmonitor.app/docs/api-reference"
+        "url": "https://app.penoptes.space/docs/api-reference"
       },
       "conversionGoal": "Inspect API docs and create an API key",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor OpenAPI specification",
-          "url": "https://www.worldmonitor.app/openapi.json"
+          "name": "Penoptes OpenAPI specification",
+          "url": "https://app.penoptes.space/openapi.json"
         }
       ]
     },
     {
       "id": "q04",
-      "query": "world monitor mcp",
+      "query": "penoptes mcp",
       "intent": "developer_agent",
-      "targetAudience": "AI agent builders connecting Claude, ChatGPT, or IDE agents to World Monitor",
+      "targetAudience": "AI agent builders connecting Claude, ChatGPT, or IDE agents to Penoptes",
       "targetPage": {
         "family": "developer_mcp",
-        "url": "https://www.worldmonitor.app/docs/mcp-overview"
+        "url": "https://app.penoptes.space/docs/mcp-overview"
       },
       "conversionGoal": "Connect an MCP client via agent-connect",
       "referenceEntities": [
@@ -78,12 +78,12 @@
     },
     {
       "id": "q05",
-      "query": "world monitor pro",
+      "query": "penoptes pro",
       "intent": "evaluation",
-      "targetAudience": "Analysts evaluating paid World Monitor Pro plans and API quotas",
+      "targetAudience": "Analysts evaluating paid Penoptes Pro plans and API quotas",
       "targetPage": {
         "family": "pricing",
-        "url": "https://www.worldmonitor.app/pro"
+        "url": "https://app.penoptes.space/pro"
       },
       "conversionGoal": "Review Pro plans and start checkout",
       "referenceEntities": [
@@ -101,7 +101,7 @@
       "targetAudience": "OSINT and conflict-map users comparing alternatives to Liveuamap",
       "targetPage": {
         "family": "compare",
-        "url": "https://www.worldmonitor.app/compare/liveuamap-alternatives/"
+        "url": "https://app.penoptes.space/compare/liveuamap-alternatives/"
       },
       "conversionGoal": "Compare capabilities and launch the live map",
       "referenceEntities": [
@@ -119,7 +119,7 @@
       "targetAudience": "OSINT practitioners, journalists, and security analysts",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/"
+        "url": "https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/"
       },
       "conversionGoal": "Open the live OSINT dashboard",
       "referenceEntities": [
@@ -142,7 +142,7 @@
       "targetAudience": "Analysts and researchers looking for an interactive OSINT world map",
       "targetPage": {
         "family": "dashboard",
-        "url": "https://www.worldmonitor.app/dashboard"
+        "url": "https://app.penoptes.space/dashboard"
       },
       "conversionGoal": "Launch the live map and toggle intelligence layers",
       "referenceEntities": [
@@ -160,7 +160,7 @@
       "targetAudience": "Analysts, journalists, and citizens tracking active global conflicts",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Inspect active conflict trackers and open live map layers",
       "referenceEntities": [
@@ -183,7 +183,7 @@
       "targetAudience": "General and analyst searchers asking which wars are active today",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Review active wars and open conflict layers on the live map",
       "referenceEntities": [
@@ -206,7 +206,7 @@
       "targetAudience": "Searchers looking for a current list of active wars",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Review active wars and launch the dashboard",
       "referenceEntities": [
@@ -224,7 +224,7 @@
       "targetAudience": "Searchers checking which countries are experiencing active armed conflict",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Inspect country conflict status and open country briefs",
       "referenceEntities": [
@@ -242,7 +242,7 @@
       "targetAudience": "Searchers looking for a geographic view of active wars (AIO-cited)",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Open conflict and crisis layers on the live map",
       "referenceEntities": [
@@ -260,7 +260,7 @@
       "targetAudience": "Searchers looking for a live global war news map (AIO-cited)",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the live map",
       "referenceEntities": [
@@ -278,7 +278,7 @@
       "targetAudience": "Operators and analysts looking for a real-time situation monitor (AIO-cited)",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the live dashboard",
       "referenceEntities": [
@@ -296,7 +296,7 @@
       "targetAudience": "Risk teams and analysts searching for a global intelligence dashboard (AIO-cited)",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard and inspect Pro capabilities",
       "referenceEntities": [
@@ -314,7 +314,7 @@
       "targetAudience": "Researchers and analysts monitoring global conflicts",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Inspect active crisis trackers",
       "referenceEntities": [
@@ -332,7 +332,7 @@
       "targetAudience": "Macro and market readers checking live sovereign debt metrics (AIO-cited)",
       "targetPage": {
         "family": "tools",
-        "url": "https://www.worldmonitor.app/tools/national-debt-clock/"
+        "url": "https://app.penoptes.space/tools/national-debt-clock/"
       },
       "conversionGoal": "Use the live tool and continue to the finance dashboard",
       "referenceEntities": [
@@ -350,7 +350,7 @@
       "targetAudience": "Traders and macro readers checking live market sentiment (AIO-cited)",
       "targetPage": {
         "family": "tools",
-        "url": "https://www.worldmonitor.app/tools/fear-and-greed-index/"
+        "url": "https://app.penoptes.space/tools/fear-and-greed-index/"
       },
       "conversionGoal": "Use the live sentiment tool and open market layers",
       "referenceEntities": [
@@ -368,7 +368,7 @@
       "targetAudience": "Network operators and analysts monitoring live connectivity disruptions",
       "targetPage": {
         "family": "tools",
-        "url": "https://www.worldmonitor.app/tools/internet-outages/"
+        "url": "https://app.penoptes.space/tools/internet-outages/"
       },
       "conversionGoal": "Inspect live outage telemetry and launch the dashboard",
       "referenceEntities": [
@@ -386,7 +386,7 @@
       "targetAudience": "Maritime and geopolitical analysts monitoring strategic chokepoints (AIO-cited)",
       "targetPage": {
         "family": "chokepoints",
-        "url": "https://www.worldmonitor.app/chokepoints/kerch-strait/"
+        "url": "https://app.penoptes.space/chokepoints/kerch-strait/"
       },
       "conversionGoal": "Open shipping and chokepoint layers on the live map",
       "referenceEntities": [
@@ -404,7 +404,7 @@
       "targetAudience": "Country-risk analysts checking sovereign stability scores (AIO-cited)",
       "targetPage": {
         "family": "country_pages",
-        "url": "https://www.worldmonitor.app/countries/"
+        "url": "https://app.penoptes.space/countries/"
       },
       "conversionGoal": "Inspect country risk scores and open the live map",
       "referenceEntities": [
@@ -422,7 +422,7 @@
       "targetAudience": "Emergency and OSINT users tracking earthquakes, fires, and storms (AIO-cited)",
       "targetPage": {
         "family": "documentation",
-        "url": "https://www.worldmonitor.app/docs/natural-disasters"
+        "url": "https://app.penoptes.space/docs/natural-disasters"
       },
       "conversionGoal": "Review natural disaster telemetry and launch the map",
       "referenceEntities": [
@@ -440,7 +440,7 @@
       "targetAudience": "Analysts monitoring live radiation telemetry (AIO-cited)",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/posts/real-time-radiation-monitoring-radnet-safecast/"
+        "url": "https://app.penoptes.space/blog/posts/real-time-radiation-monitoring-radnet-safecast/"
       },
       "conversionGoal": "Read radiation methodology and launch the live map",
       "referenceEntities": [
@@ -458,7 +458,7 @@
       "targetAudience": "OSINT and geopolitical readers searching the Pentagon Pizza Index (AIO-cited)",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/glossary/pentagon-pizza-index/"
+        "url": "https://app.penoptes.space/blog/glossary/pentagon-pizza-index/"
       },
       "conversionGoal": "Read the glossary explainer and launch the dashboard",
       "referenceEntities": [

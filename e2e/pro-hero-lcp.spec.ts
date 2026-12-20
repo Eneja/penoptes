@@ -101,7 +101,7 @@ test.describe('/pro hero is the LCP element before React mounts', () => {
       expect(firstPaint.opacities.every((value) => value === '1'), `static hero must paint visible, got opacities ${firstPaint.opacities}`).toBe(true);
       expect(firstPaint.height).toBeGreaterThan(0);
       expect(firstPaint.top).toBeLessThan(viewport.height);
-      expect(firstPaint.text).toMatch(/World Monitor Pro/);
+      expect(firstPaint.text).toMatch(/Penoptes Pro/);
 
       await expect
         .poll(() => page.evaluate(() => window.__wmMountedAt), { message: 'React never mounted', timeout: 15_000 })

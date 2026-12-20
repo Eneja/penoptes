@@ -1037,10 +1037,10 @@ describe('api/mcp.ts — /.well-known/mcp dual-role alias', () => {
     // Endpoint must be readable under EVERY manifest dialect scanners parse:
     // top-level `url` + `kind` (ora.ai /.well-known/mcp.json convention),
     // `serverUrl` (SEP-1649 server card), and registry-style `remotes`.
-    assert.equal(card.url, 'https://worldmonitor.app/mcp');
+    assert.equal(card.url, 'https://penoptes.space/mcp');
     assert.equal(card.kind, 'product');
-    assert.equal(card.serverUrl, 'https://worldmonitor.app/mcp');
-    assert.equal(card.remotes?.[0]?.url, 'https://worldmonitor.app/mcp');
+    assert.equal(card.serverUrl, 'https://penoptes.space/mcp');
+    assert.equal(card.remotes?.[0]?.url, 'https://penoptes.space/mcp');
     // The manifest is a static, immutable-per-deploy asset — it must stay
     // cacheable (it was `public, max-age=3600` as a static file). The MCP
     // no-store CORS bundle must NOT clobber that on the manifest GET, or every
@@ -1103,7 +1103,7 @@ describe('api/mcp.ts — /.well-known/mcp dual-role alias', () => {
     const res = await fetch(`${aliasUrl}.json`, { headers: { Accept: 'application/json' } });
     assert.equal(res.status, 200);
     const card = await res.json();
-    assert.equal(card.url, 'https://worldmonitor.app/mcp');
+    assert.equal(card.url, 'https://penoptes.space/mcp');
   });
 
   it('browser GET /mcp serves HTML setup instructions', async () => {
@@ -1116,8 +1116,8 @@ describe('api/mcp.ts — /.well-known/mcp dual-role alias', () => {
     assert.equal(body, setupHtml);
     assert.match(body, /codex mcp login worldmonitor/);
     assert.match(body, /Authenticate/);
-    assert.match(body, /https:\/\/worldmonitor\.app\/mcp/, 'guide must advertise the apex transport URL');
-    assert.match(res.headers.get('link') ?? '', /<https:\/\/worldmonitor\.app\/mcp>;\s*rel="canonical"/,
+    assert.match(body, /https:\/\/penoptes\.space\/mcp/, 'guide must advertise the apex transport URL');
+    assert.match(res.headers.get('link') ?? '', /<https:\/\/penoptes\.space\/mcp>;\s*rel="canonical"/,
       'discovery representation must declare the apex endpoint canonical');
     assert.match(res.headers.get('cache-control') ?? '', /no-store/);
     const head = await fetch(server.url, { method: 'HEAD', headers: { Accept: 'text/html' } });
@@ -1146,7 +1146,7 @@ describe('api/mcp.ts — /.well-known/mcp dual-role alias', () => {
       assert.equal(res.status, 401, version);
       assert.equal(res.headers.get('cache-control'), 'no-store', version);
       assert.match(res.headers.get('www-authenticate') ?? '',
-        /resource_metadata="https:\/\/worldmonitor\.app\/\.well-known\/oauth-protected-resource\/mcp"/, version);
+        /resource_metadata="https:\/\/penoptes\.space\/\.well-known\/oauth-protected-resource\/mcp"/, version);
     }
 
     // A credentialed probe keeps the guide, and an unsupported version is still refused.
@@ -1258,7 +1258,7 @@ describe('api/mcp.ts — /.well-known/mcp dual-role alias', () => {
     assert.match(discovery.headers.get('cache-control') ?? '', /\bno-store\b/i);
     assert.match(discovery.headers.get('vary') ?? '', /\bAccept\b(?!-)/i);
     assert.match(discovery.headers.get('vary') ?? '', /\bLast-Event-ID\b/i);
-    assert.match(discovery.headers.get('link') ?? '', /<https:\/\/worldmonitor\.app\/mcp>;\s*rel="canonical"/,
+    assert.match(discovery.headers.get('link') ?? '', /<https:\/\/penoptes\.space\/mcp>;\s*rel="canonical"/,
       'HEAD must retain the matching guide GET canonical link');
 
     const manifest = await fetch(aliasUrl, { method: 'HEAD', headers: { Accept: 'application/json' } });

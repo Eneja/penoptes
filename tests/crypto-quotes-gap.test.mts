@@ -440,7 +440,7 @@ describe('crypto quote provider boundary', () => {
     console.warn = () => {};
     const route = createMarketServiceRoutes({ listCryptoQuotes } as MarketServiceHandler)
       .find(route => route.path === '/api/market/v1/list-crypto-quotes')!;
-    const url = new URL('https://worldmonitor.app/api/market/v1/list-crypto-quotes');
+    const url = new URL('https://penoptes.space/api/market/v1/list-crypto-quotes');
     url.searchParams.append('ids', ids.join(','));
     url.searchParams.append('ids', ids[0]);
     const response = await route.handler(new Request(url));

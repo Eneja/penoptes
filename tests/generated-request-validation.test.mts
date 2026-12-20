@@ -50,7 +50,7 @@ describe('generated request validation', () => {
 
     assert.ok(route);
     const response = await route.handler(new Request(
-      'https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL&name=Apple',
+      'https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL&name=Apple',
     ));
 
     assert.equal(response.status, 200);
@@ -71,7 +71,7 @@ describe('generated request validation', () => {
 
     assert.ok(route);
     const missing = await route.handler(new Request(
-      'https://worldmonitor.app/api/market/v1/analyze-stock',
+      'https://penoptes.space/api/market/v1/analyze-stock',
     ));
     assert.equal(missing.status, 400);
     assert.deepEqual(await missing.json(), {
@@ -81,7 +81,7 @@ describe('generated request validation', () => {
     });
 
     const oversized = await route.handler(new Request(
-      `https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL&name=${'x'.repeat(121)}`,
+      `https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL&name=${'x'.repeat(121)}`,
     ));
     assert.equal(oversized.status, 400);
     assert.deepEqual(await oversized.json(), {
@@ -99,7 +99,7 @@ describe('generated request validation', () => {
       getConsumerPriceFreshness: async () => { calls++; return {}; },
     } as unknown as ConsumerPricesServiceHandler;
     for (const route of createConsumerPricesServiceRoutes(handler, serverOptions).filter(route => /get-consumer-price-(basket-series|freshness)$/.test(route.path))) {
-      const send = (query: string) => route.handler(new Request(`https://worldmonitor.app${route.path}?${query}`));
+      const send = (query: string) => route.handler(new Request(`https://penoptes.space${route.path}?${query}`));
       const before = calls;
       for (const query of ['market_code=aaa', 'market_code=a1', 'market_code=' + 'a'.repeat(1000)]) {
         assert.equal((await send(query)).status, 400);
@@ -126,7 +126,7 @@ describe('generated request validation', () => {
 
     assert.ok(route);
     const response = await route.handler(new Request(
-      'https://worldmonitor.app/api/batch/v1/execute',
+      'https://penoptes.space/api/batch/v1/execute',
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

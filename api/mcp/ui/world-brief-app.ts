@@ -41,7 +41,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title" id="title">World Brief</div>
-    <div class="badge">WorldMonitor Intelligence</div>
+    <div class="badge">Penoptes Intelligence</div>
   </div>
   <div class="empty" id="empty">Waiting for world-brief data…</div>
   <div id="card" style="display:none">

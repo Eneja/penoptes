@@ -28,7 +28,7 @@ const pressNav = read('pro-test/src/components/PressNav.tsx');
 const app = read('pro-test/src/App.tsx');
 const blogBase = read('blog-site/src/layouts/Base.astro');
 
-/** Marketing chrome that renders the WORLD MONITOR lockup. */
+/** Marketing chrome that renders the PENOPTES lockup. */
 const LOCKUP_SOURCES = Object.entries({
   'pro-test/src/components/Logo.tsx': logo,
   'pro-test/src/App.tsx': app,
@@ -61,7 +61,7 @@ describe('welcome a11y invariants (#7382)', () => {
     // href never navigated — clicking the wordmark on /pro#enterprise cleared
     // the hash and stayed on /pro (confirmed against production).
     // Unwrapping without forwarding the handler would silently send that
-    // click off-site to worldmonitor.app, so Logo takes the destination.
+    // click off-site to penoptes.space, so Logo takes the destination.
     assert.match(logo, /href = '\/'/, 'Logo keeps the canonical root-relative home default');
     assert.match(logo, /href=\{href\}/);
     assert.match(logo, /onClick=\{onClick\}/);

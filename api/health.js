@@ -580,7 +580,7 @@ const STANDALONE_KEYS = {
   wildfiresSummary:      'wildfire:fires-summary:v1',
   // Derived by both UCDP writers (ais-relay.cjs, seed-ucdp-events.mjs) from
   // the window's `classificationDays` (#12132): per-country monthly events and UCDP best-estimate deaths so
-  // WM Analyst can answer country totals without reading the ~1.5 MB key.
+  // Penoptes Analyst can answer country totals without reading the ~1.5 MB key.
   ucdpCountryMonths:     'conflict:ucdp-country-months:v1',
   globalTendersSam:             'economic:global-tenders:v1:source:sam',
   globalTendersTed:             'economic:global-tenders:v1:source:ted',
@@ -1483,7 +1483,7 @@ const SEED_META = {
         service: 'seed-bundle-static-ref-heavy',
         probeKey: 'seed-meta:military:bases',
         compactHealthStatus: 'OK',
-        reference: 'https://github.com/koala73/worldmonitor/issues/6845#issuecomment-5339597917',
+        reference: 'https://github.com/Eneja/penoptes/issues/6845#issuecomment-5339597917',
       },
     },
   },
@@ -1761,7 +1761,7 @@ const SEED_META = {
         service: 'seed-research',
         probeKey: 'seed-meta:research:tech-events:seeder',
         compactHealthStatus: 'OK',
-        reference: 'https://github.com/koala73/worldmonitor/blob/codex/8572-tech-events-feed-health/docs/snapshots/tech-events-seeder-preseed-2026-09-24.json',
+        reference: 'https://github.com/Eneja/penoptes/blob/codex/8572-tech-events-feed-health/docs/snapshots/tech-events-seeder-preseed-2026-09-24.json',
       },
     },
   },
@@ -1955,7 +1955,7 @@ const SEED_META = {
         service: 'seed-aviation',
         probeKey: 'seed-meta:aviation:faa',
         compactHealthStatus: 'OK',
-        reference: 'https://github.com/koala73/worldmonitor/issues/6987#issuecomment-5354967398',
+        reference: 'https://github.com/Eneja/penoptes/issues/6987#issuecomment-5354967398',
       },
     },
   },
@@ -2908,7 +2908,7 @@ const SEED_META = {
   },
   sprPolicies:          { key: 'seed-meta:energy:spr-policies',         maxStaleMin: 60 * 24 * 400 }, // 400 days; static registry, same cadence as chokepoint baselines
   // Evidence age is hand-curation age, not seeder health: the rows re-verify
-  // on no schedule, and the Energy Atlas badges already show DISPUTED once a
+  // on no schedule, and the Penoptes Energy badges already show DISPUTED once a
   // REDUCED / OFFLINE claim's evidence passes 14 days. Report the age, never
   // grade it (#12183).
   pipelinesGas:         { key: 'seed-meta:energy:pipelines-gas',        maxStaleMin: 20_160, contentAgeInformational: true }, // 14d — weekly cron (7d) × 2 headroom
@@ -3119,7 +3119,7 @@ const SEED_META = {
         service: 'seed-bundle-macro',
         probeKey: 'seed-meta:resilience:education-attainment',
         compactHealthStatus: 'OK',
-        reference: 'https://github.com/koala73/worldmonitor/issues/6452#issuecomment-5252687464',
+        reference: 'https://github.com/Eneja/penoptes/issues/6452#issuecomment-5252687464',
       },
     },
   },

@@ -78,7 +78,7 @@ export const jsonPath = resolve(scriptDir, '../public/openapi.json');
 const llmsPath = resolve(scriptDir, '../public/llms.txt');
 
 export function withOpenApiByteSize(text, yamlBytes) {
-  const annotation = /(\[OpenAPI specification\]\(https:\/\/www\.worldmonitor\.app\/openapi\.yaml\), which is )[\d,]+ bytes/g;
+  const annotation = /(\[OpenAPI specification\]\(https:\/\/app\.penoptes\.space\/openapi\.yaml\), which is )[\d,]+ bytes/g;
   if ([...text.matchAll(annotation)].length !== 1) {
     throw new Error('llms.txt must contain exactly one OpenAPI YAML byte-size annotation');
   }
@@ -305,7 +305,7 @@ export function trimResponseExampleLists(spec) {
 /**
  * Operations left out of this scanner-facing JSON. The bundle has a hard byte
  * budget (SCANNER_BUDGET_BYTES) and the owner decided (#9093) that endpoints
- * built for WorldMonitor's own pages and for operators stay out of it, so the
+ * built for Penoptes's own pages and for operators stay out of it, so the
  * budget goes to the data APIs agents call. An excluded operation is still
  * served, still documented in its per-service spec and in the YAML bundle,
  * and still callable: only this one artifact omits it. Every entry names why.
@@ -483,8 +483,8 @@ export function compactComponentKeys(spec, rules = COMPACT_COMPONENT_KEYS) {
   return stats;
 }
 
-export const DEPRECATION_POLICY_URL = 'https://www.worldmonitor.app/api-versioning.md';
-const DEPRECATION_POLICY_HTML_URL = 'https://www.worldmonitor.app/docs/api-versioning';
+export const DEPRECATION_POLICY_URL = 'https://app.penoptes.space/api-versioning.md';
+const DEPRECATION_POLICY_HTML_URL = 'https://app.penoptes.space/docs/api-versioning';
 
 function injectDeprecationPolicyMetadata(spec) {
   spec.components ??= {};

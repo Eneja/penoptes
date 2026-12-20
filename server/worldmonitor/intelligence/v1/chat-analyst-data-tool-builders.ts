@@ -1,5 +1,5 @@
 /**
- * Domain payload builders for WM Analyst's data-routed blocks (#12102).
+ * Domain payload builders for Penoptes Analyst's data-routed blocks (#12102).
  *
  * Every string that reaches a block goes through `clean`
  * (`sanitizeForPromptLine`): each payload carries third-party text.
@@ -953,7 +953,7 @@ export function buildFearGreed(data: unknown, input: DatasetBuildInput): string 
   const header = isRow(data.headerMetrics) ? data.headerMetrics : {};
   const metric = (key: string) => (isRow(header[key]) ? header[key] as Row : {});
   const lines = [
-    `World Monitor's Fear & Greed composite for US markets: ${Math.round(num(composite.score)!)} of 100, "${clean(composite.label, 20) || 'unlabelled'}"${/neutral/i.test(clean(composite.label, 20)) ? ', neither fear nor greed' : ''}${previous !== null ? ` (previous reading ${Math.round(previous)})` : ''}. 0 is extreme fear, 100 extreme greed. It blends ten categories and is not the CNN index. Computed ${clean(data.timestamp, 16).replace('T', ' ') || utcDay(input.fetchedAt)} UTC.`,
+    `Penoptes's Fear & Greed composite for US markets: ${Math.round(num(composite.score)!)} of 100, "${clean(composite.label, 20) || 'unlabelled'}"${/neutral/i.test(clean(composite.label, 20)) ? ', neither fear nor greed' : ''}${previous !== null ? ` (previous reading ${Math.round(previous)})` : ''}. 0 is extreme fear, 100 extreme greed. It blends ten categories and is not the CNN index. Computed ${clean(data.timestamp, 16).replace('T', ' ') || utcDay(input.fetchedAt)} UTC.`,
   ];
   const cnn = metric('cnnFearGreed');
   if (num(cnn.value) !== null) lines.push(`CNN Fear & Greed, a separate index that is one of its inputs: ${Math.round(num(cnn.value)!)}${clean(cnn.label, 20) ? `, "${clean(cnn.label, 20)}"` : ''}.`);

@@ -37,7 +37,7 @@ export function isReservedEmailDomain(domain: string): boolean {
   return false;
 }
 
-const OWN_DOMAIN = 'worldmonitor.app';
+const OWN_DOMAIN = 'penoptes.space';
 
 /**
  * Return the lowercased domain part of an email address, or `null` when

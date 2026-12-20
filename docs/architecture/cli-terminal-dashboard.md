@@ -1,4 +1,4 @@
-# WorldMonitor TUI: design and implementation plan
+# Penoptes TUI: design and implementation plan
 
 Date: 2026-10-17, map/globe, brief and expand-everything added 2026-10-18. Status: implemented (PR pending). Owner: CLI (`cli/`).
 
@@ -52,7 +52,7 @@ path into a product surface of its own and makes the CLI worth installing.
 
 ## Data path (verified 2026-10-17 against production)
 
-Base host: `https://api.worldmonitor.app` (the browser's `DEFAULT_WEB_API_URL`;
+Base host: `https://api.penoptes.space` (the browser's `DEFAULT_WEB_API_URL`;
 overridable with `--base-url` / `WORLDMONITOR_BASE_URL`). Every request sends a
 descriptive User-Agent; `middleware.ts` rejects empty, short or bot-like UAs.
 

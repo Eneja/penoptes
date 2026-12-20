@@ -106,7 +106,7 @@ jobs:
       - name: Install dependencies
         if: steps.reconcile.outputs.skip != 'true'
         run: npm ci --ignore-scripts
-      - name: Require WorldMonitor API key
+      - name: Require Penoptes API key
         if: steps.reconcile.outputs.skip != 'true'
         env:
           WORLDMONITOR_API_KEY: ${{ secrets.WORLDMONITOR_API_KEY }}
@@ -122,7 +122,7 @@ jobs:
           # wm-session. This scheduled refresh requires WORLDMONITOR_API_KEY
           # for per-country intel brief and timeline enrichment on tier-gated
           # routes (#7615).
-          API_BASE: https://www.worldmonitor.app
+          API_BASE: https://app.penoptes.space
           WORLDMONITOR_API_KEY: ${{ secrets.WORLDMONITOR_API_KEY }}
         run: npm run freeze:crawlable-live-pulse
       - name: Preserve the frozen snapshot

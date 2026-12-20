@@ -1,11 +1,11 @@
 ---
 name: hazard-watch
-description: List recent significant earthquakes, active wildfires and other natural hazard events worldwide or near a place, from World Monitor's USGS, NRCan, EMSC and NASA FIRMS feeds. Use when the user asks about recent earthquakes, wildfires, storms or other natural disasters.
+description: List recent significant earthquakes, active wildfires and other natural hazard events worldwide or near a place, from Penoptes's USGS, NRCan, EMSC and NASA FIRMS feeds. Use when the user asks about recent earthquakes, wildfires, storms or other natural disasters.
 ---
 
 # Hazard watch
 
-Report recent natural hazards from World Monitor's seeded feeds.
+Report recent natural hazards from Penoptes's seeded feeds.
 
 ## Tools
 

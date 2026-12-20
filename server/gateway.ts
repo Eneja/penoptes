@@ -285,7 +285,7 @@ const RPC_CACHE_TIER: Record<string, CacheTier> = {
   '/api/cyber/v1/get-network-info': 'no-store',
   // 'live' tier — bbox-quantized + tanker-aware caching upstream of the
   // 60s in-handler cache, absorbing identical-bbox requests at the CDN
-  // before they hit this Vercel function. Energy Atlas live-tanker layer.
+  // before they hit this Vercel function. Penoptes Energy live-tanker layer.
   '/api/maritime/v1/get-vessel-snapshot': 'live',
 
   '/api/market/v1/list-market-quotes': 'medium',
@@ -1437,7 +1437,7 @@ export function createDomainGateway(
 
     // RFC 9745 policy discovery on every CORS-bearing response, including
     // 401/403/404/405 early returns. Idempotent if a handler already set
-    // rel="deprecation". Absolute URL: api.worldmonitor.app would 404 a
+    // rel="deprecation". Absolute URL: api.penoptes.space would 404 a
     // root-relative /api-versioning.md.
     appendDeprecationPolicyLinkToRecord(corsHeaders);
 
@@ -2666,7 +2666,7 @@ export function createDomainGateway(
         if (perMinute > 0 && identity) {
           // #4635 — informative 429 upgrade link; omitted for enterprise/top tier.
           const upgradeUrl =
-            planKey && planKey !== 'enterprise' ? 'https://worldmonitor.app/' : undefined;
+            planKey && planKey !== 'enterprise' ? 'https://penoptes.space/' : undefined;
           // 1. Per-minute burst (hard limit).
           const burst = await checkBurst(perMinute, identity);
           if (burst.ok === false) {
@@ -3120,7 +3120,7 @@ export function createDomainGateway(
           ? `private, ${TIER_HEADERS[tier]}`
           : TIER_HEADERS[tier];
         mergedHeaders.set('Cache-Control', cacheControl);
-        // Only allow Vercel CDN caching for trusted origins (worldmonitor.app, Vercel previews,
+        // Only allow Vercel CDN caching for trusted origins (penoptes.space, Vercel previews,
         // Tauri). No-origin server-side requests (external scrapers) must always reach the edge
         // function so the auth check in validateApiKey() can run. Without this guard, a cached
         // 200 from a trusted-origin browser request could be served to a no-origin scraper,

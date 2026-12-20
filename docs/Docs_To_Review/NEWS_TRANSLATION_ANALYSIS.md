@@ -2,7 +2,7 @@
 
 ## Dashboard focus translation review queue
 
-[#10561](https://github.com/koala73/worldmonitor/issues/10561): a reviewer
+[#10561](https://github.com/Eneja/penoptes/issues/10561): a reviewer
 confirmed corrections to the `focus` sentences in Swahili (`sw`), Dutch (`nl`),
 Simplified Chinese (`zh`), and Traditional Chinese (`zh-TW`) whose machine
 translation changed the meaning or did not parse. Those sentences are pinned in

@@ -46,7 +46,7 @@ export type CheckoutRecoveryEmailInput = {
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const SUPPORT_EMAIL = "support@worldmonitor.app";
+const SUPPORT_EMAIL = "support@penoptes.space";
 const UNSUBSCRIBE_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=Unsubscribe%20from%20product%20emails`;
 
 export function formatUsd(cents: number): string {
@@ -186,9 +186,9 @@ export function buildCheckoutRecoveryEmail(input: CheckoutRecoveryEmailInput): {
     ? `The first-${input.offered.period === "annual" ? "year" : "month"} price applies to checkouts finished before ${formatUtcMinute(input.offered.promo.endsAtMs)}.`
     : null;
   const taxLine = "Your country may add tax at checkout.";
-  const reason = "You got this email because you started a checkout on worldmonitor.app.";
+  const reason = "You got this email because you started a checkout on penoptes.space.";
   const unsubscribeLabel = input.unsubscribeUrl
-    ? "Unsubscribe from World Monitor product emails"
+    ? "Unsubscribe from Penoptes product emails"
     : "Email support to unsubscribe from product emails";
   const unsubscribeHref = input.unsubscribeUrl ?? UNSUBSCRIBE_MAILTO;
 

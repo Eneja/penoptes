@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
  * The Umami tracker is third-party code that does not handle its own rejection,
  * so a failed beacon POST used to surface as an unhandled bare
  * `TypeError: Failed to fetch` — no host in the message, no caller in the stack.
- * Sentry could not separate it from a genuine api.worldmonitor.app outage, and
+ * Sentry could not separate it from a genuine api.penoptes.space outage, and
  * five rounds of chunk-name heuristics that tried to do it from the stack each
  * broke on the next Vite re-partition.
  *
@@ -45,7 +45,7 @@ const {
   resetCollectorTransportForTesting,
 } = await import('../src/services/analytics-collector-transport.ts');
 
-const COLLECTOR_ENDPOINT = 'https://abacus.worldmonitor.app/api/send';
+const COLLECTOR_ENDPOINT = 'https://abacus.penoptes.space/api/send';
 
 /** Same shape the module builds for its own latch deadline. */
 function timeoutError(raced: boolean): Error {

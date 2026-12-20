@@ -5,7 +5,7 @@ import {
   parseJevAnswers, parseMarkdown, placeLinks, plainSegments,
 } from '../scripts/lib/internal-links.mjs';
 
-const SITE = 'https://www.worldmonitor.app';
+const SITE = 'https://app.penoptes.space';
 
 function mdPage(url, kind, text, extra = {}) {
   const md = parseMarkdown(text);
@@ -41,8 +41,8 @@ describe('parseMarkdown', () => {
   });
 
   it('records markdown links and href attributes as existing links', () => {
-    const md = parseMarkdown('See [the docs](/methodology/chokepoints) and <a href="https://www.worldmonitor.app/blog/posts/x/">x</a>. ![img](/i.png)');
-    assert.deepEqual(md.hrefs, ['/methodology/chokepoints', 'https://www.worldmonitor.app/blog/posts/x/']);
+    const md = parseMarkdown('See [the docs](/methodology/chokepoints) and <a href="https://app.penoptes.space/blog/posts/x/">x</a>. ![img](/i.png)');
+    assert.deepEqual(md.hrefs, ['/methodology/chokepoints', 'https://app.penoptes.space/blog/posts/x/']);
   });
 });
 
@@ -60,7 +60,7 @@ describe('canonicalHref / hrefFor', () => {
     assert.equal(canonicalHref('/methodology/chokepoints#x', 'docs'), `${SITE}/docs/methodology/chokepoints`);
     assert.equal(canonicalHref('/blog/posts/a/', 'docs'), `${SITE}/blog/posts/a`);
     assert.equal(canonicalHref('/docs/Changelog', 'blog'), `${SITE}/docs/changelog`);
-    assert.equal(canonicalHref('https://github.com/koala73/worldmonitor', 'blog'), null);
+    assert.equal(canonicalHref('https://github.com/Eneja/penoptes', 'blog'), null);
     assert.equal(canonicalHref('#faq', 'docs'), null);
   });
 

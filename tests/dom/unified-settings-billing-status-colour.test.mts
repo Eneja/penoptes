@@ -202,7 +202,7 @@ describe('UnifiedSettings billing status colour (#7315)', () => {
     button!.click();
     await vi.waitFor(() => {
       expect(document.querySelector('[role="status"]')?.textContent)
-        .toBe('Billing portal unavailable. Email support@worldmonitor.app for help.');
+        .toBe('Billing portal unavailable. Email support@penoptes.space for help.');
     });
   });
 

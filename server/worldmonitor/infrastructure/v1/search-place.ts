@@ -13,7 +13,7 @@ import { getAdmittedCallerIpKey } from '../../../_shared/sub-request-admission';
 import { sha256Hex } from '../../../_shared/hash';
 
 const NOMINATIM_SEARCH = 'https://nominatim.openstreetmap.org/search';
-const USER_AGENT = 'WorldMonitor/2.0 (https://worldmonitor.app)';
+const USER_AGENT = 'WorldMonitor/2.0 (https://penoptes.space)';
 const MAX_RESULTS = 5;
 const MIN_QUERY_CHARS = 2;
 const MAX_QUERY_CHARS = 200;

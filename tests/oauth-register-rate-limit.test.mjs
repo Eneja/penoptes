@@ -52,7 +52,7 @@ afterEach(() => {
 });
 
 function request(redirect = 'http://localhost:4200/callback') {
-  return new Request('https://api.worldmonitor.app/oauth/register', {
+  return new Request('https://api.penoptes.space/oauth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-real-ip': '192.0.2.10' },
     body: JSON.stringify({ client_name: 'Admission fixture', redirect_uris: [redirect] }),

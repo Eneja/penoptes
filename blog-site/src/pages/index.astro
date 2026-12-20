@@ -16,39 +16,39 @@ const posts = (await getCollection('blog')).sort(
 // WebP covers high-DPI ones.
 
 const DEFAULT_AUTHOR = 'Elie Habib';
-const DEFAULT_AUTHOR_URL = 'https://www.worldmonitor.app/blog/authors/elie-habib/';
+const DEFAULT_AUTHOR_URL = 'https://app.penoptes.space/blog/authors/elie-habib/';
 const DEFAULT_AUTHOR_ID = `${DEFAULT_AUTHOR_URL}#person`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://www.worldmonitor.app/blog/#webpage",
-  "url": "https://www.worldmonitor.app/blog/",
-  "name": "World Monitor Blog",
-  "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools behind World Monitor.",
+  "@id": "https://app.penoptes.space/blog/#webpage",
+  "url": "https://app.penoptes.space/blog/",
+  "name": "Penoptes Blog",
+  "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools behind Penoptes.",
   "inLanguage": "en-US",
   "isPartOf": {
-    "@id": "https://www.worldmonitor.app/#website"
+    "@id": "https://app.penoptes.space/#website"
   },
   "publisher": {
-    "@id": "https://www.worldmonitor.app/#organization"
+    "@id": "https://app.penoptes.space/#organization"
   },
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": ["h1", ".subtitle"]
   },
   "breadcrumb": {
-    "@id": "https://www.worldmonitor.app/blog/#breadcrumb"
+    "@id": "https://app.penoptes.space/blog/#breadcrumb"
   },
   "mainEntity": {
     "@type": "Blog",
-    "@id": "https://www.worldmonitor.app/blog/#blog",
-    "name": "World Monitor Blog",
-    "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools behind World Monitor.",
-    "url": "https://www.worldmonitor.app/blog/",
+    "@id": "https://app.penoptes.space/blog/#blog",
+    "name": "Penoptes Blog",
+    "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools behind Penoptes.",
+    "url": "https://app.penoptes.space/blog/",
     "inLanguage": "en-US",
     "publisher": {
-      "@id": "https://www.worldmonitor.app/#organization"
+      "@id": "https://app.penoptes.space/#organization"
     },
     "blogPost": posts.map(post => {
       const authorName = post.data.author || DEFAULT_AUTHOR;
@@ -56,7 +56,7 @@ const jsonLd = {
 
       return {
         "@type": "BlogPosting",
-        "@id": `https://www.worldmonitor.app/blog/posts/${post.id}/#article`,
+        "@id": `https://app.penoptes.space/blog/posts/${post.id}/#article`,
         "headline": post.data.title,
         "description": post.data.description,
         "datePublished": post.data.pubDate.toISOString(),
@@ -67,8 +67,8 @@ const jsonLd = {
           ...(authorUrl ? { "url": authorUrl } : {}),
           ...(authorName === DEFAULT_AUTHOR ? { "@id": DEFAULT_AUTHOR_ID } : {})
         },
-        "url": `https://www.worldmonitor.app/blog/posts/${post.id}/`,
-        "image": post.data.heroImage ? `https://www.worldmonitor.app${post.data.heroImage}` : "https://www.worldmonitor.app/favico/og-image.png"
+        "url": `https://app.penoptes.space/blog/posts/${post.id}/`,
+        "image": post.data.heroImage ? `https://app.penoptes.space${post.data.heroImage}` : "https://app.penoptes.space/favico/og-image.png"
       };
     })
   }
@@ -77,19 +77,19 @@ const jsonLd = {
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://www.worldmonitor.app/blog/#breadcrumb",
+  "@id": "https://app.penoptes.space/blog/#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://www.worldmonitor.app/"
+      "item": "https://app.penoptes.space/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blog",
-      "item": "https://www.worldmonitor.app/blog/"
+      "item": "https://app.penoptes.space/blog/"
     }
   ]
 };
@@ -105,9 +105,9 @@ const lcpPreload = firstCover?.avif && firstCover.avif640
 ---
 
 <Base
-  title="World Monitor Blog"
-  description="Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools behind World Monitor."
-  metaTitle="World Monitor Blog | Intelligence & OSINT"
+  title="Penoptes Blog"
+  description="Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools behind Penoptes."
+  metaTitle="Penoptes Blog | Intelligence & OSINT"
   jsonLd={jsonLd}
   breadcrumbLd={breadcrumbLd}
   preloadImage={lcpPreload}
@@ -119,7 +119,7 @@ const lcpPreload = firstCover?.avif && firstCover.avif640
     </div>
     <h1>Noise<span class="green">.</span>Signal<span class="green">.</span>Blog</h1>
     <p class="subtitle">
-      Analysis, guides, and deep dives on real-time intelligence, OSINT, geopolitics, markets, and the open-source tools behind World Monitor.
+      Analysis, guides, and deep dives on real-time intelligence, OSINT, geopolitics, markets, and the open-source tools behind Penoptes.
     </p>
   </div>
   <div class="blog-list">

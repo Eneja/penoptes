@@ -65,7 +65,7 @@ export default async function handler(req: Request, ctx?: { waitUntil: (p: Promi
     // window is bounded by NOT_APPLICABLE_VERIFICATION_TTL_SECONDS instead.
     const { billingDenial } = proAccess;
     if (billingDenial) return billingDenial;
-    return new Response(JSON.stringify({ error: 'pro_required', message: 'Discord notifications are available on the Pro plan.', upgradeUrl: 'https://worldmonitor.app/pro' }), { status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+    return new Response(JSON.stringify({ error: 'pro_required', message: 'Discord notifications are available on the Pro plan.', upgradeUrl: 'https://penoptes.space/pro' }), { status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
   }
 
   // Same per-user, fail-closed budget as api/slack/oauth/start.ts: each

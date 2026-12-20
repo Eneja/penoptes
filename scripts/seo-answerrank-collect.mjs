@@ -2,14 +2,14 @@
 
 /**
  * Ask AI models a fixed set of buyer questions every week, record how often
- * they name World Monitor, and say whether that moved since the last
+ * they name Penoptes, and say whether that moved since the last
  * comparable week. Writes `answerrank/<date>.json` and `answerrank/<date>.md`
  * beside the Search Console, Bing and Umami snapshots, in the same weekly PR.
  *
  * The measurement is answerrank (github.com/misbahsy/answerrank): each
  * question goes to each model variant (GPT and Claude with and without a web
  * search tool, Perplexity Sonar with its own search) three times, and a judge
- * model records whether World Monitor was named, recommended or cited. These
+ * model records whether Penoptes was named, recommended or cited. These
  * are model API answers, not the ChatGPT, Perplexity or Google AI products a
  * person uses, so the snapshot is a proxy and never fills the baseline's
  * `aiSurfaces`.
@@ -492,9 +492,9 @@ export function renderMarkdown(snapshot, comparison, earlier) {
   const lines = [
     `# AI-answer visibility, ${snapshot.date}`,
     '',
-    `World Monitor was named in ${overall.mentions} of ${overall.answers} model answers (${pct(rate(overall.mentions, overall.answers))}) to ${snapshot.design.questions} fixed buyer questions, asked ${snapshot.design.repetitions} times each per model variant.`,
+    `Penoptes was named in ${overall.mentions} of ${overall.answers} model answers (${pct(rate(overall.mentions, overall.answers))}) to ${snapshot.design.questions} fixed buyer questions, asked ${snapshot.design.repetitions} times each per model variant.`,
     overall.webAnswers > 0
-      ? `Answers that had web search cited worldmonitor.app ${overall.citations} of ${overall.webAnswers} times (${pct(rate(overall.citations, overall.webAnswers))}); ${overall.searchedAnswers} of those ${overall.webAnswers} actually searched.`
+      ? `Answers that had web search cited penoptes.space ${overall.citations} of ${overall.webAnswers} times (${pct(rate(overall.citations, overall.webAnswers))}); ${overall.searchedAnswers} of those ${overall.webAnswers} actually searched.`
       : 'No answer used web search, so there is no citation rate.',
     '',
     'These are model API answers judged by answerrank, not observations of the ChatGPT, Perplexity or Google AI products. Read the counts, not the AEO score: its weights were never fitted to real traffic.',

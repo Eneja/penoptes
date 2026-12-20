@@ -7,7 +7,7 @@ problem_type: integration_issue
 component: assistant
 severity: high
 symptoms:
-  - "Google Search Console reported https://www.worldmonitor.app/mcp and the variant-subdomain /mcp URLs as inaccessible because a plain GET returned 405 Method Not Allowed"
+  - "Google Search Console reported https://app.penoptes.space/mcp and the variant-subdomain /mcp URLs as inaccessible because a plain GET returned 405 Method Not Allowed"
   - "A cacheable discovery 200 on /.well-known/mcp was served by the Vercel edge (x-vercel-cache: HIT) to a GET carrying Accept: text/event-stream, which the MCP transport contract requires to be 405"
 root_cause: wrong_api
 resolution_type: code_fix
@@ -33,8 +33,8 @@ Google Search Console could not access `/mcp` — on `www`, on the apex, and on 
 Baseline, confirmed by probing production before any change:
 
 ```
-GET https://worldmonitor.app/mcp        → 405, no-store
-GET https://happy.worldmonitor.app/mcp  → 405, no-store
+GET https://penoptes.space/mcp        → 405, no-store
+GET https://happy.penoptes.space/mcp  → 405, no-store
 ```
 
 The obvious fix — answer a plain `GET` with a document — is where the real hazard lives, and it is the reason this write-up exists.
@@ -106,7 +106,7 @@ The asymmetry is deliberate. `Vary` is the correct fix, but it only works if eve
 
 ### 3. Canonicalize variant hosts to the apex — apex, not www
 
-`ARCHITECTURE.md:72` documents the Cloudflare apex→www dynamic redirect whose exemption list is load-bearing: `/.well-known/*`, `/robots.txt`, `/security.txt`, `/mcp`, `/mcp/*`, `/oauth/*` are **served on the apex, never redirected**. The agent-discovery corpus is apex by design, and the server card advertises `https://worldmonitor.app/mcp`.
+`ARCHITECTURE.md:72` documents the Cloudflare apex→www dynamic redirect whose exemption list is load-bearing: `/.well-known/*`, `/robots.txt`, `/security.txt`, `/mcp`, `/mcp/*`, `/oauth/*` are **served on the apex, never redirected**. The agent-discovery corpus is apex by design, and the server card advertises `https://penoptes.space/mcp`.
 
 So variant-host canonicalization targets the apex, and only for retrieval methods:
 
@@ -121,7 +121,7 @@ if (
   return new Response(null, {
     status: 308,
     headers: {
-      Location: 'https://worldmonitor.app/mcp',
+      Location: 'https://penoptes.space/mcp',
       Vary: 'Accept, Last-Event-ID',
       'Cache-Control': 'public, max-age=3600',
     },
@@ -131,7 +131,7 @@ if (
 
 Built by hand rather than with `Response.redirect()` precisely so it can carry `Vary` — a `308` is cacheable by default (RFC 9110 §15.4.9), so the same cache-key discipline applies to the redirect. `POST` and `OPTIONS` fall through unchanged to the `/api/mcp` rewrite; redirecting them would convert the JSON-RPC handshake into a `GET` (the #4938 fingerprint).
 
-The guide response also declares `Link: <https://worldmonitor.app/mcp>; rel="canonical"`, so `www` and apex agree on one indexable URL.
+The guide response also declares `Link: <https://penoptes.space/mcp>; rel="canonical"`, so `www` and apex agree on one indexable URL.
 
 ## Why the tests could not have caught this
 
@@ -176,6 +176,6 @@ and for a **live protocol endpoint**, prefer the stronger invariant: emit no cac
 
 ## Related Issues
 
-- [Issue #4802](https://github.com/koala73/worldmonitor/issues/4802) / [PR #4808](https://github.com/koala73/worldmonitor/pull/4808): removed an overly narrow Origin allowlist from `/mcp`.
-- [PR #4809](https://github.com/koala73/worldmonitor/pull/4809): made the static MCP server card cacheable. This fix keeps that cacheability and adds the `Vary` that makes it safe.
+- [Issue #4802](https://github.com/Eneja/penoptes/issues/4802) / [PR #4808](https://github.com/Eneja/penoptes/pull/4808): removed an overly narrow Origin allowlist from `/mcp`.
+- [PR #4809](https://github.com/Eneja/penoptes/pull/4809): made the static MCP server card cacheable. This fix keeps that cacheability and adds the `Vary` that makes it safe.
 - #4937 / #4938: the uncorrelatable-response and redirected-POST outages that `mcp-live-smoke.mjs` was built for. The cache replay found here is #4937's failure mode arriving through the CDN.

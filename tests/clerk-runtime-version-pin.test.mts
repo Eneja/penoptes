@@ -57,7 +57,7 @@ describe('Clerk runtime version pin (#7352)', () => {
     // declared one and this fails alongside the exactness guard above.
     const stripped = declared.replace(/^[\^~>=<\s]*/, '');
     assert.equal(stripped, declared, 'stripping must be a no-op on an exact pin');
-    const url = `https://clerk.worldmonitor.app/npm/@clerk/clerk-js@${stripped}/dist/clerk.browser.js`;
+    const url = `https://clerk.penoptes.space/npm/@clerk/clerk-js@${stripped}/dist/clerk.browser.js`;
     assert.ok(!RANGE_CHARS.test(`@${stripped}`.slice(1)), `URL version segment must be literal: ${url}`);
   });
 

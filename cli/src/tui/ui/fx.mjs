@@ -57,10 +57,10 @@ export function logoLines(text) {
 // Draw the logo centred in r, with a horizontal gradient between glow colours.
 export function logo(ctx, r, now, opts = {}) {
   const { s, t } = ctx;
-  const lines = logoLines(opts.text || 'WORLD MONITOR');
+  const lines = logoLines(opts.text || 'PENOPTES');
   const w = Math.max(...lines.map(strWidth));
   if (w > r.w || r.h < 5) {
-    const txt = opts.text || 'WORLD MONITOR';
+    const txt = opts.text || 'PENOPTES';
     s.text(r.x + Math.max(0, Math.floor((r.w - strWidth(txt)) / 2)), r.y + Math.floor(r.h / 2), txt, {
       fg: t.accent,
       bg: opts.bg || t.bg,
@@ -88,7 +88,7 @@ export function logo(ctx, r, now, opts = {}) {
 }
 
 const BOOT_LINES = [
-  'establishing uplink to api.worldmonitor.app',
+  'establishing uplink to api.penoptes.space',
   'minting anonymous session',
   'loading fast tier: quotes · seismic · insights · posture',
   'loading slow tier: conflict · climate · crypto · macro',

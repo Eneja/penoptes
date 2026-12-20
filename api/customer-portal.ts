@@ -24,7 +24,7 @@ const CONVEX_SITE_URL =
   (process.env.CONVEX_URL ?? '').replace('.convex.cloud', '.convex.site');
 const CONVEX_TENANT_RELAY_SECRET = process.env.CONVEX_TENANT_RELAY_SECRET ?? '';
 // The dashboard opens the billing portal after sign-in (billing-portal-intent).
-const PORTAL_FALLBACK_URL = 'https://www.worldmonitor.app/dashboard?billing=portal';
+const PORTAL_FALLBACK_URL = 'https://app.penoptes.space/dashboard?billing=portal';
 const PORTAL_RELAY_USER_AGENT = 'worldmonitor-customer-portal-edge/1.0';
 
 function redirect(location: string): Response {

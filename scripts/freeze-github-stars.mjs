@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Freeze the World Monitor GitHub star count for build-populated structured
+ * Freeze the Penoptes GitHub star count for build-populated structured
  * data. Writes docs/snapshots/github-stars-<YYYY-MM-DD>.json.
  *
  * The homepage InteractionCounter is populated from the committed snapshot at
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'koala73/worldmonitor';
-const USER_AGENT = 'WorldMonitor-build/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'WorldMonitor-build/1.0 (+https://app.penoptes.space)';
 
 export function snapshotPathFor(outputDir, today) {
   return join(outputDir, `github-stars-${today}.json`);

@@ -1,12 +1,12 @@
 ---
 title: "API 版本控制与弃用"
-description: "WorldMonitor REST API 的兼容性保证、弃用通知与停用信号，供智能体和长期集成使用。版本标注在 URL 路径中，主版本内只做向后兼容的新增；被弃用的接口至少保留六个月，关闭日期至少提前 90 天公布，并通过 Deprecation、Sunset 与 Link 响应头发出机器可读信号。"
+description: "Penoptes REST API 的兼容性保证、弃用通知与停用信号，供智能体和长期集成使用。版本标注在 URL 路径中，主版本内只做向后兼容的新增；被弃用的接口至少保留六个月，关闭日期至少提前 90 天公布，并通过 Deprecation、Sunset 与 Link 响应头发出机器可读信号。"
 ---
 
-WorldMonitor 在 URL 路径中标明公共 REST API 的版本：
+Penoptes 在 URL 路径中标明公共 REST API 的版本：
 
 ```
-https://api.worldmonitor.app/api/<domain>/v<major>/<operation>
+https://api.penoptes.space/api/<domain>/v<major>/<operation>
 ```
 
 例如，`/api/market/v1/list-market-quotes` 是版本 1 的操作。各领域可能独立升级，
@@ -19,11 +19,11 @@ https://api.worldmonitor.app/api/<domain>/v<major>/<operation>
 操作或字段、将可选字段改为必填字段，或有意引入其他破坏性变更。
 
 客户端应忽略无法识别的响应字段和枚举值。已打包的
-[OpenAPI 规范](https://www.worldmonitor.app/openapi.yaml)是当前已发布契约的权威来源。
+[OpenAPI 规范](https://app.penoptes.space/openapi.yaml)是当前已发布契约的权威来源。
 
 ## 弃用时间表
 
-当 WorldMonitor 替换或停用公共 REST 版本或操作时：
+当 Penoptes 替换或停用公共 REST 版本或操作时：
 
 1. 我们会在 API 文档和[更新日志](/zh/changelog)中发布替代方案和迁移指南。
 2. 自公开宣布弃用之日起，被弃用的接口将继续可用至少 **六个月**。
@@ -39,14 +39,14 @@ https://api.worldmonitor.app/api/<domain>/v<major>/<operation>
 
 [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745.html) 允许在没有 `Deprecation`
 响应头的情况下发送带有 `rel="deprecation"` 的 `Link`，以便智能体在任何接口停用之前找到本政策。
-当前 WorldMonitor API 和首页响应可能包含：
+当前 Penoptes API 和首页响应可能包含：
 
 ```http
-Link: <https://www.worldmonitor.app/api-versioning.md>; rel="deprecation"; type="text/markdown"
+Link: <https://app.penoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
 ```
 
 该响应头**不是**弃用通知，而是指向静态
-[Markdown 政策](https://www.worldmonitor.app/api-versioning.md)（本页是其 HTML 对应版本）。
+[Markdown 政策](https://app.penoptes.space/api-versioning.md)（本页是其 HTML 对应版本）。
 
 ### 已弃用操作或版本上的信号
 
@@ -55,7 +55,7 @@ Link: <https://www.worldmonitor.app/api-versioning.md>; rel="deprecation"; type=
 ```http
 Deprecation: @1782864000
 Sunset: Thu, 31 Dec 2026 23:59:59 GMT
-Link: <https://www.worldmonitor.app/api-versioning.md>; rel="deprecation"; type="text/markdown"
+Link: <https://app.penoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
 ```
 
 - [`Deprecation`](https://www.rfc-editor.org/rfc/rfc9745.html) 表示接口开始弃用的日期，

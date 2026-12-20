@@ -162,9 +162,9 @@ type SettingsInternals = {
   overlay: HTMLElement;
 };
 
-const PRO_URL = 'https://worldmonitor.app/pro';
-const PLANS_URL = 'https://worldmonitor.app/pro#pricing';
-const DESKTOP_PLANS_URL = 'https://worldmonitor.app/pro?wm_checkout_handoff=desktop#pricing';
+const PRO_URL = 'https://penoptes.space/pro';
+const PLANS_URL = 'https://penoptes.space/pro#pricing';
+const DESKTOP_PLANS_URL = 'https://penoptes.space/pro?wm_checkout_handoff=desktop#pricing';
 const RUNTIMES = [
   ['web', false],
   ['desktop', true],

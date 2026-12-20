@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: Country indicators & resources"
 sidebarTitle: "Country indicators & resources"
-description: "World Monitor MCP tools for NO2 activity, demographics, scorecards, resilience, minerals, mines, and macro history: parameters, freshness, and examples."
+description: "Penoptes MCP tools for NO2 activity, demographics, scorecards, resilience, minerals, mines, and macro history: parameters, freshness, and examples."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -32,7 +32,7 @@ Each region reports `windowStart`, `windowEnd`, `validDays` (days with enough cl
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -64,7 +64,7 @@ Each observation returns `available`, `value`, `year`, `source`, and `unit`. Alw
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -104,7 +104,7 @@ Food and energy blocs aggregate physical production and consumption before scori
 <CodeGroup>
 
 ```bash Country
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -115,7 +115,7 @@ curl -s https://worldmonitor.app/mcp \
 ```
 
 ```bash Official bloc
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -126,7 +126,7 @@ curl -s https://worldmonitor.app/mcp \
 ```
 
 ```bash Every country
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -162,14 +162,14 @@ This tool does not accept `jmespath`. Both runtimes reject a non-empty projectio
 
 Rows distinguish `observed`, `imputed`, `missing`, `fallback`, `source-failure`, `inactive`, `retired`, and `not-applicable` states. Read the state before the value: a retired or inactive row is explicit and does not claim a false reconciliation.
 
-Raw source values are selective and fail closed. A row includes a raw value only when the observation is measured, every contributing provider has a completed redistribution review, the required attribution is present, and the contributing seed has a retrieval timestamp. A restricted row still returns WorldMonitor's normalized score, contribution, source attribution, and source year when known — suppression is reported through the raw-policy status and reason, never as a numeric zero. `observationProvenance` distinguishes an exact selected source from registry-only attribution. See the [indicator licensing decisions](/methodology/resilience-indicator-licensing) for the per-source table.
+Raw source values are selective and fail closed. A row includes a raw value only when the observation is measured, every contributing provider has a completed redistribution review, the required attribution is present, and the contributing seed has a retrieval timestamp. A restricted row still returns Penoptes's normalized score, contribution, source attribution, and source year when known — suppression is reported through the raw-policy status and reason, never as a numeric zero. `observationProvenance` distinguishes an exact selected source from registry-only attribution. See the [indicator licensing decisions](/methodology/resilience-indicator-licensing) for the per-source table.
 
-`sourceYear` is when the provider measured the phenomenon; `retrievedAt` is when WorldMonitor fetched it. They are not interchangeable, and observation age is always derived from the observation date. For a composite, `sourceYear` is the oldest contributing year.
+`sourceYear` is when the provider measured the phenomenon; `retrievedAt` is when Penoptes fetched it. They are not interchangeable, and observation age is always derived from the observation date. For a composite, `sourceYear` is the oldest contributing year.
 
 The public `get_resilience_score` response is unaffected by this tool and remains schema compatible.
 
 ```bash
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -199,7 +199,7 @@ Country shares of mine and refinery production, plus HHI, from the annual USGS M
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -229,7 +229,7 @@ A curated, static list of 71 major mine sites with coordinates, country, mineral
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

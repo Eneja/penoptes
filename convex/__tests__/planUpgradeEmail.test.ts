@@ -126,7 +126,7 @@ describe("admin plan-upgrade email", () => {
     const all = sends();
     expect(all).toHaveLength(1);
     const [email] = upgradeSends(all);
-    expect(email?.to).toEqual(["elie@worldmonitor.app"]);
+    expect(email?.to).toEqual(["elie@penoptes.space"]);
     expect(email?.subject).toBe("[WM] Plan Upgrade: Pro (Monthly) → Pro Business (Monthly)");
     expect(email?.html).toMatch(/From:<\/td><td[^>]*>Pro \(Monthly\)</);
     expect(email?.html).toMatch(/To:<\/td><td[^>]*>Pro Business \(Monthly\)</);

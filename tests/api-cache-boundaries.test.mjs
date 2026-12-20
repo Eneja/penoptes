@@ -19,25 +19,25 @@ test('OREF redirects noncanonical queries without relay or limiter work', async 
     ['?endpoint=history&unused=x', '?endpoint=history'],
     ['?endpoint=history&endpoint=alerts', '?endpoint=history'],
   ]) {
-    const response = await oref(new Request(`https://worldmonitor.app/api/oref-alerts${query}`));
+    const response = await oref(new Request(`https://penoptes.space/api/oref-alerts${query}`));
     assert.equal(response.status, 308);
-    assert.equal(response.headers.get('Location'), `https://worldmonitor.app/api/oref-alerts${canonical}`);
+    assert.equal(response.headers.get('Location'), `https://penoptes.space/api/oref-alerts${canonical}`);
     assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
   }
   assert.equal(calls, 0);
 });
 
 test('OREF keeps origin and method checks ahead of canonical redirects', async () => {
-  const url = 'https://worldmonitor.app/api/oref-alerts?unused=x';
+  const url = 'https://penoptes.space/api/oref-alerts?unused=x';
   assert.equal((await oref(new Request(url, { headers: { Origin: 'https://evil.example' } }))).status, 403);
   assert.equal((await oref(new Request(url, { method: 'POST' }))).status, 405);
   assert.equal((await oref(new Request(url, { method: 'OPTIONS' }))).status, 204);
 });
 
 const OAUTH_START_ENV = {
-  slack: { SLACK_CLIENT_ID: 'client', SLACK_REDIRECT_URI: 'https://worldmonitor.app/api/slack/oauth/callback' },
-  discord: { DISCORD_CLIENT_ID: 'client', DISCORD_REDIRECT_URI: 'https://worldmonitor.app/api/discord/oauth/callback' },
-  notion: { NOTION_CLIENT_ID: 'client', NOTION_REDIRECT_URI: 'https://worldmonitor.app/api/notion/oauth/callback' },
+  slack: { SLACK_CLIENT_ID: 'client', SLACK_REDIRECT_URI: 'https://penoptes.space/api/slack/oauth/callback' },
+  discord: { DISCORD_CLIENT_ID: 'client', DISCORD_REDIRECT_URI: 'https://penoptes.space/api/discord/oauth/callback' },
+  notion: { NOTION_CLIENT_ID: 'client', NOTION_REDIRECT_URI: 'https://penoptes.space/api/notion/oauth/callback' },
 };
 
 function oauthStart(provider, { admission = null, pipeline = [{ result: 'OK' }, { result: 'OK' }], token = 'redis-token', realAdmission = false } = {}) {
@@ -58,7 +58,7 @@ function oauthStart(provider, { admission = null, pipeline = [{ result: 'OK' }, 
     },
     fetch: async (_url, init) => { calls.writes.push(JSON.parse(init.body)); assert.equal(init.headers['User-Agent'], 'worldmonitor-edge/1.0'); return typeof pipeline === 'string' ? new Response(pipeline) : Response.json(pipeline); },
   });
-  return { calls, request: (origin, method = 'POST') => exports.default(new Request(`https://worldmonitor.app/api/${provider}/oauth/start`, { method, headers: { Authorization: 'Bearer token', ...(origin ? { Origin: origin } : {}) } })) };
+  return { calls, request: (origin, method = 'POST') => exports.default(new Request(`https://penoptes.space/api/${provider}/oauth/start`, { method, headers: { Authorization: 'Bearer token', ...(origin ? { Origin: origin } : {}) } })) };
 }
 const slack = (options) => oauthStart('slack', options);
 const discord = (options) => oauthStart('discord', options);
@@ -166,7 +166,7 @@ test('canonical OREF responses retain aggregation and caller admission', async (
   };
   try {
     for (const suffix of ['', '?endpoint=history']) {
-      const response = await oref(new Request(`https://worldmonitor.app/api/oref-alerts${suffix}`));
+      const response = await oref(new Request(`https://penoptes.space/api/oref-alerts${suffix}`));
       assert.equal(response.status, 200);
       assert.match(response.headers.get('Cache-Control'), /^public,/);
     }

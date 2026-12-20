@@ -2,7 +2,7 @@
  * Enterprise Managed Auth (EMA) issuer rules shared by the edge token
  * endpoint and the Convex settings mutations.
  *
- * World Monitor accepts only Claude-issued identity assertions. Their issuer is
+ * Penoptes accepts only Claude-issued identity assertions. Their issuer is
  * `https://identity.anthropic.com/issuers/<issuer-id>`, one per Claude
  * organization. Every Claude issuer shares the host, so issuers are compared as
  * whole strings, never by host or prefix.
@@ -12,7 +12,7 @@ export const CLAUDE_ISSUER_HOST = 'identity.anthropic.com';
 
 /**
  * The client Claude signs in with: its public Client ID Metadata Document.
- * World Monitor publishes `token_endpoint_auth_methods_supported: ["none"]`, so
+ * Penoptes publishes `token_endpoint_auth_methods_supported: ["none"]`, so
  * Claude never switches to its `/confidential_client` form here.
  */
 export const CLAUDE_MCP_CLIENT_ID = 'https://claude.ai/oauth/mcp-oauth-client-metadata';

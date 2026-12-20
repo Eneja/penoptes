@@ -147,9 +147,9 @@ Strategic Risk 趋势合约。
 | **DEFCON 4** | 25% – 49% | 高于正常 | 提高警戒 |
 | **DEFCON 5** | &lt;25% | 正常活动 | 正常和平时期运作 |
 
-### World Monitor 紧张对
+### Penoptes 紧张对
 
-该指标还显示 World Monitor 根据 GDELT 事件导出数据独立计算的紧张度评分：
+该指标还显示 Penoptes 根据 GDELT 事件导出数据独立计算的紧张度评分：
 
 | 对 | 监测关系 |
 |------|----------------------|
@@ -164,7 +164,7 @@ Strategic Risk 趋势合约。
 
 每对显示：
 
-- **当前紧张度评分**（World Monitor 的归一化评分）
+- **当前紧张度评分**（Penoptes 的归一化评分）
 - **趋势**（上升、下降、稳定），相对该对自身通常的周波动
 - **百分比变化**：最近七天相对之前七天
 - **佐证**（如有）：最多三条高于通常水平的非新闻读数，例如机场关闭或该地区的军用飞机
@@ -175,14 +175,14 @@ Strategic Risk 趋势合约。
 
 | 面 | 端点 | 备注 |
 |---|---|---|
-| Pentagon Pizza Index + GDELT 对 | `GET /api/intelligence/v1/get-pizzint-status` | 读取披萨活动；`include_gdelt=true` 时附带 World Monitor 独立计算的紧张对，每对带有其显著的 `evidence`。 |
+| Pentagon Pizza Index + GDELT 对 | `GET /api/intelligence/v1/get-pizzint-status` | 读取披萨活动；`include_gdelt=true` 时附带 Penoptes 独立计算的紧张对，每对带有其显著的 `evidence`。 |
 | GPS/GNSS 干扰 | `GET /api/intelligence/v1/list-gps-interference` | 读取归一化的 GPSJam Redis 键，可选 `region` 过滤。 |
 | 用于 CII 上下文的 OREF 警报 | `GET /api/intelligence/v1/list-oref-alerts` | 实时或历史 OREF 数据的直接 RPC；面板中继路径见 [以色列警报](/zh/panels/oref-sirens)。 |
 | 安全警示 | `GET /api/intelligence/v1/list-security-advisories` | Redis 支撑的警示源，供 CII 加成与下限使用。 |
 | 国家能源画像 | `GET /api/intelligence/v1/get-country-energy-profile` | 国家级能源上下文，供国家深入分析与战略风险分析。 |
 | 能源冲击场景 | `GET /api/intelligence/v1/compute-energy-shock` | 按需的国家 + 咽喉要道产品供应冲击。 |
 
-### World Monitor 国家对紧张度
+### Penoptes 国家对紧张度
 
 紧张度使用 GDELT 事件导出数据，而非 PizzINT 的 GPR 量表。物化器对
 `shared/gdelt-tension-pairs.json` 中的国家对双向计数：美国–俄罗斯、俄罗斯–乌克兰、

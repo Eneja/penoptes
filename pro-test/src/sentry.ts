@@ -22,7 +22,7 @@ import { collectRemoveChildEvidence, decorateRemoveChildEvent } from './services
 export function initSentry(): void {
   const sentryDsn = import.meta.env.VITE_SENTRY_DSN?.trim();
   const servedLanguage = document.documentElement.getAttribute('lang') ?? 'en';
-  const environment = (location.hostname === 'worldmonitor.app' || location.hostname.endsWith('.worldmonitor.app')) ? 'production'
+  const environment = (location.hostname === 'penoptes.space' || location.hostname.endsWith('.penoptes.space')) ? 'production'
     : location.hostname.includes('vercel.app') ? 'preview'
     : 'development';
 

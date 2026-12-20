@@ -44,7 +44,7 @@ jobs:
       - name: Build the chokepoint status snapshot
         id: build
         env:
-          API_BASE: https://www.worldmonitor.app
+          API_BASE: https://app.penoptes.space
         run: |
           snapshot_date=$(date -u +%F)
           echo "snapshot_date=${snapshot_date}" >> "$GITHUB_OUTPUT"

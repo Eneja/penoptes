@@ -18,7 +18,7 @@ function restoreEnv() {
 function makeContext() {
   const headers = { "X-WorldMonitor-Key": "enterprise-test-key" };
   return {
-    request: new Request("https://www.worldmonitor.app/api/news/v1/summarize-article", { headers }),
+    request: new Request("https://app.penoptes.space/api/news/v1/summarize-article", { headers }),
     pathParams: {},
     headers,
   };

@@ -2,7 +2,7 @@
  * Keyword spikes over the story accumulator: which terms appear in far more
  * headlines in the last few hours than in the two days before.
  *
- * The MCP tool `get_keyword_spikes` and WM Analyst's data router both call
+ * The MCP tool `get_keyword_spikes` and Penoptes Analyst's data router both call
  * this, so they share one computation and one 10-minute cache row. A cold
  * call reads up to 1,600 story rows and 800 source sets through pipelines.
  */

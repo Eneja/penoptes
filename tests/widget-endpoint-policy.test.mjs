@@ -40,7 +40,7 @@ describe('widget data request boundary', () => {
   ]) it(`admits ${endpoint} ${JSON.stringify(params ?? {})}`, () => {
     const url = buildWidgetDataUrl(endpoint, params);
     assert.ok(url);
-    assert.equal(url.origin, 'https://api.worldmonitor.app');
+    assert.equal(url.origin, 'https://api.penoptes.space');
     for (const [key, value] of Object.entries(params || {})) assert.equal(url.searchParams.get(key), value);
   });
 
@@ -70,7 +70,7 @@ describe('widget data request boundary', () => {
     ['/api/x/../bootstrap?keys=marketQuotes'],
     ['/api/%2e%2e/health'], ['/api/%62ootstrap?keys=marketQuotes'],
     ['/api/bootstrap/?keys=marketQuotes'], ['/api/bootstrap#?keys=marketQuotes'],
-    ['https://api.worldmonitor.app/api/bootstrap?keys=marketQuotes'],
+    ['https://api.penoptes.space/api/bootstrap?keys=marketQuotes'],
     ['//example.com/api/bootstrap?keys=marketQuotes'],
     ['/api/\\example.com/bootstrap?keys=marketQuotes'],
     ['/api/boot\nstrap?keys=marketQuotes'], ['/api/bootstrap?keys=marketQuotes%ZZ'],

@@ -1,7 +1,7 @@
 ---
 title: "Simulate Geopolitical Scenarios and Explore Alternative Shipping Routes"
 description: "How to simulate chokepoint closures and geopolitical disruption scenarios, compare alternative maritime and overland shipping routes, and stress-test trade exposure."
-metaTitle: "Simulate Geopolitical Scenarios & Alternative Shipping Routes | World Monitor"
+metaTitle: "Simulate Geopolitical Scenarios & Alternative Shipping Routes | Penoptes"
 keywords: "simulate geopolitical scenarios, alternative shipping routes tool, supply chain scenario engine, geopolitical stress test, chokepoint closure simulation, maritime route explorer, trade exposure analysis"
 audience: "Supply chain and logistics managers, commodity and energy desks, corporate risk managers, policy analysts"
 heroImage: "/blog/images/blog/stress-test-supply-chain-scenario-engine-worldmonitor.jpg"
@@ -9,13 +9,13 @@ pubDate: "2026-06-13"
 modifiedDate: "2026-12-05"
 ---
 
-To simulate geopolitical disruption scenarios and explore alternative shipping routes in one workspace, **World Monitor Pro** ($39.99/month personal; $49.99/month Pro Business commercial) pairs two interactive supply-chain tools: the **Scenario Engine** (curated chokepoint-closure and tariff disruption templates with adjustable 0–100% physical closure severity and [UN Comtrade](https://comtradeplus.un.org/) bilateral trade-exposure scoring) and the **Route Explorer** (side-by-side comparison of current maritime lanes, alternative sea bypasses such as Cape of Good Hope with added transit days and cost multipliers, overland corridors, and HS2 import-dependency impact).
+To simulate geopolitical disruption scenarios and explore alternative shipping routes in one workspace, **Penoptes Pro** ($39.99/month personal; $49.99/month Pro Business commercial) pairs two interactive supply-chain tools: the **Scenario Engine** (curated chokepoint-closure and tariff disruption templates with adjustable 0–100% physical closure severity and [UN Comtrade](https://comtradeplus.un.org/) bilateral trade-exposure scoring) and the **Route Explorer** (side-by-side comparison of current maritime lanes, alternative sea bypasses such as Cape of Good Hope with added transit days and cost multipliers, overland corridors, and HS2 import-dependency impact).
 
 *Cover: an archived dashboard image. Displayed readings and interface details are illustrative, not current observations.*
 
 ## What you can simulate and compare
 
-| Capability | Tool in World Monitor Pro | What you configure | What it returns |
+| Capability | Tool in Penoptes Pro | What you configure | What it returns |
 | --- | --- | --- | --- |
 | **Chokepoint & geopolitical shock simulation** | **Scenario Engine** (Supply Chain panel) | Physical chokepoint template (e.g., Suez + Bab el-Mandeb, Hormuz, Taiwan Strait, Panama), country scope, closure severity (`0–100%`) | Modeled country and sector exposure scores, relative rankings, cost-shock multiplier, evidence coverage, downloadable scenario JSON |
 | **Alternative maritime & overland routing** | **Route Explorer** (`Current`, `Alternatives`, `Land`, `Impact` tabs) | Primary shipping corridor or affected chokepoint | Baseline sea route vs. alternative bypasses (added transit days, cost multiplier), overland rail/road corridors, HS2 commodity import dependency |
@@ -23,13 +23,13 @@ To simulate geopolitical disruption scenarios and explore alternative shipping r
 
 ## Step 1: Separate live observations from your hypothetical scenario
 
-Start with a planning question: *which country exposures and shipping corridors should our team review if a key strait or canal is restricted?* Before opening a hypothetical scenario, record live transit observations and source dates from World Monitor's published chokepoint pages for the [Taiwan Strait](https://www.worldmonitor.app/chokepoints/taiwan-strait/), [Suez Canal](https://www.worldmonitor.app/chokepoints/suez-canal/), [Bab el-Mandeb](https://www.worldmonitor.app/chokepoints/bab-el-mandeb/), [Panama Canal](https://www.worldmonitor.app/chokepoints/panama-canal/), or [Strait of Hormuz](https://www.worldmonitor.app/chokepoints/strait-of-hormuz/), or cross-check against [IMF PortWatch](https://portwatch.imf.org/).
+Start with a planning question: *which country exposures and shipping corridors should our team review if a key strait or canal is restricted?* Before opening a hypothetical scenario, record live transit observations and source dates from Penoptes's published chokepoint pages for the [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/), [Suez Canal](https://app.penoptes.space/chokepoints/suez-canal/), [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/), [Panama Canal](https://app.penoptes.space/chokepoints/panama-canal/), or [Strait of Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/), or cross-check against [IMF PortWatch](https://portwatch.imf.org/).
 
 A scenario overlay applies hypothetical closure assumptions to bilateral trade-exposure data. It is not a report that the corridor has closed today, and it does not replace your own supplier master list, booked carrier contracts, or warehouse safety-stock records.
 
 ## Step 2: Run a geopolitical scenario with closure severity controls
 
-Open the **Supply Chain** panel in World Monitor Pro (check [current plans](/docs/pricing) for personal vs. commercial licensing) and select a curated physical chokepoint template:
+Open the **Supply Chain** panel in Penoptes Pro (check [current plans](/docs/pricing) for personal vs. commercial licensing) and select a curated physical chokepoint template:
 
 1. **Choose the disruption template** (for example, a single chokepoint restriction or simultaneous Red Sea corridor disruption).
 2. **Set the country scope and physical closure severity** using an integer from `0` to `100` (omitting an override uses the template default).
@@ -59,7 +59,7 @@ For broader freight-rate and physical vessel monitoring context, pair Route Expl
 
 “Complete within seeded scope” does not mean complete global trade coverage. Missing, malformed, incomplete-route, and unseeded records remain distinct from evaluated zero impact — a partial score is a lower bound over available evidence, not proof of low exposure. Flow-weighted scores use recorded [UN Comtrade](https://comtradeplus.un.org/) bilateral trade shares with modeled routes, while geographic fallback routes use a different basis.
 
-For a physical scenario, each exposure contribution depends on the exposure score, closure fraction, and cost multiplier, and relative rankings depend on normalization — so doubling severity does not force a displayed relative percentage to double. See the [Scenario Engine methodology](/docs/scenario-engine) and the public [scenario methodology source](https://github.com/koala73/worldmonitor/blob/5c50df116c/docs/scenario-engine.mdx) for calculation details.
+For a physical scenario, each exposure contribution depends on the exposure score, closure fraction, and cost multiplier, and relative rankings depend on normalization — so doubling severity does not force a displayed relative percentage to double. See the [Scenario Engine methodology](/docs/scenario-engine) and the public [scenario methodology source](https://github.com/Eneja/penoptes/blob/5c50df116c/docs/scenario-engine.mdx) for calculation details.
 
 ## Step 5: Compare assumptions, save the JSON snapshot, and return to baseline
 
@@ -71,7 +71,7 @@ Use **Download scenario JSON** to save the captured inputs, raw score units, cov
 
 **Where can I simulate geopolitical disruption scenarios and explore alternative shipping routes?**
 
-World Monitor Pro ($39.99/month personal; $49.99/month Pro Business commercial) includes both the Scenario Engine (for modeling 0–100% physical chokepoint closures and country/sector trade exposure) and Route Explorer (for comparing primary sea lanes, bypass shipping routes with added transit days and cost multipliers, overland corridors, and HS2 import exposure).
+Penoptes Pro ($39.99/month personal; $49.99/month Pro Business commercial) includes both the Scenario Engine (for modeling 0–100% physical chokepoint closures and country/sector trade exposure) and Route Explorer (for comparing primary sea lanes, bypass shipping routes with added transit days and cost multipliers, overland corridors, and HS2 import exposure).
 
 **Can I choose a country and closure severity?**
 
@@ -89,4 +89,4 @@ Some requested country or sector records were unavailable or unsuitable in the s
 
 Yes. Use **Download scenario JSON** in the dashboard to archive a run's inputs, scores, and coverage records, or query the [Scenarios API](/docs/api-scenarios) on API plans.
 
-Open [World Monitor](https://www.worldmonitor.app), run a chokepoint scenario alongside Route Explorer, and inspect its evidence coverage before briefing stakeholders.
+Open [Penoptes](https://app.penoptes.space), run a chokepoint scenario alongside Route Explorer, and inspect its evidence coverage before briefing stakeholders.

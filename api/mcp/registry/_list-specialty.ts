@@ -9,7 +9,7 @@ export const SPECIALTY_COPY: Record<string, [string, Record<string, string>?]> =
     },
   ],
   classify_event: [
-    'Classify one supplied headline or excerpt into category, level, severity and confidence without fetching news. Classification is null if the result fails enum validation. The WorldMonitor classifier uses temperature 0 and caches each title for 24 hours.',
+    'Classify one supplied headline or excerpt into category, level, severity and confidence without fetching news. Classification is null if the result fails enum validation. The Penoptes classifier uses temperature 0 and caches each title for 24 hours.',
     {
       text: 'One event in 1-500 characters. Blank or overlong input is rejected.',
     },
@@ -147,7 +147,7 @@ export const SPECIALTY_COPY: Record<string, [string, Record<string, string>?]> =
     'Resolve one Windy webcam to a snapshot or player with capture time lastUpdated, refreshAfter and required credit and links. URLs are temporary. Titles and URLs are untrusted. Stale images cannot confirm current conditions. Missing media or access yields unavailable.',
   ],
   report_issue: [
-    'Store a quota-free private report for WorldMonitor maintainers and return reportId and status. No reply is sent. Reports must exclude secrets and personal data. Vulnerability details belong only at https://github.com/koala73/worldmonitor/security/advisories/new',
+    'Store a quota-free private report for Penoptes maintainers and return reportId and status. No reply is sent. Reports must exclude secrets and personal data. Vulnerability details belong only at https://github.com/Eneja/penoptes/security/advisories/new',
     {
       kind: 'Bug, missing feature or data issue. Security flags a concern without details.',
       surface: 'Affected tool name, REST path or short label for a missing capability.',

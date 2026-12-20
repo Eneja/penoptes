@@ -11,11 +11,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:sf="http://schema.org/schemas/schemafeed/0.1">
   <url>
-    <loc>https://www.worldmonitor.app/schema-feed.jsonl</loc>
+    <loc>https://app.penoptes.space/schema-feed.jsonl</loc>
     <sf:contentType>structuredData/schema.org</sf:contentType>
   </url>
   <url>
-    <loc>https://www.worldmonitor.app/blog/rss.xml</loc>
+    <loc>https://app.penoptes.space/blog/rss.xml</loc>
     <sf:contentType>structuredData/rss</sf:contentType>
   </url>
 </urlset>

@@ -16,7 +16,7 @@ const tool = () => {
   const found = TOOL_REGISTRY.find(candidate => candidate.name === 'get_supply_chain_cost_shock');
   assert.ok(found, 'get_supply_chain_cost_shock must be callable'); return found;
 };
-const call = args => tool()._execute(args, 'https://worldmonitor.app', { kind: 'env_key', apiKey: 'wm_shock_fixture' });
+const call = args => tool()._execute(args, 'https://penoptes.space', { kind: 'env_key', apiKey: 'wm_shock_fixture' });
 
 const callThroughRealRoutes = async args => {
   const payload = await dispatchThroughRealRoutes(args);
@@ -56,12 +56,12 @@ const dispatchThroughRealRoutes = async args => {
         if (!Object.hasOwn(fixtures, key)) unexpectedKeys.push({ path: url.pathname, body: init?.body });
         return Response.json({ result: Object.hasOwn(fixtures, key) ? JSON.stringify(fixtures[key]) : null });
       }
-      assert.equal(url.origin, 'https://api.worldmonitor.app');
+      assert.equal(url.origin, 'https://api.penoptes.space');
       const route = routes.find(candidate => candidate.path === url.pathname);
       assert.ok(route, `unexpected RPC route: ${url.pathname}`);
       return route.handler(new Request(url, init));
     };
-    const response = await handler(new Request('https://worldmonitor.app/mcp', {
+    const response = await handler(new Request('https://penoptes.space/mcp', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': 'wm_shock_fixture' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: {
         name: 'get_supply_chain_cost_shock', arguments: args,
@@ -199,7 +199,7 @@ describe('supply-chain cost shock MCP workflow', () => {
         assert.equal(new URL(String(input)).pathname, '/api/supply-chain/v1/get-country-cost-shock');
         return Response.json(data);
       };
-      const request = key => new Request('https://worldmonitor.app/mcp', { method: 'POST', headers: {
+      const request = key => new Request('https://penoptes.space/mcp', { method: 'POST', headers: {
         'Content-Type': 'application/json', ...(key ? { 'X-WorldMonitor-Key': key } : {}),
       }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_supply_chain_cost_shock', arguments: { mode: 'energy', country: 'JP', chokepoint_id: 'suez' } } }) });
       const response = await handler(request('wm_shock_fixture'));
@@ -221,7 +221,7 @@ describe('energy supply sensitivity MCP workflow', () => {
     const found = TOOL_REGISTRY.find(candidate => candidate.name === 'compute_energy_shock');
     assert.ok(found); return found;
   };
-  const shock = args => shockTool()._execute(args, 'https://worldmonitor.app', { kind: 'env_key', apiKey: 'wm_shock_fixture' });
+  const shock = args => shockTool()._execute(args, 'https://penoptes.space', { kind: 'env_key', apiKey: 'wm_shock_fixture' });
   it('sends explicit oil defaults and retains incomplete coverage', async () => {
     const data = { countryCode: 'JP', chokepointId: 'hormuz_strait', disruptionPct: 100,
       dataAvailable: false, coverageLevel: 'none', degraded: true, chokepointConfidence: 'none',

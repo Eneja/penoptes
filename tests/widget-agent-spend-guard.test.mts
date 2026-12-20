@@ -19,10 +19,10 @@ let lastSpendId = '';
 function allowRelay(): void {
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
-    if (url === 'https://proxy.worldmonitor.app/widget-agent/health') {
+    if (url === 'https://proxy.penoptes.space/widget-agent/health') {
       return Response.json({ ok: true });
     }
-    assert.equal(url, 'https://proxy.worldmonitor.app/widget-agent');
+    assert.equal(url, 'https://proxy.penoptes.space/widget-agent');
     relayFetches += 1;
     assert.equal(new Headers(init?.headers).get('x-relay-key'), 'server-only-relay-secret');
     lastSpendId = new Headers(init?.headers).get('X-WM-Widget-Spend-Id') ?? '';
@@ -34,10 +34,10 @@ function allowRelay(): void {
 }
 
 function postRequest(headers: Record<string, string> = {}, body = '{"prompt":"Build a widget"}'): Request {
-  return new Request('https://www.worldmonitor.app/api/widget-agent', {
+  return new Request('https://app.penoptes.space/api/widget-agent', {
     method: 'POST',
     headers: {
-      Origin: 'https://www.worldmonitor.app',
+      Origin: 'https://app.penoptes.space',
       'Content-Type': 'application/json',
       'X-WorldMonitor-Key': 'browser-test-key',
       ...headers,
@@ -220,10 +220,10 @@ describe('widget-agent spend guard', () => {
     assert.notEqual(secondSpendId, firstSpendId);
 
     // The same credential arriving by protected cookie shares the header's bucket.
-    const viaCookie = await handler(new Request('https://www.worldmonitor.app/api/widget-agent', {
+    const viaCookie = await handler(new Request('https://app.penoptes.space/api/widget-agent', {
       method: 'POST',
       headers: {
-        Origin: 'https://www.worldmonitor.app',
+        Origin: 'https://app.penoptes.space',
         'Content-Type': 'application/json',
         Cookie: '__Host-wm-pro-key=second-enterprise-key',
       },
@@ -248,10 +248,10 @@ describe('widget-agent spend guard', () => {
       },
     });
 
-    const res = await handler(new Request('https://www.worldmonitor.app/api/widget-agent', {
+    const res = await handler(new Request('https://app.penoptes.space/api/widget-agent', {
       method: 'GET',
       headers: {
-        Origin: 'https://www.worldmonitor.app',
+        Origin: 'https://app.penoptes.space',
         'X-WorldMonitor-Key': 'browser-test-key',
       },
     }));

@@ -87,8 +87,8 @@ after(() => {
 });
 
 function request(path: string) {
-  return gateway(new Request(`https://worldmonitor.app/api/${path}`, {
-    headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': token },
+  return gateway(new Request(`https://penoptes.space/api/${path}`, {
+    headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': token },
   }));
 }
 function assertNoStore(response: Response) {
@@ -146,7 +146,7 @@ it('serves a reading the relay kept as stale with its stale marker and real upda
   assert.equal(body.pizzint.dataFreshness, 'DATA_FRESHNESS_STALE');
   assert.equal(Number(body.pizzint.updatedAt), updatedAt);
 });
-it('never serves legacy PizzINT tension scores as World Monitor scores', async () => {
+it('never serves legacy PizzINT tension scores as Penoptes scores', async () => {
   mode = 'hit';
   const payload = { pizzint: { locations: [], defconLevel: 5 }, tensionPairs: [{ pair: 'usa_china' }] };
   cache.set('intelligence:pizzint:seed:v1', payload);
@@ -386,7 +386,7 @@ it('default crypto missing seed is degraded and no-store', async () => {
 it('physical premiums Redis error is 503 and no-store', async () => {
   mode = 'http-error';
   process.env.WORLDMONITOR_VALID_KEYS = 'cache-contract-test-key';
-  const response = await gateway(new Request('https://worldmonitor.app/api/market/v1/get-physical-premiums?_debug=1', { headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': 'cache-contract-test-key' } }));
+  const response = await gateway(new Request('https://penoptes.space/api/market/v1/get-physical-premiums?_debug=1', { headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': 'cache-contract-test-key' } }));
   assert.equal(response.status, 503);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
 });

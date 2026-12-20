@@ -329,7 +329,7 @@
         "configured": "Configurações da área de trabalho configuradas",
         "needsKeys": "Configure chaves de API para desbloquear recursos",
         "some": "Alguns recursos precisam de chaves de API",
-        "pro": "World Monitor Pro está ativo"
+        "pro": "Penoptes Pro está ativo"
       },
       "summary": {
         "desktop": "Modo área de trabalho",
@@ -359,9 +359,9 @@
         "OLLAMA_API_URL": "ex.: http://127.0.0.1:11434 (Ollama) ou http://127.0.0.1:1234/v1 (LM Studio) — endpoint compatível com OpenAI.",
         "OLLAMA_MODEL": "ex.: llama3.1:8b — tag do modelo usado para resumos."
       },
-      "proCloud": "Recursos sem uma chave de API local usam dados da nuvem do World Monitor.",
-      "skipSetupPro": "Pule a configuração: faça login com World Monitor Pro para usar dados da nuvem em vez de suas próprias chaves de API.",
-      "getPro": "Obter World Monitor Pro"
+      "proCloud": "Recursos sem uma chave de API local usam dados da nuvem do Penoptes.",
+      "skipSetupPro": "Pule a configuração: faça login com Penoptes Pro para usar dados da nuvem em vez de suas próprias chaves de API.",
+      "getPro": "Obter Penoptes Pro"
     },
     "countryBrief": {
       "infra": {
@@ -410,7 +410,7 @@
         "apiKey": {
           "title": "Chave Desktop",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Para compilações sem login. Pro: crie uma em Settings → API Keys na web; chaves do plano API também funcionam. Para uso pessoal; implantações compartilhadas ou públicas precisam de um plano API. Ajuda: worldmonitor.app/docs/api-keys"
+          "description": "Para compilações sem login. Pro: crie uma em Settings → API Keys na web; chaves do plano API também funcionam. Para uso pessoal; implantações compartilhadas ou públicas precisam de um plano API. Ajuda: penoptes.space/docs/api-keys"
         },
         "dividerOr": "OU",
         "register": {
@@ -421,7 +421,7 @@
           "description": "Pro funciona aqui após você entrar pela janela principal. Nenhuma chave necessária."
         }
       },
-      "shellTitle": "Configurações do World Monitor",
+      "shellTitle": "Configurações do Penoptes",
       "shellSearchPlaceholder": "Pesquisar configurações...",
       "shellCancel": "Cancelar",
       "shellSaveClose": "Salvar e Fechar",
@@ -915,7 +915,7 @@
       "info": "INFO"
     },
     "pizzint": {
-      "indexSource": "Índice: World Monitor",
+      "indexSource": "Índice: Penoptes",
       "venueSource": "dados dos locais:",
       "statusNormal": "NORMAL",
       "statusNoData": "SEM DADOS",
@@ -1259,7 +1259,7 @@
       "staleReport": "Relatório desatualizado",
       "reported": "Quantidade",
       "period": "Período",
-      "movementNote": "Cada linha mantém a sua fonte, data do relatório e medida. Os totais populacionais, as chegadas e os eventos de controlo fronteiriço são medidas distintas. As fontes podem sobrepor-se; não some as suas contagens. O WorldMonitor produz esta vista a partir das fontes ligadas; isto não implica o apoio dos fornecedores.",
+      "movementNote": "Cada linha mantém a sua fonte, data do relatório e medida. Os totais populacionais, as chegadas e os eventos de controlo fronteiriço são medidas distintas. As fontes podem sobrepor-se; não some as suas contagens. O Penoptes produz esta vista a partir das fontes ligadas; isto não implica o apoio dos fornecedores.",
       "recent": "Recente",
       "last30Days": "Últimos 30 dias",
       "newThisWeek": "Novo esta semana",
@@ -1946,7 +1946,7 @@
       "tripDays": "Dias de viagem"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Analista WM</strong> Analista de IA com contexto em tempo real nos domínios geopolítico, de mercado, militar e económico. Alimentado pelo Claude com dados em tempo real injetados dos feeds ativos do WorldMonitor."
+      "infoTooltip": "<strong>Analista WM</strong> Analista de IA com contexto em tempo real nos domínios geopolítico, de mercado, militar e económico. Alimentado pelo Claude com dados em tempo real injetados dos feeds ativos do Penoptes."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Posições líquidas semanais para operadores comerciais, grandes especuladores e pequenos operadores em futuros de commodities e financeiros. A fonte é o relatório Commitments of Traders da Commodity Futures Trading Commission, publicado às sextas-feiras."
@@ -2014,7 +2014,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Lançamentos macroeconômicos programados: índice de preços ao consumidor, folha de pagamento não-agrícola, produto interno bruto, índice de gerentes de compras e decisões de bancos centrais. Mostra previsão vs real vs anterior. Eventos de alto impacto destacados. Fonte: fornecedores de dados econômicos."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> World Monitor proporção de crédito de alto rendimento para Treasuries de longo prazo, ajustada pela volatilidade de ações e pelo spread de alto rendimento: (HYG / TLT) / (VIX × spread de alto rendimento / 100). Este não é o Índice de Estresse Financeiro do Federal Reserve de Kansas City. Uma leitura de 1,5 ou superior indica baixo estresse; abaixo de 0,3 é alto estresse.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes proporção de crédito de alto rendimento para Treasuries de longo prazo, ajustada pela volatilidade de ações e pelo spread de alto rendimento: (HYG / TLT) / (VIX × spread de alto rendimento / 100). Este não é o Índice de Estresse Financeiro do Federal Reserve de Kansas City. Uma leitura de 1,5 ou superior indica baixo estresse; abaixo de 0,3 é alto estresse.",
       "title": "Indicador de Estresse Financeiro",
       "usFsiValue": "Valor do indicador de estresse financeiro dos EUA",
       "asOf": "Em {{date}}",
@@ -2102,7 +2102,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> Indicadores de preços, atividade, política e moeda dos EUA, zona do euro e China. China requer cobertura atual. Cada bloco mostra sua fonte e data de observação."
     },
     "monitors": {
-      "infoTooltip": "<strong>Monitores de palavras-chave</strong> Adicione qualquer termo para rastrear menções em notícias em tempo real em todas as fontes do WorldMonitor. Os resultados atualizam-se em tempo real à medida que artigos correspondentes são ingeridos."
+      "infoTooltip": "<strong>Monitores de palavras-chave</strong> Adicione qualquer termo para rastrear menções em notícias em tempo real em todas as fontes do Penoptes. Os resultados atualizam-se em tempo real à medida que artigos correspondentes são ingeridos."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Participação da geração de eletricidade a partir de fontes renováveis por região e ano, além da capacidade instalada dos EUA para solar, vento e carvão (MW). Fontes: Banco Mundial (EG.ELC.RNEW.ZS) e Administração de Informações de Energia dos EUA."
@@ -2345,7 +2345,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Briefings IA diários por email ou Slack",
-      "tagline": "mais WM Analyst, regras de alerta e MCP para Claude",
+      "tagline": "mais Penoptes Analyst, regras de alerta e MCP para Claude",
       "cta": "Assinar o Pro →",
       "dismiss": "Descartar",
       "promoBadge": "Black Friday estendida",
@@ -2432,7 +2432,7 @@
           }
         },
         "about": {
-          "heading": "Uma última coisa: para que você usará o World Monitor?",
+          "heading": "Uma última coisa: para que você usará o Penoptes?",
           "body": "Três respostas rápidas nos ajudam a criar as ferramentas certas para você. Pule as que quiser.",
           "confirmCta": "Salvar minhas respostas",
           "confirming": "Salvando…",
@@ -2859,7 +2859,7 @@
       "global": "Índice mensal global da FAO"
     },
     "aboutYou": {
-      "title": "Ajude-nos a criar World Monitor para você",
+      "title": "Ajude-nos a criar Penoptes para você",
       "ariaLabel": "Sobre você",
       "progress": "{{current}} de {{total}}",
       "skip": "Pular",
@@ -2871,7 +2871,7 @@
       "thanks": "Obrigado. Isso nos ajuda a decidir o que construir a seguir.",
       "questions": {
         "primaryUse": {
-          "label": "Para que você usa principalmente World Monitor?",
+          "label": "Para que você usa principalmente Penoptes?",
           "options": {
             "news": "Notícias e eventos mundiais",
             "markets": "Mercados e operações",
@@ -2913,13 +2913,13 @@
           }
         },
         "alternative": {
-          "label": "O que você usaria se World Monitor não existisse?",
+          "label": "O que você usaria se Penoptes não existisse?",
           "placeholder": "Opcional"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Gostando do World Monitor?",
+      "title": "Gostando do Penoptes?",
       "body": "Uma estrela no GitHub ajuda outras pessoas a encontrá-lo.",
       "star": "Dar estrela no GitHub",
       "dismiss": "Descartar e não perguntar novamente"
@@ -3080,7 +3080,7 @@
       "loadingStories": "Carregando a cobertura dos feeds de notícias…",
       "noStories": "Nenhuma notícia tem ainda cobertura de 3 ou mais veículos.",
       "storyMethodCluster": "Cada notícia agrupa as manchetes de um mesmo grupo de notícias. Só aparecem notícias cobertas por 3 ou mais veículos diferentes.",
-      "storyMethodGroups": "Os grupos de veículos vêm da lista de fontes revisada do WorldMonitor: primeiro a ligação estatal, depois o tipo de veículo.",
+      "storyMethodGroups": "Os grupos de veículos vêm da lista de fontes revisada do Penoptes: primeiro a ligação estatal, depois o tipo de veículo.",
       "storyMethodNoCoverage": "\"Sem cobertura\" lista grupos que cobriram outras notícias atuais, mas não esta.",
       "storyMethodWording": "\"Redação diferente\" marca uma manchete que usa várias palavras que nenhum outro veículo usou para a mesma notícia. Só são comparadas manchetes no idioma principal da notícia.",
       "coveredBy": "Coberta por",
@@ -3260,7 +3260,7 @@
         "copied": "Copiado.",
         "copyFailed": "Falha ao copiar. Selecione o texto para copiá-lo."
       },
-      "firstSeenNote": "Esta é a data de indicador mais antiga disponível entre feeds ou observações do World Monitor; pode diferir da data listada da fonte."
+      "firstSeenNote": "Esta é a data de indicador mais antiga disponível entre feeds ou observações do Penoptes; pode diferir da data listada da fonte."
     },
     "nuclear": {
       "types": {
@@ -4827,9 +4827,9 @@
     "followGlobalFontScale": "Usar global",
     "selfHostKey": {
       "heading": "Chave de desktop",
-      "description": "Desbloqueie Pro neste dashboard com sua própria chave de desktop. Crie uma em worldmonitor.app em Configurações → Chaves de API → Criar chave de desktop.",
-      "relay": "A chave vai para o servidor dessa instalação, que encaminha suas requisições Pro para o World Monitor. O uso é contabilizado na cota de chaves de desktop da sua conta, igual ao aplicativo de desktop.",
-      "trust": "Se outra pessoa executar essa instalação, crie uma chave de desktop separada para ela. Você pode revogá-la em worldmonitor.app a qualquer momento.",
+      "description": "Desbloqueie Pro neste dashboard com sua própria chave de desktop. Crie uma em penoptes.space em Configurações → Chaves de API → Criar chave de desktop.",
+      "relay": "A chave vai para o servidor dessa instalação, que encaminha suas requisições Pro para o Penoptes. O uso é contabilizado na cota de chaves de desktop da sua conta, igual ao aplicativo de desktop.",
+      "trust": "Se outra pessoa executar essa instalação, crie uma chave de desktop separada para ela. Você pode revogá-la em penoptes.space a qualquer momento.",
       "inputLabel": "Chave de desktop",
       "placeholder": "wm_…",
       "save": "Salvar chave",
@@ -4844,7 +4844,7 @@
       "insecure": "Esta página não está usando HTTPS, portanto sua chave será transmitida pela rede sem criptografia.",
       "insecureConfirm": "Esta página não está usando HTTPS, portanto sua chave será transmitida pela rede sem criptografia. Envie-a apenas em uma rede em que confia.",
       "insecureConfirmButton": "Enviar chave",
-      "staleNote": "A última verificação não conseguiu alcançar o World Monitor.",
+      "staleNote": "A última verificação não conseguiu alcançar o Penoptes.",
       "disabled": "O operador dessa instalação desativou as chaves de desktop.",
       "state": {
         "none": "Sem chave",
@@ -4861,9 +4861,9 @@
         "active": "Pro está desbloqueado neste navegador.",
         "invalid": "Esta chave não é válida ou foi revogada.",
         "not_desktop_key": "Esta é uma chave de API. Use uma chave de desktop.",
-        "over_cap": "A conta tem mais chaves de desktop do que seu plano permite. Revogue uma em worldmonitor.app.",
+        "over_cap": "A conta tem mais chaves de desktop do que seu plano permite. Revogue uma em penoptes.space.",
         "lapsed": "O plano Pro da conta não está ativo.",
-        "unavailable": "Não foi possível alcançar o World Monitor para verificar esta chave. Tente novamente mais tarde."
+        "unavailable": "Não foi possível alcançar o Penoptes para verificar esta chave. Tente novamente mais tarde."
       }
     },
     "productAnalytics": "Análise de produtos",
@@ -4876,10 +4876,10 @@
     "imageryEvidenceHere": "Evidência de imagens de satélite aqui"
   },
   "shell": {
-    "documentTitle": "World Monitor — Painel de Inteligência Global em Tempo Real",
+    "documentTitle": "Penoptes — Painel de Inteligência Global em Tempo Real",
     "metaDescription": "Plataforma global de inteligência em tempo real. Destaque em WIRED. Usada por 2M+ pessoas em 190 países. Conflitos, mercados, militares, inteligência de código aberto em uma única visão.",
     "offlineTitle": "Você está offline",
-    "offlineMessage": "World Monitor requer uma conexão com a internet para dados de inteligência em tempo real.",
+    "offlineMessage": "Penoptes requer uma conexão com a internet para dados de inteligência em tempo real.",
     "offlineRetry": "Tentar novamente"
   },
   "widgets": {
@@ -4917,12 +4917,12 @@
     "phaseError": "Erro",
     "previewCheckingHeading": "Conectando o construtor de widget",
     "previewReadyHeading": "Descreva o widget que você deseja",
-    "previewFetchingHeading": "Buscando dados ao vivo do WorldMonitor",
+    "previewFetchingHeading": "Buscando dados ao vivo do Penoptes",
     "previewComposingHeading": "Compondo o layout do widget",
     "previewErrorHeading": "A visualização precisa de atenção",
     "previewCheckingCopy": "Estamos validando sua chave de widget e disponibilidade de backend antes de ativar a geração.",
     "previewReadyCopy": "Use um exemplo de prompt ou descreva a visualização ao vivo exata que você deseja. A visualização será atualizada aqui antes de você salvá-la.",
-    "previewFetchingCopy": "O agente está chamando endpoints aprovados do WorldMonitor e moldando o conjunto de dados para o widget.",
+    "previewFetchingCopy": "O agente está chamando endpoints aprovados do Penoptes e moldando o conjunto de dados para o widget.",
     "previewComposingCopy": "A visualização está sendo renderizada com os dados ao vivo mais recentes e estilo do painel.",
     "previewErrorCopy": "Corrija o problema e tente novamente. Seus widgets existentes não serão afetados.",
     "createInteractive": "Criar Widget Interativo",
@@ -4951,7 +4951,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Requer uma chave de licença World Monitor",
+    "lockedDesc": "Requer uma chave de licença Penoptes",
     "signInToUnlock": "Entre para desbloquear recursos premium",
     "signIn": "Entre para Desbloquear",
     "upgradeDesc": "Atualize para Pro para ter acesso completo à análise premium",
@@ -5090,7 +5090,7 @@
       "hotspots": {
         "category": "Notícias / Pontos quentes",
         "purpose": "Destaca os pontos quentes geopolíticos monitorados e eleva o nível deles quando as notícias relacionadas e os sinais de escalada convergem.",
-        "source": "Registro de pontos quentes do WorldMonitor, inteligência de notícias RSS/GDELT, pontuação de escalada dos pontos quentes, atividade militar e contexto de instabilidade dos países.",
+        "source": "Registro de pontos quentes do Penoptes, inteligência de notícias RSS/GDELT, pontuação de escalada dos pontos quentes, atividade militar e contexto de instabilidade dos países.",
         "freshness": "As localizações dos pontos quentes são selecionadas e estáticas. A atualidade dos fluxos de notícias é acompanhada à parte. Os níveis são recalculados quando os fluxos de notícias do painel são atualizados, com um intervalo de cerca de 10 minutos, enquanto a inteligência GDELT tem orçamentos de carga e de cache mais longos.",
         "confidence": "Serve para priorizar, não como uma afirmação citável sem abrir as notícias de base e o contexto do país.",
         "limitations": {
@@ -5137,7 +5137,7 @@
       "conflicts": {
         "category": "Conflito",
         "purpose": "Mostra zonas de conflito selecionadas e sobreposições de fronteiras geopolíticas, para que os analistas situem os sinais ao vivo em relação aos teatros conhecidos.",
-        "source": "Registro de zonas de conflito do WorldMonitor, contexto de conflito UCDP/ACLED e metadados de fronteiras documentadas, como a DMZ coreana.",
+        "source": "Registro de zonas de conflito do Penoptes, contexto de conflito UCDP/ACLED e metadados de fronteiras documentadas, como a DMZ coreana.",
         "freshness": "As zonas de base são selecionadas e estáticas. Os eventos de conflito dinâmicos são acompanhados à parte pelos fluxos ACLED/UCDP e pelos sinais de estado.",
         "confidence": "Serve para a orientação geográfica. Sozinha, não confirma um incidente em tempo real.",
         "limitations": {
@@ -5170,7 +5170,7 @@
       "ais": {
         "category": "Marítimo",
         "purpose": "Mostra a densidade de embarcações e os sinais de perturbação AIS em torno de águas estratégicas e pontos de estrangulamento.",
-        "source": "Instantâneos do retransmissor AISStream, serviço marítimo do WorldMonitor e classificadores de perturbação dos pontos de estrangulamento.",
+        "source": "Instantâneos do retransmissor AISStream, serviço marítimo do Penoptes e classificadores de perturbação dos pontos de estrangulamento.",
         "freshness": "Os instantâneos do retransmissor AIS são reconstruídos a cada 5 segundos por padrão. O servidor pode guardar em cache o instantâneo de densidade de base por 5 minutos, e a camada fica desativada ou desatualizada quando faltam as credenciais ou a conectividade do retransmissor.",
         "confidence": "Serve para triar anomalias marítimas, mas o AIS é declarado pelas próprias embarcações e elas podem desligá-lo.",
         "limitations": {
@@ -5187,7 +5187,7 @@
       "tradeRoutes": {
         "category": "Marítimo",
         "purpose": "Desenha as grandes rotas de contêineres, energia e granéis que passam por pontos de estrangulamento estratégicos, para raciocinar sobre os caminhos de perturbação.",
-        "source": "Registro de rotas comerciais do WorldMonitor, mais o estado dos pontos de estrangulamento da cadeia de suprimentos e os resumos de trânsito.",
+        "source": "Registro de rotas comerciais do Penoptes, mais o estado dos pontos de estrangulamento da cadeia de suprimentos e os resumos de trânsito.",
         "freshness": "A geometria das rotas é estática. O estado dos pontos de estrangulamento é mantido por uma consulta leve a cada 6 minutos, e os resumos de trânsito são atualizados a cada 10 minutos pelos caches da cadeia de suprimentos e pelos caminhos do retransmissor.",
         "confidence": "Serve para o contexto de exposição no nível da rota. Não é um fluxo de roteamento embarcação por embarcação.",
         "limitations": {
@@ -5241,7 +5241,7 @@
       "weather": {
         "category": "Meteorologia",
         "purpose": "Mostra alertas oficiais de tempo severo em vigor, dos serviços meteorológicos nacionais, reunidos em um único fluxo weather:alerts:v1.",
-        "source": "National Weather Service dos Estados Unidos (NWS), Environment and Climate Change Canada (ECCC) e a agregação CAP do centro de informação da WMO sobre tempo severo (SWIC), carregados pelo retransmissor do WorldMonitor.",
+        "source": "National Weather Service dos Estados Unidos (NWS), Environment and Climate Change Canada (ECCC) e a agregação CAP do centro de informação da WMO sobre tempo severo (SWIC), carregados pelo retransmissor do Penoptes.",
         "freshness": "Os alertas de NWS, ECCC e SWIC são carregados a cada 15 minutos pelo retransmissor e monitorados diante de um orçamento de atualidade de 45 minutos.",
         "confidence": "É a referência para os alertas emitidos pelos serviços nacionais que contribuem, sujeita ao momento da publicação na origem. NWS e ECCC são desenhados como polígonos. Os alertas SWIC geocodificados são desenhados no centroide do país do serviço emissor, com um marcador explícito de precisão.",
         "limitations": {
@@ -5258,7 +5258,7 @@
       "canadaRoads": {
         "category": "Transporte",
         "purpose": "Mostra incidentes rodoviários oficiais, alertas, condições, interdições, obras e perigos nas jurisdições canadenses atendidas.",
-        "source": "Fluxos provinciais Ontario 511, Alberta 511 e Manitoba 511, City of Toronto Road Restrictions e DriveBC Open511, carregados pelo WorldMonitor.",
+        "source": "Fluxos provinciais Ontario 511, Alberta 511 e Manitoba 511, City of Toronto Road Restrictions e DriveBC Open511, carregados pelo Penoptes.",
         "freshness": "Ontario 511, Alberta 511 e Manitoba 511 são carregados a cada 15 minutos e monitorados diante de um orçamento de atualidade de 45 minutos. As restrições de Toronto são carregadas a cada 2 horas, e o DriveBC Open511 a cada 30 minutos.",
         "confidence": "É a referência para os publicadores provinciais e municipais atendidos, sujeita ao momento da publicação na origem e à geometria mapeada.",
         "limitations": {
@@ -5323,7 +5323,7 @@
       "waterways": {
         "category": "Marítimo",
         "purpose": "Marca hidrovias e pontos de estrangulamento estratégicos, para interpretar os sinais de perturbação sobre uma geografia marítima fixa.",
-        "source": "Registro de hidrovias estratégicas do WorldMonitor, com sobreposições do estado dos pontos de estrangulamento da cadeia de suprimentos a partir do AIS, de avisos NGA e de fluxos derivados do PortWatch.",
+        "source": "Registro de hidrovias estratégicas do Penoptes, com sobreposições do estado dos pontos de estrangulamento da cadeia de suprimentos a partir do AIS, de avisos NGA e de fluxos derivados do PortWatch.",
         "freshness": "As localizações das hidrovias são estáticas. O estado ao vivo dos pontos de estrangulamento é mantido por uma consulta leve a cada 6 minutos, e os resumos de trânsito são atualizados a cada 10 minutos quando o caminho do retransmissor e do PortWatch está saudável.",
         "confidence": "Alta para a geografia fixa. A confiança na perturbação ao vivo depende dos fluxos associados AIS, NGA e PortWatch.",
         "limitations": {
@@ -5340,7 +5340,7 @@
       "ciiChoropleth": {
         "category": "Risco-país",
         "purpose": "Colore os países pela pontuação atual do Country Instability Index, para uma triagem ampla do risco estratégico.",
-        "source": "Serviço de pontuação do Country Instability Index do WorldMonitor, com sinais de conflito, agitação, avisos, cibernéticos, rastreamento de navios, aviação, eventos naturais e notícias.",
+        "source": "Serviço de pontuação do Country Instability Index do Penoptes, com sinais de conflito, agitação, avisos, cibernéticos, rastreamento de navios, aviação, eventos naturais e notícias.",
         "freshness": "O cache das pontuações de risco é mantido por uma consulta leve a cada 8 minutos. seed-meta e health.riskScores expõem o estado ao vivo, desatualizado, parcial ou degradado, diante de um orçamento de atualidade de 30 minutos.",
         "confidence": "Sinal de um modelo composto, não uma classificação oficial de país nem uma previsão de probabilidade.",
         "limitations": {
@@ -5373,7 +5373,7 @@
       "cyberIncidents": {
         "category": "Ciberameaças",
         "purpose": "Marca cada país onde uma organização foi reportada como atacada nos últimos 7 dias: vazamentos de dados, ransomware, ataques DDoS e intrusões. Um marcador é a vítima, nunca o atacante.",
-        "source": "Títulos do resumo de notícias World Monitor classificados como cibernéticos. Um modelo de linguagem identifica a vítima, seu país e o tipo de ataque, e cada marcador leva aos títulos de que proveio.",
+        "source": "Títulos do resumo de notícias Penoptes classificados como cibernéticos. Um modelo de linguagem identifica a vítima, seu país e o tipo de ataque, e cada marcador leva aos títulos de que proveio.",
         "freshness": "Extraído a cada 30 minutos do resumo de notícias atual. Um incidente permanece por 7 dias após seu último relato.",
         "confidence": "Bom para identificar quais organizações e países estão nas notícias como vítimas. Um relato é mantido apenas quando a vítima citada aparece no título ou em seu resumo.",
         "limitations": {
@@ -5440,9 +5440,9 @@
     "title": "Instalar aplicativo",
     "share": "No Safari, toque em Compartilhar (o quadrado com uma seta para cima). Talvez seja necessário abrir primeiro o menu Mais.",
     "add": "Escolha Adicionar à Tela de Início.",
-    "confirm": "Toque em Adicionar e abra o World Monitor pela Tela de Início.",
+    "confirm": "Toque em Adicionar e abra o Penoptes pela Tela de Início.",
     "close": "Fechar",
-    "alertsHint": "Instale o World Monitor na Tela de Início para receber alertas neste iPhone ou iPad.",
+    "alertsHint": "Instale o Penoptes na Tela de Início para receber alertas neste iPhone ou iPad.",
     "how": "Como instalar"
   },
   "teamDashboards": {
@@ -5702,7 +5702,7 @@
       "placeholder": "Local ou 25.11, 55.14",
       "submit": "Buscar",
       "locate": "Minha localização",
-      "hint": "Coordenadas digitadas e sua localização nunca são enviadas para WorldMonitor. Nomes de lugares digitados vão para WorldMonitor e OpenStreetMap Nominatim.",
+      "hint": "Coordenadas digitadas e sua localização nunca são enviadas para Penoptes. Nomes de lugares digitados vão para Penoptes e OpenStreetMap Nominatim.",
       "results": "Locais",
       "searching": "Buscando…",
       "tooShort": "Digite pelo menos dois caracteres, ou coordenadas como 25.11, 55.14.",
@@ -5904,7 +5904,7 @@
     "privacy": {
       "line": "Seu ponto vai apenas para os arquivos de imagens.",
       "more": "Detalhes",
-      "body": "As passagens são calculadas neste dispositivo. Para encontrar imagens, seu navegador envia o ponto direto para Earth Search, Planetary Computer, NASA GIBS e EUMETSAT; o WorldMonitor não o recebe. Em um local monitorado, o WorldMonitor recebe o pedido do registro diário desse local pelo ID do local, não pelo seu ponto. Um nome de lugar digitado vai para WorldMonitor e OpenStreetMap Nominatim para ser localizado. Links compartilhados mantêm duas casas decimais (0,01°)."
+      "body": "As passagens são calculadas neste dispositivo. Para encontrar imagens, seu navegador envia o ponto direto para Earth Search, Planetary Computer, NASA GIBS e EUMETSAT; o Penoptes não o recebe. Em um local monitorado, o Penoptes recebe o pedido do registro diário desse local pelo ID do local, não pelo seu ponto. Um nome de lugar digitado vai para Penoptes e OpenStreetMap Nominatim para ser localizado. Links compartilhados mantêm duas casas decimais (0,01°)."
     },
     "sources": {
       "heading": "Fontes ({{count}})",
@@ -6038,7 +6038,7 @@
       "map": "Provedor, tema e globo",
       "ai": "Modelos, memória e frameworks",
       "video": "Qualidade e reprodução automática",
-      "apiKeys": "Chaves para a API do World Monitor",
+      "apiKeys": "Chaves para a API do Penoptes",
       "embeds": "Widgets para seu próprio site",
       "aiAgents": "Clientes MCP conectados",
       "about": "Links do site, termos e privacidade"
@@ -6054,7 +6054,7 @@
       "planPremium": "Premium",
       "external": {
         "heading": "Acesso Premium",
-        "desc": "Este acesso não é cobrado através de sua conta WorldMonitor. Nenhum método de pagamento ou fatura está disponível aqui."
+        "desc": "Este acesso não é cobrado através de sua conta Penoptes. Nenhum método de pagamento ou fatura está disponível aqui."
       },
       "checking": {
         "heading": "Verificando seu plano…",
@@ -6075,16 +6075,16 @@
         "desc": "Não foi possível verificar seu plano atual. Tente novamente ou visualize os planos em uma nova aba."
       },
       "free": {
-        "heading": "WorldMonitor Gratuito",
+        "heading": "Penoptes Gratuito",
         "desc": "Seu plano atual é Gratuito. Atualize para acessar todos os painéis, análise com IA e atualização de dados prioritária."
       },
       "portal": {
         "openFailed": "Não foi possível abrir o portal de faturamento. Permita pop-ups e tente novamente.",
-        "unavailable": "Portal de faturamento indisponível. Envie um email para support@worldmonitor.app para obter ajuda."
+        "unavailable": "Portal de faturamento indisponível. Envie um email para support@penoptes.space para obter ajuda."
       },
       "deletion": {
         "heading": "Excluir conta",
-        "desc": "Excluir permanentemente esta conta World Monitor. As assinaturas são canceladas imediatamente, sem reembolso do tempo pré-pago restante. Chaves de API, chaves de incorporação e tokens MCP deixam de funcionar. Os registros de faturamento necessários para contabilidade, disputas e solicitações legais são mantidos com os dados de contato do cliente que contêm; eles deixam de identificar sua conta de login, embora os logs de webhook do provedor de pagamento gravados antes da exclusão mantenham os identificadores com que foram entregues. As preferências do dashboard e os segredos do app para desktop guardados no chaveiro do sistema deste dispositivo não são apagados remotamente.",
+        "desc": "Excluir permanentemente esta conta Penoptes. As assinaturas são canceladas imediatamente, sem reembolso do tempo pré-pago restante. Chaves de API, chaves de incorporação e tokens MCP deixam de funcionar. Os registros de faturamento necessários para contabilidade, disputas e solicitações legais são mantidos com os dados de contato do cliente que contêm; eles deixam de identificar sua conta de login, embora os logs de webhook do provedor de pagamento gravados antes da exclusão mantenham os identificadores com que foram entregues. As preferências do dashboard e os segredos do app para desktop guardados no chaveiro do sistema deste dispositivo não são apagados remotamente.",
         "dialogTitle": "Excluir esta conta?",
         "dialogCopy": "Isto não pode ser desfeito. As assinaturas são canceladas, as chaves deixam de funcionar imediatamente e os registros de faturamento são mantidos para contabilidade, disputas e solicitações legais -- incluindo os dados de contato que contêm. Depois, saia da conta nos outros dispositivos e limpe os dados do site deste dispositivo -- isso está fora do alcance do servidor.",
         "phraseLabel": "Digite {{phrase}} para confirmar",
@@ -6165,7 +6165,7 @@
           "statusOff": "Desativado",
           "turnOn": "Ativar",
           "turnOff": "Desativar",
-          "description": "Com o Enterprise Managed Auth, os membros da sua organização Claude ligam o World Monitor no Claude sem um início de sessão separado. Apenas inícios de sessão emitidos pelo Claude; os membros obtêm acesso só de leitura.",
+          "description": "Com o Enterprise Managed Auth, os membros da sua organização Claude ligam o Penoptes no Claude sem um início de sessão separado. Apenas inícios de sessão emitidos pelo Claude; os membros obtêm acesso só de leitura.",
           "setupGuide": "Guia de configuração",
           "tenantId": "ID do inquilino",
           "copy": "Copiar",
@@ -6212,10 +6212,10 @@
         "cancelScheduledBody": "Sua assinatura Pro Mensal tem cancelamento agendado para o fim deste período. Reative-a primeiro no portal de faturamento e depois mude para Pro Anual.",
         "openPortal": "Abrir portal de faturamento",
         "failedTitle": "Mudança não confirmada",
-        "failedBody": "Não conseguimos confirmar a mudança. Verifique seu plano no portal de faturamento antes de tentar novamente, ou envie um email para support@worldmonitor.app.",
+        "failedBody": "Não conseguimos confirmar a mudança. Verifique seu plano no portal de faturamento antes de tentar novamente, ou envie um email para support@penoptes.space.",
         "accountChangedTitle": "Conta alterada",
         "accountChangedBody": "Você trocou de conta após esta cotação. Inicie a mudança novamente a partir da conta que deseja mudar para o Pro Anual.",
-        "unavailable": "Não conseguimos calcular o preço da mudança no momento. Tente novamente em alguns minutos, ou envie um email para support@worldmonitor.app.",
+        "unavailable": "Não conseguimos calcular o preço da mudança no momento. Tente novamente em alguns minutos, ou envie um email para support@penoptes.space.",
         "declinedTitle": "Pagamento recusado",
         "declinedBody": "Seu pagamento foi recusado e seu plano não foi alterado. Atualize seu método de pagamento no portal de faturamento e tente novamente."
       },

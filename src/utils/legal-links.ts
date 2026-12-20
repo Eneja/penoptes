@@ -13,7 +13,7 @@
  * profile, unlike the gate components that pull in `@/services/i18n` and its
  * `import.meta.glob`.
  *
- * Links are ABSOLUTE against the web origin. The docs live on worldmonitor.app
+ * Links are ABSOLUTE against the web origin. The docs live on penoptes.space
  * while the desktop build runs from a Tauri WebView origin, where a
  * root-relative `/docs/terms` resolves inside the app bundle and 404s.
  * `data-legal-link` lets a host attach the `openExternalUrl` handoff that

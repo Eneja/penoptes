@@ -15,7 +15,7 @@ export const DASHBOARD_REFERENCE_LINKS = [
 ] as const;
 
 /** Absolute origin used when the dashboard runs on a production hostname. */
-export const DASHBOARD_SITE_ORIGIN = 'https://www.worldmonitor.app';
+export const DASHBOARD_SITE_ORIGIN = 'https://app.penoptes.space';
 
 /**
  * Absolute www origin for desktop/public hosts; empty for local and self-hosted
@@ -25,16 +25,16 @@ export function resolveDashboardSiteOrigin(options: {
   isDesktopApp: boolean;
   hostname: string;
 }): string {
-  return options.isDesktopApp || options.hostname.endsWith('.worldmonitor.app')
+  return options.isDesktopApp || options.hostname.endsWith('.penoptes.space')
     ? DASHBOARD_SITE_ORIGIN
     : '';
 }
 
 export const DASHBOARD_EXTERNAL_SITE_LINKS = [
-  { label: 'Blog', href: 'https://www.worldmonitor.app/blog/' },
-  { label: 'Docs', href: 'https://www.worldmonitor.app/docs/documentation' },
-  { label: 'Status', href: 'https://status.worldmonitor.app/' },
-  { label: 'GitHub', href: 'https://github.com/koala73/worldmonitor' },
+  { label: 'Blog', href: 'https://app.penoptes.space/blog/' },
+  { label: 'Docs', href: 'https://app.penoptes.space/docs/documentation' },
+  { label: 'Status', href: 'https://status.penoptes.space/' },
+  { label: 'GitHub', href: 'https://github.com/Eneja/penoptes' },
   { label: 'X', href: 'https://x.com/worldmonitorai' },
   { label: 'YouTube', href: 'https://www.youtube.com/@WorldMonitorai' },
 ] as const;

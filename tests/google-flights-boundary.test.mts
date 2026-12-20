@@ -42,7 +42,7 @@ afterEach(() => {
   __resetRateLimitForTest();
 });
 const defaults: SearchGoogleFlightsRequest = { origin: 'DXB', destination: 'LHR', departureDate: '2026-10-01', returnDate: '', cabinClass: '', maxStops: '', departureWindow: '', airlines: [], sortBy: '', passengers: 1 };
-const request = (overrides: Record<string, string> = {}) => new Request(`https://api.worldmonitor.app${PATH}?${new URLSearchParams({ origin: 'DXB', destination: 'LHR', departure_date: '2026-10-01', ...overrides })}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.9' } });
+const request = (overrides: Record<string, string> = {}) => new Request(`https://api.penoptes.space${PATH}?${new URLSearchParams({ origin: 'DXB', destination: 'LHR', departure_date: '2026-10-01', ...overrides })}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.9' } });
 const ctx = () => ({ request: request(), pathParams: {}, headers: {} });
 const feeds = () => calls.filter(url => url.hostname !== 'redis.example');
 const read = (overrides: Partial<typeof defaults> = {}) => searchGoogleFlights(ctx(), { ...defaults, ...overrides });

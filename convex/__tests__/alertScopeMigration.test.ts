@@ -194,7 +194,7 @@ describe("alert scope notice", () => {
     const { html } = alertScopeNoticeContent(["UA", "IL"]);
     expect(html).toMatch(/^<!DOCTYPE html>/);
     expect(html).toContain("android-chrome-192x192.png");
-    expect(html).toContain("WORLD MONITOR");
+    expect(html).toContain("PENOPTES");
     expect(html).toContain("background: #4ade80; height: 3px;");
     expect(html).toMatch(/<span[^>]*>Ukraine<\/span>/);
     expect(html).toMatch(/<span[^>]*>Israel<\/span>/);
@@ -202,7 +202,7 @@ describe("alert scope notice", () => {
     expect(html).not.toMatch(/<style/i);
     expect(html).not.toMatch(/display:\s*flex/);
     const none = alertScopeNoticeContent([]).html;
-    expect(none).toContain("WORLD MONITOR");
+    expect(none).toContain("PENOPTES");
     expect(none).toMatch(/>Choose your countries<\/a>/);
   });
 
@@ -214,7 +214,7 @@ describe("alert scope notice", () => {
     expect(free.text).toContain("off until you choose up to 3 countries");
     expect(free.text).not.toContain("opt-in");
     expect(free.text).not.toContain("still reach you wherever they happen");
-    expect(free.html).toContain("WORLD MONITOR");
+    expect(free.html).toContain("PENOPTES");
     expect(free.html).toMatch(/>Choose your countries<\/a>/);
     // A free account that was scoped gets the scoped copy: global critical
     // events do reach a free rule with countries.

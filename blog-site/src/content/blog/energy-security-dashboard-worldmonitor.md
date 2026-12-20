@@ -1,7 +1,7 @@
 ---
 title: "The Energy Security Dashboard: Oil, Gas, and Grid Risk on One Screen"
-description: "Explore WorldMonitor's energy dashboard: panels covering chokepoints, pipelines, gas storage, fuel shortages, crisis policies, and prices."
-metaTitle: "Energy Security Dashboard | WorldMonitor"
+description: "Explore Penoptes's energy dashboard: panels covering chokepoints, pipelines, gas storage, fuel shortages, crisis policies, and prices."
+metaTitle: "Energy Security Dashboard | Penoptes"
 keywords: "energy security dashboard, oil and gas monitoring, energy intelligence platform, European gas storage levels, pipeline status map, energy crisis tracker, Strait of Hormuz monitoring"
 audience: "Energy analysts, commodity traders, utilities and policy researchers, logistics teams, macro investors"
 heroImage: "/blog/images/blog/energy-security-dashboard-worldmonitor.jpg"
@@ -11,11 +11,11 @@ modifiedDate: "2026-07-22"
 
 Energy is the transmission belt between geopolitics and everything else. A strait closes, a pipeline drops pressure, a cold snap lands on thin storage — and within weeks the same event has become a freight story, an inflation story, and a political story. That's why energy analysis can't live inside a single market feed: the causes are physical and geopolitical, and only the consequences are financial.
 
-WorldMonitor's [energy-shock monitoring workflow](/blog/posts/energy-shock-monitoring-chokepoints-worldmonitor/) taught readers to assemble that picture by hand across the main dashboard. Now there's a purpose-built instrument: **energy.worldmonitor.app**, a dedicated energy dashboard with panels arranged around one question — *is energy flowing, and at what price?*
+Penoptes's [energy-shock monitoring workflow](/blog/posts/energy-shock-monitoring-chokepoints-worldmonitor/) taught readers to assemble that picture by hand across the main dashboard. Now there's a purpose-built instrument: **energy.penoptes.space**, a dedicated energy dashboard with panels arranged around one question — *is energy flowing, and at what price?*
 
 ## The physical layer: flows, chokepoints, infrastructure
 
-The dashboard opens on the **Energy Atlas map** and a **Chokepoint Status strip** covering the [canonical monitored-waterway registry](/blog/posts/what-is-a-maritime-chokepoint/). Waterways with EIA baselines publish live oil-and-gas flow estimates. The **Strait of Hormuz Tracker** gets its own panel, because roughly a fifth of global oil transit deserves one.
+The dashboard opens on the **Penoptes Energy map** and a **Chokepoint Status strip** covering the [canonical monitored-waterway registry](/blog/posts/what-is-a-maritime-chokepoint/). Waterways with EIA baselines publish live oil-and-gas flow estimates. The **Strait of Hormuz Tracker** gets its own panel, because roughly a fifth of global oil transit deserves one.
 
 Around the chokepoints sits the fixed infrastructure:
 
@@ -28,7 +28,7 @@ This is the layer most market tools skip entirely: they show you the price of th
 
 ## The market and policy layers
 
-The market panels reuse WorldMonitor's finance engine, curated for energy: the **Energy Complex**, **[EIA inventories](https://www.worldmonitor.app/tools/crude-oil-inventories/)**, **WTI, Brent, and natural-gas quotes**, and the **Market Regime** signal. The policy layer is what makes it an energy-*security* dashboard rather than a commodity screen: the **Energy Crisis Policy Tracker** follows government interventions — price caps, subsidies, export bans — while [**Sanctions Pressure**](/blog/posts/monitor-global-sanctions-pressure-worldmonitor/), **Gulf & OPEC Economies**, and **GCC Energy Investments** track the actors who move supply on purpose.
+The market panels reuse Penoptes's finance engine, curated for energy: the **Energy Complex**, **[EIA inventories](https://app.penoptes.space/tools/crude-oil-inventories/)**, **WTI, Brent, and natural-gas quotes**, and the **Market Regime** signal. The policy layer is what makes it an energy-*security* dashboard rather than a commodity screen: the **Energy Crisis Policy Tracker** follows government interventions — price caps, subsidies, export bans — while [**Sanctions Pressure**](/blog/posts/monitor-global-sanctions-pressure-worldmonitor/), **Gulf & OPEC Economies**, and **GCC Energy Investments** track the actors who move supply on purpose.
 
 The demand side closes the loop: **Retail Fuel Prices** (the number citizens actually feel — the same [ground-truth philosophy](/blog/posts/ground-truth-inflation-shelf-price-tracking-worldmonitor/) as the shelf-price tracker), **Climate & Weather Impact** as the demand driver, and **Renewable Energy** for the structural shift underneath it all.
 
@@ -58,15 +58,15 @@ Interpret live indicators against authoritative references such as the EIA's [Wo
 
 **Is the energy dashboard free?**
 
-Yes — like every WorldMonitor variant, energy.worldmonitor.app is free with no login. The Latest Brief panel is the one Pro-locked element at launch.
+Yes — like every Penoptes variant, energy.penoptes.space is free with no login. The Latest Brief panel is the one Pro-locked element at launch.
 
-**How is this different from the main WorldMonitor dashboard?**
+**How is this different from the main Penoptes dashboard?**
 
-Same engine, different curation: the energy variant strips the general geopolitical panels and assembles every energy-relevant panel — chokepoints, pipelines, storage, shortages, policies, prices — into one purpose-built layout with its own Energy Atlas map.
+Same engine, different curation: the energy variant strips the general geopolitical panels and assembles every energy-relevant panel — chokepoints, pipelines, storage, shortages, policies, prices — into one purpose-built layout with its own Penoptes Energy map.
 
 **Can AI agents query the energy data?**
 
-Yes — `get_energy_intelligence`, `get_chokepoint_status`, and `get_commodity_geo` via the MCP server, plus the pre-built energy-shock-watch prompt template. REST equivalents are in the [API reference](https://www.worldmonitor.app/docs/api-reference).
+Yes — `get_energy_intelligence`, `get_chokepoint_status`, and `get_commodity_geo` via the MCP server, plus the pre-built energy-shock-watch prompt template. REST equivalents are in the [API reference](https://app.penoptes.space/docs/api-reference).
 
 ---
 

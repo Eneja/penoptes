@@ -226,14 +226,14 @@ describe('weekly baseline: reviewed queries only', () => {
     assert.match(gscRow('28d', 'q18').reason, /Not reported by Search Console/);
     assert.match(gscRow('28d', 'q12').reason, /HTTP 500/);
     assert.match(markdown, /\| Branded \/ entity \| 5 \| 28d: 1 of 5 queries reported \|/);
-    assert.match(markdown, /\| q23 \| World Monitor pricing \| Branded \/ entity \| 40 imp \/ 2 clicks \/ 5% \/ pos 6\.5 \|/);
-    assert.match(markdown, /\| q18 \| World Monitor vs GDELT \| Evaluation \| Not reported by Search Console[^|]* \| 40 imp \/ 4 clicks \/ 10% \/ pos 3\.2 \|/);
+    assert.match(markdown, /\| q23 \| Penoptes pricing \| Branded \/ entity \| 40 imp \/ 2 clicks \/ 5% \/ pos 6\.5 \|/);
+    assert.match(markdown, /\| q18 \| Penoptes vs GDELT \| Evaluation \| Not reported by Search Console[^|]* \| 40 imp \/ 4 clicks \/ 10% \/ pos 3\.2 \|/);
     assert.deepEqual(baseline.search.bingWebmaster.queryRows, [{
       windowLabel: '28d',
       queryId: 'q18',
       metrics: { impressions: 40, clicks: 4, ctr: 0.1, averagePosition: 3.2 },
     }]);
-    // The fixtures' own top queries ("world monitor", ...) are not reviewed.
+    // The fixtures' own top queries ("penoptes", ...) are not reviewed.
     const ids = new Set(querySet.queries.map((query) => query.id));
     for (const row of [...gscRows, ...baseline.search.bingWebmaster.queryRows]) assert.ok(ids.has(row.queryId));
   });

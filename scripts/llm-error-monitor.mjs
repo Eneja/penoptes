@@ -259,7 +259,7 @@ async function queryLlmErrors(window, { token, fetchImpl = (...args) => globalTh
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'WorldMonitor llm-error-monitor (+https://www.worldmonitor.app)',
+      'User-Agent': 'Penoptes llm-error-monitor (+https://app.penoptes.space)',
     },
     body: JSON.stringify({
       apl: buildLlmErrorApl(window, { byStage }),
@@ -407,7 +407,7 @@ export function formatTelegramAlertText({ kind, report, err, runUrl } = {}) {
   if (kind === 'threshold-exceeded' && report) {
     const threshPct = (report.options.errorRateThreshold * 100).toFixed(1);
     const overallPct = (report.overallErrorRate * 100).toFixed(2);
-    lines.push(`WorldMonitor LLM Error Alert (${report.options.windowHours}h, >=${threshPct}%)`);
+    lines.push(`Penoptes LLM Error Alert (${report.options.windowHours}h, >=${threshPct}%)`);
     lines.push(`Overall: ${report.totalErrors}/${report.totalCalls} (${overallPct}%) across ${report.rows.length} buckets`);
     if (report.window?.from && report.window?.to) {
       lines.push(`Window: ${report.window.from} .. ${report.window.to}`);
@@ -441,21 +441,21 @@ export function formatTelegramAlertText({ kind, report, err, runUrl } = {}) {
     lines.push(...tail);
     runLinesPlaced = true;
   } else if (kind === 'no-telemetry') {
-    lines.push('WorldMonitor LLM Monitor Alert: zero llm_call telemetry rows observed');
+    lines.push('Penoptes LLM Monitor Alert: zero llm_call telemetry rows observed');
     if (report?.window?.from && report?.window?.to) {
       lines.push(`Window: ${report.window.from} .. ${report.window.to}`);
     }
     pushDeadLegStatus(lines, report);
   } else if (kind === 'dead-leg-query-error') {
-    lines.push('WorldMonitor LLM Monitor Failed: the dead-leg check could not run');
+    lines.push('Penoptes LLM Monitor Failed: the dead-leg check could not run');
     if (report?.deadLegWindow?.from && report?.deadLegWindow?.to) {
       lines.push(`Window: ${report.deadLegWindow.from} .. ${report.deadLegWindow.to}`);
     }
     pushDeadLegStatus(lines, report);
   } else if (kind === 'not-configured') {
-    lines.push('WorldMonitor LLM Monitor Error: AXIOM_API_TOKEN is not set');
+    lines.push('Penoptes LLM Monitor Error: AXIOM_API_TOKEN is not set');
   } else if (kind === 'query-error') {
-    lines.push(`WorldMonitor LLM Monitor Failed: ${sanitizeTelegramText(err?.message ?? err, 300)}`);
+    lines.push(`Penoptes LLM Monitor Failed: ${sanitizeTelegramText(err?.message ?? err, 300)}`);
     if (report?.window?.from && report?.window?.to) {
       lines.push(`Window: ${report.window.from} .. ${report.window.to}`);
     }
@@ -463,10 +463,10 @@ export function formatTelegramAlertText({ kind, report, err, runUrl } = {}) {
   } else if (kind === 'test-ok' && report) {
     const threshPct = (report.options.errorRateThreshold * 100).toFixed(1);
     const overallPct = (report.overallErrorRate * 100).toFixed(2);
-    lines.push(`WorldMonitor LLM Monitor Test OK (${report.options.windowHours}h, threshold ${threshPct}%)`);
+    lines.push(`Penoptes LLM Monitor Test OK (${report.options.windowHours}h, threshold ${threshPct}%)`);
     lines.push(`Overall: ${report.totalErrors}/${report.totalCalls} (${overallPct}%) across ${report.rows.length} buckets`);
   } else {
-    lines.push('WorldMonitor LLM Error Monitor notification');
+    lines.push('Penoptes LLM Error Monitor notification');
   }
 
   if (!runLinesPlaced) lines.push(...runLines);
@@ -507,7 +507,7 @@ export async function sendTelegramAlert({
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WorldMonitor llm-error-monitor (+https://www.worldmonitor.app)',
+        'User-Agent': 'Penoptes llm-error-monitor (+https://app.penoptes.space)',
       },
       body: JSON.stringify({
         chat_id: chat,

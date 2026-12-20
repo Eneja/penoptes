@@ -20,7 +20,7 @@ name: Panel Content Review
 # run-agent.sh gives the browser a Pro session before the agent starts: the key goes in as an HttpOnly
 # cookie on the API host, which page JavaScript cannot read, and is dropped from the environment the agent
 # inherits. The guard then also refuses everything that runs JavaScript the agent chose, network mocking, the
-# debugging-port URL and any URL off worldmonitor.app hosts, because a page on the browser's debugging port could
+# debugging-port URL and any URL off penoptes.space hosts, because a page on the browser's debugging port could
 # read the cookie. The agent can still use the session to load Pro data, for at most the run's budget. Without the
 # secret, or with pro_session off, Pro-locked panels are reported as locked.
 
@@ -97,7 +97,7 @@ jobs:
               www|finance|tech|commodity|energy|happy) ;;
               *) echo "::error::Unknown monitor '$host'"; exit 1 ;;
             esac
-            target="https://$host.worldmonitor.app"
+            target="https://$host.penoptes.space"
             agent-browser --session plan open "$target/dashboard" > /dev/null
             # The app writes its catalog during boot; a slow boot gets up to a minute. The planner fails the run
             # if a monitor still has none, so a monitor never silently drops out of the review.

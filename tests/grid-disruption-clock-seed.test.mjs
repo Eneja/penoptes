@@ -273,7 +273,7 @@ test('public on-demand bootstrap preserves reported zero, missing impact and the
     return Response.json([{ result: redisValue }]);
   });
 
-  const url = 'https://api.worldmonitor.app/api/bootstrap?keys=gridDisruptionClock&public=1';
+  const url = 'https://api.penoptes.space/api/bootstrap?keys=gridDisruptionClock&public=1';
   const resp = await bootstrap(new Request(url));
   assert.equal(resp.status, 200);
   assertPublicBootstrapCorsHeaders({ assert, resp });

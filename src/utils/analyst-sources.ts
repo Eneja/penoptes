@@ -1,5 +1,5 @@
 /**
- * What WM Analyst shows about the data behind an answer: readable names for the
+ * What Penoptes Analyst shows about the data behind an answer: readable names for the
  * source ids in the SSE `meta` event, the imagery credit line, and how many
  * source chips fit on one line (#12020, #12021).
  */

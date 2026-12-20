@@ -1,8 +1,8 @@
 /**
  * One consent screen for MCP OAuth.
  *
- * GET /oauth/authorize on a worldmonitor.app host stores the nonce, sets the
- * browser binding and redirects straight to worldmonitor.app/mcp-grant, which
+ * GET /oauth/authorize on a penoptes.space host stores the nonce, sets the
+ * browser binding and redirects straight to penoptes.space/mcp-grant, which
  * shows the client, the scopes and the Authorize button. The API-key path lives
  * at GET /oauth/authorize?nonce=<n>, reachable from the grant page. The grant
  * context endpoint answers a signed-out `preview=1` read with display fields
@@ -86,7 +86,7 @@ function authorizeUrl(host, { redirectUri = REDIRECT_URI, scope, prompt } = {}) 
   return url;
 }
 
-async function startFlow({ host = 'api.worldmonitor.app', redirectUri = REDIRECT_URI, scope, prompt } = {}) {
+async function startFlow({ host = 'api.penoptes.space', redirectUri = REDIRECT_URI, scope, prompt } = {}) {
   store.set(`oauth:client:${CLIENT_ID}`, JSON.stringify({ client_name: 'Claude', redirect_uris: [REDIRECT_URI, CHATGPT_REDIRECT_URI] }));
   const before = new Set(store.keys());
   const res = await authorizeHandler(new Request(authorizeUrl(host, { redirectUri, scope, prompt }), { headers: { host } }));
@@ -100,42 +100,42 @@ async function startFlow({ host = 'api.worldmonitor.app', redirectUri = REDIRECT
   };
 }
 
-function keyView(nonce, cookie, host = 'api.worldmonitor.app') {
+function keyView(nonce, cookie, host = 'api.penoptes.space') {
   return authorizeHandler(new Request(`https://${host}/oauth/authorize?nonce=${encodeURIComponent(nonce)}`, {
     headers: { host, ...(cookie ? { cookie } : {}) },
   }));
 }
 
 describe('GET /oauth/authorize goes straight to the grant page', () => {
-  it('redirects to worldmonitor.app/mcp-grant with the nonce, binding cookie and no-store', async () => {
+  it('redirects to penoptes.space/mcp-grant with the nonce, binding cookie and no-store', async () => {
     installRedisStub();
     const { res, nonce, setCookie } = await startFlow();
     assert.equal(res.status, 302);
     assert.ok(nonce, 'nonce stored');
-    assert.equal(res.headers.get('Location'), `https://worldmonitor.app/mcp-grant?nonce=${nonce}`);
+    assert.equal(res.headers.get('Location'), `https://penoptes.space/mcp-grant?nonce=${nonce}`);
     assert.equal(res.headers.get('Cache-Control'), 'no-store');
     assert.match(setCookie, /^__Secure-wm_oauth_bind_[a-f0-9-]{36}=[A-Za-z0-9_-]{43};/);
-    assert.ok(setCookie.split('; ').includes('Domain=worldmonitor.app'));
+    assert.ok(setCookie.split('; ').includes('Domain=penoptes.space'));
   });
 
   it('keeps the ChatGPT surface flag', async () => {
     installRedisStub();
     const { res, nonce } = await startFlow({ redirectUri: CHATGPT_REDIRECT_URI });
     assert.equal(res.status, 302);
-    assert.equal(res.headers.get('Location'), `https://worldmonitor.app/mcp-grant?nonce=${nonce}&surface=chatgpt`);
+    assert.equal(res.headers.get('Location'), `https://penoptes.space/mcp-grant?nonce=${nonce}&surface=chatgpt`);
   });
 
   it('carries prompt=create to the grant page so a new user lands on sign-up', async () => {
     installRedisStub();
     const { res, nonce } = await startFlow({ prompt: 'create' });
     assert.equal(res.status, 302);
-    assert.equal(res.headers.get('Location'), `https://worldmonitor.app/mcp-grant?nonce=${nonce}&prompt=create`);
+    assert.equal(res.headers.get('Location'), `https://penoptes.space/mcp-grant?nonce=${nonce}&prompt=create`);
   });
 
   it('reads create from a space-delimited prompt list, next to the ChatGPT flag', async () => {
     installRedisStub();
     const { res, nonce } = await startFlow({ redirectUri: CHATGPT_REDIRECT_URI, prompt: 'consent create' });
-    assert.equal(res.headers.get('Location'), `https://worldmonitor.app/mcp-grant?nonce=${nonce}&surface=chatgpt&prompt=create`);
+    assert.equal(res.headers.get('Location'), `https://penoptes.space/mcp-grant?nonce=${nonce}&surface=chatgpt&prompt=create`);
   });
 
   it('keeps prompt=create on the API-key view and the preview consent page that link back to the grant page', async () => {
@@ -143,7 +143,7 @@ describe('GET /oauth/authorize goes straight to the grant page', () => {
     const { nonce, cookie } = await startFlow({ prompt: 'create' });
     assert.equal(JSON.parse(store.get(`oauth:nonce:${nonce}`)).prompt_create, true);
     const keyHtml = await (await keyView(nonce, cookie)).text();
-    assert.ok(keyHtml.includes(`href="https://worldmonitor.app/mcp-grant?nonce=${nonce}&amp;prompt=create"`) || keyHtml.includes(`href="https://worldmonitor.app/mcp-grant?nonce=${nonce}&prompt=create"`), 'API-key view sign-in link keeps prompt=create');
+    assert.ok(keyHtml.includes(`href="https://penoptes.space/mcp-grant?nonce=${nonce}&amp;prompt=create"`) || keyHtml.includes(`href="https://penoptes.space/mcp-grant?nonce=${nonce}&prompt=create"`), 'API-key view sign-in link keeps prompt=create');
 
     installRedisStub();
     const preview = await startFlow({ host: 'wm-preview.vercel.app', prompt: 'create' });
@@ -161,12 +161,12 @@ describe('GET /oauth/authorize goes straight to the grant page', () => {
     for (const prompt of ['consent', 'login', 'none', 'created']) {
       installRedisStub();
       const { res, nonce } = await startFlow({ prompt });
-      assert.equal(res.headers.get('Location'), `https://worldmonitor.app/mcp-grant?nonce=${nonce}`, prompt);
+      assert.equal(res.headers.get('Location'), `https://penoptes.space/mcp-grant?nonce=${nonce}`, prompt);
     }
   });
 
   it('redirects from the apex and www hosts too', async () => {
-    for (const host of ['worldmonitor.app', 'www.worldmonitor.app']) {
+    for (const host of ['penoptes.space', 'app.penoptes.space']) {
       installRedisStub();
       const { res } = await startFlow({ host });
       assert.equal(res.status, 302, host);
@@ -194,7 +194,7 @@ describe('GET /oauth/authorize?nonce=<n> is the API-key view', () => {
     assert.match(html, /<form id="cf"[^>]*style=""/, 'form is visible');
     assert.ok(!html.includes('id="dt"'), 'no disclosure link in key mode');
     assert.ok(!html.includes('class="pro-cta"'), 'sign-in is a link, not the main button, in key mode');
-    assert.match(html, /<a id="pc" href="https:\/\/worldmonitor\.app\/mcp-grant\?nonce=[^"]+">Sign in with your World Monitor account instead<\/a>/);
+    assert.match(html, /<a id="pc" href="https:\/\/penoptes\.space\/mcp-grant\?nonce=[^"]+">Sign in with your Penoptes account instead<\/a>/);
     assert.ok(html.includes('id="approve_write"'), 'write opt-in offered for a write request');
     assert.ok(html.includes('Also allow actions (optional).'));
     assert.ok(store.has(`oauth:nonce:${nonce}`), 'nonce not consumed');
@@ -204,11 +204,11 @@ describe('GET /oauth/authorize?nonce=<n> is the API-key view', () => {
     installRedisStub();
     const { nonce, cookie } = await startFlow();
     await keyView(nonce, cookie);
-    const res = await authorizeHandler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+    const res = await authorizeHandler(new Request('https://api.penoptes.space/oauth/authorize', {
       method: 'POST',
       headers: {
-        host: 'api.worldmonitor.app',
-        origin: 'https://api.worldmonitor.app',
+        host: 'api.penoptes.space',
+        origin: 'https://api.penoptes.space',
         'Content-Type': 'application/x-www-form-urlencoded',
         cookie,
       },
@@ -267,7 +267,7 @@ describe('GET /api/internal/mcp-grant-context?preview=1 names the client before 
   };
 
   function previewReq(nonce, cookie) {
-    return new Request(`https://worldmonitor.app/api/internal/mcp-grant-context?nonce=${nonce}&preview=1`, {
+    return new Request(`https://penoptes.space/api/internal/mcp-grant-context?nonce=${nonce}&preview=1`, {
       headers: cookie ? { cookie } : {},
     });
   }

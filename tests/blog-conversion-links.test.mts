@@ -40,7 +40,7 @@ function executeInlineUtmPropagation(incomingSearch: string, hrefs: Array<string
     };
   });
   const location = {
-    href: `https://www.worldmonitor.app/blog/posts/example/${incomingSearch}`,
+    href: `https://app.penoptes.space/blog/posts/example/${incomingSearch}`,
     get search(): string {
       return new URL(this.href).search;
     },
@@ -63,8 +63,8 @@ function executeInlineUtmPropagation(incomingSearch: string, hrefs: Array<string
 
 describe('blog conversion attribution', () => {
   it('keeps base product URLs clean and puts bounded attribution on handoffs', () => {
-    assert.equal(BLOG_PRODUCT_URLS.dashboard, 'https://www.worldmonitor.app/dashboard');
-    assert.equal(BLOG_PRODUCT_URLS.pro, 'https://www.worldmonitor.app/pro');
+    assert.equal(BLOG_PRODUCT_URLS.dashboard, 'https://app.penoptes.space/dashboard');
+    assert.equal(BLOG_PRODUCT_URLS.pro, 'https://app.penoptes.space/pro');
     assert.equal(new URL(BLOG_PRODUCT_URLS.pro).search, '');
     assert.equal(BLOG_CONVERSION_SOURCE, 'worldmonitor-blog');
     assert.equal(BLOG_CONVERSION_MEDIUM, 'owned-content');
@@ -115,11 +115,11 @@ describe('blog conversion attribution', () => {
     assert.match(post, /Explore Pro/);
     assert.match(
       base,
-      /data-domains="[^"]*\bwww\.worldmonitor\.app\b[^"]*"/,
+      /data-domains="[^"]*\bapp\.penoptes\.space\b[^"]*"/,
     );
     assert.match(
       base,
-      /<script[^>]+abacus\.worldmonitor\.app\/script\.js[^>]+data-before-send="wmBlogUmamiBeforeSend"[^>]+nonce="wm-static-bootstrap"/,
+      /<script[^>]+abacus\.penoptes\.space\/script\.js[^>]+data-before-send="wmBlogUmamiBeforeSend"[^>]+nonce="wm-static-bootstrap"/,
     );
     const beforeSendMatch = base.match(/window\.wmBlogUmamiBeforeSend\s*=\s*[\s\S]*?\n\s{4}<\/script>/);
     assert.ok(beforeSendMatch, 'Base.astro defines inline wmBlogUmamiBeforeSend hook');
@@ -127,7 +127,7 @@ describe('blog conversion attribution', () => {
       'window',
       `${beforeSendMatch[0].replace(/\n\s{4}<\/script>$/, '')}; return window.wmBlogUmamiBeforeSend;`,
     );
-    const fakeWindow = { location: { origin: 'https://www.worldmonitor.app' } };
+    const fakeWindow = { location: { origin: 'https://app.penoptes.space' } };
     const beforeSend = hookFn(fakeWindow) as (t: string, p: Record<string, string>) => Record<string, string>;
     const scrubbed = beforeSend('event', {
       url: '/blog/post/?email=person@example.test&utm_source=chatgpt.com&token=secret',
@@ -152,7 +152,7 @@ describe('blog conversion attribution', () => {
     const hrefs = executeInlineUtmPropagation(
       `?utm_source=inbound&utm_source=second&utm_medium=email&utm_campaign=${'x'.repeat(120)}&utm_term=term&utm_content=button&ref=affiliate&wm_referral=partner`,
       [
-        'https://www.worldmonitor.app/dashboard?utm_source=destination&utm_medium=existing',
+        'https://app.penoptes.space/dashboard?utm_source=destination&utm_medium=existing',
         '/pro?utm_campaign=article',
         null,
       ],

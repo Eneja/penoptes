@@ -381,7 +381,7 @@ export function renderDailyDigestEmail(data: DigestRenderedData): {
     kicker: "Daily readout",
     accent,
     bodyHtml,
-    footerNote: "Automated WorldMonitor experiment & acceptance daily digest. Replies are not monitored.",
+    footerNote: "Automated Penoptes experiment & acceptance daily digest. Replies are not monitored.",
   });
 
   const textLines: string[] = [
@@ -483,7 +483,7 @@ export function renderImmediateAlertEmail(opts: {
     kicker: "Ops alert",
     accent: EMAIL_RED,
     bodyHtml: bodyParts.join("\n"),
-    footerNote: "Immediate red guardrail alert from WorldMonitor readout engine.",
+    footerNote: "Immediate red guardrail alert from Penoptes readout engine.",
   });
 
   const textLines = [

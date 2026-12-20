@@ -16,7 +16,7 @@ const payload = (summaries = { hormuz: row({ todayTotal: null, dataAvailable: fa
 });
 const result = (value, reshaped = false) => ({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: buildStructuredContent(value, { reshaped, rider: null }) });
 async function mount(wire, callback) {
-  const win = new Window({ url: 'https://worldmonitor.app/' });
+  const win = new Window({ url: 'https://penoptes.space/' });
   let reads = 0;
   const messages = [];
   try {
@@ -252,7 +252,7 @@ describe('Chokepoint Monitor current resource and private legacy read', () => {
     try {
       globalThis.fetch = async () => { reads++; throw new Error('Static read must not acquire data'); };
       for (const uri of [current, legacy]) {
-        const response = await mcpHandler(new Request('https://worldmonitor.app/mcp', {
+        const response = await mcpHandler(new Request('https://penoptes.space/mcp', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'resources/read', params: { uri } }),
         }), deps);

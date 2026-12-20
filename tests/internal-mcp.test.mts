@@ -20,7 +20,7 @@ async function callTool(
   args: Record<string, unknown>,
   deps: Parameters<typeof handleInternalMcpRequest>[2],
 ) {
-  const req = new Request('https://www.worldmonitor.app/api/internal/mcp', {
+  const req = new Request('https://app.penoptes.space/api/internal/mcp', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${OWNER_TOKEN}`,
@@ -221,7 +221,7 @@ describe('/api/internal/mcp typed admin tool readers', () => {
           new Response(
             JSON.stringify({
               id: custId,
-              from: 'World Monitor <noreply@worldmonitor.app>',
+              from: 'Penoptes <noreply@penoptes.space>',
               to: ['customer@private.org'],
               subject: 'Your receipt',
               html: '<p>PRIVATE RECEIPT BODY</p>',
@@ -251,8 +251,8 @@ describe('/api/internal/mcp typed admin tool readers', () => {
           new Response(
             JSON.stringify({
               id: ownerId,
-              from: 'World Monitor <noreply@worldmonitor.app>',
-              to: ['elie@worldmonitor.app'],
+              from: 'Penoptes <noreply@penoptes.space>',
+              to: ['elie@penoptes.space'],
               subject: '[WM] Daily readout 2026-12-08',
               html: '<p>OWNER DIGEST</p>',
               text: 'OWNER DIGEST',
@@ -421,7 +421,7 @@ describe('/api/internal/mcp typed admin tool readers', () => {
               data: [
                 {
                   id: 'em_owner_1',
-                  to: ['elie@worldmonitor.app'],
+                  to: ['elie@penoptes.space'],
                   subject: '[WM] Daily readout 2026-12-08',
                 },
               ],

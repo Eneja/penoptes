@@ -180,7 +180,7 @@ function isNewsDigestShape(params: URLSearchParams): boolean {
  * sources so all default visitors on the same panel share a single CDN cache
  * entry. Validates parsed `URLSearchParams` (like `isNewsDigestShape`) rather
  * than raw query string equality because Cloudflare Query String Sort on
- * `api.worldmonitor.app` reorders query parameters alphabetically and Vercel's
+ * `api.penoptes.space` reorders query parameters alphabetically and Vercel's
  * `[rpc].ts` router normalizes `+` spaces to `%20` before this check runs.
  */
 function isListSourceItemsShape(params: URLSearchParams): boolean {

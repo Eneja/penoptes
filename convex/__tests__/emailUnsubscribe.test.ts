@@ -102,8 +102,8 @@ describe("/email/unsubscribe", () => {
     const html = await res.text();
     expect(html).toContain('method="post"');
     expect(html).toContain("daily brief");
-    expect(html).toContain('href="https://www.worldmonitor.app/dashboard?settings=notifications"');
-    expect(html).toContain('mailto:support@worldmonitor.app?subject=Unsubscribe%20from%20product%20emails');
+    expect(html).toContain('href="https://app.penoptes.space/dashboard?settings=notifications"');
+    expect(html).toContain('mailto:support@penoptes.space?subject=Unsubscribe%20from%20product%20emails');
     expect((await channelsByVariant(t)).full).toEqual(["email", "telegram"]);
   });
 
@@ -276,12 +276,12 @@ describe("winback", () => {
       .map(([, init]) => JSON.parse(String((init as RequestInit).body)));
     expect(sends).toHaveLength(1);
     const send = sends[0];
-    expect(send.from).toBe("World Monitor <news@worldmonitor.app>");
-    expect(send.reply_to).toBe("elie@worldmonitor.app");
+    expect(send.from).toBe("Penoptes <news@penoptes.space>");
+    expect(send.reply_to).toBe("elie@penoptes.space");
     expect(send.headers["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
     const url = /^<(https:\/\/[^>]+)>$/.exec(send.headers["List-Unsubscribe"])![1]!;
     expect(await verifyUnsubscribeToken(new URL(url).searchParams.get("t"))).toEqual({ userId: USER, list: "marketing" });
-    expect(send.html).toContain("Unsubscribe from World Monitor product emails");
+    expect(send.html).toContain("Unsubscribe from Penoptes product emails");
 
     // Following the link stops the next winback-class (marketing) send.
     await t.mutation(internal.emailUnsubscribe.applyUnsubscribe, { userId: USER, list: "marketing" });
@@ -289,13 +289,13 @@ describe("winback", () => {
   });
 
   test("without the secret, winback has an explicit support opt-out and no header", () => {
-    const { html } = buildDunningEmail("winback_day30", "Pro (Monthly)", "https://www.worldmonitor.app/pro", undefined, undefined, null);
-    expect(html).toContain('href="mailto:support@worldmonitor.app?subject=Unsubscribe%20from%20product%20emails"');
+    const { html } = buildDunningEmail("winback_day30", "Pro (Monthly)", "https://app.penoptes.space/pro", undefined, undefined, null);
+    expect(html).toContain('href="mailto:support@penoptes.space?subject=Unsubscribe%20from%20product%20emails"');
     expect(html).toContain("Email support to unsubscribe from product emails");
-    expect(html).not.toContain("https://www.worldmonitor.app/settings");
-    const dunning = buildDunningEmail("dunning_day3", "Pro (Monthly)", "https://www.worldmonitor.app/dashboard");
+    expect(html).not.toContain("https://app.penoptes.space/settings");
+    const dunning = buildDunningEmail("dunning_day3", "Pro (Monthly)", "https://app.penoptes.space/dashboard");
     expect(dunning.html).not.toContain("Unsubscribe%20from%20product%20emails");
-    expect(dunning.html).not.toContain("Unsubscribe from World Monitor product emails");
+    expect(dunning.html).not.toContain("Unsubscribe from Penoptes product emails");
     expect(listUnsubscribeHeaders(null)).toBeUndefined();
   });
 
@@ -346,7 +346,7 @@ describe("winback", () => {
       .map(([, init]) => JSON.parse(String((init as RequestInit).body)));
     expect(sends.length).toBeGreaterThan(0);
     for (const send of sends) {
-      expect(send.from).toBe("World Monitor <noreply@worldmonitor.app>");
+      expect(send.from).toBe("Penoptes <noreply@penoptes.space>");
       expect(send.headers).toBeUndefined();
     }
   });

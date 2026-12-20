@@ -28,7 +28,7 @@ process.env.CONVEX_SERVER_SHARED_SECRET = 'fake-secret';
 
 const VERIFIER = 'dBjftJeZ4CVP-mJ92ZcbaYWHQjSNNSSzSRDf8nB25o4';
 const CHALLENGE = createHash('sha256').update(VERIFIER).digest('base64url');
-const ORIGIN = 'https://www.worldmonitor.app';
+const ORIGIN = 'https://app.penoptes.space';
 
 type SessionAnswer =
   | { status: string; userId?: string }
@@ -113,7 +113,7 @@ describe('desktop sign-in: a revoked Clerk session cannot be laundered into a ti
   function flow(rateLimit: () => Promise<Response | null> = async () => null) {
     const records = new Map<string, DesktopAuthCodeRecord>();
     const authorize = (bearer: string) => desktopAuthAuthorizeHandler(
-      post('https://api.worldmonitor.app/api/desktop-auth/authorize', { code_challenge: CHALLENGE }, bearer),
+      post('https://api.penoptes.space/api/desktop-auth/authorize', { code_challenge: CHALLENGE }, bearer),
       {
         resolveSession: resolveVerifiedClerkSession,
         verifySession: verifyClerkSessionActive,
@@ -123,7 +123,7 @@ describe('desktop sign-in: a revoked Clerk session cannot be laundered into a ti
       },
     );
     const token = (code: string) => desktopAuthTokenHandler(
-      post('https://api.worldmonitor.app/api/desktop-auth/token', { code, code_verifier: VERIFIER }),
+      post('https://api.penoptes.space/api/desktop-auth/token', { code, code_verifier: VERIFIER }),
       {
         takeCode: async (key) => { const record = records.get(key) ?? null; records.delete(key); return record; },
         verifySession: verifyClerkSessionActive,
@@ -250,7 +250,7 @@ describe('Pro MCP grant: the handler requires a live Clerk session (production r
   function mint(bearer: string, rateLimit: () => Promise<Response | null> = async () => null) {
     const nonceReads: string[] = [];
     const response = mintGrantHandler(
-      post('https://worldmonitor.app/api/internal/mcp-grant-mint', { nonce: 'nonce_xyz' }, bearer),
+      post('https://penoptes.space/api/internal/mcp-grant-mint', { nonce: 'nonce_xyz' }, bearer),
       {
         resolveSession: resolveVerifiedClerkSession,
         rateLimit,
@@ -322,7 +322,7 @@ describe('the limiter in front of the Clerk session check fails closed', async (
     clerk.sessions.set('sess_live', { status: 'active' });
     const bearer = await signToken({ sid: 'sess_live' });
     const response = await authorizeRoute(
-      post('https://api.worldmonitor.app/api/desktop-auth/authorize', { code_challenge: CHALLENGE }, bearer),
+      post('https://api.penoptes.space/api/desktop-auth/authorize', { code_challenge: CHALLENGE }, bearer),
     );
     assert.equal(response.status, 503);
     assert.deepEqual(sessionCalls(), []);
@@ -332,7 +332,7 @@ describe('the limiter in front of the Clerk session check fails closed', async (
     clerk.sessions.set('sess_live', { status: 'active' });
     const bearer = await signToken({ sid: 'sess_live' });
     const response = await mintRoute(
-      post('https://api.worldmonitor.app/api/internal/mcp-grant-mint', { nonce: 'n'.repeat(32) }, bearer),
+      post('https://api.penoptes.space/api/internal/mcp-grant-mint', { nonce: 'n'.repeat(32) }, bearer),
     );
     assert.equal(response.status, 503);
     assert.deepEqual(sessionCalls(), []);

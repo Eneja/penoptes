@@ -5,7 +5,7 @@ import { REPORT_MAX_COUNTRIES, assessmentRequestText, type ReportHandoff } from 
 import { focusCountryName, formatCountryList } from './focus-format';
 
 /**
- * Copy the edited trip for the user's AI assistant with World Monitor MCP
+ * Copy the edited trip for the user's AI assistant with Penoptes MCP
  * connected. The tool's server-side plan check gates the assessment; this
  * only builds the request. Confirm clipboard success or failure, naming any
  * focus countries the handoff left out.

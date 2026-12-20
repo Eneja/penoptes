@@ -354,7 +354,7 @@ describe('settings save feedback', () => {
       configurable: true,
       value: {
         history: { replaceState: () => undefined, state: null },
-        location: { href: 'https://www.worldmonitor.app/dashboard', reload: () => { reloads += 1; } },
+        location: { href: 'https://app.penoptes.space/dashboard', reload: () => { reloads += 1; } },
       },
       writable: true,
     });

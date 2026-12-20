@@ -1,5 +1,5 @@
 {
-  "about": "WM Analyst question battery (#12102, #12114). Run it with scripts/eval-analyst-battery.mts, whose header explains each field.",
+  "about": "Penoptes Analyst question battery (#12102, #12114). Run it with scripts/eval-analyst-battery.mts, whose header explains each field.",
   "questions": [
     {
       "id": "quake-1",

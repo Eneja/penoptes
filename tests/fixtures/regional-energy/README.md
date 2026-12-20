@@ -15,7 +15,7 @@ inline using the format observed in the full renewable CSV. ANP price rows are
 constructed inline with the actual national workbook headers and units.
 
 Batch 2 fixtures (`evn-*`, `korem.json`, `coes.json`, `iccc-*`,
-`fccc-*`) were captured on 2026-10-31 with the WorldMonitor User-Agent, except
+`fccc-*`) were captured on 2026-10-31 with the Penoptes User-Agent, except
 `iccc-post-2026-11.json`, captured on 2026-11-07, and
 `fccc-items-2026-12.json`, captured on 2026-12-02 from the December release,
 whose LPG heading reads "DECEMEBER". The ICCC
@@ -27,13 +27,13 @@ portal URL to its response. `fccc-items-*.json` hold the text items extracted
 from every page of the FCCC release PDFs.
 
 `mem-daily.json` was captured on 2026-11-01 from MEM's
-`Precios-Promedio-Nacionales-Diarios-2026-3.xlsx` upload with the WorldMonitor
+`Precios-Promedio-Nacionales-Diarios-2026-3.xlsx` upload with the Penoptes
 User-Agent. It holds the worksheet's cell values: the title and header rows,
 the newest 40 dated rows and the source and note rows. Dates are stored as
 `{ "date": ISO }`; the tests rebuild a workbook from these rows.
 
 The Western Balkan grid fixtures (#10051) were captured on 2026-11-26 with the
-WorldMonitor User-Agent and are unmodified responses: `ems-live-2026-11-26.json`
+Penoptes User-Agent and are unmodified responses: `ems-live-2026-11-26.json`
 and `ems-live-2026-11-25.txt` (a PHP notice and `null`) from EMS's
 `aload/get_results.php`, `ems-realised-2026-11-24.json` and
 `ems-realised-2026-10-25.json` (a DST change day) from `dload/get_results.php`,
@@ -45,7 +45,7 @@ values are read directly from these responses; MEPSO's totals were checked
 against the sum of their hourly figures and the report's energy balance.
 
 `ems-live-2026-11-24-consolidated.json` is EMS's unmodified `aload/get_results.php`
-response for 24 November, captured on 2026-12-06 with the WorldMonitor
+response for 24 November, captured on 2026-12-06 with the Penoptes
 User-Agent. For a day it no longer treats as today, EMS answers with this wide
 shape (hourly values S01 to S24, then a signed row) instead of the
 `DATUMVREME` rows; its first row equals the realised row in
@@ -56,12 +56,12 @@ every day with a PHP fatal error, and `aload/get_results.php` serves the same
 realised row. The two `ems-realised` fixtures remain as the record of that match.
 
 `ems-live-2026-12-08-gap.json` is EMS's unmodified `aload/get_results.php`
-response for 8 December, captured on 2026-12-08 with a WorldMonitor
+response for 8 December, captured on 2026-12-08 with a Penoptes
 User-Agent. It skips the 14:00 local hour: row `20261208_14` (13:00) is
 followed by `20261208_16` (15:00), and the hour was still missing four hours
 later.
 
-Batch 3 fixtures (#10051) were captured on 2026-11-02 with the WorldMonitor
+Batch 3 fixtures (#10051) were captured on 2026-11-02 with the Penoptes
 User-Agent. `qatarenergy-items.json`, `erb-items-2026-11.json`,
 `anptl-items-2026-10-20.json` and `doe-ncr-items-2026-10-27.json` hold the text
 items extracted from every page of the provider PDFs. `erb-posts.json`,

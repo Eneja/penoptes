@@ -169,9 +169,9 @@ describe('ignoreErrors filters', () => {
 
   it('relocates Clerk SDK UMD load failure and timeout out of ignoreErrors so owned interactive clicks survive while passive loads stay dropped', () => {
     const cases = [
-      { msg: '[clerk] failed to load https://clerk.worldmonitor.app/npm/@clerk/ui@1/dist/ui.browser.js', type: 'Error' },
-      { msg: '[clerk] timed out loading https://clerk.worldmonitor.app/npm/@clerk/ui@1.42.4/dist/ui.browser.js', type: 'TimeoutError' },
-      { msg: '[clerk] timed out loading https://clerk.worldmonitor.app/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js', type: 'TimeoutError' },
+      { msg: '[clerk] failed to load https://clerk.penoptes.space/npm/@clerk/ui@1/dist/ui.browser.js', type: 'Error' },
+      { msg: '[clerk] timed out loading https://clerk.penoptes.space/npm/@clerk/ui@1.42.4/dist/ui.browser.js', type: 'TimeoutError' },
+      { msg: '[clerk] timed out loading https://clerk.penoptes.space/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js', type: 'TimeoutError' },
     ];
     for (const { msg, type } of cases) {
       assert.equal(
@@ -527,10 +527,10 @@ describe('dynamic-module-import failures (stale chunk after deploy)', () => {
   // because the old `!hasFirstParty`-only gate let first-party-framed ones
   // through).
   const assetUrlImportErrors = [
-    'Failed to fetch dynamically imported module: https://worldmonitor.app/assets/panels-abc.js',
-    'Failed to fetch dynamically imported module: https://www.worldmonitor.app/assets/index-DSkSc57y.js',
-    'error loading dynamically imported module: https://www.worldmonitor.app/assets/Map-eKJvyIxN.js',
-    'error loading dynamically imported module: https://www.worldmonitor.app/assets/hls-jw_vZdHi.js',
+    'Failed to fetch dynamically imported module: https://penoptes.space/assets/panels-abc.js',
+    'Failed to fetch dynamically imported module: https://app.penoptes.space/assets/index-DSkSc57y.js',
+    'error loading dynamically imported module: https://app.penoptes.space/assets/Map-eKJvyIxN.js',
+    'error loading dynamically imported module: https://app.penoptes.space/assets/hls-jw_vZdHi.js',
   ];
 
   for (const msg of assetUrlImportErrors) {
@@ -552,12 +552,12 @@ describe('dynamic-module-import failures (stale chunk after deploy)', () => {
       'TypeError',
       [firstPartyFrame()],
     );
-    assert.ok(beforeSend(event) !== null, 'off-origin asset URL must not be treated as WorldMonitor deploy skew');
+    assert.ok(beforeSend(event) !== null, 'off-origin asset URL must not be treated as Penoptes deploy skew');
   });
 
   it('lets through non-hashed /assets dynamic-import failures even on owned origins', () => {
     const event = makeEvent(
-      'Failed to fetch dynamically imported module: https://worldmonitor.app/assets/runtime.js',
+      'Failed to fetch dynamically imported module: https://penoptes.space/assets/runtime.js',
       'TypeError',
       [firstPartyFrame()],
     );
@@ -670,7 +670,7 @@ describe('Vite CSS preload failures (WORLDMONITOR-XT)', () => {
   // chunk that holds the preload helper, the deferred `import('./App')` whose
   // catch rethrows on purpose.
   const PROD_MSG = 'Unable to preload CSS for /assets/debugbear-rum-9hl8Iil4.css';
-  const helperFrame = () => firstPartyFrame('https://www.worldmonitor.app/assets/clerk-DyIi5-Wc.js', 'HTMLLinkElement.<anonymous>');
+  const helperFrame = () => firstPartyFrame('https://app.penoptes.space/assets/clerk-DyIi5-Wc.js', 'HTMLLinkElement.<anonymous>');
 
   it('suppresses the verbatim production event despite its first-party frame', () => {
     assert.equal(beforeSend(makeEvent(PROD_MSG, 'Error', [helperFrame()])), null);
@@ -678,9 +678,9 @@ describe('Vite CSS preload failures (WORLDMONITOR-XT)', () => {
 
   it('suppresses an absolute owned stylesheet URL', () => {
     for (const url of [
-      'https://www.worldmonitor.app/assets/happy-theme-DInLuQYM.css',
-      'https://tech.worldmonitor.app/assets/debugbear-rum-9hl8Iil4.css',
-      'https://www.worldmonitor.app/assets/happy-theme-DInLuQYM.css?dpl=dpl_muc6HNuA5L2PCWf1YwFTkJkSGu6X',
+      'https://app.penoptes.space/assets/happy-theme-DInLuQYM.css',
+      'https://tech.penoptes.space/assets/debugbear-rum-9hl8Iil4.css',
+      'https://app.penoptes.space/assets/happy-theme-DInLuQYM.css?dpl=dpl_muc6HNuA5L2PCWf1YwFTkJkSGu6X',
       '/assets/debugbear-rum-9hl8Iil4.css?dpl=dpl_muc6HNuA5L2PCWf1YwFTkJkSGu6X',
     ]) {
       assert.equal(beforeSend(makeEvent(`Unable to preload CSS for ${url}`, 'Error', [helperFrame()])), null, url);
@@ -716,9 +716,9 @@ describe('Safari module fetch failure with a first-party await site (WORLDMONITO
   // frames reach beforeSend as '?', not the null Sentry displays.
   const PRODUCTION_FRAMES = [
     native('promiseReactionJob'),
-    { filename: 'https://www.worldmonitor.app/assets/clerk-YhAdCMS6.js', lineno: 1, colno: 2176, function: '?' },
+    { filename: 'https://app.penoptes.space/assets/clerk-YhAdCMS6.js', lineno: 1, colno: 2176, function: '?' },
     native('asyncFunctionResume'),
-    { filename: 'https://www.worldmonitor.app/assets/MapContainer-BJGWKB_G.js', lineno: 2, colno: 9, function: '?' },
+    { filename: 'https://app.penoptes.space/assets/MapContainer-BJGWKB_G.js', lineno: 2, colno: 9, function: '?' },
     native('?'),
     native('asyncFunctionResume'),
     native('?'),
@@ -752,9 +752,9 @@ describe('Safari module fetch failure with a first-party await site (WORLDMONITO
       '@[native code]',
       'asyncFunctionResume@[native code]',
       '@[native code]',
-      '@https://www.worldmonitor.app/assets/MapContainer-BJGWKB_G.js:2:9',
+      '@https://app.penoptes.space/assets/MapContainer-BJGWKB_G.js:2:9',
       'asyncFunctionResume@[native code]',
-      '@https://www.worldmonitor.app/assets/clerk-CVT8SHsT.js:1:2176',
+      '@https://app.penoptes.space/assets/clerk-CVT8SHsT.js:1:2176',
       'promiseReactionJob@[native code]',
     ].join('\n');
     const reason = new TypeError('Importing a module script failed.');
@@ -779,7 +779,7 @@ describe('Safari module fetch failure with a first-party await site (WORLDMONITO
   // A same-named function in our own chunk is not WebKit's builtin.
   it('keeps the message when `requestFetch` is a bundle function, not native code', () => {
     const frames = [
-      firstPartyFrame('https://www.worldmonitor.app/assets/MapContainer-BJGWKB_G.js', 'requestFetch'),
+      firstPartyFrame('https://app.penoptes.space/assets/MapContainer-BJGWKB_G.js', 'requestFetch'),
       firstPartyFrame(),
     ];
     assert.ok(beforeSend(makeEvent('Importing a module script failed.', 'TypeError', frames)) !== null);
@@ -1377,15 +1377,15 @@ describe('existing beforeSend filters', () => {
     assert.equal(beforeSend(event), null, 'Allowlisted AJAX host should be suppressed regardless of stack shape');
   });
 
-  it('suppresses Clerk SDK "Failed to fetch (clerk.worldmonitor.app)" even with a clerk first-party frame', () => {
+  it('suppresses Clerk SDK "Failed to fetch (clerk.penoptes.space)" even with a clerk first-party frame', () => {
     // WORLDMONITOR-SA/SB: the bundled Clerk SDK fetches its Frontend API
-    // (clerk.worldmonitor.app, a CNAME to Clerk's auth infra) for token
+    // (clerk.penoptes.space, a CNAME to Clerk's auth infra) for token
     // refresh and retries transient failures itself. A leaked
-    // `Failed to fetch (clerk.worldmonitor.app)` is a Clerk-SDK-internal
+    // `Failed to fetch (clerk.penoptes.space)` is a Clerk-SDK-internal
     // network blip, not our code — same disposition as `/ClerkJS: Network
     // error/`. The clerk-*.js chunk reads as first-party (not in the vendor
     // list), so the host allowlist — not hasFirstParty — must decide.
-    const event = makeEvent('Failed to fetch (clerk.worldmonitor.app)', 'TypeError', [
+    const event = makeEvent('Failed to fetch (clerk.penoptes.space)', 'TypeError', [
       { filename: '/assets/clerk-DC7Q2aDh.js', lineno: 848, function: 'i' },
       { filename: 'chrome-extension://ebeglcfoffnnadgncmppkkohfcigngkj/js/injected/hook.js', lineno: 1, function: 'Object.apply' },
       { filename: '/assets/panels-CYSIkWVK.js', lineno: 45, function: 'window.fetch' },
@@ -1483,7 +1483,7 @@ describe('existing beforeSend filters', () => {
   it('does NOT suppress "Failed to fetch (<hostname>)" when no maplibre frame is present', () => {
     // Guards against broad message-only suppression hiding a real first-party fetch
     // regression that happens to wrap host into the message.
-    const event = makeEvent('Failed to fetch (api.worldmonitor.app)', 'TypeError', [
+    const event = makeEvent('Failed to fetch (api.penoptes.space)', 'TypeError', [
       { filename: '/assets/panels-wF5GXf0N.js', lineno: 100, function: 'MyApiCall' },
     ]);
     assert.ok(beforeSend(event) !== null, 'Non-maplibre Failed-to-fetch must reach Sentry');
@@ -1491,7 +1491,7 @@ describe('existing beforeSend filters', () => {
 
   it('does NOT suppress MapLibre AJAXError for a non-allowlisted host (mixed stack)', () => {
     // Mirrors WORLDMONITOR-NE/NF real-world stack: maplibre + first-party fetch wrapper.
-    const event = makeEvent('Failed to fetch (pmtiles.worldmonitor.app)', 'TypeError', [
+    const event = makeEvent('Failed to fetch (pmtiles.penoptes.space)', 'TypeError', [
       { filename: '/assets/maplibre-A8Ca0ysS.js', lineno: 4, function: 'ajaxFetch' },
       { filename: '/assets/panels-wF5GXf0N.js', lineno: 24, function: 'window.fetch' },
     ]);
@@ -1504,7 +1504,7 @@ describe('existing beforeSend filters', () => {
     // AJAX errors must bypass that generic filter so the host allowlist is what decides,
     // otherwise a self-hosted R2 basemap regression whose stack happens to be vendor-only
     // would be silently dropped.
-    const event = makeEvent('Failed to fetch (pmtiles.worldmonitor.app)', 'TypeError', [
+    const event = makeEvent('Failed to fetch (pmtiles.penoptes.space)', 'TypeError', [
       { filename: '/assets/maplibre-A8Ca0ysS.js', lineno: 4, function: 'ajaxFetch' },
     ]);
     assert.ok(beforeSend(event) !== null, 'All-maplibre first-party tile fetch failure must still reach Sentry');
@@ -1515,7 +1515,7 @@ describe('existing beforeSend filters', () => {
     // replacement can fail unrelated to our backend. The generic extension rule
     // (`!hasFirstParty && extension frame`) already drops this; the test locks
     // that property in for the `Failed to fetch (<host>)` message shape.
-    const event = makeEvent('Failed to fetch (abacus.worldmonitor.app)', 'TypeError', [
+    const event = makeEvent('Failed to fetch (abacus.penoptes.space)', 'TypeError', [
       { filename: 'chrome-extension://hoklmmgfnpapgjgcpechhaamimifchmp/frame_ant/frame_ant.js', lineno: 2, function: 'window.fetch' },
     ]);
     assert.equal(beforeSend(event), null, 'Extension-only fetch failure should be suppressed');
@@ -1524,9 +1524,9 @@ describe('existing beforeSend filters', () => {
   it('does NOT suppress "Failed to fetch (<host>)" when stack has both first-party and extension frames', () => {
     // Safety property: a first-party panels-*.js frame means our code initiated
     // the fetch — must surface even if an extension also wrapped it, so a real
-    // api.worldmonitor.app outage isn't silenced for users who happen to run
+    // api.penoptes.space outage isn't silenced for users who happen to run
     // fetch-wrapping extensions.
-    const event = makeEvent('Failed to fetch (api.worldmonitor.app)', 'TypeError', [
+    const event = makeEvent('Failed to fetch (api.penoptes.space)', 'TypeError', [
       { filename: '/assets/panels-wF5GXf0N.js', lineno: 24, function: 'window.fetch' },
       { filename: 'chrome-extension://hoklmmgfnpapgjgcpechhaamimifchmp/frame_ant/frame_ant.js', lineno: 2, function: 'window.fetch' },
     ]);
@@ -1556,11 +1556,11 @@ describe('existing beforeSend filters', () => {
   });
 
   it('does NOT suppress Firefox "NetworkError ... (<host>)" for a NON-allowlisted first-party host', () => {
-    // Safety mirror of the Chrome `Failed to fetch (api.worldmonitor.app)`
+    // Safety mirror of the Chrome `Failed to fetch (api.penoptes.space)`
     // guard: the Firefox host-suffixed shape must still surface for our own
     // API so a real outage isn't silenced just because Firefox phrases the
     // network error differently.
-    const event = makeEvent('NetworkError when attempting to fetch resource. (api.worldmonitor.app)', 'TypeError', [
+    const event = makeEvent('NetworkError when attempting to fetch resource. (api.penoptes.space)', 'TypeError', [
       { filename: '/assets/panels-wF5GXf0N.js', lineno: 100, function: 'MyApiCall' },
     ]);
     assert.ok(beforeSend(event) !== null, 'Non-allowlisted host Firefox NetworkError must reach Sentry');
@@ -2116,8 +2116,8 @@ describe('`/sw.js` evaluated as a page script (WORLDMONITOR-168)', () => {
 
   it('suppresses an error whose only frames are /sw.js', () => {
     const event = makeEvent(msg, 'TypeError', [
-      { filename: 'https://www.worldmonitor.app/sw.js', lineno: 1, function: null },
-      { filename: 'https://www.worldmonitor.app/sw.js', lineno: 1, function: 'self.define' },
+      { filename: 'https://app.penoptes.space/sw.js', lineno: 1, function: null },
+      { filename: 'https://app.penoptes.space/sw.js', lineno: 1, function: 'self.define' },
     ]);
     assert.equal(beforeSend(event), null);
   });
@@ -2129,7 +2129,7 @@ describe('`/sw.js` evaluated as a page script (WORLDMONITOR-168)', () => {
 
   it('does NOT suppress when a first-party frame shares the stack with /sw.js', () => {
     const event = makeEvent(msg, 'TypeError', [
-      { filename: 'https://www.worldmonitor.app/sw.js', lineno: 1, function: 'self.define' },
+      { filename: 'https://app.penoptes.space/sw.js', lineno: 1, function: 'self.define' },
       firstPartyFrame('/assets/main-Bx81kQ2a.js', 'registerServiceWorker'),
     ]);
     assert.ok(beforeSend(event) !== null, 'only an all-/sw.js stack is proof of page-context evaluation');
@@ -2137,22 +2137,22 @@ describe('`/sw.js` evaluated as a page script (WORLDMONITOR-168)', () => {
 
   it('does NOT suppress a same-named script under another path', () => {
     const event = makeEvent(msg, 'TypeError', [
-      { filename: 'https://www.worldmonitor.app/assets/sw.js', lineno: 1, function: 'self.define' },
+      { filename: 'https://app.penoptes.space/assets/sw.js', lineno: 1, function: 'self.define' },
     ]);
     assert.ok(beforeSend(event) !== null, 'only the root /sw.js is the registered worker');
   });
 });
 
-// ─── WORLDMONITOR-WH/WJ: `Failed to fetch (abacus.worldmonitor.app)` ──────────
+// ─── WORLDMONITOR-WH/WJ: `Failed to fetch (abacus.penoptes.space)` ──────────
 //
-// abacus.worldmonitor.app is our SELF-HOSTED Umami analytics collector
-// (src/services/analytics.ts → `https://abacus.worldmonitor.app/script.js`, which
+// abacus.penoptes.space is our SELF-HOSTED Umami analytics collector
+// (src/services/analytics.ts → `https://abacus.penoptes.space/script.js`, which
 // POSTs events to `/api/send`). A dropped analytics beacon is invisible to the
 // user and unactionable — the same disposition as the `data.debugbear.com` RUM
 // collector above. It reaches Sentry because the leaked rejection carries our
 // Vite `window.fetch` trampolines (widget-store / panel-storage), which make
 // hasFirstParty true and so defeat the extension-only gate.
-describe('`Failed to fetch (abacus.worldmonitor.app)` — Umami beacon (WORLDMONITOR-WH/WJ)', () => {
+describe('`Failed to fetch (abacus.penoptes.space)` — Umami beacon (WORLDMONITOR-WH/WJ)', () => {
   // Verbatim production stack from WORLDMONITOR-WH.
   const whStack = [
     { filename: '/script.js', lineno: 1, function: 'C' },
@@ -2164,19 +2164,19 @@ describe('`Failed to fetch (abacus.worldmonitor.app)` — Umami beacon (WORLDMON
   ];
 
   it('suppresses the exact WH stack (Umami beacon through an extension fetch wrapper)', () => {
-    assert.equal(beforeSend(makeEvent('Failed to fetch (abacus.worldmonitor.app)', 'TypeError', whStack)), null,
+    assert.equal(beforeSend(makeEvent('Failed to fetch (abacus.penoptes.space)', 'TypeError', whStack)), null,
       'a dropped Umami analytics beacon is unactionable');
   });
 
   it('suppresses the Firefox host-suffixed phrasing for the same host', () => {
-    const event = makeEvent('NetworkError when attempting to fetch resource. (abacus.worldmonitor.app)', 'TypeError', []);
+    const event = makeEvent('NetworkError when attempting to fetch resource. (abacus.penoptes.space)', 'TypeError', []);
     assert.equal(beforeSend(event), null, 'host allowlist decides regardless of engine phrasing');
   });
 
-  it('still surfaces `Failed to fetch (api.worldmonitor.app)` with the same stack shape', () => {
+  it('still surfaces `Failed to fetch (api.penoptes.space)` with the same stack shape', () => {
     // The allowlist is host-scoped, so adding the beacon host must not widen the
     // gate for our data-serving API — a real outage still has to reach Sentry.
-    const event = makeEvent('Failed to fetch (api.worldmonitor.app)', 'TypeError', whStack);
+    const event = makeEvent('Failed to fetch (api.penoptes.space)', 'TypeError', whStack);
     assert.ok(beforeSend(event) !== null, 'API-outage canary must never be masked by the beacon allowlist');
   });
 });
@@ -2265,13 +2265,13 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
   ];
 
   it('suppresses the annotated Umami beacon on the exact ZG stack', () => {
-    const event = makeEvent('Failed to fetch (abacus.worldmonitor.app)', 'TypeError', zgStack);
+    const event = makeEvent('Failed to fetch (abacus.penoptes.space)', 'TypeError', zgStack);
     assert.equal(beforeSend(event), null, 'a dropped analytics beacon is unactionable');
   });
 
-  it('SURFACES an annotated api.worldmonitor.app failure on the IDENTICAL stack', () => {
+  it('SURFACES an annotated api.penoptes.space failure on the IDENTICAL stack', () => {
     // The whole point. Same frames, opposite verdict — decided by the host.
-    const event = makeEvent('Failed to fetch (api.worldmonitor.app)', 'TypeError', zgStack);
+    const event = makeEvent('Failed to fetch (api.penoptes.space)', 'TypeError', zgStack);
     assert.ok(beforeSend(event) !== null, 'an origin outage must never be suppressed');
   });
 
@@ -2281,7 +2281,7 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
   });
 
   it('suppresses the annotated Clerk SDK fetch', () => {
-    const event = makeEvent('Failed to fetch (clerk.worldmonitor.app)', 'TypeError', zgStack);
+    const event = makeEvent('Failed to fetch (clerk.penoptes.space)', 'TypeError', zgStack);
     assert.equal(beforeSend(event), null);
   });
 
@@ -2315,16 +2315,16 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
     // is that the move changed exactly one verdict and no others.
     assert.equal(isIgnored('Load failed', 'TypeError'), false,
       'the suppression must live late enough to read the ownership tag');
-    assert.equal(isIgnored('Load failed (api.worldmonitor.app)', 'TypeError'), false);
+    assert.equal(isIgnored('Load failed (api.penoptes.space)', 'TypeError'), false);
 
     // Unowned: dropped exactly as before, both forms, with or without frames.
     assert.equal(beforeSend(makeEvent('Load failed', 'TypeError', [])), null);
-    assert.equal(beforeSend(makeEvent('Load failed (api.worldmonitor.app)', 'TypeError', [])), null);
+    assert.equal(beforeSend(makeEvent('Load failed (api.penoptes.space)', 'TypeError', [])), null);
     assert.equal(beforeSend(makeEvent('Load failed', 'TypeError', [firstPartyFrame()])), null,
       'a first-party frame must NOT rescue it — only an explicit report does');
 
     // Owned: the one verdict that changed.
-    const owned = makeEvent('Load failed (api.worldmonitor.app)', 'TypeError', []);
+    const owned = makeEvent('Load failed (api.penoptes.space)', 'TypeError', []);
     owned.tags = { ...CHECKOUT_REPORT_TAGS };
     assert.equal(beforeSend(owned), owned);
   });
@@ -2355,7 +2355,7 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
     // the event Sentry actually delivers, and the beacon stops being suppressed.
     const event = twoValueEvent(
       'Failed to fetch',
-      'Failed to fetch (abacus.worldmonitor.app)',
+      'Failed to fetch (abacus.penoptes.space)',
       zgStack,
     );
     assert.ok(
@@ -2368,7 +2368,7 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
   it('the single-value shape we actually emit IS suppressed', () => {
     // Contrast case. Same message, same stack, one value — the shape produced
     // when no `cause` is set. This is what production must look like.
-    const event = makeEvent('Failed to fetch (abacus.worldmonitor.app)', 'TypeError', zgStack);
+    const event = makeEvent('Failed to fetch (abacus.penoptes.space)', 'TypeError', zgStack);
     assert.equal(beforeSend(event), null, 'no cause -> annotated message at values[0] -> suppressed');
   });
 
@@ -2383,16 +2383,16 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
 
   it('suppresses the annotated period-less Gecko phrasing for an allowlisted host', () => {
     const event = makeEvent(
-      'NetworkError when attempting to fetch resource (abacus.worldmonitor.app)',
+      'NetworkError when attempting to fetch resource (abacus.penoptes.space)',
       'TypeError',
       zgStack,
     );
     assert.equal(beforeSend(event), null, 'period-less Gecko must route through the host allowlist');
   });
 
-  it('SURFACES the annotated period-less Gecko phrasing for api.worldmonitor.app', () => {
+  it('SURFACES the annotated period-less Gecko phrasing for api.penoptes.space', () => {
     const event = makeEvent(
-      'NetworkError when attempting to fetch resource (api.worldmonitor.app)',
+      'NetworkError when attempting to fetch resource (api.penoptes.space)',
       'TypeError',
       zgStack,
     );
@@ -2404,7 +2404,7 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
     // project has observed it in `exception.values[].value`. The host detector
     // must not be the one place that misses it.
     const event = makeEvent(
-      'TypeError: Failed to fetch (abacus.worldmonitor.app)',
+      'TypeError: Failed to fetch (abacus.penoptes.space)',
       'TypeError',
       zgStack,
     );
@@ -2437,7 +2437,7 @@ describe('bare "Failed to fetch" is decided by host, not stack shape (WORLDMONIT
       assert.ok(producer.test(phrase), `producer must annotate: ${phrase}`);
       // Anything the producer annotates must be routable by the consumer once
       // the host suffix is appended — otherwise it is annotated-but-unsuppressable.
-      const annotated = `${phrase} (abacus.worldmonitor.app)`;
+      const annotated = `${phrase} (abacus.penoptes.space)`;
       const verdict = beforeSend(makeEvent(annotated, 'TypeError', zgStack));
       const ignored = isIgnored(`TypeError: ${annotated}`);
       assert.ok(
@@ -2511,7 +2511,7 @@ describe('ignoreErrors — extDomain extension global (WORLDMONITOR-105)', () =>
 // Firefox's window.onerror wording when a script throws a bare primitive
 // (`throw undefined` / `throw null`). The production event (Firefox 153 /
 // Windows, 2026-08-19) has one frame — the DOCUMENT url
-// `https://www.worldmonitor.app/#moments` at line 0 — so there is no script
+// `https://app.penoptes.space/#moments` at line 0 — so there is no script
 // file to attribute it to at all.
 //
 // Our bundle never throws a bare primitive: `throw undefined` / `throw null`
@@ -2521,7 +2521,7 @@ describe('ignoreErrors — extDomain extension global (WORLDMONITOR-105)', () =>
 // beforeSend with stack-gating rather than ignoreErrors: the wording is
 // engine-generic enough that a first-party origin must still surface.
 describe('beforeSend — Firefox bare-primitive throw (WORLDMONITOR-106)', () => {
-  const docFrame = { filename: 'https://www.worldmonitor.app/#moments', lineno: 0 };
+  const docFrame = { filename: 'https://app.penoptes.space/#moments', lineno: 0 };
 
   it('suppresses "uncaught exception: undefined" with no first-party frame', () => {
     assert.equal(
@@ -2634,7 +2634,7 @@ describe('beforeSend — Firefox bare-primitive throw (WORLDMONITOR-106)', () =>
 //
 // Measured consequence (2026-08-27 triage of WORLDMONITOR-ZG, 32 events):
 //   21 x bare `Failed to fetch`         (pre-attribution builds)
-//    8 x `api.worldmonitor.app`         (a real ~90s origin blip, 2026-08-16)
+//    8 x `api.penoptes.space`         (a real ~90s origin blip, 2026-08-16)
 //    3 x `motramby.com`                 (injected adware beacon, 2026-08-27)
 // all in ONE issue, titled after whichever host arrived last. The eight
 // first-party origin failures — the exact population the whole attribution
@@ -2654,7 +2654,7 @@ describe('host-attributed fetch failures are fingerprinted by host (WORLDMONITOR
   it('isolates non-production fetch groups after host attribution', () => {
     for (const environment of ['preview', 'development']) {
       for (const [host, bucket] of [
-        ['api.worldmonitor.app', 'api.worldmonitor.app'],
+        ['api.penoptes.space', 'api.penoptes.space'],
         ['pub-8ace9f6a86d74cb2bd5eb1de5590dd9e.r2.dev', 'pub-8ace9f6a86d74cb2bd5eb1de5590dd9e.r2.dev'],
         ['foreign.example', 'third-party'],
       ]) {
@@ -2671,9 +2671,9 @@ describe('host-attributed fetch failures are fingerprinted by host (WORLDMONITOR
   });
 
   it('gives a first-party origin failure its own fingerprint', () => {
-    const event = beforeSend(makeEvent('Failed to fetch (api.worldmonitor.app)', 'TypeError', zgStack));
+    const event = beforeSend(makeEvent('Failed to fetch (api.penoptes.space)', 'TypeError', zgStack));
     assert.ok(event !== null, 'an origin outage must never be suppressed');
-    assert.deepEqual(event.fingerprint, ['fetch-failure', 'api.worldmonitor.app']);
+    assert.deepEqual(event.fingerprint, ['fetch-failure', 'api.penoptes.space']);
   });
 
   it('gives the self-hosted PMTiles bucket its own fingerprint', () => {
@@ -2710,13 +2710,13 @@ describe('host-attributed fetch failures are fingerprinted by host (WORLDMONITOR
   it('does not separate the first-party bucket from the third-party one by accident', () => {
     // Positive control for the ownership predicate: a host that merely CONTAINS
     // our domain is not ours.
-    const spoof = beforeSend(makeEvent('Failed to fetch (worldmonitor.app.evil.example)', 'TypeError', zgStack));
+    const spoof = beforeSend(makeEvent('Failed to fetch (penoptes.space.evil.example)', 'TypeError', zgStack));
     assert.ok(spoof !== null);
     assert.deepEqual(spoof.fingerprint, ['fetch-failure', 'third-party']);
   });
 
   it('leaves suppression verdicts unchanged', () => {
-    assert.equal(beforeSend(makeEvent('Failed to fetch (abacus.worldmonitor.app)', 'TypeError', zgStack)), null);
+    assert.equal(beforeSend(makeEvent('Failed to fetch (abacus.penoptes.space)', 'TypeError', zgStack)), null);
     assert.equal(beforeSend(makeEvent('Failed to fetch (data.debugbear.com)', 'TypeError', zgStack)), null);
   });
 
@@ -2862,14 +2862,14 @@ describe('ignoreErrors — UC Browser bridge global (WORLDMONITOR-10W)', () => {
 
 // ─── WORLDMONITOR-10B: SpiderMonkey malformed-numeric-literal parse error ──
 //
-// Firefox iOS 154.1 / iOS 18.7, sole frame `https://www.worldmonitor.app/:1` —
+// Firefox iOS 154.1 / iOS 18.7, sole frame `https://app.penoptes.space/:1` —
 // how Gecko/WebKit attribute a main-world injected content script. A runtime
 // parse error cannot come from our own bundle (compiled and parsed at build
 // time), so this joins the `hasAnyStack && !hasFirstParty` SyntaxError family
 // alongside Unexpected token/keyword and Invalid or unexpected token.
 describe('malformed numeric literal SyntaxError (WORLDMONITOR-10B)', () => {
   const MSG = 'No identifiers allowed directly after numeric literal';
-  const documentFrame = { filename: 'https://www.worldmonitor.app/', lineno: 1, function: null };
+  const documentFrame = { filename: 'https://app.penoptes.space/', lineno: 1, function: null };
 
   it('suppresses the parse error attributed to the page document URL', () => {
     const event = makeEvent(MSG, 'SyntaxError', [documentFrame]);
@@ -2968,7 +2968,7 @@ describe('document-URL-only explicit Error (WORLDMONITOR-134)', () => {
     { filename: '/dashboard', lineno: 194, colno: 41, function: 'Vi' },
     { filename: '[native code]', function: 'Promise' },
     { filename: '/dashboard', lineno: 196, colno: 97, function: 'Yi' },
-    { filename: 'https://www.worldmonitor.app/dashboard', lineno: 462, colno: 1094, function: 'cv' },
+    { filename: 'https://app.penoptes.space/dashboard', lineno: 462, colno: 1094, function: 'cv' },
   ];
 
   it('suppresses an Error whose only source frames are the page document', () => {
@@ -2988,7 +2988,7 @@ describe('document-URL-only explicit Error (WORLDMONITOR-134)', () => {
     // globalHandlersIntegration pushes exactly one `{filename: location.href,
     // function: '?'}` frame onto a stackless onerror event, which our own
     // bundle can raise (Firefox `uncaught exception: [object Object]`).
-    const synthesized = { filename: 'https://www.worldmonitor.app/dashboard', lineno: 0, colno: 0, function: '?' };
+    const synthesized = { filename: 'https://app.penoptes.space/dashboard', lineno: 0, colno: 0, function: '?' };
     assert.ok(beforeSend(makeEvent(MSG, 'Error', [synthesized]), IOS_NAVIGATOR) !== null);
   });
 
@@ -3027,8 +3027,8 @@ describe('document-URL-only explicit Error (WORLDMONITOR-134)', () => {
 describe('document-URL-only CSP EvalError (WORLDMONITOR-161)', () => {
   const MSG = 'call to eval() blocked by CSP';
   const documentFrames = [
-    { filename: 'https://www.worldmonitor.app/dashboard', lineno: 47, colno: 309244, function: 'init' },
-    { filename: 'https://www.worldmonitor.app/dashboard', lineno: 42, colno: 17, function: 'interval<' },
+    { filename: 'https://app.penoptes.space/dashboard', lineno: 47, colno: 309244, function: 'init' },
+    { filename: 'https://app.penoptes.space/dashboard', lineno: 42, colno: 17, function: 'interval<' },
   ];
 
   it('suppresses an EvalError whose only source frames are the page document', () => {
@@ -3046,7 +3046,7 @@ describe('document-URL-only CSP EvalError (WORLDMONITOR-161)', () => {
   });
 
   it('keeps an EvalError whose single document frame is the SDK onerror synthesis', () => {
-    const synthesized = { filename: 'https://www.worldmonitor.app/dashboard', lineno: 0, colno: 0, function: '?' };
+    const synthesized = { filename: 'https://app.penoptes.space/dashboard', lineno: 0, colno: 0, function: '?' };
     assert.ok(beforeSend(makeEvent(MSG, 'EvalError', [synthesized])) !== null);
   });
 
@@ -3131,14 +3131,14 @@ describe('beforeSend — ReferenceError with only <anonymous> frames (WORLDMONIT
 
   it('keeps a ReferenceError from an inline page script (document URL frame)', () => {
     assert.ok(beforeSend(makeEvent('Clerk is not defined', 'ReferenceError',
-      [{ filename: 'https://www.worldmonitor.app/', lineno: 12, function: '?' }])));
+      [{ filename: 'https://app.penoptes.space/', lineno: 12, function: '?' }])));
   });
 
   // The TypeError gate above also accepts blob: and filename-less frames; this
   // gate must not, so copying that wider condition here goes red.
   it('keeps a ReferenceError with a blob: frame beside an <anonymous> one', () => {
     assert.ok(beforeSend(makeEvent('Clerk is not defined', 'ReferenceError',
-      [anon(), { filename: 'blob:https://www.worldmonitor.app/3f2a', lineno: 1, function: '?' }])));
+      [anon(), { filename: 'blob:https://app.penoptes.space/3f2a', lineno: 1, function: '?' }])));
   });
 
   it('keeps a ReferenceError with a filename-less frame beside an <anonymous> one', () => {
@@ -3159,7 +3159,7 @@ describe('fetch failures while the page unloads (WORLDMONITOR-1AY)', () => {
   // Production shape: a first-party claimed capture from
   // CountryDeepDivePanel, frames inside fetch-failure-attribution, fired in
   // the same millisecond the update toast reloaded the page.
-  function claimedLoadFailure(value = 'Load failed (api.worldmonitor.app)', type = 'TypeError') {
+  function claimedLoadFailure(value = 'Load failed (api.penoptes.space)', type = 'TypeError') {
     return {
       ...makeEvent(value, type, [
         firstPartyFrame('../../src/services/fetch-failure-attribution.ts', 'annotateFetchFailure'),
@@ -3175,7 +3175,7 @@ describe('fetch failures while the page unloads (WORLDMONITOR-1AY)', () => {
 
   it('drops the Chromium and Firefox spellings while the page unloads', () => {
     for (const value of [
-      'Failed to fetch (api.worldmonitor.app)',
+      'Failed to fetch (api.penoptes.space)',
       'Failed to fetch',
       'NetworkError when attempting to fetch resource.',
     ]) {
@@ -3195,7 +3195,7 @@ describe('fetch failures while the page unloads (WORLDMONITOR-1AY)', () => {
   });
 
   it('keeps a non-TypeError carrying fetch-failure wording while unloading', () => {
-    assert.ok(beforeSend(claimedLoadFailure('Load failed (api.worldmonitor.app)', 'Error'), DESKTOP_NAVIGATOR, 'production', true));
+    assert.ok(beforeSend(claimedLoadFailure('Load failed (api.penoptes.space)', 'Error'), DESKTOP_NAVIGATOR, 'production', true));
   });
 });
 
@@ -3207,7 +3207,7 @@ describe('fetch failures while the page unloads (WORLDMONITOR-1AY)', () => {
 // prefix, which the vendor-internal TypeError rule did not recognise.
 describe('beforeSend — vendor worker TypeError forwarded with an `Uncaught` prefix (WORLDMONITOR-19D)', () => {
   const MSG = 'Uncaught TypeError: t.slice(...).replaceAll is not a function';
-  const workerFrame = { filename: 'https://www.worldmonitor.app/assets/maplibre-gl-worker-Ab12Cd.js', lineno: 5, colno: 100, function: '?' };
+  const workerFrame = { filename: 'https://app.penoptes.space/assets/maplibre-gl-worker-Ab12Cd.js', lineno: 5, colno: 100, function: '?' };
 
   it('drops it when the only frame is the maplibre worker chunk', () => {
     assert.equal(beforeSend(makeEvent(MSG, 'Error', [workerFrame])), null);

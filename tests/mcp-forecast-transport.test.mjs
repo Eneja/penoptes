@@ -24,7 +24,7 @@ const full = { generatedAt: generation, predictions: Array.from({ length: 20 }, 
   scenario: 'Original executive view', signals: [{ value: 'Original signal' }],
   caseFile: { baseCase: `${i}:` + 'Original original evidence. '.repeat(450), supportingEvidence: [{ summary: 'Original observation', weight: 0.8 }] },
 })) };
-const paid = { inboundHostClass: 'apex', downstreamOrigin: 'https://worldmonitor.app', downstreamOriginTag: 'test', panelScope: 'forecasts' };
+const paid = { inboundHostClass: 'apex', downstreamOrigin: 'https://penoptes.space', downstreamOriginTag: 'test', panelScope: 'forecasts' };
 
 describe('published probability history transport', () => {
   const at = new Date(generation).toISOString();
@@ -333,7 +333,7 @@ describe('published forecast reliability under the accuracy audit (#8990)', () =
     assert.equal(listed(AUDIT), forecastScorecardDescription(AUDIT));
     assert.equal(listed(null), forecastScorecardDescription(null));
     assert.ok(listed(AUDIT).startsWith('Forecast resolution scorecard, under audit since 2026-10-07 (issue 8990): its scores are unverified.'));
-    assert.ok(listed(null).startsWith('Forecast resolution scorecard: the accuracy record of WorldMonitor forecasts; underAudit marks scores still under audit.'));
+    assert.ok(listed(null).startsWith('Forecast resolution scorecard: the accuracy record of Penoptes forecasts; underAudit marks scores still under audit.'));
     for (const override of [null, AUDIT]) assert.ok(Buffer.byteLength(listed(override)) <= TOOL_DESCRIPTION_MAX_BYTES, 'inside the tools/list description budget');
     const scorecardTool = TOOL_REGISTRY.find(tool => tool.name === 'get_forecast_scorecard');
     assert.equal(scorecardTool.description, forecastScorecardDescription(FORECAST_ACCURACY_AUDIT_OVERRIDE));

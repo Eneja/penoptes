@@ -1,9 +1,9 @@
 /**
- * Canonical product, settings, and plan-upgrade grounding for WM Analyst.
+ * Canonical product, settings, and plan-upgrade grounding for Penoptes Analyst.
  *
  * Plan names, prices, quotas, and pricing URLs come strictly from
  * `api/_product-catalog.generated.js` (generated from
- * `convex/config/productCatalog.ts` via `npm run product:facts`) so WM Analyst
+ * `convex/config/productCatalog.ts` via `npm run product:facts`) so Penoptes Analyst
  * never invents pricing or drifts from checkout reality.
  *
  * Security boundary (#3724):
@@ -63,7 +63,7 @@ export interface PublicProductFactsShape {
   heroProofStats?: { feeds: number; providers: number };
 }
 
-// A World Monitor plan named as the subject of a price question. The trailing
+// A Penoptes plan named as the subject of a price question. The trailing
 // lookahead ends the name at the clause, so "pro bono" and "pro-Russian" are
 // not the Pro plan and bare "enterprise" is never a plan.
 const WM_PLAN = String.raw`(?:world\s*monitor(?:'s)?\s+)?(?:pro(?:\s+(?:monthly|annual|business(?:\s+(?:monthly|annual))?))?|api\s+(?:starter|business)(?:\s+(?:monthly|annual))?|enterprise\s+plan)(?:\s+(?:plan|tier|subscription))?`;
@@ -72,14 +72,14 @@ const WM_PLAN = String.raw`(?:world\s*monitor(?:'s)?\s+)?(?:pro(?:\s+(?:monthly|
 const CLAUSE_END = String.raw`(?=\s*(?:[?.!,;:)]|$)|\s+(?:and|or)\s+(?:the\s+)?(?:world\s*monitor\s+)?(?:pro|api|enterprise|annual|monthly|yearly|business|how|what|which|where|when|why|does|do|is|are|can|could)\b|\s+(?:cost|costs|per|vs\.?|versus|compared|include|includes|available|option|instead|cheaper|than|worth|features?|seats?|limits?|quotas?|a\s+(?:month|year))\b)`;
 
 // "How much is a subscription?" and "How do I subscribe?" name no product, so
-// they are World Monitor billing unless the previous turn set up another one.
+// they are Penoptes billing unless the previous turn set up another one.
 const BARE_SUBSCRIPTION_PRICE = String.raw`^(?:how\s+(?:do|can)\s+(?:i|we)\s+subscribe|(?:how\s+much\s+(?:is|does|do|would|will)|what\s+(?:does|would|will)|what(?:'s|\s+is)\s+the\s+(?:price|cost)\s+(?:of|for))\s+(?:a\s+|the\s+)?subscription(?:\s+(?:cost|per\s+(?:month|year)|a\s+(?:month|year)|monthly|annually|yearly))*)\s*[?!.]*$`;
 const BARE_SUBSCRIPTION_PRICE_RE = new RegExp(BARE_SUBSCRIPTION_PRICE, 'i');
 const STANDALONE_PRICING = String.raw`^(?:(?:(?:(?:can|could)\s+you\s+)?(?:show|give|send|tell)\s+me|what\s+are|where\s+is|open)\s+)?(?:the\s+|your\s+)?pricing\s+(?:tiers?|plans?|page)\s*[?!.]*$`;
 const STANDALONE_PRICING_RE = new RegExp(STANDALONE_PRICING, 'i');
 const WM_SUBSCRIPTION_CONTEXT_RE = /world\s*monitor(?:'s)?(?:\s+\w+){0,3}\s+(?:subscri|pric)|(?:subscri|pric)\w*\s+(?:(?:to|for|of|on)\s+|(?:to|in\s+order\s+to)\s+(?:use|access|get)\s+)world\s*monitor/i;
 
-// Billing help needs a World Monitor plan, account, or first-person purchase
+// Billing help needs a Penoptes plan, account, or first-person purchase
 // signal, so geopolitics and macro queries ("China's five-year economic plan",
 // "peace plan", "OPEC pricing", "Moody's downgrade of France") stay analysis.
 const BILLING_TOPIC_RE = new RegExp(
@@ -114,7 +114,7 @@ const BILLING_TOPIC_RE = new RegExp(
     String.raw`how\s+many\s+(?:dashboard\s+)?(?:ai|analyst|mcp|api)\s+(?:calls?|requests?|queries|questions)\s+(?:do|can|will|would)\s+(?:i|we)\s+(?:get|have|make)\b`,
     String.raw`(?:my|daily)\s+(?:ai|analyst|mcp|api)\s+(?:call\s+)?(?:quota|limit|allowance)\b`,
     String.raw`(?:get|buy|need|request|obtain)\s+(?:an?\s+)?api\s+access\b(?!\s+(?:to|for|from|on)\s+(?!(?:my\s+|our\s+|the\s+)?(?:world\s*monitor|(?:account|team|company|organi[sz]ation|app|project|startup|business)(?!\s+(?:on|at|with|from)\s+(?!(?:the\s+)?world\s*monitor)))\b))`,
-    // A refund is World Monitor's unless it names another payee or purchase:
+    // A refund is Penoptes's unless it names another payee or purchase:
     // "a refund from Boeing" and "a refund for my cancelled flight" stay analysis.
     String.raw`(?:can|could|how\s+(?:can|do))\s+(?:i|we)\s+(?:get|request|ask\s+for|claim)\s+(?:a\s+)?refund\b(?!\s+(?:from|for|on|of|with)\s+(?!(?:my|our)\s+(?:world\s*monitor\s+)?(?:plan|subscription|payment|purchase|pro|account|renewal)\b|(?:the\s+)?world\s*monitor\b))`,
     String.raw`(?:your|world\s*monitor(?:'s)?)\s+refund\s+policy\b|refund\s+policy(?:\s+(?:for|of|on)\s+world\s*monitor)?\s*[?!.]*$|refund\s+my\s+(?:plan|subscription|payment)\b`,
@@ -187,7 +187,7 @@ const PANELS_TOPIC_RE =
 
 // The analyst's own sourcing (#12018): "what data sources do you use", "where
 // does your data come from", "how fresh is your data". The sources must be
-// World Monitor's ("you", "your", "this data"), so "what are the main sources
+// Penoptes's ("you", "your", "this data"), so "what are the main sources
 // of instability in Sudan?" and "what do sources say about the strike?" stay
 // analysis.
 const WM_SUBJECT = String.raw`(?:you|world\s*monitor|wm\s+analyst|this\s+(?:dashboard|app|tool|site|analyst|platform))`;
@@ -349,13 +349,13 @@ export const ANALYST_SOURCE_TIERS: readonly {
     refresh: 'within about an hour',
     maxStaleMin: 64,
     healthKeys: ['newsInsights', 'newsDigestWarmRelayHeartbeat', 'gdeltIntel', 'riskScores', 'marketQuotes', 'commodityQuotes'],
-    datasets: "news headlines and articles from the monitored feeds, the GDELT global news-event index, World Monitor's own Country Instability Index scores, and market and commodity quotes (Yahoo Finance, Finnhub)",
+    datasets: "news headlines and articles from the monitored feeds, the GDELT global news-event index, Penoptes's own Country Instability Index scores, and market and commodity quotes (Yahoo Finance, Finnhub)",
   },
   {
     refresh: 'within three hours',
     maxStaleMin: 150,
     healthKeys: ['predictionMarkets', 'forecasts', 'marketImplications', 'macroSignals'],
-    datasets: "prediction-market odds (Polymarket, Kalshi), and World Monitor's own forecasts, market signals and macro signals",
+    datasets: "prediction-market odds (Polymarket, Kalshi), and Penoptes's own forecasts, market signals and macro signals",
   },
   {
     refresh: 'daily',
@@ -383,9 +383,9 @@ export const ANALYST_SOURCE_TIERS: readonly {
 function buildSourcesHelp(facts: PublicProductFactsShape): string {
   const stats = facts.heroProofStats;
   return [
-    'WORLD MONITOR DATA SOURCES & FRESHNESS (published product facts):',
-    ...(stats ? [`- World Monitor reads ${stats.feeds} news and OSINT feed hosts from ${stats.providers} attributed providers, plus the structured datasets below.`] : []),
-    '- What WM Analyst reads for an answer, and how often each refreshes:',
+    'PENOPTES DATA SOURCES & FRESHNESS (published product facts):',
+    ...(stats ? [`- Penoptes reads ${stats.feeds} news and OSINT feed hosts from ${stats.providers} attributed providers, plus the structured datasets below.`] : []),
+    '- What Penoptes Analyst reads for an answer, and how often each refreshes:',
     ...ANALYST_SOURCE_TIERS.map((tier) => `  - Refreshed ${tier.refresh}: ${tier.datasets}.`),
     '- Each answer uses the data as read at the moment of the question. Cited articles carry their own publication dates, and slower statistics carry the period they cover.',
     `- The full source list is published at ${new URL('/docs/data-sources', facts.product.pricingUrl).href}, and news sources can be reviewed and switched on or off in Settings -> Sources.`,
@@ -412,7 +412,7 @@ function channelList(channels: readonly (typeof ALL_ALERT_CHANNELS)[number][]): 
 // src/services/notifications-settings.ts), so "set up an alert for Taiwan"
 // gets the country scope rather than "Taiwan cannot be tracked" (#12019).
 const ALERT_GUIDE_LINES: readonly string[] = [
-  'Alerts are set up in Settings -> Notifications (WM Analyst cannot create or change an alert rule itself):',
+  'Alerts are set up in Settings -> Notifications (Penoptes Analyst cannot create or change an alert rule itself):',
   `- Country scope: pick up to ${PAID_ALERT_MAX_COUNTRIES} countries (Pro), and local events there (severe weather, airport disruption, sirens, conflict) reach you in real time. With no country picked, Pro real-time alerts still cover global critical events such as a market crash, a shipping shock or a national airspace shutdown.`,
   '- Opt-in alert types: watchlist story alerts (high-importance stories about companies on your market watchlist), chokepoint disruption alerts (chosen shipping chokepoints, or all of them), satellite imaging windows at your watched sites, intelligence findings, and Strategic Water Levels for reservoirs you follow. Confirmed imagery-change alerts at watched sites are held while change detection is under review: say they are not sent yet.',
   `- Chokepoints an alert can follow: ${CHOKEPOINT_REGISTRY.map((chokepoint) => chokepoint.displayName).join(', ')}.`,
@@ -437,7 +437,7 @@ export function buildProductHelpContext(
     });
 
     return [
-      'WORLD MONITOR PLANS & UPGRADE GUIDE (canonical product catalog):',
+      'PENOPTES PLANS & UPGRADE GUIDE (canonical product catalog):',
       ...planLines,
       'Plan comparisons (computed from the catalog prices above):',
       ...planComparisonLines(facts.plans),
@@ -448,10 +448,10 @@ export function buildProductHelpContext(
       'In-app upgrade & billing paths:',
       '- Open Settings -> Account to view your active plan, upgrade in place (Pro Monthly -> Pro Annual, Pro -> Pro Business, or switch to API Starter), or open the Billing Portal to manage payment methods, invoices, and subscription changes.',
       '- API Business and Enterprise upgrades: compare plans or contact sales via the pricing page above.',
-      '- WM Analyst can open Settings -> Account via a handoff button when you click it, and never modifies billing or subscriptions automatically.',
+      '- Penoptes Analyst can open Settings -> Account via a handoff button when you click it, and never modifies billing or subscriptions automatically.',
       'API access: the REST API, official SDKs, and an API key come with API Starter, API Business, and Enterprise. Pro and Pro Business connect AI clients over MCP only, with no REST API key.',
       'Seats: every self-serve plan except API Business is one named user, and shared logins are not allowed. Enterprise seats are set by the signed agreement. API Business includes five Pro licenses (the owner plus four invited teammates), managed on monthly API Business under Avatar -> Plan & billing -> Business Seats; API Business Annual seat changes go through support. More seats, SSO, or central administration need an Enterprise agreement via the pricing page.',
-      `Refunds: Dodo Payments is the merchant of record and handles payments and refunds. Fees are non-refundable except when World Monitor discontinues or materially and permanently degrades a feature that was part of the paid plan at purchase (World Monitor gives at least 30 days' notice, and you can choose a refund of the unused prepaid period), when you object to a material change to the Terms and cancel before it takes effect (World Monitor gives at least 30 days' notice; pro-rata refund of the remaining prepaid term), or where consumer-protection law requires it. Beta, preview, and experimental features are excluded and can change or be withdrawn without refund. Cancelling in the Billing Portal stops renewal, and access continues to the paid-through date. A signed Enterprise agreement controls over these rules for that customer. Terms: ${new URL(TERMS_PATH, facts.product.pricingUrl).href}`,
+      `Refunds: Dodo Payments is the merchant of record and handles payments and refunds. Fees are non-refundable except when Penoptes discontinues or materially and permanently degrades a feature that was part of the paid plan at purchase (Penoptes gives at least 30 days' notice, and you can choose a refund of the unused prepaid period), when you object to a material change to the Terms and cancel before it takes effect (Penoptes gives at least 30 days' notice; pro-rata refund of the remaining prepaid term), or where consumer-protection law requires it. Beta, preview, and experimental features are excluded and can change or be withdrawn without refund. Cancelling in the Billing Portal stops renewal, and access continues to the paid-through date. A signed Enterprise agreement controls over these rules for that customer. Terms: ${new URL(TERMS_PATH, facts.product.pricingUrl).href}`,
     ].join('\n');
   }
 
@@ -459,17 +459,17 @@ export function buildProductHelpContext(
 
   if (topic === 'panels') {
     return [
-      'WORLD MONITOR PANEL MANAGEMENT GUIDE:',
+      'PENOPTES PANEL MANAGEMENT GUIDE:',
       '- Enabled dashboard panels can be opened directly when you ask (with an inline Undo button).',
-      '- Disabled catalog panels are never enabled silently: WM Analyst offers a 1-click "Enable & open" confirmation button so you stay in control of your layout.',
+      '- Disabled catalog panels are never enabled silently: Penoptes Analyst offers a 1-click "Enable & open" confirmation button so you stay in control of your layout.',
       '- To browse, enable, disable, or reorder all panels, open Settings -> Panels.',
     ].join('\n');
   }
 
   return [
-    'WORLD MONITOR SETTINGS GUIDE:',
+    'PENOPTES SETTINGS GUIDE:',
     '- Available Settings sections: Account (plan & billing), Panels, Sources, Notifications (alerts & digests), Display (theme & appearance), Map, AI, Video, API Keys, AI Agents (MCP clients), Sync, and About.',
-    '- WM Analyst can offer a 1-click button below your reply that opens Settings to the relevant section; it never opens Settings on its own. Persistent preference changes are made inside Settings.',
+    '- Penoptes Analyst can offer a 1-click button below your reply that opens Settings to the relevant section; it never opens Settings on its own. Persistent preference changes are made inside Settings.',
     ...ALERT_GUIDE_LINES,
   ].join('\n');
 }

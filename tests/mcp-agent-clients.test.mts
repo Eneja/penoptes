@@ -15,7 +15,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 
 describe('MCP agent client catalog', () => {
   it('points every client at the apex MCP endpoint', () => {
-    assert.equal(MCP_SERVER_URL, 'https://worldmonitor.app/mcp');
+    assert.equal(MCP_SERVER_URL, 'https://penoptes.space/mcp');
     for (const client of MCP_AGENT_CLIENTS) {
       const { action } = client;
       if (action.kind === 'command') assert.ok(action.command.includes(MCP_SERVER_URL), client.id);
@@ -26,7 +26,7 @@ describe('MCP agent client catalog', () => {
     const url = new URL(CLAUDE_CONNECTOR_URL);
     assert.equal(url.origin + url.pathname, 'https://claude.ai/customize/connectors');
     assert.equal(url.searchParams.get('modal'), 'add-custom-connector');
-    assert.equal(url.searchParams.get('connectorName'), 'World Monitor');
+    assert.equal(url.searchParams.get('connectorName'), 'Penoptes');
     assert.equal(url.searchParams.get('connectorUrl'), MCP_SERVER_URL);
   });
 

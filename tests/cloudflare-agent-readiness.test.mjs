@@ -25,7 +25,7 @@ function fakeCloudflare(state, { drift = false } = {}) {
   return { writes, fetchImpl: async (url, options) => {
     const path = new URL(url).pathname;
     const response = (result) => Response.json({ success: true, result });
-    if (path === '/client/v4/zones') return response([{ id: 'zone', name: 'worldmonitor.app' }]);
+    if (path === '/client/v4/zones') return response([{ id: 'zone', name: 'penoptes.space' }]);
     if (options.method === 'GET') {
       if (path.includes('firewall_custom')) {
         if (drift && ++firewallReads === 2) state.firewall.rules[1].expression = 'changed-by-owner';

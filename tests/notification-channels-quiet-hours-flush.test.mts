@@ -45,9 +45,9 @@ async function installDeps() {
 async function save(body: Record<string, unknown>): Promise<string[]> {
   const { mod, flushes } = await installDeps();
   const pending: Array<Promise<unknown>> = [];
-  const res = await mod.default(new Request('https://worldmonitor.app/api/notification-channels', {
+  const res = await mod.default(new Request('https://penoptes.space/api/notification-channels', {
     method: 'POST',
-    headers: { Origin: 'https://worldmonitor.app', Authorization: 'Bearer clerk-token', 'Content-Type': 'application/json' },
+    headers: { Origin: 'https://penoptes.space', Authorization: 'Bearer clerk-token', 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'set-quiet-hours', variant: 'full', ...body }),
   }), { waitUntil: (p: Promise<unknown>) => { pending.push(p); } });
   assert.equal(res.status, 200);

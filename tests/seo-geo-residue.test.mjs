@@ -36,9 +36,9 @@ function readJson(relativePath) {
 describe('GEO residue #7463', () => {
   it('variant robots.txt authorises the www sitemap for cross-host submission', () => {
     const body = read('public/robots.variant.txt');
-    assert.match(body, /^Sitemap: https:\/\/www\.worldmonitor\.app\/sitemap\.xml$/m);
-    assert.match(body, /^Sitemap: https:\/\/www\.worldmonitor\.app\/blog\/sitemap-index\.xml$/m);
-    assert.match(body, /^Sitemap: https:\/\/www\.worldmonitor\.app\/docs\/sitemap\.xml$/m);
+    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/sitemap\.xml$/m);
+    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/blog\/sitemap-index\.xml$/m);
+    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/docs\/sitemap\.xml$/m);
   });
 
   it('does not reverse CCBot Disallow:/ and does not invent msvalidate.01', () => {
@@ -96,7 +96,7 @@ describe('GEO residue #7463', () => {
     const skill = snapshot.forecastScorecard?.scorecard?.skill;
     const section = generated.split(/^## Forecast accuracy$/m)[1]?.split(/^## /m)[0] ?? '';
     assert.match(generated, /^## Forecast accuracy$/m);
-    assert.match(section, /https:\/\/www\.worldmonitor\.app\/accuracy\//);
+    assert.match(section, /https:\/\/app\.penoptes\.space\/accuracy\//);
     // While the capture holds the #8990 audit, the section carries the withdrawal notice in place of every score.
     const audit = accuracyStateAudit(classifyAccuracyState(snapshot.forecastScorecard));
     if (audit) {
@@ -124,7 +124,7 @@ describe('GEO residue #7463', () => {
   });
 
   // "Usable" was previously read as "not redacted", and the URL this pinned —
-  // https://api.worldmonitor.app/resilience/v1/get-runtime-manifest — 404s: the
+  // https://api.penoptes.space/resilience/v1/get-runtime-manifest — 404s: the
   // route is /api/resilience/v1/..., and the link had been published without the
   // /api prefix (#7660, confirmed against production 2026-09-04). It now asserts
   // the served path as well as the surviving host, so a link that resolves to
@@ -132,7 +132,7 @@ describe('GEO residue #7463', () => {
   it('keeps the public runtime-manifest link usable in llms-full', () => {
     const generated = buildLlmsFullText({ rootDir: repoRoot });
     const manifestPath = '/api/resilience/v1/get-runtime-manifest';
-    const manifestUrl = `https://www.worldmonitor.app${manifestPath}`;
+    const manifestUrl = `https://app.penoptes.space${manifestPath}`;
     const escaped = manifestUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     assert.match(
       generated,
@@ -153,7 +153,7 @@ describe('GEO residue #7463', () => {
     // The redaction rule itself: internal/preview `api.*` hosts collapse to
     // [REDACTED], the public API origin survives. Asserted directly rather
     // than through whichever document happens to cite it.
-    const publicApiOrigin = ['https://api', 'worldmonitor.app'].join('.');
+    const publicApiOrigin = ['https://api', 'penoptes.space'].join('.');
     const mixed = redactInternalApiOrigins([
       `see https://api.preview.example${manifestPath}`,
       `and ${publicApiOrigin}${manifestPath}`,
@@ -483,7 +483,7 @@ describe('GEO residue #7616 (U1 agent surfaces)', () => {
     const phrase = resilienceCoveragePhrase({ ranked, universe });
     const outDir = mkdtempSync(join(tmpdir(), 'wm-coverage-'));
     try {
-      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://www.worldmonitor.app' });
+      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space' });
       for (const page of ['countries/index.html', 'country-instability-index/index.html']) {
         const html = readFileSync(join(outDir, page), 'utf8');
         assert.ok(html.includes(phrase), `${page} must state "${phrase}"`);
@@ -573,9 +573,9 @@ describe('GEO residue #7616 (U3 sitemap index)', () => {
     assert.deepEqual(
       [...index.locations].sort(),
       [
-        'https://www.worldmonitor.app/blog/sitemap-index.xml',
-        'https://www.worldmonitor.app/docs/sitemap.xml',
-        'https://www.worldmonitor.app/sitemap-main.xml',
+        'https://app.penoptes.space/blog/sitemap-index.xml',
+        'https://app.penoptes.space/docs/sitemap.xml',
+        'https://app.penoptes.space/sitemap-main.xml',
       ],
       'the root index must expose the local, blog, and docs sitemaps and nothing else',
     );
@@ -585,7 +585,7 @@ describe('GEO residue #7616 (U3 sitemap index)', () => {
     const urlset = parseSitemapDocument(read('public/sitemap-main.xml'));
     assert.equal(urlset.type, 'urlset');
     assert.ok(
-      urlset.locations.includes('https://www.worldmonitor.app/dashboard'),
+      urlset.locations.includes('https://app.penoptes.space/dashboard'),
       'sitemap-main.xml must list the dashboard route',
     );
     assert.ok(
@@ -596,7 +596,7 @@ describe('GEO residue #7616 (U3 sitemap index)', () => {
 
   it('measures the local member lastmod and never fabricates foreign lastmod', () => {
     const source = read('public/sitemap.xml');
-    const local = source.match(/<sitemap>\s*<loc>https:\/\/www\.worldmonitor\.app\/sitemap-main\.xml<\/loc>\s*(<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>)?\s*<\/sitemap>/);
+    const local = source.match(/<sitemap>\s*<loc>https:\/\/app\.penoptes\.space\/sitemap-main\.xml<\/loc>\s*(<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>)?\s*<\/sitemap>/);
     assert.ok(local?.[2], 'the local index member must carry a measured lastmod date');
     assert.doesNotMatch(
       source,
@@ -673,7 +673,7 @@ describe('GEO residue #7746 (compare discoverability)', () => {
   });
 
   it('derives one query-led discovery entry per compare route, matching the sitemap set exactly', () => {
-    const entries = comparisonDiscoveryEntries('https://www.worldmonitor.app');
+    const entries = comparisonDiscoveryEntries('https://app.penoptes.space');
     assert.deepEqual(entries.map((entry) => entry.url).sort(), sitemapCompareUrls());
     const descriptions = new Set();
     for (const entry of entries) {
@@ -697,7 +697,7 @@ describe('GEO residue #7746 (compare discoverability)', () => {
     assert.ok(once.includes(`\n${COMPARISONS_HEADING}\n`), 'first run inserts the section');
     assert.ok(once.indexOf(COMPARISONS_HEADING) < once.indexOf('## Live Instances'), 'inserted ahead of Live Instances');
     assert.equal(withComparisonsSection(once), once, 'the inserted document is a fixed point');
-    const edited = once.replace('- [Compare World Monitor]', '- [Stale]');
+    const edited = once.replace('- [Compare Penoptes]', '- [Stale]');
     assert.notEqual(edited, once);
     assert.equal(withComparisonsSection(edited), once, 'a hand-edited section is replaced in place');
     assert.throws(() => withComparisonsSection('# X\n\n## Documentation\n\n- a\n'), /Live Instances/);
@@ -705,10 +705,10 @@ describe('GEO residue #7746 (compare discoverability)', () => {
   });
 
   it('links the Liveuamap FAQ answer to the comparison page on the homepage and its agent mirror', () => {
-    const label = 'worldmonitor.app/compare/liveuamap-alternatives';
+    const label = 'penoptes.space/compare/liveuamap-alternatives';
     const href = '/compare/liveuamap-alternatives/';
     const dashboardHref = '/compare/best-geopolitical-risk-dashboards/';
-    const dashboardLabel = `worldmonitor.app${dashboardHref.slice(0, -1)}`;
+    const dashboardLabel = `penoptes.space${dashboardHref.slice(0, -1)}`;
     const en = readJson('pro-test/src/locales/en.json');
     assert.equal(en.welcome.faq.q5, 'How is this different from a conflict map like Liveuamap?');
     // The destination rides inside the answer string, like the terms link in
@@ -729,20 +729,20 @@ describe('GEO residue #7746 (compare discoverability)', () => {
     assert.equal(mapping[1], label);
     assert.equal(mapping[2], href);
     assert.ok(
-      comparisonDiscoveryEntries('https://www.worldmonitor.app').some((entry) => entry.url === `https://www.worldmonitor.app${href}`),
+      comparisonDiscoveryEntries('https://app.penoptes.space').some((entry) => entry.url === `https://app.penoptes.space${href}`),
       'the FAQ route must be a registered comparison page',
     );
     assert.ok(en.welcome.faq.a5.includes(dashboardLabel));
     assert.ok(faqSource.includes(`label: '${dashboardLabel}', href: '${dashboardHref}'`));
-    assert.ok(comparisonDiscoveryEntries('https://www.worldmonitor.app').some((entry) => entry.url === `https://www.worldmonitor.app${dashboardHref}`));
+    assert.ok(comparisonDiscoveryEntries('https://app.penoptes.space').some((entry) => entry.url === `https://app.penoptes.space${dashboardHref}`));
     assert.match(
       read('public/home.md'),
-      /\]\(https:\/\/www\.worldmonitor\.app\/compare\/\)/,
+      /\]\(https:\/\/app\.penoptes\.space\/compare\/\)/,
       'home.md must link the comparison hub',
     );
     assert.match(
       read('public/ai-search.md'),
-      /^- Competitor comparisons[^\n]*https:\/\/www\.worldmonitor\.app\/compare\/$/m,
+      /^- Competitor comparisons[^\n]*https:\/\/app\.penoptes\.space\/compare\/$/m,
       'ai-search.md Relevant Pages must list the comparison hub',
     );
     assert.match(
@@ -856,12 +856,12 @@ describe('llms.txt current figures (#11509)', () => {
     const { capturedAt } = JSON.parse(read(resolveLatestLivePulseSnapshotPath(repoRoot)));
     const block = body.slice(figures, questions);
     assert.match(block, new RegExp(`\\nAs of ${capturedAt} \\(weekly snapshot\\)\\.\\n`));
-    assert.match(block, /\nCite as World Monitor \(https:\/\/www\.worldmonitor\.app\) with the page and its date\. The \[chokepoint dataset\]\([^)]+\) is CC BY 4\.0; other pages fall under the \[Terms\]\([^)]+\)\. UCDP and IMF PortWatch figures remain their owners'\.\n/);
+    assert.match(block, /\nCite as Penoptes \(https:\/\/app\.penoptes\.space\) with the page and its date\. The \[chokepoint dataset\]\([^)]+\) is CC BY 4\.0; other pages fall under the \[Terms\]\([^)]+\)\. UCDP and IMF PortWatch figures remain their owners'\.\n/);
     for (const fact of statableFacts(readAnswerFacts(loadAnswerInputs(repoRoot)))) {
       assert.ok(block.includes(`${currentFigureLine(fact)}\n`), `${fact.id} line`);
     }
-    assert.match(body, /^- \[How many wars are there right now\?\]\(https:\/\/www\.worldmonitor\.app\/crises\/how-many-wars\/\)/m);
-    assert.match(body, /^- \[Where can I see live military flights\?\]\(https:\/\/www\.worldmonitor\.app\/tools\/live-military-flights\/\): /m);
+    assert.match(body, /^- \[How many wars are there right now\?\]\(https:\/\/app\.penoptes\.space\/crises\/how-many-wars\/\)/m);
+    assert.match(body, /^- \[Where can I see live military flights\?\]\(https:\/\/app\.penoptes\.space\/tools\/live-military-flights\/\): /m);
   });
 
   it('states the military air count with its UTC time on the figure line and the question link', () => {
@@ -870,7 +870,7 @@ describe('llms.txt current figures (#11509)', () => {
       militaryAir: { coverage: 'global', total: 52, capturedAt: '2026-12-07T04:43:00.000Z', byType: {}, theaters: [] },
     } });
     const text = withCurrentFigures(llmsTxt(), { facts: [fact], capturedAt: '2026-12-07' });
-    assert.ok(text.includes('\n- [Military aircraft tracked](https://www.worldmonitor.app/tools/live-military-flights/): 52 worldwide at 04:43 UTC (adsb.lol (ODbL, [adsb.lol](https://adsb.lol/)) and Wingbits; 2026-12-07)\n'), 'the ODbL credit keeps its link, as a Markdown link');
+    assert.ok(text.includes('\n- [Military aircraft tracked](https://app.penoptes.space/tools/live-military-flights/): 52 worldwide at 04:43 UTC (adsb.lol (ODbL, [adsb.lol](https://adsb.lol/)) and Wingbits; 2026-12-07)\n'), 'the ODbL credit keeps its link, as a Markdown link');
     assert.match(text, /^- \[Where can I see live military flights\?\]\([^)]+\): [^\n]* Now: 52 worldwide at 04:43 UTC \(2026-12-07\)\.$/m);
   });
 

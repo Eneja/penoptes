@@ -15,7 +15,7 @@ import { UMAMI_SCRIPT_TAG } from '../scripts/build-research-reports.mjs';
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = (path: string) => readFileSync(join(repoRoot, path), 'utf8');
 
-const TRACKER_RE = /<script[^>]+abacus\.worldmonitor\.app\/script\.js[^>]*>/;
+const TRACKER_RE = /<script[^>]+abacus\.penoptes\.space\/script\.js[^>]*>/;
 
 const corpusShell = `<!doctype html>
 <html>
@@ -68,7 +68,7 @@ describe('static pages with a hardcoded Umami tag', () => {
 
     it(`${name} has no Umami tag once stripped and keeps everything else`, () => {
       const stripped = stripUmamiScriptTags(html);
-      assert.doesNotMatch(stripped, /abacus\.worldmonitor\.app\/script\.js/);
+      assert.doesNotMatch(stripped, /abacus\.penoptes\.space\/script\.js/);
       const removedLines = html.split('\n').filter((line) => !stripped.split('\n').includes(line));
       assert.equal(removedLines.length, 1, `${name}: exactly the tag line is removed`);
       assert.match(removedLines[0], TRACKER_RE);

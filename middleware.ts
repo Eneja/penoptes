@@ -376,7 +376,7 @@ function route(request: Request) {
 
   if (
     path === '/' &&
-    (host === 'www.worldmonitor.app' || host === 'worldmonitor.app') &&
+    (host === 'app.penoptes.space' || host === 'penoptes.space') &&
     (request.method === 'GET' || request.method === 'HEAD') &&
     url.searchParams.get('mode') !== 'agent' &&
     (AGENT_UA.test(ua) || userFetcherWantsMarkdown || wantsHomepageMarkdown)
@@ -420,7 +420,7 @@ function route(request: Request) {
     // every map state shares one cached page, and the app reads the query from
     // the address bar. A header carries it for the one answer that needs it, the
     // redirect to the static page.
-    if (path === '/dashboard' && (host === 'www.worldmonitor.app' || process.env.VERCEL_ENV === 'preview')) {
+    if (path === '/dashboard' && (host === 'app.penoptes.space' || process.env.VERCEL_ENV === 'preview')) {
       const headers = new Headers(request.headers);
       headers.set(DASHBOARD_SEARCH_HEADER, url.search);
       return rewrite(new URL('/api/dashboard-shell', url), { request: { headers } });
@@ -681,7 +681,7 @@ function liveChokepointHubPage(url: URL): Promise<Response> {
     const asOf = rows.map((row) => row.asOf).sort().reverse()[0]!;
     let next = replaceLiveSection(html, CHOKEPOINT_HUB_LIVE_SLUG, renderChokepointHubLiveSection(rows, { live: true }));
     if (next === null) return null;
-    const sourceMatch = next.match(/<p class="source" data-snapshot-source="([^"]*) ([^" ]*)">Sources: World Monitor weekly pulse snapshot/);
+    const sourceMatch = next.match(/<p class="source" data-snapshot-source="([^"]*) ([^" ]*)">Sources: Penoptes weekly pulse snapshot/);
     if (!sourceMatch) return null;
     next = replaceLiveSection(next, CHOKEPOINT_HUB_SOURCE_SLUG, renderChokepointHubSourceLine({
       live: true,

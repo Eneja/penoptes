@@ -9,7 +9,7 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { USER_AGENT, escapeTerminalControls } from './core.mjs';
 
-export const CLIENT_NAME = 'World Monitor CLI';
+export const CLIENT_NAME = 'Penoptes CLI';
 // The server's authorization nonce lives 600 s; give up before it does.
 export const LOGIN_TIMEOUT_MS = 5 * 60 * 1000;
 // Refresh this long before the access token expires.
@@ -203,7 +203,7 @@ function waitForCallback(server, { state, timeoutMs, signal }) {
       // Resolve once the page is flushed: the caller closes every connection
       // next, which would otherwise cut the browser off mid-response.
       res.writeHead(ok ? 200 : 400, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', connection: 'close' }).end(
-        `<!doctype html><meta charset="utf-8"><title>World Monitor CLI</title><p>${ok ? 'Signed in. You can close this tab and return to the terminal.' : 'Sign-in did not complete. Return to the terminal for details.'}</p>`,
+        `<!doctype html><meta charset="utf-8"><title>Penoptes CLI</title><p>${ok ? 'Signed in. You can close this tab and return to the terminal.' : 'Sign-in did not complete. Return to the terminal for details.'}</p>`,
         () => finish(resolve, params),
       );
     });
@@ -263,7 +263,7 @@ export async function login({
     }).toString();
 
     const pending = waitForCallback(server, { state, timeoutMs, signal });
-    stderr(`Open this link to sign in to World Monitor:\n\n  ${authorize.toString()}\n\n`);
+    stderr(`Open this link to sign in to Penoptes:\n\n  ${authorize.toString()}\n\n`);
     if (open) {
       const opened = open(authorize.toString());
       if (opened && opened.ok) stderr('Your browser should open it now. Waiting for you to approve…\n');

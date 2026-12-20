@@ -1,12 +1,12 @@
 'use strict';
 
 const ALLOWED_WAR_ROOM_ORIGINS = new Set([
-  'https://www.worldmonitor.app',
-  'https://worldmonitor.app',
-  'https://finance.worldmonitor.app',
-  'https://tech.worldmonitor.app',
-  'https://happy.worldmonitor.app',
-  'https://commodity.worldmonitor.app',
+  'https://app.penoptes.space',
+  'https://penoptes.space',
+  'https://finance.penoptes.space',
+  'https://tech.penoptes.space',
+  'https://happy.penoptes.space',
+  'https://commodity.penoptes.space',
 ]);
 const INVESTIGATION_ID_RE = /^[a-z0-9][a-z0-9_-]{1,95}$/i;
 
@@ -21,8 +21,8 @@ function escapeHtml(text) {
 function resolveSafeWarRoomUrl(rawUrl, investigationId) {
   const id = typeof investigationId === 'string' ? investigationId.trim() : '';
   const fallback = INVESTIGATION_ID_RE.test(id)
-    ? `https://www.worldmonitor.app/?investigation=${encodeURIComponent(id)}`
-    : 'https://www.worldmonitor.app/dashboard';
+    ? `https://app.penoptes.space/?investigation=${encodeURIComponent(id)}`
+    : 'https://app.penoptes.space/dashboard';
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) return fallback;
   try {
     const parsed = new URL(rawUrl);

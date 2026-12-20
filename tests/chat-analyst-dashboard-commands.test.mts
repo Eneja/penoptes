@@ -101,7 +101,7 @@ function expectEach(
   assert.deepEqual(mismatches(cases), []);
 }
 
-describe('WM Analyst dashboard commands — every displayed panel name', () => {
+describe('Penoptes Analyst dashboard commands — every displayed panel name', () => {
   it('covers the whole catalog', () => {
     assert.ok(PANEL_NAMES.length >= 200, `expected the full multi-variant catalog, got ${PANEL_NAMES.length} names`);
   });
@@ -188,7 +188,7 @@ describe('WM Analyst dashboard commands — every displayed panel name', () => {
   }
 });
 
-describe('WM Analyst panel vocabulary', () => {
+describe('Penoptes Analyst panel vocabulary', () => {
   it('names every catalog panel and maps each phrase to one panel', () => {
     assert.deepEqual(
       ANALYST_PANEL_INTENTS.map((intent) => intent.panelId).sort(),
@@ -208,7 +208,7 @@ describe('WM Analyst panel vocabulary', () => {
   });
 });
 
-describe('WM Analyst dashboard commands — every map layer label', () => {
+describe('Penoptes Analyst dashboard commands — every map layer label', () => {
   it('covers the whole registry, including English UI labels', () => {
     assert.ok(LAYER_LABELS.length > Object.keys(LAYER_REGISTRY).length);
   });
@@ -258,7 +258,7 @@ describe('WM Analyst dashboard commands — every map layer label', () => {
   }
 });
 
-describe('WM Analyst dashboard commands — country focus inside a map command', () => {
+describe('Penoptes Analyst dashboard commands — country focus inside a map command', () => {
   const FOCUS: Template[] = [
     ['Zoom the map to <country>', (n) => `Zoom the map to ${n}`],
     ['Focus the map on <country>', (n) => `Focus the map on ${n}`],
@@ -325,7 +325,7 @@ describe('WM Analyst dashboard commands — country focus inside a map command',
   });
 });
 
-describe('WM Analyst dashboard commands — precedence and adversarial phrasing', () => {
+describe('Penoptes Analyst dashboard commands — precedence and adversarial phrasing', () => {
   it('opens the most specific name, never a shorter name it starts with', () => {
     assert.deepEqual(mismatches([
       ['Open Market Implications', ['open_panel:market-implications']],
@@ -562,7 +562,7 @@ describe('WM Analyst dashboard commands — precedence and adversarial phrasing'
 // A request for analysis after a command is for the reply, whatever it asks.
 // "Open Markets and explain how to read it" asks how to read the panel, not
 // how to open it, so the panel still opens.
-describe('WM Analyst dashboard commands — a request for analysis after the command', () => {
+describe('Penoptes Analyst dashboard commands — a request for analysis after the command', () => {
   const TAILS = [
     ' and explain how to read it.',
     ', then tell me how to interpret it',
@@ -812,7 +812,7 @@ describe('WM Analyst dashboard commands — a request for analysis after the com
 // gates can make them act on a part that is not a command. Each part below
 // names its own panel, section, layer, country, investigation or chart, so an action
 // that no command part asks for is visible.
-describe('WM Analyst dashboard commands — only a command part produces an action', () => {
+describe('Penoptes Analyst dashboard commands — only a command part produces an action', () => {
   function targets(query: string): string[] {
     return buildActionEvents(query).flatMap((action) => {
       switch (action.type) {
@@ -905,7 +905,7 @@ describe('WM Analyst dashboard commands — only a command part produces an acti
   });
 });
 
-describe('WM Analyst dashboard commands — chip labels and the reply prompt', () => {
+describe('Penoptes Analyst dashboard commands — chip labels and the reply prompt', () => {
   function baseCtx(): AnalystContext {
     return {
       timestamp: 'Tue, 01 Dec 2026 04:00:00 GMT',

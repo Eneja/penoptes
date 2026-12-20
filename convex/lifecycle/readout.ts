@@ -53,7 +53,7 @@ export const READOUT_PAYMENT_EVENTS_MAX_PAGES = 20;
  */
 export const WIND_DOWN_FINAL_READOUT_GRACE_MS = 37 * DAY_MS;
 
-export const ADMIN_EMAIL = "elie@worldmonitor.app";
+export const ADMIN_EMAIL = "elie@penoptes.space";
 
 export interface LifecycleSignupWindow {
   /** What the treatment arm got when it signed up in this window. */

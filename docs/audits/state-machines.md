@@ -41,10 +41,10 @@ Coverage and remaining verification limits are recorded at the end.
 | P2 | Widget request ownership | Closed request A settles after reopened request B starts; A clears B's deadline. | Hung generation and stale completion during retries; repeated send can lose cancellation. | Fixed locally; regression passes |
 | P3 | ML readiness ownership | Re-register a caller while initialization is pending; replacing the resolver leaves the first promise permanently pending. | Awaiting that earlier result can hang; current app callers use distinct labels, so production frequency is unproven. | Fixed locally; regression passes |
 
-Issues: [#10236](https://github.com/koala73/worldmonitor/issues/10236) (watches),
-[#10237](https://github.com/koala73/worldmonitor/issues/10237) (billing listeners),
-[#10239](https://github.com/koala73/worldmonitor/issues/10239) (widget requests), and
-[#10238](https://github.com/koala73/worldmonitor/issues/10238) (ML readiness).
+Issues: [#10236](https://github.com/Eneja/penoptes/issues/10236) (watches),
+[#10237](https://github.com/Eneja/penoptes/issues/10237) (billing listeners),
+[#10239](https://github.com/Eneja/penoptes/issues/10239) (widget requests), and
+[#10238](https://github.com/Eneja/penoptes/issues/10238) (ML readiness).
 
 ## Account and paid-access machines
 
@@ -673,8 +673,8 @@ The lifecycle fix adds a generation captured by initialization and callbacks, a 
 notification retires it during attachment. It adds no retry delay, dependency, or public API.
 Billing now commits the snapshot then isolates each notification on both update and query-error.
 
-Issue groups: [watch ownership #10236](https://github.com/koala73/worldmonitor/issues/10236),
-[billing listener isolation #10237](https://github.com/koala73/worldmonitor/issues/10237).
+Issue groups: [watch ownership #10236](https://github.com/Eneja/penoptes/issues/10236),
+[billing listener isolation #10237](https://github.com/Eneja/penoptes/issues/10237).
 Review follow-up: destroying a pending entitlement initializer left verification `pending`
 although its generation could never complete. The new test failed before the repair
 (**1 failure / 13 passes** in the expanded watch suite). The first follow-up published `unavailable` from transport teardown.

@@ -1,5 +1,5 @@
 // Google Connected Console verifies domain ownership by fetching
-// https://worldmonitor.app/.well-known/google-connected-apps and looking for
+// https://penoptes.space/.well-known/google-connected-apps and looking for
 // the console-issued token inside `verification_tokens`. Google requires the
 // file to answer HTTP 200 directly, with no redirect.
 // Docs: https://developers.google.com/connected-apps/gpc/perform-the-steps

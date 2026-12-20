@@ -44,7 +44,7 @@ const HOST_TAIL = '\\.*(?::\\d+)?';
 // Longest first so `/.well-known/mcp.json` is not read as `/.well-known/mcp`.
 const PATHS = [...MCP_PRODUCT_PATHS].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|');
 const ALIASES = MCP_PRODUCTION_ALIAS_LABELS.map(caseless).join('|');
-const APEX = caseless('worldmonitor.app');
+const APEX = caseless('penoptes.space');
 const SCHEME = '[hH][tT][tT][pP][sS]?://';
 // The policy matches the path exactly, so a longer path such as
 // `/.well-known/mcp/docs-server-card.json` or `/mcp-server.md` is a different
@@ -66,7 +66,7 @@ const WRONG_MCP_URLS = [
   },
   {
     label: 'a host spelling that is not the canonical one (case, port or trailing dot)',
-    re: new RegExp(`[hH][tT][tT][pP][sS]://(?!worldmonitor\\.app/)${APEX}${HOST_TAIL}/mcp${PATH_END}`, 'g'),
+    re: new RegExp(`[hH][tT][tT][pP][sS]://(?!penoptes\\.space/)${APEX}${HOST_TAIL}/mcp${PATH_END}`, 'g'),
   },
 ];
 
@@ -98,7 +98,7 @@ describe('wrong-MCP-URL matcher', () => {
   it('flags every alias host on every MCP product path', () => {
     for (const label of MCP_PRODUCTION_ALIAS_LABELS) {
       for (const path of MCP_PRODUCT_PATHS) {
-        const url = `https://${label}.worldmonitor.app${path}`;
+        const url = `https://${label}.penoptes.space${path}`;
         assert.deepEqual(findWrongMcpUrls(`Add ${url} as a connector.`).map((h) => h.url), [url]);
       }
     }
@@ -106,11 +106,11 @@ describe('wrong-MCP-URL matcher', () => {
 
   it('flags alias hosts in any case, with a port or a trailing dot, as the server normalizes them', () => {
     for (const url of [
-      'https://WWW.worldmonitor.app/mcp',
+      'https://WWW.penoptes.space/mcp',
       'https://www.WorldMonitor.App/mcp',
-      'https://www.worldmonitor.app:443/mcp',
-      'https://api.worldmonitor.app./mcp',
-      'HTTPS://Energy.worldmonitor.app:8443/api/mcp',
+      'https://app.penoptes.space:443/mcp',
+      'https://api.penoptes.space./mcp',
+      'HTTPS://Energy.penoptes.space:8443/api/mcp',
     ]) {
       assert.deepEqual(findWrongMcpUrls(`Connect to ${url}.`).map((h) => h.url), [url], url);
     }
@@ -119,31 +119,31 @@ describe('wrong-MCP-URL matcher', () => {
   it('flags a non-canonical spelling of the apex endpoint itself', () => {
     for (const url of [
       'https://WorldMonitor.app/mcp',
-      'https://worldmonitor.app:443/mcp',
-      'https://worldmonitor.app./mcp',
-      'https://worldmonitor.app:443/api/mcp',
-      'HTTPS://worldmonitor.app:8443/mcp',
-      'Https://worldmonitor.app./mcp',
+      'https://penoptes.space:443/mcp',
+      'https://penoptes.space./mcp',
+      'https://penoptes.space:443/api/mcp',
+      'HTTPS://penoptes.space:8443/mcp',
+      'Https://penoptes.space./mcp',
     ]) {
       assert.ok(findWrongMcpUrls(`"url": "${url}"`).length > 0, url);
     }
   });
 
   it('flags the internal /api/mcp path and plain http', () => {
-    assert.equal(findWrongMcpUrls('"url": "https://worldmonitor.app/api/mcp"').length, 1);
-    assert.equal(findWrongMcpUrls('connect to http://worldmonitor.app/mcp.').length, 1);
-    assert.equal(findWrongMcpUrls('url = "https://www.worldmonitor.app/mcp?x=1"').length, 1);
+    assert.equal(findWrongMcpUrls('"url": "https://penoptes.space/api/mcp"').length, 1);
+    assert.equal(findWrongMcpUrls('connect to http://penoptes.space/mcp.').length, 1);
+    assert.equal(findWrongMcpUrls('url = "https://app.penoptes.space/mcp?x=1"').length, 1);
   });
 
   it('leaves the canonical endpoint and longer paths alone', () => {
     for (const text of [
       `"url": "${MCP_CANONICAL_ENDPOINT}"`,
       `Connect to ${MCP_CANONICAL_ENDPOINT}.`,
-      'https://www.worldmonitor.app/mcp-server.md',
-      'https://www.worldmonitor.app/.well-known/mcp/docs-server-card.json',
-      'https://www.worldmonitor.app/docs/mcp',
-      'https://worldmonitor.app/mcp/oauth',
-      'https://worldmonitor.app/.well-known/mcp.json',
+      'https://app.penoptes.space/mcp-server.md',
+      'https://app.penoptes.space/.well-known/mcp/docs-server-card.json',
+      'https://app.penoptes.space/docs/mcp',
+      'https://penoptes.space/mcp/oauth',
+      'https://penoptes.space/.well-known/mcp.json',
     ]) {
       assert.deepEqual(findWrongMcpUrls(text), [], text);
     }
@@ -161,7 +161,7 @@ describe('published MCP URLs are the canonical endpoint (#9722)', () => {
         continue; // deleted in the working tree, or a submodule path
       }
       // Case-insensitive, like the matcher: `WorldMonitor.App/mcp` is the same host.
-      if (!/worldmonitor\.app/i.test(text)) continue;
+      if (!/penoptes\.space/i.test(text)) continue;
       text.split('\n').forEach((line, index) => {
         for (const hit of findWrongMcpUrls(line)) {
           offenders.push(`  ${file}:${index + 1}  ${hit.url}  (${hit.label})`);

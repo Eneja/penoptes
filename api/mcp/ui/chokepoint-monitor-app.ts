@@ -44,7 +44,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title">Chokepoint Monitor</div>
-    <div class="badge">WorldMonitor Maritime</div>
+    <div class="badge">Penoptes Maritime</div>
   </div>
   <div class="empty" id="empty">Waiting for chokepoint data…</div>
   <div id="card" style="display:none">

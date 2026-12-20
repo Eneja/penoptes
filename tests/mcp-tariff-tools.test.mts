@@ -16,7 +16,7 @@ import { M49_TO_WTO_CODE, PRODUCT_GROUPS, witsCountry } from '../server/worldmon
 import { tariffTrendSeedKey } from '../scripts/seed-supply-chain-trade.mjs';
 
 const originalFetch = globalThis.fetch;
-const BASE = 'https://api.worldmonitor.app';
+const BASE = 'https://api.penoptes.space';
 
 function tool(name: string) {
   const t = TOOL_REGISTRY.find((entry) => entry.name === name);

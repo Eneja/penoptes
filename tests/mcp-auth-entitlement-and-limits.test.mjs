@@ -37,7 +37,7 @@ import { hashKeySync } from '../server/_shared/usage-identity.ts';
 const originalEnv = { ...process.env };
 const ORIGINAL_SLIDING_WINDOW = Ratelimit.slidingWindow;
 
-const RESOURCE_META_URL = 'https://worldmonitor.app/.well-known/oauth-protected-resource';
+const RESOURCE_META_URL = 'https://penoptes.space/.well-known/oauth-protected-resource';
 const CORS = { 'Access-Control-Allow-Origin': '*' };
 
 const USER_KEY = `wm_${'ab12'.repeat(10)}`;
@@ -780,7 +780,7 @@ describe('api/mcp/auth.ts — the minute burst is the plan\'s, not a constant', 
 const EDGE_PROOF = 'edge-proof-secret-value';
 
 function anonReq(headers = {}) {
-  return new Request('https://worldmonitor.app/mcp', { method: 'POST', headers });
+  return new Request('https://penoptes.space/mcp', { method: 'POST', headers });
 }
 
 describe('api/mcp/auth.ts — applyAnonDiscoveryLimit (#5379 Gap 10)', () => {

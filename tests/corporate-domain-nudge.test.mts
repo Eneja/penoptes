@@ -32,8 +32,8 @@ describe('shared/free-email-domains', () => {
     assert.equal(extractCorporateEmailDomain('user@acme.test'), null);
     assert.equal(extractCorporateEmailDomain('user@dev.localhost'), null);
     assert.equal(extractCorporateEmailDomain('user@corp.invalid'), null);
-    assert.equal(extractCorporateEmailDomain('user@worldmonitor.app'), null);
-    assert.equal(extractCorporateEmailDomain('user@finance.worldmonitor.app'), null);
+    assert.equal(extractCorporateEmailDomain('user@penoptes.space'), null);
+    assert.equal(extractCorporateEmailDomain('user@finance.penoptes.space'), null);
     assert.equal(extractCorporateEmailDomain('user@localhost'), null);
     assert.equal(extractCorporateEmailDomain('user@.acme.com'), null);
     assert.equal(extractCorporateEmailDomain('user@acme..com'), null);
@@ -56,7 +56,7 @@ describe('getCorporateUpgradeNudge', () => {
       getCorporateUpgradeNudge({ planKey: 'pro_annual', status: 'active' }, 'analyst@acme.com'),
       { domain: 'acme.com' },
     );
-    assert.equal(corporateUpgradeHeading('acme.com'), 'Using World Monitor at acme.com?');
+    assert.equal(corporateUpgradeHeading('acme.com'), 'Using Penoptes at acme.com?');
   });
 
   it('returns null for free domains, non-personal plans, and non-active statuses', () => {

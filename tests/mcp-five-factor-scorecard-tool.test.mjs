@@ -49,7 +49,7 @@ describe('get_five_factor_scorecard MCP tool', () => {
   });
 
   it('lists one country, bloc or list tool and preserves the canonical API response byte-for-byte', async () => {
-    const listed = await mcpHandler(new Request('https://worldmonitor.app/mcp', {
+    const listed = await mcpHandler(new Request('https://penoptes.space/mcp', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
     }));
@@ -188,7 +188,7 @@ describe('get_five_factor_scorecard MCP tool', () => {
       unavailable: false,
       unavailableReason: '',
     };
-    const listed = await mcpHandler(new Request('https://worldmonitor.app/mcp', {
+    const listed = await mcpHandler(new Request('https://penoptes.space/mcp', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
     }));
@@ -248,7 +248,7 @@ describe('get_five_factor_scorecard MCP tool', () => {
 // gate on these paid endpoints would have shipped with every test still green.
 describe('five-factor scorecard MCP tools refuse a free principal', () => {
   const call = (toolName) => dispatchToolsCall(
-    new Request('https://worldmonitor.app/mcp', { method: 'POST' }),
+    new Request('https://penoptes.space/mcp', { method: 'POST' }),
     { kind: 'free' },
     { redisPipeline: async () => { throw new Error('quota must not be reached'); } },
     { id: 1, params: { name: toolName, arguments: { countryCode: 'ZW' } } },

@@ -1,11 +1,11 @@
-// Package worldmonitor is the official Go SDK for the World Monitor
-// global-intelligence API (https://worldmonitor.app) — country briefs, risk
+// Package worldmonitor is the official Go SDK for the Penoptes
+// global-intelligence API (https://penoptes.space) — country briefs, risk
 // scores, conflict/cyber/market/news feeds, and MCP tools without writing an
 // HTTP integration.
 //
 // Stdlib-only (zero dependencies), MCP-first — the same design as the
 // worldmonitor npm CLI this mirrors (cli/ in the main repository). The MCP
-// server (https://worldmonitor.app/mcp) is the live, documented agent
+// server (https://penoptes.space/mcp) is the live, documented agent
 // surface: tools/list is public. get_sources is the only data tool that can be
 // called without a key; the other tools/call operations authenticate with a
 // user API key. A small REST escape hatch (Get/Health) rounds it out for
@@ -43,11 +43,11 @@ const Version = "0.1.2"
 // UserAgent identifies the SDK on every request. Cloudflare's WAF challenges
 // generic library User-Agents (Go-http-client, curl, empty) on the API edge,
 // so we always identify ourselves.
-const UserAgent = "worldmonitor-go/" + Version + " (+https://worldmonitor.app)"
+const UserAgent = "worldmonitor-go/" + Version + " (+https://penoptes.space)"
 
 const (
-	DefaultBaseURL = "https://api.worldmonitor.app"
-	DefaultMCPURL  = "https://worldmonitor.app/mcp"
+	DefaultBaseURL = "https://api.penoptes.space"
+	DefaultMCPURL  = "https://penoptes.space/mcp"
 
 	// APIKeyHeader is the header the API accepts for a user-issued key
 	// (alias: X-Api-Key).
@@ -57,7 +57,7 @@ const (
 	// when a call needs authentication.
 	MCPAuthErrorCode = -32001
 
-	authHint = "hint: this call needs a key - pass an API key to New or set WORLDMONITOR_API_KEY (get one at https://worldmonitor.app/pro)"
+	authHint = "hint: this call needs a key - pass an API key to New or set WORLDMONITOR_API_KEY (get one at https://penoptes.space/pro)"
 
 	defaultTimeout = 30 * time.Second
 )
@@ -94,14 +94,14 @@ func (e *MCPError) Error() string {
 	return msg
 }
 
-// Client is a thin client for the World Monitor MCP server and REST API.
+// Client is a thin client for the Penoptes MCP server and REST API.
 // The zero value is not usable; construct it with New.
 type Client struct {
 	// APIKey is the user API key sent as X-WorldMonitor-Key.
 	APIKey string
-	// BaseURL is the REST base (default https://api.worldmonitor.app).
+	// BaseURL is the REST base (default https://api.penoptes.space).
 	BaseURL string
-	// MCPURL is the MCP endpoint (default https://worldmonitor.app/mcp).
+	// MCPURL is the MCP endpoint (default https://penoptes.space/mcp).
 	MCPURL string
 	// HTTPClient performs requests; override its Transport in tests. Its
 	// CheckRedirect is ignored: redirects are never followed.

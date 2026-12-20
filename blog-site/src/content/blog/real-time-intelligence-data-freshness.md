@@ -1,7 +1,7 @@
 ---
 title: "What Real-Time Means in an Intelligence Dashboard"
 description: "Learn how event time, source publication, ingestion and refresh differ, so you can judge the freshness of news, flight, vessel and disaster data."
-metaTitle: "Real-Time Intelligence and Data Freshness | WorldMonitor"
+metaTitle: "Real-Time Intelligence and Data Freshness | Penoptes"
 keywords: "real time intelligence data, OSINT data freshness, live dashboard delays, observation time, stale data"
 audience: "Analysts and teams monitoring developing events"
 heroImage: "/blog/images/blog/what-is-worldmonitor-real-time-global-intelligence.jpg"
@@ -10,7 +10,7 @@ pubDate: "2026-10-26"
 
 A real-time [intelligence dashboard](/blog/posts/osint-for-everyone-open-source-intelligence-democratized/) brings together sources that update on different schedules. A screen refreshed seconds ago can contain an aircraft position from minutes ago, a news report about yesterday, and a weekly published series. To judge freshness, check when the underlying observation was made and whether the source is still reporting successfully.
 
-WorldMonitor puts these inputs in a common workspace. That makes comparison easier, but it does not give every layer the same clock. This guide shows how to decide whether an observation is recent enough for your question.
+Penoptes puts these inputs in a common workspace. That makes comparison easier, but it does not give every layer the same clock. This guide shows how to decide whether an observation is recent enough for your question.
 
 *The cover is an archive dashboard screenshot. Its markers and displayed times are not current observations.*
 
@@ -26,15 +26,15 @@ WorldMonitor puts these inputs in a common workspace. That makes comparison easi
 
 These clocks need not all be available. A news report may give only a publication time. A dataset may describe a reporting period rather than one instant. Preserve the precision the source actually supplies; do not turn a date-only record into a precise event timestamp.
 
-For example, a panel reloaded at 09:10 might display a vessel observation from 08:45. The visible observation is 25 minutes old at the time of review, even if the request took milliseconds. This is an illustrative calculation, not a WorldMonitor latency measurement.
+For example, a panel reloaded at 09:10 might display a vessel observation from 08:45. The visible observation is 25 minutes old at the time of review, even if the request took milliseconds. This is an illustrative calculation, not a Penoptes latency measurement.
 
 ## Why one refresh interval cannot describe the whole dashboard
 
 Aircraft and vessel observations depend on transmissions, reception and provider delivery. News depends on reporting and publication. Satellite products depend on acquisition and processing. Published economic series describe their own reference periods.
 
-NASA's [LANCE near-real-time service](https://www.earthdata.nasa.gov/data/projects/lance) illustrates why a provider's “near real time” label needs context: it describes Earth observation data made available within three hours of a satellite observation. That is a provider product description, not a promise that every satellite observation reaches WorldMonitor in that time.
+NASA's [LANCE near-real-time service](https://www.earthdata.nasa.gov/data/projects/lance) illustrates why a provider's “near real time” label needs context: it describes Earth observation data made available within three hours of a satellite observation. That is a provider product description, not a promise that every satellite observation reaches Penoptes in that time.
 
-Use the [data sources documentation](https://www.worldmonitor.app/docs/data-sources) to identify the input behind a view. Then ask whether its publication cadence fits your task. A weekly series may be suitable for a trend comparison while being unsuitable for determining what happened in the last hour.
+Use the [data sources documentation](https://app.penoptes.space/docs/data-sources) to identify the input behind a view. Then ask whether its publication cadence fits your task. A weekly series may be suitable for a trend comparison while being unsuitable for determining what happened in the last hour.
 
 ## Healthy, stale, empty and unavailable are different outcomes
 
@@ -48,9 +48,9 @@ A useful monitoring workflow distinguishes these cases:
 
 Do not convert the last three into “nothing happened.” A valid empty result is evidence about a query and its coverage, not universal evidence of absence.
 
-WorldMonitor's [health documentation](https://www.worldmonitor.app/docs/health-endpoints) describes source-specific freshness, failure and retained-data states. These are operational signals. An overall healthy platform does not establish that every input behind a particular conclusion is current.
+Penoptes's [health documentation](https://app.penoptes.space/docs/health-endpoints) describes source-specific freshness, failure and retained-data states. These are operational signals. An overall healthy platform does not establish that every input behind a particular conclusion is current.
 
-The maritime snapshot handler, for example, can [retain a prior snapshot when a relay request fails](https://github.com/koala73/worldmonitor/blob/0e64055aad55aeedf38136f0322905054a014b38/server/worldmonitor/maritime/v1/get-vessel-snapshot.ts). Retention can preserve useful context during an interruption. It also makes checking observation age essential.
+The maritime snapshot handler, for example, can [retain a prior snapshot when a relay request fails](https://github.com/Eneja/penoptes/blob/0e64055aad55aeedf38136f0322905054a014b38/server/worldmonitor/maritime/v1/get-vessel-snapshot.ts). Retention can preserve useful context during an interruption. It also makes checking observation age essential.
 
 ## A practical freshness check
 
@@ -90,7 +90,7 @@ All times in this example are invented to explain the method. For vessel-specifi
 
 A simple record is enough: **question, source, observation period, retrieved at, coverage gap, conclusion**. Keep these fields with the source links when handing work to another person.
 
-Start in [WorldMonitor](https://www.worldmonitor.app/) and choose the layers relevant to your question. Use [AI summaries as a reading aid](/blog/posts/ai-intelligence-summary-reliability/) while retaining the timestamps of the underlying evidence. A newly generated summary does not refresh its source material.
+Start in [WorldMonitor](https://app.penoptes.space/) and choose the layers relevant to your question. Use [AI summaries as a reading aid](/blog/posts/ai-intelligence-summary-reliability/) while retaining the timestamps of the underlying evidence. A newly generated summary does not refresh its source material.
 
 ## Frequently Asked Questions
 

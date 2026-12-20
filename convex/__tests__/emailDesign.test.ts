@@ -9,27 +9,27 @@ import { unattributedPaymentEmail } from "../payments/unattributedPayments";
 function expectWorldMonitorFrame(html: string, kicker: string): void {
   expect(html).toMatch(/^<!DOCTYPE html>/);
   expect(html).toContain("android-chrome-192x192.png");
-  expect(html).toContain("WORLD MONITOR");
+  expect(html).toContain("PENOPTES");
   expect(html).toContain('<body style="margin: 0; padding: 0; background: #111;">');
   expect(html).toContain(`>${kicker}</span>`);
-  expect(html).toContain('href="https://worldmonitor.app"');
+  expect(html).toContain('href="https://penoptes.space"');
   expect(html).not.toMatch(/<style/i);
   expect(html).not.toMatch(/display:\s*flex/);
   expect(html).not.toMatch(/color:\s*#111;\s*line-height/);
 }
 
-describe("customer emails use the WorldMonitor frame", () => {
+describe("customer emails use the Penoptes frame", () => {
   test("enterprise invite", () => {
     const html = enterpriseInviteEmailHtml({
       adminEmail: "admin@acme.example",
       accountName: "Acme <Corp>",
       inviteeEmail: "new@acme.example",
-      acceptUrl: "https://www.worldmonitor.app/dashboard?accept-enterprise-invite=m1&token=t1",
+      acceptUrl: "https://app.penoptes.space/dashboard?accept-enterprise-invite=m1&token=t1",
     });
     expectWorldMonitorFrame(html, "Team invite");
     expect(html).toContain("Acme &lt;Corp&gt;");
     expect(html).not.toContain("Acme <Corp>");
-    expect(html).toContain('href="https://www.worldmonitor.app/dashboard?accept-enterprise-invite=m1&amp;token=t1"');
+    expect(html).toContain('href="https://app.penoptes.space/dashboard?accept-enterprise-invite=m1&amp;token=t1"');
     expect(html).toContain(">Accept invite</a>");
     expect(html).toContain("This invite expires in 14 days.");
   });
@@ -37,7 +37,7 @@ describe("customer emails use the WorldMonitor frame", () => {
   test("business invite", () => {
     const html = businessInviteEmailHtml({
       ownerEmail: "owner@acme.example",
-      acceptUrl: "https://www.worldmonitor.app/dashboard?accept-business-invite=g1&token=t1",
+      acceptUrl: "https://app.penoptes.space/dashboard?accept-business-invite=g1&token=t1",
       expiryNote: "This invite expires on 1 Dec 2026.",
     });
     expectWorldMonitorFrame(html, "Team invite");
@@ -50,7 +50,7 @@ describe("customer emails use the WorldMonitor frame", () => {
     const html = teamAccessEndedEmailHtml();
     expectWorldMonitorFrame(html, "Team access");
     expect(html).toContain("Team access ended");
-    expect(html).toContain('href="https://worldmonitor.app/pro"');
+    expect(html).toContain('href="https://penoptes.space/pro"');
     expect(html).toContain(">View plans</a>");
   });
 
@@ -58,13 +58,13 @@ describe("customer emails use the WorldMonitor frame", () => {
     const html = stuckPaymentEmailHtml({
       planName: "Pro <Monthly>",
       checkoutUrl: "https://checkout.example/pay?a=1&b=2",
-      supportEmail: "support@worldmonitor.app",
+      supportEmail: "support@penoptes.space",
     });
     expectWorldMonitorFrame(html, "Billing");
     expect(html).toContain("Pro &lt;Monthly&gt;");
     expect(html).toContain('href="https://checkout.example/pay?a=1&amp;b=2"');
     expect(html).toContain(">Continue checkout</a>");
-    expect(html).toContain('href="mailto:support@worldmonitor.app"');
+    expect(html).toContain('href="mailto:support@penoptes.space"');
   });
 
   test("notification channel disabled", () => {
@@ -75,12 +75,12 @@ describe("customer emails use the WorldMonitor frame", () => {
     });
     expect(text).toContain("Your Slack notification channel was disabled after delivery failures.");
     expect(text).toContain("Update and save your channel to resume notifications");
-    expect(text).toContain("https://www.worldmonitor.app/dashboard?settings=notifications");
+    expect(text).toContain("https://app.penoptes.space/dashboard?settings=notifications");
     expectWorldMonitorFrame(html, "Alert settings");
     expect(html).toContain("&lt;invalid_token&gt;");
     expect(html).not.toContain("<invalid_token>");
     expect(html).toContain("2026-11-01T12:00:00.000Z");
-    expect(html).toContain('href="https://www.worldmonitor.app/dashboard?settings=notifications"');
+    expect(html).toContain('href="https://app.penoptes.space/dashboard?settings=notifications"');
   });
 });
 
@@ -94,7 +94,7 @@ describe("expired browser push subscription notice", () => {
       error: "HTTP 410",
       firstFailedAt: Date.UTC(2026, 10, 22, 15, 24),
     });
-    expect(subject).toBe("WorldMonitor browser notifications turned off");
+    expect(subject).toBe("Penoptes browser notifications turned off");
     for (const body of [text, html]) {
       expect(body).not.toContain("web_push");
       expect(body).toContain("browser ended its notification subscription");
@@ -112,12 +112,12 @@ describe("expired browser push subscription notice", () => {
       error: "HTTP 403",
       firstFailedAt: Date.UTC(2026, 10, 22),
     });
-    expect(subject).toBe("WorldMonitor notification channel disabled");
+    expect(subject).toBe("Penoptes notification channel disabled");
     expect(text).toContain("Your Browser Push notification channel was disabled after delivery failures.");
   });
 });
 
-describe("ops emails use the WorldMonitor frame", () => {
+describe("ops emails use the Penoptes frame", () => {
   test("unattributed paid event", () => {
     const { subject, html } = unattributedPaymentEmail({
       charged: true,

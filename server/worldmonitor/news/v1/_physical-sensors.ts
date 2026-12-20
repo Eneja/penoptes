@@ -1,7 +1,7 @@
 /**
  * Parallel physical sensor fan-out for VerifyClaimPhysical (#11763).
  *
- * Queries WorldMonitor's cached physical telemetry feeds and bounded orbital
+ * Queries Penoptes's cached physical telemetry feeds and bounded orbital
  * lookups concurrently via `Promise.allSettled`, with per-sensor timeouts and
  * strict three-way Read Outcome mapping (`corroborated` / `quiet` / `blind` /
  * `unavailable`). Missing, stale, obstructed, or uninspected observations never

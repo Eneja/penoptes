@@ -15,7 +15,7 @@ const older: ComtradeFlowRecord = {
 };
 const newer = { ...older, year: 2024, yoyChange: 10, isAnomaly: false };
 const request = { reporterCode: '842', cmdCode: '2709', anomaliesOnly: false };
-const ctx = { request: new Request('https://worldmonitor.app/api/trade/v1/list-comtrade-flows') } as ServerContext;
+const ctx = { request: new Request('https://penoptes.space/api/trade/v1/list-comtrade-flows') } as ServerContext;
 let store: Map<string, string>;
 let reads: string[];
 let writes: string[];

@@ -14,7 +14,7 @@
 
 const LINK_TAG = /<link\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
 const LINK_ATTRIBUTE = /([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
-const FIRST_PARTY_HOST = /(^|\.)worldmonitor\.app$/i;
+const FIRST_PARTY_HOST = /(^|\.)penoptes\.space$/i;
 
 /** The href of the first <link rel="canonical"> in an HTML document, or null. */
 export function declaredHtmlCanonical(html) {

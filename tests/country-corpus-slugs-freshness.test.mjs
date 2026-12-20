@@ -22,7 +22,7 @@ const corpusCountries = loadCountryCorpusIdentities(ROOT);
 // the map still names pages nobody serves.
 function sitemapCountrySlugs() {
   const sitemap = readFileSync(join(ROOT, 'public/sitemap-main.xml'), 'utf8');
-  return [...sitemap.matchAll(/<loc>https:\/\/www\.worldmonitor\.app\/countries\/([^<]*)<\/loc>/g)]
+  return [...sitemap.matchAll(/<loc>https:\/\/app\.penoptes\.space\/countries\/([^<]*)<\/loc>/g)]
     .map((match) => match[1].replace(/\/$/, ''))
     // The /countries/ hub is an index, not a country page.
     .filter(Boolean);

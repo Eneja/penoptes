@@ -74,7 +74,7 @@ describe("contact HTTP storage boundary", () => {
       return Response.json({ id: "synthetic-email" });
     }));
     const response = await submitContact({
-      request: new Request("https://worldmonitor.app/api/leads/v1/submit-contact"),
+      request: new Request("https://penoptes.space/api/leads/v1/submit-contact"),
       pathParams: {}, headers: {},
     }, {
       ...payload, organization: "Example", phone: "+1 555 123 4567",

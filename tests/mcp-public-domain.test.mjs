@@ -7,7 +7,7 @@ import { TOOL_REGISTRY, buildPublicTool, toolAccess, toolWeight } from '../api/m
 const previousFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = previousFetch; });
 const tool = name => { const found = TOOL_REGISTRY.find(t => t.name === name); assert.ok(found, name); return found; };
-const call = (name, args = {}) => tool(name)._execute(args, 'https://worldmonitor.app', { kind: 'env_key', apiKey: 'wm_public_fixture' });
+const call = (name, args = {}) => tool(name)._execute(args, 'https://penoptes.space', { kind: 'env_key', apiKey: 'wm_public_fixture' });
 const gold = { goldPrice: 2100, goldChangePct: -1, goldSparkline: [0, 2100], silverPrice: 0,
   platinumPrice: 950, palladiumPrice: 1000, crossCurrencyPrices: [], drivers: [], updatedAt: '', unavailable: false,
   cot: { openInterest: '9007199254740993', reportDate: '2026-09-22', nextReleaseDate: '2026-09-29',
@@ -47,7 +47,7 @@ describe('public domain MCP tools', () => {
     process.env.WORLDMONITOR_VALID_KEYS = 'wm_public_fixture';
     try {
       globalThis.fetch = async () => Response.json(gold);
-      const request = key => new Request('https://worldmonitor.app/mcp', { method: 'POST', headers: {
+      const request = key => new Request('https://penoptes.space/mcp', { method: 'POST', headers: {
         'Content-Type': 'application/json', ...(key ? { 'X-WorldMonitor-Key': key } : {}),
       }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_gold_intelligence', arguments: {} } }) });
       const result = (await (await handler(request('wm_public_fixture'))).json()).result;

@@ -10,11 +10,11 @@ This directory records **how Claude searches before it recommends**:
   into its first web search even though the buyer never typed them.
 - **Query fan-out modifiers:** which search modifiers (`2026`, `comparison`/`vs`,
   `pricing`/`free`, `api`/`mcp`, `best`/`top`) Claude appends.
-- **Three separate outcomes:** named (`mentioned`), `worldmonitor.app` linked
+- **Three separate outcomes:** named (`mentioned`), `penoptes.space` linked
   (`cited`), and named first in the post-search answer (`first_named`, an
   answer-order heuristic rather than an LLM endorsement judge), plus
   `cited_not_first_named` pages that already rank in retrieval while a
-  competitor is named ahead of World Monitor. Truncated or unresolved
+  competitor is named ahead of Penoptes. Truncated or unresolved
   `pause_turn` runs are recorded as `incomplete` and excluded from visibility
   denominators.
 - **Third-party citation outreach queue:** external non-competitor URLs cited on
@@ -23,9 +23,9 @@ This directory records **how Claude searches before it recommends**:
 
 ## Why `anthropic-api` is the default backend
 
-Running local `claude -p` while authenticated with an `@worldmonitor.app` account
+Running local `claude -p` while authenticated with an `@penoptes.space` account
 can leak account-domain affiliation into answers (Claude explicitly notes the
-user's email domain and biases toward World Monitor). The default
+user's email domain and biases toward Penoptes). The default
 `--backend anthropic-api` mode calls the Anthropic Messages API directly with the
 native `web_search_20250305` tool and a neutral system prompt, eliminating OAuth
 identity leakage.

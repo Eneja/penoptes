@@ -2,11 +2,11 @@
 name = "worldmonitor"
 version = "0.1.0"
 edition = "2021"
-description = "Official Rust SDK for World Monitor intelligence data and MCP tools"
+description = "Official Rust SDK for Penoptes intelligence data and MCP tools"
 license = "MIT"
-authors = ["World Monitor"]
-homepage = "https://worldmonitor.app"
-repository = "https://github.com/koala73/worldmonitor"
+authors = ["Penoptes"]
+homepage = "https://penoptes.space"
+repository = "https://github.com/Eneja/penoptes"
 documentation = "https://docs.rs/worldmonitor"
 readme = "README.md"
 keywords = ["worldmonitor", "osint", "geopolitics", "mcp", "api-client"]

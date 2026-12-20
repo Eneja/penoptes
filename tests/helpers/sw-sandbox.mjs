@@ -8,7 +8,7 @@
 // duplicate-tab regression shipped.
 //
 // The origin is a PARAMETER, not a constant. The old sandbox hardcoded the apex
-// (`worldmonitor.app`), an origin the service worker is never served from — the
+// (`penoptes.space`), an origin the service worker is never served from — the
 // apex 301s, including for the worker script — so every same-origin assertion
 // passed against a topology production does not have.
 
@@ -20,10 +20,10 @@ import vm from 'node:vm';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /** The host the primary dashboard is actually served from. */
-export const PRIMARY_ORIGIN = 'https://www.worldmonitor.app';
+export const PRIMARY_ORIGIN = 'https://app.penoptes.space';
 
 /** A vertical-subdomain install. Serves the same build, its own worker, its own push origin. */
-export const VERTICAL_ORIGIN = 'https://tech.worldmonitor.app';
+export const VERTICAL_ORIGIN = 'https://tech.penoptes.space';
 
 /** Both origins that origin-sensitive behaviour must be proven against. */
 export const SERVING_ORIGINS = [PRIMARY_ORIGIN, VERTICAL_ORIGIN];

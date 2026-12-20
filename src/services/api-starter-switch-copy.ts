@@ -70,7 +70,7 @@ export const API_SWITCH_ACCOUNT_CHANGED_BODY =
 export const API_SWITCH_FAILED_TITLE = 'Switch not confirmed';
 // A lost response can follow an accepted change, so this never promises "no charge".
 export const API_SWITCH_FAILED_BODY =
-  'We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@worldmonitor.app.';
+  'We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@penoptes.space.';
 // PLAN_CHANGE_PAYMENT_FAILED: Dodo declined the charge and the server kept the old plan.
 export const API_SWITCH_DECLINED_TITLE = 'Payment declined';
 export const API_SWITCH_DECLINED_BODY =
@@ -80,4 +80,4 @@ export const API_SWITCH_CHARGE_CHANGED_NOTICE =
   'The price changed since your quote and your plan has not changed. Here is the new price.';
 /** Shown when the account holds a Pro to switch but no quote comes back. */
 export const API_SWITCH_UNAVAILABLE_BODY =
-  'We could not price the switch right now. Try again in a few minutes, or email support@worldmonitor.app.';
+  'We could not price the switch right now. Try again in a few minutes, or email support@penoptes.space.';

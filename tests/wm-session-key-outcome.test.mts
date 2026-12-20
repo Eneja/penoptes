@@ -24,7 +24,7 @@ g.sessionStorage = storage(memoryStorage);
 g.localStorage = storage(new Map());
 g.setInterval = () => 1;
 g.fetch = (input: RequestInfo | URL, init?: RequestInit) => currentFetchHandler(input, init);
-g.location = { href: 'https://worldmonitor.app/', origin: 'https://worldmonitor.app', hostname: 'worldmonitor.app', protocol: 'https:', host: 'worldmonitor.app' };
+g.location = { href: 'https://penoptes.space/', origin: 'https://penoptes.space', hostname: 'penoptes.space', protocol: 'https:', host: 'penoptes.space' };
 
 let mod: typeof import('../src/services/wm-session.ts');
 before(async () => { mod = await import('../src/services/wm-session.ts'); });

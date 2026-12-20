@@ -340,7 +340,7 @@ export default async function handler(req) {
       const allowance = typeof entitlement.features.apiDailyAllowance === 'number'
         ? entitlement.features.apiDailyAllowance : -1;
       const plan = entitlement.planKey;
-      const upgrade_url = plan && plan !== 'enterprise' ? 'https://worldmonitor.app/' : undefined;
+      const upgrade_url = plan && plan !== 'enterprise' ? 'https://penoptes.space/' : undefined;
       if (burst.ok === false) {
         if (enforce) {
           const retryAfterSec = Math.max(1, Math.ceil((burst.reset - Date.now()) / 1000));

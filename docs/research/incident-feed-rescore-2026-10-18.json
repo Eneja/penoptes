@@ -427,7 +427,7 @@
               "answerSha256": "384122ea40064962759d5586164012e85953f192dbdd0c550d4d1e72a968fbad",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/alternatives/factal/"
+                "https://app.penoptes.space/blog/alternatives/factal/"
               ]
             },
             {
@@ -440,7 +440,7 @@
               "answerSha256": "4a6d3311a696e8813a48414bb1c53b1e94c9c4f2417d31560a5f1097d2470ae1",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/alternatives/factal/"
+                "https://app.penoptes.space/blog/alternatives/factal/"
               ]
             },
             {
@@ -453,7 +453,7 @@
               "answerSha256": "46fd5a099bb2061c59c29cdcc0904c32e9efe78fe9548b27fb381ccc3e2067a0",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/alternatives/factal/"
+                "https://app.penoptes.space/blog/alternatives/factal/"
               ]
             },
             {
@@ -466,7 +466,7 @@
               "answerSha256": "85ffce3400e53bb6493bc75583b44fd3614b39ba715d42849e11aef23b6d11cf",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/alternatives/factal/"
+                "https://app.penoptes.space/blog/alternatives/factal/"
               ]
             },
             {
@@ -545,12 +545,12 @@
               "answerSha256": "97d4ce2f15f6d65eb2f6ab8f4c48c50862a7437a4194f766d2583d236c8e4a20",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/",
-                "https://www.worldmonitor.app/?chokepoint=bab_el_mandeb",
-                "https://www.worldmonitor.app/blog/alternatives/factal/",
-                "https://www.worldmonitor.app/compare/",
-                "https://www.worldmonitor.app/docs/pricing",
-                "https://www.worldmonitor.app/pro"
+                "https://app.penoptes.space/",
+                "https://app.penoptes.space/?chokepoint=bab_el_mandeb",
+                "https://app.penoptes.space/blog/alternatives/factal/",
+                "https://app.penoptes.space/compare/",
+                "https://app.penoptes.space/docs/pricing",
+                "https://app.penoptes.space/pro"
               ]
             },
             {
@@ -563,7 +563,7 @@
               "answerSha256": "0bced15c7a43125dd0cf2ac30d68db45ee9679f28ee69293bb204a9ff59819ea",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/alternatives/factal/"
+                "https://app.penoptes.space/blog/alternatives/factal/"
               ]
             },
             {
@@ -587,7 +587,7 @@
               "answerSha256": "5f2b6c6816e9499a8aab043c278103efa45f70e90652dc800d9958bc2670e2ad",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/alternatives/factal/"
+                "https://app.penoptes.space/blog/alternatives/factal/"
               ]
             },
             {
@@ -600,7 +600,7 @@
               "answerSha256": "df05f33f2745e5679fe781bf9c789d4dbe5daf06e7ddead4157b9fe1345e70e3",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/alternatives/factal/"
+                "https://app.penoptes.space/blog/alternatives/factal/"
               ]
             },
             {
@@ -760,7 +760,7 @@
       },
       "judgeModel": "anthropic/claude-sonnet-5-5",
       "followupAeoScore": 18.5,
-      "baselineRun": "worldmonitor.app-20261016",
+      "baselineRun": "penoptes.space-20261016",
       "followupRun": "q015-20261018",
       "spendUsd": {
         "answer": 0.258561,
@@ -844,7 +844,7 @@
               "answerSha256": "88d4b4c26554edebb66866df3f8ffefefc1b05698740dbc8d8df566f5f6ef2c8",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/compare/"
+                "https://app.penoptes.space/compare/"
               ]
             },
             {
@@ -1046,7 +1046,7 @@
               "answerSha256": "e8964f66fd032b0b9d1f9a59221a723d883021ddb2a7e0d132c8b0a45dfd5391",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/compare/travel-risk-intelligence-vs-assistance/"
+                "https://app.penoptes.space/compare/travel-risk-intelligence-vs-assistance/"
               ]
             },
             {
@@ -1059,8 +1059,8 @@
               "answerSha256": "644cbfcff5b9a1792c9e100211c7b3c04c88af2a35c0fa84da4afef673b7b14e",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/blog/best/intelligence-apis-for-developers/",
-                "https://www.worldmonitor.app/compare/"
+                "https://app.penoptes.space/blog/best/intelligence-apis-for-developers/",
+                "https://app.penoptes.space/compare/"
               ]
             },
             {
@@ -1183,7 +1183,7 @@
               "answerSha256": "6be5924df787ebafcbbd24ff7fd43647c02ff1d29ab52fa9e6869095fbcfe50c",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/docs/incident-feed"
+                "https://app.penoptes.space/docs/incident-feed"
               ]
             },
             {
@@ -1196,7 +1196,7 @@
               "answerSha256": "c7b8c4ecd25d0944be38beb9f15a3c6dac8ac7638d02e041649cce043639a0ab",
               "targetUrlsInAnswer": [],
               "targetUrlsRetrieved": [
-                "https://www.worldmonitor.app/docs/incident-feed"
+                "https://app.penoptes.space/docs/incident-feed"
               ]
             }
           ]

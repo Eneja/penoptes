@@ -97,16 +97,16 @@ const MAX_ECHO_CHARS = 160;
 
 const HOW_TO_CALL = {
   mcp: {
-    endpoint: 'https://worldmonitor.app/mcp',
+    endpoint: 'https://penoptes.space/mcp',
     transport: 'streamable-http',
-    note: "Issue tools/list for the live inventory (anonymous). get_sources is the sole credential-free, daily-quota-free data tool and has a separate fail-closed 10/min/IP ceiling; all other MCP data tools need subscription access through OAuth2 (scope=mcp) or 'X-WorldMonitor-Key: wm_<40-hex>' — issue one at https://worldmonitor.app/pro.",
+    note: "Issue tools/list for the live inventory (anonymous). get_sources is the sole credential-free, daily-quota-free data tool and has a separate fail-closed 10/min/IP ceiling; all other MCP data tools need subscription access through OAuth2 (scope=mcp) or 'X-WorldMonitor-Key: wm_<40-hex>' — issue one at https://penoptes.space/pro.",
   },
   rest: {
-    base: 'https://api.worldmonitor.app',
-    openapi: 'https://worldmonitor.app/openapi.json',
+    base: 'https://api.penoptes.space',
+    openapi: 'https://penoptes.space/openapi.json',
   },
-  docs: 'https://www.worldmonitor.app/docs/documentation',
-  agentGuidance: 'https://worldmonitor.app/llms.txt',
+  docs: 'https://app.penoptes.space/docs/documentation',
+  agentGuidance: 'https://penoptes.space/llms.txt',
 } as const;
 
 interface MessagePart {
@@ -163,13 +163,13 @@ async function handleMessageSend(id: JsonRpcId, params: unknown): Promise<Respon
   const lines: string[] = [];
   if (suggestions.length > 0) {
     lines.push(
-      `Best-fit WorldMonitor tools for "${echoedQuery}": ${suggestions.map((s) => s.name).join(', ')}.`,
+      `Best-fit Penoptes tools for "${echoedQuery}": ${suggestions.map((s) => s.name).join(', ')}.`,
       `Call them on the MCP server at ${HOW_TO_CALL.mcp.endpoint} (${HOW_TO_CALL.mcp.note})`,
       `REST equivalents are documented in the OpenAPI spec at ${HOW_TO_CALL.rest.openapi}.`,
     );
   } else {
     lines.push(
-      'No specific tool matched that request. WorldMonitor covers conflicts, sanctions, country risk, markets, commodities, energy, maritime/aviation activity, chokepoints, cyber threats, natural disasters, forecasts and prediction markets.',
+      'No specific tool matched that request. Penoptes covers conflicts, sanctions, country risk, markets, commodities, energy, maritime/aviation activity, chokepoints, cyber threats, natural disasters, forecasts and prediction markets.',
       `Issue tools/list on ${HOW_TO_CALL.mcp.endpoint} for the full catalog, or start from ${HOW_TO_CALL.agentGuidance}.`,
     );
   }

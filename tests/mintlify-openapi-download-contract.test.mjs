@@ -15,7 +15,7 @@ function findTab(language, label) {
 }
 
 describe('Mintlify OpenAPI download contract', () => {
-  it('binds every API Reference operation to a real World Monitor spec', () => {
+  it('binds every API Reference operation to a real Penoptes spec', () => {
     // Each service group carries its own spec, so no page in the tab can fall
     // back to Mintlify's demo specification (#6574). The tab itself carries
     // none: a tab-level spec also renders every operation into every sidebar
@@ -48,7 +48,7 @@ describe('Mintlify OpenAPI download contract', () => {
         // Generated service specs target the API host; the hand-authored
         // commerce spec targets www, where those plain functions run.
         assert.ok(doc.servers?.length, spec);
-        for (const server of doc.servers) assert.match(server.url, /^https:\/\/(?:api|www)\.worldmonitor\.app$/, spec);
+        for (const server of doc.servers) assert.match(server.url, /^https:\/\/(?:api|www)\.penoptes\.space$/, spec);
       }
     }
   });
@@ -95,8 +95,8 @@ describe('Mintlify OpenAPI download contract', () => {
   it('keeps the configured bundle real and production-directed', () => {
     const bundle = loadYaml(readFileSync(bundlePath, 'utf8'));
     assert.equal(bundle.openapi, '3.1.0');
-    assert.equal(bundle.info?.title, 'WorldMonitor API');
-    assert.deepEqual(bundle.servers, [{ url: 'https://api.worldmonitor.app' }]);
+    assert.equal(bundle.info?.title, 'Penoptes API');
+    assert.deepEqual(bundle.servers, [{ url: 'https://api.penoptes.space' }]);
     assert.ok(Object.keys(bundle.paths ?? {}).length > 0, 'the unified bundle must contain API paths');
   });
 });

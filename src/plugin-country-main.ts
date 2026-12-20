@@ -422,7 +422,7 @@ async function mountPlugin(): Promise<void> {
         send({ method: 'notifications/cancelled', params: { requestId: id, reason: 'Country view changed' } });
         finish(signal?.reason);
       };
-      const timeout = setTimeout(() => finish(method === 'ui/download-file' ? new CountryDownloadRequestError('timeout') : method === 'ui/update-model-context' ? new CountryModelContextError('timeout') : new Error('WorldMonitor host request timed out.')), 30_000);
+      const timeout = setTimeout(() => finish(method === 'ui/download-file' ? new CountryDownloadRequestError('timeout') : method === 'ui/update-model-context' ? new CountryModelContextError('timeout') : new Error('Penoptes host request timed out.')), 30_000);
       const cleanup = () => { clearTimeout(timeout); signal?.removeEventListener('abort', abort); };
       pending.set(id, { method, resolve, reject, cleanup });
       signal?.addEventListener('abort', abort, { once: true });
@@ -451,7 +451,7 @@ async function mountPlugin(): Promise<void> {
       renderCountryRefusal(error.refusal, { hidePickerWhenEmpty: error.refusal.terminal && !panel.isVisible() });
       return;
     }
-    status.textContent = error instanceof Error ? error.message : 'WorldMonitor could not open this country brief.';
+    status.textContent = error instanceof Error ? error.message : 'Penoptes could not open this country brief.';
   }
 
   async function call(name: string, args: object, signal: AbortSignal): Promise<unknown> {
@@ -460,7 +460,7 @@ async function mountPlugin(): Promise<void> {
     const result = await request('tools/call', { name, arguments: { ...args, ...panelRequest } }, signal) as { isError?: boolean; structuredContent?: unknown; content?: Array<{ type: string; text?: string }>; _meta?: Record<string, unknown> };
     if (result.isError) {
       const refusal = name === 'open_country_brief'
-        ? parseMcpToolRefusal(result, { fallbackMessage: 'WorldMonitor could not open this country brief.' })
+        ? parseMcpToolRefusal(result, { fallbackMessage: 'Penoptes could not open this country brief.' })
         : null;
       const denied = Boolean(refusal?.terminal) || /subscription|billing|entitlement|scope|unauthoriz|forbidden/i.test(JSON.stringify(result));
       if (refusal && (refusal.structured || refusal.terminal || refusal.upgradeUrl)) {
@@ -850,7 +850,7 @@ async function mountPlugin(): Promise<void> {
       if (result?.isError) {
         hostResultSeen = true;
         hostInput = undefined;
-        const refusal = parseMcpToolRefusal(result, { fallbackMessage: 'WorldMonitor could not open this country brief.' })!;
+        const refusal = parseMcpToolRefusal(result, { fallbackMessage: 'Penoptes could not open this country brief.' })!;
         renderCountryRefusal(refusal, { hidePickerWhenEmpty: refusal.terminal && !panel.isVisible() });
         return;
       }
@@ -927,7 +927,7 @@ async function mountPlugin(): Promise<void> {
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
     if (!link) return;
-    const url = new URL(link.getAttribute('href')!, 'https://www.worldmonitor.app');
+    const url = new URL(link.getAttribute('href')!, 'https://app.penoptes.space');
     if (!/^https?:$/.test(url.protocol)) return;
     const href = url.href;
     event.preventDefault();
@@ -947,7 +947,7 @@ async function mountPlugin(): Promise<void> {
   async function start(): Promise<void> {
     form.appendChild(expandButton);
     // Handshake before translations and section data: Claude drops views that report initialized late.
-    const initialized = await (channel?.initialized ?? request('ui/initialize', { appInfo: { name: 'WorldMonitor country brief', version: '1.0.0' }, appCapabilities: { tools: {}, availableDisplayModes: ['inline', 'fullscreen'] }, protocolVersion: '2026-01-26' })) as { hostCapabilities?: { serverTools?: object; openLinks?: object; updateModelContext?: object } } | null | undefined;
+    const initialized = await (channel?.initialized ?? request('ui/initialize', { appInfo: { name: 'Penoptes country brief', version: '1.0.0' }, appCapabilities: { tools: {}, availableDisplayModes: ['inline', 'fullscreen'] }, protocolVersion: '2026-01-26' })) as { hostCapabilities?: { serverTools?: object; openLinks?: object; updateModelContext?: object } } | null | undefined;
     if (!channel) send({ method: 'ui/notifications/initialized' });
     host = hostContextFromInitialize(initialized);
     toolsAvailable = Boolean(initialized?.hostCapabilities?.serverTools);

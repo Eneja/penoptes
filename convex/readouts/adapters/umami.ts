@@ -10,7 +10,7 @@ import {
   toAdapterError,
 } from "./index";
 
-export const UMAMI_ORIGIN = "https://abacus.worldmonitor.app";
+export const UMAMI_ORIGIN = "https://abacus.penoptes.space";
 export const UMAMI_WEBSITE_ID = "e8800335-c853-46a8-8497-c993ed2f58bc";
 const UMAMI_UA = "worldmonitor-convex/1.0 (readout-umami)";
 
@@ -162,7 +162,7 @@ const MAX_EVENT_DATA_PAGES = 15;
 /**
  * Maximum concurrent HTTP requests against Umami across all specs sharing a
  * dispatch-scoped coordinator. Prevents multi-spec dispatches from fanning out
- * to 5 specs x 4 concurrent Postgres queries and saturating abacus.worldmonitor.app.
+ * to 5 specs x 4 concurrent Postgres queries and saturating abacus.penoptes.space.
  */
 export const UMAMI_SHARED_MAX_CONCURRENCY = 3;
 

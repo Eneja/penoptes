@@ -72,7 +72,7 @@ function post(key: string | undefined, body: string = DEFAULT_BODY): Request {
     'cf-connecting-ip': '203.0.113.7',
   };
   if (key !== undefined) headers[IDEMPOTENCY_HEADER] = key;
-  return new Request(`https://www.worldmonitor.app${PATH}`, { method: 'POST', headers, body });
+  return new Request(`https://app.penoptes.space${PATH}`, { method: 'POST', headers, body });
 }
 
 async function sha256Hex(str: string): Promise<string> {
@@ -104,7 +104,7 @@ describe('gateway Idempotency-Key', () => {
     const path = '/api/v2/shipping/webhooks';
     let executions = 0;
     const gateway = createDomainGateway([{ method: 'POST', path, handler: async () => Response.json({ signingSecret: `secret-${++executions}` }) }]);
-    const request = (digit: string) => new Request(`https://www.worldmonitor.app${path}`, {
+    const request = (digit: string) => new Request(`https://app.penoptes.space${path}`, {
       method: 'POST', headers: { 'X-Api-Key': `wm_${digit.repeat(40)}`, 'Content-Type': 'application/json', 'Idempotency-Key': 'known-key' }, body: '{}',
     });
     const first = await gateway(request('a'), ctx);

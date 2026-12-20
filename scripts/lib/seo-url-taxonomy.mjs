@@ -1,5 +1,5 @@
 /**
- * Classify a World Monitor URL into the reviewed page family, a response kind,
+ * Classify a Penoptes URL into the reviewed page family, a response kind,
  * and a host class.
  *
  * Three dimensions, deliberately kept apart:
@@ -30,7 +30,7 @@
 
 import { PAGE_FAMILIES } from '../seo-ai-visibility-scorecard.mjs';
 
-const PROPERTY_APEX = 'worldmonitor.app';
+const PROPERTY_APEX = 'penoptes.space';
 
 /**
  * Subdomains that serve a first-party surface inside the same Domain property.

@@ -51,7 +51,7 @@ function install(fixtures: Record<string, unknown>, fail = false, failedKeys: st
   return redis;
 }
 async function request(query = '') {
-  return route.handler(new Request(`https://worldmonitor.app/api/displacement/v1/get-displacement-summary${query}`));
+  return route.handler(new Request(`https://penoptes.space/api/displacement/v1/get-displacement-summary${query}`));
 }
 
 test('default and matching actual year reuse raw current-year seed and preserve limits', async () => {
@@ -163,7 +163,7 @@ test('real gateway retains session and canonical public access while keeping una
   const token = (await issueSessionToken()).token;
   const gateway = createDomainGateway([route]);
   install({ [seedKey]: snapshot, [metaKey]: { fetchedAt } });
-  const url = 'https://worldmonitor.app/api/displacement/v1/get-displacement-summary';
+  const url = 'https://penoptes.space/api/displacement/v1/get-displacement-summary';
   assert.equal((await gateway(new Request(`${url}?year=${year - 1}`))).status, 401);
   const session = await gateway(new Request(`${url}?year=${year - 1}`, { headers: { 'X-WorldMonitor-Key': token } }));
   assert.equal(session.status, 200);

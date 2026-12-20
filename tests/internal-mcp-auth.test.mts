@@ -19,7 +19,7 @@ function makeReq(
     'Content-Type': 'application/json',
     ...(opts.headers ?? {}),
   };
-  return new Request('https://www.worldmonitor.app/api/internal/mcp', {
+  return new Request('https://app.penoptes.space/api/internal/mcp', {
     method,
     headers,
     ...(method === 'POST'

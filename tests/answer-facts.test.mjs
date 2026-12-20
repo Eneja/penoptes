@@ -158,7 +158,7 @@ describe('answer facts', () => {
     }));
     assert.equal(fact.path, HOW_MANY_WARS_PATH);
     assert.equal(fact.value, '2 armed conflicts in 3 countries');
-    assert.match(fact.sentence, /^In October 2026, the latest month of UCDP conflict data, World Monitor counts 2 armed conflicts across 3 countries that each recorded at least 25 deaths/);
+    assert.match(fact.sentence, /^In October 2026, the latest month of UCDP conflict data, Penoptes counts 2 armed conflicts across 3 countries that each recorded at least 25 deaths/);
     assert.match(fact.definition, /pair of warring sides that caused the most deaths there \(a UCDP dyad\)/);
     assert.equal(fact.asOf, '2026-10');
     assert.equal(fact.source, 'UCDP GED, candidate release 26.0.10');
@@ -176,7 +176,7 @@ describe('answer facts', () => {
   it('answers whether Hormuz is open with the traffic band, the share and the PortWatch day', () => {
     const fact = answerFact('hormuz-status', inputs({ livePulse: { chokepoints: { hormuz_strait: HORMUZ_PULSE } } }));
     assert.equal(fact.value, 'Severely restricted, ships at 3% of normal');
-    assert.match(fact.sentence, /^Severely restricted: ships through the Strait of Hormuz averaged 3% of their year-earlier level in the seven days to Nov 15, 2026 \(IMF PortWatch\)\. World Monitor's disruption score is 85\/100 \(Red\)\.$/);
+    assert.match(fact.sentence, /^Severely restricted: ships through the Strait of Hormuz averaged 3% of their year-earlier level in the seven days to Nov 15, 2026 \(IMF PortWatch\)\. Penoptes's disruption score is 85\/100 \(Red\)\.$/);
     assert.equal(fact.asOf, '2026-11-15');
     assert.match(fact.definition, /under 10% severely restricted, under 50% restricted, under 80% reduced, otherwise steady/);
     const share = (officialAvg7d) => answerFact('hormuz-status', inputs({
@@ -230,7 +230,7 @@ describe('answer facts', () => {
     assert.equal(read(top).compactValue, undefined);
     assert.match(read([...top, ['Mexico', 70]]).sentence, /\. Mexico also scores 70\.$/);
     assert.equal(read(top).asOf, '2026-11-24');
-    assert.equal(read(top).source, 'World Monitor CII v14');
+    assert.equal(read(top).source, 'Penoptes CII v14');
   });
 
   it('withholds the CII figure with fewer than five scores or no update time', () => {
@@ -256,7 +256,7 @@ describe('answer facts', () => {
     assert.equal(fact.question, 'Where can I see live military flights?');
     assert.equal(fact.label, 'Military aircraft tracked');
     assert.equal(fact.value, '52 worldwide at 04:43 UTC');
-    assert.equal(fact.sentence, 'At 04:43 UTC on December 7, 2026, World Monitor tracked 52 military aircraft worldwide in adsb.lol and Wingbits flight-tracking data, leaving out any reported on the ground.');
+    assert.equal(fact.sentence, 'At 04:43 UTC on December 7, 2026, Penoptes tracked 52 military aircraft worldwide in adsb.lol and Wingbits flight-tracking data, leaving out any reported on the ground.');
     assert.equal(fact.asOf, '2026-12-07');
     assert.match(fact.source, /^adsb\.lol \(ODbL, https:\/\/adsb\.lol\/\) and Wingbits$/);
     assert.match(fact.definition, /transponders? (?:switched )?off/);

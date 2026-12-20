@@ -1,5 +1,5 @@
 /**
- * Picks the World Monitor data tools a WM Analyst question needs (#12102).
+ * Picks the Penoptes data tools a Penoptes Analyst question needs (#12102).
  *
  * One small model call reads the question and the tool list in
  * chat-analyst-data-tools.ts and names up to three tools. The picks join the
@@ -63,12 +63,12 @@ export interface DataRouteCallOptions {
 const NO_ROUTE: DataRoute = { status: 'skipped', picks: [] };
 
 export const DATA_ROUTE_SYSTEM_PROMPT = [
-  'You route a question to World Monitor data tools. Each line below is one tool: its name, the data it holds, and for some tools the datasets it can load.',
+  'You route a question to Penoptes data tools. Each line below is one tool: its name, the data it holds, and for some tools the datasets it can load.',
   '',
   dataToolCatalog(),
   '',
   `Pick the tools whose data would answer the question, at most ${MAX_DATA_TOOL_PICKS}. For a tool that lists datasets, name only the ones the question needs.`,
-  'Pick nothing when no tool holds the answer: general news, politics, biographies, definitions, how to use World Monitor, or stock, index, commodity, currency and crypto prices (still pick a matching tool above when asked specifically for Reddit trends, tech conferences, hotspots, sanctions, or activity anomalies).',
+  'Pick nothing when no tool holds the answer: general news, politics, biographies, definitions, how to use Penoptes, or stock, index, commodity, currency and crypto prices (still pick a matching tool above when asked specifically for Reddit trends, tech conferences, hotspots, sanctions, or activity anomalies).',
   'A place name alone is not a reason to pick a tool. Pick by the kind of data asked for.',
   'Do not guess which places a tool covers. When the kind of data matches, pick the tool for any place, however small: the data itself says what it lacks.',
   'Reply with one JSON object and nothing else: {"tools":[{"name":"tool_name","datasets":["dataset_name"]}]}. Reply {"tools":[]} to pick nothing.',

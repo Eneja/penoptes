@@ -20,7 +20,7 @@ function edge(oembed = OEMBED_FOUND) {
     calls.push(url);
     return oembed();
   };
-  return { calls, request: params => handler(new Request('https://worldmonitor.app/api/youtube/live?' + new URLSearchParams(params))) };
+  return { calls, request: params => handler(new Request('https://penoptes.space/api/youtube/live?' + new URLSearchParams(params))) };
 }
 afterEach(() => {
   globalThis.fetch = originalFetch;

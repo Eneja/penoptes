@@ -16,7 +16,7 @@
 import { CANONICAL_ORIGIN, ORGANIZATION_ID, PERSON_ID, WEBSITE_ID } from './schema-graph-ids';
 import { DOCS_PAGE_DATES } from './docs-page-dates.generated';
 
-export const DOCS_PUBLIC_ORIGIN = 'https://www.worldmonitor.app';
+export const DOCS_PUBLIC_ORIGIN = 'https://app.penoptes.space';
 export const DOCS_ZH_HREFLANG = 'zh-Hans';
 export const DOCS_EN_HREFLANG = 'en';
 export const DOCS_UPSTREAM_ORIGIN = 'https://worldmonitor.mintlify.dev';
@@ -395,7 +395,7 @@ const DOCS_PERSON_AUTHOR = Object.freeze({
 const DOCS_ORGANIZATION_AUTHOR = Object.freeze({
   '@id': ORGANIZATION_ID,
   '@type': 'Organization',
-  name: 'World Monitor',
+  name: 'Penoptes',
   url: CANONICAL_ORIGIN,
 });
 

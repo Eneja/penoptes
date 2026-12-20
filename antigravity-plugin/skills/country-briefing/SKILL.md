@@ -1,11 +1,11 @@
 ---
 name: country-briefing
-description: Build a country risk briefing from World Monitor - instability score and its components, travel advisory, sanctions exposure, an AI-written assessment with citations, and IMF macro indicators. Use when the user asks how risky or stable a country is, or wants a briefing on one country.
+description: Build a country risk briefing from Penoptes - instability score and its components, travel advisory, sanctions exposure, an AI-written assessment with citations, and IMF macro indicators. Use when the user asks how risky or stable a country is, or wants a briefing on one country.
 ---
 
 # Country briefing
 
-Build a briefing for one country from World Monitor data. Accept an ISO 3166-1 alpha-2 code (`JP`), an alpha-3 code (`JPN`) or an English country name (`Japan`).
+Build a briefing for one country from Penoptes data. Accept an ISO 3166-1 alpha-2 code (`JP`), an alpha-3 code (`JPN`) or an English country name (`Japan`).
 
 ## Tools
 

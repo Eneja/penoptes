@@ -27,7 +27,7 @@ import {
 function makeMessage(to: string, overrides: Partial<BroadcastBatchMessage> = {}): BroadcastBatchMessage {
   return {
     to,
-    subject: "WorldMonitor Weekly Update",
+    subject: "Penoptes Weekly Update",
     html: "<p>Hello</p><a href=\"https://synthetic.convex.site/email/unsubscribe?t=v2.abc\">Unsubscribe</a>",
     text: "Hello\nUnsubscribe: https://synthetic.convex.site/email/unsubscribe?t=v2.abc",
     tags: [
@@ -44,33 +44,33 @@ afterEach(() => {
 });
 
 describe("resolveBroadcastFrom", () => {
-  test("defaults to marketing subdomain news@mail.worldmonitor.app and honors env override", () => {
+  test("defaults to marketing subdomain news@mail.penoptes.space and honors env override", () => {
     vi.stubEnv(BROADCAST_FROM_ENV, "");
     expect(resolveBroadcastFrom()).toBe(DEFAULT_BROADCAST_FROM);
-    expect(resolveBroadcastFrom()).toContain("news@mail.worldmonitor.app");
+    expect(resolveBroadcastFrom()).toContain("news@mail.penoptes.space");
 
-    vi.stubEnv(BROADCAST_FROM_ENV, "WorldMonitor News <updates@mail.worldmonitor.app>");
-    expect(resolveBroadcastFrom()).toBe("WorldMonitor News <updates@mail.worldmonitor.app>");
-    expect(resolveBroadcastFrom("Custom <custom@mail.worldmonitor.app>")).toBe(
-      "Custom <custom@mail.worldmonitor.app>",
+    vi.stubEnv(BROADCAST_FROM_ENV, "Penoptes News <updates@mail.penoptes.space>");
+    expect(resolveBroadcastFrom()).toBe("Penoptes News <updates@mail.penoptes.space>");
+    expect(resolveBroadcastFrom("Custom <custom@mail.penoptes.space>")).toBe(
+      "Custom <custom@mail.penoptes.space>",
     );
-    expect(resolveBroadcastFrom("updates@mail.worldmonitor.app")).toBe(
-      "updates@mail.worldmonitor.app",
+    expect(resolveBroadcastFrom("updates@mail.penoptes.space")).toBe(
+      "updates@mail.penoptes.space",
     );
   });
 
   test("rejects sender overrides or env values outside the marketing subdomain", () => {
     vi.stubEnv(BROADCAST_FROM_ENV, "");
-    expect(() => resolveBroadcastFrom("WorldMonitor <noreply@worldmonitor.app>")).toThrow(
+    expect(() => resolveBroadcastFrom("Penoptes <noreply@penoptes.space>")).toThrow(
       /invalid_broadcast_from_domain/,
     );
-    expect(() => resolveBroadcastFrom("WorldMonitor <news@evil-mail.worldmonitor.app>")).toThrow(
+    expect(() => resolveBroadcastFrom("Penoptes <news@evil-mail.penoptes.space>")).toThrow(
       /invalid_broadcast_from_domain/,
     );
-    expect(() => resolveBroadcastFrom("Spoof <a@mail.worldmonitor.app> <b@evil.com>")).toThrow(
+    expect(() => resolveBroadcastFrom("Spoof <a@mail.penoptes.space> <b@evil.com>")).toThrow(
       /invalid_broadcast_from_domain/,
     );
-    vi.stubEnv(BROADCAST_FROM_ENV, "WorldMonitor <noreply@worldmonitor.app>");
+    vi.stubEnv(BROADCAST_FROM_ENV, "Penoptes <noreply@penoptes.space>");
     expect(() => resolveBroadcastFrom()).toThrow(/invalid_broadcast_from_domain/);
   });
 });

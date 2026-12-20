@@ -1,4 +1,4 @@
-You are triaging one production error from WorldMonitor's Sentry project, unattended, in CI. No one will answer
+You are triaging one production error from Penoptes's Sentry project, unattended, in CI. No one will answer
 questions during this run. Your report goes to the repository owner, who compares it with their own triage.
 
 ## Inputs
@@ -22,7 +22,7 @@ questions during this run. Your report goes to the repository owner, who compare
 
 Follow the repository's own triage policy. Read these before deciding anything:
 
-1. `.agents/skills/sentry-triage/SKILL.md`, the "WorldMonitor policy" and "Security" sections. Ignore its
+1. `.agents/skills/sentry-triage/SKILL.md`, the "Penoptes policy" and "Security" sections. Ignore its
    instructions about Sentry MCP, asking the user and mutating Sentry: you have the event file instead, and this
    run never changes Sentry.
 2. Grep the repository for the issue's short ID (for example `WORLDMONITOR-1HP`) in `api/`, `src/`, `server/`,
@@ -31,9 +31,9 @@ Follow the repository's own triage policy. Read these before deciding anything:
 
 Then trace the failing frame to the code that throws, and decide which of these it is:
 
-- `product_bug`: a defect in WorldMonitor's own code that you can prove from the event and the code.
+- `product_bug`: a defect in Penoptes's own code that you can prove from the event and the code.
 - `already_fixed`: the code on `main` no longer has the defect (name the change or the code that fixed it).
-- `noise`: not a WorldMonitor defect (browser extension, third-party script, bot, user network, an expected and
+- `noise`: not a Penoptes defect (browser extension, third-party script, bot, user network, an expected and
   already handled state). Say which filter or existing handling covers it, or that none does.
 - `needs_human`: the cause cannot be proved from the event and the code alone (it needs logs, live data or a
   device), or the fix would need a change this run must not make.

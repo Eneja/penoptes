@@ -1,6 +1,6 @@
 # Temporary dependency security backports
 
-These packages retain the upstream names and runtime APIs. Their private versions identify WorldMonitor backports, not published upstream releases.
+These packages retain the upstream names and runtime APIs. Their private versions identify Penoptes backports, not published upstream releases.
 
 The root and Pro projects use `braces` 3.0.4-worldmonitor.1. The blog uses `http-cache-semantics` 4.2.1-worldmonitor.2. Each project declares the local source directly and uses an npm `$` override to select it for every transitive consumer. `install-links=true` makes npm copy the package into each installation. Pro does not need the root installation to resolve `fill-range`.
 

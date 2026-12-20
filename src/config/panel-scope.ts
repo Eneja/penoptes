@@ -181,7 +181,7 @@ export const PANEL_SCOPE_BEHAVIOUR: Readonly<Record<string, PanelScopeBehaviour>
   'disaster-correlation': 'filters', // Disaster Cascade
   gov: 'unsupported', // Government
   thinktanks: 'unsupported', // Think Tanks
-  'chat-analyst': 'unsupported', // WM Analyst
+  'chat-analyst': 'unsupported', // Penoptes Analyst
   science: 'unsupported', // Science
   'satellite-fires': 'unsupported', // Fires
   'grocery-basket': 'unsupported', // Grocery Index

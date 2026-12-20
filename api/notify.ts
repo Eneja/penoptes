@@ -118,7 +118,7 @@ export default async function handler(req: Request): Promise<Response> {
     // window is bounded by NOT_APPLICABLE_VERIFICATION_TTL_SECONDS instead.
     const { billingDenial } = proAccess;
     if (billingDenial) return billingDenial;
-    return jsonResponse({ error: 'pro_required', message: 'Event publishing is available on the Pro plan.', upgradeUrl: 'https://worldmonitor.app/pro' }, 403, cors);
+    return jsonResponse({ error: 'pro_required', message: 'Event publishing is available on the Pro plan.', upgradeUrl: 'https://penoptes.space/pro' }, 403, cors);
   }
 
   const idempotencyKey = getIdempotencyKey(req);
@@ -226,7 +226,7 @@ export default async function handler(req: Request): Promise<Response> {
   // #8397): these fields reach every delivery channel (email subject/body,
   // Telegram/Slack/Discord text, web-push click URL) and PR #8384 closed only
   // the push path. A hostile event produced a real email from
-  // alerts@worldmonitor.app with a forged subject, a forged `Source:` line,
+  // alerts@penoptes.space with a forged subject, a forged `Source:` line,
   // and an off-origin link verbatim.
   //
   // Shaping is per-field and non-destructive to legitimate traffic: a

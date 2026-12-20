@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test';
 import { seedProfile } from '../.agents/skills/verify-worldmonitor/steps/_profile.mjs';
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-const base = process.env.WM_CHECK_BASE || 'https://www.worldmonitor.app';
+const base = process.env.WM_CHECK_BASE || 'https://app.penoptes.space';
 const outputRoot = process.env.WM_CHECK_OUTPUT || '/tmp/worldmonitor-exposure-check';
 await mkdir(outputRoot, { recursive: true });
 const output = await mkdtemp(join(outputRoot, 'run-'));

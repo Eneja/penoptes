@@ -77,7 +77,7 @@ function hintState(toggleList: Element, key: string): boolean {
 }
 
 function freshDom(): Document {
-  const window = new Window({ url: 'https://worldmonitor.app/' });
+  const window = new Window({ url: 'https://penoptes.space/' });
   return window.document as unknown as Document;
 }
 

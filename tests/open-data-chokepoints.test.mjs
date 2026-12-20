@@ -139,7 +139,7 @@ describe('open data chokepoint snapshot schema', () => {
     assert.deepEqual(snapshot.license, { spdx: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/' });
     assert.deepEqual(snapshot.license, { ...LICENSE });
     assert.equal(snapshot.attribution, ATTRIBUTION);
-    assert.match(ATTRIBUTION, /^WorldMonitor \(https:\/\/www\.worldmonitor\.app\)\./);
+    assert.match(ATTRIBUTION, /^WorldMonitor \(https:\/\/app\.penoptes\.space\)\./);
     const { license, attribution } = buildJsonSchema().properties;
     assert.deepEqual(license.required, ['spdx', 'url']);
     assert.equal(license.additionalProperties, false);
@@ -158,7 +158,7 @@ describe('open data chokepoint row projection', () => {
     );
     assert.equal(snapshot.source_fetched_at, '2026-09-10T06:50:30.970Z');
     assert.equal(snapshot.upstream_unavailable, false);
-    assert.equal(snapshot.source_url, 'https://www.worldmonitor.app/api/supply-chain/v1/get-chokepoint-status');
+    assert.equal(snapshot.source_url, 'https://app.penoptes.space/api/supply-chain/v1/get-chokepoint-status');
   });
 
   it('withholds unmeasured today counts and keeps the flow estimate for hormuz_strait', () => {

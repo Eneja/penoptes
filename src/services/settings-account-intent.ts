@@ -32,7 +32,7 @@ export interface AccountSettingsIntentDeps {
   /**
    * True when the auth SDK actually hydrated and can open a sign-in modal.
    * Returning false avoids auto-triggering openSignIn() when Clerk's background
-   * load failed (e.g. email link scanners blocking clerk.worldmonitor.app).
+   * load failed (e.g. email link scanners blocking clerk.penoptes.space).
    */
   isSignInReady?: () => boolean;
   openAccount: () => void;

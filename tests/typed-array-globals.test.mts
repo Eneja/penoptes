@@ -39,12 +39,12 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
   });
 
   it('reports nothing replaced in an untouched runtime', () => {
-    assert.deepEqual(describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app').replaced, []);
+    assert.deepEqual(describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space').replaced, []);
   });
 
   it('describes a replacement: not native, its parent, and its source', () => {
     globalThis.Uint32Array = lookalikeUint32Array();
-    const report = describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app');
+    const report = describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space');
     assert.deepEqual(report.replaced, ['Uint32Array']);
     assert.equal(report['Uint32Array.native'], false);
     assert.equal(report['Uint32Array.parent'], 'Uint32Array');
@@ -56,7 +56,7 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
     const original = Object.getOwnPropertyDescriptor(globalThis, 'Uint32Array')!;
     Object.defineProperty(globalThis, 'Uint32Array', { configurable: true, get: () => NativeUint32Array });
     try {
-      const report = describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app');
+      const report = describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space');
       assert.deepEqual(report.replaced, ['Uint32Array']);
       assert.equal(report['Uint32Array.native'], true);
       assert.equal(report['Uint32Array.parent'], 'TypedArray');
@@ -71,7 +71,7 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
     const original = Object.getOwnPropertyDescriptor(globalThis, 'Uint32Array')!;
     Object.defineProperty(globalThis, 'Uint32Array', { configurable: true, get: () => { throw new Error('blocked'); } });
     try {
-      const report = describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app');
+      const report = describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space');
       assert.deepEqual(report.replaced, ['Uint32Array']);
       assert.equal(report['Uint32Array.error'], 'blocked');
       assert.equal(report['Uint32Array.accessor'], true);
@@ -84,7 +84,7 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
     const original = Object.getOwnPropertyDescriptor(globalThis, 'Uint32Array')!;
     Object.defineProperty(globalThis, 'Uint32Array', { configurable: true, get: () => null });
     try {
-      const report = describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app');
+      const report = describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space');
       assert.equal(report['Uint32Array.parent'], 'object');
       assert.equal(report['Uint32Array.accessor'], true);
     } finally {
@@ -98,7 +98,7 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
       construct: (_target, args) => new Lookalike(...(args as [number])),
     });
     assert.throws(() => getDataTypeFromTypedArray(new globalThis.Uint32Array(3)), /^Error: Uint32Array$/);
-    const report = describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app');
+    const report = describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space');
     assert.deepEqual(report.replaced, ['Uint32Array']);
     assert.equal(report['Uint32Array.instanceMatches'], false);
     assert.match(String(report['Uint32Array.instanceSource']), /^class extends NativeUint32Array/);
@@ -109,7 +109,7 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
     globalThis.Uint32Array = new Proxy(Lookalike, {
       construct: () => { throw new RangeError('no zero-length arrays'); },
     });
-    const report = describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app');
+    const report = describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space');
     assert.deepEqual(report.replaced, ['Uint32Array']);
     assert.equal(report['Uint32Array.parent'], 'Uint32Array');
     assert.equal(report['Uint32Array.instanceError'], 'no zero-length arrays');
@@ -123,7 +123,7 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
     const originalFloat = Object.getOwnPropertyDescriptor(globalThis, 'Float32Array')!;
     Object.defineProperty(globalThis, 'Float32Array', { configurable: true, get: () => { throw hostile; } });
     try {
-      const report = describeTypedArrayGlobals(scope, undefined, 'https://www.worldmonitor.app');
+      const report = describeTypedArrayGlobals(scope, undefined, 'https://app.penoptes.space');
       assert.deepEqual(report.replaced, ['Uint32Array', 'Float32Array']);
       assert.equal(report['Uint32Array.error'], 'unprintable thrown value');
       assert.equal(report['Float32Array.error'], 'unprintable thrown value');
@@ -135,7 +135,7 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
 
   it('survives Sentry normalization of contexts at the default depth', () => {
     globalThis.Uint32Array = lookalikeUint32Array();
-    const report = describeTypedArrayGlobals(scope, fakeDocument(['chrome-extension://abc/x.js']), 'https://www.worldmonitor.app');
+    const report = describeTypedArrayGlobals(scope, fakeDocument(['chrome-extension://abc/x.js']), 'https://app.penoptes.space');
     const normalized = normalize({ typed_array_globals: report }, 3) as { typed_array_globals: typeof report };
     assert.deepEqual(normalized.typed_array_globals, JSON.parse(JSON.stringify(report)));
   });
@@ -143,14 +143,14 @@ describe('typed-array global replacement (Sentry WORLDMONITOR-1KQ)', () => {
   it('lists the origins of scripts that are not ours, once each, without paths', () => {
     const doc = fakeDocument([
       '/assets/main-abc.js',
-      'https://www.worldmonitor.app/assets/x.js',
+      'https://app.penoptes.space/assets/x.js',
       null,
       'chrome-extension://abcdefghijklmnop/content.js?token=1',
       'chrome-extension://abcdefghijklmnop/other.js',
       'https://cdn.example.kr/sec/plugin.js',
     ]);
     assert.deepEqual(
-      describeTypedArrayGlobals(scope, doc, 'https://www.worldmonitor.app').foreignScriptOrigins,
+      describeTypedArrayGlobals(scope, doc, 'https://app.penoptes.space').foreignScriptOrigins,
       ['chrome-extension://abcdefghijklmnop', 'https://cdn.example.kr'],
     );
   });

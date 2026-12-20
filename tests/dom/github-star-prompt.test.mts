@@ -183,7 +183,7 @@ describe('boot gate and controller', () => {
     vi.advanceTimersByTime(STAR_PROMPT_IDLE_MS);
     toast()!.querySelector<HTMLButtonElement>('.update-toast-action')!.click();
     await flushImport();
-    expect(opened).toEqual(['https://github.com/koala73/worldmonitor']);
+    expect(opened).toEqual(['https://github.com/Eneja/penoptes']);
     expect(toast()).toBeNull();
     expect(localStorage.getItem(STAR_PROMPT_DISMISSED_KEY)).toBe('1');
     expect(tracked).toEqual(['shown', 'starred']);

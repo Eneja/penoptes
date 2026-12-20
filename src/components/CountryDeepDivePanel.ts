@@ -603,7 +603,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     for (const family of families) {
       const row = this.el('div', 'cdp-sources-row');
       row.dataset.family = family.family;
-      // snapshotAt is when WorldMonitor fetched the source (imagery: when its rollup was computed), not when anything was measured.
+      // snapshotAt is when Penoptes fetched the source (imagery: when its rollup was computed), not when anything was measured.
       const timeLabel = family.family === 'imagery' ? 'Computed' : 'Fetched';
       const time = family.snapshotAt ? `${timeLabel} ${family.snapshotAt.slice(0, 16).replace('T', ' ')} UTC` : `${timeLabel}: unknown`;
       row.append(
@@ -2431,7 +2431,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
       coverageBadge.style.display = 'none';
       coverageBadge.textContent = '';
 
-      const url = (this.source?.mode === 'host' ? (path: string) => `https://www.worldmonitor.app${path}` : toApiUrl)(`/api/intelligence/v1/compute-energy-shock?country_code=${encodeURIComponent(code)}&chokepoint_id=${encodeURIComponent(chokepoint)}&disruption_pct=${disruption}&fuel_mode=${encodeURIComponent(fuelModeSelect.value)}`);
+      const url = (this.source?.mode === 'host' ? (path: string) => `https://app.penoptes.space${path}` : toApiUrl)(`/api/intelligence/v1/compute-energy-shock?country_code=${encodeURIComponent(code)}&chokepoint_id=${encodeURIComponent(chokepoint)}&disruption_pct=${disruption}&fuel_mode=${encodeURIComponent(fuelModeSelect.value)}`);
       (this.source?.fetch ?? premiumFetch)(url, { signal: this.signal })
         .then((r) => { if (!r.ok) throw new Error('Scenario unavailable'); return r.json(); })
         .then((result) => result as ComputeEnergyShockScenarioResponse)
@@ -3749,7 +3749,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     const flag = this.el('span', 'cdp-flag', CountryDeepDivePanel.toFlagEmoji(code));
     const titleWrap = this.el('div', 'cdp-title-wrap');
     const name = this.el('h2', 'cdp-country-name', country);
-    const subtitle = this.el('div', 'cdp-country-subtitle', `WORLD MONITOR · COUNTRY BRIEF · ${code.toUpperCase()}`);
+    const subtitle = this.el('div', 'cdp-country-subtitle', `PENOPTES · COUNTRY BRIEF · ${code.toUpperCase()}`);
     titleWrap.append(subtitle, name);
 
     // `resetPanelContent` (called at the top of renderSkeleton) already
@@ -3760,7 +3760,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     const notifyHost = this.el('span', 'cdp-notify-link-host');
     if (this.source?.mode === 'host') {
       const link = this.el('a', 'cdp-action-btn', 'Follow / notifications on WorldMonitor') as HTMLAnchorElement;
-      link.href = `https://www.worldmonitor.app/dashboard?c=${encodeURIComponent(code)}`;
+      link.href = `https://app.penoptes.space/dashboard?c=${encodeURIComponent(code)}`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       followHost.append(link);
@@ -3811,7 +3811,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     const shareBtn = createShareLinkButton(t('components.countryBrief.shareLink'));
     shareBtn.addEventListener('click', () => {
       if (!this.currentCode || !this.currentName) return;
-      const url = `${this.source?.mode === 'host' ? 'https://www.worldmonitor.app' : window.location.origin}/dashboard?c=${encodeURIComponent(this.currentCode)}`;
+      const url = `${this.source?.mode === 'host' ? 'https://app.penoptes.space' : window.location.origin}/dashboard?c=${encodeURIComponent(this.currentCode)}`;
       void copyText(url).then((copied) => {
         if (copied) confirmShareLinkCopied(shareBtn);
       });

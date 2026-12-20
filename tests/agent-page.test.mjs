@@ -1,4 +1,4 @@
-// /agent: the page that tells AI agents how to connect to World Monitor.
+// /agent: the page that tells AI agents how to connect to Penoptes.
 // Pins the approved product description, the tool-count wording, the skills list
 // against skills/, SEO registration and the no-utm rule for internal links.
 import { describe, it } from 'node:test';
@@ -16,8 +16,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const PAGE = read('public/agent/index.html');
 const SCRIPT = read('public/agent/agent.js');
-const URL_CANONICAL = 'https://www.worldmonitor.app/agent/';
-const APPROVED_DESCRIPTION = 'World Monitor: real-time geopolitical intelligence dashboard. A free live map of conflicts, shipping, flights, markets and cyber, with an API and MCP server.';
+const URL_CANONICAL = 'https://app.penoptes.space/agent/';
+const APPROVED_DESCRIPTION = 'Penoptes: real-time geopolitical intelligence dashboard. A free live map of conflicts, shipping, flights, markets and cyber, with an API and MCP server.';
 
 const metaDescription = (html) => html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? null;
 
@@ -36,11 +36,11 @@ describe('/agent page content', () => {
     for (const id of ['claude', 'chatgpt', 'cursor', 'codex', 'gemini', 'grok-bot', 'generic']) {
       assert.match(PAGE, new RegExp(`<article class="client" id="${id}">`), id);
     }
-    assert.match(PAGE, /claude mcp add --transport http worldmonitor https:\/\/worldmonitor\.app\/mcp/);
-    assert.match(PAGE, /gemini mcp add --transport http worldmonitor https:\/\/worldmonitor\.app\/mcp/);
-    assert.match(PAGE, /codex mcp add worldmonitor --url https:\/\/worldmonitor\.app\/mcp/);
+    assert.match(PAGE, /claude mcp add --transport http worldmonitor https:\/\/penoptes\.space\/mcp/);
+    assert.match(PAGE, /gemini mcp add --transport http worldmonitor https:\/\/penoptes\.space\/mcp/);
+    assert.match(PAGE, /codex mcp add worldmonitor --url https:\/\/penoptes\.space\/mcp/);
     assert.match(PAGE, /<code>codex mcp login worldmonitor<\/code>/);
-    assert.match(PAGE, /&quot;url&quot;: &quot;https:\/\/worldmonitor\.app\/mcp&quot;/);
+    assert.match(PAGE, /&quot;url&quot;: &quot;https:\/\/penoptes\.space\/mcp&quot;/);
   });
 
   it('lists exactly the published skills and the one-command install', () => {

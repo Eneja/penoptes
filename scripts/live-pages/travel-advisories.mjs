@@ -204,7 +204,7 @@ function countPhrase(count, singular, plural = `${singular}s`) {
 }
 
 export function travelAdvisoriesAnswer(record) {
-  if (!record) return 'World Monitor has no current reading of the US, UK and Australian travel advisory registers.';
+  if (!record) return 'Penoptes has no current reading of the US, UK and Australian travel advisory registers.';
   const usTop = record.counts.US['do-not-travel'];
   const auTop = record.counts.AU['do-not-travel'];
   const uk = record.hasUK === true ? ` The UK Foreign Office advises against all travel to the whole of ${countPhrase(record.counts.UK[4], 'country', 'countries')}.` : '';
@@ -779,7 +779,7 @@ export const travelAdvisoriesPage = Object.freeze({
   slug: 'travel-advisory-map',
   path: '/tools/travel-advisory-map/',
   statusPath: '/api/intelligence/v1/list-security-advisories?public=1',
-  title: 'Travel Advisory Map: US, UK and Australia | World Monitor',
+  title: 'Travel Advisory Map: US, UK and Australia | Penoptes',
   h1: 'Travel advisory map',
   question: 'Which countries do the US, UK and Australia warn against travelling to?',
   description: 'US State Department, UK Foreign Office and Australian Smartraveller travel advice on one world map, with US embassy alerts and CDC health notices.',
@@ -790,8 +790,8 @@ export const travelAdvisoriesPage = Object.freeze({
     const usDoNot = record.counts.US['do-not-travel'];
     const auDoNot = record.counts.AU['do-not-travel'];
     const candidates = [
-      `Travel Advisory Map: ${usDoNot} Do Not Travel | World Monitor`,
-      `Travel Advisories: ${usDoNot} Level 4 Warnings | World Monitor`,
+      `Travel Advisory Map: ${usDoNot} Do Not Travel | Penoptes`,
+      `Travel Advisories: ${usDoNot} Level 4 Warnings | Penoptes`,
     ];
     const title = (candidates.find((t) => t.length <= 60) ?? candidates.at(-1)).slice(0, 60);
     const description = `Live travel warnings: US warns Do Not Travel for ${usDoNot} countries, Australia ${auDoNot}. US & AU differ on ${record.disagree.length} destinations.`.slice(0, 160);
@@ -837,9 +837,9 @@ export const travelAdvisoriesPage = Object.freeze({
       <h2>How the UK's advice works</h2>
       <p>The UK Foreign, Commonwealth &amp; Development Office does not use levels. For most destinations it gives no warning against travel. Otherwise it advises against all travel, or against all but essential travel, either to the whole country or to parts of it, and a country can carry both kinds of warning for different regions. The map colours each country by its strongest UK warning, so a country with a warning for one region shows that warning across the whole shape. Because the scales differ, the page does not score the UK against the US or Australia; it lists the destinations where the UK warns against the whole country beside the other two governments' levels.</p>
       <h2>Embassy alerts and health notices</h2>
-      <p>A US embassy alert covers a specific event, such as a demonstration or a security incident, and the page shows the latest one posted in the last 30 days for the countries whose embassy publishes a feed World Monitor reads. A CDC travel health notice covers an outbreak or health risk, on its own four levels, and some apply to only part of a country. Neither changes a country's travel advisory level.</p>
+      <p>A US embassy alert covers a specific event, such as a demonstration or a security incident, and the page shows the latest one posted in the last 30 days for the countries whose embassy publishes a feed Penoptes reads. A CDC travel health notice covers an outbreak or health risk, on its own four levels, and some apply to only part of a country. Neither changes a country's travel advisory level.</p>
       <h2>Why the governments disagree</h2>
       <p>Each government writes advice for its own citizens, weighing its consular reach, diplomatic ties and the risks its travellers face. A difference is not an error in any register. Where the US and Australia differ by two or more levels, both pages are worth reading in full.</p>
       <h2>How current this is</h2>
-      <p>World Monitor reads every register every hour. The date beside each level is the date the government's feed gives for that advisory, which is usually when it was last reissued. This page restates official advice and is not travel advice of its own.</p>`,
+      <p>Penoptes reads every register every hour. The date beside each level is the date the government's feed gives for that advisory, which is usually when it was last reissued. This page restates official advice and is not travel advice of its own.</p>`,
 });

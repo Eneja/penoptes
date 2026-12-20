@@ -1,4 +1,4 @@
-// #12102: most World Monitor datasets never reached the WM Analyst prompt.
+// #12102: most Penoptes datasets never reached the Penoptes Analyst prompt.
 // A small model call now picks, from a fixed tool list, the data a question
 // needs; each pick loads a hand-written block. These tests pin the list, the
 // reply parsing, the fail-open behaviour and every new block's rendering.
@@ -783,7 +783,7 @@ describe('loadDatasetBlocksWithRoute', () => {
     assert.deepEqual(blocks.map((b) => b.id), ['earthquakes', 'weatherAlerts']);
     assert.ok(blocks[1]!.loaded);
     assert.ok(blocks[1]!.text.startsWith(`${DATASET_SECTION_PREFIX}Weather Alerts\n`));
-    assert.ok(blocks[1]!.text.endsWith('\nIn World Monitor: the Weather Alerts map layer.'));
+    assert.ok(blocks[1]!.text.endsWith('\nIn Penoptes: the Weather Alerts map layer.'));
   });
 
   it('loads once a dataset both the phrases and the router chose', async () => {
@@ -832,7 +832,7 @@ describe('loadDatasetBlocksWithRoute', () => {
       read: async () => ({ status: 'error', data: null, fetchedAt: null }),
     });
     assert.equal(blocks[0]!.loaded, false);
-    assert.match(blocks[0]!.text, /^World Monitor Data: Reservoir Levels\nThis dataset did not load for this answer/);
+    assert.match(blocks[0]!.text, /^Penoptes Data: Reservoir Levels\nThis dataset did not load for this answer/);
   });
 });
 
@@ -849,9 +849,9 @@ describe('assembleAnalystContext with the data router (#12102)', { concurrency: 
     const ctx = await assembleAnalystContext(undefined, 'all', question, question, { routingDecisionPromise: DEFAULT_ROUTING() });
     assert.deepEqual(ctx.dataRoute, { status: 'picked', picks: [{ tool: 'get_supply_chain_data', datasets: [] }] });
     const turn = buildAnalystUserTurn(ctx, 'all', question);
-    assert.match(turn, /## World Monitor Data: Freight Rates\n/);
+    assert.match(turn, /## Penoptes Data: Freight Rates\n/);
     assert.match(turn, /BDI - Baltic Dry Index: 3,298 on 2026-12-04/);
-    assert.match(turn, /In World Monitor: the Supply Chain panel\./);
+    assert.match(turn, /In Penoptes: the Supply Chain panel\./);
     assert.ok(ctx.activeSources.includes('Freight'));
   });
 
@@ -901,7 +901,7 @@ describe('assembleAnalystContext with the data router (#12102)', { concurrency: 
     });
     assert.deepEqual(harness.llmCalls.map((call) => call.user), ['Is the reservoir behind the Aswan dam low? What about Ethiopia?']);
     const turn = buildAnalystUserTurn(ctx, 'all', 'What about Ethiopia?');
-    assert.match(turn, /## World Monitor Data: Reservoir Levels\n/);
+    assert.match(turn, /## Penoptes Data: Reservoir Levels\n/);
     assert.match(turn, /Grand Ethiopian Renaissance Dam reservoir \(Ethiopia, Blue Nile\)/);
   });
 
@@ -1567,7 +1567,7 @@ describe('router-only blocks from a production snapshot', () => {
 
   it('fear and greed: the composite, and the CNN reading kept apart from it', () => {
     const text = buildFearGreed(payload('market:fear-greed:v1'), input('What does the Fear and Greed index say?'))!;
-    assert.match(text, /^World Monitor's Fear & Greed composite for US markets: 51 of 100, "Neutral", neither fear nor greed \(previous reading 55\)\. 0 is extreme fear, 100 extreme greed\. It blends ten categories and is not the CNN index\. Computed 2026-12-07 18:03 UTC\.\nCNN Fear & Greed, a separate index that is one of its inputs: 32, "Fear"\.\n/);
+    assert.match(text, /^Penoptes's Fear & Greed composite for US markets: 51 of 100, "Neutral", neither fear nor greed \(previous reading 55\)\. 0 is extreme fear, 100 extreme greed\. It blends ten categories and is not the CNN index\. Computed 2026-12-07 18:03 UTC\.\nCNN Fear & Greed, a separate index that is one of its inputs: 32, "Fear"\.\n/);
     assert.match(text, /\nCategory scores that make up the composite \(0 fear to 100 greed\): trend 19, momentum 36, .* breadth 77\.\n/);
     const fearful = payload('market:fear-greed:v1');
     Object.assign(fearful.composite, { score: 22, label: 'Extreme Fear' });
@@ -1670,7 +1670,7 @@ describe('router-only blocks from a production snapshot', () => {
 
   it('reddit posts: what the list is, with posts that share a word with the question first', () => {
     const text = buildRedditPosts(payload('intelligence:social:reddit:v1'), input('What is trending on Reddit about Ukraine?'))!;
-    assert.match(text, /^The 16 fastest-rising Reddit posts World Monitor holds, all from r\/worldnews\. It follows a short list of news subreddits, not all of Reddit\. Ranked by a velocity score that favours recent, well-upvoted posts\. It is what Reddit users are upvoting, not a measure of what is happening\. Snapshot 2026-12-07 17:57 UTC\./);
+    assert.match(text, /^The 16 fastest-rising Reddit posts Penoptes holds, all from r\/worldnews\. It follows a short list of news subreddits, not all of Reddit\. Ranked by a velocity score that favours recent, well-upvoted posts\. It is what Reddit users are upvoting, not a measure of what is happening\. Snapshot 2026-12-07 17:57 UTC\./);
     assert.match(text, /\n4 of the 16 share a word with the question and lead\.\n- r\/worldnews: [^\n]*Ukra[^\n]* \(259 points, 2 comments, posted 2026-12-07 15:27 UTC\)\n/);
     assert.match(text, /\nShows \d+ of 16 posts, fastest-rising first\.$/);
     assert.doesNotMatch(buildRedditPosts(payload('intelligence:social:reddit:v1'), input('What is trending?'))!, /share a word with the question/);
@@ -1763,7 +1763,7 @@ describe('router-only blocks from a production snapshot', () => {
     const quiet = buildTemporalAnomalies(payload('temporal:anomalies:v1'), input('Is anything unusual happening today?'))!;
     assert.equal(quiet, [
       'Worldwide activity counts compared with the usual level for the same weekday and month, for: news volume, satellite fire detections, military flights, vessel counts, vessel tracking gaps. One count per type for the whole world, not per country. Computed 2026-12-07 19:54 UTC.',
-      'No count is flagged right now. A type is checked only once it has enough history for the same weekday and month, and it is not known which types have enough history, so no flagged count does not show that activity is normal. This covers only those activity types, not everything in World Monitor.',
+      'No count is flagged right now. A type is checked only once it has enough history for the same weekday and month, and it is not known which types have enough history, so no flagged count does not show that activity is normal. This covers only those activity types, not everything in Penoptes.',
     ].join('\n'));
 
     // Rows as server/worldmonitor/infrastructure/v1/list-temporal-anomalies.ts writes them.

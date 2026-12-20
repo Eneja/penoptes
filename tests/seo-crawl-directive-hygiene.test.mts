@@ -69,7 +69,7 @@ describe('SEO crawl-directive hygiene (#7380)', () => {
       const variantHtml = renderVariantDashboardHtml(fullHtml, variant);
       assert.match(
         variantHtml,
-        new RegExp(`<link rel="icon" type="image/png" sizes="192x192" href="https://${variant}\\.worldmonitor\\.app/favico/${variant}/android-chrome-192x192\\.png" />`),
+        new RegExp(`<link rel="icon" type="image/png" sizes="192x192" href="https://${variant}\\.penoptes\\.space/favico/${variant}/android-chrome-192x192\\.png" />`),
         `${variant} dashboard HTML must declare its own 192x192 square favicon`,
       );
     }
@@ -161,7 +161,7 @@ describe('SEO crawl-directive hygiene (#7380)', () => {
       '/blog/',
       '/docs',
       '/pro#pricing',
-      'https://github.com/koala73/worldmonitor',
+      'https://github.com/Eneja/penoptes',
     ]) {
       assert.ok(noScript.includes(`href="${href}`), `no-JavaScript fallback should link to ${href}`);
     }
@@ -169,20 +169,20 @@ describe('SEO crawl-directive hygiene (#7380)', () => {
 
   it('308-redirects bots away from ?ref= / utm_* duplicate dashboard URLs', () => {
     const res = middleware(
-      new Request('https://finance.worldmonitor.app/dashboard?ref=welcome-pricing-free', {
+      new Request('https://finance.penoptes.space/dashboard?ref=welcome-pricing-free', {
         headers: { 'user-agent': 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' },
       }),
     );
     assert.ok(res instanceof Response);
     assert.equal(res.status, 308);
-    assert.equal(res.headers.get('location'), 'https://finance.worldmonitor.app/dashboard');
+    assert.equal(res.headers.get('location'), 'https://finance.penoptes.space/dashboard');
     assert.equal(res.headers.get('vary'), 'User-Agent');
     assert.equal(res.headers.get('cache-control'), 'private, no-store');
   });
 
   it('leaves human traffic with referral params untouched for client capture', () => {
     const res = middleware(
-      new Request('https://finance.worldmonitor.app/dashboard?ref=partner123', {
+      new Request('https://finance.penoptes.space/dashboard?ref=partner123', {
         headers: {
           'user-agent':
             'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
@@ -194,7 +194,7 @@ describe('SEO crawl-directive hygiene (#7380)', () => {
 
   it('passes AI crawlers through to the canonical variant dashboard', () => {
     const res = middleware(
-      new Request('https://tech.worldmonitor.app/', {
+      new Request('https://tech.penoptes.space/', {
         headers: { 'user-agent': 'Mozilla/5.0 GPTBot/1.1' },
       }),
     );

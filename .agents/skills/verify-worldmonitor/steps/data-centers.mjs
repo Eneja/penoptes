@@ -32,7 +32,7 @@ export default async function ({ page, base, shot, log }) {
     extractRequestedAt ??= Date.now() - t0;
   });
   // The basemap hosts allow only production origins; re-serve them with CORS so the map is not blank.
-  await page.route(/r2\.dev\/.*\.pmtiles|maps\.worldmonitor\.app\//, async (route) => {
+  await page.route(/r2\.dev\/.*\.pmtiles|maps\.penoptes\.space\//, async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, headers: { ...response.headers(), 'access-control-allow-origin': '*' } });
   });

@@ -8,15 +8,15 @@ import { evidenceScreenshot } from './evidence-screenshot';
 test.use({ serviceWorkers: 'block' });
 
 const REFUSAL_UPGRADE_URL =
-  'https://www.worldmonitor.app/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal';
+  'https://app.penoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal';
 
 const NON_CHATGPT_REFUSAL = {
   isError: true,
-  content: [{ type: 'text', text: 'Live intelligence tools require WorldMonitor Pro.' }],
+  content: [{ type: 'text', text: 'Live intelligence tools require Penoptes Pro.' }],
   _meta: {
     'worldmonitor/refusal': {
       reason: 'upgrade-required',
-      message: 'Live intelligence tools require WorldMonitor Pro.',
+      message: 'Live intelligence tools require Penoptes Pro.',
       nextStep: 'Free accounts include 5 cached-data calls/day across 3 session windows. Upgrade for unlimited live tools and interactive dashboards.',
       upgradeUrl: REFUSAL_UPGRADE_URL,
       ctaLabel: 'Upgrade to Pro ($14.99/mo)',
@@ -26,11 +26,11 @@ const NON_CHATGPT_REFUSAL = {
 
 const CHATGPT_REFUSAL = {
   isError: true,
-  content: [{ type: 'text', text: 'This tool requires a paid WorldMonitor plan. The free account allowance covers cached-data tools only.' }],
+  content: [{ type: 'text', text: 'This tool requires a paid Penoptes plan. The free account allowance covers cached-data tools only.' }],
   _meta: {
     'worldmonitor/refusal': {
       reason: 'upgrade-required',
-      message: 'This tool requires a paid WorldMonitor plan.',
+      message: 'This tool requires a paid Penoptes plan.',
       nextStep: 'The free account allowance covers cached-data tools only (5 calls/day across 3 request windows/day).',
     },
   },
@@ -78,7 +78,7 @@ async function mountPluginInHost(
   await page.route('**/mcp-ui-refusal-host', (route) =>
     route.fulfill({
       contentType: 'text/html',
-      body: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCP App Refusal Host</title><body style="margin:0;padding:16px;background:#0a0a0a;color:#e8e8e8;font-family:system-ui"><iframe title="WorldMonitor MCP App" sandbox="allow-scripts" style="width:100%;height:260px;border:1px solid #262626;display:block"></iframe></body>',
+      body: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCP App Refusal Host</title><body style="margin:0;padding:16px;background:#0a0a0a;color:#e8e8e8;font-family:system-ui"><iframe title="Penoptes MCP App" sandbox="allow-scripts" style="width:100%;height:260px;border:1px solid #262626;display:block"></iframe></body>',
     }),
   );
 
@@ -109,7 +109,7 @@ async function mountPluginInHost(
 
   await page.goto('/mcp-ui-refusal-host');
   const html = buildPluginShell({
-    origin: 'https://www.worldmonitor.app',
+    origin: 'https://app.penoptes.space',
     entry,
     root,
     informOnly: opts.informOnly,
@@ -153,7 +153,7 @@ test('news dashboard opening refusal hides empty map/toolbars, invokes ui/open-l
 
   const card = frame.locator('.wm-refusal-card');
   await expect(card).toBeVisible();
-  await expect(card).toContainText('Live intelligence tools require WorldMonitor Pro.');
+  await expect(card).toContainText('Live intelligence tools require Penoptes Pro.');
   await expect(frame.locator('#pluginRoot')).toBeHidden();
   await expect(frame.locator('#pluginActions')).toBeHidden();
 
@@ -173,7 +173,7 @@ test('news dashboard opening refusal hides empty map/toolbars, invokes ui/open-l
     initialResult: CHATGPT_REFUSAL,
   });
   await expect(chatGpt.frame.locator('.wm-refusal-card')).toBeVisible();
-  await expect(chatGpt.frame.locator('.wm-refusal-card')).toContainText('This tool requires a paid WorldMonitor plan.');
+  await expect(chatGpt.frame.locator('.wm-refusal-card')).toContainText('This tool requires a paid Penoptes plan.');
   await expect(chatGpt.frame.locator('.wm-refusal-cta')).toHaveCount(0);
   await expect(chatGpt.frame.locator('.wm-refusal-url')).toHaveCount(0);
   await evidenceScreenshot(page, { path: info.outputPath('widget-refusal-chatgpt.png'), fullPage: true });
@@ -223,7 +223,7 @@ test('country brief renders refusal card when country-picker click queues during
     releaseInit();
   }
   await expect(picker.frame.locator('.wm-refusal-card')).toBeVisible();
-  await expect(picker.frame.locator('.wm-refusal-card')).toContainText('Live intelligence tools require WorldMonitor Pro.');
+  await expect(picker.frame.locator('.wm-refusal-card')).toContainText('Live intelligence tools require Penoptes Pro.');
   await evidenceScreenshot(page, { path: info.outputPath('country-queued-startup-refusal.png'), fullPage: true });
   await picker.frame.getByRole('button', { name: 'Upgrade to Pro ($14.99/mo)' }).click();
   await expect.poll(() => picker.openedLinks).toEqual([REFUSAL_UPGRADE_URL]);
@@ -321,7 +321,7 @@ test('inline country-risk and shared-shell views render refusal cards and handle
 
     const frame = page.frameLocator('iframe');
     await expect(frame.locator('#card')).toBeHidden();
-    await expect(frame.locator('#empty')).toContainText('Live intelligence tools require WorldMonitor Pro.');
+    await expect(frame.locator('#empty')).toContainText('Live intelligence tools require Penoptes Pro.');
     await expect(frame.locator('#refusal-actions')).toBeVisible();
     await frame.getByRole('button', { name: 'Upgrade to Pro ($14.99/mo)' }).click();
     await expect.poll(() => page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)).toEqual([REFUSAL_UPGRADE_URL]);

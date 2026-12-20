@@ -263,7 +263,7 @@ describe('listTechEvents cold-start cache write', () => {
   }
 
   function ctxFor(path: string) {
-    return { request: new Request(`https://worldmonitor.app${path}`), pathParams: {}, headers: {} } as never;
+    return { request: new Request(`https://penoptes.space${path}`), pathParams: {}, headers: {} } as never;
   }
 
   it('uses the same UTC cutoff when the server crosses spring DST', async () => {

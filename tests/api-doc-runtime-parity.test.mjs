@@ -33,14 +33,14 @@ describe('API documentation stays aligned with runtime policy boundaries', () =>
   });
 
   it('separates the wildcard-CORS reporting sink from origin-gated operational routes', async () => {
-    const reportPreflight = await securityReportHandler(new Request('https://worldmonitor.app/api/security/report', {
+    const reportPreflight = await securityReportHandler(new Request('https://penoptes.space/api/security/report', {
       method: 'OPTIONS',
       headers: { Origin: 'https://untrusted.example' },
     }));
     assert.equal(reportPreflight.status, 204);
     assert.equal(reportPreflight.headers.get('Access-Control-Allow-Origin'), '*');
 
-    const hostileRequest = () => new Request('https://worldmonitor.app/api/internal', {
+    const hostileRequest = () => new Request('https://penoptes.space/api/internal', {
       headers: { Origin: 'https://untrusted.example' },
     });
     for (const handler of [analyticsHealthHandler, correlationRuntimeModeHandler]) {
@@ -92,7 +92,7 @@ describe('API documentation stays aligned with runtime policy boundaries', () =>
 
   it('describes method-aware markdown and social-preview bot-gate carve-outs', () => {
     const callMiddleware = (path, { method = 'GET', userAgent } = {}) => middleware(new Request(
-      `https://worldmonitor.app${path}`,
+      `https://penoptes.space${path}`,
       { method, headers: userAgent ? { 'user-agent': userAgent } : {} },
     ));
     assert.equal(callMiddleware('/api/health.md', { userAgent: 'curl/8.7.1' }), undefined);

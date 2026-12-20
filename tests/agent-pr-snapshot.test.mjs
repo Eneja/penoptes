@@ -50,7 +50,7 @@ function minimalPrResponse({ baseOid, headOid }) {
           headRepository: {
             nameWithOwner: 'koala73/worldmonitor',
             owner: { login: 'koala73' },
-            url: 'https://github.com/koala73/worldmonitor',
+            url: 'https://github.com/Eneja/penoptes',
           },
           isCrossRepository: false,
           isDraft: false,
@@ -59,7 +59,7 @@ function minimalPrResponse({ baseOid, headOid }) {
           number: 123,
           reviewThreads: { nodes: [], pageInfo: { endCursor: null, hasNextPage: false } },
           state: 'OPEN',
-          url: 'https://github.com/koala73/worldmonitor/pull/123',
+          url: 'https://github.com/Eneja/penoptes/pull/123',
         },
       },
     },
@@ -83,21 +83,21 @@ describe('agent PR snapshot', () => {
 
   it('parses HTTPS and SSH GitHub origins', () => {
     assert.equal(
-      parseGitHubRemote('https://github.com/koala73/worldmonitor.git').nameWithOwner,
+      parseGitHubRemote('https://github.com/Eneja/penoptes.git').nameWithOwner,
       'koala73/worldmonitor',
     );
     assert.equal(
       parseGitHubRemote('git@github.com:koala73/worldmonitor.git').nameWithOwner,
       'koala73/worldmonitor',
     );
-    const tokenized = parseGitHubRemote('https://secret-token@github.com/koala73/worldmonitor.git');
-    assert.equal(tokenized.canonicalUrl, 'https://github.com/koala73/worldmonitor');
+    const tokenized = parseGitHubRemote('https://secret-token@github.com/Eneja/penoptes.git');
+    assert.equal(tokenized.canonicalUrl, 'https://github.com/Eneja/penoptes');
     assert.equal(JSON.stringify(tokenized).includes('secret-token'), false);
   });
 
   it('accepts only a PR number or GitHub pull-request URL', () => {
     assert.equal(parsePrNumber('123'), 123);
-    assert.equal(parsePrNumber('https://github.com/koala73/worldmonitor/pull/123'), 123);
+    assert.equal(parsePrNumber('https://github.com/Eneja/penoptes/pull/123'), 123);
     assert.throws(
       () => parsePrNumber('https://github.com/other/repo/pull/123', 'koala73/worldmonitor'),
       /not koala73\/worldmonitor/,
@@ -109,7 +109,7 @@ describe('agent PR snapshot', () => {
     const runner = (file, args) => {
       const command = args.join(' ');
       if (file === 'git' && command === 'remote get-url origin') {
-        return { status: 0, stderr: '', stdout: 'https://github.com/koala73/worldmonitor.git\n' };
+        return { status: 0, stderr: '', stdout: 'https://github.com/Eneja/penoptes.git\n' };
       }
       if (file === 'git' && command === 'rev-parse HEAD') {
         return { status: 0, stderr: '', stdout: `${oid('a')}\n` };
@@ -135,7 +135,7 @@ describe('agent PR snapshot', () => {
     const runner = (file, args, options) => {
       const command = args.join(' ');
       if (file === 'git' && command === 'remote get-url origin') {
-        return { status: 0, stderr: '', stdout: 'https://github.com/koala73/worldmonitor.git\n' };
+        return { status: 0, stderr: '', stdout: 'https://github.com/Eneja/penoptes.git\n' };
       }
       if (file === 'git' && command === 'fetch --no-tags origin main') {
         fetchOptions = options;
@@ -171,7 +171,7 @@ describe('agent PR snapshot', () => {
         };
       }
       if (file === 'git' && command === 'remote get-url origin') {
-        return { status: 0, stderr: '', stdout: 'https://github.com/koala73/worldmonitor.git\n' };
+        return { status: 0, stderr: '', stdout: 'https://github.com/Eneja/penoptes.git\n' };
       }
       if (file === 'git' && command === 'fetch --no-tags origin main') {
         return { status: 0, stderr: '', stdout: '' };
@@ -211,7 +211,7 @@ describe('agent PR snapshot', () => {
     const runner = (file, args) => {
       const command = args.join(' ');
       if (file === 'git' && command === 'remote get-url origin') {
-        return { status: 0, stderr: '', stdout: 'https://github.com/koala73/worldmonitor.git\n' };
+        return { status: 0, stderr: '', stdout: 'https://github.com/Eneja/penoptes.git\n' };
       }
       if (file === 'git' && command === 'rev-parse HEAD') {
         return { status: 0, stderr: '', stdout: `${oid('a')}\n` };
@@ -309,7 +309,7 @@ describe('agent PR snapshot', () => {
           networkTimeouts.set(command.split(' ')[0], options.timeout);
         }
         if (command === 'remote get-url origin') {
-          return { status: 0, stderr: '', stdout: 'https://github.com/koala73/worldmonitor.git\n' };
+          return { status: 0, stderr: '', stdout: 'https://github.com/Eneja/penoptes.git\n' };
         }
         if (command === 'rev-parse HEAD') return { status: 0, stderr: '', stdout: `${headOid}\n` };
         if (command === 'rev-parse origin/main') {
@@ -321,7 +321,7 @@ describe('agent PR snapshot', () => {
         if (command.includes('@{upstream}')) {
           return { status: 0, stderr: '', stdout: 'origin/codex/agent-tools\n' };
         }
-        if (command === `ls-remote https://github.com/koala73/worldmonitor refs/heads/codex/agent-tools`) {
+        if (command === `ls-remote https://github.com/Eneja/penoptes refs/heads/codex/agent-tools`) {
           return { status: 0, stderr: '', stdout: `${headOid}\trefs/heads/codex/agent-tools\n` };
         }
         return { status: 0, stderr: '', stdout: '' };
@@ -362,7 +362,7 @@ describe('agent PR snapshot', () => {
                 headRepository: {
                   nameWithOwner: 'koala73/worldmonitor',
                   owner: { login: 'koala73' },
-                  url: 'https://github.com/koala73/worldmonitor',
+                  url: 'https://github.com/Eneja/penoptes',
                 },
                 isCrossRepository: false,
                 isDraft: false,
@@ -376,7 +376,7 @@ describe('agent PR snapshot', () => {
                         author: { login: 'reviewer' },
                         body: 'Please change the rendering path.',
                         createdAt: '2026-08-15T00:00:00Z',
-                        url: 'https://github.com/koala73/worldmonitor/pull/123#discussion_r1',
+                        url: 'https://github.com/Eneja/penoptes/pull/123#discussion_r1',
                       }],
                     },
                     diffSide: 'RIGHT',
@@ -390,7 +390,7 @@ describe('agent PR snapshot', () => {
                 },
                 state: 'OPEN',
                 title: 'Agent tools',
-                url: 'https://github.com/koala73/worldmonitor/pull/123',
+                url: 'https://github.com/Eneja/penoptes/pull/123',
               },
             },
           },

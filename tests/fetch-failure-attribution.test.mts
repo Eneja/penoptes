@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 
 import { annotateFetchFailure } from '../src/services/fetch-failure-attribution.ts';
 
-const ORIGIN = 'https://www.worldmonitor.app/dashboard';
+const ORIGIN = 'https://app.penoptes.space/dashboard';
 
 let savedLocation: unknown;
 
@@ -45,20 +45,20 @@ const messageOf = (value: unknown): string =>
 describe('annotateFetchFailure — annotation', () => {
   it('appends the host to a bare Chrome/Edge "Failed to fetch"', () => {
     const original = fetchFailure('Failed to fetch');
-    const result = annotateFetchFailure(original, 'https://abacus.worldmonitor.app/api/send');
-    assert.equal(messageOf(result), 'Failed to fetch (abacus.worldmonitor.app)');
+    const result = annotateFetchFailure(original, 'https://abacus.penoptes.space/api/send');
+    assert.equal(messageOf(result), 'Failed to fetch (abacus.penoptes.space)');
   });
 
   it('annotates a first-party API failure too — the allowlist decides, not this module', () => {
     const original = fetchFailure('Failed to fetch');
-    const result = annotateFetchFailure(original, 'https://api.worldmonitor.app/api/bootstrap');
-    assert.equal(messageOf(result), 'Failed to fetch (api.worldmonitor.app)');
+    const result = annotateFetchFailure(original, 'https://api.penoptes.space/api/bootstrap');
+    assert.equal(messageOf(result), 'Failed to fetch (api.penoptes.space)');
   });
 
   it('keeps the value a TypeError so beforeSend shape detectors still match', () => {
-    const result = annotateFetchFailure(fetchFailure('Failed to fetch'), 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure(fetchFailure('Failed to fetch'), 'https://api.penoptes.space/x');
     // Assert the annotation actually happened first, or this passes on a no-op.
-    assert.equal(messageOf(result), 'Failed to fetch (api.worldmonitor.app)');
+    assert.equal(messageOf(result), 'Failed to fetch (api.penoptes.space)');
     assert.ok(result instanceof TypeError, 'must stay a TypeError');
     assert.equal((result as Error).name, 'TypeError');
   });
@@ -71,7 +71,7 @@ describe('annotateFetchFailure — annotation', () => {
     // With `cause` set, the host suffix never reaches the allowlist and nothing
     // is ever suppressed. This assertion is the guard against re-adding it.
     const original = fetchFailure('Failed to fetch');
-    const result = annotateFetchFailure(original, 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure(original, 'https://api.penoptes.space/x');
     assert.equal(
       (result as { cause?: unknown }).cause,
       undefined,
@@ -83,7 +83,7 @@ describe('annotateFetchFailure — annotation', () => {
 
   it('preserves the original stack rather than pointing at the wrapper', () => {
     const original = fetchFailure('Failed to fetch');
-    const result = annotateFetchFailure(original, 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure(original, 'https://api.penoptes.space/x');
     // Must be a DIFFERENT object that nonetheless carries the original stack —
     // asserting the stack alone would pass on a no-op passthrough.
     assert.notEqual(result, original, 'annotation must produce a new error');
@@ -118,19 +118,19 @@ describe('annotateFetchFailure — annotation', () => {
     // changes no verdict today; it is done for consistency and so the value is
     // already correct if that entry is ever narrowed.
     const original = fetchFailure('Load failed');
-    const result = annotateFetchFailure(original, 'https://api.worldmonitor.app/x');
-    assert.equal(messageOf(result), 'Load failed (api.worldmonitor.app)');
+    const result = annotateFetchFailure(original, 'https://api.penoptes.space/x');
+    assert.equal(messageOf(result), 'Load failed (api.penoptes.space)');
   });
 
   it('resolves a relative URL against location before naming the host', () => {
     const result = annotateFetchFailure(fetchFailure('Failed to fetch'), '/api/bootstrap');
-    assert.equal(messageOf(result), 'Failed to fetch (www.worldmonitor.app)');
+    assert.equal(messageOf(result), 'Failed to fetch (app.penoptes.space)');
   });
 
   it('reads the URL from a Request input', () => {
-    const request = new Request('https://api.worldmonitor.app/api/bootstrap');
+    const request = new Request('https://api.penoptes.space/api/bootstrap');
     const result = annotateFetchFailure(fetchFailure('Failed to fetch'), request);
-    assert.equal(messageOf(result), 'Failed to fetch (api.worldmonitor.app)');
+    assert.equal(messageOf(result), 'Failed to fetch (api.penoptes.space)');
   });
 
   it('reads the URL from a URL input', () => {
@@ -144,8 +144,8 @@ describe('annotateFetchFailure — annotation', () => {
 
 describe('annotateFetchFailure — pass-through', () => {
   it('never double-annotates a message the browser already host-suffixed', () => {
-    const original = fetchFailure('Failed to fetch (api.worldmonitor.app)');
-    const result = annotateFetchFailure(original, 'https://api.worldmonitor.app/x');
+    const original = fetchFailure('Failed to fetch (api.penoptes.space)');
+    const result = annotateFetchFailure(original, 'https://api.penoptes.space/x');
     assert.equal(result, original, 'must be the same object, untouched');
   });
 
@@ -159,7 +159,7 @@ describe('annotateFetchFailure — pass-through', () => {
   it('leaves an AbortError alone even when its message looks like a fetch failure', () => {
     const abort = new Error('Failed to fetch');
     abort.name = 'AbortError';
-    const result = annotateFetchFailure(abort, 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure(abort, 'https://api.penoptes.space/x');
     assert.equal(result, abort, 'an abort must never be rewritten');
   });
 
@@ -170,7 +170,7 @@ describe('annotateFetchFailure — pass-through', () => {
     const reason = new TypeError('Failed to fetch');
     const controller = new AbortController();
     controller.abort(reason);
-    const result = annotateFetchFailure(reason, 'https://api.worldmonitor.app/x', {
+    const result = annotateFetchFailure(reason, 'https://api.penoptes.space/x', {
       signal: controller.signal,
     });
     assert.equal(result, reason, 'the caller must get its own reason object back');
@@ -180,13 +180,13 @@ describe('annotateFetchFailure — pass-through', () => {
     const controller = new AbortController();
     const reason = new TypeError('Failed to fetch');
     controller.abort(reason);
-    const request = new Request('https://api.worldmonitor.app/x', { signal: controller.signal });
+    const request = new Request('https://api.penoptes.space/x', { signal: controller.signal });
     assert.equal(annotateFetchFailure(reason, request), reason);
   });
 
   it('leaves a non-fetch TypeError alone', () => {
     const other = new TypeError('x.toLowerCase is not a function');
-    const result = annotateFetchFailure(other, 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure(other, 'https://api.penoptes.space/x');
     assert.equal(result, other);
   });
 
@@ -194,7 +194,7 @@ describe('annotateFetchFailure — pass-through', () => {
     // Anchored matching only — a message that merely CONTAINS the phrase is not
     // the engine-emitted failure and must not be rewritten.
     const other = new TypeError('Failed to fetch the widget catalogue');
-    const result = annotateFetchFailure(other, 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure(other, 'https://api.penoptes.space/x');
     assert.equal(result, other);
   });
 
@@ -205,7 +205,7 @@ describe('annotateFetchFailure — pass-through', () => {
   });
 
   it('leaves a non-Error rejection alone', () => {
-    const result = annotateFetchFailure('just a string', 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure('just a string', 'https://api.penoptes.space/x');
     assert.equal(result, 'just a string');
   });
 
@@ -215,7 +215,7 @@ describe('annotateFetchFailure — pass-through', () => {
     // object does: without the guard it would be rewritten into a TypeError,
     // silently replacing whatever value the caller actually rejected with.
     const lookalike = { message: 'Failed to fetch', name: 'TypeError' };
-    const result = annotateFetchFailure(lookalike, 'https://api.worldmonitor.app/x');
+    const result = annotateFetchFailure(lookalike, 'https://api.penoptes.space/x');
     assert.equal(result, lookalike, 'a non-Error must be returned untouched');
   });
 
@@ -226,8 +226,8 @@ describe('annotateFetchFailure — pass-through', () => {
     assert.doesNotThrow(() => annotateFetchFailure(original, '/api/bootstrap'));
     // An absolute URL still resolves.
     assert.equal(
-      messageOf(annotateFetchFailure(original, 'https://api.worldmonitor.app/x')),
-      'Failed to fetch (api.worldmonitor.app)',
+      messageOf(annotateFetchFailure(original, 'https://api.penoptes.space/x')),
+      'Failed to fetch (api.penoptes.space)',
     );
   });
 });

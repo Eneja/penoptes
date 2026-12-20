@@ -73,7 +73,7 @@ afterEach(() => {
 });
 async function request(path=PATH, headers:Record<string,string>={}, session=true) {
   const cookie=session ? {'Cookie':`wm-session=${(await issueSessionToken()).token}`} : {};
-  const req=new Request(`https://worldmonitor.app${path}?limit=200&topic=test`,{headers:{'x-real-ip':IP,...cookie,...headers}});
+  const req=new Request(`https://penoptes.space${path}?limit=200&topic=test`,{headers:{'x-real-ip':IP,...cookie,...headers}});
   return path===REST ? restHandler(req) : gateway(req,{waitUntil:()=>{}});
 }
 function endpointKeys() {return commands.map(c=>String(c[3])).filter(k=>k.startsWith(`rl:ep:${PATH}:`));}

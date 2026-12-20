@@ -4,7 +4,7 @@ import handler from './embed.js';
 import { TRUSTED_RETURN_URL_ORIGINS } from '../../convex/payments/returnUrlOrigin.ts';
 
 function makeRequest(query = '') {
-  return new Request(`https://worldmonitor.app/api/youtube/embed${query}`);
+  return new Request(`https://penoptes.space/api/youtube/embed${query}`);
 }
 
 async function render(query) {
@@ -31,7 +31,7 @@ test('returns embeddable html for valid video id', async () => {
   const { html, config } = await render('?videoId=iEpJwprxDdk&autoplay=0&mute=1');
   assert.deepEqual(config, {
     videoId: 'iEpJwprxDdk', autoplay: 0, mute: 1, vq: '',
-    origin: 'https://worldmonitor.app', parentOrigin: 'https://worldmonitor.app',
+    origin: 'https://penoptes.space', parentOrigin: 'https://penoptes.space',
   });
   assert.equal(html.includes('videoId:config.videoId'), true);
   assert.equal(html.includes("host:'https://www.youtube.com'"), true);
@@ -92,8 +92,8 @@ test('a preview deployment trusts only its own Vercel hostnames', () => withPrev
   ]) {
     const query = new URLSearchParams({ videoId: 'iEpJwprxDdk', origin: foreign, parentOrigin: foreign });
     const { config } = await render(`?${query}`);
-    assert.equal(config.origin, 'https://worldmonitor.app', foreign);
-    assert.equal(config.parentOrigin, 'https://worldmonitor.app', foreign);
+    assert.equal(config.origin, 'https://penoptes.space', foreign);
+    assert.equal(config.parentOrigin, 'https://penoptes.space', foreign);
   }
 }));
 
@@ -109,22 +109,22 @@ test('production trusts no Vercel preview origin, eliewm-shaped or not', () => w
   ]) {
     const query = new URLSearchParams({ videoId: 'iEpJwprxDdk', origin, parentOrigin: origin });
     const { config } = await render(`?${query}`);
-    assert.equal(config.origin, 'https://worldmonitor.app', origin);
-    assert.equal(config.parentOrigin, 'https://worldmonitor.app', origin);
+    assert.equal(config.origin, 'https://penoptes.space', origin);
+    assert.equal(config.parentOrigin, 'https://penoptes.space', origin);
   }
 }));
 
 test('uses dedicated parentOrigin for iframe postMessage target', async () => {
-  const { html, config } = await render('?videoId=iEpJwprxDdk&origin=https://worldmonitor.app&parentOrigin=https://tauri.localhost');
-  assert.equal(config.origin, 'https://worldmonitor.app');
+  const { html, config } = await render('?videoId=iEpJwprxDdk&origin=https://penoptes.space&parentOrigin=https://tauri.localhost');
+  assert.equal(config.origin, 'https://penoptes.space');
   assert.equal(config.parentOrigin, 'https://tauri.localhost');
   assert.match(html, /parentOrigin=config\.parentOrigin,allowedOrigin=config\.parentOrigin/);
   assert.match(html, /if\(allowedOrigin!==['"]\*['"]&&e\.origin!==allowedOrigin\)return/);
 });
 
 test('does not accept wildcard parentOrigin query parameter', async () => {
-  const { config } = await render('?videoId=iEpJwprxDdk&origin=https://worldmonitor.app&parentOrigin=*');
-  assert.equal(config.parentOrigin, 'https://worldmonitor.app');
+  const { config } = await render('?videoId=iEpJwprxDdk&origin=https://penoptes.space&parentOrigin=*');
+  assert.equal(config.parentOrigin, 'https://penoptes.space');
 });
 
 test('preserves app and local origins for the player and parent', async () => {
@@ -142,18 +142,18 @@ test('preserves app and local origins for the player and parent', async () => {
 
 test('rejects vendor, unknown, and look-alike origins for both player and parent', async () => {
   for (const origin of [
-    'https://clerk.worldmonitor.app', 'https://abacus.worldmonitor.app',
-    'https://anything-future.worldmonitor.app', 'https://nested.app.worldmonitor.app',
-    'https://worldmonitor.app.evil.com', 'http://worldmonitor.app',
-    'https://worldmonitor.app:8443', 'https://worldmonitor-foreign.vercel.app',
+    'https://clerk.penoptes.space', 'https://abacus.penoptes.space',
+    'https://anything-future.penoptes.space', 'https://nested.app.penoptes.space',
+    'https://penoptes.space.evil.com', 'http://penoptes.space',
+    'https://penoptes.space:8443', 'https://worldmonitor-foreign.vercel.app',
   ]) {
     const query = new URLSearchParams({ videoId: 'iEpJwprxDdk', origin, parentOrigin: origin });
     const { config } = await render(`?${query}`);
-    assert.equal(config.origin, 'https://worldmonitor.app', origin);
-    assert.equal(config.parentOrigin, 'https://worldmonitor.app', origin);
+    assert.equal(config.origin, 'https://penoptes.space', origin);
+    assert.equal(config.parentOrigin, 'https://penoptes.space', origin);
 
-    query.set('origin', 'https://tech.worldmonitor.app');
-    assert.equal((await render(`?${query}`)).config.parentOrigin, 'https://tech.worldmonitor.app', origin);
+    query.set('origin', 'https://tech.penoptes.space');
+    assert.equal((await render(`?${query}`)).config.parentOrigin, 'https://tech.penoptes.space', origin);
   }
 });
 
@@ -161,7 +161,7 @@ test('preserves parent-only Tauri origins without accepting them as player origi
   for (const origin of ['http://tauri.localhost', 'https://tauri.localhost', 'http://app.tauri.localhost', 'https://app.tauri.localhost']) {
     const query = new URLSearchParams({ videoId: 'iEpJwprxDdk', origin, parentOrigin: origin });
     const { config } = await render(`?${query}`);
-    assert.equal(config.origin, 'https://worldmonitor.app', origin);
+    assert.equal(config.origin, 'https://penoptes.space', origin);
     assert.equal(config.parentOrigin, origin, origin);
   }
 });

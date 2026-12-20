@@ -1,13 +1,13 @@
 ---
 name: verify-worldmonitor
-description: Verify WorldMonitor dashboard behavior with existing browser tests or a scoped manual drive. Use for panels, map layers, settings, search, country briefs, boot, or dashboard screenshots.
+description: Verify Penoptes dashboard behavior with existing browser tests or a scoped manual drive. Use for panels, map layers, settings, search, country briefs, boot, or dashboard screenshots.
 metadata:
   internal: true
 ---
 
-# Verify WorldMonitor
+# Verify Penoptes
 
-WorldMonitor's primary surface is a browser dashboard: a Vite/TypeScript SPA served at `/dashboard`, with a map, a panel grid, a settings overlay, and a command palette. This skill launches one isolated instance of it, drives a feature the way a user does, and leaves evidence behind.
+Penoptes's primary surface is a browser dashboard: a Vite/TypeScript SPA served at `/dashboard`, with a map, a panel grid, a settings overlay, and a command palette. This skill launches one isolated instance of it, drives a feature the way a user does, and leaves evidence behind.
 
 This skill proves browser behavior. Use the [code and check map](../../../AGENTS.md#find-the-code-and-its-checks) for backend, desktop, worker, or documentation changes.
 
@@ -88,7 +88,7 @@ Ready-made steps, one per mapped feature:
 | `steps/orbital-image-viewer.mjs` | [Orbital image viewer and Compare](features/orbital-watch.md) |
 | `steps/orbital-map-popups.mjs` | [Imagery row in map popups](features/orbital-watch.md) |
 | `steps/orbital-site-satellites.mjs` | [Watched site's tracked satellites](features/orbital-watch.md) |
-| `steps/strategic-posture-level.mjs` | Strategic Posture shows the level the API published. Serves the live public bootstrap because a worktree has no Redis; `WM_VERIFY_TARGET=https://www.worldmonitor.app` captures production, `WM_VERIFY_WIDTH=390` captures phone width |
+| `steps/strategic-posture-level.mjs` | Strategic Posture shows the level the API published. Serves the live public bootstrap because a worktree has no Redis; `WM_VERIFY_TARGET=https://app.penoptes.space` captures production, `WM_VERIFY_WIDTH=390` captures phone width |
 | `steps/d0-follow-screen.mjs` | Day-0 follow screen at desktop and phone width, mounted with fixture callbacks because a worktree has no signed-in account |
 | `steps/_inspect.mjs` | not a feature — dumps live panel keys, layer handles, header ids, and the map renderer when a handle in the map has drifted |
 

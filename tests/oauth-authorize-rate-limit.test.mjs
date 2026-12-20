@@ -53,7 +53,7 @@ function request(ip = '192.0.2.1', clientId = 'registered-client') {
     client_id: clientId, redirect_uri: redirectUri, response_type: 'code',
     code_challenge: 'a'.repeat(43), code_challenge_method: 'S256',
   });
-  return new Request(`https://api.worldmonitor.app/oauth/authorize?${params}`, {
+  return new Request(`https://api.penoptes.space/oauth/authorize?${params}`, {
     headers: { 'x-real-ip': ip },
   });
 }
@@ -71,7 +71,7 @@ it('limits GET by trusted IP before client reads or nonce writes, even when clie
 it('hands off to the grant page and stores a nonce without renewing the client registration', async () => {
   const response = await handler(request());
   assert.equal(response.status, 302);
-  assert.match(response.headers.get('Location'), /^https:\/\/worldmonitor\.app\/mcp-grant\?nonce=/);
+  assert.match(response.headers.get('Location'), /^https:\/\/penoptes\.space\/mcp-grant\?nonce=/);
   const writes = commands.filter((c) => c[0] === 'SET');
   assert.equal(writes.length, 1);
   assert.match(writes[0][1], /^oauth:nonce:/);

@@ -236,7 +236,7 @@ export async function run(argv, io = {}) {
       } catch (err) {
         if (!isPublicRpc(plan.rpc)) throw err;
         const reason = escapeTerminalControls(String(err && err.message ? err.message : err).replace(/\.$/, ''));
-        stderr(`Note: could not renew your World Monitor sign-in (${reason}); sent this request without it.\n`);
+        stderr(`Note: could not renew your Penoptes sign-in (${reason}); sent this request without it.\n`);
         return null;
       }
     };
@@ -377,7 +377,7 @@ async function runLogin({ parsed, mcpUrl, env, home, fetchImpl, stdout, stderr, 
   } finally {
     clearTimeout(timer);
   }
-  stdout('Signed in to World Monitor. Data commands now use this account; --api-key or WORLDMONITOR_API_KEY still take precedence.\n');
+  stdout('Signed in to Penoptes. Data commands now use this account; --api-key or WORLDMONITOR_API_KEY still take precedence.\n');
   stdout('A free account covers some data tools with a small daily allowance. Check it with `worldmonitor call get_mcp_allowance`.\n');
   return 0;
 }

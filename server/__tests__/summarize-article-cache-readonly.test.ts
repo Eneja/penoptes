@@ -20,7 +20,7 @@ const RETIRED_KEY = "summary:v1:test-key";
 
 function makeContext() {
   return {
-    request: new Request(`https://www.worldmonitor.app/api/news/v1/summarize-article-cache?cache_key=${CURRENT_KEY}`),
+    request: new Request(`https://app.penoptes.space/api/news/v1/summarize-article-cache?cache_key=${CURRENT_KEY}`),
     pathParams: {},
     headers: {},
   };

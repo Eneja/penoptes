@@ -71,8 +71,8 @@ async function captureEvents(
   }) as typeof globalThis.fetch;
 
   const request = new Request(
-    `https://api.worldmonitor.app/api/rss-proxy?url=${encodeURIComponent(FEED_URL)}`,
-    { headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': TEST_KEY } },
+    `https://api.penoptes.space/api/rss-proxy?url=${encodeURIComponent(FEED_URL)}`,
+    { headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': TEST_KEY } },
   );
   await handler(request, { waitUntil: (p: Promise<unknown>) => { pending.push(p); } });
   await Promise.all(pending);

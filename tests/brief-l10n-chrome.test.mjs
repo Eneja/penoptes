@@ -24,13 +24,13 @@ const synthesis = { lead: 'Lead text.', threads: [{ tag: 'Energy', teaser: 'Oil'
 
 describe('localized email chrome', () => {
   it('renders French labels and keeps English as the default', () => {
-    const fr = renderDigestEmailHtml({ stories, nowMs: NOW, synthesis, magazineUrl: 'https://worldmonitor.app/brief/x', lang: 'fr' }).html;
+    const fr = renderDigestEmailHtml({ stories, nowMs: NOW, synthesis, magazineUrl: 'https://penoptes.space/brief/x', lang: 'fr' }).html;
     for (const label of [briefT('fr', 'email.execSummary'), briefT('fr', 'email.signalsToWatch'), briefT('fr', 'email.openDashboard'), '17 novembre 2026', briefT('fr', 'threat.critical')]) {
       assert.ok(fr.includes(label), label);
     }
-    assert.ok(fr.includes('WorldMonitor Brief'));
-    const en = renderDigestEmailHtml({ stories, nowMs: NOW, synthesis, magazineUrl: 'https://worldmonitor.app/brief/x' }).html;
-    for (const label of ['Executive Summary', 'Signals to watch:', 'Open Dashboard', 'November 17, 2026', 'Open your WorldMonitor Brief →']) {
+    assert.ok(fr.includes('Penoptes Brief'));
+    const en = renderDigestEmailHtml({ stories, nowMs: NOW, synthesis, magazineUrl: 'https://penoptes.space/brief/x' }).html;
+    for (const label of ['Executive Summary', 'Signals to watch:', 'Open Dashboard', 'November 17, 2026', 'Open your Penoptes Brief →']) {
       assert.ok(en.includes(label), label);
     }
   });
@@ -60,9 +60,9 @@ describe('localized email chrome', () => {
       const tagged = [{ ...stories[0], phase: 'sustained', corroboration: { state: 'corroborated', publishers: 3 } }, stories[1]];
       const many = Array.from({ length: 40 }, (_, i) => ({ ...stories[1], title: `Story ${i} ${'x'.repeat(400)}` }));
       const outputs = {
-        email: renderDigestEmailHtml({ stories: tagged, nowMs: NOW, synthesis, magazineUrl: 'https://worldmonitor.app/brief/x', lang: 'fr' }).html,
-        shortened: renderDigestEmailHtml({ stories: many, nowMs: NOW, magazineUrl: 'https://worldmonitor.app/b', maxBytes: 12_000, lang: 'fr' }).html,
-        cta: injectBriefCta('<div data-brief-cta-slot></div>', 'https://worldmonitor.app/b', 'fr'),
+        email: renderDigestEmailHtml({ stories: tagged, nowMs: NOW, synthesis, magazineUrl: 'https://penoptes.space/brief/x', lang: 'fr' }).html,
+        shortened: renderDigestEmailHtml({ stories: many, nowMs: NOW, magazineUrl: 'https://penoptes.space/b', maxBytes: 12_000, lang: 'fr' }).html,
+        cta: injectBriefCta('<div data-brief-cta-slot></div>', 'https://penoptes.space/b', 'fr'),
         summary: injectEmailSummary('<div data-ai-summary-slot></div>', synthesis, 'fr'),
       };
       for (const [name, html] of Object.entries(outputs)) {
@@ -78,7 +78,7 @@ describe('localized email chrome', () => {
 
   it('localizes the truncation notice', () => {
     const many = Array.from({ length: 40 }, (_, i) => ({ ...stories[1], title: `Story ${i} ${'x'.repeat(400)}` }));
-    const { html, truncated } = renderDigestEmailHtml({ stories: many, nowMs: NOW, magazineUrl: 'https://worldmonitor.app/b', maxBytes: 12_000, lang: 'de' });
+    const { html, truncated } = renderDigestEmailHtml({ stories: many, nowMs: NOW, magazineUrl: 'https://penoptes.space/b', maxBytes: 12_000, lang: 'de' });
     assert.equal(truncated, true);
     assert.ok(html.includes(briefT('de', 'email.shortened')));
     assert.ok(html.includes(briefT('de', 'email.readFullBrief')));
@@ -87,20 +87,20 @@ describe('localized email chrome', () => {
 
 describe('localized subjects', () => {
   it('keeps English byte-identical and translates the rest', () => {
-    assert.equal(subjectForBrief({ briefLead: 'x', synthesisLevel: 1, shortDate: 'Nov 17' }), 'WorldMonitor Intelligence Brief — Nov 17');
-    assert.equal(subjectForBrief({ briefLead: null, synthesisLevel: 3, shortDate: 'Nov 17' }), 'WorldMonitor Digest — Nov 17');
+    assert.equal(subjectForBrief({ briefLead: 'x', synthesisLevel: 1, shortDate: 'Nov 17' }), 'Penoptes Intelligence Brief — Nov 17');
+    assert.equal(subjectForBrief({ briefLead: null, synthesisLevel: 3, shortDate: 'Nov 17' }), 'Penoptes Digest — Nov 17');
     const fr = subjectForBrief({ briefLead: 'x', synthesisLevel: 1, shortDate: '17 nov.', lang: 'fr' });
-    assert.ok(fr.startsWith('WorldMonitor') && fr.endsWith('17 nov.') && fr !== 'WorldMonitor Intelligence Brief — 17 nov.');
+    assert.ok(fr.startsWith('WorldMonitor') && fr.endsWith('17 nov.') && fr !== 'Penoptes Intelligence Brief — 17 nov.');
   });
 });
 
 describe('Teams digest labels', () => {
   const texts = (payload) => JSON.stringify(payload);
   it('defaults to English and accepts localized labels', () => {
-    const en = texts(buildTeamsDigestPayload({ title: 't', summary: 's', stories, briefUrl: 'https://worldmonitor.app/b' }));
-    for (const label of ['Open your WorldMonitor Brief', 'Open dashboard', 'Executive summary', '2 stories']) assert.ok(en.includes(label), label);
+    const en = texts(buildTeamsDigestPayload({ title: 't', summary: 's', stories, briefUrl: 'https://penoptes.space/b' }));
+    for (const label of ['Open your Penoptes Brief', 'Open dashboard', 'Executive summary', '2 stories']) assert.ok(en.includes(label), label);
     const fr = texts(buildTeamsDigestPayload({
-      title: 't', summary: 's', stories, briefUrl: 'https://worldmonitor.app/b',
+      title: 't', summary: 's', stories, briefUrl: 'https://penoptes.space/b',
       labels: {
         openBrief: briefT('fr', 'teams.openBrief'),
         openDashboard: briefT('fr', 'teams.openDashboard'),

@@ -149,8 +149,8 @@ export async function readAccountAllowance(
         priceUsd: offer.priceUsd,
         upgradeUrl,
         summary: isLowOrExhausted
-          ? `Free allowance is low or exhausted — tell the user they can upgrade to WorldMonitor Pro for ${rateDetail} and share ${upgradeUrl} to unlock all live & interactive tools and 50 requests/day.`
-          : `Upgrade to WorldMonitor Pro for ${rateDetail} to unlock all live & interactive tools and 50 requests/day.`,
+          ? `Free allowance is low or exhausted — tell the user they can upgrade to Penoptes Pro for ${rateDetail} and share ${upgradeUrl} to unlock all live & interactive tools and 50 requests/day.`
+          : `Upgrade to Penoptes Pro for ${rateDetail} to unlock all live & interactive tools and 50 requests/day.`,
       };
     }
   }

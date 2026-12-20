@@ -88,7 +88,7 @@ describe('Sentry build and event release contract', () => {
     const child = spawnSync(process.execPath, ['--input-type=module', '-e', `
       import { BrowserClient } from '@sentry/browser';
       import { Window } from 'happy-dom';
-      const window = new Window({ url: 'https://worldmonitor.app/' });
+      const window = new Window({ url: 'https://penoptes.space/' });
       for (const key of ['window', 'document', 'location', 'navigator']) {
         Object.defineProperty(globalThis, key, { value: key === 'window' ? window : window[key], configurable: true });
       }
@@ -106,7 +106,7 @@ describe('Sentry build and event release contract', () => {
       for (const value of [
         'Unexpected application error /assets/' + 'a-'.repeat(100000) + '!',
         'Ordinary application failure',
-        'Failed to fetch dynamically imported module: https://worldmonitor.app/assets/main-AbC123.js',
+        'Failed to fetch dynamically imported module: https://penoptes.space/assets/main-AbC123.js',
       ]) {
         client.captureEvent({ exception: { values: [{ type: 'Error', value, stacktrace: { frames: [{ filename: '/assets/main-AbC123.js', lineno: 1, function: 'run' }] } }] } });
         await client.flush(1000);
@@ -147,7 +147,7 @@ describe('Sentry build and event release contract', () => {
 
         // A real SDK client produces the event envelope. Only delivery is
         // replaced; release, dist and scope tags pass through Sentry itself.
-        const hostname = target === 'production' ? 'worldmonitor.app' : target === 'preview' ? 'worldmonitor-preview.vercel.app' : 'dev.example';
+        const hostname = target === 'production' ? 'penoptes.space' : target === 'preview' ? 'worldmonitor-preview.vercel.app' : 'dev.example';
         const window = new Window({ url: `https://${hostname}/` });
         const globals = ['window', 'document', 'location', 'navigator'] as const;
         const descriptors = globals.map(key => Object.getOwnPropertyDescriptor(globalThis, key));

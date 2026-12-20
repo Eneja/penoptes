@@ -93,7 +93,7 @@ async function result(args = {}, state = 'normal') {
   return body.result;
 }
 async function mount(wire, check) {
-  const win = new Window({ url: 'https://worldmonitor.app/' });
+  const win = new Window({ url: 'https://penoptes.space/' });
   try {
     win.document.write(CONFLICT_EVENTS_APP_HTML);
     win.eval(win.document.querySelector('script').textContent);

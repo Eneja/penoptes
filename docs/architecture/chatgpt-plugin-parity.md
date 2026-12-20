@@ -6,7 +6,7 @@ Baseline source: `53298ec964f88b50d65a675362310dd797bbfbef`. Implementation base
 
 ## Problem
 
-A request for “USA country brief” should open the WorldMonitor country interface inside ChatGPT. Today `get_country_brief` returns an AI assessment, evidence and articles. Its compact widget renders those fields. The website instead assembles `CountryDeepDivePanel`, with 23 ordinary section cards, CII and resilience summaries, and an additional China section when relevant. The AI assessment is one section. The MCP data contract cannot currently populate the whole country interface.
+A request for “USA country brief” should open the Penoptes country interface inside ChatGPT. Today `get_country_brief` returns an AI assessment, evidence and articles. Its compact widget renders those fields. The website instead assembles `CountryDeepDivePanel`, with 23 ordinary section cards, CII and resilience summaries, and an additional China section when relevant. The AI assessment is one section. The MCP data contract cannot currently populate the whole country interface.
 
 The captured baseline inventory contains compact widgets and a news/map view using real dashboard components. The country mismatch is confirmed. Other compact widgets need behavioral comparison. Tools without their own UI are data capabilities rather than established defects. Their data should serve the relevant embedded views. Current tool totals come from the generated server card and inventory facts.
 
@@ -172,7 +172,7 @@ Controlled iframe checks exercise the compiled entry with an opaque origin, sour
 ### Remaining acceptance gaps
 
 - Dashboard-derived signal counts and live country flight/vessel activity have no matching host projection yet. The plugin explicitly shows them as unavailable rather than zero.
-- Infrastructure geometry and tables load, but Energy Atlas registry counts and detail event actions still depend on dashboard startup. Full infrastructure interaction parity is open.
+- Infrastructure geometry and tables load, but Penoptes Energy registry counts and detail event actions still depend on dashboard startup. Full infrastructure interaction parity is open.
 - Toolbar refresh also invokes the existing food, demographics, factors and resilience loaders. Resilience uses its existing error/refresh presentation; native recovery still requires acceptance.
 - Persistent follow/notification actions use an explicit website handoff under the current read-only scope.
 - Ordinary prompt routing, host-mediated source reads, follow-up selection, native downloads and composer layout must be tested in the installed draft after deployment. US, UA and CN native acceptance remains open.

@@ -39,13 +39,13 @@ afterEach(() => {
 });
 
 test('deriveExecutionRegion extracts the Vercel edge region prefix from x-vercel-id', () => {
-  const withRegion = new Request('https://api.worldmonitor.app/api/wm-session', {
+  const withRegion = new Request('https://api.penoptes.space/api/wm-session', {
     headers: { 'x-vercel-id': 'iad1::12345-abcdef' },
   });
-  const withoutSeparator = new Request('https://api.worldmonitor.app/api/wm-session', {
+  const withoutSeparator = new Request('https://api.penoptes.space/api/wm-session', {
     headers: { 'x-vercel-id': 'no-region' },
   });
-  const withoutHeader = new Request('https://api.worldmonitor.app/api/wm-session');
+  const withoutHeader = new Request('https://api.penoptes.space/api/wm-session');
 
   assert.equal(deriveExecutionRegion(withRegion), 'iad1');
   assert.equal(deriveExecutionRegion(withoutSeparator), null);
@@ -62,11 +62,11 @@ test('emitWmSessionUsage emits allowlisted request metadata without leaking secr
   };
   const { ctx, settle } = makeWaitUntilCtx();
 
-  const req = new Request('https://api.worldmonitor.app/api/wm-session?secret=must-not-pass', {
+  const req = new Request('https://api.penoptes.space/api/wm-session?secret=must-not-pass', {
     method: 'POST',
     headers: {
-      origin: 'https://worldmonitor.app',
-      referer: 'https://worldmonitor.app/dashboard?token=must-not-pass',
+      origin: 'https://penoptes.space',
+      referer: 'https://penoptes.space/dashboard?token=must-not-pass',
       cookie: 'wm-session=must-not-pass',
       'x-vercel-id': 'iad1::req-1',
       'user-agent': 'test-browser/1.0',
@@ -84,7 +84,7 @@ test('emitWmSessionUsage emits allowlisted request metadata without leaking secr
   assert.equal(events[0].status, 204);
   assert.equal(events[0].reason, 'minted');
   assert.equal(events[0].execution_region, 'iad1');
-  assert.equal(events[0].referer, 'https://worldmonitor.app/dashboard');
+  assert.equal(events[0].referer, 'https://penoptes.space/dashboard');
   assert.equal(JSON.stringify(events[0]).includes('must-not-pass'), false);
   assert.equal(deliveryHeaders.length, 1);
   assert.equal(deliveryHeaders[0]['User-Agent'], 'worldmonitor-edge/1.0');
@@ -96,7 +96,7 @@ test('emitOAuthTokenUsage is disabled without telemetry configuration or waitUnt
     attempts += 1;
     return new Response('{}', { status: 200 });
   };
-  const req = new Request('https://api.worldmonitor.app/api/oauth/token', { method: 'POST' });
+  const req = new Request('https://api.penoptes.space/api/oauth/token', { method: 'POST' });
   const res = new Response('{}', { status: 429 });
 
   emitOAuthTokenUsage(undefined, req, res, Date.now(), 'rate_limited');
@@ -114,7 +114,7 @@ test('telemetry circuit breaker trips after repeated delivery failures and skips
     attempts += 1;
     return new Response('{}', { status: 503 });
   };
-  const req = new Request('https://api.worldmonitor.app/api/oauth/token', { method: 'POST' });
+  const req = new Request('https://api.penoptes.space/api/oauth/token', { method: 'POST' });
   const res = new Response('{}', { status: 200 });
 
   for (let index = 0; index < 25; index += 1) {

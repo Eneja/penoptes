@@ -190,7 +190,7 @@ describe('getAirportOpsSummary — coverage gating (#7106)', () => {
   });
 
   it('total delay-cache miss reports degraded UNKNOWN', async () => {
-    const request = new Request('https://worldmonitor.app/api/aviation/v1/get-airport-ops-summary?airports=LHR');
+    const request = new Request('https://penoptes.space/api/aviation/v1/get-airport-ops-summary?airports=LHR');
     const response = await getAirportOpsSummary({ request }, { airports: 'LHR' });
     const lhr = summaryFor(response, 'LHR');
     assert.equal(lhr.severity, 'FLIGHT_DELAY_SEVERITY_UNKNOWN');
@@ -200,7 +200,7 @@ describe('getAirportOpsSummary — coverage gating (#7106)', () => {
   });
 
   it('marks malformed required delay seeds as non-cacheable while preserving UNKNOWN coverage', async () => {
-    const request = new Request('https://worldmonitor.app/api/aviation/v1/get-airport-ops-summary?airports=LHR');
+    const request = new Request('https://penoptes.space/api/aviation/v1/get-airport-ops-summary?airports=LHR');
     cacheStore.set(DELAYS_KEY, { alerts: 'not-an-array' });
 
     const response = await getAirportOpsSummary({ request }, { airports: 'LHR' });
@@ -211,7 +211,7 @@ describe('getAirportOpsSummary — coverage gating (#7106)', () => {
 
   for (const payload of [{ alerts: [null] }, { alerts: [], coverage: [null] }]) {
     it('marks malformed nested delay rows as non-cacheable', async () => {
-      const request = new Request('https://worldmonitor.app/api/aviation/v1/get-airport-ops-summary?airports=LHR');
+      const request = new Request('https://penoptes.space/api/aviation/v1/get-airport-ops-summary?airports=LHR');
       cacheStore.set(DELAYS_KEY, payload);
 
       const response = await getAirportOpsSummary({ request }, { airports: 'LHR' });
@@ -292,14 +292,14 @@ describe('airport ops input admission', () => {
 
   it('accepts twenty valid codes and bounds unknown rows', async () => {
     const airports = Array.from({ length: 20 }, (_, i) => `AA${String.fromCharCode(65 + i)}`);
-    const request = new Request('https://worldmonitor.app/api/aviation/v1/get-airport-ops-summary');
+    const request = new Request('https://penoptes.space/api/aviation/v1/get-airport-ops-summary');
     const response = await getAirportOpsSummary({ request }, { airports });
     assert.equal(response.summaries.length, 20);
     assert.deepEqual(new Set(response.summaries.map(row => row.iata)), new Set(airports));
   });
 
   it('normalizes and deduplicates while preserving valid unknown-airport rows', async () => {
-    const request = new Request('https://worldmonitor.app/api/aviation/v1/get-airport-ops-summary');
+    const request = new Request('https://penoptes.space/api/aviation/v1/get-airport-ops-summary');
     const response = await getAirportOpsSummary({ request }, { airports: ' lhr ,LHR,ncl,NCL' });
     assert.deepEqual(response.summaries.map(row => row.iata), ['LHR', 'NCL']);
     assert.equal(summaryFor(response, 'NCL').severity, 'FLIGHT_DELAY_SEVERITY_UNKNOWN');

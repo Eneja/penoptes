@@ -18,7 +18,7 @@ import {
 import { DEFAULT_MCP_URL, LOGIN_EXPIRED_MESSAGE } from '../src/core.mjs';
 import { run } from '../src/run.mjs';
 
-const ISSUER = 'https://worldmonitor.app';
+const ISSUER = 'https://penoptes.space';
 const META = {
   issuer: ISSUER,
   authorization_endpoint: `${ISSUER}/oauth/authorize`,
@@ -330,14 +330,14 @@ describe('run with a stored sign-in', () => {
     assert.equal(await run(['tools'], { ...io, fetch: fetchImpl }), 0);
     assert.deepEqual(JSON.parse(io.out), { tools: [] });
     assert.equal(calls.at(-1).headers.authorization, undefined);
-    assert.match(io.err, /^Note: your World Monitor sign-in has expired/);
+    assert.match(io.err, /^Note: your Penoptes sign-in has expired/);
   });
 
   // A free account calling a Pro tool, or past its daily allowance, is refused
   // for the plan, not the token: no renewal, no retry, and the server's
   // reason reaches the user.
   for (const [label, status, error] of [
-    ['a tool the plan does not include', 403, { code: -31002, message: 'get_world_brief needs a Pro plan.', data: { reason: 'upgrade-required', upgradeUrl: 'https://www.worldmonitor.app/pro' } }],
+    ['a tool the plan does not include', 403, { code: -31002, message: 'get_world_brief needs a Pro plan.', data: { reason: 'upgrade-required', upgradeUrl: 'https://app.penoptes.space/pro' } }],
     ['an exhausted daily allowance', 429, { code: -31029, message: 'Daily allowance used.', data: { reason: 'allowance-exhausted' } }],
   ]) {
     it(`prints the server's refusal for ${label} and keeps the sign-in`, async () => {
@@ -382,7 +382,7 @@ describe('run with a stored sign-in', () => {
     assert.deepEqual(JSON.parse(io.out), { tools: [] });
     assert.equal(calls.at(-1).headers.authorization, undefined);
     assert.equal(readFileSync(credentialsPath({}, home), 'utf8'), before);
-    assert.match(io.err, /^Note: could not renew your World Monitor sign-in \(Renewing your sign-in failed \(temporarily_unavailable\)\); sent this request without it\.\n$/);
+    assert.match(io.err, /^Note: could not renew your Penoptes sign-in \(Renewing your sign-in failed \(temporarily_unavailable\)\); sent this request without it\.\n$/);
   });
 
   it('never switches to a different sign-in another process saved mid-command', async () => {
@@ -445,7 +445,7 @@ describe('login and logout commands', () => {
     };
     const io = collect(home);
     assert.equal(await run(['login'], { ...io, fetch: fetchImpl, openUrl }), 0);
-    assert.match(io.out, /^Signed in to World Monitor\./);
+    assert.match(io.out, /^Signed in to Penoptes\./);
     assert.equal(loadCredentials({}, home).access_token, 'access-2');
     const revoked = calls.filter((c) => c.path === '/oauth/revoke').map((c) => [c.body.token, c.body.client_id]);
     assert.deepEqual(revoked, [['old-r', 'old-client'], ['old-a', 'old-client']]);

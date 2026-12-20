@@ -131,8 +131,8 @@ function entitlementRow(userId: string) {
 }
 
 function get(headers: Record<string, string> = {}): Request {
-  return new Request(`https://www.worldmonitor.app${PATH}`, {
-    headers: { Origin: 'https://www.worldmonitor.app', 'cf-connecting-ip': '203.0.113.7', ...headers },
+  return new Request(`https://app.penoptes.space${PATH}`, {
+    headers: { Origin: 'https://app.penoptes.space', 'cf-connecting-ip': '203.0.113.7', ...headers },
   });
 }
 

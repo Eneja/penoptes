@@ -31,7 +31,7 @@ function setUrl(href: string): void {
 
 before(() => {
   _localStorage = new MemoryStorage();
-  _loc = { href: 'https://worldmonitor.app/', pathname: '/', search: '', hash: '' };
+  _loc = { href: 'https://penoptes.space/', pathname: '/', search: '', hash: '' };
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: _localStorage });
   Object.defineProperty(globalThis, 'window', {
     configurable: true,
@@ -55,7 +55,7 @@ after(() => {
 
 beforeEach(() => {
   _localStorage.clear();
-  setUrl('https://worldmonitor.app/');
+  setUrl('https://penoptes.space/');
 });
 
 const {
@@ -70,10 +70,10 @@ const {
 
 describe('captureReferralFromUrl', () => {
   it('captures ?ref= into localStorage and strips from URL', () => {
-    setUrl('https://worldmonitor.app/?ref=abc123');
+    setUrl('https://penoptes.space/?ref=abc123');
     const captured = captureReferralFromUrl();
     assert.equal(captured, 'abc123');
-    assert.equal(_loc.href, 'https://worldmonitor.app/');
+    assert.equal(_loc.href, 'https://penoptes.space/');
     const raw = _localStorage.getItem(REFERRAL_CAPTURE_KEY);
     assert.ok(raw);
     const parsed = JSON.parse(raw as string);
@@ -82,14 +82,14 @@ describe('captureReferralFromUrl', () => {
   });
 
   it('captures ?wm_referral= (dashboard-forward param name)', () => {
-    setUrl('https://worldmonitor.app/?wm_referral=xyz789');
+    setUrl('https://penoptes.space/?wm_referral=xyz789');
     const captured = captureReferralFromUrl();
     assert.equal(captured, 'xyz789');
-    assert.equal(_loc.href, 'https://worldmonitor.app/');
+    assert.equal(_loc.href, 'https://penoptes.space/');
   });
 
   it('prefers wm_referral over ref when both are present', () => {
-    setUrl('https://worldmonitor.app/?ref=old&wm_referral=new');
+    setUrl('https://penoptes.space/?ref=old&wm_referral=new');
     const captured = captureReferralFromUrl();
     assert.equal(captured, 'new');
     // Both should still be stripped from URL.
@@ -98,20 +98,20 @@ describe('captureReferralFromUrl', () => {
   });
 
   it('returns null when no referral param is present', () => {
-    setUrl('https://worldmonitor.app/?other=value');
+    setUrl('https://penoptes.space/?other=value');
     assert.equal(captureReferralFromUrl(), null);
-    assert.equal(_loc.href, 'https://worldmonitor.app/?other=value');
+    assert.equal(_loc.href, 'https://penoptes.space/?other=value');
     assert.equal(_localStorage.getItem(REFERRAL_CAPTURE_KEY), null);
   });
 
   it('preserves non-referral query params when stripping', () => {
-    setUrl('https://worldmonitor.app/?ref=abc&topic=brief');
+    setUrl('https://penoptes.space/?ref=abc&topic=brief');
     captureReferralFromUrl();
-    assert.equal(_loc.href, 'https://worldmonitor.app/?topic=brief');
+    assert.equal(_loc.href, 'https://penoptes.space/?topic=brief');
   });
 
   it('rejects invalid codes (whitespace, special chars) without crashing', () => {
-    setUrl('https://worldmonitor.app/?ref=' + encodeURIComponent('<script>alert(1)</script>'));
+    setUrl('https://penoptes.space/?ref=' + encodeURIComponent('<script>alert(1)</script>'));
     const captured = captureReferralFromUrl();
     assert.equal(captured, null);
     assert.equal(_localStorage.getItem(REFERRAL_CAPTURE_KEY), null);
@@ -121,49 +121,49 @@ describe('captureReferralFromUrl', () => {
 
   it('rejects excessively long codes', () => {
     const huge = 'a'.repeat(100);
-    setUrl(`https://worldmonitor.app/?ref=${huge}`);
+    setUrl(`https://penoptes.space/?ref=${huge}`);
     assert.equal(captureReferralFromUrl(), null);
   });
 
   it('accepts underscore and hyphen in codes', () => {
-    setUrl('https://worldmonitor.app/?ref=some_code-v2');
+    setUrl('https://penoptes.space/?ref=some_code-v2');
     assert.equal(captureReferralFromUrl(), 'some_code-v2');
   });
 });
 
 describe('internal source tags are never affiliate codes', () => {
   it('strips ?ref=welcome-* without capturing it', () => {
-    setUrl('https://worldmonitor.app/dashboard?ref=welcome-hero');
+    setUrl('https://penoptes.space/dashboard?ref=welcome-hero');
     assert.equal(captureReferralFromUrl(), null);
     assert.equal(_localStorage.getItem(REFERRAL_CAPTURE_KEY), null);
-    assert.equal(_loc.href, 'https://worldmonitor.app/dashboard');
+    assert.equal(_loc.href, 'https://penoptes.space/dashboard');
   });
 
   it('strips ?wm_referral=welcome-* without capturing it', () => {
-    setUrl('https://worldmonitor.app/dashboard?wm_referral=welcome-nav');
+    setUrl('https://penoptes.space/dashboard?wm_referral=welcome-nav');
     assert.equal(captureReferralFromUrl(), null);
     assert.equal(_localStorage.getItem(REFERRAL_CAPTURE_KEY), null);
   });
 
   it('rejects the seo-* corpus namespace too', () => {
-    setUrl('https://worldmonitor.app/?ref=seo-country');
+    setUrl('https://penoptes.space/?ref=seo-country');
     assert.equal(captureReferralFromUrl(), null);
     assert.equal(_localStorage.getItem(REFERRAL_CAPTURE_KEY), null);
   });
 
   it('is case-insensitive so a hand-typed tag cannot slip through', () => {
-    setUrl('https://worldmonitor.app/?ref=Welcome-Hero');
+    setUrl('https://penoptes.space/?ref=Welcome-Hero');
     assert.equal(captureReferralFromUrl(), null);
   });
 
   it('still captures a real code riding alongside an internal tag', () => {
-    setUrl('https://worldmonitor.app/dashboard?ref=welcome-hero&wm_referral=sharerA');
+    setUrl('https://penoptes.space/dashboard?ref=welcome-hero&wm_referral=sharerA');
     assert.equal(captureReferralFromUrl(), 'sharerA');
     assert.equal(loadActiveReferral(), 'sharerA');
   });
 
   it('falls through to ref= when wm_referral carries the internal tag', () => {
-    setUrl('https://worldmonitor.app/dashboard?wm_referral=welcome-hero&ref=sharerB');
+    setUrl('https://penoptes.space/dashboard?wm_referral=welcome-hero&ref=sharerB');
     assert.equal(captureReferralFromUrl(), 'sharerB');
     assert.equal(loadActiveReferral(), 'sharerB');
   });
@@ -179,15 +179,15 @@ describe('internal source tags are never affiliate codes', () => {
 
   it('refuses to forward an internal tag through appendRefToUrl', () => {
     assert.equal(
-      appendRefToUrl('https://worldmonitor.app/dashboard', 'welcome-final'),
-      'https://worldmonitor.app/dashboard',
+      appendRefToUrl('https://penoptes.space/dashboard', 'welcome-final'),
+      'https://penoptes.space/dashboard',
     );
   });
 
   it('leaves affiliate codes that merely contain the namespace word', () => {
-    setUrl('https://worldmonitor.app/?ref=welcomehero');
+    setUrl('https://penoptes.space/?ref=welcomehero');
     assert.equal(captureReferralFromUrl(), 'welcomehero');
-    setUrl('https://worldmonitor.app/?ref=partner-welcome-x');
+    setUrl('https://penoptes.space/?ref=partner-welcome-x');
     assert.equal(captureReferralFromUrl(), 'partner-welcome-x');
   });
 
@@ -195,28 +195,28 @@ describe('internal source tags are never affiliate codes', () => {
     // `?ref=welcome` is a shape that already circulates (see the redirect
     // fixture in tests/pro-welcome-auth-probe.test.mts) — reserving
     // `welcome-` but not `welcome` would leave the plainest spelling open.
-    setUrl('https://worldmonitor.app/?ref=welcome');
+    setUrl('https://penoptes.space/?ref=welcome');
     assert.equal(captureReferralFromUrl(), null);
-    setUrl('https://worldmonitor.app/?ref=seo');
+    setUrl('https://penoptes.space/?ref=seo');
     assert.equal(captureReferralFromUrl(), null);
     assert.equal(_localStorage.getItem(REFERRAL_CAPTURE_KEY), null);
   });
 
   it('strips both params and stores nothing when each carries an internal tag', () => {
-    setUrl('https://worldmonitor.app/dashboard?ref=welcome-hero&wm_referral=seo-country');
+    setUrl('https://penoptes.space/dashboard?ref=welcome-hero&wm_referral=seo-country');
     assert.equal(captureReferralFromUrl(), null);
     assert.equal(_localStorage.getItem(REFERRAL_CAPTURE_KEY), null);
-    assert.equal(_loc.href, 'https://worldmonitor.app/dashboard');
+    assert.equal(_loc.href, 'https://penoptes.space/dashboard');
   });
 
   it('captures a real code that repeats the SAME param behind an internal tag', () => {
     // Deleting the param drops every occurrence, so reading only the first
     // value would silently discard the affiliate's code during the window
     // where cached welcome HTML still emits `?ref=welcome-*`.
-    setUrl('https://worldmonitor.app/dashboard?ref=welcome-hero&ref=sharerC');
+    setUrl('https://penoptes.space/dashboard?ref=welcome-hero&ref=sharerC');
     assert.equal(captureReferralFromUrl(), 'sharerC');
     assert.equal(loadActiveReferral(), 'sharerC');
-    assert.equal(_loc.href, 'https://worldmonitor.app/dashboard');
+    assert.equal(_loc.href, 'https://penoptes.space/dashboard');
   });
 });
 
@@ -292,28 +292,28 @@ describe('clearReferralOnAttribution', () => {
 describe('appendRefToUrl', () => {
   it('appends wm_referral to a bare URL', () => {
     assert.equal(
-      appendRefToUrl('https://worldmonitor.app', 'abc'),
-      'https://worldmonitor.app/?wm_referral=abc',
+      appendRefToUrl('https://penoptes.space', 'abc'),
+      'https://penoptes.space/?wm_referral=abc',
     );
   });
 
   it('preserves existing query params', () => {
     assert.equal(
-      appendRefToUrl('https://worldmonitor.app/?topic=brief', 'abc'),
-      'https://worldmonitor.app/?topic=brief&wm_referral=abc',
+      appendRefToUrl('https://penoptes.space/?topic=brief', 'abc'),
+      'https://penoptes.space/?topic=brief&wm_referral=abc',
     );
   });
 
   it('returns input unchanged when refCode is falsy', () => {
-    assert.equal(appendRefToUrl('https://worldmonitor.app', undefined), 'https://worldmonitor.app');
-    assert.equal(appendRefToUrl('https://worldmonitor.app', null), 'https://worldmonitor.app');
-    assert.equal(appendRefToUrl('https://worldmonitor.app', ''), 'https://worldmonitor.app');
+    assert.equal(appendRefToUrl('https://penoptes.space', undefined), 'https://penoptes.space');
+    assert.equal(appendRefToUrl('https://penoptes.space', null), 'https://penoptes.space');
+    assert.equal(appendRefToUrl('https://penoptes.space', ''), 'https://penoptes.space');
   });
 
   it('returns input unchanged for invalid codes', () => {
     assert.equal(
-      appendRefToUrl('https://worldmonitor.app', 'bad code with spaces'),
-      'https://worldmonitor.app',
+      appendRefToUrl('https://penoptes.space', 'bad code with spaces'),
+      'https://penoptes.space',
     );
   });
 
@@ -326,11 +326,11 @@ describe('appendRefToUrl', () => {
 describe('round-trip: capture → load → clear', () => {
   it('captures from /pro?ref=, loads on dashboard, clears after attribution', () => {
     // 1. /pro with ref
-    setUrl('https://worldmonitor.app/pro?ref=sharerA');
+    setUrl('https://penoptes.space/pro?ref=sharerA');
     captureReferralFromUrl();
 
     // 2. Navigate to dashboard (URL now clean) and read back
-    setUrl('https://worldmonitor.app/');
+    setUrl('https://penoptes.space/');
     assert.equal(loadActiveReferral(), 'sharerA');
 
     // 3. After successful paid attribution
@@ -339,11 +339,11 @@ describe('round-trip: capture → load → clear', () => {
   });
 
   it('second capture in same session replaces prior code (new share link wins)', () => {
-    setUrl('https://worldmonitor.app/?ref=first');
+    setUrl('https://penoptes.space/?ref=first');
     captureReferralFromUrl();
     assert.equal(loadActiveReferral(), 'first');
 
-    setUrl('https://worldmonitor.app/?ref=second');
+    setUrl('https://penoptes.space/?ref=second');
     captureReferralFromUrl();
     assert.equal(loadActiveReferral(), 'second');
   });

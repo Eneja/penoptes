@@ -29,7 +29,7 @@ export const IDU_FILE_CACHE_KEY = 'displacement:idmc-idu:files:v1';
 const FILE_CACHE_TTL_SECONDS = 30 * 24 * 60 * 60;
 const HDX_SEARCH_URL = 'https://data.humdata.org/api/3/action/package_search';
 const HDX_ORGANIZATION = 'international-displacement-monitoring-centre-idmc';
-// HDX's bot rules challenge browser agents, block agents naming WorldMonitor, and
+// HDX's bot rules challenge browser agents, block agents naming Penoptes, and
 // serve file downloads only to agents carrying a known HTTP-client token. Since
 // about 2026-11-25 they also challenge a client token wrapped in a product name
 // ("IDU-Displacement-Seeder/1.0 (compatible; python-requests/2.32.3)"), so the

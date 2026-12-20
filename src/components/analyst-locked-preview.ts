@@ -1,4 +1,4 @@
-/** The section headers WM Analyst uses: one triad for geopolitics, one for markets. */
+/** The section headers Penoptes Analyst uses: one triad for geopolitics, one for markets. */
 export type AnalystPreviewHeading = 'SITUATION' | 'ANALYSIS' | 'WATCH' | 'SIGNAL' | 'THESIS' | 'RISK';
 
 export interface AnalystPreviewSection {
@@ -69,7 +69,7 @@ function withSummary(content: Omit<AnalystLockedPreviewContent, 'summary'>): Ana
 }
 
 const FULL_PREVIEW = withSummary({
-  headline: 'Ask live questions across World Monitor feeds',
+  headline: 'Ask live questions across Penoptes feeds',
   feeds: [FEEDS.news, FEEDS.risk, FEEDS.markets, FEEDS.forecasts],
   capabilities: [
     USED_FEEDS,

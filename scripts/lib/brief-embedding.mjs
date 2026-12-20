@@ -169,8 +169,8 @@ async function callEmbeddingsApi({ fetchImpl, apiKey, missingTitles, timeoutMs, 
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://worldmonitor.app',
-        'X-Title': 'World Monitor',
+        'HTTP-Referer': 'https://penoptes.space',
+        'X-Title': 'Penoptes',
         'User-Agent': 'worldmonitor-digest/1.0',
       },
       body: JSON.stringify({

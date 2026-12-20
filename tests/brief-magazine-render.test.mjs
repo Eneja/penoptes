@@ -190,7 +190,7 @@ describe('renderBriefMagazine — chrome invariants', () => {
     assert.equal(useRefs.length, expected);
 
     // Every reference still carries the aria label for a11y.
-    const ariaLabels = html.match(/aria-label="WorldMonitor"/g) || [];
+    const ariaLabels = html.match(/aria-label="Penoptes"/g) || [];
     assert.equal(ariaLabels.length, expected);
   });
 
@@ -746,12 +746,12 @@ describe('renderBriefMagazine — v4 clusterId field (Sprint 1 canonical contrac
 
   it('renders v5 fixed chrome in the envelope language', () => {
     const v5 = /** @type {any} */ ({ ...v4Envelope(), version: 5, lang: 'fr' });
-    const html = renderBriefMagazine(v5, { shareUrl: 'https://worldmonitor.app/brief/public/abc' });
+    const html = renderBriefMagazine(v5, { shareUrl: 'https://penoptes.space/brief/public/abc' });
     for (const label of ['Les chiffres du jour', 'Pourquoi c’est important', 'Merci de votre lecture', 'Signaux à surveiller', 'Partager', '← → / balayer / défiler']) {
       assert.ok(html.includes(label), label);
     }
     assert.ok(!html.includes('The Numbers Today'));
-    assert.ok(html.includes('WorldMonitor Brief'));
+    assert.ok(html.includes('Penoptes Brief'));
     assert.ok(html.startsWith('<!DOCTYPE html><html lang="fr">'));
   });
 
@@ -955,7 +955,7 @@ describe('renderBriefMagazine — source link (v2)', () => {
 });
 
 describe('renderBriefMagazine — Share button (non-public views)', () => {
-  const SHARE_URL = 'https://worldmonitor.app/api/brief/public/abcDEF012345';
+  const SHARE_URL = 'https://penoptes.space/api/brief/public/abcDEF012345';
 
   it('renders a Share button with data-share-url and issue date', () => {
     const env = envelope();
@@ -1048,7 +1048,7 @@ describe('renderBriefMagazine — publicMode', () => {
     const env = envelope();
     const html = renderBriefMagazine(env, {
       publicMode: true,
-      shareUrl: 'https://worldmonitor.app/api/brief/public/abcDEF012345',
+      shareUrl: 'https://penoptes.space/api/brief/public/abcDEF012345',
     });
     assert.ok(!html.includes('class="wm-share"'), 'share button absent on public');
     assert.ok(
@@ -1067,7 +1067,7 @@ describe('renderBriefMagazine — publicMode', () => {
     const publicHtml = renderBriefMagazine(env, { publicMode: true });
     assert.ok(!publicHtml.includes('Hormuz is roughly a fifth'), 'whyMatters stripped on public');
     assert.ok(
-      publicHtml.includes('Subscribe to WorldMonitor Brief to see the full editorial'),
+      publicHtml.includes('Subscribe to Penoptes Brief to see the full editorial'),
       'generic placeholder callout rendered',
     );
   });
@@ -1084,14 +1084,14 @@ describe('renderBriefMagazine — publicMode', () => {
     const env = envelope();
     const html = renderBriefMagazine(env, { publicMode: true });
     assert.ok(html.includes('class="wm-public-strip"'), 'subscribe strip element emitted');
-    assert.ok(html.includes('worldmonitor.app/pro'), 'strip links to /pro');
+    assert.ok(html.includes('penoptes.space/pro'), 'strip links to /pro');
     assert.ok(html.includes('Subscribe'), 'strip CTA text present');
   });
 
   it('attaches ?ref= to public CTAs when refCode is provided', () => {
     const env = envelope();
     const html = renderBriefMagazine(env, { publicMode: true, refCode: 'ABC123' });
-    assert.ok(html.includes('worldmonitor.app/pro?ref=ABC123'), 'refCode appended to /pro URL');
+    assert.ok(html.includes('penoptes.space/pro?ref=ABC123'), 'refCode appended to /pro URL');
   });
 
   it('HTML-escapes a hostile refCode before interpolation', () => {

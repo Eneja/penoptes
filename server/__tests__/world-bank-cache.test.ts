@@ -113,7 +113,7 @@ test('preserves first-party session access through the gateway and existing rate
   const routes = createEconomicServiceRoutes({ listWorldBankIndicators } as EconomicServiceHandler).filter(route => route.path === path);
   const gateway = createDomainGateway(routes);
   const token = (await issueSessionToken()).token;
-  const response = await gateway(new Request(`https://worldmonitor.app${path}?indicator_code=${indicator}&country_code=US`, {
+  const response = await gateway(new Request(`https://penoptes.space${path}?indicator_code=${indicator}&country_code=US`, {
     headers: { Cookie: `wm-session=${token}`, 'x-real-ip': '192.0.2.52' },
   }), { waitUntil: () => {} });
   expect(response.status).toBe(200);
@@ -163,7 +163,7 @@ test('answers ZZ with a 400 carrying the country_code violation through the gate
   const routes = createEconomicServiceRoutes({ listWorldBankIndicators } as EconomicServiceHandler).filter(route => route.path === path);
   const gateway = createDomainGateway(routes);
   const token = (await issueSessionToken()).token;
-  const response = await gateway(new Request(`https://worldmonitor.app${path}?indicator_code=${indicator}&country_code=ZZ`, {
+  const response = await gateway(new Request(`https://penoptes.space${path}?indicator_code=${indicator}&country_code=ZZ`, {
     headers: { Cookie: `wm-session=${token}`, 'x-real-ip': '192.0.2.53' },
   }), { waitUntil: () => {} });
   expect(response.status).toBe(400);

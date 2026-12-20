@@ -28,7 +28,7 @@ const tool = () => {
   assert.ok(found, 'get_macro_history must be callable');
   return found;
 };
-const call = args => tool()._execute(args, 'https://worldmonitor.app', { kind: 'env_key', apiKey: 'wm_macro_fixture' });
+const call = args => tool()._execute(args, 'https://penoptes.space', { kind: 'env_key', apiKey: 'wm_macro_fixture' });
 const curves = Array.from({ length: 40 }, (_, i) => ({ date: Date.UTC(2026, 0, i + 1), tenYear: i === 39 ? 0 : 4 }));
 
 describe('macro history MCP workflow', () => {
@@ -60,7 +60,7 @@ describe('macro history MCP workflow', () => {
     for (const [dataset, route, data] of fixtures) {
       globalThis.fetch = async (input, init) => {
         const url = new URL(String(input));
-        assert.equal(url.origin, 'https://worldmonitor.app');
+        assert.equal(url.origin, 'https://penoptes.space');
         assert.equal(url.pathname, `/api/economic/v1/${route}`);
         assert.equal(url.searchParams.get('history'), 'true');
         assert.equal(url.searchParams.get('limit'), '366');
@@ -143,7 +143,7 @@ describe('macro history MCP workflow', () => {
       assert.equal(init.headers['X-WorldMonitor-Key'], undefined);
       return Response.json({ months: [], unavailable: true });
     };
-    await tool()._execute({ dataset: 'us-cpi' }, 'https://worldmonitor.app', {
+    await tool()._execute({ dataset: 'us-cpi' }, 'https://penoptes.space', {
       kind: 'user_key', userId: 'macro-test-user', apiKey: 'must-not-be-forwarded',
     });
     assert.equal(toolAccess(tool()), 'subscription');
@@ -154,11 +154,11 @@ describe('macro history MCP workflow', () => {
     process.env.WORLDMONITOR_VALID_KEYS = 'wm_macro_fixture';
     globalThis.fetch = async input => {
       const url = new URL(String(input));
-      assert.equal(url.origin, 'https://api.worldmonitor.app');
+      assert.equal(url.origin, 'https://api.penoptes.space');
       assert.equal(url.pathname, '/api/economic/v1/get-us-treasury-par-yield-curve');
       return Response.json({ curves, unavailable: false });
     };
-    const response = await handler(new Request('https://worldmonitor.app/mcp', {
+    const response = await handler(new Request('https://penoptes.space/mcp', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': 'wm_macro_fixture' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: {
         name: 'get_macro_history', arguments: { dataset: 'us-treasury-yields', limit: 2 },

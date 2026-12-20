@@ -448,9 +448,9 @@ describe("self-serve account export", () => {
         idempotencyKey: `dunning/sub_export_secret_1/dunning_day0/${now}`,
         to: USER_A.email,
         subject: "Action required: payment failed",
-        html: '<a href="https://www.worldmonitor.app/api/customer-portal?t=signed-portal-token-123">Update card</a>',
+        html: '<a href="https://app.penoptes.space/api/customer-portal?t=signed-portal-token-123">Update card</a>',
         headers: {
-          "List-Unsubscribe": "<https://www.worldmonitor.app/api/unsubscribe?t=signed-unsub-token-456>",
+          "List-Unsubscribe": "<https://app.penoptes.space/api/unsubscribe?t=signed-unsub-token-456>",
         },
         purpose: "transactional",
         generation: 0,
@@ -496,8 +496,8 @@ describe("redactExportRow", () => {
       endpoint: "https://push.example/endpoint",
       auth: "push-auth",
       rawPayload: { big: true },
-      html: '<a href="https://www.worldmonitor.app/api/customer-portal?t=secret">Portal</a>',
-      headers: { "List-Unsubscribe": "<https://www.worldmonitor.app/api/unsubscribe?t=secret>" },
+      html: '<a href="https://app.penoptes.space/api/customer-portal?t=secret">Portal</a>',
+      headers: { "List-Unsubscribe": "<https://app.penoptes.space/api/unsubscribe?t=secret>" },
       label: "kept",
       token: null,
     }, "dunningEmailPayloads")).toEqual({

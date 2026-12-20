@@ -96,10 +96,10 @@ describe('legal links are reachable in one click', () => {
   });
 
   it('the dashboard legal row carries the same four documents', () => {
-    const html = legalLinksHtml('https://worldmonitor.app');
+    const html = legalLinksHtml('https://penoptes.space');
     for (const path of REQUIRED) {
       assert.ok(
-        html.includes(`href="https://worldmonitor.app${path}"`),
+        html.includes(`href="https://penoptes.space${path}"`),
         `dashboard legal row is missing ${path}`,
       );
     }
@@ -108,12 +108,12 @@ describe('legal links are reachable in one click', () => {
   it('the dashboard legal row is absolute, so the desktop WebView resolves it', () => {
     // A root-relative /docs/terms inside Tauri resolves against the bundled
     // app origin and 404s — the one runtime where the link silently dies.
-    const html = legalLinksHtml('https://worldmonitor.app');
+    const html = legalLinksHtml('https://penoptes.space');
     assert.ok(!/href="\/docs\//.test(html), 'legal row must not emit root-relative doc links');
   });
 
   it('the dashboard legal row opens externally without leaking the opener', () => {
-    const html = legalLinksHtml('https://worldmonitor.app');
+    const html = legalLinksHtml('https://penoptes.space');
     const anchors = html.match(/<a\b[^>]*>/g) ?? [];
     assert.equal(anchors.length, REQUIRED.length);
     for (const anchor of anchors) {

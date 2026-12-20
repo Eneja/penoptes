@@ -228,13 +228,13 @@ export function clearAgentRef(storage) {
 }
 
 /** Parent domain the ref cookie is shared on, so every variant host sees it. */
-export const AGENT_REF_COOKIE_DOMAIN = 'worldmonitor.app';
+export const AGENT_REF_COOKIE_DOMAIN = 'penoptes.space';
 
 /**
  * Storage-shaped adapter over a first-party cookie holding only the agent ref.
  * A cookie rather than localStorage because sign-up can happen on another
  * origin than the one the agent link opened (www vs tech., finance., ...):
- * on worldmonitor.app hosts it is set on the parent domain, elsewhere
+ * on penoptes.space hosts it is set on the parent domain, elsewhere
  * (localhost, previews) host-only. `doc` is `document` and `loc` is
  * `location`, injected so this module stays free of DOM globals.
  */

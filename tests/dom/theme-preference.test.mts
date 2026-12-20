@@ -85,19 +85,19 @@ describe('Dashboard pre-paint theme', () => {
 
   it('applies a stored theme before the app bundle runs', () => {
     localStorage.setItem('worldmonitor-theme', 'dark');
-    expect(runPrepaint('happy.worldmonitor.app')).toBe('dark');
+    expect(runPrepaint('happy.penoptes.space')).toBe('dark');
     light = true;
-    expect(runPrepaint('www.worldmonitor.app')).toBe('dark');
+    expect(runPrepaint('app.penoptes.space')).toBe('dark');
     localStorage.setItem('worldmonitor-theme', 'light');
     light = false;
-    expect(runPrepaint('www.worldmonitor.app')).toBe('light');
+    expect(runPrepaint('app.penoptes.space')).toBe('light');
   });
 
   it('defaults the happy variant to light and other variants to the system theme', () => {
-    expect(runPrepaint('happy.worldmonitor.app')).toBe('light');
-    expect(runPrepaint('www.worldmonitor.app')).toBeUndefined();
+    expect(runPrepaint('happy.penoptes.space')).toBe('light');
+    expect(runPrepaint('app.penoptes.space')).toBeUndefined();
     light = true;
-    expect(runPrepaint('www.worldmonitor.app')).toBe('light');
+    expect(runPrepaint('app.penoptes.space')).toBe('light');
   });
 });
 

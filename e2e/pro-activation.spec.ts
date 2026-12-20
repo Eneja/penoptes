@@ -103,7 +103,7 @@ async function openShell(
         { id: 'alerts', state: 'confirmable' },
         { id: 'power', state: 'confirmable' },
       ],
-      accountEmail: 'e2e@worldmonitor.app',
+      accountEmail: 'e2e@penoptes.space',
       onConfirmStep: async () => result as 'verified' | 'failed' | 'blocked',
       onSkipStep: () => {},
       onExit: (results) => {
@@ -132,7 +132,7 @@ async function openFlow(page: Page, withOpeners: boolean): Promise<void> {
     w.__proSearchOpened = false;
     const options: Record<string, unknown> = {
       accountUserId: 'e2e-user',
-      accountEmail: 'e2e@worldmonitor.app',
+      accountEmail: 'e2e@penoptes.space',
       isAccountCurrent: () => true,
       onEvent: (event: string, stepId?: string, exit?: CapturedProEvent['exit']) => {
         w.__proEvents.push({ event, stepId, exit });
@@ -222,7 +222,7 @@ async function runMarkerlessFlowHarness(
     const result = await mod.openProActivationFlow(
       {
         accountUserId: 'markerless-user',
-        accountEmail: 'markerless@worldmonitor.app',
+        accountEmail: 'markerless@penoptes.space',
         onlyIfUnactivated: true,
         expectedActivationKey: 'opaque-subscription',
         activationClaimNonce: 'tab-nonce',
@@ -451,7 +451,7 @@ test.describe('Pro activation flow — markerless first-cycle handoff', () => {
       w.__flowResult = mod.openProActivationFlow(
         {
           accountUserId: 'markerless-user',
-          accountEmail: 'markerless@worldmonitor.app',
+          accountEmail: 'markerless@penoptes.space',
           onlyIfUnactivated: true,
           expectedActivationKey: 'opaque-subscription',
           activationClaimNonce: 'tab-nonce',
@@ -545,7 +545,7 @@ async function runDay0FlowHarness(
     const result = await mod.openProActivationFlow(
       {
         accountUserId: 'day0-user',
-        accountEmail: 'day0@worldmonitor.app',
+        accountEmail: 'day0@penoptes.space',
         onlyIfUnactivated: false,
         expectedActivationKey: 'opaque-subscription',
         activationClaimNonce: 'tab-nonce',
@@ -778,7 +778,7 @@ test.describe('Pro activation — step scroll position (#5731)', () => {
         const { openProActivationFlow } = await import('/src/components/ProActivationInterstitial.ts');
         await openProActivationFlow({
           accountUserId: 'scroll-test-user',
-          accountEmail: 'scroll-test@worldmonitor.app',
+          accountEmail: 'scroll-test@penoptes.space',
           isAccountCurrent: () => true,
           openSearch: () => {},
           openWidgetBuilder: () => {},
@@ -976,7 +976,7 @@ test.describe('Pro activation interstitial — shell step flow', () => {
       w.__proExit = null;
       mod.openProActivationInterstitial({
         steps: [{ id: 'brief', state: 'confirmable' }],
-        accountEmail: 'e2e@worldmonitor.app',
+        accountEmail: 'e2e@penoptes.space',
         onConfirmStep: () =>
           new Promise<'verified'>((resolve) => {
             w.__resolveProConfirm = resolve;

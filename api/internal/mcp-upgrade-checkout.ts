@@ -1,7 +1,7 @@
 /**
  * POST /api/internal/mcp-upgrade-checkout
  *
- * Server-verified checkout creator for `https://www.worldmonitor.app/mcp-upgrade`.
+ * Server-verified checkout creator for `https://app.penoptes.space/mcp-upgrade`.
  *
  * - Strict same-origin `NO_STORE_JSON` (no permissive CORS).
  * - Authenticates via Clerk bearer token (`validateBearerToken`) AND live
@@ -12,7 +12,7 @@
  * - Re-verifies free non-ChatGPT MCP eligibility server-side before relaying
  *   to Convex `/relay/create-checkout` with server-hardcoded `pro_monthly_mcp`
  *   `productId`, `checkoutChannel: 'mcp'`, `attributionSource: 'mcp-upgrade-web'`,
- *   and `returnUrl: 'https://www.worldmonitor.app/mcp-upgrade?checkout=success'`.
+ *   and `returnUrl: 'https://app.penoptes.space/mcp-upgrade?checkout=success'`.
  */
 
 export const config = { runtime: 'edge' };
@@ -144,7 +144,7 @@ export async function mcpUpgradeCheckoutHandler(
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
   if (!token) {
     recordCheckoutEvent(401, 'auth_401');
-    return jsonResponse({ error: 'UNAUTHENTICATED', message: 'Sign in with your World Monitor account to continue.' }, 401);
+    return jsonResponse({ error: 'UNAUTHENTICATED', message: 'Sign in with your Penoptes account to continue.' }, 401);
   }
 
   const session = await deps.validateBearerToken(token);

@@ -338,7 +338,7 @@ test('Worker derives its only Durable Object ID from immutable CONTROL_SCOPE', a
 test('outer Worker version probe exposes only deployment identity without claiming readiness', async () => {
   let objectLookups = 0;
   const response = await worker.fetch(new Request(
-    'https://railway-reconcile-control.worldmonitor.app/version',
+    'https://railway-reconcile-control.penoptes.space/version',
   ), {
     CONTROL_SCOPE: 'worldmonitor/railway-production',
     DEPLOYMENT_SHA: 'a'.repeat(40),
@@ -400,7 +400,7 @@ test('outer Worker rejects unauthenticated requests before they reach the Durabl
     {
       name: 'unsigned junk',
       request: () => control.fetch(new Request(
-        'https://railway-reconcile-control.worldmonitor.app/v1/mutation/acquire',
+        'https://railway-reconcile-control.penoptes.space/v1/mutation/acquire',
         { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"junk":true}' },
       )),
       status: 400,
@@ -408,7 +408,7 @@ test('outer Worker rejects unauthenticated requests before they reach the Durabl
     },
     {
       name: 'unknown route',
-      request: () => control.fetch(new Request('https://railway-reconcile-control.worldmonitor.app/nope')),
+      request: () => control.fetch(new Request('https://railway-reconcile-control.penoptes.space/nope')),
       status: 404,
       code: 'ROUTE_NOT_FOUND',
     },
@@ -453,7 +453,7 @@ test('outer Worker rejects unauthenticated requests before they reach the Durabl
     {
       name: 'oversized declared body',
       request: () => control.fetch(new Request(
-        'https://railway-reconcile-control.worldmonitor.app/v1/mutation/acquire',
+        'https://railway-reconcile-control.penoptes.space/v1/mutation/acquire',
         {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
@@ -530,7 +530,7 @@ test('control object rejects a streaming oversized body without buffering it all
       if (pulls === 3) controller.close();
     },
   });
-  const request = new Request('https://railway-reconcile-control.worldmonitor.app/v1/mutation/acquire', {
+  const request = new Request('https://railway-reconcile-control.penoptes.space/v1/mutation/acquire', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: stream,

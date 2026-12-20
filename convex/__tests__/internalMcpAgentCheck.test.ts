@@ -112,7 +112,7 @@ describe("Proof #6: fresh agent using ONLY /api/internal/mcp matches delivered d
     };
 
     const rpcCall = async (method: string, params?: Record<string, unknown>) => {
-      const req = new Request("https://www.worldmonitor.app/api/internal/mcp", {
+      const req = new Request("https://app.penoptes.space/api/internal/mcp", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${OWNER_TOKEN}`,

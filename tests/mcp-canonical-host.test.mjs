@@ -43,7 +43,7 @@ function explodingDeps() {
 }
 
 function aliasUrl(label, path) {
-  return `https://${label}.worldmonitor.app${path}`;
+  return `https://${label}.penoptes.space${path}`;
 }
 
 function request(url, init = {}) {
@@ -89,7 +89,7 @@ function assertGoneRpc(body, expectedId) {
 
 describe('canonical apex transport is unchanged', () => {
   it('still challenges unauthenticated initialize on /mcp', async () => {
-    const res = await mcpHandler(request('https://worldmonitor.app/mcp', {
+    const res = await mcpHandler(request('https://penoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(rpc('initialize', {
@@ -102,7 +102,7 @@ describe('canonical apex transport is unchanged', () => {
   });
 
   it('still challenges unauthenticated initialize on the internal /api/mcp path', async () => {
-    const res = await mcpHandler(request('https://worldmonitor.app/api/mcp', {
+    const res = await mcpHandler(request('https://penoptes.space/api/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(rpc('initialize', { id: 2 })),
@@ -112,7 +112,7 @@ describe('canonical apex transport is unchanged', () => {
   });
 
   it('still serves OPTIONS 204 on the canonical host', async () => {
-    const res = await mcpHandler(request('https://worldmonitor.app/mcp', { method: 'OPTIONS' }), explodingDeps());
+    const res = await mcpHandler(request('https://penoptes.space/mcp', { method: 'OPTIONS' }), explodingDeps());
     assert.equal(res.status, 204);
   });
 });

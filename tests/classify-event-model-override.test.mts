@@ -29,7 +29,7 @@ function stubProviders(openRouterStatus: number) {
   return sent;
 }
 
-const ctx = () => ({ request: new Request('https://worldmonitor.app/api/intelligence/v1/classify-event'), pathParams: {}, headers: {} }) as never;
+const ctx = () => ({ request: new Request('https://penoptes.space/api/intelligence/v1/classify-event'), pathParams: {}, headers: {} }) as never;
 
 describe('classify_event sends the classification model', () => {
   beforeEach(() => {

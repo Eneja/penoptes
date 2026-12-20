@@ -14,9 +14,9 @@ import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
 import { informOnlyNextStep } from '../api/mcp/upgrade.ts';
 
-const URL_MCP = 'https://worldmonitor.app/mcp';
-const CHALLENGE = 'Bearer realm="worldmonitor", resource_metadata="https://worldmonitor.app/.well-known/oauth-protected-resource/mcp"';
-const SETUP_URL = 'https://www.worldmonitor.app/docs/mcp-quickstart';
+const URL_MCP = 'https://penoptes.space/mcp';
+const CHALLENGE = 'Bearer realm="worldmonitor", resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource/mcp"';
+const SETUP_URL = 'https://app.penoptes.space/docs/mcp-quickstart';
 const INIT = {
   jsonrpc: '2.0',
   id: 7,
@@ -28,7 +28,7 @@ async function request(init) {
   const { mcpHandler } = await import('../api/mcp/handler.ts');
   return mcpHandler(new Request(URL_MCP, {
     ...init,
-    headers: { host: 'worldmonitor.app', ...(init.headers ?? {}) },
+    headers: { host: 'penoptes.space', ...(init.headers ?? {}) },
   }), undefined, { skip: false });
 }
 

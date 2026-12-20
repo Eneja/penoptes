@@ -29,7 +29,7 @@ const SUB_ID = "sub_payment_failed";
 const PRO = PRODUCT_CATALOG.pro_monthly.dodoProductId!;
 const SECRET = "test-convex-secret-payment-failed";
 const PRO_PATH = "/api/market/v1/analyze-stock";
-const PORTAL_URL = "https://www.worldmonitor.app/dashboard?billing=portal";
+const PORTAL_URL = "https://app.penoptes.space/dashboard?billing=portal";
 
 const ACTIVATED = Date.UTC(2026, 11, 1);
 const RENEWAL = ACTIVATED + 31 * DAY;

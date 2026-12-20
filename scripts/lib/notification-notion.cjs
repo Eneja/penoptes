@@ -112,7 +112,7 @@ function buildNotionAlertDocument(alert) {
   const severity = typeof alert?.severity === 'string' && alert.severity.trim()
     ? alert.severity.trim().toUpperCase().slice(0, 20)
     : 'HIGH';
-  const rawTitle = String(alert?.title ?? 'WorldMonitor alert').replace(/\s+/g, ' ').trim();
+  const rawTitle = String(alert?.title ?? 'Penoptes alert').replace(/\s+/g, ' ').trim();
   const title = truncateText(`[${severity}] ${rawTitle}`, NOTION_MAX_TITLE_CHARS);
 
   const lines = [`# ${escapeNotionInline(rawTitle)}`, ''];
@@ -147,7 +147,7 @@ function buildNotionAlertDocument(alert) {
  * @param {{ title: string; lines?: string[]; link?: string; linkTitle?: string }} notice
  */
 function buildNotionNoticeDocument(notice) {
-  const rawTitle = String(notice?.title ?? 'WorldMonitor notification').replace(/\s+/g, ' ').trim();
+  const rawTitle = String(notice?.title ?? 'Penoptes notification').replace(/\s+/g, ' ').trim();
   const title = truncateText(rawTitle, NOTION_MAX_TITLE_CHARS);
   const bodyLines = [`# ${escapeNotionInline(rawTitle)}`, ''];
   for (const line of Array.isArray(notice?.lines) ? notice.lines : []) {
@@ -182,9 +182,9 @@ function buildNotionDigestDocument(digest) {
     : new Date().toISOString();
   const dateTag = updatedIso.slice(0, 10);
   const rawHeading = String(digest?.title ?? '').replace(/\s+/g, ' ').trim()
-    || `WorldMonitor Brief — ${dateTag}`;
+    || `Penoptes Brief — ${dateTag}`;
   const pageTitle = digest?.updateMode
-    ? 'WorldMonitor — Latest Brief'
+    ? 'Penoptes — Latest Brief'
     : truncateText(rawHeading, NOTION_MAX_TITLE_CHARS);
 
   const stories = Array.isArray(digest?.stories) ? digest.stories : [];

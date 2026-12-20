@@ -14,7 +14,7 @@ const read = (path) => readFileSync(join(repoRoot, path), 'utf8');
 // scripts/ must not import src/, so read the dashboard's website ID as text.
 const DASHBOARD_ID = read('src/services/analytics.ts')
   .match(/const UMAMI_WEBSITE_ID = '([0-9a-f-]{36})'/)?.[1];
-const TRACKER_RE = /<script[^>]+abacus\.worldmonitor\.app\/script\.js[^>]*>/g;
+const TRACKER_RE = /<script[^>]+abacus\.penoptes\.space\/script\.js[^>]*>/g;
 
 describe('Umami tag on crawlable pages', () => {
   it('reads the dashboard website ID', () => {
@@ -34,7 +34,7 @@ describe('Umami tag on crawlable pages', () => {
     let outDir;
     before(async () => {
       outDir = mkdtempSync(join(tmpdir(), 'wm-umami-tag-'));
-      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://www.worldmonitor.app' });
+      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space' });
     });
     after(() => {
       if (outDir) rmSync(outDir, { recursive: true, force: true });

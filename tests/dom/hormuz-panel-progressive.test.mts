@@ -361,7 +361,7 @@ describe('HormuzPanel dates from a tracker payload stored before the ISO seeder 
     try {
       // @ts-expect-error api/ edge handlers are plain JS without declaration files.
       const { default: handler } = await import('../../api/supply-chain/hormuz-tracker.js');
-      const response: Response = await handler(new Request('https://www.worldmonitor.app/api/supply-chain/hormuz-tracker'));
+      const response: Response = await handler(new Request('https://app.penoptes.space/api/supply-chain/hormuz-tracker'));
       expect(response.status).toBe(200);
       return await response.json();
     } finally {
@@ -588,7 +588,7 @@ describe('HormuzPanel liveMonitor enrichment', () => {
       stsExports: [{ date: '2026-12-02', barrels: 833_496, transfers: 2 }],
     },
     sanctionedCrossings24h: 2,
-    sanctionsSource: 'OFAC/US-CSL/SEMA (WorldMonitor)',
+    sanctionsSource: 'OFAC/US-CSL/SEMA (Penoptes)',
     attribution: {
       source: 'Hormuz Ship Monitor (hormuz.data-tracking.net)',
       url: 'https://hormuz.data-tracking.net/',

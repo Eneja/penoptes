@@ -1015,7 +1015,7 @@ async function mintCloudSession(remoteBase) {
   try {
     const response = await fetch(cloudUrl(remoteBase, '/api/wm-session'), {
       method: 'POST',
-      headers: { Origin: 'https://worldmonitor.app', 'User-Agent': cloudUserAgent() },
+      headers: { Origin: 'https://penoptes.space', 'User-Agent': cloudUserAgent() },
       signal: AbortSignal.timeout(CLOUD_PROXY_TIMEOUT_MS),
     });
     if (!response.ok) return null;
@@ -1092,7 +1092,7 @@ async function proxyToCloud(requestUrl, req, context, { relayKey = null, signal 
   headers.delete('If-Modified-Since');
   // Identify sidecar as trusted origin so the cloud API key validator
   // doesn't reject the request (no origin + no key = 401).
-  headers.set('Origin', 'https://worldmonitor.app');
+  headers.set('Origin', 'https://penoptes.space');
   // Inject the configured enterprise key for cloud calls that pass through the
   // sidecar so auth-gated endpoints (e.g. /api/mcp-proxy per PR #3768, issue
   // #3723) succeed without each renderer call having to attach it. Renderer-
@@ -1162,7 +1162,7 @@ async function proxyRegisterInterestToCloud(requestUrl, req, context) {
   headers.delete('Content-Encoding');
   headers.delete('Connection');
   headers.delete('Expect');
-  headers.set('Origin', 'https://worldmonitor.app');
+  headers.set('Origin', 'https://penoptes.space');
   headers.set('User-Agent', CHROME_UA);
   headers.set('Content-Type', 'application/json');
   headers.set('Content-Length', String(Buffer.byteLength(body)));
@@ -1264,7 +1264,7 @@ async function fetchDesktopKeyVerdict(key, context) {
       method: 'GET',
       headers: {
         Accept: 'application/json',
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         'User-Agent': selfHostRelayUserAgent(),
         'X-WorldMonitor-Key': key,
       },
@@ -1875,7 +1875,7 @@ function remoteBaseLooksPrivate(remoteBase) {
 
 function resolveConfig(options = {}) {
   const port = Number(options.port ?? process.env.LOCAL_API_PORT ?? 46123);
-  const remoteBase = String(options.remoteBase ?? process.env.LOCAL_API_REMOTE_BASE ?? 'https://api.worldmonitor.app').replace(/\/$/, '');
+  const remoteBase = String(options.remoteBase ?? process.env.LOCAL_API_REMOTE_BASE ?? 'https://api.penoptes.space').replace(/\/$/, '');
   const resourceDir = String(options.resourceDir ?? process.env.LOCAL_API_RESOURCE_DIR ?? process.cwd());
   const apiDir = options.apiDir
     ? String(options.apiDir)
@@ -1903,7 +1903,7 @@ function resolveConfig(options = {}) {
     : [];
   const logger = options.logger ?? console;
   if (mode === 'docker' && requestedFallback) {
-    logger.warn("[local-api] Cloud fallback disabled in Docker mode (only requests carrying the browser user's own desktop key are relayed to api.worldmonitor.app)");
+    logger.warn("[local-api] Cloud fallback disabled in Docker mode (only requests carrying the browser user's own desktop key are relayed to api.penoptes.space)");
   }
   if (cloudFallback && !allowPrivateRemoteBase && remoteBaseLooksPrivate(remoteBase)) {
     logger.warn(
@@ -2025,10 +2025,10 @@ const SIDECAR_ALLOWED_ORIGINS = [
   /^https?:\/\/localhost(:\d+)?$/,
   /^https?:\/\/127\.0\.0\.1(:\d+)?$/,
   /^https?:\/\/tauri\.localhost(:\d+)?$/,
-  // Only allow exact domain or single-level subdomains (e.g. preview-xyz.worldmonitor.app).
+  // Only allow exact domain or single-level subdomains (e.g. preview-xyz.penoptes.space).
   // The previous (.*\.)? pattern was overly broad. Anchored to prevent spoofing
   // via domains like worldmonitorEVIL.vercel.app.
-  /^https:\/\/([a-z0-9-]+\.)?worldmonitor\.app$/,
+  /^https:\/\/([a-z0-9-]+\.)?penoptes\.space$/,
 ];
 
 function getSidecarCorsOrigin(req) {

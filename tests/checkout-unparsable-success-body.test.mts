@@ -94,8 +94,8 @@ function installBrowserGlobals(): void {
       setInterval: () => 1,
       clearInterval: () => {},
       location: {
-        href: 'https://worldmonitor.app/dashboard',
-        origin: 'https://worldmonitor.app',
+        href: 'https://penoptes.space/dashboard',
+        origin: 'https://penoptes.space',
         pathname: '/dashboard',
         search: '',
         hash: '',
@@ -283,7 +283,7 @@ describe('signed-out checkout production wiring', () => {
 
     assert.equal(await checkout.startCheckout('prod_monthly'), false);
     assert.deepEqual(globalThis.__xvHarness.checkoutEffects, [
-      'navigate:https://worldmonitor.app/pro',
+      'navigate:https://penoptes.space/pro',
     ]);
   });
 
@@ -320,7 +320,7 @@ describe('create-checkout 200 with an unparsable body (WORLDMONITOR-XV)', () => 
     assert.equal(await checkout.startCheckout('prod_monthly'), false);
     // The graceful surface for this behavior is the pricing page; what must
     // never happen is navigating somewhere derived from the broken payload.
-    assert.deepEqual(globalThis.__xvHarness.assignedUrls, ['https://worldmonitor.app/pro']);
+    assert.deepEqual(globalThis.__xvHarness.assignedUrls, ['https://penoptes.space/pro']);
 
     const report = soleReport();
     // The decisive assertion: `exception` here means the DOMException escaped

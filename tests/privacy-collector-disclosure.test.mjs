@@ -38,7 +38,7 @@ const COLLECTOR_CALL_SITES = [
 // host -> how the privacy policy must account for it.
 const DISCLOSED_COLLECTOR_HOSTS = new Map([
   ['cdn.debugbear.com', /DebugBear/],
-  ['abacus.worldmonitor.app', /Umami/],
+  ['abacus.penoptes.space', /Umami/],
 ]);
 
 /**
@@ -140,7 +140,7 @@ const SERVER_SUBPROCESSORS = [
     name: /Mintlify/,
     proof: 'src/config/docs-locale-seo.ts',
     pattern: /^export const DOCS_UPSTREAM_ORIGIN = ['"]https:\/\/worldmonitor\.mintlify\.dev['"]/m,
-    why: 'serves worldmonitor.app/docs, including the privacy policy itself',
+    why: 'serves penoptes.space/docs, including the privacy policy itself',
   },
 ];
 

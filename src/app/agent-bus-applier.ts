@@ -113,7 +113,7 @@ export interface AgentBusApplierOptions {
   syncUrlStateNow?: () => void;
   /** focus_country only: runs after geometry loads, right before the camera moves, so Undo snapshots the camera it replaces. */
   onBeforeViewportChange?: () => void;
-  /** Called right before scrolling a panel into view so floating overlays (e.g. WM Analyst) can move out of the way. */
+  /** Called right before scrolling a panel into view so floating overlays (e.g. Penoptes Analyst) can move out of the way. */
   onRevealPanel?: (element: HTMLElement, panelId: string) => PanelRevealResult;
   /** Called after a map action applies so a full-screen mobile overlay can peek and show the live map. */
   onRevealMap?: () => (() => void) | void;
@@ -849,7 +849,7 @@ function isSameZoom(a: number | undefined, b: number | undefined): boolean {
 }
 
 /**
- * Execute a WM Analyst dashboard action and attach a deterministic Undo
+ * Execute a Penoptes Analyst dashboard action and attach a deterministic Undo
  * callback that restores the pre-action dashboard snapshot when reversible.
  * Keeps `applyAgentBusAction` plain JSON-serializable for WebMCP callers.
  */

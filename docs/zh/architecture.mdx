@@ -1,9 +1,9 @@
 ---
 title: "设计哲学"
-description: "World Monitor 背后的设计原则、情报工艺与算法决策深度解读：全面介绍以地图为先的实时仪表盘是如何工程化实现的、为何选择这种技术架构，涵盖前端渲染管道、边缘缓存策略、Cloudflare Workers 数据采集流水线、评分引擎、实时推送与容灾降级机制等核心模块。"
+description: "Penoptes 背后的设计原则、情报工艺与算法决策深度解读：全面介绍以地图为先的实时仪表盘是如何工程化实现的、为何选择这种技术架构，涵盖前端渲染管道、边缘缓存策略、Cloudflare Workers 数据采集流水线、评分引擎、实时推送与容灾降级机制等核心模块。"
 ---
 
-> **在找系统参考？** 请参阅 [`ARCHITECTURE.md`](https://github.com/koala73/worldmonitor/blob/main/ARCHITECTURE.md)，了解部署拓扑、目录结构、缓存层、CI/CD 以及贡献者操作指南。
+> **在找系统参考？** 请参阅 [`ARCHITECTURE.md`](https://github.com/Eneja/penoptes/blob/main/ARCHITECTURE.md)，了解部署拓扑、目录结构、缓存层、CI/CD 以及贡献者操作指南。
 
 ## 主题
 
@@ -11,13 +11,13 @@ description: "World Monitor 背后的设计原则、情报工艺与算法决策�
 
 | 页面 | 内容 |
 |---|---|
-| [国际化与搜索索引](/zh/architecture-topics/i18n-search-indexing) | World Monitor 如何区分应用本地化与可索引的本地化文档：lang 参数、规范链接、hreflang 集群、站点地图替代链接以及预渲染的欢迎落地页，说明各类页面可被搜索引擎索引的语言范围与约定。 |
-| [情报分析工艺与前端设计](/zh/architecture-topics/analysis-and-frontend-design) | World Monitor 仪表盘背后的情报分析工艺、算法设计决策与原生 TypeScript 架构，包括可辨识联合标记系统与面板事件委托模式，说明为何选择这些工程取舍以及它们如何降低复杂度。 |
-| [API 契约、引导与轮询](/zh/architecture-topics/api-contracts-and-bootstrap) | World Monitor 如何以 Proto 优先定义 API 契约，通过一次引导载荷完成仪表盘水合，并使用自适应的 SmartPollLoop 刷新数据，涵盖生成客户端、缓存键与降级行为的关键约定与实现细节。 |
-| [种子管道与边缘函数](/zh/architecture-topics/seed-pipeline-and-edge) | World Monitor 的 Railway 种子数据管道、按领域拆分的边缘函数架构、冷启动优化以及单一部署变体合并，说明数据如何写入 Redis 并经由边缘函数提供给仪表盘，以及各环节的失败处理方式。 |
-| [实时系统、地图与性能](/zh/architecture-topics/realtime-maps-and-performance) | AIS 中继背压、ONNX 能力检测、地图叠加层、条件数据加载、Web Worker 分析、虚拟滚动、跨模块数据流以及 World Monitor 使用的刷新间隔，说明实时数据如何在浏览器中保持流畅且不过载。 |
-| [缓存与带宽](/zh/architecture-topics/caching-and-bandwidth) | World Monitor 的 Vercel CDN 头、客户端熔断器、Brotli 预压缩、中继压缩、请求去重、轮询间隔以及多层缓存架构，说明各层缓存如何协同降低带宽与上游负载，并在上游故障时继续提供数据。 |
-| [可靠性、健康与新鲜度](/zh/architecture-topics/reliability-and-health) | World Monitor 的错误追踪、熔断器、优雅降级、系统健康指示器、数据新鲜度等级与服务状态监控，说明仪表盘如何向用户明确展示数据缺口、过期来源与降级状态，而不是默默显示陈旧数据。 |
+| [国际化与搜索索引](/zh/architecture-topics/i18n-search-indexing) | Penoptes 如何区分应用本地化与可索引的本地化文档：lang 参数、规范链接、hreflang 集群、站点地图替代链接以及预渲染的欢迎落地页，说明各类页面可被搜索引擎索引的语言范围与约定。 |
+| [情报分析工艺与前端设计](/zh/architecture-topics/analysis-and-frontend-design) | Penoptes 仪表盘背后的情报分析工艺、算法设计决策与原生 TypeScript 架构，包括可辨识联合标记系统与面板事件委托模式，说明为何选择这些工程取舍以及它们如何降低复杂度。 |
+| [API 契约、引导与轮询](/zh/architecture-topics/api-contracts-and-bootstrap) | Penoptes 如何以 Proto 优先定义 API 契约，通过一次引导载荷完成仪表盘水合，并使用自适应的 SmartPollLoop 刷新数据，涵盖生成客户端、缓存键与降级行为的关键约定与实现细节。 |
+| [种子管道与边缘函数](/zh/architecture-topics/seed-pipeline-and-edge) | Penoptes 的 Railway 种子数据管道、按领域拆分的边缘函数架构、冷启动优化以及单一部署变体合并，说明数据如何写入 Redis 并经由边缘函数提供给仪表盘，以及各环节的失败处理方式。 |
+| [实时系统、地图与性能](/zh/architecture-topics/realtime-maps-and-performance) | AIS 中继背压、ONNX 能力检测、地图叠加层、条件数据加载、Web Worker 分析、虚拟滚动、跨模块数据流以及 Penoptes 使用的刷新间隔，说明实时数据如何在浏览器中保持流畅且不过载。 |
+| [缓存与带宽](/zh/architecture-topics/caching-and-bandwidth) | Penoptes 的 Vercel CDN 头、客户端熔断器、Brotli 预压缩、中继压缩、请求去重、轮询间隔以及多层缓存架构，说明各层缓存如何协同降低带宽与上游负载，并在上游故障时继续提供数据。 |
+| [可靠性、健康与新鲜度](/zh/architecture-topics/reliability-and-health) | Penoptes 的错误追踪、熔断器、优雅降级、系统健康指示器、数据新鲜度等级与服务状态监控，说明仪表盘如何向用户明确展示数据缺口、过期来源与降级状态，而不是默默显示陈旧数据。 |
 
 ---
 

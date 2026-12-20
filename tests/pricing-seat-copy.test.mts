@@ -126,7 +126,7 @@ const eula = read('docs/eula.mdx').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
     // The most common pre-sales question. Tier 2 unlocks every Pro gate, so
     // the licence must say the seat exists and that it stays internal.
     assert.match(eula, /The plan includes one dashboard seat/i);
-    assert.doesNotMatch(eula, /includes no World Monitor dashboard seat/i);
+    assert.doesNotMatch(eula, /includes no Penoptes dashboard seat/i);
     assert.match(read('docs/terms.mdx'), /API Starter includes \*\*one dashboard seat\*\*[^.]*internal use only, never customer-facing/i);
     const seatLine = /^Full Pro dashboard included \(1 named user\)$/;
     assert.ok(en.pricing.tiers.api.features.some((f: string) => seatLine.test(f)), 'the /pro API Starter card must list the dashboard seat');

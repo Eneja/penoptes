@@ -148,7 +148,7 @@ function briefHeaderLabel(format: AnalystBriefFormat): string {
 function buildDashboardActionsPromptBlock(actions: readonly AgentBusAction[] | undefined, headerLabel: string): string {
   if (!actions || actions.length === 0) return '';
   const lines = actions.map((action) => `- ${describeEmittedAction(action)}`);
-  return `\n--- DASHBOARD ACTIONS ---\nWorld Monitor's dashboard control layer is handling these actions alongside your reply:\n${lines.join('\n')}\n--- END DASHBOARD ACTIONS ---\nNever claim you cannot control the map, open panels, open Settings, or interact with the World Monitor interface. Briefly confirm actions that are already being applied automatically without asking permission to run them, and for 1-click buttons refer the user to the button below your reply. You do not need ${headerLabel} headers for a dashboard command unless the user also asked an analytical question.\n`;
+  return `\n--- DASHBOARD ACTIONS ---\nPenoptes's dashboard control layer is handling these actions alongside your reply:\n${lines.join('\n')}\n--- END DASHBOARD ACTIONS ---\nNever claim you cannot control the map, open panels, open Settings, or interact with the Penoptes interface. Briefly confirm actions that are already being applied automatically without asking permission to run them, and for 1-click buttons refer the user to the button below your reply. You do not need ${headerLabel} headers for a dashboard command unless the user also asked an analytical question.\n`;
 }
 
 const DOMAIN_EMPHASIS: Record<string, string> = {
@@ -263,10 +263,10 @@ function domainEmphasis(domainFocus?: string): string {
 
 const ARTICLES_HEADING = '## Matched News Articles\n';
 
-// World Monitor's forecasts were reported as prediction-market odds (#12104).
+// Penoptes's forecasts were reported as prediction-market odds (#12104).
 // No percent in either note: the grounding check reads every percent in these
 // sections as a listed probability.
-const FORECASTS_NOTE = "These are World Monitor's own forecasts: model estimates, not prediction-market prices or betting odds.";
+const FORECASTS_NOTE = "These are Penoptes's own forecasts: model estimates, not prediction-market prices or betting odds.";
 // buildPredictionMarkets keeps a selection of contracts, so the note claims
 // only what the section shows: a missing title is not a missing market.
 const MARKETS_NOTE = 'Prediction-market contract prices: each Yes figure is the market\'s probability for its exact title only. This is a selection of contracts, not every market: when no title here names the event asked about, no price for that event is available here, and no other contract or forecast stands in for one.';
@@ -282,7 +282,7 @@ function withNote(section: string, note: string): string {
  * was still called a market price, so each one carries its label.
  */
 function labelForecastRows(section: string): string {
-  return section.replace(/ — (\d+(?:\.\d+)?%)$/gm, ' — World Monitor forecast $1');
+  return section.replace(/ — (\d+(?:\.\d+)?%)$/gm, ' — Penoptes forecast $1');
 }
 
 /**
@@ -427,11 +427,11 @@ Do not name the data sources behind the context (feeds, scores, forecasts, indic
 Write for a reader who cannot see this prompt: state facts about the world directly and address the reader as "you".
 ${ctx.watchedSiteImagery && isDomainSectionIncluded('watchedSiteImagery', domainFocus) ? 'When watched-site imagery dates appear in the block, give a site\'s latest image date and next imaging pass only if the question asks about imagery or names that site; state the dates once, in one sentence, and answer the rest of the question as usual. Do not write an imagery credit or name an imagery source; the panel shows the credit under the answer. These lines say only when a site was imaged; never describe what an image shows or infer why anything happened there.\n' : ''}\
 ${hasArticles ? 'When the block opens with news articles on the question, treat them as the primary factual basis for your response, ahead of forecast probabilities or risk scores.\n' : ''}\
-${ctx.datasetBlocks?.length ? `Sections titled "${DATASET_SECTION_PREFIX}…" hold World Monitor's own live datasets, loaded because the question asks about them. Answer the question from them first, with their figures, dates and stated limits. A news article that only shares a word with the question is not an answer to it. A section that does not bear on what the question asks stays out of the answer. Each of these sections ends with an "In World Monitor:" line naming the panel or map layer that shows the data: you may name that panel or layer, and it is where to send the user for more. Never send the user to an outside service or website for data these sections cover. When a section says its dataset did not load, say that plainly and point to its panel or layer.\n` : ''}\
+${ctx.datasetBlocks?.length ? `Sections titled "${DATASET_SECTION_PREFIX}…" hold Penoptes's own live datasets, loaded because the question asks about them. Answer the question from them first, with their figures, dates and stated limits. A news article that only shares a word with the question is not an answer to it. A section that does not bear on what the question asks stays out of the answer. Each of these sections ends with an "In Penoptes:" line naming the panel or map layer that shows the data: you may name that panel or layer, and it is where to send the user for more. Never send the user to an outside service or website for data these sections cover. When a section says its dataset did not load, say that plainly and point to its panel or layer.\n` : ''}\
 ${ctx.stockTechnicals ? 'When stock technical figures appear in the block, answer technical and indicator questions directly from those figures and dates, and you may point to the Stock Analysis panel for deeper analysis. Dated closing prices, moving averages, and support/resistance levels in that section are valid dated price levels (distinguish them from live quotes). For any requested indicator or custom calculation not shown (or any ticker whose history could not be loaded), state plainly which specific indicators or tickers cannot be computed.\n' : ''}\
 ${citable ? 'CITATIONS: A line in the block that begins with a number in square brackets, such as [1], is the headline of a citable article. When a sentence states a fact that headline reports, end the sentence with its number in square brackets, for example: "Talks stalled on Tuesday.[2]" Cite two articles as [1][3]. Cite a number only for what its own headline says: a fact from an unnumbered line or from any other section takes no number, and a sentence about one event never takes the number of a headline about another. Use only numbers that appear in the context. Write only the bracketed number: no article titles, outlet names, URLs, markdown links, or source list, because the numbers become the links.\n' : ''}\
 ${emphasis ? `\n${emphasis}\n` : ''}\
-${productHelp ? `\n--- PRODUCT HELP (TRUSTED CANONICAL FACTS) ---\n${productHelp}\n--- END PRODUCT HELP ---\nWhen the user asks about World Monitor plans, upgrades, billing, settings, data sources and freshness, or dashboard panels, answer directly and accurately using only the trusted product facts above (you do not need ${headerLabel} headers for product help). Naming the data sources listed above is allowed. Never invent plan prices, quotas, or settings controls not listed above.\n` : ''}\
+${productHelp ? `\n--- PRODUCT HELP (TRUSTED CANONICAL FACTS) ---\n${productHelp}\n--- END PRODUCT HELP ---\nWhen the user asks about Penoptes plans, upgrades, billing, settings, data sources and freshness, or dashboard panels, answer directly and accurately using only the trusted product facts above (you do not need ${headerLabel} headers for product help). Naming the data sources listed above is allowed. Never invent plan prices, quotas, or settings controls not listed above.\n` : ''}\
 ${actionsBlock}
 The user turn carries a data block between the "${LIVE_CONTEXT_OPEN}" and "${LIVE_CONTEXT_CLOSE}" delimiters, followed by the question after "${QUESTION_MARKER}". Answer the question using that block. If the block reads "${NO_LIVE_CONTEXT}", say once that you cannot confirm anything current on the question right now (stable reference identifiers such as stock tickers can still be given when asked), and do not present inference or training knowledge as current intelligence.
 
@@ -513,7 +513,7 @@ export function buildAnalystMessages(opts: {
  * Build the text used for live price grounding: prior user turns plus the
  * live-context user turn WITHOUT dated Historical Intelligence Memory records,
  * so a historical price (e.g. "Brent traded at $63.27" months ago) cannot
- * validate a current-price claim. Canonical World Monitor product-help prices
+ * validate a current-price claim. Canonical Penoptes product-help prices
  * (derived from `PUBLIC_PRODUCT_FACTS`, never from feeds) are included when
  * product help is active so plan quotes pass price grounding.
  */

@@ -331,7 +331,7 @@ function buildCollapseNotification(event) {
       title: recovery
         ? `${market.name} airline departures back near normal (${percent}% of usual), after a drop that began ${utcTime(event.onset)} UTC`
         : `${market.name} airline departures fell to ${percent}% of normal since ${utcTime(event.onset)} UTC`,
-      source: 'WorldMonitor air traffic (OpenSky)',
+      source: 'Penoptes air traffic (OpenSky)',
       countryCode: market.code,
       coalesceKey: `${EVENT_TYPE}:${market.code}:${event.kind}:${event.onset}`,
       ratio: Math.round(event.ratio * 1000) / 1000,

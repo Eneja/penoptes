@@ -33,7 +33,7 @@ import {
 import { HMAC_SECRET, PRO_BEARER, makeProDeps } from './helpers/mcp-pro-deps.mjs';
 import { assertJsonRpcError, assertJsonRpcResult } from './helpers/mcp-jsonrpc-schema.mjs';
 
-const BASE_URL = 'https://worldmonitor.app/mcp';
+const BASE_URL = 'https://penoptes.space/mcp';
 const ENV_KEY = 'wm_env_operator_key_7818';
 // Named in the Ora failure list; a `ui://` read is anonymous-servable, so it
 // reaches the discovery limiter with no credentials at all.

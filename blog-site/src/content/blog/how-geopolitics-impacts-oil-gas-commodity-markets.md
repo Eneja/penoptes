@@ -1,7 +1,7 @@
 ---
 title: "How Geopolitical Events Impact Oil, Gas, and Commodity Markets"
 description: "A structured guide to the six economic mechanisms through which wars, sanctions, maritime chokepoint disruptions, and policy shocks move crude oil, natural gas, metals, and food markets."
-metaTitle: "How Geopolitical Events Impact Oil, Gas & Commodity Markets | World Monitor"
+metaTitle: "How Geopolitical Events Impact Oil, Gas & Commodity Markets | Penoptes"
 keywords: "geopolitical events impact oil gas commodities, geopolitical risk premium oil prices, sanctions commodity markets, chokepoint oil shock, natural gas fertilizer food prices, energy geopolitical risk"
 audience: "Commodity, FX and macro traders, energy sector analysts and investors, supply chain managers, economists"
 heroImage: "/blog/images/blog/energy-shock-monitoring-chokepoints-worldmonitor.jpg"
@@ -62,7 +62,7 @@ Governments and producer blocs actively counter price extremes, capping or rever
 
 Traders and energy analysts avoid chasing false headline spikes by watching **physical telemetry beside market prices**:
 
-1. **Monitor live chokepoints and EIA baselines:** Track transit counts, navigational warnings, and EIA-benchmarked oil/gas flow ratios on World Monitor's [chokepoints hub](https://www.worldmonitor.app/chokepoints/) and dedicated [Energy](https://energy.worldmonitor.app/dashboard) and [Commodity](https://commodity.worldmonitor.app/dashboard) dashboards.
+1. **Monitor live chokepoints and EIA baselines:** Track transit counts, navigational warnings, and EIA-benchmarked oil/gas flow ratios on Penoptes's [chokepoints hub](https://app.penoptes.space/chokepoints/) and dedicated [Energy](https://energy.penoptes.space/dashboard) and [Commodity](https://commodity.penoptes.space/dashboard) dashboards.
 2. **Pair conflict telemetry with macro watchlists:** Cross-reference strikes, sanctions, and country instability deltas with live energy, metals, and FX pricing using our [geopolitics-to-markets pipeline for macro traders](/blog/posts/geopolitics-to-markets-pipeline-macro-traders-worldmonitor/) and [energy shock monitoring workflow](/blog/posts/energy-shock-monitoring-chokepoints-worldmonitor/).
 3. **Stress-test corridor closures:** Model country and sector trade exposure before a crisis escalates using our [geopolitical scenario and alternative shipping routes guide](/blog/posts/stress-test-supply-chain-scenario-engine-worldmonitor/).
 

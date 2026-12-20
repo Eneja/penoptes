@@ -17,7 +17,7 @@ function admitLimiter(responder: (input: RequestInfo | URL, init?: RequestInit) 
 }
 
 const HASH = 'abcdefghijkl';
-const URL = `https://worldmonitor.app/api/brief/public/${HASH}`;
+const URL = `https://penoptes.space/api/brief/public/${HASH}`;
 
 const originalFetch = globalThis.fetch;
 const originalEnv = {
@@ -63,14 +63,14 @@ describe('api/brief/public/[hash] cache policy', () => {
 
   it('does not CDN-cache a 404 for a malformed hash', async () => {
     const { default: handler } = await import('../api/brief/public/[hash].ts');
-    const res = await handler(new Request('https://worldmonitor.app/api/brief/public/not-a-hash'));
+    const res = await handler(new Request('https://penoptes.space/api/brief/public/not-a-hash'));
     assert.equal(res.status, 404);
     assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
   });
 
   it('answers a malformed percent-escape with 404, not an unhandled error', async () => {
     const { default: handler } = await import('../api/brief/public/[hash].ts');
-    const res = await handler(new Request('https://worldmonitor.app/api/brief/public/%E0abc'));
+    const res = await handler(new Request('https://penoptes.space/api/brief/public/%E0abc'));
     assert.equal(res.status, 404);
   });
 
@@ -79,7 +79,7 @@ describe('api/brief/public/[hash] cache policy', () => {
     process.env.BRIEF_URL_SIGNING_SECRET = 'test-secret-for-malformed-escape';
     try {
       const { default: handler } = await import('../api/brief/[userId]/[issueDate].ts');
-      const res = await handler(new Request('https://worldmonitor.app/api/brief/%E0/2026-04-18-0800?t=x'));
+      const res = await handler(new Request('https://penoptes.space/api/brief/%E0/2026-04-18-0800?t=x'));
       assert.equal(res.status, 404);
     } finally {
       if (prev === undefined) delete process.env.BRIEF_URL_SIGNING_SECRET;

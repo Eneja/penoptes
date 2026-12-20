@@ -2,7 +2,7 @@
 
 /**
  * Scheduled liveness probe for the self-hosted Umami analytics collector
- * (`abacus.worldmonitor.app`).
+ * (`abacus.penoptes.space`).
  *
  * Why this exists: on 2026-07-20 the collector's Node process OOM-died and
  * Railway neither restarted it nor flipped the deployment off `SUCCESS`, so
@@ -25,9 +25,9 @@ import {
 
 export { extractCollectorFailureMetadata, isBotFilteredBody };
 
-const DEFAULT_COLLECTOR_ORIGIN = 'https://abacus.worldmonitor.app';
+const DEFAULT_COLLECTOR_ORIGIN = 'https://abacus.penoptes.space';
 export const ANALYTICS_CANARY_WEBSITE_ID = '373c80a2-1109-42a7-868b-565bcf7bf168';
-const ANALYTICS_CANARY_HOSTNAME = 'analytics-canary.worldmonitor.app';
+const ANALYTICS_CANARY_HOSTNAME = 'analytics-canary.penoptes.space';
 /**
  * Generated per run, not hard-coded. The repo is public, so a fixed session key
  * published alongside the (necessarily unauthenticated) `/api/send` endpoint is
@@ -65,7 +65,7 @@ const ANALYTICS_CANARY_PAYLOAD = Object.freeze({
   website: ANALYTICS_CANARY_WEBSITE_ID,
   hostname: ANALYTICS_CANARY_HOSTNAME,
   url: '/__monitor__/analytics-collector',
-  title: 'World Monitor analytics collector canary',
+  title: 'Penoptes analytics collector canary',
   referrer: '',
   screen: '1x1',
   language: 'en-US',

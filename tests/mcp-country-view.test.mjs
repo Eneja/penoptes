@@ -292,7 +292,7 @@ describe('country view MCP boundary', () => {
       if (stall === 'fetch') return new Promise(() => {});
       return new Response(new ReadableStream({ cancel() { cancelled = true; } }));
     };
-    const pending = tool._execute({ section: 'countrySignals', arguments: { country_code: 'US', family: 'COUNTRY_SIGNAL_FAMILY_OUTAGES' } }, 'https://api.worldmonitor.app', { kind: 'pro', userId: PRO_USER_ID }, { countryPanelCode: 'US' });
+    const pending = tool._execute({ section: 'countrySignals', arguments: { country_code: 'US', family: 'COUNTRY_SIGNAL_FAMILY_OUTAGES' } }, 'https://api.penoptes.space', { kind: 'pro', userId: PRO_USER_ID }, { countryPanelCode: 'US' });
     const rejected = assert.rejects(pending, /Qualified deadline expired/);
     await phaseStarted;
     deadline.abort(new DOMException('Qualified deadline expired', 'TimeoutError'));
@@ -542,13 +542,13 @@ describe('country view MCP boundary', () => {
   it('serves only the fixed country build with no credentials and a separate CSP', async () => {
     const { readCountryView, COUNTRY_VIEW_META } = await import('../api/mcp/ui/news-dashboard-app.ts');
     globalThis.fetch = async (url, init) => {
-      assert.equal(String(url), 'https://www.worldmonitor.app/plugin/country.html');
+      assert.equal(String(url), 'https://app.penoptes.space/plugin/country.html');
       assert.equal(new Headers(init.headers).get('Authorization'), null);
       assert.equal(init.redirect, 'manual');
       return new Response('<!DOCTYPE html><html><head></head><body><main id="countryRoot"></main><script type="module" src="/plugin/assets/removed-build.js"></script></body></html>', { headers: { 'Content-Type': 'text/html' } });
     };
     const body = await (await readCountryView(1, {})).json();
-    assert.match(body.result.contents[0].text, /<base href="https:\/\/www.worldmonitor.app\/">/);
+    assert.match(body.result.contents[0].text, /<base href="https:\/\/app.penoptes.space\/">/);
     assert.doesNotMatch(body.result.contents[0].text, /removed-build\.js/);
     assert.deepEqual(body.result.contents[0]._meta, COUNTRY_VIEW_META);
     assert.deepEqual(COUNTRY_VIEW_META.ui.csp.frameDomains, []);

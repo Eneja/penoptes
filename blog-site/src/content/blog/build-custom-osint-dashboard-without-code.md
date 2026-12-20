@@ -1,6 +1,6 @@
 ---
 title: "Build a Custom OSINT Dashboard Without Coding"
-description: "Create a World Monitor widget with a plain-language prompt, inspect its preview and save it to your dashboard. Understand access, storage and data limits."
+description: "Create a Penoptes widget with a plain-language prompt, inspect its preview and save it to your dashboard. Understand access, storage and data limits."
 metaTitle: "Build a Custom OSINT Dashboard Without Coding"
 keywords: "custom OSINT dashboard, custom widgets, no-code intelligence dashboard"
 audience: "Analysts and researchers"
@@ -8,7 +8,7 @@ heroImage: "/blog/images/blog/what-is-worldmonitor-real-time-global-intelligence
 pubDate: "2026-11-17"
 ---
 
-You can use World Monitor's custom-widget builder to describe a monitoring view in plain language, inspect the generated preview and add it to your dashboard. Hosted generation requires the appropriate paid access. A saved widget is a useful presentation of information, not proof that its data is complete, correct or continuously refreshed.
+You can use Penoptes's custom-widget builder to describe a monitoring view in plain language, inspect the generated preview and add it to your dashboard. Hosted generation requires the appropriate paid access. A saved widget is a useful presentation of information, not proof that its data is complete, correct or continuously refreshed.
 
 *Cover: an archived dashboard image. Displayed readings and interface details are illustrative, not current observations.*
 
@@ -32,7 +32,7 @@ The controlled browser checks for this guide use fixture responses to exercise g
 
 ## Review the data, not only the design
 
-A polished chart can hide a weak source. Open linked material and compare what it supports with the widget's labels. Distinguish World Monitor observations from external web research, and distinguish a source's observation time from the time the widget was generated.
+A polished chart can hide a weak source. Open linked material and compare what it supports with the widget's labels. Distinguish Penoptes observations from external web research, and distinguish a source's observation time from the time the widget was generated.
 
 Check a few concrete cases: Does a blank result become an invented zero? Is a number missing its units? Does a historical chart have dated source observations? Does an apparent comparison use the same measurement period?
 
@@ -56,7 +56,7 @@ The public dashboard and hosted custom-widget generation have different access r
 
 A custom widget is also different from choosing a [dashboard variant](/blog/posts/five-dashboards-one-platform-worldmonitor-variants/). Variants provide a curated starting view; a widget adds a focused view for your own question.
 
-The public [widget storage implementation](https://github.com/koala73/worldmonitor/blob/5c50df116c/src/services/widget-store.ts) documents the behavior behind this guide.
+The public [widget storage implementation](https://github.com/Eneja/penoptes/blob/5c50df116c/src/services/widget-store.ts) documents the behavior behind this guide.
 
 ## Frequently Asked Questions
 
@@ -76,4 +76,4 @@ Saving establishes persistence of the widget content. It does not, by itself, es
 
 Do not assume so from this local save workflow. Browser storage and any separate synchronization or sharing capability are different things.
 
-Open [World Monitor](https://www.worldmonitor.app), request one small view, and review its evidence before adding it to your dashboard.
+Open [Penoptes](https://app.penoptes.space), request one small view, and review its evidence before adding it to your dashboard.

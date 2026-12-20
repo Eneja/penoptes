@@ -3,7 +3,7 @@
  *
  * The point is matched to the registry in the browser, on the same 0.01-degree
  * cell the registry merges its entries by (and shared links round to). Only the
- * site's registry id is then sent to WorldMonitor, never the point (KTD16).
+ * site's registry id is then sent to Penoptes, never the point (KTD16).
  */
 import type { GeoPoint } from '../../../shared/orbital/pass-geometry.js';
 import type { WatchedSite } from '../../../shared/watched-sites';

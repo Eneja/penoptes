@@ -76,7 +76,7 @@ on:
       base_url:
         description: 'Public base URL to probe (defaults to production)'
         required: false
-        default: 'https://www.worldmonitor.app'
+        default: 'https://app.penoptes.space'
 
 permissions:
   contents: read
@@ -95,7 +95,7 @@ jobs:
 
       - name: Audit China decision-signal parity against the deployment
         env:
-          BASE_URL: ${{ github.event.inputs.base_url || 'https://www.worldmonitor.app' }}
+          BASE_URL: ${{ github.event.inputs.base_url || 'https://app.penoptes.space' }}
         run: |
           set -o pipefail
           node scripts/audit-china-decision-parity.mjs \

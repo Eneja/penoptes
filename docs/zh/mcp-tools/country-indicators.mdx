@@ -1,7 +1,7 @@
 ---
 title: "MCP 工具：国家指标与资源"
 sidebarTitle: "国家指标与资源"
-description: "World Monitor MCP 工具参考：NO2 活动、人口结构、评分卡、韧性、矿产、矿山与宏观历史。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
+description: "Penoptes MCP 工具参考：NO2 活动、人口结构、评分卡、韧性、矿产、矿山与宏观历史。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
 ---
 
 本页属于 [MCP 工具参考](/zh/mcp-tools-reference)，该索引列出全部工具。连接、认证、套餐与错误见 [MCP Server 概览](/zh/mcp-overview)。
@@ -34,7 +34,7 @@ description: "World Monitor MCP 工具参考：NO2 活动、人口结构、评�
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -74,7 +74,7 @@ curl -s https://worldmonitor.app/mcp \
 <CodeGroup>
 
 ```bash 国家
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -85,7 +85,7 @@ curl -s https://worldmonitor.app/mcp \
 ```
 
 ```bash 官方集团
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -96,7 +96,7 @@ curl -s https://worldmonitor.app/mcp \
 ```
 
 ```bash 全部国家
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -131,14 +131,14 @@ curl -s https://worldmonitor.app/mcp \
 
 各行区分 `observed`、`imputed`、`missing`、`fallback`、`source-failure`、`inactive`、`retired` 与 `not-applicable` 状态。请先读状态再读值：已退役或未启用的行是显式的，不会声称虚假的对账结果。
 
-原始来源值是选择性提供的，并且失败关闭。只有在观测值为实测、每个参与贡献的提供方都已完成再分发审查、所需署名齐备，且贡献种子具有抓取时间戳时，该行才会包含原始值。受限行仍会返回 WorldMonitor 的归一化分数、贡献、来源署名以及已知时的来源年份——抑制通过原始值策略状态与原因报告，绝不用数值零表示。`observationProvenance` 用于区分确切的选定来源与仅来自注册表的署名。逐来源的决策表参见[指标许可决策](/zh/methodology/resilience-indicator-licensing)。
+原始来源值是选择性提供的，并且失败关闭。只有在观测值为实测、每个参与贡献的提供方都已完成再分发审查、所需署名齐备，且贡献种子具有抓取时间戳时，该行才会包含原始值。受限行仍会返回 Penoptes 的归一化分数、贡献、来源署名以及已知时的来源年份——抑制通过原始值策略状态与原因报告，绝不用数值零表示。`observationProvenance` 用于区分确切的选定来源与仅来自注册表的署名。逐来源的决策表参见[指标许可决策](/zh/methodology/resilience-indicator-licensing)。
 
-`sourceYear` 是提供方测量该现象的时间，`retrievedAt` 是 WorldMonitor 抓取它的时间。两者不可互换，观测年龄始终依据观测日期推导。对于复合指标，`sourceYear` 取贡献年份中最早的一个。
+`sourceYear` 是提供方测量该现象的时间，`retrievedAt` 是 Penoptes 抓取它的时间。两者不可互换，观测年龄始终依据观测日期推导。对于复合指标，`sourceYear` 取贡献年份中最早的一个。
 
 公共的 `get_resilience_score` 响应不受该工具影响，并保持模式兼容。
 
 ```bash
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -181,7 +181,7 @@ curl -s https://worldmonitor.app/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

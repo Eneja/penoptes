@@ -1,5 +1,5 @@
 /**
- * GET www.worldmonitor.app/dashboard (middleware.ts rewrites it here)
+ * GET app.penoptes.space/dashboard (middleware.ts rewrites it here)
  *
  * Serves the built dashboard page with the current World Brief in its HTML.
  * The brief is the largest text on the first screen. Fetched by the app, it

@@ -111,7 +111,7 @@ export async function assembleBootstrapTierPayload(registry, options = {}) {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'WorldMonitor Bootstrap Publisher/1.0',
+      'User-Agent': 'Penoptes Bootstrap Publisher/1.0',
     },
     body: JSON.stringify(readKeys.map(key => ['GET', key])),
     signal: AbortSignal.timeout(timeoutMs),

@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 function request(body, headers) {
-  return new Request('https://api.worldmonitor.app/oauth/register', {
+  return new Request('https://api.penoptes.space/oauth/register', {
     method: 'POST', body, headers, duplex: 'half',
   });
 }

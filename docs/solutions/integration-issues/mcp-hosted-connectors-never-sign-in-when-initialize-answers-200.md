@@ -7,7 +7,7 @@ problem_type: integration_issue
 component: authentication
 severity: high
 symptoms:
-  - "Cursor Agents reported 'Could not obtain authentication URL' when connecting https://worldmonitor.app/mcp"
+  - "Cursor Agents reported 'Could not obtain authentication URL' when connecting https://penoptes.space/mcp"
   - "Grok Bot rendered an Authorize card whose button did nothing, while other OAuth MCP servers worked in the same client"
   - "The server connected and listed about 75 tools with no sign-in, then returned 401 on the first paid tool call"
 root_cause: logic_error
@@ -30,7 +30,7 @@ tags:
 
 ## Problem
 
-`/mcp` served an unauthenticated `initialize` with `200` and only returned `401` later, when a paid tool was called. Hosted connectors (Cursor Agents, Grok Bot, ChatGPT) decide whether a server needs sign-in from how that opening handshake is answered, so they recorded WorldMonitor as "connected, nothing to authenticate" and had no authorization server on file when the mid-session `401` arrived. Their sign-in control could never work.
+`/mcp` served an unauthenticated `initialize` with `200` and only returned `401` later, when a paid tool was called. Hosted connectors (Cursor Agents, Grok Bot, ChatGPT) decide whether a server needs sign-in from how that opening handshake is answered, so they recorded Penoptes as "connected, nothing to authenticate" and had no authorization server on file when the mid-session `401` arrived. Their sign-in control could never work.
 
 ## Symptoms
 
@@ -53,7 +53,7 @@ Only Claude copes with a `401` that arrives mid-session.
 - **Blaming the client.** The first read was that Grok Bot's Authorize button was broken. The user had connected several other OAuth MCP servers in Grok Bot successfully, so the difference had to be on our side.
 - **Fixing OAuth registration and metadata only.** Widening the redirect allowlist, adding the RFC 9207 `iss` parameter (#8305) and serving path-scoped RFC 9728 metadata (#8309) were all real gaps and all shipped, and Cursor Agents still said "Could not obtain authentication URL". In this session's run against production the MCP SDK client fell back to the root metadata document and completed discovery, so missing path-scoped metadata was not what blocked these clients. None of it matters if the connector never starts an OAuth flow.
 - **A second endpoint (`/mcp/auth`) that always challenges.** Rejected by the user: two MCP URLs for one product is more confusion, not less.
-- **Challenging every unauthenticated request on `/mcp`.** This was the first version of #8321. It would have broken shipped clients: the published `worldmonitor` CLI and the SDKs default to `https://worldmonitor.app/mcp` (`DEFAULT_MCP_URL` in `cli/src/core.mjs`) and POST `tools/list` and `tools/call get_sources` with no key and no `initialize`. Telemetry showed `worldmonitor-cli/0.1.3` doing exactly that in production, installed versions cannot be updated, and the EULA and Terms promise a credential-free `get_sources`. It also needed 43 test changes across 16 files, against 4 tests in 4 files for the narrow version, which was its own signal that the design was too wide.
+- **Challenging every unauthenticated request on `/mcp`.** This was the first version of #8321. It would have broken shipped clients: the published `worldmonitor` CLI and the SDKs default to `https://penoptes.space/mcp` (`DEFAULT_MCP_URL` in `cli/src/core.mjs`) and POST `tools/list` and `tools/call get_sources` with no key and no `initialize`. Telemetry showed `worldmonitor-cli/0.1.3` doing exactly that in production, installed versions cannot be updated, and the EULA and Terms promise a credential-free `get_sources`. It also needed 43 test changes across 16 files, against 4 tests in 4 files for the narrow version, which was its own signal that the design was too wide.
 - **Keying the behavior on protocol version.** The server negotiates only `2025-03-26` and `2025-06-18`, and nothing in the spec formalizes anonymous discovery, so there was nothing to gate on.
 
 ## Solution
@@ -81,7 +81,7 @@ What each caller sees:
 | Any request carrying a credential | normal | unchanged |
 | Agent-readiness scanner doing a full anonymous handshake | worked on `/mcp` and the aliases | works on `/.well-known/mcp` and `/.well-known/mcp.json` |
 
-The server card's `authentication.resource` was changed from the bare origin to `https://worldmonitor.app/mcp` so it equals the `resource` in the document the challenge points at; a parity test asserts the two stay equal.
+The server card's `authentication.resource` was changed from the bare origin to `https://penoptes.space/mcp` so it equals the `resource` in the document the challenge points at; a parity test asserts the two stay equal.
 
 Verified in production after deploy: unauthenticated `initialize` returns `401` with the id echoed on apex, `www` and `api`; keyless `tools/list` returns `200` with 75 tools; keyless `get_sources` returns `200`; both aliases still serve an anonymous `initialize`; `scripts/mcp-live-smoke.mjs` passes 92 of 92. The user confirmed the connectors now sign in.
 

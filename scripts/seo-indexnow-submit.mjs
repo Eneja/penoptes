@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Submit worldmonitor.app URLs to IndexNow after deploy.
+ * Submit penoptes.space URLs to IndexNow after deploy.
  *
  * The CLI verifies every host's ownership key before notifying search engines:
  *   node scripts/seo-indexnow-submit.mjs
- *   node scripts/seo-indexnow-submit.mjs --host www.worldmonitor.app
+ *   node scripts/seo-indexnow-submit.mjs --host app.penoptes.space
  *
  * IndexNow requires all URLs in one request to share the same host.
  * Submits separate batches per subdomain.
@@ -34,7 +34,7 @@ const BLOG_AUTHORS_DIR = new URL('../blog-site/src/pages/authors/', import.meta.
 const GLOSSARY_SOURCE = new URL('../blog-site/src/data/glossary.ts', import.meta.url);
 const ROOT_SITEMAP = new URL('../public/sitemap.xml', import.meta.url);
 const LOCAL_SITEMAP_URL = new URL(`../public/${SITEMAP_MAIN_FILENAME}`, import.meta.url);
-const USER_AGENT = 'WorldMonitor-IndexNow/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'WorldMonitor-IndexNow/1.0 (+https://app.penoptes.space)';
 // Every host is submitted sequentially inside one 10-minute job, and fetch has
 // no default deadline — one unresponsive search engine would otherwise stall
 // the run until the job timeout and leave later hosts unsubmitted.
@@ -87,14 +87,14 @@ function getSitemapUrlsForHost(host) {
 function getBlogPostUrls() {
   return readdirSync(BLOG_DIR)
     .filter((file) => file.endsWith('.md'))
-    .map((file) => `https://www.worldmonitor.app/blog/posts/${basename(file, '.md')}/`)
+    .map((file) => `https://app.penoptes.space/blog/posts/${basename(file, '.md')}/`)
     .sort();
 }
 
 function getBlogAuthorUrls() {
   return readdirSync(BLOG_AUTHORS_DIR)
     .filter((file) => file.endsWith('.astro'))
-    .map((file) => `https://www.worldmonitor.app/blog/authors/${basename(file, '.astro')}/`)
+    .map((file) => `https://app.penoptes.space/blog/authors/${basename(file, '.astro')}/`)
     .sort();
 }
 
@@ -102,21 +102,21 @@ function getBlogGlossaryUrls() {
   const source = readFileSync(GLOSSARY_SOURCE, 'utf8');
   const slugs = [...source.matchAll(/^\s*slug:\s*'([^']+)'/gm)].map((match) => match[1]);
   if (slugs.length === 0) throw new Error(`${GLOSSARY_SOURCE.pathname} contains no glossary slugs`);
-  return slugs.map((slug) => `https://www.worldmonitor.app/blog/glossary/${slug}/`).sort();
+  return slugs.map((slug) => `https://app.penoptes.space/blog/glossary/${slug}/`).sort();
 }
 
 function getBlogGuideUrls() {
   return readdirSync(BLOG_BEST_GUIDES_DIR)
     .filter((file) => file.endsWith('.md'))
-    .map((file) => `https://www.worldmonitor.app/blog/best/${basename(file, '.md')}/`)
+    .map((file) => `https://app.penoptes.space/blog/best/${basename(file, '.md')}/`)
     .sort();
 }
 
 function getBlogUrls() {
   return [
-    'https://www.worldmonitor.app/blog/',
-    'https://www.worldmonitor.app/blog/glossary/',
-    'https://www.worldmonitor.app/blog/guides/',
+    'https://app.penoptes.space/blog/',
+    'https://app.penoptes.space/blog/glossary/',
+    'https://app.penoptes.space/blog/guides/',
     ...getBlogAuthorUrls(),
     ...getBlogGlossaryUrls(),
     ...getBlogGuideUrls(),
@@ -124,7 +124,7 @@ function getBlogUrls() {
   ];
 }
 
-const WWW_HOST = 'www.worldmonitor.app';
+const WWW_HOST = 'app.penoptes.space';
 
 const WWW_URLS = uniqueSorted([
   ...getSitemapUrlsForHost(WWW_HOST),

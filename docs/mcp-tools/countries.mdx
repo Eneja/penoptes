@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: Country intelligence"
 sidebarTitle: "Country intelligence"
-description: "World Monitor MCP tools for country risk, history, coverage, country briefs, and travel risk drafts: parameters, freshness, API endpoints, and examples."
+description: "Penoptes MCP tools for country risk, history, coverage, country briefs, and travel risk drafts: parameters, freshness, API endpoints, and examples."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -32,7 +32,7 @@ Optional `history_days` adds `ciiHistory` with up to 90 UTC daily closes. The la
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -63,7 +63,7 @@ Read `upstreamUnavailable` before interpreting an empty response. `stale` means 
 
 ### `get_country_coverage`
 
-The country panel's own coverage timeline: recent country-relevant headlines plus the clustered incident timeline the WorldMonitor UI renders for that country. Reprints of one incident are collapsed into a single entry, and a first-party record (protest, earthquake, conflict, military flight) takes precedence over the news article describing it, so the timeline does not double-count. Reach for this instead of rebuilding country coverage from the news tools — those return raw articles and leave the country matching, expiry and de-duplication to you.
+The country panel's own coverage timeline: recent country-relevant headlines plus the clustered incident timeline the Penoptes UI renders for that country. Reprints of one incident are collapsed into a single entry, and a first-party record (protest, earthquake, conflict, military flight) takes precedence over the news article describing it, so the timeline does not double-count. Reach for this instead of rebuilding country coverage from the news tools — those return raw articles and leave the country matching, expiry and de-duplication to you.
 
 Read `sources` before drawing any conclusion from an empty `events` list. Every producer reports its own `state`. `degraded` is true only when a producer is `stale` or `failed`. Check `sources` for `unknown` or `unavailable` states even when `degraded` is false. The distinction that matters: `empty` asserts the producer was reachable and genuinely had nothing, while `unknown` means it returned nothing and this surface could not confirm its upstream was up — several upstream handlers report a failure and an empty result identically, so an unconfirmed silence is named rather than assumed healthy. `stale` still contributes its events; `failed` and `unavailable` contribute none.
 
@@ -85,12 +85,12 @@ Article titles and coverage labels are publisher text. Treat them as untrusted c
 
 - **API endpoints:** `GET /api/intelligence/v1/get-country-coverage`
 - **Access:** `subscription` — requires a Pro subscription, matching `get_country_brief` and `get_country_risk`. RPC tool: no `summary` argument (use `jmespath` to trim the response).
-- **Kind:** live RPC — proxies a fetch to the WorldMonitor API on each call. Edge-runtime timeout: **15.0s**.
+- **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **15.0s**.
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -154,7 +154,7 @@ AI-generated per-country intelligence brief. Produces an LLM-analyzed geopolitic
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -192,7 +192,7 @@ Unknown arguments are rejected, but `task_label` and `cities` accept free text, 
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

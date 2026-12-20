@@ -279,7 +279,7 @@ function initOverviewListeners(area: HTMLElement): void {
   });
 
   area.querySelector('[data-wm-open-pro]')?.addEventListener('click', () => {
-    const url = 'https://worldmonitor.app/pro';
+    const url = 'https://penoptes.space/pro';
     void openExternalUrl(url);
   });
 

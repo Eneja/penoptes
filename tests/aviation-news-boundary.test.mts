@@ -43,7 +43,7 @@ afterEach(() => {
 const request = (entities: string[] = []) => {
   const params = new URLSearchParams({ window_hours: '24', max_items: '20' });
   for (const entity of entities) params.append('entities', entity);
-  return new Request(`https://api.worldmonitor.app${PATH}?${params}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.7' } });
+  return new Request(`https://api.penoptes.space${PATH}?${params}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.7' } });
 };
 const ctx = () => ({ request: request(), pathParams: {}, headers: {} });
 const feeds = () => calls.filter(url => url.hostname !== 'redis.example');

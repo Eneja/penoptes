@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { buildPluginShell } from '../api/mcp/ui/_plugin-loader';
 import { evidenceScreenshot } from './evidence-screenshot';
 
-const origin = 'https://www.worldmonitor.app';
+const origin = 'https://app.penoptes.space';
 const headers = { 'Access-Control-Allow-Origin': '*' };
 const currentHtml = (root: string, version: string) => `<!doctype html><html><head><link rel="stylesheet" href="/plugin/assets/current-${version}.css"></head><body><main id="${root}">Loading current panel</main><script type="module" src="/plugin/assets/current-${version}.js"></script><script src="https://static.cloudflareinsights.com/beacon.min.js"></script></body></html>`;
 
@@ -43,7 +43,7 @@ for (const failure of ['stalled', 'unavailable'] as const) {
 }
 
 async function mount(page: Page, shell: string) {
-  await page.setContent('<iframe title="WorldMonitor" sandbox="allow-scripts" style="width:100%;height:600px;border:0"></iframe>');
+  await page.setContent('<iframe title="Penoptes" sandbox="allow-scripts" style="width:100%;height:600px;border:0"></iframe>');
   await page.locator('iframe').evaluate((frame, html) => { (frame as HTMLIFrameElement).srcdoc = html; }, shell);
   return page.frameLocator('iframe');
 }
@@ -160,7 +160,7 @@ test('host-injected about:blank document recovers without navigating away', asyn
     const css = route.request().url().endsWith('.css');
     return route.fulfill({ headers, contentType: css ? 'text/css' : 'application/javascript', body: css ? 'main{padding:24px}' : "function mountPlugin(){document.getElementById('countryRoot').textContent='Recovered injected panel';}document.addEventListener('wm-plugin-boot-'+new URL(import.meta.url).pathname.match(/boot-(\\d+)/)?.[1],mountPlugin,{once:true});" });
   });
-  await page.setContent('<iframe title="WorldMonitor" sandbox="allow-scripts" style="width:100%;height:600px;border:0"></iframe>');
+  await page.setContent('<iframe title="Penoptes" sandbox="allow-scripts" style="width:100%;height:600px;border:0"></iframe>');
   const injected = page.frames().find(frame => frame !== page.mainFrame())!;
   await injected.evaluate(html => { document.open(); document.write(html); document.close(); }, buildPluginShell({ origin, entry: 'country.html', root: 'countryRoot' }));
   const frame = page.frameLocator('iframe');
@@ -176,14 +176,14 @@ test('host-injected about:blank document recovers without navigating away', asyn
 
 const PANEL_INITIALIZE = {
   'plugin.html': { root: 'pluginRoot', params: { appInfo: { name: 'WorldMonitor', version: '1.0.0' }, appCapabilities: { tools: {}, availableDisplayModes: ['inline', 'fullscreen'] }, protocolVersion: '2026-01-26' } },
-  'country.html': { root: 'countryRoot', params: { appInfo: { name: 'WorldMonitor country brief', version: '1.0.0' }, appCapabilities: { tools: {}, availableDisplayModes: ['inline', 'fullscreen'] }, protocolVersion: '2026-01-26' } },
+  'country.html': { root: 'countryRoot', params: { appInfo: { name: 'Penoptes country brief', version: '1.0.0' }, appCapabilities: { tools: {}, availableDisplayModes: ['inline', 'fullscreen'] }, protocolVersion: '2026-01-26' } },
   'market.html': { root: 'marketRoot', params: { appInfo: { name: 'worldmonitor-market-radar', version: '2.0.0' }, appCapabilities: {}, protocolVersion: '2026-01-26' } },
 } as const;
 
 type HostMessage = { jsonrpc?: string; id?: unknown; method?: string; params?: unknown; echo?: string | null; adopted?: string };
 
 async function mountWithHost(page: Page, shell: string, { answer = true, notify = false, reject = false } = {}) {
-  await page.setContent('<iframe title="WorldMonitor" sandbox="allow-scripts" style="width:100%;height:600px;border:0"></iframe>');
+  await page.setContent('<iframe title="Penoptes" sandbox="allow-scripts" style="width:100%;height:600px;border:0"></iframe>');
   await page.evaluate(({ answer, notify, reject }) => {
     const frame = document.querySelector('iframe')!;
     const host = window as unknown as { hostMessages: unknown[]; notified: boolean; answerInitialize: () => void };

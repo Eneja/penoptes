@@ -771,7 +771,7 @@ describe("golden parity across all five ported readouts + extensibility", () => 
             day: "2026-12-06",
             status: "failed",
             reason: "audit workflow crashed",
-            runUrl: "https://github.com/koala73/worldmonitor/actions/runs/99",
+            runUrl: "https://github.com/Eneja/penoptes/actions/runs/99",
             failedAt: Date.parse("2026-12-08T12:20:00Z"),
           },
         },

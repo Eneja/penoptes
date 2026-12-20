@@ -48,9 +48,9 @@ function deps(overrides: Partial<PasskeyOfferDeps> = {}): PasskeyOfferDeps {
 }
 
 function request(method = 'POST'): Request {
-  return new Request('https://worldmonitor.app/api/user/passkey-offer', {
+  return new Request('https://penoptes.space/api/user/passkey-offer', {
     method,
-    headers: { Origin: 'https://worldmonitor.app' },
+    headers: { Origin: 'https://penoptes.space' },
   });
 }
 
@@ -116,7 +116,7 @@ describe('passkey offer route', () => {
       assert.equal(response.status, status);
       assert.equal(response.headers.get('Retry-After'), '60');
       assert.equal(response.headers.get('Cache-Control'), 'no-store');
-      assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://worldmonitor.app');
+      assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space');
       assert.deepEqual(calls, ['auth', 'limit:user_123']);
     });
   }

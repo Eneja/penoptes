@@ -69,7 +69,7 @@ afterEach(() => setAuthReturnUrls(null));
 
 describe('pro sign-up code card escape', () => {
   it('closes both forms, then opens sign-in once sign-up has unmounted, with the email and the checkout return URLs', async () => {
-    const returnUrl = 'https://www.worldmonitor.app/pro?checkout=api_starter#pricing';
+    const returnUrl = 'https://app.penoptes.space/pro?checkout=api_starter#pricing';
     setAuthReturnUrls({ afterSignInUrl: returnUrl, afterSignUpUrl: returnUrl });
     const { instance, calls } = fakeClerk('existing-buyer@example.com');
     mountedFrames = 1;
@@ -114,7 +114,7 @@ describe('pro sign-up code card escape', () => {
 
 describe('pro sign-in code card escape', () => {
   it('closes both forms, then opens sign-up once sign-in has unmounted, with the email and the checkout return URLs', async () => {
-    const returnUrl = 'https://www.worldmonitor.app/pro?checkout=pro_monthly#pricing';
+    const returnUrl = 'https://app.penoptes.space/pro?checkout=pro_monthly#pricing';
     setAuthReturnUrls({ afterSignInUrl: returnUrl, afterSignUpUrl: returnUrl });
     const calls: Array<{ op: string; props?: unknown }> = [];
     let signUp = false;

@@ -382,7 +382,7 @@ export class RuntimeConfigPanel extends Panel {
 
     if (this.mode === 'alert') {
       this.content.querySelector<HTMLButtonElement>('[data-get-pro]')?.addEventListener('click', () => {
-        const url = 'https://www.worldmonitor.app/pro';
+        const url = 'https://app.penoptes.space/pro';
         void openExternalUrl(url);
       });
       return;

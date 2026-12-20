@@ -12,7 +12,7 @@ Use when the user asks to research a stock, inspect a technical backtest or revi
 
 Stock research is unavailable in Claude. In Claude, stop here. For simple market quotes, use `get_market_data`.
 
-Call `get_stock_research` on the connected WorldMonitor MCP server at `https://worldmonitor.app/mcp`. Use the user's existing connection; do not ask them to paste an API key into chat. This tool requires a subscription. Explain an access denial and stop; do not retry through a different credential path.
+Call `get_stock_research` on the connected Penoptes MCP server at `https://penoptes.space/mcp`. Use the user's existing connection; do not ask them to paste an API key into chat. This tool requires a subscription. Explain an access denial and stop; do not retry through a different credential path.
 
 | Operation | Arguments | Behavior |
 |---|---|---|
@@ -29,10 +29,10 @@ The response is `{operation, data}`. Read `available` before numerical results. 
 
 For server-to-server callers, the corresponding GET routes are:
 
-- `https://www.worldmonitor.app/api/market/v1/analyze-stock`: `symbol`, optional `include_news`.
-- `https://www.worldmonitor.app/api/market/v1/backtest-stock`: `symbol`, optional `eval_window_days`.
-- `https://www.worldmonitor.app/api/market/v1/get-stock-analysis-history`: repeated `symbols`, optional `limit_per_symbol` and `include_news`.
-- `https://www.worldmonitor.app/api/market/v1/list-stored-stock-backtests`: repeated `symbols`, optional `eval_window_days`.
+- `https://app.penoptes.space/api/market/v1/analyze-stock`: `symbol`, optional `include_news`.
+- `https://app.penoptes.space/api/market/v1/backtest-stock`: `symbol`, optional `eval_window_days`.
+- `https://app.penoptes.space/api/market/v1/get-stock-analysis-history`: repeated `symbols`, optional `limit_per_symbol` and `include_news`.
+- `https://app.penoptes.space/api/market/v1/list-stored-stock-backtests`: repeated `symbols`, optional `eval_window_days`.
 
 Present the API key in `X-WorldMonitor-Key`. Do not use a raw API key as `Authorization: Bearer`. OAuth clients use their existing connection. Example shape only: `X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567`. Never expose credentials in output.
 

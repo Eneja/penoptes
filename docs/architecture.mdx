@@ -1,10 +1,10 @@
 ---
 title: "Architecture and Design Philosophy"
 sidebarTitle: "Design Philosophy"
-description: "Design principles, intelligence tradecraft and algorithmic decisions behind World Monitor: how the map-first dashboard is engineered, and why."
+description: "Design principles, intelligence tradecraft and algorithmic decisions behind Penoptes: how the map-first dashboard is engineered, and why."
 ---
 
-> **Looking for the system reference?** See [`ARCHITECTURE.md`](https://github.com/koala73/worldmonitor/blob/main/ARCHITECTURE.md) for deployment topology, directory layout, caching layers, CI/CD, and contributor how-to guides.
+> **Looking for the system reference?** See [`ARCHITECTURE.md`](https://github.com/Eneja/penoptes/blob/main/ARCHITECTURE.md) for deployment topology, directory layout, caching layers, CI/CD, and contributor how-to guides.
 
 ## Topics
 
@@ -12,13 +12,13 @@ This guide is split into focused pages so each one fits an agent's context windo
 
 | Page | Covers |
 |---|---|
-| [Internationalization and Search Indexing](/architecture-topics/i18n-search-indexing) | How World Monitor separates application localization from indexable localized documents: lang parameters, canonicals, hreflang clusters, sitemap alternates and prerendered landing pages. |
-| [Analysis Tradecraft and Frontend Design](/architecture-topics/analysis-and-frontend-design) | Intelligence analysis tradecraft, algorithmic design decisions and the vanilla TypeScript architecture behind the World Monitor dashboard, including discriminated unions and panel event delegation. |
-| [API Contracts, Bootstrap and Polling](/architecture-topics/api-contracts-and-bootstrap) | How World Monitor defines proto-first API contracts, hydrates the dashboard from one bootstrap payload, and refreshes data with the adaptive SmartPollLoop. |
-| [Seed Pipeline and Edge Functions](/architecture-topics/seed-pipeline-and-edge) | The Railway seed data pipeline, per-domain edge function architecture, cold-start optimization and single-deployment variant consolidation in World Monitor. |
-| [Real-Time Systems, Maps and Performance](/architecture-topics/realtime-maps-and-performance) | AIS relay backpressure, ONNX capability detection, map overlays, conditional data loading, web worker analysis, virtual scrolling, cross-module data flow and the refresh intervals World Monitor uses. |
-| [Caching and Bandwidth](/architecture-topics/caching-and-bandwidth) | Vercel CDN headers, circuit breakers, Brotli pre-compression, relay compression, request deduplication, polling intervals and the multi-tier caching architecture of World Monitor. |
-| [Reliability, Health and Freshness](/architecture-topics/reliability-and-health) | Error tracking, circuit breakers, graceful degradation, system health indicators, data freshness levels and service status monitoring in World Monitor. |
+| [Internationalization and Search Indexing](/architecture-topics/i18n-search-indexing) | How Penoptes separates application localization from indexable localized documents: lang parameters, canonicals, hreflang clusters, sitemap alternates and prerendered landing pages. |
+| [Analysis Tradecraft and Frontend Design](/architecture-topics/analysis-and-frontend-design) | Intelligence analysis tradecraft, algorithmic design decisions and the vanilla TypeScript architecture behind the Penoptes dashboard, including discriminated unions and panel event delegation. |
+| [API Contracts, Bootstrap and Polling](/architecture-topics/api-contracts-and-bootstrap) | How Penoptes defines proto-first API contracts, hydrates the dashboard from one bootstrap payload, and refreshes data with the adaptive SmartPollLoop. |
+| [Seed Pipeline and Edge Functions](/architecture-topics/seed-pipeline-and-edge) | The Railway seed data pipeline, per-domain edge function architecture, cold-start optimization and single-deployment variant consolidation in Penoptes. |
+| [Real-Time Systems, Maps and Performance](/architecture-topics/realtime-maps-and-performance) | AIS relay backpressure, ONNX capability detection, map overlays, conditional data loading, web worker analysis, virtual scrolling, cross-module data flow and the refresh intervals Penoptes uses. |
+| [Caching and Bandwidth](/architecture-topics/caching-and-bandwidth) | Vercel CDN headers, circuit breakers, Brotli pre-compression, relay compression, request deduplication, polling intervals and the multi-tier caching architecture of Penoptes. |
+| [Reliability, Health and Freshness](/architecture-topics/reliability-and-health) | Error tracking, circuit breakers, graceful degradation, system health indicators, data freshness levels and service status monitoring in Penoptes. |
 
 ---
 

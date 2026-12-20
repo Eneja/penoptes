@@ -163,7 +163,7 @@ function requestOnce({ url, remainingMs, maxBytes, lookup, requestImpl }) {
         path: `${url.pathname}${url.search}`,
         method: 'GET',
         headers: {
-          'User-Agent': 'WorldMonitor-ZeroDaySensor/1.0 (+https://www.worldmonitor.app)',
+          'User-Agent': 'WorldMonitor-ZeroDaySensor/1.0 (+https://app.penoptes.space)',
           Accept: 'application/json, text/csv, application/rss+xml, application/xml, text/xml;q=0.9',
         },
         lookup,

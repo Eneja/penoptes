@@ -35,7 +35,7 @@ describe("isReservedTestEmailDomain", () => {
     "person@invalid.com",
     "person@localhost.localdomain",
     "person@gmail.com",
-    "person@worldmonitor.app",
+    "person@penoptes.space",
     "",
     "no-at",
     "person@",

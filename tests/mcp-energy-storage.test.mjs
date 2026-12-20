@@ -18,7 +18,7 @@ const tool = () => {
   return found;
 };
 const storage = (args = {}) => executeTool(tool(), { dataset: STORAGE, ...args });
-const mcpCall = (name, args, headers = { 'X-WorldMonitor-Key': 'wm_storage_fixture' }) => handler(new Request('https://worldmonitor.app/mcp', {
+const mcpCall = (name, args, headers = { 'X-WorldMonitor-Key': 'wm_storage_fixture' }) => handler(new Request('https://penoptes.space/mcp', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', ...headers },
   body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),

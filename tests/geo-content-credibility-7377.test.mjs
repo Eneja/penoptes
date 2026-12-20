@@ -104,7 +104,7 @@ describe('issue #7377 GEO content credibility', () => {
     assert.match(about, new RegExp(GITHUB_STARS_BADGE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(llms, /2M\+ people/);
     assert.match(llms, /190\+ countries/);
-    assert.match(llms, /\[product identity document\]\(https:\/\/www\.worldmonitor\.app\/world-monitor\.md\)/);
+    assert.match(llms, /\[product identity document\]\(https:\/\/app\.penoptes\.space\/world-monitor\.md\)/);
     assert.ok(read('public/world-monitor.md').includes(SILICON_CANALS_2M_URL));
   });
 
@@ -146,12 +146,12 @@ describe('issue #7377 GEO content credibility', () => {
   it('(c2) keeps the indexed press document and about pages carrying the same outlets', () => {
     const index = read('public/llms.txt').match(/## Product identity and press references\n([\s\S]*?)(?=\n## |$)/)?.[1];
     assert.ok(index, 'llms.txt must expose its press references');
-    assert.match(index, /\]\(https:\/\/www\.worldmonitor\.app\/world-monitor\.md\)/);
+    assert.match(index, /\]\(https:\/\/app\.penoptes\.space\/world-monitor\.md\)/);
     for (const match of index.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
-      assert.equal(new URL(match[1]).hostname, 'www.worldmonitor.app', 'the discovery index uses first-party press documents');
+      assert.equal(new URL(match[1]).hostname, 'app.penoptes.space', 'the discovery index uses first-party press documents');
     }
     const sections = {
-      'public/world-monitor.md': ['## Press mentions that name World Monitor', /^## /m],
+      'public/world-monitor.md': ['## Press mentions that name Penoptes', /^## /m],
       'docs/about.mdx': ['## In the press', /^## /m],
       'docs/zh/about.mdx': ['## 媒体报道', /^## /m],
       // #7869: round 7 found the WIRED feature absent from ai-search.md, one of
@@ -171,7 +171,7 @@ describe('issue #7377 GEO content credibility', () => {
       return new Set(
         [...body.matchAll(/\((https?:\/\/[^)]+)\)/g)]
           .map((match) => match[1])
-          .filter((url) => !url.includes('worldmonitor.app')),
+          .filter((url) => !url.includes('penoptes.space')),
       );
     };
 
@@ -216,10 +216,10 @@ describe('issue #7377 GEO content credibility', () => {
   it('(c3) names the outlets in the llms.txt press section, without leaving the first-party links (#7869)', () => {
     // Round 7: the WIRED feature is absent from llms.txt, which points at
     // world-monitor.md and names nobody. A model that reads only the index
-    // learns World Monitor has "external reporting" and no more. The links here
+    // learns Penoptes has "external reporting" and no more. The links here
     // stay first-party — (c2) above enforces that — so the outlets have to be
     // named in the prose instead.
-    const heading = '## Press mentions that name World Monitor';
+    const heading = '## Press mentions that name Penoptes';
     const identity = read('public/world-monitor.md');
     const afterHeading = identity.slice(identity.indexOf(heading) + heading.length);
     const nextHeading = afterHeading.search(/^## /m);

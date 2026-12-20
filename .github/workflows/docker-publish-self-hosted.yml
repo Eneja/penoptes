@@ -2,7 +2,7 @@ name: Publish self-hosted Docker images
 
 # docker-publish.yml publishes ghcr.io/koala73/worldmonitor from
 # docker/Dockerfile — a frontend-only nginx image pointed at the hosted
-# api.worldmonitor.app backend. It is not the image docker-compose.yml's
+# api.penoptes.space backend. It is not the image docker-compose.yml's
 # self-hosting stack builds.
 #
 # This workflow publishes the four images that stack needs, built from the
@@ -267,7 +267,7 @@ jobs:
           TITLE: 'Self-hosted Docker rebuild of main failed'
         run: |
           set -euo pipefail
-          body="The ${GITHUB_EVENT_NAME}-triggered rebuild of the self-hosted images (ghcr.io/koala73/worldmonitor-selfhosted, -ais-relay, -redis-rest, -seeders) failed, so the \`main\` tag may lag the compose file on \`main\`.
+          body="The ${GITHUB_EVENT_NAME}-triggered rebuild of the self-hosted images (ghcr.io/eneja/penoptes-selfhosted, -ais-relay, -redis-rest, -seeders) failed, so the \`main\` tag may lag the compose file on \`main\`.
 
           Run: ${RUN_URL}
           Commit: ${GITHUB_SHA}

@@ -305,8 +305,8 @@ describe('postCreateCheckout transport', () => {
 
 describe('postCreateCheckout cross-host fallbackUrl', () => {
   const FALLBACK_ARGS = {
-    url: 'https://www.worldmonitor.app/api/create-checkout',
-    fallbackUrl: 'https://api.worldmonitor.app/api/create-checkout',
+    url: 'https://app.penoptes.space/api/create-checkout',
+    fallbackUrl: 'https://api.penoptes.space/api/create-checkout',
     token: 'tok_abc',
     payload: { productId: 'pdt_api_starter' },
   };
@@ -406,23 +406,23 @@ describe('shared /pro endpoint failover & auth-unavailable telemetry helpers', (
       resolveProEndpointFallbackUrl,
     } = await import('../shared/checkout-api-origin.ts');
     assert.equal(
-      resolveProEndpointFallbackUrl('https://www.worldmonitor.app/api', '/customer-portal'),
-      'https://api.worldmonitor.app/api/customer-portal',
+      resolveProEndpointFallbackUrl('https://app.penoptes.space/api', '/customer-portal'),
+      'https://api.penoptes.space/api/customer-portal',
     );
     assert.equal(
-      resolveProEndpointFallbackUrl('https://www.worldmonitor.app/api', 'pro-business-upgrade'),
-      'https://api.worldmonitor.app/api/pro-business-upgrade',
+      resolveProEndpointFallbackUrl('https://app.penoptes.space/api', 'pro-business-upgrade'),
+      'https://api.penoptes.space/api/pro-business-upgrade',
     );
     assert.equal(
-      resolveProEndpointFallbackUrl('https://www.worldmonitor.app/api', '/me/entitlement'),
-      'https://api.worldmonitor.app/api/me/entitlement',
+      resolveProEndpointFallbackUrl('https://app.penoptes.space/api', '/me/entitlement'),
+      'https://api.penoptes.space/api/me/entitlement',
     );
     assert.equal(
       resolveProEndpointFallbackUrl('https://preview-123.vercel.app/api', '/customer-portal'),
       undefined,
     );
     assert.equal(
-      resolveProEndpointFallbackUrl('https://api.worldmonitor.app/api', '/customer-portal'),
+      resolveProEndpointFallbackUrl('https://api.penoptes.space/api', '/customer-portal'),
       undefined,
     );
     for (const s of [403, 502, 503, 504, 520, 522, 525]) {
@@ -498,7 +498,7 @@ describe('pro-business-upgrade request-level cross-host failover', () => {
     }) as typeof fetch;
     try {
       const result = await callUpgrade(
-        'https://www.worldmonitor.app/api',
+        'https://app.penoptes.space/api',
         'tok-123',
         true,
         { discounted: true, acceptedChargeAmount: 14400, acceptedChargeCurrency: 'USD' },
@@ -506,8 +506,8 @@ describe('pro-business-upgrade request-level cross-host failover', () => {
       );
       assert.equal(result.ok, true);
       assert.equal(seen.length, 2);
-      assert.equal(seen[0]!.url, 'https://www.worldmonitor.app/api/pro-annual-switch');
-      assert.equal(seen[1]!.url, 'https://api.worldmonitor.app/api/pro-annual-switch');
+      assert.equal(seen[0]!.url, 'https://app.penoptes.space/api/pro-annual-switch');
+      assert.equal(seen[1]!.url, 'https://api.penoptes.space/api/pro-annual-switch');
       assert.ok(seen[0]!.key && seen[0]!.key.length > 0);
       assert.equal(seen[1]!.key, seen[0]!.key);
       assert.equal(seen[1]!.body, seen[0]!.body);
@@ -526,11 +526,11 @@ describe('pro-business-upgrade request-level cross-host failover', () => {
       throw new TypeError('Failed to fetch');
     }) as typeof fetch;
     try {
-      const result = await callUpgrade('https://www.worldmonitor.app/api', 'tok-123', true, {}, 'pro-business-upgrade');
+      const result = await callUpgrade('https://app.penoptes.space/api', 'tok-123', true, {}, 'pro-business-upgrade');
       assert.equal(result.ok, false);
       assert.deepEqual(urls, [
-        'https://www.worldmonitor.app/api/pro-business-upgrade',
-        'https://api.worldmonitor.app/api/pro-business-upgrade',
+        'https://app.penoptes.space/api/pro-business-upgrade',
+        'https://api.penoptes.space/api/pro-business-upgrade',
       ]);
     } finally {
       globalThis.fetch = prevFetch;
@@ -546,7 +546,7 @@ describe('pro-business-upgrade request-level cross-host failover', () => {
         timeoutUrls.push(String(input));
         throw new DOMException('timed out', 'TimeoutError');
       }) as typeof fetch;
-      const timeoutRes = await callUpgrade('https://www.worldmonitor.app/api', 'tok-123', true, {}, 'pro-business-upgrade');
+      const timeoutRes = await callUpgrade('https://app.penoptes.space/api', 'tok-123', true, {}, 'pro-business-upgrade');
       assert.equal(timeoutRes.ok, false);
       assert.equal(timeoutUrls.length, 1);
 
@@ -555,7 +555,7 @@ describe('pro-business-upgrade request-level cross-host failover', () => {
         previewUrls.push(String(input));
         return new Response('{}', { status: 502 });
       }) as typeof fetch;
-      const previewRes = await callUpgrade('https://www.worldmonitor.app/api', 'tok-123', false, {}, 'api-starter-switch');
+      const previewRes = await callUpgrade('https://app.penoptes.space/api', 'tok-123', false, {}, 'api-starter-switch');
       assert.equal(previewRes.ok, false);
       assert.equal(previewUrls.length, 1);
     } finally {
@@ -565,8 +565,8 @@ describe('pro-business-upgrade request-level cross-host failover', () => {
 });
 
 describe('fetchWithProFailover shared single-hop helper', () => {
-  const PRIMARY = 'https://www.worldmonitor.app/api/customer-portal';
-  const FALLBACK = 'https://api.worldmonitor.app/api/customer-portal';
+  const PRIMARY = 'https://app.penoptes.space/api/customer-portal';
+  const FALLBACK = 'https://api.penoptes.space/api/customer-portal';
 
   it('returns the primary 200 response without touching fallback', async () => {
     const urls: string[] = [];

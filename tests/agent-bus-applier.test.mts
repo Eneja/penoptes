@@ -819,7 +819,7 @@ describe('agent bus applier', () => {
 
     assert.equal(result.ok, true);
     assert.deepEqual(openedSections, []);
-    assert.deepEqual(openedUrls, ['https://worldmonitor.app/dashboard?settings=notifications']);
+    assert.deepEqual(openedUrls, ['https://penoptes.space/dashboard?settings=notifications']);
 
     const failed = await applyAgentBusAction(ctx, { type: 'open_settings', section: 'notifications' }, {
       openExternalUrl: async () => 'failed',

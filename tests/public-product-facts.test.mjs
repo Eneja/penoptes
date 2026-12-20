@@ -221,7 +221,7 @@ describe('public product facts generation contract', () => {
       localeCodes: stats.localeCodes,
     });
     assert.equal(stableFacts.product.lifecycle, 'launched');
-    assert.equal(stableFacts.product.pricingUrl, 'https://www.worldmonitor.app/pro#pricing');
+    assert.equal(stableFacts.product.pricingUrl, 'https://app.penoptes.space/pro#pricing');
     assert.equal(stableFacts.product.primaryCtaLabel, 'View Pro plans');
     assert.equal(stableFacts.currency, 'USD');
     const serverCardNames = readJson('public/.well-known/mcp/server-card.json')

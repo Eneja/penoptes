@@ -125,8 +125,8 @@ const PREVIEW_MAX_LOOKBACK_HOURS = 14 * 24;
 const PREVIEW_SESSION_LIMIT = 2_000;
 const PREVIEW_ACCOUNT_LIMIT = 300;
 
-const MARKETING_FROM = "World Monitor <news@worldmonitor.app>";
-const APP_ORIGIN = "https://www.worldmonitor.app";
+const MARKETING_FROM = "Penoptes <news@penoptes.space>";
+const APP_ORIGIN = "https://app.penoptes.space";
 const ENGAGEMENT_KIND = "checkout_recovery";
 const RESEND_TAG_VALUE = /^[A-Za-z0-9_-]{1,256}$/;
 

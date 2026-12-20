@@ -18,7 +18,7 @@ const OPENAPI_YAML = join(DOCS_DIR, 'api/worldmonitor.openapi.yaml');
 const HTTP_METHODS = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace']);
 const MIN_LENGTH = 110;
 const MAX_LENGTH = 160;
-const TITLE_SUFFIX = ' - World Monitor';
+const TITLE_SUFFIX = ' - Penoptes';
 const MAX_RENDERED_TITLE_LENGTH = 60;
 
 function frontmatterFields(content) {

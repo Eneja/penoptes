@@ -23,7 +23,7 @@ test('generateKey produces distinct, high-entropy keys', () => {
 describe('postCreateApiKey failover and retry transport', () => {
   const payload = { name: 'prod-bot', keyPrefix: 'wm_12345', keyHash: 'a'.repeat(64) };
   const primary = '/api/user-api-keys';
-  const fallback = 'https://www.worldmonitor.app/api/user-api-keys';
+  const fallback = 'https://app.penoptes.space/api/user-api-keys';
 
   function makeDeps(
     handler: (url: string, init: RequestInit, callIndex: number) => Promise<Response>,

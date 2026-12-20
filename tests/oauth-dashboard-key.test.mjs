@@ -67,7 +67,7 @@ async function consent(apiKey = key, xhr = true) {
   const challenge = Buffer.from(await sha256Hex('a'.repeat(64)), 'hex').toString('base64url');
   store.set('oauth:nonce:test', JSON.stringify({ client_id: 'client', redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: challenge, state: 'state', bind_hash: await hashOAuthBindValue(BIND_VALUE) }));
   store.set('oauth:client:client', JSON.stringify({ redirect_uris: ['https://claude.ai/api/mcp/auth_callback'] }));
-  return handler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+  return handler(new Request('https://api.penoptes.space/oauth/authorize', {
     method: 'POST', headers: { cookie: BIND_COOKIE_HEADER }, body: new URLSearchParams({ _nonce: 'test', _js: xhr ? '1' : '', api_key: apiKey }),
   }));
 }
@@ -80,7 +80,7 @@ it('consents a dashboard key and resolves its bearer as a metered user', async (
   assert.equal(record.kind, 'user_key');
   assert.equal(record.api_key_hash, await sha256Hex(key));
   assert.ok(!JSON.stringify([...store]).includes(key));
-  const exchange = await tokenEndpoint(new Request('https://api.worldmonitor.app/oauth/token', {
+  const exchange = await tokenEndpoint(new Request('https://api.penoptes.space/oauth/token', {
     method: 'POST', body: new URLSearchParams({
       grant_type: 'authorization_code', code, code_verifier: 'a'.repeat(64),
       client_id: 'client', redirect_uri: 'https://claude.ai/api/mcp/auth_callback',
@@ -115,7 +115,7 @@ it('reports validation failure as retryable', async () => {
   assert.ok(retry.nonce);
   assert.equal(store.has('oauth:nonce:test'), false);
   validation = { id: 'key_dashboard', userId: 'user_dashboard' };
-  const recovered = await handler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+  const recovered = await handler(new Request('https://api.penoptes.space/oauth/authorize', {
     method: 'POST', headers: { cookie: BIND_COOKIE_HEADER }, body: new URLSearchParams({ _nonce: retry.nonce, _js: '1', api_key: key }),
   }));
   assert.equal(recovered.status, 200);
@@ -196,7 +196,7 @@ it('grants mcp:write on user_key OAuth only when requested and explicitly opted 
     bind_hash: bindHash,
   }));
   // Unchecked approve_write stays read-only
-  const noOptIn = await handler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+  const noOptIn = await handler(new Request('https://api.penoptes.space/oauth/authorize', {
     method: 'POST',
     headers: { cookie: BIND_COOKIE_HEADER },
     body: new URLSearchParams({ _nonce: 'write-nonce', _js: '1', api_key: key }),
@@ -214,7 +214,7 @@ it('grants mcp:write on user_key OAuth only when requested and explicitly opted 
     requested_scope: 'mcp mcp:write',
     bind_hash: bindHash,
   }));
-  const optedIn = await handler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+  const optedIn = await handler(new Request('https://api.penoptes.space/oauth/authorize', {
     method: 'POST',
     headers: { cookie: BIND_COOKIE_HEADER },
     body: new URLSearchParams({ _nonce: 'write-nonce-2', _js: '1', api_key: key, approve_write: '1' }),
@@ -223,7 +223,7 @@ it('grants mcp:write on user_key OAuth only when requested and explicitly opted 
   const writeCode = new URL((await optedIn.json()).location).searchParams.get('code');
   assert.equal(JSON.parse(store.get(`oauth:code:${writeCode}`)).scope, 'mcp mcp:write');
 
-  const exchange = await tokenEndpoint(new Request('https://api.worldmonitor.app/oauth/token', {
+  const exchange = await tokenEndpoint(new Request('https://api.penoptes.space/oauth/token', {
     method: 'POST',
     body: new URLSearchParams({
       grant_type: 'authorization_code',
@@ -251,7 +251,7 @@ it('grants mcp:write on user_key OAuth only when requested and explicitly opted 
     requested_scope: 'mcp mcp:write',
     bind_hash: bindHash,
   }));
-  const entRes = await handler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+  const entRes = await handler(new Request('https://api.penoptes.space/oauth/authorize', {
     method: 'POST',
     headers: { cookie: BIND_COOKIE_HEADER },
     body: new URLSearchParams({ _nonce: 'write-nonce-ent', _js: '1', api_key: 'enterprise-test-key', approve_write: '1' }),
@@ -265,12 +265,12 @@ it('API-key view discloses write access and opt-in checkbox when scope includes 
   const challenge = Buffer.from(await sha256Hex('a'.repeat(64)), 'hex').toString('base64url');
   store.set('oauth:client:client', JSON.stringify({ redirect_uris: ['https://claude.ai/api/mcp/auth_callback'] }));
   const started = await handler(new Request(
-    `https://api.worldmonitor.app/oauth/authorize?client_id=client&redirect_uri=${encodeURIComponent('https://claude.ai/api/mcp/auth_callback')}&response_type=code&code_challenge=${challenge}&code_challenge_method=S256&scope=${encodeURIComponent('mcp mcp:write')}`,
+    `https://api.penoptes.space/oauth/authorize?client_id=client&redirect_uri=${encodeURIComponent('https://claude.ai/api/mcp/auth_callback')}&response_type=code&code_challenge=${challenge}&code_challenge_method=S256&scope=${encodeURIComponent('mcp mcp:write')}`,
   ));
   assert.equal(started.status, 302);
   const nonce = new URL(started.headers.get('Location')).searchParams.get('nonce');
   const cookie = (started.headers.get('Set-Cookie') ?? '').split(';')[0];
-  const res = await handler(new Request(`https://api.worldmonitor.app/oauth/authorize?nonce=${nonce}`, { headers: { cookie } }));
+  const res = await handler(new Request(`https://api.penoptes.space/oauth/authorize?nonce=${nonce}`, { headers: { cookie } }));
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.ok(!html.includes('Read-only access to'), 'must not claim Read-only when mcp:write is requested');

@@ -113,7 +113,7 @@ function resendSends(fetchMock: ReturnType<typeof mockResend>): Send[] {
 
 /** The one button in the email: the only link to the dashboard. */
 function buttonHref(html: string): string {
-  const match = html.match(/href="(https:\/\/www\.worldmonitor\.app\/dashboard\?[^"]+)"/);
+  const match = html.match(/href="(https:\/\/app\.penoptes\.space\/dashboard\?[^"]+)"/);
   if (!match) throw new Error("no dashboard button in the email");
   return match[1]!.replace(/&amp;/g, "&");
 }
@@ -215,7 +215,7 @@ describe("D1: the recovery email", () => {
     expect(sends).toHaveLength(1);
     const send = sends[0]!;
     expect(send.to).toEqual([EMAIL]);
-    expect(send.from).toContain("news@worldmonitor.app");
+    expect(send.from).toContain("news@penoptes.space");
     expect(send.subject).toContain("Pro Monthly");
     expect(send.html).toContain("Pro Monthly");
     expect(send.html).toContain("$39.99 a month");
@@ -225,7 +225,7 @@ describe("D1: the recovery email", () => {
     expect(href.pathname).toBe("/dashboard");
     expect(href.searchParams.get("checkoutProduct")).toBe(PRO_MONTHLY);
     // One action: the button is the only link into the product.
-    expect(send.html.match(/href="https:\/\/www\.worldmonitor\.app\//g)).toHaveLength(1);
+    expect(send.html.match(/href="https:\/\/app\.penoptes\.space\//g)).toHaveLength(1);
 
     // Marketing mail: one-click unsubscribe header and a footer link.
     expect(send.headers?.["List-Unsubscribe"]).toMatch(/^<https:\/\/example\.convex\.site\/email\/unsubscribe\?t=/);
@@ -983,7 +983,7 @@ describe("a confirmed send ends there", () => {
       expect(send.to).toEqual([EMAIL]);
       expect(send.cc).toBeUndefined();
       expect(send.bcc).toBeUndefined();
-      expect(send.from).toContain("news@worldmonitor.app");
+      expect(send.from).toContain("news@penoptes.space");
     }
     expect((await ledgerRows(t)).map((row) => `${row.step}:${row.status}`).sort()).toEqual(["d1:sent", "d2:sent"]);
   });
@@ -1039,7 +1039,7 @@ describe("a confirmed send ends there", () => {
           unsubscribeUrl: null,
           planName: "Pro Monthly",
           price: "$39.99 a month",
-          ctaUrl: "https://www.worldmonitor.app/dashboard",
+          ctaUrl: "https://app.penoptes.space/dashboard",
         },
       });
     });
@@ -1823,9 +1823,9 @@ describe("preview after sending is on", () => {
 describe("email copy", () => {
   const proMonthly = { planName: "Pro Monthly", priceCents: 3999, period: "monthly" as const };
   const proAnnual = { planName: "Pro Annual", priceCents: 35999, period: "annual" as const };
-  const ctaUrl = "https://www.worldmonitor.app/dashboard?checkoutProduct=pdt_x&utm_source=email";
+  const ctaUrl = "https://app.penoptes.space/dashboard?checkoutProduct=pdt_x&utm_source=email";
 
-  test("uses the WorldMonitor frame and escapes what it is given", () => {
+  test("uses the Penoptes frame and escapes what it is given", () => {
     const { html } = buildCheckoutRecoveryEmail({
       step: "d1",
       chosen: { ...proMonthly, planName: "Pro <Monthly>" },
@@ -1834,20 +1834,20 @@ describe("email copy", () => {
       unsubscribeUrl: "https://example.convex.site/email/unsubscribe?t=a&b=1",
     });
     expect(html).toMatch(/^<!DOCTYPE html>/);
-    expect(html).toContain("WORLD MONITOR");
+    expect(html).toContain("PENOPTES");
     expect(html).toContain(">Checkout</span>");
     expect(html).not.toMatch(/<style/i);
     expect(html).toContain("Pro &lt;Monthly&gt;");
     expect(html).not.toContain("Pro <Monthly>");
-    expect(html).toContain('href="https://www.worldmonitor.app/dashboard?checkoutProduct=pdt_x&amp;utm_source=email"');
+    expect(html).toContain('href="https://app.penoptes.space/dashboard?checkoutProduct=pdt_x&amp;utm_source=email"');
     expect(html).toContain('href="https://example.convex.site/email/unsubscribe?t=a&amp;b=1"');
     expect(html).toContain(">Finish checkout</a>");
   });
 
   test("without a signed unsubscribe link the footer still offers a way out", () => {
     const { html, text } = buildCheckoutRecoveryEmail({ step: "d1", chosen: proMonthly, offered: proMonthly, ctaUrl, unsubscribeUrl: null });
-    expect(html).toContain("mailto:support@worldmonitor.app?subject=Unsubscribe");
-    expect(text).toContain("support@worldmonitor.app");
+    expect(html).toContain("mailto:support@penoptes.space?subject=Unsubscribe");
+    expect(text).toContain("support@penoptes.space");
   });
 
   test("D2 says it is the last email about this checkout", () => {

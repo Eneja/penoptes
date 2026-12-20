@@ -162,7 +162,7 @@ function defaultCorpusBuild() {
     const manifest = await buildCorpus({
       rootDir: repoRoot,
       outDir: defaultCorpusOutDir,
-      baseUrl: 'https://www.worldmonitor.app',
+      baseUrl: 'https://app.penoptes.space',
     });
     return { outDir: defaultCorpusOutDir, manifest };
   })();
@@ -659,7 +659,7 @@ describe('open dataset download exemption', () => {
   });
 });
 
-function assertDatasetDownloadsAreGenerated(html, outDir, route, baseUrl = 'https://www.worldmonitor.app') {
+function assertDatasetDownloadsAreGenerated(html, outDir, route, baseUrl = 'https://app.penoptes.space') {
   const datasets = jsonLdObjects(html).flatMap((entry) => collectDatasets(entry));
   const downloads = datasets.flatMap((dataset) => {
     const distributions = Array.isArray(dataset.distribution)
@@ -734,7 +734,7 @@ function assertDatasetGoogleProperties(html, route, { requireDataset = false, re
     assert.ok(
       creators.some((creator) => (
         creator
-        && creator['@id'] === 'https://www.worldmonitor.app/#organization'
+        && creator['@id'] === 'https://app.penoptes.space/#organization'
         && (creator['@type'] === 'Person' || creator['@type'] === 'Organization')
         && typeof creator.name === 'string'
         && creator.name.trim().length > 0
@@ -838,11 +838,11 @@ describe('Dataset spatialCoverage Google contract', () => {
       description: 'A focused contract fixture with enough detail for the Google Dataset description requirement.',
       keywords: ['contract fixture'],
       creator: {
-        '@id': 'https://www.worldmonitor.app/#organization',
+        '@id': 'https://app.penoptes.space/#organization',
         '@type': 'Organization',
-        name: 'World Monitor',
+        name: 'Penoptes',
       },
-      license: 'https://www.worldmonitor.app/docs/terms',
+      license: 'https://app.penoptes.space/docs/terms',
       spatialCoverage,
     })}</script>`;
   }
@@ -881,10 +881,10 @@ function assertDataCatalogPresent(html, route) {
   assert.equal(catalog.isAccessibleForFree, true, `${route} DataCatalog must be free`);
   assert.ok(typeof catalog.name === 'string' && catalog.name.trim().length > 0, `${route} DataCatalog must have a name`);
   const CANONICAL_ORG_ROLE = {
-    '@id': 'https://www.worldmonitor.app/#organization',
+    '@id': 'https://app.penoptes.space/#organization',
     '@type': 'Organization',
-    name: 'World Monitor',
-    url: 'https://www.worldmonitor.app/',
+    name: 'Penoptes',
+    url: 'https://app.penoptes.space/',
   };
   assert.deepEqual(
     catalog.publisher,
@@ -1036,10 +1036,10 @@ describe('JSON-LD @context guard', () => {
 
   it('rejects a top-level block with no @context (the #7502 shape)', () => {
     const html = ldBlock({ '@context': 'https://schema.org', '@type': 'WebPage' })
-      + ldBlock({ '@type': 'Dataset', '@id': 'https://www.worldmonitor.app/countries/taiwan/#cii-dataset' });
+      + ldBlock({ '@type': 'Dataset', '@id': 'https://app.penoptes.space/countries/taiwan/#cii-dataset' });
     assert.throws(
       () => assertJsonLdContexts(html, route),
-      /block 2 \(https:\/\/www\.worldmonitor\.app\/countries\/taiwan\/#cii-dataset\) must declare a schema\.org @context/,
+      /block 2 \(https:\/\/app\.penoptes\.space\/countries\/taiwan\/#cii-dataset\) must declare a schema\.org @context/,
     );
   });
 
@@ -1049,7 +1049,7 @@ describe('JSON-LD @context guard', () => {
   });
 
   it('rejects a block that binds a vocabulary but no entity', () => {
-    const html = ldBlock({ '@context': 'https://schema.org', '@id': 'https://www.worldmonitor.app/countries/taiwan/#cii-dataset' });
+    const html = ldBlock({ '@context': 'https://schema.org', '@id': 'https://app.penoptes.space/countries/taiwan/#cii-dataset' });
     assert.throws(() => assertJsonLdContexts(html, route), /must declare an @type/);
   });
 
@@ -1090,7 +1090,7 @@ describe('JSON-LD @context guard', () => {
     assert.doesNotThrow(() => assertJsonLdContexts(
       ldBlock({ '@context': 'https://schema.org', '@type': 'Dataset' })
       + ldBlock({ '@context': 'https://schema.org/', '@type': 'Dataset' })
-      + ldBlock({ '@context': ['https://schema.org', { wm: 'https://www.worldmonitor.app/#' }], '@type': 'Dataset' })
+      + ldBlock({ '@context': ['https://schema.org', { wm: 'https://app.penoptes.space/#' }], '@type': 'Dataset' })
       + ldBlock({ '@context': { '@vocab': 'https://schema.org/' }, '@type': 'Dataset' }),
       route,
     ));
@@ -1126,7 +1126,7 @@ function assertHowManyWarsAnswer(outDir, snapshot) {
   assert.match(page, /href="\/crises\/"/, 'the answer page links back to the hub');
   const hub = read(outDir, 'crises/index.html');
   if (!wars) {
-    assert.match(lede, /^World Monitor withholds the count this week\./);
+    assert.match(lede, /^Penoptes withholds the count this week\./);
     assert.doesNotMatch(page, /data-conflict/);
     assert.doesNotMatch(hub, /data-how-many-wars-link/);
     return 'withheld';
@@ -1147,9 +1147,9 @@ function assertHowManyWarsAnswer(outDir, snapshot) {
     title,
   );
   assert.ok(description.startsWith(`${counted} in ${noun(wars.countryCount, 'country', 'countries')} in ${wars.monthLabel}:`), description);
-  // Sentence one holds the count World Monitor derives; the definition
+  // Sentence one holds the count Penoptes derives; the definition
   // behind it follows in the same paragraph.
-  assert.ok(lede.startsWith(`In ${wars.monthLabel}, the latest month of UCDP conflict data, World Monitor counts ${counted} across ${noun(wars.countryCount, 'country', 'countries')} that each recorded at least ${wars.threshold} deaths`), lede);
+  assert.ok(lede.startsWith(`In ${wars.monthLabel}, the latest month of UCDP conflict data, Penoptes counts ${counted} across ${noun(wars.countryCount, 'country', 'countries')} that each recorded at least ${wars.threshold} deaths`), lede);
   assert.match(lede, /pair of warring sides that caused the most deaths there \(a UCDP dyad\)/);
   if (wars.belowThresholdCount > 0) {
     assert.match(lede, new RegExp(`${wars.belowThresholdCount} more countr(?:y|ies) recorded state-based fighting with fewer than ${wars.threshold} deaths`));
@@ -1186,7 +1186,7 @@ function assertMilitaryFlightsAnswer(outDir, snapshot) {
   assert.equal(shownFaq[0][0], 'Where can I see live military flights?');
   assert.ok(shownFaq.some(([question, answer]) => question === 'Can I see every military aircraft?' && answer.startsWith('No.')));
   // The answer names where to look before any figure, on both branches.
-  assert.match(lede, /^You can watch military flights live on the World Monitor map/);
+  assert.match(lede, /^You can watch military flights live on the Penoptes map/);
   const where = page.match(/<ul data-military-flights-where>([\s\S]*?)<\/ul>/)[1];
   const dashboard = new URL(decodeHtmlAttribute(where.match(/href="([^"]*\/dashboard[^"]*)"/)[1]));
   assert.equal(dashboard.pathname, '/dashboard');
@@ -1202,7 +1202,7 @@ function assertMilitaryFlightsAnswer(outDir, snapshot) {
     && snapshot.capturedAtMs - Date.parse(reading.capturedAt) <= 14 * 86_400_000)) {
     assert.match(lede, /This page states no worldwide count this week: the weekly snapshot holds no worldwide reading from the last 14 days\./);
     assert.doesNotMatch(page, /data-military-count/);
-    assert.equal(title, 'Where to See Live Military Flights | World Monitor');
+    assert.equal(title, 'Where to See Live Military Flights | Penoptes');
     assert.deepEqual([...new Set(shownTimes)], [lastmod]);
     return 'withheld';
   }
@@ -1235,7 +1235,7 @@ function assertFreeOsintAnswer(outDir, snapshot) {
   const ld = jsonLdObjects(page);
   const webPage = ld.find((entry) => entry['@type'] === 'WebPage');
   assert.match(page, /<h1>Is there a free OSINT tool\?<\/h1>/);
-  assert.equal(title, 'Is There a Free OSINT Tool? World Monitor, for World Events');
+  assert.equal(title, 'Is There a Free OSINT Tool? Penoptes, for World Events');
   assert.ok([...title].length <= 60, title);
   assert.ok(description.length <= 160, description);
   assert.equal(webPage.dateModified, lastmod);
@@ -1251,11 +1251,11 @@ function assertFreeOsintAnswer(outDir, snapshot) {
   assert.doesNotMatch(ai[1], /\b(?:is|are) the best\b/i);
   assert.ok(ai[1].includes(`up to ${FREE_ACCOUNT_CALLS_PER_DAY} tool calls a day`), ai[1]);
   assert.match(ai[1], /source and a date/);
-  // The answer names World Monitor and the snapshot day in its first sentence,
+  // The answer names Penoptes and the snapshot day in its first sentence,
   // and says plainly which kind of OSINT it does not do.
   const day = new Date(`${snapshot.capturedAt}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   const firstSentence = lede.match(/^Yes\. (.*?\.)(?= [A-Z]|$)/)[1];
-  assert.ok(firstSentence.startsWith(`As of ${day}, World Monitor is a free, open-source (AGPL-3.0) OSINT dashboard for world events`), firstSentence);
+  assert.ok(firstSentence.startsWith(`As of ${day}, Penoptes is a free, open-source (AGPL-3.0) OSINT dashboard for world events`), firstSentence);
   assert.match(lede, /no account/);
   assert.match(lede, /It does not look up people, usernames, email addresses or domains\./);
   assert.equal(new URL(decodeHtmlAttribute(page.match(/<ul data-free-osint-free>[\s\S]*?href="([^"]*)"/)[1])).pathname, '/dashboard', 'the page links the free dashboard');
@@ -1315,7 +1315,7 @@ describe('crawlable corpus generator', () => {
       () => buildMicrostateCoverageStory({
         country: tuvalu,
         capturedAt: STORY_CAPTURED_AT,
-        methodologyFormula: 'World Monitor CRI v3',
+        methodologyFormula: 'Penoptes CRI v3',
       }),
       /TV coverage story cites dimensions that are no longer coverage gaps: externalDebtCoverage/,
     );
@@ -1330,7 +1330,7 @@ describe('crawlable corpus generator', () => {
       () => buildMicrostateCoverageStory({
         country: tuvalu,
         capturedAt: STORY_CAPTURED_AT,
-        methodologyFormula: 'World Monitor CRI v3',
+        methodologyFormula: 'Penoptes CRI v3',
       }),
       /TV coverage story requires displayed coverage below the 65% publication floor/,
     );
@@ -1349,7 +1349,7 @@ describe('crawlable corpus generator', () => {
       () => buildMicrostateCoverageStory({
         country: sanMarino,
         capturedAt: STORY_CAPTURED_AT,
-        methodologyFormula: 'World Monitor CRI v3',
+        methodologyFormula: 'Penoptes CRI v3',
       }),
       /SM coverage story has stale source-gap claims: socialCohesion: imputation class "unmonitored" \(expected "source-failure"\)/,
     );
@@ -1377,7 +1377,7 @@ describe('crawlable corpus generator', () => {
     const buildStory = (country) => buildMicrostateCoverageStory({
       country,
       capturedAt: STORY_CAPTURED_AT,
-      methodologyFormula: 'World Monitor CRI v3',
+      methodologyFormula: 'Penoptes CRI v3',
     });
     const baselineGapCount = Number(
       buildStory(structuredClone(baseline)).introduction.match(/yet (\d+) dimension gaps/)?.[1],
@@ -1413,7 +1413,7 @@ describe('crawlable corpus generator', () => {
       () => buildMicrostateCoverageStory({
         country: macau,
         capturedAt: STORY_CAPTURED_AT,
-        methodologyFormula: 'World Monitor CRI v3',
+        methodologyFormula: 'Penoptes CRI v3',
       }),
       /MO coverage story cites dimensions that no longer have observed readings: tradePolicy/,
     );
@@ -1426,13 +1426,13 @@ describe('crawlable corpus generator', () => {
     const story = buildMicrostateCoverageStory({
       country: tuvalu,
       capturedAt: STORY_CAPTURED_AT,
-      methodologyFormula: 'World Monitor CRI v3',
+      methodologyFormula: 'Penoptes CRI v3',
     });
 
     const analysis = renderCountryAnalysis({
       country: tuvalu,
       capturedAt: STORY_CAPTURED_AT,
-      methodologyFormula: 'World Monitor CRI v3',
+      methodologyFormula: 'Penoptes CRI v3',
       rankedCount: 0,
     });
 
@@ -1448,7 +1448,7 @@ describe('crawlable corpus generator', () => {
     const story = buildMicrostateCoverageStory({
       country: sanMarino,
       capturedAt: STORY_CAPTURED_AT,
-      methodologyFormula: 'World Monitor CRI v3',
+      methodologyFormula: 'Penoptes CRI v3',
     });
 
     assert.match(story.evidence, /Liquid-reserve adequacy \d+(?:\.\d+)? \(\d+%\)/);
@@ -2061,7 +2061,7 @@ describe('crawlable corpus generator', () => {
       const ranking = buildCiiRankingEntries(data.countries, livePulse, { now });
       const html = renderCountryPage({
         country: egypt,
-        baseUrl: 'https://www.worldmonitor.app',
+        baseUrl: 'https://app.penoptes.space',
         capturedAt: data.resilience.capturedAt,
         lastmod: data.lastmod.countries,
         methodologyFormula: data.resilience.methodologyFormula || 'unknown',
@@ -2107,11 +2107,11 @@ describe('crawlable corpus generator', () => {
         !text.includes(data.resilience.methodologyFormula),
         'the scoring formula id is machine metadata, not reader prose',
       );
-      assert.match(text, /World Monitor reference pages\. Dated snapshots are published here; live readings are labelled separately\./);
+      assert.match(text, /Penoptes reference pages\. Dated snapshots are published here; live readings are labelled separately\./);
       assert.match(text, /Enable JavaScript to load the live reading\./);
       assert.match(text, /Egypt has no dedicated crisis tracker; the \d+ trackers cover selected crises\. That is a coverage limit, not a statement about risk\./);
       assert.match(text, /Scores come from the \w+ \d{1,2}, \d{4} snapshot\. /);
-      assert.match(text, /Source: World Monitor Country Resilience Index snapshot, \w+ \d{1,2}, \d{4}\./);
+      assert.match(text, /Source: Penoptes Country Resilience Index snapshot, \w+ \d{1,2}, \d{4}\./);
       // Peers are ordered by rank distance, so each carries its rank.
       assert.match(text, /Nearest ranked peers: .*?\(#\d+, \d+(?:\.\d+)?\)/);
       // The machine-readable source path stays on the element for auditors.
@@ -2129,7 +2129,7 @@ describe('crawlable corpus generator', () => {
     const ranking = buildCiiRankingEntries(data.countries, livePulse, { now });
     const html = renderCountryPage({
       country: japan,
-      baseUrl: 'https://www.worldmonitor.app',
+      baseUrl: 'https://app.penoptes.space',
       capturedAt: data.resilience.capturedAt,
       lastmod: data.lastmod.countries,
       methodologyFormula: data.resilience.methodologyFormula || 'unknown',
@@ -2141,7 +2141,7 @@ describe('crawlable corpus generator', () => {
       ciiEntry: ranking.byCode.get('JP'),
       now,
     });
-    const window = new Window({ url: 'https://www.worldmonitor.app/countries/japan/' });
+    const window = new Window({ url: 'https://app.penoptes.space/countries/japan/' });
     const { document } = window;
     document.body.innerHTML = html.match(/<body[^>]*>([\s\S]*)<\/body>/)[1];
     const lede = () => document.querySelector('.lede').textContent.replace(/\s+/g, ' ');
@@ -2209,7 +2209,7 @@ describe('crawlable corpus generator', () => {
     const staleCountry = data.countries.find((country) => country.code === staleMoving.code);
     const stalePage = renderCountryPage({
       country: staleCountry,
-      baseUrl: 'https://www.worldmonitor.app',
+      baseUrl: 'https://app.penoptes.space',
       capturedAt: data.resilience.capturedAt,
       lastmod: data.lastmod.countries,
       methodologyFormula: data.resilience.methodologyFormula || 'unknown',
@@ -2267,7 +2267,7 @@ describe('crawlable corpus generator', () => {
       resolve(repoRoot, '.github/workflows/crawlable-pulse-refresh.yml'),
       'utf8',
     );
-    const guardIndex = workflow.indexOf('- name: Require WorldMonitor API key');
+    const guardIndex = workflow.indexOf('- name: Require Penoptes API key');
     const freezeIndex = workflow.indexOf('- name: Freeze the current pulse');
     assert.ok(guardIndex >= 0, 'the pulse refresh workflow must guard its required API key');
     assert.ok(freezeIndex > guardIndex, 'the required-key guard must run before the freeze command');
@@ -2422,7 +2422,7 @@ describe('crawlable corpus generator', () => {
       execFileSync('git', ['init', '--initial-branch=main'], { cwd: sourceRoot, env: gitEnv });
       execFileSync(
         'git',
-        ['config', 'user.email', 'corpus-test@worldmonitor.app'],
+        ['config', 'user.email', 'corpus-test@penoptes.space'],
         { cwd: sourceRoot, env: gitEnv },
       );
       execFileSync(
@@ -2507,7 +2507,7 @@ describe('crawlable corpus generator', () => {
     for (const page of pages) {
       const html = read(outDir, page);
       assert.match(html, /<p class="byline">/, `${page} must render a byline`);
-      assert.match(html, /World Monitor research team/, `${page} must name who maintains it`);
+      assert.match(html, /Penoptes research team/, `${page} must name who maintains it`);
       assert.match(html, /href="\/docs\/corrections"/, `${page} byline must link the corrections log`);
       // #8603: /docs is a 307 to /docs/documentation, so the byline must name
       // a 200 methodology page instead of the docs root.
@@ -2529,12 +2529,12 @@ describe('crawlable corpus generator', () => {
       .replace(/<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi, ' ')
       .replace(/<[^>]+>/g, ' ');
     for (const [page, expected] of [
-      ['chokepoints/index.html', /Sources: World Monitor weekly pulse snapshot and World Monitor chokepoint registry/],
+      ['chokepoints/index.html', /Sources: Penoptes weekly pulse snapshot and Penoptes chokepoint registry/],
       ['chokepoints/index.html', /Baseline source: U\.S\. EIA World Oil Transit Chokepoints \(2023\)/],
-      ['crises/index.html', /Scope source:\s+World Monitor crisis registry/],
-      ['chokepoints/strait-of-hormuz/index.html', /World Monitor chokepoint registry and trade-route reference/],
-      ['crises/red-sea-security/index.html', /World Monitor weekly pulse snapshot/],
-      ['tools/signal-convergence/index.html', /World Monitor weekly pulse snapshot/],
+      ['crises/index.html', /Scope source:\s+Penoptes crisis registry/],
+      ['chokepoints/strait-of-hormuz/index.html', /Penoptes chokepoint registry and trade-route reference/],
+      ['crises/red-sea-security/index.html', /Penoptes weekly pulse snapshot/],
+      ['tools/signal-convergence/index.html', /Penoptes weekly pulse snapshot/],
     ]) {
       const html = read(outDir, page);
       const text = visibleText(html);
@@ -2544,10 +2544,10 @@ describe('crawlable corpus generator', () => {
     }
     const repoPath = /docs\/[\w./-]+|CHANGELOG\.md/;
     for (const [page, expected, provenance] of [
-      ['accuracy/index.html', /Source: World Monitor forecast scorecard snapshot/, /data-snapshot-source="docs\/snapshots\/[^"]+"/],
-      ['research/strait-of-hormuz-transit-report-2026-07/index.html', /Snapshot: World Monitor chokepoint transit snapshot, retrieved \d{4}-\d{2}-\d{2}\./, /data-snapshot-source="docs\/snapshots\/[^"]+"/],
+      ['accuracy/index.html', /Source: Penoptes forecast scorecard snapshot/, /data-snapshot-source="docs\/snapshots\/[^"]+"/],
+      ['research/strait-of-hormuz-transit-report-2026-07/index.html', /Snapshot: Penoptes chokepoint transit snapshot, retrieved \d{4}-\d{2}-\d{2}\./, /data-snapshot-source="docs\/snapshots\/[^"]+"/],
       ['tools/signal-convergence/index.html', /Cited from the\s+Geographic Convergence Detection methodology/, /data-snapshot-source="docs\/geographic-convergence\.mdx"/],
-      ['reference/changelog/index.html', /Source: World Monitor release notes/, /data-snapshot-source="CHANGELOG\.md"/],
+      ['reference/changelog/index.html', /Source: Penoptes release notes/, /data-snapshot-source="CHANGELOG\.md"/],
     ]) {
       const html = read(outDir, page);
       // Release notes legitimately name repository files, so judge only the
@@ -2620,7 +2620,7 @@ describe('crawlable corpus generator', () => {
         assert.ok(!corpusLocations.has(route), `${route} is noindex pagination and must stay out of the sitemap`);
         const html = read(outDir, `${route.slice(1)}index.html`);
         assert.match(html, /<meta name="robots" content="noindex, follow">/, `${route} must carry noindex, follow`);
-        assert.match(html, new RegExp(`<link rel="canonical" href="https://www\\.worldmonitor\\.app${route.replace(/\//g, '\\/')}">`), `${route} must self-canonicalize`);
+        assert.match(html, new RegExp(`<link rel="canonical" href="https://app\\.penoptes\\.space${route.replace(/\//g, '\\/')}">`), `${route} must self-canonicalize`);
       }
       const manifestLocations = new Set([
         manifest.sections.countries.index,
@@ -2655,10 +2655,10 @@ describe('crawlable corpus generator', () => {
       for (const route of corpusLocations) {
         const html = read(outDir, `${route.slice(1)}index.html`);
         const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(match => match[1]);
-        assert.deepEqual(canonicals, [`https://www.worldmonitor.app${route}`]);
+        assert.deepEqual(canonicals, [`https://app.penoptes.space${route}`]);
         for (const [, rawHref] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
-          const url = new URL(decodeHtmlAttribute(rawHref), 'https://www.worldmonitor.app');
-          if (url.origin !== 'https://www.worldmonitor.app' || url.pathname !== '/') continue;
+          const url = new URL(decodeHtmlAttribute(rawHref), 'https://app.penoptes.space');
+          if (url.origin !== 'https://app.penoptes.space' || url.pathname !== '/') continue;
           assert.ok(!['c', 'country', 'chokepoint'].some(key => url.searchParams.has(key)), `${route} publishes a legacy dashboard link: ${url}`);
         }
       }
@@ -2946,7 +2946,7 @@ describe('crawlable corpus generator', () => {
         ['chokepoints', 'monitor-supply-chain-disruptions', ['ais', 'waterways', 'tradeRoutes']],
         ['countries', 'monitor-country-risk', ['ciiChoropleth']],
       ]) {
-        const hub = htmlDocument(read(outDir, `${route}/index.html`), `https://www.worldmonitor.app/${route}/`);
+        const hub = htmlDocument(read(outDir, `${route}/index.html`), `https://app.penoptes.space/${route}/`);
         const cta = hub.querySelector('a.cta[data-dashboard-link]');
         assert.ok(cta, `/${route}/ needs a dashboard CTA`);
         const target = new URL(cta.getAttribute('href'));
@@ -3101,15 +3101,15 @@ describe('crawlable corpus generator', () => {
 
       const norway = read(outDir, 'countries/norway/index.html');
       assert.match(norway, /<h1>Norway country risk and resilience<\/h1>/);
-      assert.match(norway, /<link rel="canonical" href="https:\/\/www\.worldmonitor\.app\/countries\/norway\/">/);
-      assert.match(norway, /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.worldmonitor\.app\/countries\/norway\/">/);
-      assert.match(norway, /<link rel="alternate" hreflang="en" href="https:\/\/www\.worldmonitor\.app\/countries\/norway\/">/);
+      assert.match(norway, /<link rel="canonical" href="https:\/\/app\.penoptes\.space\/countries\/norway\/">/);
+      assert.match(norway, /<link rel="alternate" hreflang="x-default" href="https:\/\/app\.penoptes\.space\/countries\/norway\/">/);
+      assert.match(norway, /<link rel="alternate" hreflang="en" href="https:\/\/app\.penoptes\.space\/countries\/norway\/">/);
       assert.doesNotMatch(norway, /hreflang="zh/, 'English crawlable corpus pages must not advertise zh alternates');
       assert.match(norway, new RegExp(`<meta name="lastmod" content="${countriesLastmod}">`));
       // The repo path is machine attribution, kept on the element; readers get
       // the snapshot's name and date.
       assert.ok(norway.includes(`data-snapshot-source="${manifest.sources.resilienceSnapshot}"`));
-      assert.match(norway, /Source: World Monitor Country Resilience Index snapshot, \w+ \d{1,2}, \d{4}\./);
+      assert.match(norway, /Source: Penoptes Country Resilience Index snapshot, \w+ \d{1,2}, \d{4}\./);
       const snapshotNorway = JSON.parse(read(repoRoot, manifest.sources.resilienceSnapshot))
         .items.find((item) => item.countryCode === 'NO');
       assert.equal(snapshotNorway?.headlineEligible, true, 'Norway is the headline-eligible fixture country');
@@ -3142,7 +3142,7 @@ describe('crawlable corpus generator', () => {
       assert.match(norway, /data-live-trend>Unavailable/);
       const ukraine = read(outDir, 'countries/ukraine/index.html');
       assert.match(ukraine, new RegExp(`<meta name="lastmod" content="${ciiCountriesLastmod}">`));
-      assert.match(ukraine, /<title>Ukraine Instability Index &amp; Country Risk \| World Monitor<\/title>/);
+      assert.match(ukraine, /<title>Ukraine Instability Index &amp; Country Risk \| Penoptes<\/title>/);
       assert.match(ukraine, /<h1>Ukraine Country Instability Index<\/h1>/);
       assert.match(ukraine, /Ukraine's Country Instability Index is <strong>\d+\/100 &middot; [^<]+<\/strong>/);
       assert.match(ukraine, /<summary>What is Ukraine&#39;s Country Instability Index\?<\/summary>/);
@@ -3189,7 +3189,7 @@ describe('crawlable corpus generator', () => {
       const ciiIndex = read(outDir, 'country-instability-index/index.html');
       const ciiDocument = htmlDocument(
         ciiIndex,
-        'https://www.worldmonitor.app/country-instability-index/',
+        'https://app.penoptes.space/country-instability-index/',
       );
       const methodologyDoc = readFileSync(
         join(repoRoot, 'docs/methodology/cii-risk-scores.mdx'),
@@ -3203,7 +3203,7 @@ describe('crawlable corpus generator', () => {
         methodologyDoc,
         /^The Country Instability Index answers one operational question:$/m,
       );
-      assert.match(ciiIndex, /<title>Country Instability Index: Live Rankings \| World Monitor<\/title>/);
+      assert.match(ciiIndex, /<title>Country Instability Index: Live Rankings \| Penoptes<\/title>/);
       assert.match(ciiIndex, /<h1>Country Instability Index<\/h1>/);
       assert.match(ciiIndex, new RegExp(`<meta name="lastmod" content="${ciiIndexLastmod}">`));
       // The version and country count come from the capture, not literals:
@@ -3214,7 +3214,7 @@ describe('crawlable corpus generator', () => {
       assert.ok(ciiIndex.includes(`data-cii-methodology-version="${methodologyVersion}"`));
       // Reader copy names the snapshot and the live reading; the repo path and
       // the conflated "stable or unavailable" cell stay off the page.
-      assert.match(ciiIndex, /Source: World Monitor Country Instability Index snapshot, \w+ \d{1,2}, \d{4}\./);
+      assert.match(ciiIndex, /Source: Penoptes Country Instability Index snapshot, \w+ \d{1,2}, \d{4}\./);
       assert.ok(ciiIndex.includes(`data-snapshot-source="${manifest.sources.livePulseSnapshot}"`));
       assert.match(ciiIndex, /Enable JavaScript to load the live reading\./);
       assert.doesNotMatch(ciiIndex, /stable or unavailable|API result/i);
@@ -3269,11 +3269,11 @@ describe('crawlable corpus generator', () => {
       assert.ok(ciiUpdatedText && ciiAnswer.includes(ciiUpdatedText));
       assert.doesNotMatch(ciiAnswer, /\btoday\b/i);
       assert.deepEqual(ciiCollection?.mainEntity, {
-        '@id': 'https://www.worldmonitor.app/country-instability-index/#dataset',
+        '@id': 'https://app.penoptes.space/country-instability-index/#dataset',
       });
-      assert.equal(ciiDataset?.measurementTechnique, `World Monitor CII ${methodologyVersion}`);
+      assert.equal(ciiDataset?.measurementTechnique, `Penoptes CII ${methodologyVersion}`);
       assert.deepEqual(ciiDataset?.mainEntity, {
-        '@id': 'https://www.worldmonitor.app/country-instability-index/#ranking',
+        '@id': 'https://app.penoptes.space/country-instability-index/#ranking',
       });
       assert.equal(ciiItemList?.numberOfItems, ciiCountries.length);
       assert.equal(ciiItemList?.itemListElement?.length, ciiCountries.length);
@@ -3336,34 +3336,34 @@ describe('crawlable corpus generator', () => {
       const ukraineCiiDataset = ukraineDatasets.find((entry) => entry['@id']?.endsWith('#cii-dataset'));
       const ukraineResilienceDataset = ukraineDatasets.find((entry) => entry['@id']?.endsWith('#resilience-dataset'));
       assert.deepEqual(ukrainePage?.mainEntity, {
-        '@id': 'https://www.worldmonitor.app/countries/ukraine/#cii-dataset',
+        '@id': 'https://app.penoptes.space/countries/ukraine/#cii-dataset',
       });
-      assert.equal(ukraineCiiDataset?.measurementTechnique, `World Monitor CII ${methodologyVersion}`);
+      assert.equal(ukraineCiiDataset?.measurementTechnique, `Penoptes CII ${methodologyVersion}`);
       assert.equal(ukraineCiiDataset?.spatialCoverage?.['@type'], 'Place');
       assert.ok(ukraineResilienceDataset, 'CII country pages must retain the CRI Dataset');
       assert.ok(norway.includes(liveScriptTag), 'country live script must match the production CSP nonce');
       // Deep-link CTA into the live map (opens the maximized country brief). `&` is HTML-escaped.
       // Untagged: `ref=` would be captured as an affiliate referral code, and a
       // utm_* tag is a 308 hop through the middleware index-noise strip (#8603).
-      assert.match(norway, /<a class="cta" href="https:\/\/www\.worldmonitor\.app\/dashboard\?country=NO&amp;expanded=1">Open Norway on the live map/);
-      // Only World Monitor's own links: a captured article URL keeps its
+      assert.match(norway, /<a class="cta" href="https:\/\/app\.penoptes\.space\/dashboard\?country=NO&amp;expanded=1">Open Norway on the live map/);
+      // Only Penoptes's own links: a captured article URL keeps its
       // publisher's utm_* tags, and which articles land on Norway's page moves
       // with every weekly capture (#11151).
       const ownHrefs = [...norway.matchAll(/href="([^"]*)"/g)]
         .map(([, href]) => href.replaceAll('&amp;', '&'))
-        .filter((href) => href.startsWith('/') || href.startsWith('https://www.worldmonitor.app'));
+        .filter((href) => href.startsWith('/') || href.startsWith('https://app.penoptes.space'));
       assert.ok(ownHrefs.length > 0);
       for (const href of ownHrefs) {
         assert.doesNotMatch(href, /[?&]ref=/, `corpus links must never use the affiliate ref= param: ${href}`);
         assert.doesNotMatch(href, /[?&]utm_[a-z]+=/, `corpus links must not carry utm_*; middleware 308s it away: ${href}`);
       }
       // Social preview + trust-link contracts.
-      assert.match(norway, /<meta property="og:image" content="https:\/\/www\.worldmonitor\.app\/favico\/og-image\.png">/);
+      assert.match(norway, /<meta property="og:image" content="https:\/\/app\.penoptes\.space\/favico\/og-image\.png">/);
       assert.match(norway, /<meta name="twitter:card" content="summary_large_image">/);
       assert.match(norway, /href="\/docs\/methodology\/country-resilience-index"/);
       assert.match(
         norway,
-        /<img src="https:\/\/www\.worldmonitor\.app\/favico\/og-image\.png" alt="[^"]+" width="120" height="63"/,
+        /<img src="https:\/\/app\.penoptes\.space\/favico\/og-image\.png" alt="[^"]+" width="120" height="63"/,
         'corpus pages must expose a real image for multimodal retrieval (#7382)',
       );
 
@@ -3502,7 +3502,7 @@ describe('crawlable corpus generator', () => {
         }
         const route = `/countries/${country.slug}/`;
         const countryHtml = read(outDir, `${route.slice(1)}index.html`);
-        const countryDocument = htmlDocument(countryHtml, `https://www.worldmonitor.app${route}`);
+        const countryDocument = htmlDocument(countryHtml, `https://app.penoptes.space${route}`);
         // A withheld brief is silent: its skip reason is pipeline
         // bookkeeping, and no page may print a model id or the retired
         // evidence-limit notices.
@@ -3638,7 +3638,7 @@ describe('crawlable corpus generator', () => {
       assert.doesNotMatch(JSON.stringify(macauPage), /Macao S A R/);
 
       const countriesIndex = read(outDir, 'countries/index.html');
-      const countriesDocument = htmlDocument(countriesIndex, 'https://www.worldmonitor.app/countries/');
+      const countriesDocument = htmlDocument(countriesIndex, 'https://app.penoptes.space/countries/');
       // The hub eyebrow names its reader, not the internal "corpus" build term.
       assert.equal(countriesDocument.querySelector('.eyebrow')?.textContent, 'For country-risk analysts');
       const rankingRows = countriesDocument.querySelectorAll('table[data-country-ranking] tbody tr');
@@ -3653,11 +3653,11 @@ describe('crawlable corpus generator', () => {
       const countryDataset = countriesLd.find((entry) => entry['@type'] === 'Dataset');
       const countryFaq = countriesLd.find((entry) => entry['@type'] === 'FAQPage');
       assert.equal(countryCollection?.name, 'Country risk, instability and resilience by country');
-      assert.equal(countryCollection?.['@id'], 'https://www.worldmonitor.app/countries/#webpage');
+      assert.equal(countryCollection?.['@id'], 'https://app.penoptes.space/countries/#webpage');
       assertDefaultSpeakable(countryCollection, 'countries hub CollectionPage');
-      assert.equal(countryDataset?.['@id'], 'https://www.worldmonitor.app/countries/#dataset');
+      assert.equal(countryDataset?.['@id'], 'https://app.penoptes.space/countries/#dataset');
       assert.deepEqual(countryCollection?.breadcrumb, {
-        '@id': 'https://www.worldmonitor.app/countries/#breadcrumb',
+        '@id': 'https://app.penoptes.space/countries/#breadcrumb',
       });
       assert.equal(countryItemList?.numberOfItems, corpusData.countries.length);
       assert.equal(countryItemList?.itemListElement?.length, corpusData.countries.length);
@@ -3719,7 +3719,7 @@ describe('crawlable corpus generator', () => {
         assert.ok(country, `missing corpus country ${code}`);
         const route = `/countries/${country.slug}/`;
         const html = read(outDir, `${route.slice(1)}index.html`);
-        const document = htmlDocument(html, `https://www.worldmonitor.app${route}`);
+        const document = htmlDocument(html, `https://app.penoptes.space${route}`);
         const article = document.querySelector('[data-country-analysis]');
         assert.ok(article, `${route} must render a country analysis block`);
         const mainText = document.querySelector('main')?.textContent || '';
@@ -3757,7 +3757,7 @@ describe('crawlable corpus generator', () => {
         }
         assert.equal(measurements.get('Dimension coverage'), country.dimensionCoverage);
         assert.equal(dataset.identifier, code);
-        assert.equal(dataset.url, `https://www.worldmonitor.app${route}`);
+        assert.equal(dataset.url, `https://app.penoptes.space${route}`);
       }
 
       for (let left = 0; left < sampleArticles.length; left += 1) {
@@ -3776,7 +3776,7 @@ describe('crawlable corpus generator', () => {
       const dprk = read(outDir, 'countries/north-korea/index.html');
       assert.match(
         dprk,
-        /<title>North Korea Instability Index &amp; Country Risk \| World Monitor<\/title>/,
+        /<title>North Korea Instability Index &amp; Country Risk \| Penoptes<\/title>/,
       );
 
       // The expectation is derived from the snapshot, NOT from a copy of the
@@ -3794,7 +3794,7 @@ describe('crawlable corpus generator', () => {
       for (const country of rankedCountries) {
         const route = `/countries/${country.slug}/`;
         const html = read(outDir, `${route.slice(1)}index.html`);
-        const document = htmlDocument(html, `https://www.worldmonitor.app${route}`);
+        const document = htmlDocument(html, `https://app.penoptes.space${route}`);
         const rows = [...document.querySelectorAll('[data-country-analysis] table tbody tr')];
         const dimensions = (country.domains || []).flatMap((domain) => domain.dimensions || []);
         expectedWithheldTotal += dimensions.filter((d) => !isObservedDimension(d)).length;
@@ -3873,7 +3873,7 @@ describe('crawlable corpus generator', () => {
       assert.ok(zeroCrisis, 'the pulse must contain observed crisis counts of zero');
       const crisisDocument = htmlDocument(
         read(outDir, `crises/${zeroCrisis.crisis.slug}/index.html`),
-        `https://www.worldmonitor.app/crises/${zeroCrisis.crisis.slug}/`,
+        `https://app.penoptes.space/crises/${zeroCrisis.crisis.slug}/`,
       );
       // Scoped to the country's own element: an unanchored regex can slide past this
       // row and match an identical sibling, which would hide over-withholding here.
@@ -3968,7 +3968,7 @@ describe('crawlable corpus generator', () => {
         .find((entry) => entry['@id']?.endsWith('#resilience-dataset'));
       assertDefaultSpeakable(taiwanWebPage, 'taiwan country WebPage');
       assert.deepEqual(taiwanWebPage?.mainEntity, {
-        '@id': 'https://www.worldmonitor.app/countries/taiwan/#cii-dataset',
+        '@id': 'https://app.penoptes.space/countries/taiwan/#cii-dataset',
       });
       assert.equal(taiwanWebPage?.mainEntity?.value, undefined);
       assert.equal(taiwanWebPage?.mainEntity?.overallScore, undefined);
@@ -4102,7 +4102,7 @@ describe('crawlable corpus generator', () => {
         assert.ok(country, `missing unranked corpus country ${code}`);
         const route = `/countries/${country.slug}/`;
         const html = read(outDir, `${route.slice(1)}index.html`);
-        const document = htmlDocument(html, `https://www.worldmonitor.app${route}`);
+        const document = htmlDocument(html, `https://app.penoptes.space${route}`);
         const analysis = document.querySelector('[data-country-analysis]');
         assert.ok(analysis, `${route} must render unpublished analysis`);
         const mainText = document.querySelector('main')?.textContent || '';
@@ -4171,7 +4171,7 @@ describe('crawlable corpus generator', () => {
         const route = `/countries/${country.slug}/`;
         const document = htmlDocument(
           read(outDir, `${route.slice(1)}index.html`),
-          `https://www.worldmonitor.app${route}`,
+          `https://app.penoptes.space${route}`,
         );
         const scope = (document.querySelector('[data-inventory-scope]')?.textContent || '').trim();
         if (scope) {
@@ -4305,7 +4305,7 @@ describe('crawlable corpus generator', () => {
       for (const [code, expected] of Object.entries(coverageStoryExpectations)) {
         const country = countryByCode.get(code);
         const html = read(outDir, `countries/${country.slug}/index.html`);
-        const document = htmlDocument(html, `https://www.worldmonitor.app/countries/${country.slug}/`);
+        const document = htmlDocument(html, `https://app.penoptes.space/countries/${country.slug}/`);
         const story = document.querySelector('[data-country-coverage-story]')?.textContent || '';
         assert.match(story, expected.source, `${country.name} must name its excluding source`);
         assert.match(story, expected.reason, `${country.name} must explain its own source gap`);
@@ -4342,7 +4342,7 @@ describe('crawlable corpus generator', () => {
       assert.equal(norwayWebPage?.primaryImageOfPage?.['@type'], 'ImageObject');
       assert.equal(
         norwayWebPage?.primaryImageOfPage?.contentUrl,
-        'https://www.worldmonitor.app/favico/og-image.png',
+        'https://app.penoptes.space/favico/og-image.png',
       );
       assert.ok(norwayLd.some((entry) => entry['@type'] === 'BreadcrumbList'));
       const switzerland = read(outDir, 'countries/switzerland/index.html');
@@ -4405,7 +4405,7 @@ describe('crawlable corpus generator', () => {
       const chokepointsIndex = read(outDir, 'chokepoints/index.html');
       const chokepointsDocument = htmlDocument(
         chokepointsIndex,
-        'https://www.worldmonitor.app/chokepoints/',
+        'https://app.penoptes.space/chokepoints/',
       );
       assert.equal(chokepointsDocument.querySelector('.eyebrow')?.textContent, 'For supply-chain risk teams');
       const chokepointRows = [...chokepointsDocument.querySelectorAll(
@@ -4454,20 +4454,20 @@ describe('crawlable corpus generator', () => {
       assert.doesNotMatch(chokepointCollection.description, /\blive\b/i, 'built chokepoint hub CollectionPage description must not claim live status');
       assert.ok(chokepointCollection.description.includes(corpusData.livePulse.capturedAt), 'built chokepoint hub CollectionPage description must state its capture date');
       assert.deepEqual(chokepointCollection.mainEntity, {
-        '@id': 'https://www.worldmonitor.app/chokepoints/#status-dataset',
+        '@id': 'https://app.penoptes.space/chokepoints/#status-dataset',
       });
       assert.deepEqual(chokepointDataset.mainEntity, {
-        '@id': 'https://www.worldmonitor.app/chokepoints/#status-list',
+        '@id': 'https://app.penoptes.space/chokepoints/#status-list',
       });
-      assert.equal(chokepointItemList['@id'], 'https://www.worldmonitor.app/chokepoints/#status-list');
+      assert.equal(chokepointItemList['@id'], 'https://app.penoptes.space/chokepoints/#status-list');
       assert.equal(chokepointItemList.numberOfItems, corpusData.chokepoints.length);
       assert.equal(chokepointItemList.itemListElement.length, corpusData.chokepoints.length);
       assert.equal(chokepointItemList.itemListOrder, 'https://schema.org/ItemListUnordered');
       assert.deepEqual(chokepointDataset.creator, {
-        '@id': 'https://www.worldmonitor.app/#organization',
+        '@id': 'https://app.penoptes.space/#organization',
         '@type': 'Organization',
-        name: 'World Monitor',
-        url: 'https://www.worldmonitor.app/',
+        name: 'Penoptes',
+        url: 'https://app.penoptes.space/',
       });
       assert.ok(chokepointDataset.license);
       assert.doesNotMatch(
@@ -4505,11 +4505,11 @@ describe('crawlable corpus generator', () => {
       assert.deepEqual(
         archiveDataset.distribution.map((item) => [item.encodingFormat, item.contentUrl]),
         [
-          ['application/json', 'https://www.worldmonitor.app/data/v1/chokepoints/latest.json'],
-          ['text/csv', 'https://www.worldmonitor.app/data/v1/chokepoints/latest.csv'],
+          ['application/json', 'https://app.penoptes.space/data/v1/chokepoints/latest.json'],
+          ['text/csv', 'https://app.penoptes.space/data/v1/chokepoints/latest.csv'],
         ],
       );
-      assert.equal(archiveDataset.url, 'https://www.worldmonitor.app/data/v1/chokepoints/README.md');
+      assert.equal(archiveDataset.url, 'https://app.penoptes.space/data/v1/chokepoints/README.md');
       const openDataSection = chokepointsDocument.querySelector('[data-chokepoint-open-data]');
       assert.match(openDataSection?.textContent ?? '', /CC BY 4\.0/);
       assert.equal(openDataSection.querySelector('a[rel="license"]')?.getAttribute('href'), OPEN_DATA_LICENSE.url);
@@ -4549,7 +4549,7 @@ describe('crawlable corpus generator', () => {
         assert.equal(schemaQuestion?.acceptedAnswer?.text, visibleAnswer);
       }
       const scoreAnswer = chokepointFaq.mainEntity.find(
-        (entry) => entry.name === 'How does World Monitor score chokepoint status?',
+        (entry) => entry.name === 'How does Penoptes score chokepoint status?',
       )?.acceptedAnswer?.text;
       // Exact clauses, not per-label presence: a hand-written answer that keeps
       // all four inputs and splices PortWatch movement in as a fifth passes any
@@ -4654,7 +4654,7 @@ describe('crawlable corpus generator', () => {
       const llmsFull = buildLlmsFullText({ rootDir: repoRoot });
       for (const { route } of sourcePages) {
         assert.ok(sourceMarkdown.includes(`](${route})`), `${route} must be a Markdown content link`);
-        assert.ok(llmsFull.includes(`](https://www.worldmonitor.app${route})`), `${route} must be linked in llms-full.txt`);
+        assert.ok(llmsFull.includes(`](https://app.penoptes.space${route})`), `${route} must be linked in llms-full.txt`);
       }
       for (const { route, html } of [{ route: '/sources/', html: sourcesPage }, ...sourcePages]) {
         const rawBytes = Buffer.byteLength(html, 'utf8');
@@ -4667,7 +4667,7 @@ describe('crawlable corpus generator', () => {
         assert.ok(brotliBytes <= 20_000, `${route} Brotli size ${brotliBytes} B exceeds 20000 B`);
         assert.ok((html.match(/<[a-z][^>]*>/gi) || []).length <= 1_200, `${route} exceeds the 1200 opening-tag rendering budget`);
         assert.ok((html.match(/class="provider-card"/g) || []).length <= 60, `${route} must paginate beyond 60 providers`);
-        assert.ok(html.includes(`rel="canonical" href="https://www.worldmonitor.app${route}"`));
+        assert.ok(html.includes(`rel="canonical" href="https://app.penoptes.space${route}"`));
       }
       assert.doesNotMatch(sourcesPage, /class="provider-card"/, 'the directory must not eagerly render all provider cards');
       const sourceNodes = jsonLdObjects(sourcesPage);
@@ -4719,8 +4719,8 @@ describe('crawlable corpus generator', () => {
           assert.deepEqual(dataset[field], detail[field], `${dataset['@id']} ${field} must match its detail page`);
         }
       }
-      assert.match(sourcesPage, /<h1>See every source behind World Monitor\.<\/h1>/);
-      assert.match(sourcesPage, /<link rel="canonical" href="https:\/\/www\.worldmonitor\.app\/sources\/">/);
+      assert.match(sourcesPage, /<h1>See every source behind Penoptes\.<\/h1>/);
+      assert.match(sourcesPage, /<link rel="canonical" href="https:\/\/app\.penoptes\.space\/sources\/">/);
       assert.doesNotMatch(sourcesPage, /id="app"/, 'sources page must be raw static HTML, not the SPA shell');
       // The hero counts render from the committed attribution manifest with the
       // same active-host predicate as scripts/source-attribution.mjs
@@ -4836,13 +4836,13 @@ describe('crawlable corpus generator', () => {
       assert.equal(searchIndex.length, activeProviderNames.size);
       assert.deepEqual(searchIndex.map((entry) => entry.url).sort(), listedUrls.sort(), 'search must index every static provider exactly once');
       for (const entry of searchIndex) {
-        const url = new URL(entry.url, 'https://www.worldmonitor.app');
+        const url = new URL(entry.url, 'https://app.penoptes.space');
         const html = read(outDir, `${url.pathname.slice(1)}index.html`);
         assert.ok(html.includes(`id="${url.hash.slice(1)}"`), `${entry.url} must resolve`);
       }
       const filterScript = [...sourcesPage.matchAll(/<script nonce="wm-static-bootstrap">([\s\S]*?)<\/script>/g)].at(-1)?.[1];
       assert.ok(filterScript);
-      const window = new Window({ url: 'https://www.worldmonitor.app/sources/' });
+      const window = new Window({ url: 'https://app.penoptes.space/sources/' });
       window.document.write(sourcesPage);
       let fetchCount = 0;
       let failSearch = true;
@@ -4904,14 +4904,14 @@ describe('crawlable corpus generator', () => {
       assert.equal(fetchCount, 2, 'a failed fetch must retry, then filter changes reuse the index');
       window.close();
       const bookmark = searchIndex.find((entry) => entry.name === 'Hyperliquid');
-      const bookmarkWindow = new Window({ url: `https://www.worldmonitor.app/sources/${new URL(bookmark.url, 'https://www.worldmonitor.app').hash}` });
+      const bookmarkWindow = new Window({ url: `https://app.penoptes.space/sources/${new URL(bookmark.url, 'https://app.penoptes.space').hash}` });
       bookmarkWindow.document.write(sourcesPage);
       bookmarkWindow.fetch = async () => ({ ok: true, json: async () => searchIndex });
       bookmarkWindow.eval(filterScript);
       await settle();
       assert.equal(bookmarkWindow.location.pathname + bookmarkWindow.location.hash, bookmark.url, 'old provider bookmarks must reach the new static card');
       bookmarkWindow.close();
-      const raceWindow = new Window({ url: 'https://www.worldmonitor.app/sources/' });
+      const raceWindow = new Window({ url: 'https://app.penoptes.space/sources/' });
       raceWindow.document.write(sourcesPage);
       let finishFetch;
       raceWindow.fetch = () => new Promise((resolve) => { finishFetch = resolve; });
@@ -4940,7 +4940,7 @@ describe('crawlable corpus generator', () => {
       const hormuzTitle = hormuz.match(/<title>([^<]*)<\/title>/)[1];
       const hormuzDescription = hormuz.match(/<meta name="description" content="([^"]*)">/)[1];
       if (chokepointAnswerHead({ displayName: 'Strait of Hormuz', pulse: hormuzPulse }) === null) {
-        assert.equal(hormuzTitle, 'Strait of Hormuz Ships per Day vs Normal | World Monitor');
+        assert.equal(hormuzTitle, 'Strait of Hormuz Ships per Day vs Normal | Penoptes');
         assert.match(hormuzDescription, /^How many ships cross the Strait of Hormuz today\? IMF PortWatch daily transits against the year-earlier normal/);
       } else {
         const portwatchDay = formatPortwatchDay(hormuzPulse.officialLatestDate);
@@ -4986,7 +4986,7 @@ describe('crawlable corpus generator', () => {
       assert.ok(hormuzDescription.includes('ships'), 'the description keeps the ship-count query words (#11421)');
       assert.ok(/ships/i.test(hormuzTitle), 'the title keeps the ship-count query words (#11421)');
       const babElMandeb = read(outDir, 'chokepoints/bab-el-mandeb/index.html');
-      assert.match(babElMandeb, /<title>Bab el-Mandeb Ship Transits vs a Year Ago \| World Monitor<\/title>/);
+      assert.match(babElMandeb, /<title>Bab el-Mandeb Ship Transits vs a Year Ago \| Penoptes<\/title>/);
       assert.match(babElMandeb, /<meta name="description" content="How many ships cross Bab el-Mandeb today\? IMF PortWatch daily transits against the year-earlier average/);
       // Its year-earlier baseline was already depressed, so no authored copy may call it normal (the status band reads Steady for the same reason).
       assert.doesNotMatch(babElMandeb.match(/<title>[^<]*<\/title>[\s\S]*?<meta name="description" content="[^"]*"/)[0], /\bnormal\b/i);
@@ -4994,11 +4994,11 @@ describe('crawlable corpus generator', () => {
       for (const [page, name] of [[hormuz, 'the Strait of Hormuz'], [babElMandeb, 'Bab el-Mandeb']]) {
         assert.ok(page.includes(`How many ships pass through ${name} each day?`), `${name} answers the ship-count question in its FAQ`);
       }
-      assert.match(hormuz, /<link rel="canonical" href="https:\/\/www\.worldmonitor\.app\/chokepoints\/strait-of-hormuz\/">/);
+      assert.match(hormuz, /<link rel="canonical" href="https:\/\/app\.penoptes\.space\/chokepoints\/strait-of-hormuz\/">/);
       assert.match(hormuz, /about 20% of the world.s seaborne crude oil/);
       assert.doesNotMatch(hormuz, /a very large share of the world.s seaborne crude oil/);
       // Deep-link CTA into the live map (pans to + opens the waterway popup).
-      assert.match(hormuz, /<a class="cta" href="https:\/\/www\.worldmonitor\.app\/dashboard\?chokepoint=hormuz_strait">Open Strait of Hormuz on the live map/);
+      assert.match(hormuz, /<a class="cta" href="https:\/\/app\.penoptes\.space\/dashboard\?chokepoint=hormuz_strait">Open Strait of Hormuz on the live map/);
       assert.match(hormuz, /href="\/docs\/methodology\/chokepoints"/);
       // Human trade-route names replace the old raw route-id dump.
       assert.match(hormuz, /Persian Gulf → Europe \(Oil\)/);
@@ -5018,7 +5018,7 @@ describe('crawlable corpus generator', () => {
       const hormuzPassage = hormuz.match(/data-chokepoint-open-status>([^<]*)</)?.[1] ?? '';
       assert.match(
         hormuzPassage,
-        /^(?:(?:Severely restricted|Restricted|Reduced|Steady): traffic through the Strait of Hormuz was [\d.]+% of its year-earlier level in the seven published days to .+ \(IMF PortWatch(?:, latest day \d+ days? old)?\)\. )?As of .+ (?:World Monitor cannot verify operational passage status from this snapshot|The status compares traffic with its year-earlier level; it is not an official open or closed declaration|The (?:Green|Yellow|Red) disruption score is a risk signal; it does not verify unrestricted passage or operational closure)\.$/,
+        /^(?:(?:Severely restricted|Restricted|Reduced|Steady): traffic through the Strait of Hormuz was [\d.]+% of its year-earlier level in the seven published days to .+ \(IMF PortWatch(?:, latest day \d+ days? old)?\)\. )?As of .+ (?:Penoptes cannot verify operational passage status from this snapshot|The status compares traffic with its year-earlier level; it is not an official open or closed declaration|The (?:Green|Yellow|Red) disruption score is a risk signal; it does not verify unrestricted passage or operational closure)\.$/,
         'the passage answers from source coverage',
       );
       assert.doesNotMatch(
@@ -5050,7 +5050,7 @@ describe('crawlable corpus generator', () => {
       // The per-chokepoint loop below holds every page to its own record.
       const hormuzDocument = htmlDocument(
         hormuz,
-        'https://www.worldmonitor.app/chokepoints/strait-of-hormuz/',
+        'https://app.penoptes.space/chokepoints/strait-of-hormuz/',
       );
       // The generator's own publish-or-withhold rule and label formatting.
       const hormuzOfficial = chokepointOfficialMetrics(hormuzPulse);
@@ -5177,7 +5177,7 @@ describe('crawlable corpus generator', () => {
       assert.equal(hormuzReference.id, 'hormuz_strait');
       assert.ok(hormuzReference.capturedAt);
       assert.ok(hormuzReference.modelledTradeRoutes.length > 0);
-      assert.equal(hormuzDataset.url, 'https://www.worldmonitor.app/chokepoints/strait-of-hormuz/');
+      assert.equal(hormuzDataset.url, 'https://app.penoptes.space/chokepoints/strait-of-hormuz/');
       assert.equal(hormuzDataset.identifier, 'hormuz_strait');
       assert.equal(hormuzDataset.temporalCoverage, hormuzReference.capturedAt);
       const hormuzMeasurements = new Map(
@@ -5225,7 +5225,7 @@ describe('crawlable corpus generator', () => {
       for (const cp of corpus.chokepoints) {
         const route = `/chokepoints/${cp.slug}/`;
         const html = read(outDir, `chokepoints/${cp.slug}/index.html`);
-        const document = htmlDocument(html, `https://www.worldmonitor.app${route}`);
+        const document = htmlDocument(html, `https://app.penoptes.space${route}`);
         const analysis = document.querySelector('[data-chokepoint-analysis]');
         assert.ok(analysis, `${route} must render a chokepoint analysis block`);
         const faqEntries = [...document.querySelectorAll('[data-chokepoint-faq]')];
@@ -5269,7 +5269,7 @@ describe('crawlable corpus generator', () => {
         );
         const dataset = pageLd.flatMap((entry) => collectDatasets(entry))[0];
         const reference = JSON.parse(read(outDir, `chokepoints/${cp.slug}/reference.json`));
-        assert.equal(dataset.url, `https://www.worldmonitor.app${route}`);
+        assert.equal(dataset.url, `https://app.penoptes.space${route}`);
         assert.equal(dataset.identifier, cp.id);
         assert.equal(dataset.temporalCoverage, reference.capturedAt);
         assert.ok(
@@ -5324,7 +5324,7 @@ describe('crawlable corpus generator', () => {
           new RegExp(`<h2>Is the ${meta.name} open right now\\?</h2>`),
           `${meta.name} must carry the open/closed query heading`,
         );
-        const document = htmlDocument(page, `https://www.worldmonitor.app/chokepoints/${meta.slug}/`);
+        const document = htmlDocument(page, `https://app.penoptes.space/chokepoints/${meta.slug}/`);
         const passageText = document.querySelector('[data-chokepoint-open-status]')?.textContent ?? '';
         const asOfText = passageText.match(/(?:^|\(IMF PortWatch[^)]*\)\. )As of (.*?), (?:(?:no|\d[\d,]*) (?:navigational warnings?|AIS disruption events?)|source coverage|IMF PortWatch counted|no IMF PortWatch daily transit count)/)?.[1];
         assert.ok(asOfText, `${meta.name} passage evidence must carry an as-of timestamp`);
@@ -5440,7 +5440,7 @@ describe('crawlable corpus generator', () => {
           /Today's transits|data-chokepoint-transits\b|observed transit count|not currently publishing a transit count/,
           `${meta.name} must not present the relay AIS count as transits`,
         );
-        const pageDocument = htmlDocument(page, `https://www.worldmonitor.app/chokepoints/${meta.slug}/`);
+        const pageDocument = htmlDocument(page, `https://app.penoptes.space/chokepoints/${meta.slug}/`);
         // Each source governs only its own tile, and the tile is hidden exactly
         // when that source is unavailable. This asserted `hidden === true`
         // unconditionally, which held only while the committed snapshot
@@ -5562,7 +5562,7 @@ describe('crawlable corpus generator', () => {
       assert.match(redSea, /<time data-live-updated datetime="20\d{2}-\d{2}-\d{2}T/);
       assert.match(redSea, /Maintained month snapshot/);
       assert.match(redSea, /data-crisis-period>20\d{2}-\d{2}-\d{2}/);
-      assert.match(redSea, /Ask WM Analyst about live Red Sea exposure/);
+      assert.match(redSea, /Ask Penoptes Analyst about live Red Sea exposure/);
       assert.match(redSea, /href="\/docs\/panels\/chat-analyst"/);
       const redSeaLd = jsonLdObjects(redSea);
       const redSeaPage = redSeaLd.find((entry) => entry['@type'] === 'WebPage');
@@ -5629,8 +5629,8 @@ describe('crawlable corpus generator', () => {
         { '@type': 'PropertyValue', name: 'Political violence events', value: redSeaReference.maintainedPulse.politicalViolenceEvents, unitText: 'events' },
         { '@type': 'PropertyValue', name: 'Humanitarian reference period', value: redSeaReference.maintainedPulse.referencePeriod },
       ]);
-      assert.equal(redSeaDataset['@id'], 'https://www.worldmonitor.app/crises/red-sea-security/#crisis-dataset');
-      assert.equal(redSeaDataset.url, 'https://www.worldmonitor.app/crises/red-sea-security/');
+      assert.equal(redSeaDataset['@id'], 'https://app.penoptes.space/crises/red-sea-security/#crisis-dataset');
+      assert.equal(redSeaDataset.url, 'https://app.penoptes.space/crises/red-sea-security/');
       assert.equal(redSeaDataset.identifier, 'crisis-tracker-red-sea-security');
       assert.equal(redSeaDataset.datePublished, corpus.livePulse.capturedAt);
       assert.match(redSeaDataset.measurementTechnique, /HAPI\/HDX/);
@@ -5695,7 +5695,7 @@ describe('crawlable corpus generator', () => {
         compareHubLd.find((entry) => entry['@type'] === 'CollectionPage'),
         'compare hub CollectionPage',
       );
-      assert.match(compareHub, /<h1>Compare World Monitor<\/h1>/);
+      assert.match(compareHub, /<h1>Compare Penoptes<\/h1>/);
       for (const page of COMPARISON_PAGES) {
         assert.match(compareHub, new RegExp('href="' + page.path.replaceAll('/', '/') + '"'));
       }
@@ -5710,7 +5710,7 @@ describe('crawlable corpus generator', () => {
           h1.toLowerCase().includes(page.h1.toLowerCase()),
           page.slug + ' H1 must contain its own h1 string',
         );
-        assert.match(html, /<title>[^<]*World Monitor[^<]*<\/title>/);
+        assert.match(html, /<title>[^<]*Penoptes[^<]*<\/title>/);
         assert.ok(
           ld.some((entry) => entry['@type'] === 'WebPage'),
           page.slug + ' must emit WebPage JSON-LD',
@@ -5756,7 +5756,7 @@ describe('crawlable corpus generator', () => {
       const riskDashboards = read(outDir, 'compare/best-geopolitical-risk-dashboards/index.html');
       assert.match(riskDashboards, /Self-serve real-time monitoring with an API and MCP server/i);
       assert.match(riskDashboards, /<a href="\/blog\/authors\/elie-habib\/" rel="author">Elie Habib<\/a>/);
-      assert.match(riskDashboards, /<h3 data-rank="1">1\. World Monitor, best for /);
+      assert.match(riskDashboards, /<h3 data-rank="1">1\. Penoptes, best for /);
       assert.ok(
         jsonLdObjects(riskDashboards).some((entry) => entry['@type'] === 'BlogPosting'),
         'the buyer\'s shortlist must emit BlogPosting JSON-LD',
@@ -5806,7 +5806,7 @@ describe('crawlable corpus generator', () => {
       }
       // First data row must carry both a product cell and a real price cell.
       assert.ok(
-        compareHub.includes(`<td>World Monitor</td><td>${WORLD_MONITOR_PRICE_CELL}</td>`),
+        compareHub.includes(`<td>Penoptes</td><td>${WORLD_MONITOR_PRICE_CELL}</td>`),
         'hub master matrix first row must carry Product and Price cells',
       );
 
@@ -5828,7 +5828,7 @@ describe('crawlable corpus generator', () => {
       assert.deepEqual(
         liveuamapDefinition.itemList,
         [
-          { name: 'World Monitor', position: 1 },
+          { name: 'Penoptes', position: 1 },
           { name: 'Liveuamap', position: 2 },
           { name: 'Deep State Map', position: 3 },
           { name: 'ACLED', position: 4 },
@@ -5853,7 +5853,7 @@ describe('crawlable corpus generator', () => {
       ];
       const mcpColumn = COMPARISON_MATRIX_COLUMNS.indexOf('MCP server');
       const verifiedMcpProducts = [
-        'World Monitor',
+        'Penoptes',
         'GDELT',
         'war-dashboard-data',
         'world-intel-mcp',
@@ -5875,7 +5875,7 @@ describe('crawlable corpus generator', () => {
         }
       }
 
-      const worldMonitorRows = comparisonRows.filter((row) => row[0].startsWith('World Monitor'));
+      const worldMonitorRows = comparisonRows.filter((row) => row[0].startsWith('Penoptes'));
       for (const row of worldMonitorRows) {
         assert.equal(
           row[2],
@@ -5964,8 +5964,8 @@ describe('crawlable corpus generator', () => {
       assert.doesNotMatch(convergence, /id="app"/);
       const convergencePage = jsonLdObjects(convergence).find((entry) => entry['@type'] === 'WebPage');
       const convergenceDataset = collectDatasets(convergencePage)[0];
-      assert.equal(convergenceDataset['@id'], 'https://www.worldmonitor.app/tools/signal-convergence/#signal-convergence-dataset');
-      assert.equal(convergenceDataset.url, 'https://www.worldmonitor.app/tools/signal-convergence/');
+      assert.equal(convergenceDataset['@id'], 'https://app.penoptes.space/tools/signal-convergence/#signal-convergence-dataset');
+      assert.equal(convergenceDataset.url, 'https://app.penoptes.space/tools/signal-convergence/');
       const convergenceCapturedAt = corpus.livePulse.signalConvergence.capturedAt;
       assert.equal(convergenceDataset.identifier, 'signal-convergence-reference');
       assert.equal(convergenceDataset.datePublished, convergenceCapturedAt);
@@ -6035,7 +6035,7 @@ describe('crawlable corpus generator', () => {
 
       const changelogIndex = read(outDir, 'reference/changelog/index.html');
       const changelogPage2 = read(outDir, 'reference/changelog/page/2/index.html');
-      assert.match(changelogIndex, /<link rel="next" href="https:\/\/www\.worldmonitor\.app\/reference\/changelog\/page\/2\/">/);
+      assert.match(changelogIndex, /<link rel="next" href="https:\/\/app\.penoptes\.space\/reference\/changelog\/page\/2\/">/);
       const changelogWindow = new Window();
       try {
         changelogWindow.document.write(changelogIndex);
@@ -6049,7 +6049,7 @@ describe('crawlable corpus generator', () => {
         changelogIndex,
         /name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/,
       );
-      assert.match(changelogPage2, /<link rel="prev" href="https:\/\/www\.worldmonitor\.app\/reference\/changelog\/">/);
+      assert.match(changelogPage2, /<link rel="prev" href="https:\/\/app\.penoptes\.space\/reference\/changelog\/">/);
       assert.match(changelogPage2, /name="robots" content="noindex, follow"/);
     }
   });
@@ -6256,8 +6256,8 @@ describe('crawlable corpus generator', () => {
         window.close();
       }
     }
-    assert.equal(titles.get('/sources/energy/'), 'Energy & Commodities Data Sources | World Monitor');
-    assert.equal(titles.get('/sources/china/'), 'China Coverage: Data Sources and Providers | World Monitor');
+    assert.equal(titles.get('/sources/energy/'), 'Energy & Commodities Data Sources | Penoptes');
+    assert.equal(titles.get('/sources/china/'), 'China Coverage: Data Sources and Providers | Penoptes');
 
     const sourcesHtml = read(outDir, 'sources/index.html');
     const sourcesWindow = new Window();
@@ -6266,13 +6266,13 @@ describe('crawlable corpus generator', () => {
       const sourcesTitle = sourcesWindow.document.querySelector('title')?.textContent ?? '';
       assert.equal(sourcesWindow.document.querySelector('meta[property="og:title"]')?.getAttribute('content'), sourcesTitle);
       assert.equal(sourcesWindow.document.querySelector('meta[name="twitter:title"]')?.getAttribute('content'), sourcesTitle);
-      assert.equal(sourcesTitle, 'Global Data Sources: OSINT, Markets, Energy | World Monitor');
+      assert.equal(sourcesTitle, 'Global Data Sources: OSINT, Markets, Energy | Penoptes');
     } finally {
       sourcesWindow.close();
     }
     assert.equal(
       jsonLdObjects(sourcesHtml).find((node) => node['@type'] === 'CollectionPage')?.name,
-      'World Monitor data source catalog',
+      'Penoptes data source catalog',
     );
 
     const toolsWindow = new Window();
@@ -6281,7 +6281,7 @@ describe('crawlable corpus generator', () => {
       const toolsTitle = toolsWindow.document.querySelector('title')?.textContent ?? '';
       assert.equal(toolsWindow.document.querySelector('meta[property="og:title"]')?.getAttribute('content'), toolsTitle);
       assert.equal(toolsWindow.document.querySelector('meta[name="twitter:title"]')?.getAttribute('content'), toolsTitle);
-      assert.equal(toolsTitle, 'Live Tools: Outages, Fear & Greed, Oil, Debt | World Monitor');
+      assert.equal(toolsTitle, 'Live Tools: Outages, Fear & Greed, Oil, Debt | Penoptes');
       for (const href of [
         '/tools/internet-outages/',
         '/tools/fear-and-greed-index/',
@@ -6302,7 +6302,7 @@ describe('crawlable corpus generator', () => {
       const compareTitle = compareWindow.document.querySelector('title')?.textContent ?? '';
       assert.equal(compareWindow.document.querySelector('meta[property="og:title"]')?.getAttribute('content'), compareTitle);
       assert.equal(compareWindow.document.querySelector('meta[name="twitter:title"]')?.getAttribute('content'), compareTitle);
-      assert.equal(compareTitle, 'Chokepoint Monitoring Tools (2026) | World Monitor');
+      assert.equal(compareTitle, 'Chokepoint Monitoring Tools (2026) | Penoptes');
       const compareDescription = compareWindow.document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
       assert.ok(compareDescription.startsWith('Compare chokepoint monitoring tools for Hormuz, Suez, and Malacca'), compareDescription);
     } finally {
@@ -6465,7 +6465,7 @@ describe('live-pulse snapshot injection (#7533)', () => {
       const manifest = await buildCorpus({
         rootDir: repoRoot,
         outDir,
-        baseUrl: 'https://www.worldmonitor.app',
+        baseUrl: 'https://app.penoptes.space',
         livePulseSnapshotPath: FIXTURE_RELATIVE_PATH,
       });
       assert.equal(manifest.sources.livePulseSnapshot, FIXTURE_RELATIVE_PATH);
@@ -6506,7 +6506,7 @@ describe('live-pulse snapshot injection (#7533)', () => {
       delete snapshot.activeWars;
       const pulsePath = join(pulseDir, 'crawlable-live-pulse-fixture.json');
       writeFileSync(pulsePath, JSON.stringify(snapshot));
-      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://www.worldmonitor.app', livePulseSnapshotPath: pulsePath });
+      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space', livePulseSnapshotPath: pulsePath });
       assert.equal(assertFreeOsintAnswer(outDir, snapshot), 'partial');
       const page = read(outDir, 'tools/free-osint-tool/index.html');
       assert.match(page, /<li data-osint-figure><a href="\/chokepoints\/">/, 'the chokepoint figure stays');
@@ -6539,7 +6539,7 @@ describe('live-pulse snapshot injection (#7533)', () => {
       const build = async (reading) => {
         const snapshot = { ...fixture, militaryAir: reading };
         writeFileSync(pulsePath, JSON.stringify(snapshot));
-        await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://www.worldmonitor.app', livePulseSnapshotPath: pulsePath });
+        await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space', livePulseSnapshotPath: pulsePath });
         assertPulseFixtureShape(snapshot, JSON.parse(read(repoRoot, resolveLatestLivePulseSnapshotPath(repoRoot))));
         return snapshot;
       };
@@ -6547,7 +6547,7 @@ describe('live-pulse snapshot injection (#7533)', () => {
       const page = read(outDir, 'tools/live-military-flights/index.html');
       assert.equal(page.match(/<title>([^<]*)<\/title>/)[1], 'Live Military Flights: 52 Tracked on January 15, 2026');
       const lede = decodeHtmlAttribute(page.match(/data-military-flights-answer>([^<]*)</)[1]);
-      assert.ok(lede.includes('At 08:23 UTC on January 15, 2026, World Monitor tracked 52 military aircraft worldwide in adsb.lol and Wingbits flight-tracking data, leaving out any reported on the ground.'), lede);
+      assert.ok(lede.includes('At 08:23 UTC on January 15, 2026, Penoptes tracked 52 military aircraft worldwide in adsb.lol and Wingbits flight-tracking data, leaving out any reported on the ground.'), lede);
       assert.ok(page.includes(`<time datetime="${captured}">08:23 UTC on January 15, 2026</time>`));
       assert.match(page, /<td>Special operations<\/td><td><data value="6">6<\/data><\/td>/);
       assert.doesNotMatch(page, /carried forward/);
@@ -6583,7 +6583,7 @@ describe('live-pulse snapshot injection (#7533)', () => {
       assert.equal(normalizeActiveWars(stale.activeWars, stale.capturedAt), null, 'the fixture month is stale');
       const pulsePath = join(pulseDir, 'crawlable-live-pulse-fixture.json');
       writeFileSync(pulsePath, JSON.stringify(stale));
-      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://www.worldmonitor.app', livePulseSnapshotPath: pulsePath });
+      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space', livePulseSnapshotPath: pulsePath });
       assert.equal(assertHowManyWarsAnswer(outDir, stale), 'withheld');
     } finally {
       rmSync(outDir, { recursive: true, force: true });
@@ -6800,13 +6800,13 @@ describe('live-pulse snapshot injection (#7533)', () => {
         const manifest = await buildCorpus({
           rootDir: repoRoot,
           outDir,
-          baseUrl: 'https://www.worldmonitor.app',
+          baseUrl: 'https://app.penoptes.space',
           livePulseSnapshotPath: join(pulseDir, `crawlable-live-pulse-${pulseDate}.json`),
         });
         assert.equal(data.lastmod.sources, pulseDate, 'a newer pulse must advance the sources catalog clock');
         const pageFor = (route) => `${route.slice(1)}index.html`;
         for (const route of [manifest.sections.comparisons.index, ...manifest.sections.comparisons.routes]) {
-          const document = htmlDocument(read(outDir, pageFor(route)), `https://www.worldmonitor.app${route}`);
+          const document = htmlDocument(read(outDir, pageFor(route)), `https://app.penoptes.space${route}`);
           const reference = document.querySelector('[data-measurement-snapshot]');
           assert.ok(reference, `${route} needs a snapshot reference`);
           assert.equal(reference.querySelector('time').getAttribute('datetime'), pulseDate);
@@ -7182,7 +7182,7 @@ describe('country recent developments', () => {
       { id: 'E1', kind: 'cii', label: 'Country Instability Index', value: '72.5 of 100 (High)', asOf: '2026-09-02T11:00:00.000Z',
         factText: 'Sudan has a Country Instability Index score of 72.5 of 100, in the High band, as of Sep 2, 2026.' },
       { id: 'E2', kind: 'chokepoint', label: 'Bab el-Mandeb', value: 'Bab el-Mandeb', asOf: '2026-09-02T11:00:00.000Z',
-        factText: 'Sudan is linked to the Bab el-Mandeb chokepoint.', url: 'https://www.worldmonitor.app/chokepoints/bab-el-mandeb/' },
+        factText: 'Sudan is linked to the Bab el-Mandeb chokepoint.', url: 'https://app.penoptes.space/chokepoints/bab-el-mandeb/' },
       { id: 'E3', kind: 'market', label: 'Polymarket', value: '40%', asOf: '2026-09-02T11:00:00.000Z',
         factText: "A Polymarket market related to Sudan, 'Sudan ceasefire by December 31?', priced Yes at 40% on Sep 2, 2026.", url: 'https://polymarket.com/event/sudan-ceasefire' },
     ];
@@ -7207,10 +7207,10 @@ describe('country recent developments', () => {
       assert.ok(html.includes('<h3>What this means for Sudan</h3>'));
       assert.ok(html.includes(`<p>${RISK} [E1]</p>`));
       assert.ok(html.includes('data-brief-evidence'));
-      assert.ok(html.includes('<a href="https://www.worldmonitor.app/chokepoints/bab-el-mandeb/">E2 · Bab el-Mandeb: Bab el-Mandeb</a>'));
+      assert.ok(html.includes('<a href="https://app.penoptes.space/chokepoints/bab-el-mandeb/">E2 · Bab el-Mandeb: Bab el-Mandeb</a>'));
       assert.ok(html.includes('<time datetime="2026-09-02T11:00:00.000Z">September 2, 2026</time>'));
       assert.ok(!html.includes('E3 · Polymarket'), 'only cited data points are listed');
-      assert.ok(html.includes('Automated summary of 1 cited report and 2 World Monitor data points'));
+      assert.ok(html.includes('Automated summary of 1 cited report and 2 Penoptes data points'));
       assert.doesNotMatch(html, /test-model|do not establish|withheld/);
       assertCountryDevelopmentsRendered({ pagePath: '/countries/sudan/', html, developments, countryCode: 'SD', countryName: 'Sudan' });
       assertCountryBriefPresentation({ pagePath: '/countries/sudan/', html, sources: developments.brief.sources, evidence: EVIDENCE });
@@ -8024,7 +8024,7 @@ describe('country recent developments', () => {
   it('passes frozen developments through to the dataset download', () => {
     const base = {
       capturedAt: STORY_CAPTURED_AT,
-      methodologyFormula: 'World Monitor CRI v3',
+      methodologyFormula: 'Penoptes CRI v3',
       rankedCount: 100,
       snapshotPath: 'docs/snapshots/resilience-ranking-2026-08-29.json',
     };
@@ -8054,7 +8054,7 @@ describe('country recent developments', () => {
     livePulse.countries.NO = { ...(livePulse.countries.NO || {}), developments: DEVELOPMENTS };
     const pageArgs = {
       country,
-      baseUrl: 'https://www.worldmonitor.app',
+      baseUrl: 'https://app.penoptes.space',
       capturedAt: data.resilience.capturedAt,
       lastmod: data.lastmod.countries,
       methodologyFormula: data.resilience.methodologyFormula || 'unknown',
@@ -8155,13 +8155,13 @@ describe('GEO residue #7616 (U5 sources DataCatalog)', () => {
           '@type': 'Dataset',
           name: 'Ukraine war tracker',
           description: 'Monthly country-level conflict summaries for the Ukraine war corpus entry, with bounded coverage and provenance.',
-          url: 'https://www.worldmonitor.app/crises/ukraine-war/',
-          creator: { '@id': 'https://www.worldmonitor.app/#organization', '@type': 'Organization', name: 'World Monitor' },
-          license: 'https://www.worldmonitor.app/docs/terms',
-          distribution: [{ '@type': 'DataDownload', contentUrl: 'https://www.worldmonitor.app/crises/ukraine-war/tracker.json' }],
+          url: 'https://app.penoptes.space/crises/ukraine-war/',
+          creator: { '@id': 'https://app.penoptes.space/#organization', '@type': 'Organization', name: 'Penoptes' },
+          license: 'https://app.penoptes.space/docs/terms',
+          distribution: [{ '@type': 'DataDownload', contentUrl: 'https://app.penoptes.space/crises/ukraine-war/tracker.json' }],
         },
       ],
-      baseUrl: 'https://www.worldmonitor.app',
+      baseUrl: 'https://app.penoptes.space',
       lastmod: '2026-09-03',
       helpers,
     });
@@ -8186,8 +8186,8 @@ describe('GEO residue #7616 (U5 sources DataCatalog)', () => {
       /Catalog last updated 2026-09-03 · 747 active providers across 760 source hosts/,
       'visible catalog line must show the date with live counts',
     );
-    assert.match(body, /<h2[^>]*>Where does World Monitor get its data\?<\/h2>/);
-    const answer = body.match(/<h2[^>]*>Where does World Monitor get its data\?<\/h2>\s*<p>([\s\S]*?)<\/p>/);
+    assert.match(body, /<h2[^>]*>Where does Penoptes get its data\?<\/h2>/);
+    const answer = body.match(/<h2[^>]*>Where does Penoptes get its data\?<\/h2>\s*<p>([\s\S]*?)<\/p>/);
     assert.ok(answer, 'the data-source question needs an extractable answer paragraph');
     const words = answer[1].replace(/<[^>]+>/g, '').trim().split(/\s+/).length;
     assert.ok(words >= 40 && words <= 60, `answer must be 40-60 words, got ${words}`);
@@ -8232,7 +8232,7 @@ describe('GEO residue #7869 (sources ItemList)', () => {
       sourceStats: { providerCount: sourceCatalog.length, activeHosts: sourceCatalog.length, structuredHosts: 1, feedHosts: 1 },
       sourceCatalog,
       catalogDatasets: [],
-      baseUrl: 'https://www.worldmonitor.app',
+      baseUrl: 'https://app.penoptes.space',
       lastmod: '2026-09-03',
       helpers: {
         absoluteUrl: (base, path) => `${String(base).replace(/\/+$/, '')}${path}`,
@@ -8394,7 +8394,7 @@ describe('GEO residue #7869 (sources ItemList)', () => {
       assert.equal(element.name, CATALOG[index].displayName);
       assert.match(
         element.url,
-        /^https:\/\/www\.worldmonitor\.app\/sources\/#provider-/,
+        /^https:\/\/app\.penoptes\.space\/sources\/#provider-/,
         'each element must resolve to its own card on the page it enumerates',
       );
     });
@@ -8614,7 +8614,7 @@ describe('chokepoint disruption-score methodology', () => {
   const FINANCE_DATA = 'docs/finance-data.mdx';
   const ZH_FINANCE_DATA = 'docs/zh/finance-data.mdx';
   const RELAY = 'scripts/ais-relay.cjs';
-  const SCORE_HEADING = 'How WorldMonitor scores chokepoint status';
+  const SCORE_HEADING = 'How Penoptes scores chokepoint status';
   const englishList = (items) => `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
   const englishContextOnly = englishList(CHOKEPOINT_SCORE_CONTEXT_ONLY);
   const EN_METHODOLOGY_EXCLUSION = `Those four terms are the whole formula. ${englishContextOnly} are published as context and never enter the score.`;
@@ -8917,7 +8917,7 @@ it('retains API country-name aliases through the final country page renderer', a
     ];
     const evidence = [{
       id: 'E1', kind: 'advisory', label: 'Travel advisory', value: 'Exercise Increased Caution', asOf: capturedAt,
-      factText: `The most severe government travel advisory World Monitor tracks for ${name} is Exercise Increased Caution.`,
+      factText: `The most severe government travel advisory Penoptes tracks for ${name} is Exercise Increased Caution.`,
     }];
     const rendered = renderEvidenceGroundedCountryBrief(JSON.stringify({
       situation: [{ text: `${name} announces new trade rules.`, sources: [1] }],
@@ -8930,7 +8930,7 @@ it('retains API country-name aliases through the final country page renderer', a
     const livePulse = structuredClone(data.livePulse);
     livePulse.countries[code].developments = { headlines: sources, brief: { text, sources, evidence: rendered.evidence, generatedAt: capturedAt }, timeline: [] };
     const html = renderCountryPage({
-      country, baseUrl: 'https://www.worldmonitor.app', capturedAt: data.resilience.capturedAt,
+      country, baseUrl: 'https://app.penoptes.space', capturedAt: data.resilience.capturedAt,
       lastmod: data.lastmod.countries, methodologyFormula: data.resilience.methodologyFormula,
       rankedCount: data.countries.filter((entry) => entry.rank != null).length,
       snapshotNote: data.resilience.snapshotNote, snapshotPath: data.sources.resilienceSnapshot,
@@ -9156,7 +9156,7 @@ describe('crisis tracker editorial (#8605)', () => {
     const year = reviewed.slice(0, 4);
     assert.equal(
       crisisPageTitle('What is happening in Sudan?', reviewed),
-      `What is happening in Sudan? ${year} tracker | World Monitor`,
+      `What is happening in Sudan? ${year} tracker | Penoptes`,
     );
     assert.equal(
       crisisPageTitle('What is happening in the Strait of Hormuz?', reviewed),
@@ -9254,7 +9254,7 @@ describe('crisis tracker editorial (#8605)', () => {
     const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
     const outDir = mkdtempSync(join(tmpdir(), 'wm-crisis-titles-'));
     try {
-      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://www.worldmonitor.app', livePulseSnapshotPath: fixturePath });
+      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space', livePulseSnapshotPath: fixturePath });
       assert.equal(assertCrisisPageTitles(outDir, fixture), 1, 'the fixture draws exactly its one crisisMaps reading');
     } finally {
       rmSync(outDir, { recursive: true, force: true });

@@ -1,32 +1,32 @@
 {
   "$schema": "https://mintlify.com/schema.json",
   "theme": "mint",
-  "name": "World Monitor",
+  "name": "Penoptes",
   "description": "AI-powered real-time global intelligence dashboard",
   "logo": {
     "dark": "/logo.png",
     "light": "/logo.png",
-    "href": "https://www.worldmonitor.app"
+    "href": "https://app.penoptes.space"
   },
   "favicon": "/favicon.png",
   "seo": {
     "metatags": {
-      "canonical": "https://www.worldmonitor.app/docs",
-      "og:image": "https://www.worldmonitor.app/favico/og-image.png",
-      "og:site_name": "World Monitor Documentation",
+      "canonical": "https://app.penoptes.space/docs",
+      "og:image": "https://app.penoptes.space/favico/og-image.png",
+      "og:site_name": "Penoptes Documentation",
       "og:type": "website",
       "og:locale": "en_US",
       "twitter:card": "summary_large_image",
       "twitter:site": "@worldmonitorai",
-      "twitter:image": "https://www.worldmonitor.app/favico/og-image.png"
+      "twitter:image": "https://app.penoptes.space/favico/og-image.png"
     },
     "organization": {
-      "id": "https://www.worldmonitor.app/#organization",
-      "name": "World Monitor",
-      "url": "https://www.worldmonitor.app/",
-      "logo": "https://www.worldmonitor.app/favico/apple-touch-icon.png",
+      "id": "https://app.penoptes.space/#organization",
+      "name": "Penoptes",
+      "url": "https://app.penoptes.space/",
+      "logo": "https://app.penoptes.space/favico/apple-touch-icon.png",
       "sameAs": [
-        "https://github.com/koala73/worldmonitor",
+        "https://github.com/Eneja/penoptes",
         "https://www.npmjs.com/package/worldmonitor",
         "https://x.com/worldmonitorai",
         "https://x.com/eliehabib",
@@ -44,25 +44,25 @@
     "links": [
       {
         "label": "Blog",
-        "href": "https://www.worldmonitor.app/blog/"
+        "href": "https://app.penoptes.space/blog/"
       },
       {
         "label": "Dashboard",
-        "href": "https://www.worldmonitor.app"
+        "href": "https://app.penoptes.space"
       },
       {
         "label": "Pro",
-        "href": "https://www.worldmonitor.app/pro"
+        "href": "https://app.penoptes.space/pro"
       },
       {
         "label": "GitHub",
-        "href": "https://github.com/koala73/worldmonitor"
+        "href": "https://github.com/Eneja/penoptes"
       }
     ],
     "primary": {
       "type": "button",
       "label": "View Pro plans",
-      "href": "https://www.worldmonitor.app/pro#pricing"
+      "href": "https://app.penoptes.space/pro#pricing"
     }
   },
   "navigation": {
@@ -669,48 +669,48 @@
           "links": [
             {
               "label": "博客",
-              "href": "https://www.worldmonitor.app/blog/"
+              "href": "https://app.penoptes.space/blog/"
             },
             {
               "label": "仪表盘",
-              "href": "https://www.worldmonitor.app"
+              "href": "https://app.penoptes.space"
             },
             {
               "label": "Pro",
-              "href": "https://www.worldmonitor.app/pro"
+              "href": "https://app.penoptes.space/pro"
             },
             {
               "label": "GitHub",
-              "href": "https://github.com/koala73/worldmonitor"
+              "href": "https://github.com/Eneja/penoptes"
             }
           ],
           "primary": {
             "type": "button",
             "label": "查看 Pro 方案",
-            "href": "https://www.worldmonitor.app/pro#pricing"
+            "href": "https://app.penoptes.space/pro#pricing"
           }
         },
         "footer": {
           "socials": {
-            "github": "https://github.com/koala73/worldmonitor",
+            "github": "https://github.com/Eneja/penoptes",
             "x": "https://x.com/worldmonitorai",
             "youtube": "https://www.youtube.com/@WorldMonitorai"
           },
           "links": [
             {
-              "header": "World Monitor",
+              "header": "Penoptes",
               "items": [
                 {
                   "label": "仪表盘",
-                  "href": "https://www.worldmonitor.app"
+                  "href": "https://app.penoptes.space"
                 },
                 {
                   "label": "Pro",
-                  "href": "https://www.worldmonitor.app/pro"
+                  "href": "https://app.penoptes.space/pro"
                 },
                 {
                   "label": "博客",
-                  "href": "https://www.worldmonitor.app/blog/"
+                  "href": "https://app.penoptes.space/blog/"
                 }
               ]
             },
@@ -719,7 +719,7 @@
               "items": [
                 {
                   "label": "GitHub",
-                  "href": "https://github.com/koala73/worldmonitor"
+                  "href": "https://github.com/Eneja/penoptes"
                 },
                 {
                   "label": "X",
@@ -731,7 +731,7 @@
                 },
                 {
                   "label": "状态",
-                  "href": "https://status.worldmonitor.app/"
+                  "href": "https://status.penoptes.space/"
                 }
               ]
             }
@@ -1332,25 +1332,25 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/koala73/worldmonitor",
+      "github": "https://github.com/Eneja/penoptes",
       "x": "https://x.com/worldmonitorai",
       "youtube": "https://www.youtube.com/@WorldMonitorai"
     },
     "links": [
       {
-        "header": "World Monitor",
+        "header": "Penoptes",
         "items": [
           {
             "label": "Dashboard",
-            "href": "https://www.worldmonitor.app"
+            "href": "https://app.penoptes.space"
           },
           {
             "label": "Pro",
-            "href": "https://www.worldmonitor.app/pro"
+            "href": "https://app.penoptes.space/pro"
           },
           {
             "label": "Blog",
-            "href": "https://www.worldmonitor.app/blog/"
+            "href": "https://app.penoptes.space/blog/"
           }
         ]
       },
@@ -1359,7 +1359,7 @@
         "items": [
           {
             "label": "GitHub",
-            "href": "https://github.com/koala73/worldmonitor"
+            "href": "https://github.com/Eneja/penoptes"
           },
           {
             "label": "X",
@@ -1371,7 +1371,7 @@
           },
           {
             "label": "Status",
-            "href": "https://status.worldmonitor.app/"
+            "href": "https://status.penoptes.space/"
           }
         ]
       }

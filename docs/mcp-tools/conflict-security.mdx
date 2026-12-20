@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: Conflict & security"
 sidebarTitle: "Conflict & security"
-description: "World Monitor MCP tools for conflict, crime, cyber threats, sanctions, seismicity, and defense industry: parameters, freshness, endpoints, and examples."
+description: "Penoptes MCP tools for conflict, crime, cyber threats, sanctions, seismicity, and defense industry: parameters, freshness, endpoints, and examples."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -40,7 +40,7 @@ Active armed conflict events (UCDP, Iran), unrest events with geo-coordinates, a
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -73,7 +73,7 @@ Return the seeded cyber-threat snapshot: indicators of compromise (IPs, domains,
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -117,7 +117,7 @@ An OFAC designation takes its country from its address. `pressure.flagRegistries
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -153,7 +153,7 @@ Nuclear test-site seismic monitor: earthquakes near known test sites scored for 
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -187,7 +187,7 @@ dependency?” TIV is a transfer-volume indicator, not a financial value.
 - **Licensing:** the response contains derived SIPRI aggregates only and identifies SIPRI as the source. It does not reproduce the full database.
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -199,7 +199,7 @@ curl -s https://worldmonitor.app/mcp \
 
 ### `get_point_satellite_passes`
 
-Returns the imaging-satellite passes whose footprint covers a point over the last 7 days and the next 72 hours, with one tier per pass, and the Sentinel-2, Sentinel-1 and Landsat acquisitions the open archives hold for the point, each with a public image URL. The tiers are the ones the WorldMonitor point lookup assigns. Military and intelligence passes read `capability-overhead` and never count as an image.
+Returns the imaging-satellite passes whose footprint covers a point over the last 7 days and the next 72 hours, with one tier per pass, and the Sentinel-2, Sentinel-1 and Landsat acquisitions the open archives hold for the point, each with a public image URL. The tiers are the ones the Penoptes point lookup assigns. Military and intelligence passes read `capability-overhead` and never count as an image.
 
 **Parameters:**
 
@@ -219,7 +219,7 @@ Returns the imaging-satellite passes whose footprint covers a point over the las
 - **Not in the OpenAPI JSON:** the operation is documented in the OrbitalService spec and the YAML bundle; the scanner JSON bundle leaves it out for size.
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -248,7 +248,7 @@ Returns the watched sites in one country with each site's newest archive scene, 
 - **Not in the OpenAPI JSON:** the operation is documented in the OrbitalService spec and the YAML bundle; the scanner JSON bundle leaves it out for size.
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -276,7 +276,7 @@ Returns the watched sites in one country, newest image first. Each site carries 
 - **Freshness:** `stale: true` with an empty `sites` list when the country's site evidence is missing or older than 3 days. `siteCount` counts the country's watched sites before the `site` filter.
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

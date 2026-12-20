@@ -17,7 +17,7 @@ import { WEB_DASHBOARD_VARIANTS } from '../src/config/variant-dashboard-html.ts'
  * (#6563). Same source and same reason as tests/sentry-allow-urls.test.mts.
  */
 const SERVED_VARIANT_HOSTS = WEB_DASHBOARD_VARIANTS
-  .map((variant) => `${variant}.worldmonitor.app`)
+  .map((variant) => `${variant}.penoptes.space`)
   .sort();
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,19 +59,19 @@ describe('IndexNow submission', () => {
     assert.equal(importFetchCalls.length, 0, 'importing the module must not submit URLs');
 
     assert.equal(
-      indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'worldmonitor.app'),
+      indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'penoptes.space'),
       undefined,
       'bare apex has no sitemap-main entries and must not register an empty batch',
     );
-    const wwwBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'www.worldmonitor.app');
-    assert.equal(wwwBatch.host, 'www.worldmonitor.app');
-    assert.equal(wwwBatch.keyLocation, `https://www.worldmonitor.app/${wwwBatch.key}.txt`);
+    const wwwBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'app.penoptes.space');
+    assert.equal(wwwBatch.host, 'app.penoptes.space');
+    assert.equal(wwwBatch.keyLocation, `https://app.penoptes.space/${wwwBatch.key}.txt`);
     assert.ok(
-      wwwBatch.urls.includes('https://www.worldmonitor.app/blog/authors/elie-habib/'),
+      wwwBatch.urls.includes('https://app.penoptes.space/blog/authors/elie-habib/'),
       'www batch must submit the canonical Elie Habib author archive',
     );
     assert.ok(
-      wwwBatch.urls.includes('https://www.worldmonitor.app/mcp-server.md'),
+      wwwBatch.urls.includes('https://app.penoptes.space/mcp-server.md'),
       'www batch must still announce the machine-readable MCP server guide',
     );
     assert.equal(
@@ -85,19 +85,19 @@ describe('IndexNow submission', () => {
     const sitemap = readFileSync(new URL('../public/sitemap-main.xml', import.meta.url), 'utf8');
     const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)]
       .map((match) => match[1].trim());
-    const wwwSitemapUrls = sitemapUrls.filter((url) => new URL(url).hostname === 'www.worldmonitor.app');
-    const apexSitemapUrls = sitemapUrls.filter((url) => new URL(url).hostname === 'worldmonitor.app');
-    const wwwBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'www.worldmonitor.app');
+    const wwwSitemapUrls = sitemapUrls.filter((url) => new URL(url).hostname === 'app.penoptes.space');
+    const apexSitemapUrls = sitemapUrls.filter((url) => new URL(url).hostname === 'penoptes.space');
+    const wwwBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'app.penoptes.space');
 
     assert.deepEqual(apexSitemapUrls, [], 'sitemap-main must not carry bare-apex URLs');
     for (const url of wwwSitemapUrls) assert.ok(wwwBatch.urls.includes(url), `${url} must be submitted`);
     for (const url of [
-      'https://www.worldmonitor.app/blog/',
-      'https://www.worldmonitor.app/blog/glossary/',
-      'https://www.worldmonitor.app/blog/glossary/ais/',
-      'https://www.worldmonitor.app/blog/guides/',
-      'https://www.worldmonitor.app/blog/best/intelligence-apis-for-developers/',
-      'https://www.worldmonitor.app/blog/authors/elie-habib/',
+      'https://app.penoptes.space/blog/',
+      'https://app.penoptes.space/blog/glossary/',
+      'https://app.penoptes.space/blog/glossary/ais/',
+      'https://app.penoptes.space/blog/guides/',
+      'https://app.penoptes.space/blog/best/intelligence-apis-for-developers/',
+      'https://app.penoptes.space/blog/authors/elie-habib/',
     ]) {
       assert.ok(wwwBatch.urls.includes(url), `${url} must be submitted`);
     }
@@ -159,7 +159,7 @@ describe('IndexNow submission', () => {
     // fetch has no default deadline, and all hosts are submitted sequentially
     // inside one job — without this, a hung endpoint strands the later hosts.
     const requests = [];
-    const targetBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'tech.worldmonitor.app');
+    const targetBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'tech.penoptes.space');
     const fetchImpl = async (url, init) => {
       requests.push({ url: String(url), init });
       if (String(url) === targetBatch.keyLocation) return new Response(targetBatch.key, { status: 200 });
@@ -184,12 +184,12 @@ describe('IndexNow submission', () => {
       requests.push({ url: String(url), init });
       return new Response(null, {
         status: 301,
-        headers: { location: 'https://www.worldmonitor.app/key.txt' },
+        headers: { location: 'https://app.penoptes.space/key.txt' },
       });
     };
 
     await assert.rejects(
-      indexNow.verifyIndexNowKey(indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'www.worldmonitor.app'), {
+      indexNow.verifyIndexNowKey(indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'app.penoptes.space'), {
         fetchImpl,
       }),
       /direct 200/i,
@@ -200,12 +200,12 @@ describe('IndexNow submission', () => {
 
   it('does not notify search engines when host ownership verification fails', async () => {
     const requests = [];
-    const targetBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'www.worldmonitor.app');
+    const targetBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'app.penoptes.space');
     const fetchImpl = async (url, init) => {
       requests.push({ url: String(url), init });
       return new Response(null, {
         status: 301,
-        headers: { location: 'https://www.worldmonitor.app/key.txt' },
+        headers: { location: 'https://app.penoptes.space/key.txt' },
       });
     };
 
@@ -221,7 +221,7 @@ describe('IndexNow submission', () => {
 
   it('does not notify search engines when a direct key response has the wrong body', async () => {
     const requests = [];
-    const targetBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'www.worldmonitor.app');
+    const targetBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'app.penoptes.space');
     const fetchImpl = async (url, init) => {
       requests.push({ url: String(url), init });
       return new Response('wrong-indexnow-key', { status: 200 });
@@ -239,7 +239,7 @@ describe('IndexNow submission', () => {
 
   it('submits the host key and canonical URLs after ownership verification', async () => {
     const requests = [];
-    const variantBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'tech.worldmonitor.app');
+    const variantBatch = indexNow.INDEXNOW_BATCHES.find(({ host }) => host === 'tech.penoptes.space');
     const endpoint = 'https://www.bing.com/IndexNow';
     const fetchImpl = async (url, init) => {
       requests.push({ url: String(url), init });
@@ -257,10 +257,10 @@ describe('IndexNow submission', () => {
     assert.equal(results[0].status, 'fulfilled');
     assert.equal(results[0].value.status, 202);
     assert.deepEqual(JSON.parse(requests[1].init.body), {
-      host: 'tech.worldmonitor.app',
+      host: 'tech.penoptes.space',
       key: variantBatch.key,
       keyLocation: variantBatch.keyLocation,
-      urlList: ['https://tech.worldmonitor.app/', 'https://tech.worldmonitor.app/dashboard'],
+      urlList: ['https://tech.penoptes.space/', 'https://tech.penoptes.space/dashboard'],
     });
   });
 
@@ -293,20 +293,20 @@ describe('IndexNow root-index indirection', () => {
     const urls = getRootSitemapUrls();
     assert.ok(urls.length > 0, 'must resolve a non-empty page URL list');
     assert.ok(urls.every((url) => !url.endsWith('sitemap.xml') && !url.endsWith('sitemap-main.xml')));
-    assert.ok(urls.some((url) => url === 'https://www.worldmonitor.app/dashboard'));
+    assert.ok(urls.some((url) => url === 'https://app.penoptes.space/dashboard'));
   });
 
   it('fails closed when the root index lists no local urlset member', async () => {
     const { readLocalIndexMember } = await import('../scripts/seo-indexnow-submit.mjs');
     assert.throws(
-      () => readLocalIndexMember('<?xml version="1.0"?><sitemapindex><sitemap><loc>https://www.worldmonitor.app/blog/sitemap-index.xml</loc></sitemap></sitemapindex>'),
+      () => readLocalIndexMember('<?xml version="1.0"?><sitemapindex><sitemap><loc>https://app.penoptes.space/blog/sitemap-index.xml</loc></sitemap></sitemapindex>'),
       /no local sitemap-main\.xml member/,
     );
   });
 });
 
 describe('IndexNow published inventory (#8071)', () => {
-  const origin = 'https://www.worldmonitor.app';
+  const origin = 'https://app.penoptes.space';
   const flagged = `${origin}/docs/methodology/resilience-indicators`;
   const xml = (kind, urls) => `<${kind}>${urls.map(url => `<${kind === 'urlset' ? 'url' : 'sitemap'}><loc>${url}</loc></${kind === 'urlset' ? 'url' : 'sitemap'}>`).join('')}</${kind}>`;
   function publishedDocuments() {
@@ -347,7 +347,7 @@ describe('IndexNow published inventory (#8071)', () => {
       flagged, `${origin}/docs/zh/methodology/resilience-indicators`,
     ];
     assert.deepEqual(new Set(posts.flatMap(post => post.urlList)), new Set(expectedPages));
-    const www = posts.find(post => post.host === 'www.worldmonitor.app');
+    const www = posts.find(post => post.host === 'app.penoptes.space');
     for (const url of [flagged, `${origin}/compare/new-comparison/`, `${origin}/accuracy/`, `${origin}/blog/new-published-post/`]) {
       assert.ok(www.urlList.includes(url), `${url} must reach the search engine`);
     }
@@ -398,7 +398,7 @@ describe('IndexNow published inventory (#8071)', () => {
       [new Response(xml('sitemapindex', ['https://example.com/sitemap.xml'])), /invalid sitemap location/],
       [new Response(xml('sitemapindex', [`${origin}/sitemap.xml`])), /no docs pages/],
       [new Response(xml('urlset', ['https://example.com/page'])), /invalid published page URL/],
-      [new Response('<urlset><url><loc>https://www.worldmonitor.app/docs/valid</loc></url><url></url></urlset>'), /one location per sitemap entry/],
+      [new Response('<urlset><url><loc>https://app.penoptes.space/docs/valid</loc></url><url></url></urlset>'), /one location per sitemap entry/],
     ]) {
       const documents = publishedDocuments();
       let posts = 0;
@@ -431,7 +431,7 @@ globalThis.fetch = async (url, init) => {
       assert.equal(status, 0, stderr);
       const batches = JSON.parse(stdout);
       assert.deepEqual(batches.map(batch => batch.host), indexNow.INDEXNOW_BATCHES.map(batch => batch.host));
-      const www = batches.find(batch => batch.host === 'www.worldmonitor.app');
+      const www = batches.find(batch => batch.host === 'app.penoptes.space');
       assert.ok(www.urls.includes(flagged));
       assert.ok(www.urls.includes(`${origin}/compare/new-comparison/`));
       assert.ok(www.urls.includes(`${origin}/llms.txt`), 'the published run must keep announcing the machine-readable files');

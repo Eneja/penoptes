@@ -126,7 +126,7 @@ afterEach(() => {
 
 function premiumCtx(): ServerContext {
   return {
-    request: new Request('https://api.worldmonitor.app/api/trade/v1/get-tariff-trends', {
+    request: new Request('https://api.penoptes.space/api/trade/v1/get-tariff-trends', {
       headers: { 'X-WorldMonitor-Key': ENTERPRISE_KEY },
     }),
   } as ServerContext;
@@ -134,7 +134,7 @@ function premiumCtx(): ServerContext {
 
 function freeCtx(): ServerContext {
   return {
-    request: new Request('https://api.worldmonitor.app/api/trade/v1/get-tariff-trends'),
+    request: new Request('https://api.penoptes.space/api/trade/v1/get-tariff-trends'),
   } as ServerContext;
 }
 

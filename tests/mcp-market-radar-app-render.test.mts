@@ -11,7 +11,7 @@ import { presentDefaultMarketData } from '../api/mcp/registry/cache-tools';
 const bundle = buildSync({
   entryPoints: ['src/plugin-market-main.ts'], bundle: true, write: false, format: 'iife', platform: 'browser',
   alias: { '@': './src' }, loader: { '.css': 'empty' },
-  define: { 'import.meta.url': JSON.stringify('https://www.worldmonitor.app/plugin/assets/market-test.js') },
+  define: { 'import.meta.url': JSON.stringify('https://app.penoptes.space/plugin/assets/market-test.js') },
 }).outputFiles[0]!.text;
 const template = new Window();
 template.document.write(readFileSync('market.html', 'utf8'));
@@ -26,7 +26,7 @@ const fixture = { cached_at: '2026-10-03T18:25:00Z', stale: true, data: {
   })) },
 } };
 async function open(payload: unknown = fixture, managed = false) {
-  const window = new Window({ url: 'https://www.worldmonitor.app/' });
+  const window = new Window({ url: 'https://app.penoptes.space/' });
   windows.push(window);
   window.document.write(body);
   const messages: unknown[] = [];
@@ -376,10 +376,10 @@ describe('market resource current-document delivery', () => {
         assert.match(resource.text, /marketRoot/);
         assert.match(resource.text, /cache: 'no-store'/);
         assert.equal(resource.mimeType, 'text/html;profile=mcp-app');
-        assert.deepEqual(resource._meta.ui.csp.resourceDomains, ['https://www.worldmonitor.app']);
+        assert.deepEqual(resource._meta.ui.csp.resourceDomains, ['https://app.penoptes.space']);
         assert.deepEqual(resource._meta.ui.csp.frameDomains, []);
       }
-      assert.deepEqual(requested, ['https://www.worldmonitor.app/plugin/market.html', 'https://www.worldmonitor.app/plugin/market.html']);
+      assert.deepEqual(requested, ['https://app.penoptes.space/plugin/market.html', 'https://app.penoptes.space/plugin/market.html']);
     } finally { globalThis.fetch = previous; }
   });
 });

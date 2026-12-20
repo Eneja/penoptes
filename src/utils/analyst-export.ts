@@ -1,5 +1,5 @@
 /**
- * WM Analyst answers as exported Markdown (#11963). A Markdown viewer renders
+ * Penoptes Analyst answers as exported Markdown (#11963). A Markdown viewer renders
  * links, images and raw HTML that the panel never showed, so an answer is
  * exported from the panel's own render, not from the model's raw Markdown:
  * each allowed element becomes its Markdown form (emphasis an inline

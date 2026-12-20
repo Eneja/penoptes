@@ -513,9 +513,9 @@ describe('widget data-tool contracts', () => {
     ['Chart the historical FRED unemployment series UNRATE', 'get-fred-series'],
     ['Show dashboard weather alerts', 'weatherAlerts'],
     ['Show tomorrow\'s hourly local weather forecast for Dubai Marina', null, /local weather forecast/i],
-    ['Show the WorldMonitor news feed digest', 'list-feed-digest'],
-    ['Build a breaking-news widget for a local power outage in Dubai Marina that is not yet in WorldMonitor news feeds', null, /breaking event.*not.*feeds/i],
-    ['Show the current UAE retail price of Sony WH-1000XM6 headphones, which is not in the WorldMonitor catalog', null, /price.*not.*catalog/i],
+    ['Show the Penoptes news feed digest', 'list-feed-digest'],
+    ['Build a breaking-news widget for a local power outage in Dubai Marina that is not yet in Penoptes news feeds', null, /breaking event.*not.*feeds/i],
+    ['Show the current UAE retail price of Sony WH-1000XM6 headphones, which is not in the Penoptes catalog', null, /price.*not.*catalog/i],
   ];
   for (const [request, capability, gapExample] of routingCases) {
     it(`routing contract: ${request}`, () => {
@@ -564,7 +564,7 @@ describe('widget data-tool contracts', () => {
     for (const prompt of prompts) {
       assert.match(prompt, /### read_page — read a page that search_web returned/);
       assert.match(prompt, /source domain and as-of date/);
-      assert.match(prompt, /Never label web values "Source: WorldMonitor"/);
+      assert.match(prompt, /Never label web values "Source: Penoptes"/);
       assert.match(prompt, /identify the period it covers/);
       assert.match(prompt, /Never infer, extrapolate, estimate or fill from memory/);
       assert.match(prompt, /4 tool calls once you have used search_web/);
@@ -604,7 +604,7 @@ describe('widget data-tool contracts', () => {
   it('returns bootstrap response text and sends params as GET query strings', async () => {
     const body = JSON.stringify({ data: { marketQuotes: [{ symbol: 'SPY', price: 600 }] }, missing: ['cryptoQuotes'] });
     const result = await toolResult(fetchBlock('/api/bootstrap', { keys: 'marketQuotes,cryptoQuotes' }), async (url, init) => {
-      assert.equal(url, 'https://api.worldmonitor.app/api/bootstrap?keys=marketQuotes%2CcryptoQuotes');
+      assert.equal(url, 'https://api.penoptes.space/api/bootstrap?keys=marketQuotes%2CcryptoQuotes');
       assert.equal(init.method ?? 'GET', 'GET');
       assert.equal(init.headers['X-WorldMonitor-Key'], 'wms_contract');
       return { text: async () => body };
@@ -665,7 +665,7 @@ describe('widget data-tool contracts', () => {
 describe('widget-agent relay — data fetch credentials', () => {
   const oneFetch = () => [widgetResponse('tool_use', [widgetTool('1')]), widgetResponse('end_turn')];
 
-  it('authenticates data fetches with an anonymous WorldMonitor session', async () => {
+  it('authenticates data fetches with an anonymous Penoptes session', async () => {
     const result = await runWidgetAgent(oneFetch());
     assert.equal(result.fetchInits[0].headers['X-WorldMonitor-Key'], 'wms_fixture');
     assert.equal(result.fetchInits[0].redirect, 'error');
@@ -877,7 +877,7 @@ describe('widget-agent relay — web pages and source verification', () => {
     assert.equal(toolResultsFor(result.requests[1]).some(r => r.is_error), false);
   });
 
-  it('does not verify a widget built only from WorldMonitor data', async () => {
+  it('does not verify a widget built only from Penoptes data', async () => {
     const result = await runWidgetAgent([widgetResponse('tool_use', [widgetTool('1')]), draft('ok')]);
     assert.equal(result.verifyCalls.length, 0);
     assert.equal(endpoints(result).includes('verify:sources'), false);
@@ -1197,7 +1197,7 @@ describe('widget-agent relay — anonymous data session', () => {
     assert.equal(await context.getWidgetDataSessionToken(), 'wms_1');
     assert.equal(await context.getWidgetDataSessionToken(), 'wms_1');
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, 'https://api.worldmonitor.app/api/wm-session');
+    assert.equal(calls[0].url, 'https://api.penoptes.space/api/wm-session');
     assert.equal(calls[0].init.method, 'POST');
     advance(12 * 3600_000 - 60_000);
     assert.equal(await context.getWidgetDataSessionToken(), 'wms_2');
@@ -1372,7 +1372,7 @@ describe('widget-agent relay — security', () => {
     const corsBlock = relay.slice(widgetCorsIdx, widgetCorsIdx + 600);
     // Must NOT define a hardcoded origins array for this specific route
     assert.ok(
-      !corsBlock.includes("['https://worldmonitor.app'"),
+      !corsBlock.includes("['https://penoptes.space'"),
       'Do NOT hardcode origins for /widget-agent — reuse getCorsOrigin()',
     );
     // Must reference corsOrigin variable (set by getCorsOrigin earlier)
@@ -2030,11 +2030,11 @@ describe('proxy routing — widgetAgentUrl', () => {
     );
   });
 
-  it('widgetAgentUrl targets proxy.worldmonitor.app (not toRuntimeUrl)', () => {
+  it('widgetAgentUrl targets proxy.penoptes.space (not toRuntimeUrl)', () => {
     // The URL may be in a constant above the function; search the whole file
     assert.ok(
-      proxy.includes('proxy.worldmonitor.app'),
-      'Must target proxy.worldmonitor.app directly (sidecar destroys SSE via arrayBuffer)',
+      proxy.includes('proxy.penoptes.space'),
+      'Must target proxy.penoptes.space directly (sidecar destroys SSE via arrayBuffer)',
     );
     // Verify the function itself does not use toRuntimeUrl
     const fnIdx = proxy.indexOf('function widgetAgentUrl');
@@ -2046,14 +2046,14 @@ describe('proxy routing — widgetAgentUrl', () => {
     );
   });
 
-  it('vite.config.ts proxies /widget-agent to proxy.worldmonitor.app', () => {
+  it('vite.config.ts proxies /widget-agent to proxy.penoptes.space', () => {
     assert.ok(
       vite.includes('/widget-agent'),
       'vite.config.ts must have proxy entry for /widget-agent',
     );
     assert.ok(
-      vite.includes('proxy.worldmonitor.app'),
-      'Vite proxy target must be proxy.worldmonitor.app',
+      vite.includes('proxy.penoptes.space'),
+      'Vite proxy target must be proxy.penoptes.space',
     );
   });
 
@@ -2540,15 +2540,15 @@ describe('PRO widget — store and sanitizer', () => {
     );
   });
 
-  it('widget sandbox trusts worldmonitor.app hosts and never a vercel.app name pattern', () => {
+  it('widget sandbox trusts penoptes.space hosts and never a vercel.app name pattern', () => {
     assert.ok(
-      sandbox.includes("url.hostname === 'worldmonitor.app'")
-        && sandbox.includes("url.hostname.endsWith('.worldmonitor.app')"),
-      'sandbox must parse hostname and allow the worldmonitor.app apex/subdomains only',
+      sandbox.includes("url.hostname === 'penoptes.space'")
+        && sandbox.includes("url.hostname.endsWith('.penoptes.space')"),
+      'sandbox must parse hostname and allow the penoptes.space apex/subdomains only',
     );
     assert.ok(
-      !sandbox.includes("endsWith('worldmonitor.app')") && !sandbox.includes('endsWith("worldmonitor.app")'),
-      'sandbox must not use raw suffix checks that allow evilworldmonitor.app',
+      !sandbox.includes("endsWith('penoptes.space')") && !sandbox.includes('endsWith("penoptes.space")'),
+      'sandbox must not use raw suffix checks that allow evilpenoptes.space',
     );
     // `<project>.vercel.app` goes to whichever Vercel account claims the name
     // first, so a team-slug suffix proves nothing. Previews are trusted only
@@ -2625,27 +2625,27 @@ describe('PRO widget — store and sanitizer', () => {
     const invalidMessages = [
       {
         data: { type: 'other', id: 'wm-1', token: 'test-token', html: '<p>bad type</p>' },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://penoptes.space',
       },
       {
         data: { type: 'wm-html', id: 'wrong-id', token: 'test-token', html: '<p>bad id</p>' },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://penoptes.space',
       },
       {
         data: { type: 'wm-html', id: 'wm-1', token: 'wrong-token', html: '<p>bad token</p>' },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://penoptes.space',
       },
     ];
     for (const invalidMessage of invalidMessages) {
-      const rejected = runSandbox('https://worldmonitor.app/dashboard');
+      const rejected = runSandbox('https://penoptes.space/dashboard');
       rejected.message({ ...invalidMessage, source: rejected.parent });
       assert.deepEqual(rejected.writes, []);
     }
 
-    const wrongSource = runSandbox('https://worldmonitor.app/dashboard');
+    const wrongSource = runSandbox('https://penoptes.space/dashboard');
     wrongSource.message({
       data: { type: 'wm-html', id: 'wm-1', token: 'test-token', html: '<p>bad source</p>' },
-      origin: 'https://worldmonitor.app',
+      origin: 'https://penoptes.space',
       source: {},
     });
     assert.deepEqual(wrongSource.writes, []);
@@ -2654,7 +2654,7 @@ describe('PRO widget — store and sanitizer', () => {
     // sandbox (or the production sandbox) must be rejected.
     for (const [referrer, sandboxOrigin] of [
       ['https://worldmonitor-attacker-eliewm.vercel.app/', ownPreview],
-      ['https://worldmonitor-attacker-eliewm.vercel.app/', 'https://worldmonitor.app'],
+      ['https://worldmonitor-attacker-eliewm.vercel.app/', 'https://penoptes.space'],
     ]) {
       const foreign = runSandbox(referrer, sandboxOrigin);
       assert.deepEqual(foreign.readyMessages, [], `${referrer} -> ${sandboxOrigin}`);
@@ -2726,11 +2726,11 @@ describe('PRO widget — store and sanitizer', () => {
       return { parent, readyMessages, writes, message };
     }
 
-    // Production sandbox (window.location.hostname === worldmonitor.app)
+    // Production sandbox (window.location.hostname === penoptes.space)
     // embedded by a page whose referrer claims http://localhost: must be
     // rejected outright, both for the initial readiness ping and for a
     // forged wm-html delivery attempt.
-    const prodAgainstLocalhostReferrer = runSandboxAt('worldmonitor.app', 'http://localhost:5173/dashboard');
+    const prodAgainstLocalhostReferrer = runSandboxAt('penoptes.space', 'http://localhost:5173/dashboard');
     assert.deepEqual(
       prodAgainstLocalhostReferrer.readyMessages,
       [],
@@ -2748,7 +2748,7 @@ describe('PRO widget — store and sanitizer', () => {
     );
 
     // Same check for 127.0.0.1.
-    const prodAgainst127Referrer = runSandboxAt('worldmonitor.app', 'http://127.0.0.1:5173/dashboard');
+    const prodAgainst127Referrer = runSandboxAt('penoptes.space', 'http://127.0.0.1:5173/dashboard');
     assert.deepEqual(prodAgainst127Referrer.readyMessages, []);
 
     // Legitimate local dev: both the sandbox page itself and the embedding
@@ -2773,7 +2773,7 @@ describe('PRO widget — store and sanitizer', () => {
     assert.equal(dev127Sandbox.readyMessages.length, 1, '127.0.0.1 dev sandbox must trust a 127.0.0.1 parent');
 
     // HTTPS variants — same hostname gate, protocol-agnostic for localhost.
-    const prodHttpsLocalhost = runSandboxAt('worldmonitor.app', 'https://localhost:5173/dashboard');
+    const prodHttpsLocalhost = runSandboxAt('penoptes.space', 'https://localhost:5173/dashboard');
     assert.deepEqual(prodHttpsLocalhost.readyMessages, [], 'prod must block https localhost too');
     prodHttpsLocalhost.message({
       data: { type: 'wm-html', id: 'wm-1', token: 'test-token', html: '<p>should not render</p>' },
@@ -2781,7 +2781,7 @@ describe('PRO widget — store and sanitizer', () => {
       source: prodHttpsLocalhost.parent,
     });
     assert.deepEqual(prodHttpsLocalhost.writes, []);
-    const prodHttps127 = runSandboxAt('worldmonitor.app', 'https://127.0.0.1:5173/dashboard');
+    const prodHttps127 = runSandboxAt('penoptes.space', 'https://127.0.0.1:5173/dashboard');
     assert.deepEqual(prodHttps127.readyMessages, []);
     const devHttpsLocalhost = runSandboxAt('localhost', 'https://localhost:5173/dashboard');
     assert.equal(devHttpsLocalhost.readyMessages.length, 1, 'dev localhost must trust https localhost parent');
@@ -2844,7 +2844,7 @@ describe('PRO widget — store and sanitizer', () => {
     let guardedAtWrite = false;
     let vmContext;
     const document = {
-      referrer: 'https://worldmonitor.app/dashboard',
+      referrer: 'https://penoptes.space/dashboard',
       open() {
         // Real document.open() clears Window listeners. The guard must restore
         // its stopper after this reset and before widget HTML begins parsing.
@@ -2904,7 +2904,7 @@ window.dispatchEvent(new Event('click'));
     assert.doesNotThrow(() => {
       message.call(sandboxWindow, {
         data: { type: 'wm-html', id: 'wm-1', token: 'test-token', html: widgetHtml },
-        origin: 'https://worldmonitor.app',
+        origin: 'https://penoptes.space',
         source: parent,
       });
     });

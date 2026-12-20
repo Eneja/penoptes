@@ -192,7 +192,7 @@ export type AgentBusActionParseResult =
   | { ok: false; issues: string[] };
 
 /**
- * Execution trust tier for WM Analyst dashboard actions, aligned with
+ * Execution trust tier for Penoptes Analyst dashboard actions, aligned with
  * WEBMCP_TOOL_CANCELLATION_POLICY (src/services/webmcp.ts):
  *   - 'auto_undo': ephemeral non-modal view-state navigation — executes
  *     automatically with an inline 1-click Undo button to restore the prior state.

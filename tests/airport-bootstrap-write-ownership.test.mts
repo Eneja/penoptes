@@ -68,14 +68,14 @@ for (const mode of ['healthy', 'miss', 'intl-error', 'timeout'] as const) {
     });
 
     const rpc = await listAirportDelays({
-      request: new Request('https://worldmonitor.app/api/aviation/v1/list-airport-delays'),
+      request: new Request('https://penoptes.space/api/aviation/v1/list-airport-delays'),
     } as never, {} as never);
     assert.ok(reads.includes(FAA_KEY) && reads.includes(INTL_KEY));
     const severity = (iata: string) => rpc.alerts.find(a => a.iata === iata)?.severity;
     assert.equal(severity('JFK'), mode === 'healthy' || mode === 'intl-error' ? 'FLIGHT_DELAY_SEVERITY_NORMAL' : 'FLIGHT_DELAY_SEVERITY_UNKNOWN');
     assert.equal(severity('LHR'), mode === 'healthy' ? 'FLIGHT_DELAY_SEVERITY_NORMAL' : 'FLIGHT_DELAY_SEVERITY_UNKNOWN');
 
-    const response = await bootstrap(new Request('https://api.worldmonitor.app/api/bootstrap?keys=flightDelays&public=1'));
+    const response = await bootstrap(new Request('https://api.penoptes.space/api/bootstrap?keys=flightDelays&public=1'));
     assert.equal(response.status, 200);
     const hydrated = (await response.json()).data.flightDelays;
     assert.ok(JSON.stringify(hydrated) === originalPayload, 'public bootstrap must still return the producer snapshot');

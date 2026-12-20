@@ -18,16 +18,16 @@ async function importFreshCreateCheckout(options: { missingGatewaySecret?: boole
 }
 
 function makeCheckoutRequest(): Request {
-  return new Request('https://worldmonitor.app/api/create-checkout', {
+  return new Request('https://penoptes.space/api/create-checkout', {
     method: 'POST',
     headers: {
-      Origin: 'https://worldmonitor.app',
+      Origin: 'https://penoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       productId: 'pdt_pro_monthly',
-      returnUrl: 'https://worldmonitor.app/?wm_checkout=return',
+      returnUrl: 'https://penoptes.space/?wm_checkout=return',
     }),
   });
 }

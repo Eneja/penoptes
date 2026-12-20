@@ -757,7 +757,7 @@
         "configured": "桌面端设置已配置",
         "needsKeys": "配置API密钥以解锁功能",
         "some": "部分功能需要API密钥",
-        "pro": "World Monitor Pro 已激活"
+        "pro": "Penoptes Pro 已激活"
       },
       "summary": {
         "desktop": "桌面模式",
@@ -787,9 +787,9 @@
         "OLLAMA_API_URL": "例如 http://127.0.0.1:11434 (Ollama) 或 http://127.0.0.1:1234/v1 (LM Studio) — OpenAI 兼容端点。",
         "OLLAMA_MODEL": "例如 llama3.1:8b — 用于摘要的模型标签。"
       },
-      "proCloud": "没有本地 API 密钥的功能使用 World Monitor 云数据。",
-      "skipSetupPro": "跳过设置：使用 World Monitor Pro 登录以使用云数据，而不是您自己的 API 密钥。",
-      "getPro": "获取 World Monitor Pro"
+      "proCloud": "没有本地 API 密钥的功能使用 Penoptes 云数据。",
+      "skipSetupPro": "跳过设置：使用 Penoptes Pro 登录以使用云数据，而不是您自己的 API 密钥。",
+      "getPro": "获取 Penoptes Pro"
     },
     "settingsWindow": {
       "validating": "正在验证API密钥...",
@@ -809,7 +809,7 @@
         "apiKey": {
           "title": "桌面密钥",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "适用于无登录功能的构建版本。Pro 用户：在网页版Settings → API Keys中创建；API 计划密钥也可使用。仅供个人使用；共享或公开部署需要 API 计划。帮助：worldmonitor.app/docs/api-keys"
+          "description": "适用于无登录功能的构建版本。Pro 用户：在网页版Settings → API Keys中创建；API 计划密钥也可使用。仅供个人使用；共享或公开部署需要 API 计划。帮助：penoptes.space/docs/api-keys"
         },
         "dividerOr": "或",
         "register": {
@@ -827,7 +827,7 @@
         "status": "状态",
         "duration": "耗时"
       },
-      "shellTitle": "World Monitor 设置",
+      "shellTitle": "Penoptes 设置",
       "shellSearchPlaceholder": "搜索设置...",
       "shellCancel": "取消",
       "shellSaveClose": "保存并关闭",
@@ -1095,7 +1095,7 @@
       "storageUnavailable": "回放功能不可用，因为浏览器正在阻止网站存储。请允许此网站的网站数据以开始保存快照。"
     },
     "pizzint": {
-      "indexSource": "指数：World Monitor",
+      "indexSource": "指数：Penoptes",
       "venueSource": "场所数据：",
       "statusNormal": "正常",
       "statusNoData": "无数据",
@@ -1940,7 +1940,7 @@
       "staleReport": "报告已过期",
       "reported": "数量",
       "period": "期间",
-      "movementNote": "每行保留其来源、报告日期和衡量指标。存量人口、抵达人数和边境执法事件是不同指标。来源可能重叠，请勿将其计数相加。WorldMonitor 根据链接的来源生成此视图，并不意味着获得任何数据提供方的认可。",
+      "movementNote": "每行保留其来源、报告日期和衡量指标。存量人口、抵达人数和边境执法事件是不同指标。来源可能重叠，请勿将其计数相加。Penoptes 根据链接的来源生成此视图，并不意味着获得任何数据提供方的认可。",
       "recent": "最近",
       "last30Days": "过去30天",
       "newThisWeek": "本周新增",
@@ -2341,7 +2341,7 @@
       "tripDays": "行程天数"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>WM 分析师</strong> 具有地缘政治、市场、军事和经济领域实时上下文的AI分析师。由Claude驱动，注入WorldMonitor活跃数据源的实时数据。"
+      "infoTooltip": "<strong>WM 分析师</strong> 具有地缘政治、市场、军事和经济领域实时上下文的AI分析师。由Claude驱动，注入Penoptes活跃数据源的实时数据。"
     },
     "cotPositioning": {
       "infoTooltip": "<strong>期货定位</strong>商业交易者、大型投机者和小型交易者在商品及金融期货中的周度净头寸。数据来源是商品期货交易委员会交易者承诺报告，每周五发布。"
@@ -2399,7 +2399,7 @@
       "infoTooltip": "<strong>经济日历</strong>定期宏观经济数据发布：消费者价格指数、非农就业人数、国内生产总值、采购经理指数和央行决议。显示预期值与实际值与前值。高影响事件突出显示。数据来源：经济数据供应商。"
     },
     "fsi": {
-      "infoTooltip": "<strong>金融压力指标</strong>World Monitor高收益债券与长期国债比率，根据股票波动率和高收益利差调整：（HYG / TLT）/（VIX × 高收益利差 / 100）。这不是堪萨斯城联储金融压力指数。1.5或更高的读数表示低压力；低于0.3表示高压力。",
+      "infoTooltip": "<strong>金融压力指标</strong>Penoptes高收益债券与长期国债比率，根据股票波动率和高收益利差调整：（HYG / TLT）/（VIX × 高收益利差 / 100）。这不是堪萨斯城联储金融压力指数。1.5或更高的读数表示低压力；低于0.3表示高压力。",
       "title": "金融压力指标",
       "usFsiValue": "美国金融压力指标值",
       "asOf": "截至 {{date}}",
@@ -2487,7 +2487,7 @@
       "infoTooltip": "<strong>宏观指标</strong>美国、欧元区和中国价格、活动、政策和货币指标。中国需要当前新闻报道。每个区块显示其数据来源和观测日期。"
     },
     "monitors": {
-      "infoTooltip": "<strong>关键词监控</strong> 添加任何词汇，实时追踪WorldMonitor所有来源中的新闻提及。匹配文章被收录时结果实时更新。"
+      "infoTooltip": "<strong>关键词监控</strong> 添加任何词汇，实时追踪Penoptes所有来源中的新闻提及。匹配文章被收录时结果实时更新。"
     },
     "renewable": {
       "infoTooltip": "<strong>可再生能源</strong>各地区和年份可再生能源发电份额，以及美国太阳能、风能和煤炭的安装容量（兆瓦）。数据来源：世界银行（EG.ELC.RNEW.ZS）和美国能源信息署。"
@@ -2728,7 +2728,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "每日AI情报摘要，通过邮件或Slack接收",
-      "tagline": "另含WM Analyst、告警规则和适用于Claude的MCP",
+      "tagline": "另含Penoptes Analyst、告警规则和适用于Claude的MCP",
       "cta": "升级到Pro →",
       "dismiss": "关闭",
       "promoBadge": "黑色星期五延长",
@@ -2815,7 +2815,7 @@
           }
         },
         "about": {
-          "heading": "最后一件事：您将使用 World Monitor 做什么？",
+          "heading": "最后一件事：您将使用 Penoptes 做什么？",
           "body": "三个快速问题能帮助我们为你打造合适的工具。你可以跳过任何问题。",
           "confirmCta": "保存我的答案",
           "confirming": "保存中…",
@@ -3222,7 +3222,7 @@
       "global": "粮农组织全球月度指数"
     },
     "aboutYou": {
-      "title": "帮助我们为您打造 World Monitor",
+      "title": "帮助我们为您打造 Penoptes",
       "ariaLabel": "关于您",
       "progress": "第 {{current}} / {{total}}",
       "skip": "跳过",
@@ -3234,7 +3234,7 @@
       "thanks": "感谢。这有助于我们决定下一步要开发什么。",
       "questions": {
         "primaryUse": {
-          "label": "您主要用 World Monitor 做什么？",
+          "label": "您主要用 Penoptes 做什么？",
           "options": {
             "news": "新闻和世界事件",
             "markets": "市场和交易",
@@ -3276,13 +3276,13 @@
           }
         },
         "alternative": {
-          "label": "如果 World Monitor 不存在，您会使用什么？",
+          "label": "如果 Penoptes 不存在，您会使用什么？",
           "placeholder": "可选"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "喜欢 World Monitor 吗？",
+      "title": "喜欢 Penoptes 吗？",
       "body": "在 GitHub 上标星可以帮助其他人发现它。",
       "star": "在 GitHub 上标星",
       "dismiss": "关闭，不再提示"
@@ -3443,7 +3443,7 @@
       "loadingStories": "正在从新闻源加载报道…",
       "noStories": "目前还没有被 3 家或更多媒体报道的新闻。",
       "storyMethodCluster": "每条新闻汇集同一新闻聚类中的标题。只显示被 3 家或更多不同媒体报道的新闻。",
-      "storyMethodGroups": "媒体分组来自 WorldMonitor 审核过的来源列表：先看国家关联，再看媒体类型。",
+      "storyMethodGroups": "媒体分组来自 Penoptes 审核过的来源列表：先看国家关联，再看媒体类型。",
       "storyMethodNoCoverage": "“未报道”列出报道了其他当前新闻但没有报道这条新闻的分组。",
       "storyMethodWording": "“措辞不同”标记使用了多个其他媒体在同一新闻中都没用过的词的标题。只比较新闻主要语言的标题。",
       "coveredBy": "报道媒体",
@@ -3632,7 +3632,7 @@
         "copied": "已复制。",
         "copyFailed": "复制失败。请选中文本后复制。"
       },
-      "firstSeenNote": "这是跨源和 World Monitor 观察中最早可用的指标日期；可能与列出的源的日期不同。"
+      "firstSeenNote": "这是跨源和 Penoptes 观察中最早可用的指标日期；可能与列出的源的日期不同。"
     },
     "nuclear": {
       "types": {
@@ -4767,9 +4767,9 @@
     "followGlobalFontScale": "使用全局设置",
     "selfHostKey": {
       "heading": "桌面密钥",
-      "description": "使用您自己的桌面密钥在此 dashboard 上解锁 Pro。在 worldmonitor.app 的设置 → API 密钥 → 创建桌面密钥中创建一个。",
-      "relay": "该密钥发送到此部署的服务器，服务器将您的 Pro 请求转发到 World Monitor。使用情况计入您账户的桌面密钥额度，与桌面应用相同。",
-      "trust": "如果其他人运行此部署，请为其创建单独的桌面密钥。您可以随时在 worldmonitor.app 撤销它。",
+      "description": "使用您自己的桌面密钥在此 dashboard 上解锁 Pro。在 penoptes.space 的设置 → API 密钥 → 创建桌面密钥中创建一个。",
+      "relay": "该密钥发送到此部署的服务器，服务器将您的 Pro 请求转发到 Penoptes。使用情况计入您账户的桌面密钥额度，与桌面应用相同。",
+      "trust": "如果其他人运行此部署，请为其创建单独的桌面密钥。您可以随时在 penoptes.space 撤销它。",
       "inputLabel": "桌面密钥",
       "placeholder": "wm_…",
       "save": "保存密钥",
@@ -4784,7 +4784,7 @@
       "insecure": "此页面未使用 HTTPS，您的密钥将以未加密方式通过网络传输。",
       "insecureConfirm": "此页面未使用 HTTPS，您的密钥将以未加密方式通过网络传输。仅在您信任的网络上发送。",
       "insecureConfirmButton": "发送密钥",
-      "staleNote": "最后一次检查无法连接到 World Monitor。",
+      "staleNote": "最后一次检查无法连接到 Penoptes。",
       "disabled": "此部署的运营者已禁用桌面密钥。",
       "state": {
         "none": "无密钥",
@@ -4801,9 +4801,9 @@
         "active": "Pro 在此浏览器中已解锁。",
         "invalid": "此密钥无效或已被撤销。",
         "not_desktop_key": "这是 API 密钥。请改用桌面密钥。",
-        "over_cap": "账户的桌面密钥数量超过了其计划允许的数量。在 worldmonitor.app 上撤销一个。",
+        "over_cap": "账户的桌面密钥数量超过了其计划允许的数量。在 penoptes.space 上撤销一个。",
         "lapsed": "账户的 Pro 计划未激活。",
-        "unavailable": "无法连接到 World Monitor 来检查此密钥。请稍后重试。"
+        "unavailable": "无法连接到 Penoptes 来检查此密钥。请稍后重试。"
       }
     },
     "productAnalytics": "产品分析",
@@ -4816,10 +4816,10 @@
     "imageryEvidenceHere": "此处的影像证据"
   },
   "shell": {
-    "documentTitle": "World Monitor — 实时全球情报仪表板",
-    "metaDescription": "使用 World Monitor 实时仪表盘浏览全球态势，结合交互式地图与数据面板查看新闻、地缘政治、军事、金融、能源和基础设施信息。按所选产品视图探索相关图层、地区与事件，比较数据来源、观测时间和可用信号，跟踪变化并打开详情核查背景，为日常监测与研究提供可追溯的信息入口，同时关注来源覆盖及更新状态。",
+    "documentTitle": "Penoptes — 实时全球情报仪表板",
+    "metaDescription": "使用 Penoptes 实时仪表盘浏览全球态势，结合交互式地图与数据面板查看新闻、地缘政治、军事、金融、能源和基础设施信息。按所选产品视图探索相关图层、地区与事件，比较数据来源、观测时间和可用信号，跟踪变化并打开详情核查背景，为日常监测与研究提供可追溯的信息入口，同时关注来源覆盖及更新状态。",
     "offlineTitle": "您已离线",
-    "offlineMessage": "World Monitor 需要互联网连接来获取实时情报数据。",
+    "offlineMessage": "Penoptes 需要互联网连接来获取实时情报数据。",
     "offlineRetry": "重试"
   },
   "widgets": {
@@ -4857,12 +4857,12 @@
     "phaseError": "错误",
     "previewCheckingHeading": "连接小组件生成器中",
     "previewReadyHeading": "描述您想要的小组件",
-    "previewFetchingHeading": "正在获取实时 WorldMonitor 数据",
+    "previewFetchingHeading": "正在获取实时 Penoptes 数据",
     "previewComposingHeading": "正在构建小组件布局",
     "previewErrorHeading": "预览需要处理",
     "previewCheckingCopy": "我们正在验证您的小组件密钥和后端可用性，然后启用生成。",
     "previewReadyCopy": "使用提示示例或描述您想要的精确实时视图。预览将在此处更新，然后您可以保存。",
-    "previewFetchingCopy": "代理正在调用已批准的 WorldMonitor 端点并为小组件塑形数据集。",
+    "previewFetchingCopy": "代理正在调用已批准的 Penoptes 端点并为小组件塑形数据集。",
     "previewComposingCopy": "预览正在使用最新的实时数据和仪表板样式进行呈现。",
     "previewErrorCopy": "修复问题后重试。您现有的小组件不受影响。",
     "createInteractive": "创建交互式小组件",
@@ -4891,7 +4891,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "需要 World Monitor 许可证密钥",
+    "lockedDesc": "需要 Penoptes 许可证密钥",
     "signInToUnlock": "登录以解锁高级功能",
     "signIn": "登录以解锁",
     "upgradeDesc": "升级到 Pro 以获得完整的高级分析访问权限",
@@ -5030,7 +5030,7 @@
       "hotspots": {
         "category": "新闻 / 热点",
         "purpose": "标出受监测的地缘政治热点，并在相关新闻与升级信号汇合时提高其等级。",
-        "source": "WorldMonitor热点名录、RSS/GDELT新闻情报、热点升级评分、军事活动，以及国家不稳定性背景。",
+        "source": "Penoptes热点名录、RSS/GDELT新闻情报、热点升级评分、军事活动，以及国家不稳定性背景。",
         "freshness": "热点位置经过精选，并且是静态的。新闻源的新鲜度另行跟踪。热点等级在仪表板新闻源刷新时重算，间隔大约10分钟。GDELT情报的种子与缓存时限更长。",
         "confidence": "可以用来分流优先级。若不打开底层新闻和国家背景，它不是可以引用的结论。",
         "limitations": {
@@ -5077,7 +5077,7 @@
       "conflicts": {
         "category": "冲突",
         "purpose": "显示精选冲突区和地缘政治边界叠加，便于把实时信号放到已知战区里看。",
-        "source": "WorldMonitor冲突区名录、UCDP/ACLED冲突背景，以及有文献记录的边界元数据，例如朝鲜半岛DMZ。",
+        "source": "Penoptes冲突区名录、UCDP/ACLED冲突背景，以及有文献记录的边界元数据，例如朝鲜半岛DMZ。",
         "freshness": "基础区域经过精选，并且是静态的。动态冲突事件输入通过ACLED/UCDP源和健康状态信号另行跟踪。",
         "confidence": "适合做地理定向。它本身不能确认事件正在实时发生。",
         "limitations": {
@@ -5110,7 +5110,7 @@
       "ais": {
         "category": "海事",
         "purpose": "显示战略水域和咽喉要道附近的船舶密度与AIS中断信号。",
-        "source": "AISStream中继快照、WorldMonitor海事服务，以及咽喉要道中断分类器。",
+        "source": "AISStream中继快照、Penoptes海事服务，以及咽喉要道中断分类器。",
         "freshness": "AIS中继快照默认每5秒重建一次。服务器可能把基础密度快照缓存5分钟。中继凭据或连接不可用时，图层会停用或过期。",
         "confidence": "可用于筛查海事异常。AIS由船舶自行报告，船舶可以关闭信号。",
         "limitations": {
@@ -5127,7 +5127,7 @@
       "tradeRoutes": {
         "category": "海事",
         "purpose": "画出经过战略咽喉要道的主要集装箱、能源和散货航线，用来判断中断会沿哪条路径传递。",
-        "source": "WorldMonitor贸易航线名录，加上供应链咽喉要道状态和过境摘要。",
+        "source": "Penoptes贸易航线名录，加上供应链咽喉要道状态和过境摘要。",
         "freshness": "航线几何是静态的。咽喉要道状态每6分钟预热拉取一次。过境摘要经供应链缓存和中继路径每10分钟刷新一次。",
         "confidence": "适合看航线层面的暴露。它不是船舶层面的航线数据。",
         "limitations": {
@@ -5181,7 +5181,7 @@
       "weather": {
         "category": "天气",
         "purpose": "显示各国气象机构发布且仍然有效的恶劣天气预警，合并为一条weather:alerts:v1信息流。",
-        "source": "美国国家气象局（NWS）、加拿大环境与气候变化部（ECCC），以及WMO恶劣天气信息中心（SWIC）的CAP汇总。经由WorldMonitor中继写入种子。",
+        "source": "美国国家气象局（NWS）、加拿大环境与气候变化部（ECCC），以及WMO恶劣天气信息中心（SWIC）的CAP汇总。经由Penoptes中继写入种子。",
         "freshness": "NWS、ECCC和SWIC预警由中继每15分钟写入一次种子，并对照45分钟的新鲜度时限进行监测。",
         "confidence": "对参与国机构发布的预警具有权威性，取决于上游的发布时间。NWS和ECCC绘制为多边形。已做地理编码的SWIC预警绘制在发布机构所在国的质心，并带有明确的精度标记。",
         "limitations": {
@@ -5198,7 +5198,7 @@
       "canadaRoads": {
         "category": "交通",
         "purpose": "显示受支持的加拿大辖区的官方道路事件、警报、路况、封闭、施工和危险。",
-        "source": "安大略511、艾伯塔511和曼尼托巴511的省级信息源、多伦多市道路限制，以及DriveBC Open511。经由WorldMonitor写入种子。",
+        "source": "安大略511、艾伯塔511和曼尼托巴511的省级信息源、多伦多市道路限制，以及DriveBC Open511。经由Penoptes写入种子。",
         "freshness": "安大略、艾伯塔和曼尼托巴511每15分钟写入一次种子，并对照45分钟的新鲜度时限进行监测。多伦多限制每2小时写入一次种子。DriveBC Open511每30分钟写入一次种子。",
         "confidence": "对受支持的省级和市级发布方具有权威性，取决于上游发布时间和已映射的几何。",
         "limitations": {
@@ -5263,7 +5263,7 @@
       "waterways": {
         "category": "海事",
         "purpose": "标出战略水道和咽喉要道，使中断信号可以对照固定的海事地理来读。",
-        "source": "WorldMonitor战略水道名录，并叠加来自AIS、NGA警告和PortWatch衍生源的供应链咽喉要道状态。",
+        "source": "Penoptes战略水道名录，并叠加来自AIS、NGA警告和PortWatch衍生源的供应链咽喉要道状态。",
         "freshness": "水道位置是静态的。实时咽喉要道状态每6分钟预热拉取一次。当中继与PortWatch路径健康时，过境摘要每10分钟刷新一次。",
         "confidence": "对固定地理的置信度高。实时中断的置信度取决于配套的AIS、NGA和PortWatch源。",
         "limitations": {
@@ -5280,7 +5280,7 @@
       "ciiChoropleth": {
         "category": "国家风险",
         "purpose": "按国家不稳定指数的当前分数给国家着色，用于对战略风险做粗分流。",
-        "source": "WorldMonitor国家不稳定指数评分服务，使用冲突、动荡、旅行提醒、网络、船舶追踪、航空、自然事件和新闻信号。",
+        "source": "Penoptes国家不稳定指数评分服务，使用冲突、动荡、旅行提醒、网络、船舶追踪、航空、自然事件和新闻信号。",
         "freshness": "风险分数缓存每8分钟预热拉取一次。seed-meta和health.riskScores对照30分钟的新鲜度时限，暴露实时、过期、部分或降级状态。",
         "confidence": "这是复合模型信号，不是官方国家评级，也不是概率预测。",
         "limitations": {
@@ -5313,7 +5313,7 @@
       "cyberIncidents": {
         "category": "网络",
         "purpose": "标记过去7天内有组织被报道遭受攻击的每个国家：数据泄露、勒索软件、DDoS攻击和入侵。标记代表受害者，而非攻击者。",
-        "source": "World Monitor新闻摘要中分类为网络的标题。语言模型识别受害者、其所在国家和攻击类型，每个标记链接其来源标题。",
+        "source": "Penoptes新闻摘要中分类为网络的标题。语言模型识别受害者、其所在国家和攻击类型，每个标记链接其来源标题。",
         "freshness": "每30分钟从当前新闻摘要中提取。事件在最后一次报道后保留7天。",
         "confidence": "适合了解哪些组织和国家作为受害者登上新闻。报道仅在被点名的受害者出现在标题或其摘要中时保留。",
         "limitations": {
@@ -5380,9 +5380,9 @@
     "title": "安装应用",
     "share": "在 Safari 中轻点分享（带向上箭头的方框）。你可能需要先打开更多菜单。",
     "add": "选择添加到主屏幕。",
-    "confirm": "轻点添加，然后从主屏幕打开 World Monitor。",
+    "confirm": "轻点添加，然后从主屏幕打开 Penoptes。",
     "close": "关闭",
-    "alertsHint": "将 World Monitor 安装到主屏幕，以便在此 iPhone 或 iPad 上接收提醒。",
+    "alertsHint": "将 Penoptes 安装到主屏幕，以便在此 iPhone 或 iPad 上接收提醒。",
     "how": "如何安装"
   },
   "teamDashboards": {
@@ -5630,7 +5630,7 @@
       "placeholder": "地点或 25.11, 55.14",
       "submit": "搜索",
       "locate": "我的位置",
-      "hint": "输入的坐标和您的位置永远不会发送到 WorldMonitor。输入的地名会发送到 WorldMonitor 和 OpenStreetMap Nominatim。",
+      "hint": "输入的坐标和您的位置永远不会发送到 Penoptes。输入的地名会发送到 Penoptes 和 OpenStreetMap Nominatim。",
       "results": "地点",
       "searching": "正在搜索…",
       "tooShort": "输入至少两个字符，或输入坐标如 25.11, 55.14。",
@@ -5816,7 +5816,7 @@
     "privacy": {
       "line": "您的点位仅发送到图像档案库。",
       "more": "详情",
-      "body": "轨道过境时间在本设备上计算。为了查找图像，您的浏览器将该点位直接发送到 Earth Search、Planetary Computer、NASA GIBS 和 EUMETSAT；WorldMonitor 不会收到它。在监测站点上，系统按站点 ID 向 WorldMonitor 请求该站点的每日记录，而不是按您的点位。输入的地名将发送到 WorldMonitor 和 OpenStreetMap Nominatim 进行定位。共享链接保留两位小数（0.01°）。"
+      "body": "轨道过境时间在本设备上计算。为了查找图像，您的浏览器将该点位直接发送到 Earth Search、Planetary Computer、NASA GIBS 和 EUMETSAT；Penoptes 不会收到它。在监测站点上，系统按站点 ID 向 Penoptes 请求该站点的每日记录，而不是按您的点位。输入的地名将发送到 Penoptes 和 OpenStreetMap Nominatim 进行定位。共享链接保留两位小数（0.01°）。"
     },
     "sources": {
       "heading": "数据源 ({{count}})",
@@ -5950,7 +5950,7 @@
       "map": "提供商、主题和地球仪",
       "ai": "模型、记忆和框架",
       "video": "质量和自动播放",
-      "apiKeys": "World Monitor API 密钥",
+      "apiKeys": "Penoptes API 密钥",
       "embeds": "用于您网站的 widget",
       "aiAgents": "已连接的 MCP 客户端",
       "about": "网站链接、条款和隐私"
@@ -5966,7 +5966,7 @@
       "planPremium": "高级版",
       "external": {
         "heading": "高级版访问权限",
-        "desc": "此访问权限不通过您的 WorldMonitor 账户计费。此处无法使用支付方式或查看发票。"
+        "desc": "此访问权限不通过您的 Penoptes 账户计费。此处无法使用支付方式或查看发票。"
       },
       "checking": {
         "heading": "正在检查您的套餐…",
@@ -5987,16 +5987,16 @@
         "desc": "我们无法验证您的当前套餐。请重试或在新标签页中查看套餐。"
       },
       "free": {
-        "heading": "WorldMonitor 免费版",
+        "heading": "Penoptes 免费版",
         "desc": "您当前的套餐是免费版。升级以获取全部面板、AI 分析和优先级数据刷新。"
       },
       "portal": {
         "openFailed": "无法打开计费门户。请允许弹出窗口并重试。",
-        "unavailable": "计费门户不可用。请发送邮件至 support@worldmonitor.app 获取帮助。"
+        "unavailable": "计费门户不可用。请发送邮件至 support@penoptes.space 获取帮助。"
       },
       "deletion": {
         "heading": "删除账户",
-        "desc": "永久删除此 World Monitor 账户。订阅立即取消，剩余预付时长不予退款。API 密钥、嵌入密钥和 MCP 令牌将停止工作。会计、纠纷处理和依法请求所需的计费记录将连同其中的客户联系方式一并保留；这些记录将不再关联您的登录账户，但支付服务商在删除前写入的 webhook 日志仍保留投递时附带的标识符。此设备上的仪表板偏好设置和桌面密钥链（系统凭据存储）中的机密信息不会被远程清除。",
+        "desc": "永久删除此 Penoptes 账户。订阅立即取消，剩余预付时长不予退款。API 密钥、嵌入密钥和 MCP 令牌将停止工作。会计、纠纷处理和依法请求所需的计费记录将连同其中的客户联系方式一并保留；这些记录将不再关联您的登录账户，但支付服务商在删除前写入的 webhook 日志仍保留投递时附带的标识符。此设备上的仪表板偏好设置和桌面密钥链（系统凭据存储）中的机密信息不会被远程清除。",
         "dialogTitle": "删除此账户?",
         "dialogCopy": "此操作无法撤销。订阅将取消，密钥立即停止工作，计费记录将为会计、纠纷处理和依法请求而保留——包括其中的联系方式。之后请在其他设备上登出，并清除此设备的网站数据——服务器无法代为执行这些操作。",
         "phraseLabel": "输入 {{phrase}} 以确认",
@@ -6077,7 +6077,7 @@
           "statusOff": "已禁用",
           "turnOn": "启用",
           "turnOff": "禁用",
-          "description": "借助 Enterprise Managed Auth，您的 Claude 组织成员无需单独登录即可在 Claude 中连接 World Monitor。仅支持 Claude 颁发的登录；成员获得只读访问权限。",
+          "description": "借助 Enterprise Managed Auth，您的 Claude 组织成员无需单独登录即可在 Claude 中连接 Penoptes。仅支持 Claude 颁发的登录；成员获得只读访问权限。",
           "setupGuide": "设置指南",
           "tenantId": "租户 ID",
           "copy": "复制",
@@ -6124,10 +6124,10 @@
         "cancelScheduledBody": "您的 Pro 月度版订阅已设置为在本计费周期结束时取消。请先在计费门户中恢复订阅，再切换到 Pro 年度版。",
         "openPortal": "打开计费门户",
         "failedTitle": "未能确认切换",
-        "failedBody": "我们无法确认此次切换。重试前请先在计费门户中查看您的套餐，或发送邮件至 support@worldmonitor.app。",
+        "failedBody": "我们无法确认此次切换。重试前请先在计费门户中查看您的套餐，或发送邮件至 support@penoptes.space。",
         "accountChangedTitle": "账户已更改",
         "accountChangedBody": "您在获取此报价后切换了账户。请在要切换到 Pro 年度版的账户中重新开始切换。",
-        "unavailable": "我们目前无法计算此次切换的价格。请几分钟后重试，或发送邮件至 support@worldmonitor.app。",
+        "unavailable": "我们目前无法计算此次切换的价格。请几分钟后重试，或发送邮件至 support@penoptes.space。",
         "declinedTitle": "支付被拒绝",
         "declinedBody": "您的支付被拒绝，套餐未发生变更。请在计费门户中更新您的支付方式，然后重试。"
       },

@@ -66,7 +66,7 @@ const listHandler = vi.fn(listWebhooks);
 const routes = createShippingV2ServiceRoutes({ listWebhooks: listHandler, registerWebhook: vi.fn(), routeIntelligence: vi.fn() }, serverOptions);
 const gateway = createDomainGateway(routes);
 const path = '/api/v2/shipping/webhooks';
-const request = (key?: string, extra: Record<string, string> = {}) => new Request(`https://www.worldmonitor.app${path}`, {
+const request = (key?: string, extra: Record<string, string> = {}) => new Request(`https://app.penoptes.space${path}`, {
   headers: { ...(key ? { 'X-Api-Key': key } : {}), ...extra },
 });
 const context = { waitUntil: () => {} };

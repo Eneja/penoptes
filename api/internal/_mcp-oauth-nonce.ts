@@ -47,7 +47,7 @@ export const NO_STORE_JSON: Record<string, string> = {
   'Cache-Control': 'no-store',
 };
 
-export const MCP_GRANT_APEX_URL = 'https://worldmonitor.app/mcp-grant';
+export const MCP_GRANT_APEX_URL = 'https://penoptes.space/mcp-grant';
 const UPGRADE_RELAY_USER_AGENT = 'worldmonitor-mcp-upgrade-edge/1.0';
 const NONCE_PATTERN = /^[A-Za-z0-9._~-]{8,256}$/;
 

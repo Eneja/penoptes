@@ -19,7 +19,7 @@ const NOW = Date.parse('2026-10-17T03:00:00Z');
 const DESCRIPTION = 'Officials said on Friday that the situation along the border had deteriorated '
   + 'sharply overnight, with reports of artillery exchanges near several towns and thousands of '
   + 'residents moving toward shelters in the region now.';
-const MAGAZINE_URL = `https://www.worldmonitor.app/brief/user_abc/2026-10-17-0700?t=${'x'.repeat(200)}`;
+const MAGAZINE_URL = `https://app.penoptes.space/brief/user_abc/2026-10-17-0700?t=${'x'.repeat(200)}`;
 const SYNTHESIS = {
   lead: `${'Lead paragraph. '.repeat(60)}\n\n${'Second paragraph. '.repeat(35)}`,
   threads: Array.from({ length: 5 }, (_, i) => ({ tag: `Thread ${i}`, teaser: 'Teaser text. '.repeat(17) })),
@@ -54,7 +54,7 @@ function assertWellFormed(html) {
   assert.equal(opens, closes, 'every <div> is closed');
   assert.equal((html.match(/<a\b/g) ?? []).length, (html.match(/<\/a>/g) ?? []).length, 'every <a> is closed');
   assert.ok(html.trimEnd().endsWith('</div>'), 'ends on the wrapper close');
-  assert.ok(html.includes('github.com/koala73/worldmonitor'), 'footer survives');
+  assert.ok(html.includes('github.com/Eneja/penoptes'), 'footer survives');
 }
 
 describe('digest email size cap', () => {
@@ -130,7 +130,7 @@ describe('digest email size cap', () => {
     const result = renderDigestEmailHtml({ stories, nowMs: NOW, synthesis: null, magazineUrl: null });
     assert.equal(result.truncated, true);
     assert.ok(result.bytes <= DIGEST_EMAIL_MAX_HTML_BYTES);
-    assert.ok(result.html.includes('href="https://worldmonitor.app/dashboard"'));
+    assert.ok(result.html.includes('href="https://penoptes.space/dashboard"'));
     assert.ok(result.html.includes('See all 120 stories on the dashboard &rarr;'));
     assertWellFormed(result.html);
   });

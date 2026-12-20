@@ -127,7 +127,7 @@ function mountPlugin(): void {
     const response = result as { isError?: boolean; content?: Array<{ type?: string; text?: string }>; structuredContent?: DashboardDigest };
     if (response.isError) {
       const refusal = parseMcpToolRefusal(response, {
-        fallbackMessage: digest ? 'News refresh failed. Previously loaded news remains visible.' : 'WorldMonitor could not open this news dashboard.',
+        fallbackMessage: digest ? 'News refresh failed. Previously loaded news remains visible.' : 'Penoptes could not open this news dashboard.',
       })!;
       lastRefusalMessage = refusal.message;
       const hasLoaded = Boolean(digest);
@@ -458,7 +458,7 @@ function mountPlugin(): void {
     const coverage = Object.fromEntries(Object.entries(hazardSnapshot?.coverage ?? {}).filter(([key]) => activeSources.includes(key)));
     mapStatus.textContent = effectiveLayers.some(layer => layer === 'natural' || layer === 'fires')
       ? `Global hazard snapshot (up to ${hazardSnapshot?.limitPerSource ?? 100}/source): ${Object.entries(coverage).map(([key, value]) => `${key}: ${value.accepted} valid, ${value.skipped} skipped`).join('; ')}. Country filters apply to news; time controls apply to the map.`
-      : effectiveLayers.length ? 'Landmarks from WorldMonitor reference data; these do not show live activity.' : '';
+      : effectiveLayers.length ? 'Landmarks from Penoptes reference data; these do not show live activity.' : '';
     if (reset && !next.country) map.clearCountryHighlight();
     if (clearCategoryNotice) { categoryNotice.hidden = true; categoryNotice.textContent = ''; }
     renderDigest();
@@ -729,7 +729,7 @@ function mountPlugin(): void {
     countryBriefButton.textContent = 'Select a country for its brief';
     countryBriefButton.addEventListener('click', () => {
       if (!view.country) return;
-      void request('ui/message', { content: [{ type: 'text', text: `Open the WorldMonitor country brief for ${view.country}.` }] }).catch(() => { status.textContent = 'This host cannot open the country brief. Ask for this country’s brief in the conversation.'; });
+      void request('ui/message', { content: [{ type: 'text', text: `Open the Penoptes country brief for ${view.country}.` }] }).catch(() => { status.textContent = 'This host cannot open the country brief. Ask for this country’s brief in the conversation.'; });
     });
     document.getElementById('pluginActions')!.appendChild(countryBriefButton);
     const clear = document.createElement('button');
@@ -791,7 +791,7 @@ function mountPlugin(): void {
       mapClosed = true;
       viewportObservation++;
       observer.disconnect();
-      for (const call of pending.values()) { clearTimeout(call.timer); call.reject(new Error('WorldMonitor view closed.')); }
+      for (const call of pending.values()) { clearTimeout(call.timer); call.reject(new Error('Penoptes view closed.')); }
       pending.clear();
       search.close();
       for (const panel of panels.values()) panel.destroy();
@@ -808,7 +808,7 @@ function mountPlugin(): void {
 
   void start().catch(error => {
     rejectMounted(error);
-    status.textContent = `WorldMonitor could not start: ${error instanceof Error ? error.message : 'unknown error'}`;
+    status.textContent = `Penoptes could not start: ${error instanceof Error ? error.message : 'unknown error'}`;
   });
 }
 

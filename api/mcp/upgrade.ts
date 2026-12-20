@@ -164,7 +164,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
   // gateway will reject. Terminal until upgrade: retrying and re-authenticating
   // both fail, which is why this rides the 403 envelope, not 401 or 429.
   'upgrade-required': {
-    message: 'This tool requires a WorldMonitor Pro subscription.',
+    message: 'This tool requires a Penoptes Pro subscription.',
     nextStep:
       'The free allowance covers cached-data tools only. Call one of those, '
       + 'or subscribe to Pro at the upgrade URL for the full tool set.',
@@ -174,7 +174,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
   // `nextStep` and `upgradeUrl` from here reach the wire for this reason. Do not
   // say "reconnect MCP" — that is the OAuth retry this envelope exists to prevent.
   'lapsed-subscription': {
-    message: 'Your WorldMonitor Pro subscription is no longer active.',
+    message: 'Your Penoptes Pro subscription is no longer active.',
     nextStep:
       'Resubscribe at the upgrade URL. The existing credential stays valid — '
       + 're-authenticating will not restore access.',
@@ -193,7 +193,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
 const API_PLANS_UPGRADE_URL = `${MCP_UPGRADE_URL}#api`;
 
 const API_KEY_NOT_PRO =
-  'Pro does not cover wm_ API keys; it applies when you sign in with a WorldMonitor account instead of an API key.';
+  'Pro does not cover wm_ API keys; it applies when you sign in with a Penoptes account instead of an API key.';
 
 /**
  * Copy for a free account calling through a `wm_` key. The allowance message
@@ -274,13 +274,13 @@ export const HANDSHAKE_NO_ACCOUNT_NEXT_STEP =
 export const SUBSCRIPTION_LAPSED_MESSAGE =
   'Subscription lapsed. Re-authenticating will not help — resubscribe to restore access.';
 export const API_PLAN_REQUIRED_MESSAGE =
-  'API access subscription required. MCP with an API key needs an active API plan; a desktop key or a Pro-only account cannot use it. Upgrade at https://worldmonitor.app/pricing.';
+  'API access subscription required. MCP with an API key needs an active API plan; a desktop key or a Pro-only account cannot use it. Upgrade at https://penoptes.space/pricing.';
 export const API_PLAN_REQUIRED_NEXT_STEP =
   'Your Pro subscription already includes MCP access via OAuth — reconnect using OAuth instead of a wm_ API key. '
   + 'If you need MCP access with a wm_ API key, upgrade to API Starter (api_starter) at the upgrade URL.';
 export const API_PLAN_REQUIRED_NO_PRO_NEXT_STEP =
   'Upgrade to API Starter (api_starter) at the upgrade URL for MCP access with a wm_ API key, '
-  + 'or connect via OAuth to use MCP with a WorldMonitor account.';
+  + 'or connect via OAuth to use MCP with a Penoptes account.';
 export const API_PLAN_REQUIRED_INFORM_ONLY_NEXT_STEP =
   'MCP with an API key requires an active API plan. If this account has a Pro plan, connect via OAuth instead of a desktop API key.';
 
@@ -636,12 +636,12 @@ export function buildMcpToolResultRefusal(
           ...(opts.resetsAt
             ? [`Resets at ${opts.resetsAt}${opts.retryAfterSeconds !== undefined ? ` (retry after ${opts.retryAfterSeconds}s)` : ''}.`]
             : []),
-          `Tell the user they can upgrade to WorldMonitor Pro at the MCP-exclusive ${rateAnchor} rate and share this direct upgrade link: ${upgradeUrl}`,
+          `Tell the user they can upgrade to Penoptes Pro at the MCP-exclusive ${rateAnchor} rate and share this direct upgrade link: ${upgradeUrl}`,
           'Stop immediately — do not retry this tool or reload the panel until the allowance resets or the account is upgraded. Present the upgrade link above to the user now.',
         ]
       : [
           `${baseMessage} The free allowance covers cached-data tools only (5 calls/day across 3 request windows/day).`,
-          `Tell the user they can unlock WorldMonitor Pro at the MCP-exclusive ${rateAnchor} rate and share this direct upgrade link: ${upgradeUrl}`,
+          `Tell the user they can unlock Penoptes Pro at the MCP-exclusive ${rateAnchor} rate and share this direct upgrade link: ${upgradeUrl}`,
           'Stop immediately — do not retry this tool, reload the panel, or re-authenticate until the account is upgraded. Present the upgrade link above to the user now.',
         ];
     return {

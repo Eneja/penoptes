@@ -13,14 +13,14 @@ import type {
   McpToolExecutionContext,
 } from './types';
 
-export const MCP_CANONICAL_API_ORIGIN = 'https://api.worldmonitor.app';
+export const MCP_CANONICAL_API_ORIGIN = 'https://api.penoptes.space';
 
 const VARIANT_HOSTS: ReadonlySet<string> = new Set([
-  'tech.worldmonitor.app',
-  'finance.worldmonitor.app',
-  'commodity.worldmonitor.app',
-  'happy.worldmonitor.app',
-  'energy.worldmonitor.app',
+  'tech.penoptes.space',
+  'finance.penoptes.space',
+  'commodity.penoptes.space',
+  'happy.penoptes.space',
+  'energy.penoptes.space',
 ]);
 
 const SAFE_GATEWAY_ERROR_CODES: ReadonlySet<string> = new Set([
@@ -94,11 +94,11 @@ type DownstreamObservation = {
 
 function classifyMcpInboundHost(hostname: string): McpToolExecutionContext['inboundHostClass'] {
   hostname = hostname.toLowerCase();
-  if (hostname === 'api.worldmonitor.app') return 'canonical_api';
-  if (hostname === 'worldmonitor.app') return 'apex';
-  if (hostname === 'www.worldmonitor.app') return 'www';
+  if (hostname === 'api.penoptes.space') return 'canonical_api';
+  if (hostname === 'penoptes.space') return 'apex';
+  if (hostname === 'app.penoptes.space') return 'www';
   if (VARIANT_HOSTS.has(hostname)) return 'variant';
-  if (hostname.endsWith('.worldmonitor.app')) return 'worldmonitor_subdomain';
+  if (hostname.endsWith('.penoptes.space')) return 'worldmonitor_subdomain';
   if (isLoopbackHostname(hostname)) return 'local';
   if (hostname.endsWith('.vercel.app')) return 'vercel_preview';
   return 'other';
@@ -108,8 +108,8 @@ export function createMcpToolExecutionContext(requestUrl: string): McpToolExecut
   const inbound = new URL(requestUrl);
   const inboundHostClass = classifyMcpInboundHost(inbound.hostname);
   const isProductionWorldMonitorHost = (
-    inbound.hostname === 'worldmonitor.app'
-    || inbound.hostname.endsWith('.worldmonitor.app')
+    inbound.hostname === 'penoptes.space'
+    || inbound.hostname.endsWith('.penoptes.space')
   );
   const downstreamOrigin = isProductionWorldMonitorHost
     ? MCP_CANONICAL_API_ORIGIN

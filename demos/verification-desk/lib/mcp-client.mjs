@@ -1,11 +1,11 @@
-// Minimal streamable-HTTP MCP client for the WorldMonitor server.
+// Minimal streamable-HTTP MCP client for the Penoptes server.
 //
 // Speaks JSON-RPC over POST, accepts either a JSON body or an SSE stream back,
 // and keeps the Mcp-Session-Id the server hands out on initialize. No SDK so
 // the demo has one dependency (the Anthropic SDK) and starts in a second.
 
 const PROTOCOL_VERSION = '2025-06-18';
-const USER_AGENT = 'WorldMonitor-VerificationDesk/1.0 (+https://worldmonitor.app)';
+const USER_AGENT = 'WorldMonitor-VerificationDesk/1.0 (+https://penoptes.space)';
 
 export class McpError extends Error {
   constructor(message, { code, data } = {}) {
@@ -40,9 +40,9 @@ export class WorldMonitorMcp {
   // 10 s: on stage a slow answer is as bad as no answer, and every grade step
   // has a fallback. The board and markets snapshots are cached, so one slow
   // call never blocks the next check.
-  constructor({ url = 'https://worldmonitor.app/mcp', apiKey, bearerToken, timeoutMs = 10_000, fetchImpl } = {}) {
+  constructor({ url = 'https://penoptes.space/mcp', apiKey, bearerToken, timeoutMs = 10_000, fetchImpl } = {}) {
     if (!apiKey && !bearerToken) {
-      throw new McpError('WorldMonitor MCP needs WORLDMONITOR_API_KEY (or WORLDMONITOR_MCP_TOKEN).');
+      throw new McpError('Penoptes MCP needs WORLDMONITOR_API_KEY (or WORLDMONITOR_MCP_TOKEN).');
     }
     this.url = url;
     this.apiKey = apiKey;
@@ -141,7 +141,7 @@ export class WorldMonitorMcp {
     // charged result holding only this envelope. Read as data it is an empty
     // board; surfaced as an error it falls back to the archive.
     if (payload?._budget_exceeded) {
-      throw new McpError(`${name}: response exceeds WorldMonitor's tool output budget (${payload.actual_bytes} > ${payload.budget_bytes} bytes); lower the limit`, { data: payload });
+      throw new McpError(`${name}: response exceeds Penoptes's tool output budget (${payload.actual_bytes} > ${payload.budget_bytes} bytes); lower the limit`, { data: payload });
     }
     return payload;
   }

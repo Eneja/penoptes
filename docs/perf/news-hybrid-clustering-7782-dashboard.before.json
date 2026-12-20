@@ -14,7 +14,7 @@
     "graphics": "SwiftShader (headless capability support; clustering is CPU-attributed)",
     "assetScripts": [
       "/assets/main-BVQwrOTI.js",
-      "https://abacus.worldmonitor.app/script.js",
+      "https://abacus.penoptes.space/script.js",
       "/_vercel/insights/script.js"
     ]
   },
@@ -22,7 +22,7 @@
     "path": "docs/perf/news-hybrid-clustering-7782.fixture.json",
     "capturedAt": "2026-09-06T12:01:48.463288+00:00",
     "generatedAt": "2026-09-06T11:50:08.529Z",
-    "source": "https://www.worldmonitor.app/api/news/v1/list-feed-digest?variant=full&lang=en&public=1"
+    "source": "https://app.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&public=1"
   },
   "budgets": {
     "frameMs": 16.7,

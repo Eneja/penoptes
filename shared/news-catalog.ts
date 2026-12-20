@@ -1,4 +1,4 @@
-// The news catalog: every RSS feed and intel source WorldMonitor lists is
+// The news catalog: every RSS feed and intel source Penoptes lists is
 // declared once in news-catalog.json. The browser catalog (src/config/feeds.ts)
 // and the server catalog (server/worldmonitor/news/v1/_feeds.ts) are views
 // built here, so a feed cannot exist for one surface without the other

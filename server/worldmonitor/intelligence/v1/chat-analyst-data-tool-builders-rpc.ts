@@ -1,5 +1,5 @@
 /**
- * The twelve WM Analyst data router blocks for data the MCP server serves
+ * The twelve Penoptes Analyst data router blocks for data the MCP server serves
  * through RPC tools and cache keys a plain block could not read (#12114):
  * their builders, their block definitions, and the two payloads computed on
  * request (the energy shock scenario and keyword spikes).
@@ -295,7 +295,7 @@ export function buildConsumerPrices(overview: unknown, movers: unknown, fao: unk
   const market = countryName(CONSUMER_PRICE_MARKET);
   const elsewhere = input.scope && !scopeCodes(input.scope).has(CONSUMER_PRICE_MARKET) ? scopeLabel(input.scope) : '';
   const lines = [
-    `World Monitor tracks shelf prices of groceries at online retailers in one country only: ${market}. It tracks no other country's shop prices. ${snapshotLine(input.fetchedAt)}`.trim(),
+    `Penoptes tracks shelf prices of groceries at online retailers in one country only: ${market}. It tracks no other country's shop prices. ${snapshotLine(input.fetchedAt)}`.trim(),
   ];
   if (elsewhere) lines.push(`There is no price data for ${elsewhere} in this dataset, so it cannot show whether prices there rose or fell. The ${market} figures below say nothing about ${elsewhere}.`);
   if (isRow(overview)) {
@@ -563,7 +563,7 @@ export function buildChokepointDependencies(payloads: readonly unknown[], input:
   const covered = Array.isArray(manifest.chokepointIds) ? manifest.chokepointIds.map(String) : [];
   const coveredNames = covered.map((id) => CHOKEPOINTS.find((c) => c.id === id)?.name ?? clean(id, 30)).join(', ');
   const named = questionChokepoints(input.question);
-  const head = `How much of each country's imports of a commodity normally ships through a chokepoint, from World Monitor's supply-vulnerability model. ${snapshotLine(input.fetchedAt)}`.trim();
+  const head = `How much of each country's imports of a commodity normally ships through a chokepoint, from Penoptes's supply-vulnerability model. ${snapshotLine(input.fetchedAt)}`.trim();
   if (named.length === 0) {
     return [head, `It covers ${covered.length} chokepoints: ${coveredNames}. The question names none of them, so no rows were read. Ask about one of them by name.`].join('\n');
   }
@@ -651,7 +651,7 @@ export function buildGoodNews(source: unknown, geo: unknown, revoked: unknown, i
   const places = isRow(geo) ? rows(geo.events).filter((p) => num(p.count) !== null && clean(p.name, 40)) : [];
   if (!categories && places.length === 0) return null;
 
-  const lines = [`Positive news World Monitor collects from good-news, science and nature publishers. Headlines are the publishers' own words.${categories && Number.isFinite(collected) ? ` Collected ${utcMinute(collected)}.` : ''}`];
+  const lines = [`Positive news Penoptes collects from good-news, science and nature publishers. Headlines are the publishers' own words.${categories && Number.isFinite(collected) ? ` Collected ${utcMinute(collected)}.` : ''}`];
   if (categories) {
     const perCategory = Object.entries(GOOD_NEWS_CATEGORY_LABELS).map(([id, label]) => {
       const bucket = isRow(categories[id]) ? rows((categories[id] as Row).items) : [];
@@ -697,7 +697,7 @@ export function buildHotspotEscalation(payloads: readonly unknown[], input: Data
   const line = (r: HotspotEscalationReading) => `- ${clean(r.name, 40)}: ${r.combinedScore.toFixed(1)} (news ${int(r.components.newsActivity)}, instability ${int(r.components.ciiContribution)}, nearby events ${int(r.components.geoConvergence)}, military flights ${int(r.components.militaryActivity)}; fixed baseline ${r.staticBaseline})`;
   const { ordered, named } = namedFirst(readings, input.question, (r) => `${r.name} ${HOTSPOT_BY_ID.get(r.hotspotId)?.location ?? ''}`, ['hotspot', 'hotspots']);
   const lines = [
-    `Escalation level of ${readings.length} hotspots World Monitor watches, from 1 (calm) to 5 (most escalated), worked out for this answer. Each level is 70% four readings scored 0 to 100 (news matching the hotspot; the instability score of its countries; nearby events, which are protests, military flights and earthquakes within 300 km; and military flights near it) and 30% a fixed baseline for the hotspot on the same 1 to 5 scale. ${snapshotLine(input.fetchedAt)}`.trim(),
+    `Escalation level of ${readings.length} hotspots Penoptes watches, from 1 (calm) to 5 (most escalated), worked out for this answer. Each level is 70% four readings scored 0 to 100 (news matching the hotspot; the instability score of its countries; nearby events, which are protests, military flights and earthquakes within 300 km; and military flights near it) and 30% a fixed baseline for the hotspot on the same 1 to 5 scale. ${snapshotLine(input.fetchedAt)}`.trim(),
     'These are levels at this moment. No earlier levels are kept, so they cannot show which hotspot is rising or falling, or which is escalating fastest. Say so, then give the highest levels.',
     'Not counted in these levels: breaking-news flags, how fast news is arriving, and naval vessels.',
     named ? 'Hotspots the question names first, then the highest levels:' : 'Highest levels now:',
@@ -758,7 +758,7 @@ export async function computeEnergyShock(input: DatasetSourceInput): Promise<Sho
   const { pct: disruptionPct, asked } = shockDisruption(input.rawQuestion);
   if (!chokepoint || countries.length === 0) return { chokepoint: chokepoint?.name ?? null, disruptionPct, asked, scenarios: [] };
   // The handler reads its request only through `req`.
-  const ctx = { request: new Request('https://www.worldmonitor.app/api/chat-analyst'), pathParams: {}, headers: {} };
+  const ctx = { request: new Request('https://app.penoptes.space/api/chat-analyst'), pathParams: {}, headers: {} };
   const scenarios = await Promise.all(countries.map(async (country) => ({
     country: country.label,
     response: await computeEnergyShockScenario(ctx, { countryCode: country.code, chokepointId: chokepoint.id, disruptionPct, fuelMode: 'both' }),
@@ -807,10 +807,10 @@ export function buildEnergyShock(result: unknown, input: DatasetBuildInput): str
   const { chokepoint, disruptionPct, asked = null, scenarios } = result as unknown as ShockResult;
   if (scenarios.length === 0) {
     const missing = [input.scope?.countries.length ? '' : 'a single country', chokepoint ? '' : 'one of those chokepoints'].filter(Boolean).join(' or ');
-    return `World Monitor can model what a closed chokepoint does to one country's oil and gas supply. It needs a country and one of four chokepoints: Strait of Hormuz, Strait of Malacca, Suez Canal, Bab el-Mandeb. The question does not name ${missing || 'a single country'}, so no scenario was run. Say that, and ask which ${[input.scope?.countries.length ? '' : 'country', chokepoint ? '' : 'chokepoint'].filter(Boolean).join(' and ') || 'country'} to model. Do not estimate the impact from other data.`;
+    return `Penoptes can model what a closed chokepoint does to one country's oil and gas supply. It needs a country and one of four chokepoints: Strait of Hormuz, Strait of Malacca, Suez Canal, Bab el-Mandeb. The question does not name ${missing || 'a single country'}, so no scenario was run. Say that, and ask which ${[input.scope?.countries.length ? '' : 'country', chokepoint ? '' : 'chokepoint'].filter(Boolean).join(' and ') || 'country'} to model. Do not estimate the impact from other data.`;
   }
   const lines = [
-    `Scenario run for this question by World Monitor's energy shock model: ${chokepoint} ${disruptionPct}% closed.${shockShareNote(asked, disruptionPct)} It is a model estimate from customs, JODI and IEA statistics, not a forecast, and it sets no length for the closure. kb/d is thousand barrels a day.`,
+    `Scenario run for this question by Penoptes's energy shock model: ${chokepoint} ${disruptionPct}% closed.${shockShareNote(asked, disruptionPct)} It is a model estimate from customs, JODI and IEA statistics, not a forecast, and it sets no length for the closure. kb/d is thousand barrels a day.`,
     ...scenarios.flatMap((s) => shockScenarioLines(chokepoint!, s)),
   ];
   return capLines(lines.join('\n'), MAX_DATASET_BLOCK_CHARS);
@@ -844,7 +844,7 @@ export function buildKeywordSpikes(payload: unknown, input: DatasetBuildInput): 
   const made = typeof result.generatedAt === 'string' ? Date.parse(result.generatedAt) : NaN;
   const baseline = num(result.baseline_hours);
   const lines = [
-    `Words and names in far more news headlines than usual: stories of the last ${num(result.window_hours) ?? KEYWORD_SPIKE_WINDOW_HOURS} hours against${baseline !== null && baseline > 0 ? ` the ${baseline.toFixed(0)} hours before` : ' the hours before'}, over ${int(num(result.story_count) ?? 0)} stories from World Monitor's English-language news feeds.${Number.isFinite(made) ? ` Worked out ${utcMinute(made)}.` : ''}`,
+    `Words and names in far more news headlines than usual: stories of the last ${num(result.window_hours) ?? KEYWORD_SPIKE_WINDOW_HOURS} hours against${baseline !== null && baseline > 0 ? ` the ${baseline.toFixed(0)} hours before` : ' the hours before'}, over ${int(num(result.story_count) ?? 0)} stories from Penoptes's English-language news feeds.${Number.isFinite(made) ? ` Worked out ${utcMinute(made)}.` : ''}`,
     `A term is listed when at least ${DEFAULT_MIN_SPIKE_COUNT} stories carry it and that is well above its usual rate, or it was in no story of the hours before. These count news stories, not searches or social posts, and a term rising is not a judgement that the story matters.`,
   ];
   if (clean(result.note, 80)) lines.push('Some stories could not be read, so terms may be missing from this list.');

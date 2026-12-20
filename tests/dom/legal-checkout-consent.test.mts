@@ -19,7 +19,7 @@ import {
 } from '@/utils/legal-links';
 import { CHECKOUT_CONSENT_TEXT, EULA_PATH, PRIVACY_PATH, TERMS_PATH } from '../../shared/legal';
 
-const ORIGIN = 'https://worldmonitor.app';
+const ORIGIN = 'https://penoptes.space';
 
 function parse(html: string): HTMLElement {
   const host = document.createElement('div');

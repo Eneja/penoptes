@@ -165,8 +165,8 @@ describe('free-account cache reads skip _subscriptionCacheKeys', () => {
 
   const context = (freeAccount: boolean): McpToolExecutionContext => ({
     inboundHostClass: 'apex',
-    downstreamOrigin: 'https://api.worldmonitor.app',
-    downstreamOriginTag: 'https://api.worldmonitor.app',
+    downstreamOrigin: 'https://api.penoptes.space',
+    downstreamOriginTag: 'https://api.penoptes.space',
     ...(freeAccount ? { freeAccountAllowance: true as const } : {}),
   });
   const readKey = (key: string) => reads.some((url) => url.includes(key));

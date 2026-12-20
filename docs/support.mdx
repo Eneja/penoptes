@@ -1,24 +1,24 @@
 ---
 title: "Support & Contact"
-description: "Every World Monitor support channel — email, GitHub issues, and status page — with response-time expectations for each plan tier."
+description: "Every Penoptes support channel — email, GitHub issues, and status page — with response-time expectations for each plan tier."
 ---
 
 <Info>
-Machine-readable version for agents: [`/support.md`](https://www.worldmonitor.app/support.md)
+Machine-readable version for agents: [`/support.md`](https://app.penoptes.space/support.md)
 </Info>
 
 ## Channels
 
 | Concern | Channel |
 |---------|---------|
-| General support, account or billing issues | [support@worldmonitor.app](mailto:support@worldmonitor.app) |
-| Enterprise, sales, custom quotas | [enterprise@worldmonitor.app](mailto:enterprise@worldmonitor.app) |
-| Bug reports & feature requests | [GitHub issues](https://github.com/koala73/worldmonitor/issues) (public, open source) |
+| General support, account or billing issues | [support@penoptes.space](mailto:support@penoptes.space) |
+| Enterprise, sales, custom quotas | [enterprise@penoptes.space](mailto:enterprise@penoptes.space) |
+| Bug reports & feature requests | [GitHub issues](https://github.com/Eneja/penoptes/issues) (public, open source) |
 | Agent-reported failures, missing tools, wrong data | MCP tool [`report_issue`](/mcp-tools/meta#report_issue) or `POST /api/feedback/v1/submit-report`, credential-free. A person reads every report; no reply is sent. |
-| Service status & incidents | [status.worldmonitor.app](https://status.worldmonitor.app) — email subscription available |
-| Security vulnerabilities | See [security.txt](https://www.worldmonitor.app/.well-known/security.txt) |
+| Service status & incidents | [status.penoptes.space](https://status.penoptes.space) — email subscription available |
+| Security vulnerabilities | See [security.txt](https://app.penoptes.space/.well-known/security.txt) |
 
-The in-app contact form on [/pro](https://www.worldmonitor.app/pro) (`POST /api/leads/v1/submit-contact`) is Turnstile-protected and intended for humans in a browser; agents should use email instead.
+The in-app contact form on [/pro](https://app.penoptes.space/pro) (`POST /api/leads/v1/submit-contact`) is Turnstile-protected and intended for humans in a browser; agents should use email instead.
 
 ## Response expectations
 
@@ -30,11 +30,11 @@ When writing about an API issue, include your key prefix (never the full key), t
 
 ## Before you write in
 
-- **Is it an outage?** Check [status.worldmonitor.app](https://status.worldmonitor.app) and the public health probe `GET /api/health?compact=1`.
+- **Is it an outage?** Check [status.penoptes.space](https://status.penoptes.space) and the public health probe `GET /api/health?compact=1`.
 - **Find, create, or replace a `wm_` key** — follow [Find or replace your license / API key](/api-keys). Full keys are shown only once and cannot be recovered; revoke a lost key and create a replacement.
 - **Key rotation / limit increases** — [Authentication & Usage](/usage-auth), [Rate Limits](/usage-rate-limits), or email support.
-- **Billing self-serve** — invoices, cancel, and renew live in the customer portal at [worldmonitor.app/pro](https://www.worldmonitor.app/pro).
-- **Delete the signed-in account** — Avatar → **Plan & billing** → **Delete account**, then type `DELETE`. Cancelling a subscription is not account deletion. If you cannot sign in, email [support@worldmonitor.app](mailto:support@worldmonitor.app) from the account address so support can confirm the Clerk user id. Anonymous use has no server account; clear local site data instead. Export remains a support request.
+- **Billing self-serve** — invoices, cancel, and renew live in the customer portal at [penoptes.space/pro](https://app.penoptes.space/pro).
+- **Delete the signed-in account** — Avatar → **Plan & billing** → **Delete account**, then type `DELETE`. Cancelling a subscription is not account deletion. If you cannot sign in, email [support@penoptes.space](mailto:support@penoptes.space) from the account address so support can confirm the Clerk user id. Anonymous use has no server account; clear local site data instead. Export remains a support request.
 
 ## Related
 
@@ -45,4 +45,4 @@ When writing about an API issue, include your key prefix (never the full key), t
 
 A browser synthetic in `status-page-monitor.yml` checks the public status page hourly, including the 24-hour, 7-day, 30-day, and 90-day uptime figures. A data-fetch error, missing figure, or monitor infrastructure failure opens a tracking issue in GitHub; the next successful check closes it. Rendered evidence is retained with the workflow run for seven days. GitHub notification delivery depends on repository subscription settings.
 
-See [security and service status](https://www.worldmonitor.app/security/) for the status page and private vulnerability reporting links.
+See [security and service status](https://app.penoptes.space/security/) for the status page and private vulnerability reporting links.

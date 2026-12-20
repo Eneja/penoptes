@@ -30,7 +30,7 @@ describe('Vercel Analytics URL redaction', () => {
   it('strips checkout secrets, invite tokens, referral, and Clerk params', () => {
     const redacted = redactAnalyticsUrl({
       type: 'pageview',
-      url: 'https://www.worldmonitor.app/dashboard?email=a@b.com&license_key=SEKRET&subscription_id=sub_1&payment_id=pay_1&accept-business-invite=g1&token=tok123&access_token=qsecret&ref=abc&wm_referral=xyz&__clerk_handshake=h&__clerk_ticket=t&__clerk_foo=bar&checkoutProduct=pro&checkoutDiscount=SAVE&wm_checkout_account=79b0aa0042b3c056&wm_checkout_ref=REFCODE&wm_checkout_discount=DISC10&wm_checkout_product=pdt_1&tab=news',
+      url: 'https://app.penoptes.space/dashboard?email=a@b.com&license_key=SEKRET&subscription_id=sub_1&payment_id=pay_1&accept-business-invite=g1&token=tok123&access_token=qsecret&ref=abc&wm_referral=xyz&__clerk_handshake=h&__clerk_ticket=t&__clerk_foo=bar&checkoutProduct=pro&checkoutDiscount=SAVE&wm_checkout_account=79b0aa0042b3c056&wm_checkout_ref=REFCODE&wm_checkout_discount=DISC10&wm_checkout_product=pdt_1&tab=news',
     });
     // Parsed params, never substrings: URLSearchParams re-encodes '@' as %40,
     // so `!includes('a@b.com')` could not fail.
@@ -45,15 +45,15 @@ describe('Vercel Analytics URL redaction', () => {
   it('keeps a redacted absolute URL absolute', () => {
     const redacted = redactAnalyticsUrl({
       type: 'pageview',
-      url: 'https://www.worldmonitor.app/dashboard?token=tok123&tab=news',
+      url: 'https://app.penoptes.space/dashboard?token=tok123&tab=news',
     });
-    assert.ok(redacted.url.startsWith('https://www.worldmonitor.app/'), redacted.url);
+    assert.ok(redacted.url.startsWith('https://app.penoptes.space/'), redacted.url);
   });
 
   it('scrubs OAuth-style hash fragments without a ?', () => {
     const redacted = redactAnalyticsUrl({
       type: 'pageview',
-      url: 'https://www.worldmonitor.app/dashboard#access_token=xyz&token_type=Bearer',
+      url: 'https://app.penoptes.space/dashboard#access_token=xyz&token_type=Bearer',
     });
     assert.ok(!redacted.url.includes('xyz'));
   });
@@ -61,7 +61,7 @@ describe('Vercel Analytics URL redaction', () => {
   it('scrubs fragment-carried params', () => {
     const redacted = redactAnalyticsUrl({
       type: 'pageview',
-      url: 'https://www.worldmonitor.app/dashboard#/r?ref=abc&checkoutProduct=pro&keep=1',
+      url: 'https://app.penoptes.space/dashboard#/r?ref=abc&checkoutProduct=pro&keep=1',
     });
     assert.ok(!redacted.url.includes('ref=abc'));
     assert.ok(!redacted.url.includes('checkoutProduct'));
@@ -69,12 +69,12 @@ describe('Vercel Analytics URL redaction', () => {
   });
 
   it('keeps a redacted relative URL relative', () => {
-    assert.equal(redactSensitiveUrl('/dashboard?ref=abc&tab=news', 'https://www.worldmonitor.app'), '/dashboard?tab=news');
-    assert.equal(redactSensitiveUrl('/?ref=abc', 'https://www.worldmonitor.app'), '/');
+    assert.equal(redactSensitiveUrl('/dashboard?ref=abc&tab=news', 'https://app.penoptes.space'), '/dashboard?tab=news');
+    assert.equal(redactSensitiveUrl('/?ref=abc', 'https://app.penoptes.space'), '/');
   });
 
   it('returns the original event object when nothing is sensitive', () => {
-    const event = { type: 'pageview', url: 'https://www.worldmonitor.app/dashboard?tab=news' } as const;
+    const event = { type: 'pageview', url: 'https://app.penoptes.space/dashboard?tab=news' } as const;
     assert.equal(redactAnalyticsUrl(event), event);
   });
 
@@ -106,7 +106,7 @@ describe('boot-time URL strip', () => {
   }
 
   it('removes unread secrets (email, license_key)', () => {
-    const replaced = runBootStrip('https://www.worldmonitor.app/dashboard?email=a@b.com&license_key=SEKRET&tab=news');
+    const replaced = runBootStrip('https://app.penoptes.space/dashboard?email=a@b.com&license_key=SEKRET&tab=news');
     assert.equal(replaced.length, 1);
     const params = new URLSearchParams(replaced[0]!.split('?')[1]);
     assert.equal(params.get('email'), null);
@@ -119,9 +119,9 @@ describe('boot-time URL strip', () => {
     // acceptor, handleCheckoutReturn, and the Clerk SDK (__clerk_status /
     // __clerk_ticket, read after requestIdleCallback) all run after main.ts.
     for (const href of [
-      'https://www.worldmonitor.app/dashboard?ref=abc&checkoutProduct=pro&accept-business-invite=g1&token=tok123&subscription_id=sub_1&tab=news',
-      'https://www.worldmonitor.app/?__clerk_status=verified&__clerk_created_session=sess_1&__clerk_ticket=tkt_1',
-      'https://www.worldmonitor.app/dashboard#/r?ref=abc&checkoutProduct=pro',
+      'https://app.penoptes.space/dashboard?ref=abc&checkoutProduct=pro&accept-business-invite=g1&token=tok123&subscription_id=sub_1&tab=news',
+      'https://app.penoptes.space/?__clerk_status=verified&__clerk_created_session=sess_1&__clerk_ticket=tkt_1',
+      'https://app.penoptes.space/dashboard#/r?ref=abc&checkoutProduct=pro',
     ]) {
       assert.equal(runBootStrip(href).length, 0, href);
     }
@@ -140,12 +140,12 @@ describe('boot-time URL strip', () => {
 describe('one sensitive-param list for every telemetry vendor', () => {
   it('the DebugBear gate matches exactly what analytics redacts', () => {
     for (const key of ['ref', 'wm_referral', 'accept-business-invite', 'token', 'invite_token', '__clerk_ticket', '__clerk_status', '__clerk_handshake', 'checkoutReferral', 'email', 'license_key', 'wm_checkout_account', 'wm_checkout_ref', 'wm_checkout_discount']) {
-      const href = `https://www.worldmonitor.app/dashboard?${key}=v&tab=news`;
+      const href = `https://app.penoptes.space/dashboard?${key}=v&tab=news`;
       assert.equal(urlCarriesSensitiveParams(href), true, `${key} must hold DebugBear`);
       const redacted = redactAnalyticsUrl({ type: 'pageview', url: href });
       assert.equal(new URL(redacted.url).searchParams.get(key), null, `${key} must be redacted for Vercel`);
     }
-    assert.equal(urlCarriesSensitiveParams('https://www.worldmonitor.app/dashboard?tab=news&utm_source=x'), false);
+    assert.equal(urlCarriesSensitiveParams('https://app.penoptes.space/dashboard?tab=news&utm_source=x'), false);
     assert.equal(urlCarriesSensitiveParams(undefined), false);
   });
 
@@ -158,11 +158,11 @@ describe('one sensitive-param list for every telemetry vendor', () => {
 });
 
 describe('the orbital lookup route', () => {
-  const href = 'https://www.worldmonitor.app/?lat=20&lon=50#orbital=25.1120,55.1390&view=full';
+  const href = 'https://app.penoptes.space/?lat=20&lon=50#orbital=25.1120,55.1390&view=full';
 
   it('holds DebugBear while the fragment names a point', () => {
     assert.equal(urlCarriesSensitiveParams(href), true);
-    assert.equal(urlCarriesSensitiveParams('https://www.worldmonitor.app/?lat=20&lon=50#view=full'), false);
+    assert.equal(urlCarriesSensitiveParams('https://app.penoptes.space/?lat=20&lon=50#view=full'), false);
   });
 
   it('drops the point from analytics and Sentry URLs and keeps the view', () => {
@@ -178,7 +178,7 @@ describe('the orbital lookup route', () => {
   it('drops the point from the Umami page and referrer URLs', () => {
     // Umami's beforeSend hook passes url and referrer through redactSensitiveUrl.
     for (const raw of [href, '/?lat=20&lon=50#orbital=25.1120,55.1390&view=full']) {
-      const redacted = redactSensitiveUrl(raw, 'https://www.worldmonitor.app');
+      const redacted = redactSensitiveUrl(raw, 'https://app.penoptes.space');
       assert.equal(/25\.11|55\.13/.test(redacted), false, redacted);
     }
     assert.match(read('src/services/analytics.ts'), /for \(const field of \['url', 'referrer'\] as const\)[\s\S]*?redactSensitiveUrl\(raw, window\.location\?\.origin\)/);

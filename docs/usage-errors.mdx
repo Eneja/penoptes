@@ -1,6 +1,6 @@
 ---
 title: "Errors"
-description: "Standard World Monitor API error shape, common HTTP status codes, JSON-RPC error envelopes, and safe retry strategies for transient failures."
+description: "Standard Penoptes API error shape, common HTTP status codes, JSON-RPC error envelopes, and safe retry strategies for transient failures."
 ---
 
 ## Error shape
@@ -53,13 +53,13 @@ Other `/api/*` paths — including anonymous public reads like `GET /api/bootstr
 
 ### Calls from Cloudflare Workers need an API key
 
-Cloudflare refuses `/api/*` requests that come from a Cloudflare Worker on another domain unless the request carries credentials. The request never reaches World Monitor, so it has no `x-vercel-id` header. This applies to platforms that run your server code on Workers, as well as to Workers you deploy yourself.
+Cloudflare refuses `/api/*` requests that come from a Cloudflare Worker on another domain unless the request carries credentials. The request never reaches Penoptes, so it has no `x-vercel-id` header. This applies to platforms that run your server code on Workers, as well as to Workers you deploy yourself.
 
 Send your key in `X-WorldMonitor-Key` on every request:
 
 ```http
 GET /api/intelligence/v1/get-country-risk?country_code=SG HTTP/1.1
-Host: api.worldmonitor.app
+Host: api.penoptes.space
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
@@ -71,7 +71,7 @@ The refusal is a `401` with this body:
 {
   "error": "api_key_required",
   "code": "worker_request_without_key",
-  "message": "Requests to /api/* from a Cloudflare Worker outside worldmonitor.app must send an API key in the X-WorldMonitor-Key header. IP allowlisting is not needed."
+  "message": "Requests to /api/* from a Cloudflare Worker outside penoptes.space must send an API key in the X-WorldMonitor-Key header. IP allowlisting is not needed."
 }
 ```
 
@@ -101,12 +101,12 @@ Generated RPC handlers preserve the same billing decision in their native error 
 | `Rate-limit service temporarily unavailable` | 503 with `X-RateLimit-Mode: degraded` and `Retry-After: 5`: the desktop-key counter could not be read, so the request was refused rather than served unmetered. Retry. |
 | `Desktop key limit reached for this account` | 403: the account has more working keys than its plan allows desktop keys (Pro 2, Pro Business 3) — typically an API-plan owner who moved to Pro. The oldest keys keep working; revoke one to free a slot. |
 | `This endpoint requires an API plan` | 403 from the gateway when a desktop key reaches a gateway-served `/api/v2/` path. The other API-only surfaces — the shipping webhook routes, the MCP endpoint and OAuth authorize — are served by their own edges, whose validators accept only API keys: a desktop key there is `401 Invalid API key` (OAuth authorize renders it as `invalid_key`). Use an API key from an API plan. |
-| `Desktop keys work only in the World Monitor desktop app and self-hosted dashboards. …` | 403 when a [desktop key](/api-keys#desktop-keys) is sent by a script, SDK or other client instead of the desktop app or a self-hosted dashboard. The request does not count against the desktop-key ceiling. Use an API Starter or API Business key. |
+| `Desktop keys work only in the Penoptes desktop app and self-hosted dashboards. …` | 403 when a [desktop key](/api-keys#desktop-keys) is sent by a script, SDK or other client instead of the desktop app or a self-hosted dashboard. The request does not count against the desktop-key ceiling. Use an API Starter or API Business key. |
 | `Service temporarily unavailable` | Upstash or another hard dependency missing at request time. |
 | `service_unavailable` | Signing secret / required env not configured. |
 | `Failed to enqueue scenario job` | Redis pipeline failure on `/api/scenario/v1/run-scenario`. |
 | `subscription_lapsed` | The provider confirmed coverage ended. Non-OAuth handlers and an MCP lapse that lands during an in-flight Pro call can emit this terminal response with `X-Billing-Verification: subscription_lapsed`; resubscribe rather than retry. At the OAuth entitlement pre-check, the same provider-confirmed lapse is reclassified onto the restricted free-account path instead. |
-| `payment_failed` | The subscription's renewal charge failed, its access grace has ended, and the billing provider is still retrying the charge. The account is paused, not cancelled. Terminal 403 with `X-Billing-Verification: payment_failed` and no `Retry-After`; the body is `Payment failed. Update your payment method at https://www.worldmonitor.app/dashboard?billing=portal to restore access.` Update the payment method in the billing portal rather than retrying or starting a new checkout, which is blocked while the charge is retried. Once the unpaid period ends without a successful charge, the code becomes `subscription_lapsed`. Like a lapse, the OAuth entitlement pre-check and MCP admit the account onto the free-account path, and MCP denies Pro-only tools with `reason: "payment-failed"`. |
+| `payment_failed` | The subscription's renewal charge failed, its access grace has ended, and the billing provider is still retrying the charge. The account is paused, not cancelled. Terminal 403 with `X-Billing-Verification: payment_failed` and no `Retry-After`; the body is `Payment failed. Update your payment method at https://app.penoptes.space/dashboard?billing=portal to restore access.` Update the payment method in the billing portal rather than retrying or starting a new checkout, which is blocked while the charge is retried. Once the unpaid period ends without a successful charge, the code becomes `subscription_lapsed`. Like a lapse, the OAuth entitlement pre-check and MCP admit the account onto the free-account path, and MCP denies Pro-only tools with `reason: "payment-failed"`. |
 | `renewal_verification_pending` | Your subscription recently expired locally and the server is re-confirming it with the billing provider. Retryable 503 — honor `Retry-After` (1-60s); a renewed subscription typically recovers within one or two retries. |
 | `renewal_verification_failed` | The provider re-check could not complete and is in a short cooldown. Retryable 503 — honor `Retry-After`. |
 | `entitlement_verification_unavailable` | The billing backend produced no answer about your access — unreachable, erroring, or rejecting the server's own credential — so the denial states nothing about your plan and must never be read as one. Emitted on every authenticated surface (`wm_` API keys, bootstrap, session/bearer tier checks, MCP). Retryable 503 with `Retry-After: 5` and `X-Billing-Verification: entitlement_verification_unavailable`. |
@@ -141,6 +141,6 @@ For mutations this avoids duplicating the side effect, including async enqueues 
 ## Debugging
 
 - Every edge response includes `x-vercel-id` and `x-worldmonitor-deploy` headers — include those when reporting issues. An agent can send `x-vercel-id` as the `requestId` of a `report_issue` call.
-- A response without `x-vercel-id` came from Cloudflare, not from World Monitor. Report its `cf-ray` value instead. Check this in a server-side client or the browser's network panel: cross-origin JavaScript cannot read `x-vercel-id`, so `response.headers.get('x-vercel-id')` returns `null` even when World Monitor answered. The most common cause is a [call from a Cloudflare Worker without an API key](#calls-from-cloudflare-workers-need-an-api-key).
-- Sentry alerts forward to [status.worldmonitor.app](https://status.worldmonitor.app/).
+- A response without `x-vercel-id` came from Cloudflare, not from Penoptes. Report its `cf-ray` value instead. Check this in a server-side client or the browser's network panel: cross-origin JavaScript cannot read `x-vercel-id`, so `response.headers.get('x-vercel-id')` returns `null` even when Penoptes answered. The most common cause is a [call from a Cloudflare Worker without an API key](#calls-from-cloudflare-workers-need-an-api-key).
+- Sentry alerts forward to [status.penoptes.space](https://status.penoptes.space/).
 - `GET /api/health` and `GET /api/seed-health` show per-seed freshness; a stale seed is the most common root cause of unexpected empty payloads.

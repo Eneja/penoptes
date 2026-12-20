@@ -160,7 +160,7 @@ export default async function handler(req, ctx) {
     if (typeof uri !== 'string' || !isAllowedRedirectUri(uri)) {
       return jsonResp({
         error: 'invalid_redirect_uri',
-        error_description: `Redirect URI not allowed: ${uri}. Allowed: http loopback and the MCP client callbacks listed at https://www.worldmonitor.app/docs/mcp-overview#redirect-uri-allowlist`,
+        error_description: `Redirect URI not allowed: ${uri}. Allowed: http loopback and the MCP client callbacks listed at https://app.penoptes.space/docs/mcp-overview#redirect-uri-allowlist`,
       }, 400);
     }
   }

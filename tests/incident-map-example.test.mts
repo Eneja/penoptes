@@ -835,7 +835,7 @@ it('createRemoteIncidentClient serializes GET paths, queries, X-WorldMonitor-Key
   });
 
   const client = createRemoteIncidentClient({
-    apiBaseUrl: 'https://api.worldmonitor.app',
+    apiBaseUrl: 'https://api.penoptes.space',
     apiKey: 'wm_test_key_123',
   });
 

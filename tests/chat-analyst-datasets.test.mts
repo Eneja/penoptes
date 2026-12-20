@@ -1,4 +1,4 @@
-// #12011: WM Analyst answered "no data" for datasets World Monitor holds
+// #12011: Penoptes Analyst answered "no data" for datasets Penoptes holds
 // (earthquakes, fires, military posture, chokepoints, cyber, outages,
 // sanctions, displacement, airport delays, focal points, US macro series).
 // A question now loads the dataset it asks about; any other question loads
@@ -233,7 +233,7 @@ describe('analyst dataset blocks from a production snapshot', () => {
       for (const block of blocks) {
         assert.equal(block.loaded, true, `${probe.id}: ${block.id} did not load`);
         assert.ok(block.text.startsWith(DATASET_SECTION_PREFIX), block.text.slice(0, 60));
-        assert.match(block.text, /\nIn World Monitor: the .+\.$/, `${probe.id}: no dashboard pointer`);
+        assert.match(block.text, /\nIn Penoptes: the .+\.$/, `${probe.id}: no dashboard pointer`);
         assert.ok(block.text.length <= MAX_DATASET_BLOCK_CHARS + 200, `${probe.id}: ${block.text.length} chars`);
         // The block carries the fact the probe's answer is scored on.
         for (const pattern of probe.answered) assert.match(block.text, new RegExp(pattern), `${probe.id}: /${pattern}/`);
@@ -895,7 +895,7 @@ describe('analyst dataset blocks are sanitized', () => {
       const question = 'Were there any significant earthquakes in the last 24 hours?';
       const ctx = await assembleAnalystContext(undefined, 'all', question, question);
       const turn = buildAnalystUserTurn(ctx, 'all', question);
-      const section = turn.slice(turn.indexOf('## World Monitor Data: Earthquakes'), turn.indexOf('In World Monitor:'));
+      const section = turn.slice(turn.indexOf('## Penoptes Data: Earthquakes'), turn.indexOf('In Penoptes:'));
       assert.match(section, /Offshore Honshu/);
       assert.doesNotMatch(section, /\[1\]/, 'only the numbered article line may carry [1]');
       assert.match(turn, /\[1\] Significant earthquake rattles northern Japan/);
@@ -929,8 +929,8 @@ describe('a dataset that cannot be read says so instead of reading as "none"', (
     for (const [name, result] of Object.entries(reads)) {
       const [block] = await blocksFor('Were there any significant earthquakes in the last 24 hours?', 'all', async () => result);
       assert.equal(block!.loaded, false, name);
-      assert.ok(block!.text.startsWith(`World Monitor Data: Earthquakes\n${DEFAULT_DATASET_FAILURE_LINE}`), name);
-      assert.match(block!.text, /In World Monitor: the Natural Events map layer\.$/, name);
+      assert.ok(block!.text.startsWith(`Penoptes Data: Earthquakes\n${DEFAULT_DATASET_FAILURE_LINE}`), name);
+      assert.match(block!.text, /In Penoptes: the Natural Events map layer\.$/, name);
     }
   });
 
@@ -941,11 +941,11 @@ describe('a dataset that cannot be read says so instead of reading as "none"', (
     const staticText = datasetFailureSection({ ...base, failureLine: `  ${customLine}  ` });
     assert.equal(
       staticText,
-      `World Monitor Data: Energy Shock Scenario\n${customLine}\nIn World Monitor: the Supply Chain panel.`,
+      `Penoptes Data: Energy Shock Scenario\n${customLine}\nIn Penoptes: the Supply Chain panel.`,
     );
 
     const noLocationText = datasetFailureSection({ title: 'Energy Shock Scenario', panels: [], layers: [], failureLine: customLine });
-    assert.equal(noLocationText, `World Monitor Data: Energy Shock Scenario\n${customLine}`);
+    assert.equal(noLocationText, `Penoptes Data: Energy Shock Scenario\n${customLine}`);
 
     const scope = resolveQuestionScope('If Hormuz closed for a month, how hard would Japan be hit?').scope;
     const dynamicText = datasetFailureSection(
@@ -957,7 +957,7 @@ describe('a dataset that cannot be read says so instead of reading as "none"', (
     );
     assert.equal(
       dynamicText,
-      'World Monitor Data: Energy Shock Scenario\nScenario failed for Japan (if hormuz closed for a month how hard would japan be hit).\nIn World Monitor: the Supply Chain panel.',
+      'Penoptes Data: Energy Shock Scenario\nScenario failed for Japan (if hormuz closed for a month how hard would japan be hit).\nIn Penoptes: the Supply Chain panel.',
     );
 
     const restoreConsole = silenceConsole();
@@ -970,7 +970,7 @@ describe('a dataset that cannot be read says so instead of reading as "none"', (
       ]) {
         assert.equal(
           datasetFailureSection(def),
-          `World Monitor Data: Energy Shock Scenario\n${DEFAULT_DATASET_FAILURE_LINE}\nIn World Monitor: the Supply Chain panel.`,
+          `Penoptes Data: Energy Shock Scenario\n${DEFAULT_DATASET_FAILURE_LINE}\nIn Penoptes: the Supply Chain panel.`,
         );
       }
     } finally {
@@ -993,7 +993,7 @@ describe('a dataset that cannot be read says so instead of reading as "none"', (
     // The change log fails, the standing totals load: "new this week" is unknown, not none.
     const [sanctions] = await blocksFor('What new sanctions were announced this week?', 'all', failing('sanctions:changes:v1'));
     assert.equal(sanctions!.loaded, true);
-    assert.match(sanctions!.text, /^World Monitor Data: Sanctions\nNot loaded for this answer: the list-change log for the past 7 days\. That is a loading failure, not a reading of zero: do not report it as "none" or "no new"/);
+    assert.match(sanctions!.text, /^Penoptes Data: Sanctions\nNot loaded for this answer: the list-change log for the past 7 days\. That is a loading failure, not a reading of zero: do not report it as "none" or "no new"/);
     assert.match(sanctions!.text, /Standing designations tracked: 25,716\./);
     // The totals' own "new since the previous snapshot: 0" was read as "no new
     // sanctions this week" in a real answer: it stays out while the log is missing.
@@ -1078,7 +1078,7 @@ describe('assembleAnalystContext loads dataset blocks only when asked (#12011)',
       for (const focus of ['geo', 'market', 'economic', 'military']) {
         const question = 'Were there any significant earthquakes in the last 24 hours?';
         const ctx = await assembleAnalystContext(undefined, focus, question, question);
-        assert.match(buildAnalystUserTurn(ctx, focus, question), /## World Monitor Data: Earthquakes\n/, focus);
+        assert.match(buildAnalystUserTurn(ctx, focus, question), /## Penoptes Data: Earthquakes\n/, focus);
         assert.ok(ctx.activeSources.includes('Quakes'), focus);
       }
     } finally {
@@ -1091,7 +1091,7 @@ describe('assembleAnalystContext loads dataset blocks only when asked (#12011)',
     try {
       const priorUserTurns = ['Were there any significant earthquakes in Japan this week?', 'What about Chile?'];
       const ctx = await assembleAnalystContext(undefined, 'all', 'What about Peru? What about Chile?', 'What about Peru?', { priorUserTurns });
-      assert.match(buildAnalystUserTurn(ctx, 'all', 'What about Peru?'), /## World Monitor Data: Earthquakes\n/);
+      assert.match(buildAnalystUserTurn(ctx, 'all', 'What about Peru?'), /## Penoptes Data: Earthquakes\n/);
       assert.ok(ctx.activeSources.includes('Quakes'));
     } finally {
       harness.restore();
@@ -1111,8 +1111,8 @@ describe('assembleAnalystContext loads dataset blocks only when asked (#12011)',
         const before = { ...ctx, datasetBlocks: undefined };
         assert.equal(buildAnalystUserTurn(ctx, 'all', question), buildAnalystUserTurn(before, 'all', question));
         assert.equal(buildAnalystSystemPrompt(ctx, 'all'), buildAnalystSystemPrompt(before, 'all'));
-        assert.doesNotMatch(buildAnalystUserTurn(ctx, 'all', question), /World Monitor Data/);
-        assert.doesNotMatch(buildAnalystSystemPrompt(ctx, 'all'), /World Monitor's own live datasets/);
+        assert.doesNotMatch(buildAnalystUserTurn(ctx, 'all', question), /Penoptes Data/);
+        assert.doesNotMatch(buildAnalystSystemPrompt(ctx, 'all'), /Penoptes's own live datasets/);
       }
     } finally {
       harness.restore();
@@ -1125,7 +1125,7 @@ describe('assembleAnalystContext loads dataset blocks only when asked (#12011)',
     try {
       const question = 'Were there any significant earthquakes in the last 24 hours?';
       const ctx = await assembleAnalystContext(undefined, 'all', question, question);
-      assert.match(buildAnalystUserTurn(ctx, 'all', question), /## World Monitor Data: Earthquakes\nThis dataset did not load for this answer/);
+      assert.match(buildAnalystUserTurn(ctx, 'all', question), /## Penoptes Data: Earthquakes\nThis dataset did not load for this answer/);
       assert.ok(!ctx.activeSources.includes('Quakes'));
       const baseline = await assembleAnalystContext(undefined, 'all', 'What is happening in Taiwan?', 'What is happening in Taiwan?');
       assert.equal(ctx.degraded, baseline.degraded);
@@ -1143,7 +1143,7 @@ describe('assembleAnalystContext loads dataset blocks only when asked (#12011)',
       const ctx = await assembleAnalystContext(undefined, 'all', question, question);
       const turn = buildAnalystUserTurn(ctx, 'all', question);
       const articles = turn.indexOf('## Matched News Articles\n[1] Significant earthquake rattles northern Japan');
-      const quakes = turn.indexOf('## World Monitor Data: Earthquakes');
+      const quakes = turn.indexOf('## Penoptes Data: Earthquakes');
       assert.ok(articles >= 0, 'the cited article keeps its [1]');
       assert.ok(quakes > articles, 'the dataset section comes after the articles');
       assert.ok(quakes < turn.indexOf('## Top Risk Countries') || !turn.includes('## Top Risk Countries'));
@@ -1313,7 +1313,7 @@ describe('assembleAnalystContext loads dataset blocks only when asked (#12011)',
     assert.match(block!.text, /Newest month UCDP has published: 2026-10/);
     assert.match(block!.text, /Myanmar \(Burma\) \(528 deaths, 107 events in window\): 2026-10: 318 deaths \(62 events\); 2026-09: 210 deaths \(45 events\)/);
     assert.match(block!.text, /sample only, not a complete total/);
-    assert.match(block!.text, /\nIn World Monitor: the Armed Conflict Events panel and the Armed Conflict Events map layer\.$/);
+    assert.match(block!.text, /\nIn Penoptes: the Armed Conflict Events panel and the Armed Conflict Events map layer\.$/);
 
     // Global question ranks highest-fatality countries in the newest published month.
     const globalOut = buildConflictEvents(monthlyPayload, bootstrapPayload, input('Which countries had the most armed conflict deaths?'))!;

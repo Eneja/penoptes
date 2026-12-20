@@ -1,9 +1,9 @@
-# World Monitor threat model (OSS Scanner)
+# Penoptes threat model (OSS Scanner)
 
 ## What this project does and where untrusted input enters
 
-World Monitor is a real-time geopolitical and markets intelligence dashboard
-(worldmonitor.app), with a free tier, a paid Pro tier, a public REST/RPC API,
+Penoptes is a real-time geopolitical and markets intelligence dashboard
+(penoptes.space), with a free tier, a paid Pro tier, a public REST/RPC API,
 an MCP server, and a Tauri desktop app. One repository holds every deployed
 component:
 
@@ -50,7 +50,7 @@ Untrusted input:
   metadata addresses. The RSS proxy only fetches allowlisted domains,
   re-checked on every redirect (`api/_rss-allowed-domains.js`,
   `api/_notification-webhook-ssrf.ts`, `api/mcp-proxy.ts`).
-- Feed content cannot execute script on worldmonitor.app. CSP is
+- Feed content cannot execute script on penoptes.space. CSP is
   `script-src 'self'`, and HTML is only written through the safe-HTML helpers
   enforced by `scripts/enforce-safe-html.mjs`.
 - OAuth and MCP grants: redirect URIs, PKCE, `state`, and token audience are
@@ -142,7 +142,7 @@ Redis, Convex and upstream fetches.
   entitlements without paying.
 - **High**: cross-user read or write (IDOR) of API keys, notification channels,
   alert rules or billing state; SSRF reaching internal, loopback or metadata
-  addresses, or bypassing the RSS allowlist; stored XSS on worldmonitor.app
+  addresses, or bypassing the RSS allowlist; stored XSS on penoptes.space
   executing despite CSP; Pro-only data or MCP tools reachable without a Pro
   entitlement; OAuth/MCP token theft or grant confusion; another local process
   or an untrusted window reaching desktop secrets or the sidecar; one user's

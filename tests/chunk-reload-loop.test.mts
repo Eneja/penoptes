@@ -137,7 +137,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
   it('a blocked Sentry chunk never reloads the page, on any load', async () => {
     setWindow({ sessionStorage: fakeStorage(), localStorage: fakeStorage() });
     const blocked = new TypeError(
-      'Failed to fetch dynamically imported module: https://www.worldmonitor.app/assets/sentry-init-AbC12345.js',
+      'Failed to fetch dynamically imported module: https://app.penoptes.space/assets/sentry-init-AbC12345.js',
     );
     let reloads = 0;
     for (let i = 0; i < 3; i += 1) {
@@ -154,7 +154,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
   it('does not preventDefault a Sentry chunk failure, so Vite still rejects the import', async () => {
     setWindow({ sessionStorage: fakeStorage(), localStorage: fakeStorage() });
     const blocked = new TypeError(
-      'Failed to fetch dynamically imported module: https://www.worldmonitor.app/assets/sentry-AbC12345.js',
+      'Failed to fetch dynamically imported module: https://app.penoptes.space/assets/sentry-AbC12345.js',
     );
     const { installChunkReloadGuard } = await freshGuardModule();
     const target = new EventTarget();
@@ -205,7 +205,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
     let reloads = 0;
     installChunkReloadGuard('build-A', { eventTarget: target, reload: () => { reloads += 1; } });
     const stale = new TypeError(
-      'Failed to fetch dynamically imported module: https://www.worldmonitor.app/assets/MarketPanel-Xy98765.js',
+      'Failed to fetch dynamically imported module: https://app.penoptes.space/assets/MarketPanel-Xy98765.js',
     );
     assert.equal(await sentryLoadAttempt(target, stale), stale);
     await settle();
@@ -215,7 +215,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
   it('a lazy import that Vite fulfills with undefined reloads once and does not yield a module', async () => {
     setWindow({ sessionStorage: fakeStorage(), localStorage: fakeStorage() });
     const stale = new TypeError(
-      'Failed to fetch dynamically imported module: https://finance.worldmonitor.app/assets/MapContainer-BOSxSEpN.js',
+      'Failed to fetch dynamically imported module: https://finance.penoptes.space/assets/MapContainer-BOSxSEpN.js',
     );
     let reloads = 0;
     const thrown: unknown[] = [];
@@ -245,7 +245,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
   it('reloads a lazy import once when its preload error is claimed as a Sentry chunk', async () => {
     setWindow({ sessionStorage: fakeStorage(), localStorage: fakeStorage() });
     const blocked = new TypeError(
-      'Failed to fetch dynamically imported module: https://www.worldmonitor.app/assets/sentry-init-AbC12345.js',
+      'Failed to fetch dynamically imported module: https://app.penoptes.space/assets/sentry-init-AbC12345.js',
     );
     let reloads = 0;
     for (let i = 0; i < 3; i += 1) {
@@ -269,7 +269,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
   it('counts the preload event and the lazy import as one reload', async () => {
     setWindow({ sessionStorage: fakeStorage(), localStorage: fakeStorage() });
     const stale = new TypeError(
-      'Failed to fetch dynamically imported module: https://www.worldmonitor.app/assets/MarketPanel-Xy98765.js',
+      'Failed to fetch dynamically imported module: https://app.penoptes.space/assets/MarketPanel-Xy98765.js',
     );
     const { installChunkReloadGuard, readChunkModule } = await freshGuardModule();
     const target = new EventTarget();
@@ -349,7 +349,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
       sessionStorage: fakeStorage(),
       localStorage: fakeStorage(),
       location: {
-        href: 'https://www.worldmonitor.app/dashboard?lat=20#panel',
+        href: 'https://app.penoptes.space/dashboard?lat=20#panel',
         replace: (url: string) => { replaced.push(url); },
         reload: () => { hardReloads += 1; },
       },
@@ -372,8 +372,8 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
   it('replaces an existing cache-busting param instead of duplicating it, and falls back to reload on non-HTTP URLs', async () => {
     const { CHUNK_RELOAD_QUERY_PARAM, buildCacheBustedReloadUrl, reloadBypassingEdgeCache } = await freshGuardModule();
     assert.equal(
-      buildCacheBustedReloadUrl(`https://www.worldmonitor.app/dashboard?${CHUNK_RELOAD_QUERY_PARAM}=111&view=map#top`, 222),
-      `https://www.worldmonitor.app/dashboard?${CHUNK_RELOAD_QUERY_PARAM}=222&view=map#top`,
+      buildCacheBustedReloadUrl(`https://app.penoptes.space/dashboard?${CHUNK_RELOAD_QUERY_PARAM}=111&view=map#top`, 222),
+      `https://app.penoptes.space/dashboard?${CHUNK_RELOAD_QUERY_PARAM}=222&view=map#top`,
     );
     assert.equal(buildCacheBustedReloadUrl('tauri://localhost/dashboard', 222), null);
     assert.equal(buildCacheBustedReloadUrl('file:///app/index.html', 222), null);
@@ -400,7 +400,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
     let hardReloads = 0;
     setWindow({
       location: {
-        href: 'https://www.worldmonitor.app/dashboard',
+        href: 'https://app.penoptes.space/dashboard',
         replace: () => { throw new Error('NS_ERROR_NOT_AVAILABLE'); },
         reload: () => { hardReloads += 1; },
       },
@@ -414,7 +414,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
     _resetPageUnloadSignalForTests();
     setWindow({
       location: {
-        href: 'https://www.worldmonitor.app/dashboard',
+        href: 'https://app.penoptes.space/dashboard',
         replace: () => { throw new Error('NS_ERROR_NOT_AVAILABLE'); },
         reload: () => { throw new Error('NS_ERROR_NOT_AVAILABLE'); },
       },
@@ -430,7 +430,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
     const replaced: string[] = [];
     setWindow({
       location: {
-        href: 'https://www.worldmonitor.app/dashboard',
+        href: 'https://app.penoptes.space/dashboard',
         replace: (url: string) => { replaced.push(url); },
         reload: () => { throw new Error('unexpected reload'); },
       },
@@ -445,7 +445,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
     const historyCalls: Array<{ state: unknown; url: string }> = [];
     const savedState = { from: 'previous' };
     setWindow({
-      location: { href: 'https://www.worldmonitor.app/dashboard?_wm_reload=1700000000000&lat=10#alerts' },
+      location: { href: 'https://app.penoptes.space/dashboard?_wm_reload=1700000000000&lat=10#alerts' },
       history: {
         state: savedState,
         replaceState: (state: unknown, _title: string, url: string) => { historyCalls.push({ state, url }); },
@@ -460,7 +460,7 @@ describe('deferred Sentry loader claims its own chunk failures', () => {
   it('leaves history untouched on boot when no cache-busting reload param is present', async () => {
     let calls = 0;
     setWindow({
-      location: { href: 'https://www.worldmonitor.app/dashboard?lat=10' },
+      location: { href: 'https://app.penoptes.space/dashboard?lat=10' },
       history: {
         state: null,
         replaceState: () => { calls += 1; },

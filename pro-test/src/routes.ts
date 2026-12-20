@@ -1,5 +1,5 @@
 export const DASHBOARD_PATH = '/dashboard';
-export const DASHBOARD_URL = 'https://www.worldmonitor.app/dashboard';
+export const DASHBOARD_URL = 'https://app.penoptes.space/dashboard';
 // Guarded checkout-return contract (mirrors the dashboard's
 // buildDashboardCheckoutReturnUrl). Use this as the Dodo `return_url`: unlike
 // `?wm_checkout=success`, the `return` marker only reconciles success when

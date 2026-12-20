@@ -16,7 +16,7 @@ afterEach(() => {
 describe('publicRpcFetch', () => {
   it('allows the Swahili digest through the shared public cache contract', () => {
     assert.equal(
-      isPublicSharedRpcRequest('https://api.worldmonitor.app/api/news/v1/list-feed-digest?variant=full&lang=sw&public=1'),
+      isPublicSharedRpcRequest('https://api.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=sw&public=1'),
       true,
     );
   });
@@ -24,27 +24,27 @@ describe('publicRpcFetch', () => {
   it('allows canonical sorted list-source-items queries through the shared public cache contract', () => {
     assert.equal(
       isPublicSharedRpcRequest(
-        'https://api.worldmonitor.app/api/news/v1/list-source-items?editions=full&category=europe&sources=BBC+World&sources=Reuters&lang=en&public=1',
+        'https://api.penoptes.space/api/news/v1/list-source-items?editions=full&category=europe&sources=BBC+World&sources=Reuters&lang=en&public=1',
       ),
       true,
     );
     assert.equal(
       isPublicSharedRpcRequest(
-        'https://api.worldmonitor.app/api/news/v1/list-source-items?editions=full&category=europe&sources=Reuters&sources=BBC+World&lang=en&public=1',
+        'https://api.penoptes.space/api/news/v1/list-source-items?editions=full&category=europe&sources=Reuters&sources=BBC+World&lang=en&public=1',
       ),
       false,
       'unsorted sources must not fragment the public CDN key space',
     );
     assert.equal(
       isPublicSharedRpcRequest(
-        'https://api.worldmonitor.app/api/news/v1/list-source-items?editions=full&category=europe&sources=Reuters&sources=Reuters&lang=en&public=1',
+        'https://api.penoptes.space/api/news/v1/list-source-items?editions=full&category=europe&sources=Reuters&sources=Reuters&lang=en&public=1',
       ),
       false,
       'duplicate sources must not fragment the public CDN key space',
     );
     assert.equal(
       isPublicSharedRpcRequest(
-        'https://api.worldmonitor.app/api/news/v1/list-source-items?editions=full&category=europe&sources=Reuters&lang=en',
+        'https://api.penoptes.space/api/news/v1/list-source-items?editions=full&category=europe&sources=Reuters&lang=en',
       ),
       false,
       'requests without public=1 stay credentialed',
@@ -52,10 +52,10 @@ describe('publicRpcFetch', () => {
   });
 
   it('accepts edge-normalized list-source-items shapes while rejecting non-canonical values', () => {
-    const base = 'https://api.worldmonitor.app/api/news/v1/list-source-items?';
+    const base = 'https://api.penoptes.space/api/news/v1/list-source-items?';
     const canonical = 'editions=full&editions=tech&category=europe&sources=BBC+World&sources=Reuters&lang=en&public=1';
     assert.equal(isPublicSharedRpcRequest(base + canonical), true);
-    // Cloudflare Query String Sort on api.worldmonitor.app sorts keys alphabetically,
+    // Cloudflare Query String Sort on api.penoptes.space sorts keys alphabetically,
     // and Vercel's [rpc].ts router normalizes `+` spaces to `%20` and echoes `rpc=list-source-items`.
     assert.equal(
       isPublicSharedRpcRequest(
@@ -124,7 +124,7 @@ describe('publicRpcFetch', () => {
 
     assert.ok(capturedUrl.length > 0, 'expected generated NewsServiceClient.listSourceItems to invoke fetch');
     assert.equal(isPublicSharedRpcRequest(capturedUrl), true, `outgoing URL must satisfy canonical public cache contract: ${capturedUrl}`);
-    const parsed = new URL(capturedUrl, 'https://api.worldmonitor.app');
+    const parsed = new URL(capturedUrl, 'https://api.penoptes.space');
     assert.equal(parsed.pathname, '/api/news/v1/list-source-items');
     assert.deepEqual(parsed.searchParams.getAll('editions'), ['full', 'tech']);
     assert.deepEqual(parsed.searchParams.getAll('sources'), ['BBC World', 'Reuters']);
@@ -149,7 +149,7 @@ describe('publicRpcFetch', () => {
       return new Response('{}', { status: 200 });
     }) as typeof fetch;
 
-    await publicRpcFetch('https://api.worldmonitor.app/api/news/v1/list-feed-digest?variant=full&lang=en', {
+    await publicRpcFetch('https://api.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en', {
       credentials: 'include',
       headers: {
         Authorization: 'Bearer secret',
@@ -177,7 +177,7 @@ describe('publicRpcFetch', () => {
     }) as typeof fetch;
 
     await assert.rejects(
-      publicRpcFetch('https://api.worldmonitor.app/api/intelligence/v1/get-risk-scores'),
+      publicRpcFetch('https://api.penoptes.space/api/intelligence/v1/get-risk-scores'),
       /not an allowlisted public RPC/,
     );
     assert.equal(calls, 0);

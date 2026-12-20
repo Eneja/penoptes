@@ -111,7 +111,7 @@ service SupplyChainService {
   }
 
   // ListPipelines returns the curated oil & gas pipeline registry for the
-  // Energy Atlas PathLayer. Public badges are DERIVED from evidence bundles
+  // Penoptes Energy PathLayer. Public badges are DERIVED from evidence bundles
   // server-side and versioned (classifier_version). Free-tier; see
   // docs/methodology/pipelines.mdx for data + classifier spec.
   rpc ListPipelines(ListPipelinesRequest) returns (ListPipelinesResponse) {
@@ -125,7 +125,7 @@ service SupplyChainService {
   }
 
   // ListStorageFacilities returns the curated strategic storage registry
-  // (UGS + SPR + LNG + crude tank farms) for the Energy Atlas DeckGL
+  // (UGS + SPR + LNG + crude tank farms) for the Penoptes Energy DeckGL
   // ScatterplotLayer. Public badges are DERIVED from evidence bundles
   // server-side and versioned (classifier_version). Free-tier; see
   // docs/methodology/storage.mdx.

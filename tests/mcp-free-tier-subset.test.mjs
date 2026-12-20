@@ -136,7 +136,7 @@ describe('free principal — credential handling', () => {
 
 describe('dispatch refuses a free principal on a gated tool', () => {
   const call = (toolName) => dispatchToolsCall(
-    new Request('https://worldmonitor.app/mcp', { method: 'POST' }),
+    new Request('https://penoptes.space/mcp', { method: 'POST' }),
     { kind: 'free' },
     { redisPipeline: async () => { throw new Error('quota must not be reached'); } },
     { id: 1, params: { name: toolName, arguments: {} } },
@@ -156,7 +156,7 @@ describe('dispatch refuses a free principal on a gated tool', () => {
     it(`does not reserve daily quota for a free-tier tool used by ${context.kind}`, async () => {
       let quotaCalls = 0;
       const res = await dispatchToolsCall(
-        new Request('https://worldmonitor.app/mcp', { method: 'POST' }),
+        new Request('https://penoptes.space/mcp', { method: 'POST' }),
         context,
         {
           redisPipeline: async () => {
@@ -196,7 +196,7 @@ describe('dispatch refuses a free principal on a gated tool', () => {
 });
 
 describe('free-tier ceiling fails closed', () => {
-  const req = new Request('https://worldmonitor.app/mcp', {
+  const req = new Request('https://penoptes.space/mcp', {
     method: 'POST',
     headers: { 'x-forwarded-for': '203.0.113.7' },
   });
@@ -222,7 +222,7 @@ describe('free-tier ceiling fails closed', () => {
     console.error = (...args) => logLines.push(args.join(' '));
     try {
       await withFreeTierLimiterStub({ success: true }, async (auth, calls) => {
-        const request = () => new Request('https://worldmonitor.app/mcp', {
+        const request = () => new Request('https://penoptes.space/mcp', {
           headers: {
             'cf-connecting-ip': '203.0.113.9',
             'x-real-ip': '104.16.0.1',
@@ -254,7 +254,7 @@ describe('free-tier ceiling fails closed', () => {
     process.env.CF_EDGE_PROOF_SECRET = 'free-tier-edge-proof';
     try {
       await withFreeTierLimiterStub({ success: true }, async (auth, calls) => {
-        const res = await auth.applyFreeTierLimit(new Request('https://worldmonitor.app/mcp', {
+        const res = await auth.applyFreeTierLimit(new Request('https://penoptes.space/mcp', {
           headers: {
             'cf-connecting-ip': '203.0.113.10',
             'x-real-ip': '104.16.0.1',
@@ -276,7 +276,7 @@ describe('free-tier ceiling fails closed', () => {
     delete process.env.UPSTASH_REDIS_REST_URL;
     delete process.env.UPSTASH_REDIS_REST_TOKEN;
     try {
-      const res = await mcpHandler(new Request('https://worldmonitor.app/mcp', {
+      const res = await mcpHandler(new Request('https://penoptes.space/mcp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.7' },
         body: JSON.stringify({

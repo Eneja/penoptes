@@ -687,7 +687,7 @@ test('operator seed-health matches the fail-closed Japan blocked classification'
     });
 
     const response = await seedHealthHandler(new Request(
-      'https://api.worldmonitor.app/api/seed-health',
+      'https://api.penoptes.space/api/seed-health',
       { headers: { 'X-WorldMonitor-Key': operatorKey } },
     ));
     return {

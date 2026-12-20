@@ -491,7 +491,7 @@ describe('AnalystFloatingHud (Mode 2 in-place window)', () => {
   it('reports Analyst presentation failure and AbortSignal cancellation to programmatic SearchSelectionDispatcher callers', async () => {
     const createDispatcher = () => new SearchSelectionDispatcher({
       ctx: {
-        panelSettings: { 'chat-analyst': { name: 'WM Analyst', enabled: true, priority: 1 } },
+        panelSettings: { 'chat-analyst': { name: 'Penoptes Analyst', enabled: true, priority: 1 } },
         mapLayers: {},
       } as never,
       getVariant: () => 'full',
@@ -514,11 +514,11 @@ describe('AnalystFloatingHud (Mode 2 in-place window)', () => {
     const match = {
       kind: 'command' as const,
       score: 100,
-      title: 'WM Analyst',
+      title: 'Penoptes Analyst',
       subtitle: 'Panel',
       command: {
         id: 'panel:chat-analyst',
-        label: 'WM Analyst',
+        label: 'Penoptes Analyst',
         category: 'panels' as const,
         icon: '',
         keywords: ['analyst'],

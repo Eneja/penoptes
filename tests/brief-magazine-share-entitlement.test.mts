@@ -122,8 +122,8 @@ async function openMagazine(userId: string) {
   installFetch(userId);
   const token = await signBriefToken(userId, ISSUE_SLOT, process.env.BRIEF_URL_SIGNING_SECRET!);
   const res = await handler(new Request(
-    `https://worldmonitor.app/api/brief/${userId}/${ISSUE_SLOT}?t=${token}`,
-    { method: 'GET', headers: { origin: 'https://worldmonitor.app' } },
+    `https://penoptes.space/api/brief/${userId}/${ISSUE_SLOT}?t=${token}`,
+    { method: 'GET', headers: { origin: 'https://penoptes.space' } },
   ));
   return { res, html: await res.text() };
 }

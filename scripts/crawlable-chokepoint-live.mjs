@@ -204,7 +204,7 @@ export function renderChokepointLiveSection({ chokepoint, pulse, live = false, a
     : null;
   const openStatusHtml = narrative !== null
     ? escapeHtml(narrative.passage)
-    : `World Monitor has not published current passage evidence for ${escapeHtml(chokepoint.displayName)} yet.`;
+    : `Penoptes has not published current passage evidence for ${escapeHtml(chokepoint.displayName)} yet.`;
   // The answer sits outside the tool, directly under the page's H1, but inside
   // the marked region so the middleware's per-request render replaces it.
   const answerParagraph = `      <p class="lede answer" data-chokepoint-open-status>${openStatusHtml}</p>`;

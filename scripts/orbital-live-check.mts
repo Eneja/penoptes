@@ -65,7 +65,7 @@ const COVERAGE_PROBE_DAYS = 12;
 // to 20 days late is still counted instead of silently missing.
 const LAG_SENSED_FROM_DAYS = 40;
 const LAG_SENSED_TO_DAYS = 20;
-const USER_AGENT = 'WorldMonitor orbital live check (+https://www.worldmonitor.app)';
+const USER_AGENT = 'Penoptes orbital live check (+https://app.penoptes.space)';
 const PROFILES = Object.keys(PROFILE_ARCHIVES) as ImagingProfileId[];
 const COLLECTION: Record<StacArchiveId, Partial<Record<ImagingProfileId, string>>> = Object.fromEntries(
   (Object.keys(STAC_ARCHIVES) as StacArchiveId[]).map((archive) => [archive,

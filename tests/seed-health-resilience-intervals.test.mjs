@@ -193,7 +193,7 @@ test('seed-health trusts canonical education payload coverage over stale metadat
 });
 
 async function readSeedHealth() {
-  const req = new Request('https://api.worldmonitor.app/api/seed-health', {
+  const req = new Request('https://api.penoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   });
   const res = await handler(req);

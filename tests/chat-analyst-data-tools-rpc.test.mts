@@ -466,7 +466,7 @@ describe('#12114 blocks from a production snapshot', () => {
   it('hotspot escalation: current levels with what drives them, and no claim about speed', () => {
     const feeds = ['news:insights:v1', 'risk:scores:sebuf:v14', 'military:flights:v1', 'unrest:events:v1', 'seismology:earthquakes:v1'].map(payload);
     const body = buildHotspotEscalation(feeds, input('Which hotspots are escalating fastest?'))!;
-    assert.match(body, /^Escalation level of 29 hotspots World Monitor watches, from 1 \(calm\) to 5 \(most escalated\)/);
+    assert.match(body, /^Escalation level of 29 hotspots Penoptes watches, from 1 \(calm\) to 5 \(most escalated\)/);
     assert.match(body, /Each level is 70% four readings scored 0 to 100 \(.*\) and 30% a fixed baseline for the hotspot on the same 1 to 5 scale\./);
     assert.match(body, /No earlier levels are kept, so they cannot show which hotspot is rising or falling, or which is escalating fastest\./);
     const rows = body.split('\n').filter((line) => line.startsWith('- '));
@@ -536,7 +536,7 @@ describe('#12114 blocks from a production snapshot', () => {
 
   it('energy shock: the scenario the handler returned, with the loss before and after rerouting', () => {
     const body = buildEnergyShock(structuredClone(snapshot.computed.energyShock), input('If Hormuz closed for a month, how hard would Japan be hit on energy?'))!;
-    assert.match(body, /^Scenario run for this question by World Monitor's energy shock model: Strait of Hormuz 100% closed\. No share of the strait closed could be read from the question, so the model ran a full closure\. It is a model estimate/);
+    assert.match(body, /^Scenario run for this question by Penoptes's energy shock model: Strait of Hormuz 100% closed\. No share of the strait closed could be read from the question, so the model ran a full closure\. It is a model estimate/);
     assert.match(body, /it sets no length for the closure/);
     assert.match(body, /Japan, crude oil: the model counts 93% of its crude imports as exposed .* Loss 1,793 kb\/d at first, 795 kb\/d once exporters reroute through pipelines that bypass Strait of Hormuz\./);
     assert.match(body, /Japan, fuel shortfall as a share of demand, once exporters have rerouted: gasoline 28%, diesel 23%, jet fuel 31%, LPG 6%, naphtha 42%\./);

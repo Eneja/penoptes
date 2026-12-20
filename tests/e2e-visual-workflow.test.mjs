@@ -235,7 +235,7 @@ fi
           GITHUB_TOKEN: 'fixture', GH_REPO: 'koala73/worldmonitor', WORKFLOW_RUN_ID: '200',
           PLAYWRIGHT_RUN_ID: '200', PLAYWRIGHT_RUN_ATTEMPT: '2', PLAYWRIGHT_RUN_NUMBER: '9',
           PLAYWRIGHT_BRANCH: 'main', PLAYWRIGHT_EVENT: 'push', PLAYWRIGHT_SHA: '2222222',
-          PLAYWRIGHT_RUN_URL: 'https://github.com/koala73/worldmonitor/actions/runs/200',
+          PLAYWRIGHT_RUN_URL: 'https://github.com/Eneja/penoptes/actions/runs/200',
         },
       });
       const run = replay();

@@ -26,7 +26,7 @@ import {
 // The gateway always hands the handler its Request; the handler marks
 // provider acceptance on it for the direct-LLM quota.
 function handlerCtx() {
-  return { request: new Request('https://www.worldmonitor.app/api/market/v1/analyze-stock') } as never;
+  return { request: new Request('https://app.penoptes.space/api/market/v1/analyze-stock') } as never;
 }
 
 const originalFetch = globalThis.fetch;

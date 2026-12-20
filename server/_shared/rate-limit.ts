@@ -880,7 +880,7 @@ export const ENDPOINT_RATE_POLICIES: Record<string, EndpointRatePolicy> = {
   // #3734: trigger-simulation PRO endpoint, same shape as run-scenario.
   // It follows the same trusted-principal-or-IP attribution contract.
   '/api/forecast/v1/trigger-simulation': { limit: 10, window: '60 s' },
-  // Live tanker map (Energy Atlas): one user with 6 chokepoints × 1 call/min
+  // Live tanker map (Penoptes Energy): one user with 6 chokepoints × 1 call/min
   // = 6 req/min/IP base load. 60/min headroom covers tab refreshes + zoom
   // pans within a single user without flagging legitimate traffic.
   '/api/maritime/v1/get-vessel-snapshot': { limit: 60, window: '60 s' },

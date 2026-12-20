@@ -65,7 +65,7 @@ export function validateChinaDecisionSignalSnapshot(value) {
 
 export async function fetchChinaDecisionSignals({
   fetchImpl = fetch,
-  apiBaseUrl = process.env.API_BASE_URL || 'https://api.worldmonitor.app',
+  apiBaseUrl = process.env.API_BASE_URL || 'https://api.penoptes.space',
 } = {}) {
   const response = await fetchImpl(`${apiBaseUrl}${CHINA_DECISION_SIGNALS_ROUTE}`, {
     headers: {

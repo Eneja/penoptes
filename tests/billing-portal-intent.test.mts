@@ -43,20 +43,20 @@ it('capture strips only billing=portal from the URL and persists the intent', ()
   const storage = memoryStorage();
   let replaced = '';
   const captured = captureBillingPortalIntentFromUrl({
-    location: { href: 'https://www.worldmonitor.app/dashboard?billing=portal&ref=abc#map' },
+    location: { href: 'https://app.penoptes.space/dashboard?billing=portal&ref=abc#map' },
     replaceUrl: (u) => { replaced = u; },
     now: () => 1_000,
     storage,
   });
   assert.equal(captured, true);
-  assert.equal(replaced, 'https://www.worldmonitor.app/dashboard?ref=abc#map');
+  assert.equal(replaced, 'https://app.penoptes.space/dashboard?ref=abc#map');
   assert.equal(storage.map.size, 1);
 });
 
 it('capture ignores other billing values and plain dashboard loads', () => {
   for (const href of [
-    'https://www.worldmonitor.app/dashboard',
-    'https://www.worldmonitor.app/dashboard?billing=checkout',
+    'https://app.penoptes.space/dashboard',
+    'https://app.penoptes.space/dashboard?billing=checkout',
   ]) {
     const storage = memoryStorage();
     assert.equal(captureBillingPortalIntentFromUrl({ location: { href }, replaceUrl: () => {}, storage }), false);
@@ -67,7 +67,7 @@ it('capture ignores other billing values and plain dashboard loads', () => {
 it('signed-in landing opens the portal once and consumes the intent', async () => {
   const storage = memoryStorage();
   captureBillingPortalIntentFromUrl({
-    location: { href: 'https://www.worldmonitor.app/dashboard?billing=portal' },
+    location: { href: 'https://app.penoptes.space/dashboard?billing=portal' },
     replaceUrl: () => {}, now: () => 1_000, storage,
   });
   const h = harness('user_1');
@@ -87,7 +87,7 @@ it('signed-in landing opens the portal once and consumes the intent', async () =
 it('signed-out landing opens sign-in, then the post-auth resume opens the portal', async () => {
   const storage = memoryStorage();
   captureBillingPortalIntentFromUrl({
-    location: { href: 'https://www.worldmonitor.app/dashboard?billing=portal' },
+    location: { href: 'https://app.penoptes.space/dashboard?billing=portal' },
     replaceUrl: () => {}, now: () => 1_000, storage,
   });
   const h = harness(null);
@@ -125,7 +125,7 @@ it('no session storage: a signed-in landing still opens the portal', async () =>
 it('portal outcomes that open nothing tell the user', async () => {
   for (const [outcome, text] of [
     ['open-failed', /allow pop-ups/],
-    ['no-customer', /support@worldmonitor\.app/],
+    ['no-customer', /support@penoptes\.space/],
   ] as const) {
     const h = harness('user_1', outcome);
     await resumePendingBillingPortal({ ...h.deps(memoryStorage()), storage: null }, true);

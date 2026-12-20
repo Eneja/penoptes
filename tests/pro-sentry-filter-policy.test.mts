@@ -213,7 +213,7 @@ describe('marketing ignoreErrors', () => {
         values: [{
           type: 'TypeError',
           value,
-          stacktrace: { frames: [{ filename: 'https://www.worldmonitor.app/pro/assets/index-a1b2c3.js' }] },
+          stacktrace: { frames: [{ filename: 'https://app.penoptes.space/pro/assets/index-a1b2c3.js' }] },
         }],
       },
     };
@@ -341,29 +341,29 @@ describe('marketing Sentry request URL privacy', () => {
   it('removes query strings and unsafe auth fragments from production event URLs', () => {
     assert.equal(
       sanitizeMarketingRequestUrl(
-        'https://www.worldmonitor.app/pro?wm_referral=private#access_token=private',
+        'https://app.penoptes.space/pro?wm_referral=private#access_token=private',
       ),
-      'https://www.worldmonitor.app/pro',
+      'https://app.penoptes.space/pro',
     );
   });
 
   it('retains only approved public marketing routes and section hashes', () => {
     assert.equal(
       sanitizeMarketingRequestUrl(
-        'https://www.worldmonitor.app/pro/?checkout_session=private#pricing',
+        'https://app.penoptes.space/pro/?checkout_session=private#pricing',
       ),
-      'https://www.worldmonitor.app/pro#pricing',
+      'https://app.penoptes.space/pro#pricing',
     );
     assert.equal(
-      sanitizeMarketingRequestUrl('https://www.worldmonitor.app/?ref=private#enterprise-contact'),
-      'https://www.worldmonitor.app/#enterprise-contact',
+      sanitizeMarketingRequestUrl('https://app.penoptes.space/?ref=private#enterprise-contact'),
+      'https://app.penoptes.space/#enterprise-contact',
     );
     assert.equal(
-      sanitizeMarketingRequestUrl('https://www.worldmonitor.app/pro?utm_source=mcp#plan-proBusiness'),
-      'https://www.worldmonitor.app/pro#plan-proBusiness',
+      sanitizeMarketingRequestUrl('https://app.penoptes.space/pro?utm_source=mcp#plan-proBusiness'),
+      'https://app.penoptes.space/pro#plan-proBusiness',
     );
     assert.equal(
-      sanitizeMarketingRequestUrl('https://www.worldmonitor.app/dashboard?token=private'),
+      sanitizeMarketingRequestUrl('https://app.penoptes.space/dashboard?token=private'),
       undefined,
     );
     assert.equal(sanitizeMarketingRequestUrl('not a URL?token=private'), undefined);
@@ -374,8 +374,8 @@ describe('marketingBeforeSend — bare minified symbol', () => {
   it('drops a whole-message minified symbol (WORLDMONITOR-ZZ "ga", -ZW "Ba")', () => {
     // Real frames: the prerendered welcome document itself, from an iOS
     // Google-app in-app browser injecting its own script.
-    assert.equal(marketingBeforeSend(event('ga', ['https://www.worldmonitor.app/'])), null);
-    assert.equal(marketingBeforeSend(event('Ba', ['https://www.worldmonitor.app/'])), null);
+    assert.equal(marketingBeforeSend(event('ga', ['https://app.penoptes.space/'])), null);
+    assert.equal(marketingBeforeSend(event('Ba', ['https://app.penoptes.space/'])), null);
   });
 
   // Positive control for the length bound. `plan` is 4 characters, so the gate
@@ -403,7 +403,7 @@ describe('marketingBeforeSend — stale chunk after deploy', () => {
 
   it('drops the Chrome and Firefox phrasings and the link-time counterpart', () => {
     for (const value of [
-      'Failed to fetch dynamically imported module: https://www.worldmonitor.app/pro/assets/index-a1b2c3.js',
+      'Failed to fetch dynamically imported module: https://app.penoptes.space/pro/assets/index-a1b2c3.js',
       'error loading dynamically imported module',
       "Importing binding name 'WelcomeApp' is not found.",
     ]) {
@@ -532,8 +532,8 @@ describe('marketingBeforeSend — Puppeteer crawler and page-evaluated /sw.js', 
   it('drops an error whose only frames are the root /sw.js (WORLDMONITOR-168)', () => {
     assert.equal(
       marketingBeforeSend(event("Cannot read properties of null (reading 'src')", [
-        'https://www.worldmonitor.app/sw.js',
-        'https://www.worldmonitor.app/sw.js',
+        'https://app.penoptes.space/sw.js',
+        'https://app.penoptes.space/sw.js',
       ])),
       null,
     );
@@ -541,7 +541,7 @@ describe('marketingBeforeSend — Puppeteer crawler and page-evaluated /sw.js', 
 
   it('keeps a /sw.js frame that shares the stack with marketing code', () => {
     const kept = event("Cannot read properties of null (reading 'src')", [
-      'https://www.worldmonitor.app/sw.js',
+      'https://app.penoptes.space/sw.js',
       '/pro/assets/index-a1b2c3.js',
     ]);
     assert.equal(marketingBeforeSend(kept), kept);
@@ -554,8 +554,8 @@ describe('marketingBeforeSend — injected-script recursion', () => {
     // prerendered document, whose reported lines sit inside inert JSON-LD.
     assert.equal(
       marketingBeforeSend(event('Maximum call stack size exceeded.', [
-        'https://www.worldmonitor.app/',
-        'https://www.worldmonitor.app/',
+        'https://app.penoptes.space/',
+        'https://app.penoptes.space/',
       ])),
       null,
     );
@@ -564,7 +564,7 @@ describe('marketingBeforeSend — injected-script recursion', () => {
   it('drops the Chrome and Firefox phrasings', () => {
     for (const value of ['Maximum call stack size exceeded', 'too much recursion']) {
       assert.equal(
-        marketingBeforeSend(event(value, ['https://www.worldmonitor.app/'])),
+        marketingBeforeSend(event(value, ['https://app.penoptes.space/'])),
         null,
         `expected ${value} dropped`,
       );
@@ -812,7 +812,7 @@ describe('marketingBeforeSend — Safari-masked injected script (WORLDMONITOR-11
         'webkit-masked-url://hidden/',
         'webkit-masked-url://hidden/',
         '[native code]',
-        'https://www.worldmonitor.app/',
+        'https://app.penoptes.space/',
       ])),
       null,
     );
@@ -833,7 +833,7 @@ describe('marketingBeforeSend — Safari-masked injected script (WORLDMONITOR-11
   // alone must not suppress — the masked frame is what licenses the drop.
   it('keeps the same message when no frame is masked', () => {
     const kept = event('Attempting to change value of a readonly property.', [
-      'https://www.worldmonitor.app/',
+      'https://app.penoptes.space/',
     ]);
     assert.equal(marketingBeforeSend(kept), kept);
   });
@@ -868,7 +868,7 @@ describe('marketingBeforeSend — injected screen capture blocked by permission 
   });
 
   it('keeps the refusal when the caller is an inline script on the marketing document', () => {
-    const kept = captureEvent(DISPLAY_CAPTURE_MESSAGE, [{ filename: '<anonymous>' }, { filename: 'https://www.worldmonitor.app/' }]);
+    const kept = captureEvent(DISPLAY_CAPTURE_MESSAGE, [{ filename: '<anonymous>' }, { filename: 'https://app.penoptes.space/' }]);
     assert.equal(marketingBeforeSend(kept), kept);
   });
 
@@ -929,7 +929,7 @@ describe('marketingBeforeSend — injected eval blocked by CSP (WORLDMONITOR-129
   // the document URL on the stack below the `<anonymous>` frame, and
   // `hasFirstParty` does not count document frames (PR #8022 review).
   it('keeps the block when the caller is an inline script on the marketing document', () => {
-    for (const doc of ['https://www.worldmonitor.app/', 'https://www.worldmonitor.app/pro']) {
+    for (const doc of ['https://app.penoptes.space/', 'https://app.penoptes.space/pro']) {
       const kept = evalEvent(CSP_EVAL_MESSAGE, ['<anonymous>', doc]);
       assert.equal(marketingBeforeSend(kept), kept);
     }
@@ -984,7 +984,7 @@ describe('marketingBeforeSend — injected script inserted with unparseable sour
   // The same control for the inline scripts this surface ships, which Chrome
   // attributes to the document URL rather than `<anonymous>`.
   it('keeps the failure when the caller is an inline script on the marketing document', () => {
-    for (const doc of ['https://www.worldmonitor.app/', 'https://www.worldmonitor.app/pro']) {
+    for (const doc of ['https://app.penoptes.space/', 'https://app.penoptes.space/pro']) {
       const kept = parseEvent('SyntaxError', APPEND_PARSE_MESSAGE, ['<anonymous>', doc]);
       assert.equal(marketingBeforeSend(kept), kept);
     }
@@ -1181,7 +1181,7 @@ describe('policy wiring', () => {
 // ─── WORLDMONITOR-107: wallet-extension JSON-RPC rejection ────────────────────
 //
 // `{code: -32603, message: "Internal JSON-RPC error."}` rejected into
-// `onunhandledrejection` on `https://www.worldmonitor.app/`. Sentry has no
+// `onunhandledrejection` on `https://app.penoptes.space/`. Sentry has no
 // Error to work with, so it synthesises
 // `UnhandledRejection: Object captured as promise rejection with keys: code, message`
 // with `stacktrace: null` and stores the object at `extra.__serialized__`.
@@ -1412,7 +1412,7 @@ describe('marketing beforeSend — document-URL frames (WORLDMONITOR-115)', () =
 
   it('drops the same shape served from the absolute document URL', () => {
     const abs = instagramFrames.map((f) =>
-      f.filename === '/pro' ? { filename: 'https://www.worldmonitor.app/pro' } : f);
+      f.filename === '/pro' ? { filename: 'https://app.penoptes.space/pro' } : f);
     assert.equal(
       marketingBeforeSend(injected("undefined is not an object (evaluating 'e.contentWindow')", abs)),
       null,
@@ -1844,7 +1844,7 @@ describe('marketingBeforeSend — leaked fetch deadline stays visible (WORLDMONI
 });
 
 describe('MARKETING_IGNORE_ERRORS — Clerk SDK network failure (WORLDMONITOR-12W)', () => {
-  const VALUE = 'ClerkJS: Network error at "https://clerk.worldmonitor.app/v1/client/sign_ups/sua_3JOrGrIdgb1q4iGoehhFRkIKkFL/attempt_verification" - TypeError: Failed to fetch (clerk.worldmonitor.app). Please try again.';
+  const VALUE = 'ClerkJS: Network error at "https://clerk.penoptes.space/v1/client/sign_ups/sua_3JOrGrIdgb1q4iGoehhFRkIKkFL/attempt_verification" - TypeError: Failed to fetch (clerk.penoptes.space). Please try again.';
 
   it('drops the verbatim production value', () => {
     assert.equal(isIgnored('Error', VALUE), true);
@@ -1856,7 +1856,7 @@ describe('MARKETING_IGNORE_ERRORS — Clerk SDK network failure (WORLDMONITOR-12
     // The 12W event's frame was the bundled Clerk chunk under /pro/assets/
     // (before #11671), so it counted as first-party, and the value is an
     // `Error`, not a `TypeError`.
-    const kept = event(VALUE, ['https://www.worldmonitor.app/pro/assets/clerk-Dl1fSlM7.js']);
+    const kept = event(VALUE, ['https://app.penoptes.space/pro/assets/clerk-Dl1fSlM7.js']);
     assert.equal(marketingBeforeSend(kept), kept);
   });
 
@@ -1878,10 +1878,10 @@ describe('MARKETING_IGNORE_ERRORS — Clerk SDK network failure (WORLDMONITOR-12
 });
 
 describe('marketingBeforeSend — Clerk UMD script blocked or timed out (#11671 + ownership tag)', () => {
-  const UI = '[clerk] failed to load https://clerk.worldmonitor.app/npm/@clerk/ui@1.42.4/dist/ui.browser.js';
-  const JS = '[clerk] failed to load https://clerk.worldmonitor.app/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js';
-  const UI_TIMEOUT = '[clerk] timed out loading https://clerk.worldmonitor.app/npm/@clerk/ui@1.42.4/dist/ui.browser.js';
-  const JS_TIMEOUT = '[clerk] timed out loading https://clerk.worldmonitor.app/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js';
+  const UI = '[clerk] failed to load https://clerk.penoptes.space/npm/@clerk/ui@1.42.4/dist/ui.browser.js';
+  const JS = '[clerk] failed to load https://clerk.penoptes.space/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js';
+  const UI_TIMEOUT = '[clerk] timed out loading https://clerk.penoptes.space/npm/@clerk/ui@1.42.4/dist/ui.browser.js';
+  const JS_TIMEOUT = '[clerk] timed out loading https://clerk.penoptes.space/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js';
 
   it('keeps Clerk UMD load failures and timeouts out of MARKETING_IGNORE_ERRORS so tags.kind can rescue interactive clicks', () => {
     for (const value of [UI, JS, `Error: ${UI}`]) assert.equal(isIgnored('Error', value), false, value);
@@ -1892,7 +1892,7 @@ describe('marketingBeforeSend — Clerk UMD script blocked or timed out (#11671 
 
   it('drops unowned/passive blocked or timed-out Clerk UMD scripts in marketingBeforeSend', () => {
     for (const value of [UI, JS, `Error: ${UI}`]) {
-      const passive = event(value, ['https://www.worldmonitor.app/pro/assets/index-Ab12Cd.js']);
+      const passive = event(value, ['https://app.penoptes.space/pro/assets/index-Ab12Cd.js']);
       assert.equal(marketingBeforeSend(passive), null, value);
     }
     for (const value of [UI_TIMEOUT, JS_TIMEOUT, `TimeoutError: ${UI_TIMEOUT}`]) {
@@ -1901,7 +1901,7 @@ describe('marketingBeforeSend — Clerk UMD script blocked or timed out (#11671 
           values: [{
             type: 'TimeoutError',
             value,
-            stacktrace: { frames: [{ filename: 'https://www.worldmonitor.app/pro/assets/index-Ab12Cd.js' }] },
+            stacktrace: { frames: [{ filename: 'https://app.penoptes.space/pro/assets/index-Ab12Cd.js' }] },
           }],
         },
         tags: { surface: 'pro-marketing', action: 'load-clerk-for-nav' },
@@ -1913,7 +1913,7 @@ describe('marketingBeforeSend — Clerk UMD script blocked or timed out (#11671 
   it('keeps interactive auth failures and timeouts tagged with kind=auth_surface_failed', () => {
     for (const value of [UI, JS]) {
       const owned = {
-        ...event(value, ['https://www.worldmonitor.app/pro/assets/index-Ab12Cd.js']),
+        ...event(value, ['https://app.penoptes.space/pro/assets/index-Ab12Cd.js']),
         tags: { surface: 'pro-marketing', action: 'load-clerk', kind: 'auth_surface_failed' },
       };
       assert.equal(marketingBeforeSend(owned), owned, value);
@@ -1924,7 +1924,7 @@ describe('marketingBeforeSend — Clerk UMD script blocked or timed out (#11671 
           values: [{
             type: 'TimeoutError',
             value,
-            stacktrace: { frames: [{ filename: 'https://www.worldmonitor.app/pro/assets/index-Ab12Cd.js' }] },
+            stacktrace: { frames: [{ filename: 'https://app.penoptes.space/pro/assets/index-Ab12Cd.js' }] },
           }],
         },
         tags: { surface: 'pro-marketing', action: 'load-clerk', kind: 'auth_surface_failed' },
@@ -1942,7 +1942,7 @@ describe('marketingBeforeSend — Clerk UMD script blocked or timed out (#11671 
       '[clerk] timed out loading https://example.com/not-clerk.js',
     ]) {
       assert.equal(isIgnored('Error', value), false, value);
-      const ev = event(value, ['https://www.worldmonitor.app/pro/assets/index-Ab12Cd.js']);
+      const ev = event(value, ['https://app.penoptes.space/pro/assets/index-Ab12Cd.js']);
       assert.equal(marketingBeforeSend(ev), ev, value);
     }
   });
@@ -1954,7 +1954,7 @@ describe('marketingBeforeSend — Clerk UMD script blocked or timed out (#11671 
           values: [{
             type: 'TypeError',
             value,
-            stacktrace: { frames: [{ filename: 'https://www.worldmonitor.app/pro/assets/index-Ab12Cd.js' }] },
+            stacktrace: { frames: [{ filename: 'https://app.penoptes.space/pro/assets/index-Ab12Cd.js' }] },
           }],
         },
         tags: { surface: 'pro-marketing', action: 'check-entitlement' },
@@ -2006,7 +2006,7 @@ describe('marketingBeforeSend — Firefox bare-primitive throw (WORLDMONITOR-1CH
       values: [{
         type: 'Error',
         value,
-        stacktrace: { frames: [{ filename: 'https://www.worldmonitor.app/pro', lineno: 0 }] },
+        stacktrace: { frames: [{ filename: 'https://app.penoptes.space/pro', lineno: 0 }] },
       }],
     },
   });
@@ -2021,8 +2021,8 @@ describe('marketingBeforeSend — Firefox bare-primitive throw (WORLDMONITOR-1CH
 
   it('keeps the same message when a first-party asset frame is on the stack', () => {
     const ev = event('uncaught exception: undefined', [
-      'https://www.worldmonitor.app/pro',
-      'https://www.worldmonitor.app/pro/assets/index-abc123.js',
+      'https://app.penoptes.space/pro',
+      'https://app.penoptes.space/pro/assets/index-abc123.js',
     ]);
     assert.notEqual(marketingBeforeSend(ev), null);
   });
@@ -2066,18 +2066,18 @@ describe('marketingBeforeSend — injected numeric-literal parse failure on docu
   });
 
   it('drops the production shape: one frame, the document URL at line 1', () => {
-    assert.equal(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }])), null);
+    assert.equal(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }])), null);
   });
 
   it('drops the same shape on /pro', () => {
-    assert.equal(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/pro', lineno: 1 }])), null);
+    assert.equal(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/pro', lineno: 1 }])), null);
   });
 
   it('uses the message prefix when Sentry omits the type', () => {
     const missingTypeEvent = {
       exception: { values: [{
         value: `SyntaxError: ${MSG}`,
-        stacktrace: { frames: [{ filename: 'https://www.worldmonitor.app/', lineno: 1 }] },
+        stacktrace: { frames: [{ filename: 'https://app.penoptes.space/', lineno: 1 }] },
       }] },
     } satisfies PolicyEvent;
     assert.equal(Object.hasOwn(missingTypeEvent.exception.values[0]!, 'type'), false);
@@ -2085,39 +2085,39 @@ describe('marketingBeforeSend — injected numeric-literal parse failure on docu
   });
 
   it('keeps the parse failure when it sits below line 1, where our inline scripts live', () => {
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 40 }])), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/' }])), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 40 }])), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/' }])), null);
   });
 
   it('keeps it with a first-party asset frame, an unnamed frame, an empty stack, or another message', () => {
     assert.notEqual(marketingBeforeSend(parseEvent([
-      { filename: 'https://www.worldmonitor.app/', lineno: 1 },
-      { filename: 'https://www.worldmonitor.app/pro/assets/index-a1b2c3.js', lineno: 1 },
+      { filename: 'https://app.penoptes.space/', lineno: 1 },
+      { filename: 'https://app.penoptes.space/pro/assets/index-a1b2c3.js', lineno: 1 },
     ])), null);
     assert.notEqual(marketingBeforeSend(parseEvent([])), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }, {} as { filename: string }])), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }], `${MSG} in config`)), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }], 'Unexpected end of input')), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }], MSG, 'TypeError')), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }, {} as { filename: string }])), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }], `${MSG} in config`)), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }], 'Unexpected end of input')), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }], MSG, 'TypeError')), null);
   });
 
   it('drops the V8 quoted-token shapes at document line 1', () => {
     for (const value of ["Unexpected identifier 'href'", "Unexpected token 'else'", "SyntaxError: Unexpected token 'for'"]) {
-      assert.equal(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }], value)), null, value);
+      assert.equal(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }], value)), null, value);
     }
   });
 
   it('keeps the quoted-token shapes below line 1, beside a first-party frame, or with extra text', () => {
     const value = "Unexpected identifier 'href'";
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 40 }], value)), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 40 }], value)), null);
     assert.notEqual(marketingBeforeSend(parseEvent([
-      { filename: 'https://www.worldmonitor.app/', lineno: 1 },
-      { filename: 'https://www.worldmonitor.app/pro/assets/index-a1b2c3.js', lineno: 1 },
+      { filename: 'https://app.penoptes.space/', lineno: 1 },
+      { filename: 'https://app.penoptes.space/pro/assets/index-a1b2c3.js', lineno: 1 },
     ], value)), null);
     assert.notEqual(marketingBeforeSend(parseEvent([], value)), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }], `${value}. Expected ';'`)), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }], 'Unexpected token')), null);
-    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://www.worldmonitor.app/', lineno: 1 }], value, 'TypeError')), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }], `${value}. Expected ';'`)), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }], 'Unexpected token')), null);
+    assert.notEqual(marketingBeforeSend(parseEvent([{ filename: 'https://app.penoptes.space/', lineno: 1 }], value, 'TypeError')), null);
   });
 
   it('pins line 1 of every marketing document to the doctype alone, which is what licenses the rule', () => {
@@ -2145,15 +2145,15 @@ describe('marketingBeforeSend — ReferenceError with only <anonymous> frames (W
   });
 
   it('keeps a ReferenceError raised beside a first-party asset frame', () => {
-    assert.notEqual(marketingBeforeSend(refError([anon(), { filename: 'https://www.worldmonitor.app/pro/assets/index-a1b2c3.js', lineno: 1 }])), null);
+    assert.notEqual(marketingBeforeSend(refError([anon(), { filename: 'https://app.penoptes.space/pro/assets/index-a1b2c3.js', lineno: 1 }])), null);
   });
 
   it('keeps a ReferenceError from an inline document script', () => {
-    assert.notEqual(marketingBeforeSend(refError([{ filename: 'https://www.worldmonitor.app/', lineno: 12 }])), null);
+    assert.notEqual(marketingBeforeSend(refError([{ filename: 'https://app.penoptes.space/', lineno: 12 }])), null);
   });
 
   it('keeps a ReferenceError with a blob: frame beside an <anonymous> one', () => {
-    assert.notEqual(marketingBeforeSend(refError([anon(), { filename: 'blob:https://www.worldmonitor.app/3f2a', lineno: 1 }])), null);
+    assert.notEqual(marketingBeforeSend(refError([anon(), { filename: 'blob:https://app.penoptes.space/3f2a', lineno: 1 }])), null);
   });
 
   it('keeps a ReferenceError with a filename-less frame beside an <anonymous> one', () => {

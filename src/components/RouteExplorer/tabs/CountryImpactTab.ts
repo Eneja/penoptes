@@ -83,7 +83,7 @@ export class CountryImpactTab {
   private renderMissing(): void {
     setTrustedHtml(this.element, trustedHtml('<div class="re-tab__empty">' +
       '<h3>No trade data available</h3>' +
-      '<p>WorldMonitor does not have bilateral trade data for this destination country yet.</p>' +
+      '<p>Penoptes does not have bilateral trade data for this destination country yet.</p>' +
       '</div>', "legacy direct innerHTML migration"));
   }
 
@@ -97,7 +97,7 @@ export class CountryImpactTab {
   private renderLazy(): void {
     setTrustedHtml(this.element, trustedHtml('<div class="re-tab__empty">' +
       '<h3>Loading trade data</h3>' +
-      '<p>WorldMonitor is fetching trade data for this destination for the first time. ' +
+      '<p>Penoptes is fetching trade data for this destination for the first time. ' +
       'Try again in a few seconds.</p>' +
       '</div>', "legacy direct innerHTML migration"));
   }

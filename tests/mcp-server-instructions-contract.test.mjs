@@ -112,7 +112,7 @@ describe('SERVER_INSTRUCTIONS — internal consistency (#6716)', () => {
   });
 
   it('serves the full guide anonymously at the URI the instructions name', async () => {
-    const res = await handler(new Request('https://worldmonitor.app/mcp', {
+    const res = await handler(new Request('https://penoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'resources/read', params: { uri: AGENT_GUIDE_RESOURCE_URI } }),

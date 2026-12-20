@@ -14,7 +14,7 @@ import type { FetchLike } from "./adapters/index";
 import { writeDigestHealthMeta, writeDigestHealthMetaChecked } from "./dispatch";
 import { utcDateString } from "./types";
 
-const READOUT_FROM = "World Monitor <noreply@worldmonitor.app>";
+const READOUT_FROM = "Penoptes <noreply@penoptes.space>";
 
 export type WatchdogFailureReason = "missing" | "pending_overdue" | "abandoned";
 
@@ -166,7 +166,7 @@ export async function runDigestWatchdogCheck(
         `<div style="font-size: 13px; color: #fca5a5; line-height: 1.5;">${escapeEmailHtml(detail)}</div>`,
         { label: `Watchdog alarm · ${reason}`, color: EMAIL_RED },
       ),
-    footerNote: "Independent 03:30 UTC (07:30 GST) WorldMonitor readout digest watchdog.",
+    footerNote: "Independent 03:30 UTC (07:30 GST) Penoptes readout digest watchdog.",
   });
   const text = `${subject}\n\n${detail}\n`;
 

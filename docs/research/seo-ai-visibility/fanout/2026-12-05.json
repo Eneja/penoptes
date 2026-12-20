@@ -45,7 +45,7 @@
   "injectedBrandLeaderboard": [],
   "citedNotFirstNamedPages": [
     {
-      "url": "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
+      "url": "https://app.penoptes.space/compare/liveuamap-alternatives/",
       "timesCited": 3,
       "promptIds": [
         "t03",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/",
+      "url": "https://app.penoptes.space/",
       "timesCited": 2,
       "promptIds": [
         "t03",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/blog/alternatives/acled",
+      "url": "https://app.penoptes.space/blog/alternatives/acled",
       "timesCited": 2,
       "promptIds": [
         "t03"
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/blog/alternatives/liveuamap/",
+      "url": "https://app.penoptes.space/blog/alternatives/liveuamap/",
       "timesCited": 2,
       "promptIds": [
         "t13"
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/blog/best/conflict-data-platforms-for-researchers",
+      "url": "https://app.penoptes.space/blog/best/conflict-data-platforms-for-researchers",
       "timesCited": 2,
       "promptIds": [
         "t03"
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/blog/posts/free-geopolitical-data-apis-2026/",
+      "url": "https://app.penoptes.space/blog/posts/free-geopolitical-data-apis-2026/",
       "timesCited": 2,
       "promptIds": [
         "t03"
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
+      "url": "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
       "timesCited": 2,
       "promptIds": [
         "t05"
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/",
+      "url": "https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/",
       "timesCited": 2,
       "promptIds": [
         "t07"
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "url": "https://www.worldmonitor.app/blog/posts/best-global-conflict-trackers-2026/",
+      "url": "https://app.penoptes.space/blog/posts/best-global-conflict-trackers-2026/",
       "timesCited": 1,
       "promptIds": [
         "t11"
@@ -218,19 +218,19 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/blog/posts/free-geopolitical-data-apis-2026/",
-        "https://www.worldmonitor.app/blog/alternatives/acled",
-        "https://www.worldmonitor.app/compare/worldmonitor-vs-acled/",
-        "https://www.worldmonitor.app/blog/posts/best-global-conflict-trackers-2026/",
-        "https://www.worldmonitor.app/blog/best/conflict-data-platforms-for-researchers",
-        "https://www.worldmonitor.app/compare/liveuamap-alternatives/"
+        "https://app.penoptes.space/blog/posts/free-geopolitical-data-apis-2026/",
+        "https://app.penoptes.space/blog/alternatives/acled",
+        "https://app.penoptes.space/compare/worldmonitor-vs-acled/",
+        "https://app.penoptes.space/blog/posts/best-global-conflict-trackers-2026/",
+        "https://app.penoptes.space/blog/best/conflict-data-platforms-for-researchers",
+        "https://app.penoptes.space/compare/liveuamap-alternatives/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/blog/posts/free-geopolitical-data-apis-2026/",
-        "https://www.worldmonitor.app/blog/alternatives/acled",
-        "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
-        "https://www.worldmonitor.app/blog/best/conflict-data-platforms-for-researchers",
-        "https://www.worldmonitor.app/"
+        "https://app.penoptes.space/blog/posts/free-geopolitical-data-apis-2026/",
+        "https://app.penoptes.space/blog/alternatives/acled",
+        "https://app.penoptes.space/compare/liveuamap-alternatives/",
+        "https://app.penoptes.space/blog/best/conflict-data-platforms-for-researchers",
+        "https://app.penoptes.space/"
       ],
       "competitorsOrdered": [
         "ACLED",
@@ -309,12 +309,12 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
-        "https://www.worldmonitor.app/"
+        "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+        "https://app.penoptes.space/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
-        "https://www.worldmonitor.app/"
+        "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+        "https://app.penoptes.space/"
       ],
       "competitorsOrdered": [
         "Dataminr",
@@ -385,10 +385,10 @@
       "followUpQueries": [],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/"
+        "https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/"
+        "https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/"
       ],
       "competitorsOrdered": [
         "IMF PortWatch",
@@ -488,12 +488,12 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/blog/best/geopolitical-monitoring-tools-for-journalists/",
-        "https://www.worldmonitor.app/blog/alternatives/recorded-future/"
+        "https://app.penoptes.space/blog/best/geopolitical-monitoring-tools-for-journalists/",
+        "https://app.penoptes.space/blog/alternatives/recorded-future/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/blog/alternatives/recorded-future/",
-        "https://www.worldmonitor.app/blog/best/geopolitical-monitoring-tools-for-journalists/"
+        "https://app.penoptes.space/blog/alternatives/recorded-future/",
+        "https://app.penoptes.space/blog/best/geopolitical-monitoring-tools-for-journalists/"
       ],
       "competitorsOrdered": [
         "Dataminr",
@@ -535,10 +535,10 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/blog/posts/best-global-conflict-trackers-2026/"
+        "https://app.penoptes.space/blog/posts/best-global-conflict-trackers-2026/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/blog/posts/best-global-conflict-trackers-2026/"
+        "https://app.penoptes.space/blog/posts/best-global-conflict-trackers-2026/"
       ],
       "competitorsOrdered": [
         "ACLED",
@@ -609,12 +609,12 @@
       "followUpQueries": [],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
-        "https://www.worldmonitor.app/blog/alternatives/liveuamap/"
+        "https://app.penoptes.space/compare/liveuamap-alternatives/",
+        "https://app.penoptes.space/blog/alternatives/liveuamap/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
-        "https://www.worldmonitor.app/blog/alternatives/liveuamap/"
+        "https://app.penoptes.space/compare/liveuamap-alternatives/",
+        "https://app.penoptes.space/blog/alternatives/liveuamap/"
       ],
       "competitorsOrdered": [
         "ACLED",
@@ -651,11 +651,11 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/",
-        "https://www.worldmonitor.app/blog/best/geopolitical-risk-tools-for-supply-chain-teams/"
+        "https://app.penoptes.space/",
+        "https://app.penoptes.space/blog/best/geopolitical-risk-tools-for-supply-chain-teams/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/"
+        "https://app.penoptes.space/"
       ],
       "competitorsOrdered": [
         "Dataminr",
@@ -696,13 +696,13 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/docs/data-sources",
-        "https://www.worldmonitor.app/",
-        "https://www.worldmonitor.app/pro"
+        "https://app.penoptes.space/docs/data-sources",
+        "https://app.penoptes.space/",
+        "https://app.penoptes.space/pro"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/",
-        "https://www.worldmonitor.app/pro"
+        "https://app.penoptes.space/",
+        "https://app.penoptes.space/pro"
       ],
       "competitorsOrdered": [],
       "topExternalCitedUrls": [
@@ -737,15 +737,15 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/",
-        "https://finance.worldmonitor.app/",
-        "https://www.worldmonitor.app/blog/posts/real-time-market-intelligence-for-traders-and-analysts/",
-        "https://finance.worldmonitor.app/dashboard?lat=8.0000&layers=cables%2Cpipelines%2CtradeRoutes%2Coutages%2Cwaterways%2Ceconomic%2Csanctions%2CstockExchanges%2CfinancialCenters%2CcentralBanks&lon=0.0000&timeRange=7d&view=global&zoom=1.00"
+        "https://app.penoptes.space/",
+        "https://finance.penoptes.space/",
+        "https://app.penoptes.space/blog/posts/real-time-market-intelligence-for-traders-and-analysts/",
+        "https://finance.penoptes.space/dashboard?lat=8.0000&layers=cables%2Cpipelines%2CtradeRoutes%2Coutages%2Cwaterways%2Ceconomic%2Csanctions%2CstockExchanges%2CfinancialCenters%2CcentralBanks&lon=0.0000&timeRange=7d&view=global&zoom=1.00"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/",
-        "https://finance.worldmonitor.app/",
-        "https://www.worldmonitor.app/blog/posts/real-time-market-intelligence-for-traders-and-analysts/"
+        "https://app.penoptes.space/",
+        "https://finance.penoptes.space/",
+        "https://app.penoptes.space/blog/posts/real-time-market-intelligence-for-traders-and-analysts/"
       ],
       "competitorsOrdered": [
         "Bloomberg",
@@ -783,12 +783,12 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
-        "https://www.worldmonitor.app/compare/free-geopolitical-risk-dashboards/"
+        "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+        "https://app.penoptes.space/compare/free-geopolitical-risk-dashboards/"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
-        "https://www.worldmonitor.app/compare/free-geopolitical-risk-dashboards/"
+        "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+        "https://app.penoptes.space/compare/free-geopolitical-risk-dashboards/"
       ],
       "competitorsOrdered": [
         "ACLED",
@@ -830,16 +830,16 @@
       ],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/countries/bosnia-and-herzegovina/",
-        "https://www.worldmonitor.app/blog/posts/free-geopolitical-data-apis-2026/",
-        "https://www.worldmonitor.app/",
-        "https://www.worldmonitor.app/countries/kazakhstan/",
-        "https://www.worldmonitor.app/blog/posts/monitor-global-sanctions-pressure-worldmonitor"
+        "https://app.penoptes.space/countries/bosnia-and-herzegovina/",
+        "https://app.penoptes.space/blog/posts/free-geopolitical-data-apis-2026/",
+        "https://app.penoptes.space/",
+        "https://app.penoptes.space/countries/kazakhstan/",
+        "https://app.penoptes.space/blog/posts/monitor-global-sanctions-pressure-worldmonitor"
       ],
       "citedWmUrls": [
-        "https://www.worldmonitor.app/",
-        "https://www.worldmonitor.app/blog/posts/monitor-global-sanctions-pressure-worldmonitor",
-        "https://www.worldmonitor.app/countries/bosnia-and-herzegovina/"
+        "https://app.penoptes.space/",
+        "https://app.penoptes.space/blog/posts/monitor-global-sanctions-pressure-worldmonitor",
+        "https://app.penoptes.space/countries/bosnia-and-herzegovina/"
       ],
       "competitorsOrdered": [
         "Bellingcat",
@@ -905,7 +905,7 @@
       "followUpQueries": [],
       "injectedBrands": [],
       "retrievedWmUrls": [
-        "https://www.worldmonitor.app/tools/live-military-flights/"
+        "https://app.penoptes.space/tools/live-military-flights/"
       ],
       "citedWmUrls": [],
       "competitorsOrdered": [

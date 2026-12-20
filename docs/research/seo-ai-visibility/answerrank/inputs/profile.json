@@ -1,15 +1,15 @@
 {
- "brand": "World Monitor",
+ "brand": "Penoptes",
  "aliases": [
   "worldmonitor",
-  "world monitor app",
-  "worldmonitor.app",
+  "penoptes app",
+  "penoptes.space",
   "worldmonitor cli",
   "worldmonitor npm",
-  "world monitor pro"
+  "penoptes pro"
  ],
  "domains": [
-  "worldmonitor.app"
+  "penoptes.space"
  ],
  "category": "real-time OSINT and geopolitical intelligence dashboard",
  "one_liner": "Streams OSINT, markets, transport, cyber and disaster signals onto a live map with APIs, alerts and AI briefings.",
@@ -49,7 +49,7 @@
   "Country Resilience Index",
   "Route Explorer",
   "Scenario Engine",
-  "WorldMonitor CLI",
+  "Penoptes CLI",
   "worldmonitor get",
   "worldmonitor list",
   "61 map layer types",

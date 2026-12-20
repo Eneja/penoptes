@@ -326,7 +326,7 @@ export function auditChinaDecisionStaticRegistrations(repoRoot) {
 }
 
 export const CHINA_DECISION_PARITY_USER_AGENT =
-  'worldmonitor-china-parity-audit/1.0 (+https://worldmonitor.app)';
+  'worldmonitor-china-parity-audit/1.0 (+https://penoptes.space)';
 
 // Cloudflare managed-challenge 403s generic library User-Agents on both the
 // versioned RPC paths and the public www /api/* surface, and Node's fetch sends

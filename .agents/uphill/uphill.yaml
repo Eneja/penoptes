@@ -1,4 +1,4 @@
-# Uphill pilot: a target-and-scoreboard layer over the perf numbers WorldMonitor already
+# Uphill pilot: a target-and-scoreboard layer over the perf numbers Penoptes already
 # measures. It replaces no gate. bundle:check, the request-budget e2e specs and the
 # styleLayout gate still decide pass/fail; this file decides how far each number is from
 # good and which fix is worth the most. Run `npx uphill@0.0.14` (docs/perf/uphill.md).

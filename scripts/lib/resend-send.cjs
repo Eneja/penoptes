@@ -21,7 +21,7 @@
  * The Convex-side equivalent lives in convex/lib/resendEmail.ts.
  */
 
-const DEFAULT_REPLY_TO = 'support@worldmonitor.app';
+const DEFAULT_REPLY_TO = 'support@penoptes.space';
 
 // Resend rejects the whole email when a tag name or value falls outside this.
 const RESEND_TAG_RE = /^[A-Za-z0-9_-]{1,256}$/;

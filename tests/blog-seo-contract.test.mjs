@@ -23,13 +23,13 @@ const guideFiles = ['best'].flatMap((category) =>
 
 // A citation has to be checkable without taking our word for it, so neither
 // the product site nor this repository counts as an outside source.
-// Filtering worldmonitor.app alone let a github.com/koala73/worldmonitor
+// Filtering penoptes.space alone let a github.com/Eneja/penoptes
 // permalink satisfy the external-citation assertion below, and nine posts
 // shipped with no third-party source while this suite stayed green (#10880).
 const SELF_REPOSITORY_URL = /^https?:\/\/(?:www\.)?github\.com\/koala73\/worldmonitor(?:[/?#]|$)/i;
 
 function isSelfReference(url) {
-  return /(^|\.)worldmonitor\.app$/.test(url.hostname) || SELF_REPOSITORY_URL.test(url.href);
+  return /(^|\.)penoptes\.space$/.test(url.hostname) || SELF_REPOSITORY_URL.test(url.href);
 }
 
 function parseMarkdownEntry(baseDir, file) {
@@ -117,7 +117,7 @@ describe('blog SEO and GEO corpus contract', () => {
       const article = posts.find((post) => post.file === `${slug}.md`);
       const prose = article.body.replace(/```[\s\S]*?```/g, '');
       for (const target of targets) {
-        const href = `https://www.worldmonitor.app${target}`;
+        const href = `https://app.penoptes.space${target}`;
         assert.equal(prose.split(`](${href})`).length - 1, 1, `${slug} links ${target} once outside code examples`);
       }
     }
@@ -130,22 +130,22 @@ describe('blog SEO and GEO corpus contract', () => {
       'bosporus-strait', 'korea-strait', 'dover-strait', 'kerch-strait', 'lombok-strait',
     ];
     for (const route of routes) {
-      const href = `https://www.worldmonitor.app/chokepoints/${route}/`;
+      const href = `https://app.penoptes.space/chokepoints/${route}/`;
       assert.equal(article.body.split(`](${href})`).length - 1, 1, `maritime explainer links ${route} once`);
     }
     for (const slug of ['suez-canal', 'strait-of-malacca']) {
       const term = GLOSSARY_TERMS.find((entry) => entry.slug === slug);
-      assert.equal(term.learnMore?.filter((link) => link.href === `https://www.worldmonitor.app/chokepoints/${slug}/`).length ?? 0, 1);
+      assert.equal(term.learnMore?.filter((link) => link.href === `https://app.penoptes.space/chokepoints/${slug}/`).length ?? 0, 1);
     }
   });
   it('connects the Hormuz glossary, energy article, and methodology to existing trackers and research', () => {
-    const tracker = 'https://www.worldmonitor.app/chokepoints/strait-of-hormuz/';
+    const tracker = 'https://app.penoptes.space/chokepoints/strait-of-hormuz/';
     const report = RESEARCH_REPORTS.find((entry) => entry.focusChokepointId === 'hormuz_strait');
     assert.ok(CHOKEPOINT_REGISTRY.some((entry) => entry.id === report.focusChokepointId));
     const term = GLOSSARY_TERMS.find((entry) => entry.slug === 'strait-of-hormuz');
     assert.equal(term.learnMore.filter((link) => link.href === tracker).length, 1);
     const article = posts.find((post) => post.file === 'energy-shock-monitoring-chokepoints-worldmonitor.md');
-    const reportUrl = `https://www.worldmonitor.app/research/${report.slug}/`;
+    const reportUrl = `https://app.penoptes.space/research/${report.slug}/`;
     for (const href of [tracker, reportUrl]) {
       assert.ok(article.body.includes(`](${href})`), `article content links ${href}`);
     }
@@ -179,7 +179,7 @@ describe('blog SEO and GEO corpus contract', () => {
       assert.match(post.body, /^## Frequently Asked Questions$/m, `${post.file}: missing FAQ section`);
       assert.match(
         post.body,
-        /\[[^\]]+\]\((?:https:\/\/www\.worldmonitor\.app)?\/blog\/posts\//,
+        /\[[^\]]+\]\((?:https:\/\/app\.penoptes\.space)?\/blog\/posts\//,
         `${post.file}: missing contextual internal link`,
       );
 
@@ -262,7 +262,7 @@ describe('blog SEO and GEO corpus contract', () => {
     }
 
     for (const source of [
-      '---\ntitle: Pricing fixture\n---\n\nThis preamble is not a vendor heading.\n\n### World Monitor vs. Dataminr\n\n- Price: free vs. six-figure annual licenses',
+      '---\ntitle: Pricing fixture\n---\n\nThis preamble is not a vendor heading.\n\n### Penoptes vs. Dataminr\n\n- Price: free vs. six-figure annual licenses',
       '| Product | Dataminr |\n| --- | --- |\n| Price | $50K |',
       'A $100K+ Palantir license',
       'A Palantir license costs 100K+ annually',
@@ -297,7 +297,7 @@ describe('blog SEO and GEO corpus contract', () => {
   // the always-on docs-stats job and exercised again by the unit suite.
   it('keeps the first-party category explainer answer-first and fact-consistent', () => {
     const explainer = posts.find((post) => post.file === 'what-is-worldmonitor-real-time-global-intelligence.md');
-    assert.ok(explainer, 'missing first-party World Monitor category explainer');
+    assert.ok(explainer, 'missing first-party Penoptes category explainer');
     assert.deepEqual(validateCategoryExplainerCopy(computeStats()), []);
   });
 
@@ -378,7 +378,7 @@ describe('blog SEO and GEO corpus contract', () => {
 
     it('preserves a context that already resolves, including richer forms', async () => {
       const { withSchemaContext } = await import(pathToFileURL(jsonLdModule).href);
-      const array = ['https://schema.org', { wm: 'https://www.worldmonitor.app/#' }];
+      const array = ['https://schema.org', { wm: 'https://app.penoptes.space/#' }];
       assert.deepEqual(withSchemaContext({ '@context': array, '@type': 'Person' })['@context'], array);
       assert.equal(
         withSchemaContext({ '@context': 'http://schema.org', '@type': 'Person' })['@context'],
@@ -495,11 +495,11 @@ describe('blog SEO and GEO corpus contract', () => {
     const iso = /^\d{4}-\d{2}-\d{2}$/;
     for (const key of [
       '/blog/glossary/',
-      'https://www.worldmonitor.app/blog/glossary/',
+      'https://app.penoptes.space/blog/glossary/',
       '/blog/glossary/strait-of-hormuz/',
-      'https://www.worldmonitor.app/blog/glossary/strait-of-hormuz/',
+      'https://app.penoptes.space/blog/glossary/strait-of-hormuz/',
       '/blog/authors/elie-habib/',
-      'https://www.worldmonitor.app/blog/authors/elie-habib/',
+      'https://app.penoptes.space/blog/authors/elie-habib/',
     ]) {
       assert.match(dates.get(key) ?? '', iso, `${key} must receive a YYYY-MM-DD lastmod`);
     }

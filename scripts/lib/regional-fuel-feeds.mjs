@@ -989,7 +989,7 @@ export function parseEppoRows(sheetRows) {
 // regular and diesel in yen per litre, and kerosene store and delivery prices
 // per 18 litres, for every prefecture, bureau and the national average.
 // ANRE answers 403 unless the request sends a browser User-Agent and this page
-// as Referer (checked 2026-12-15). The WorldMonitor User-Agent is refused.
+// as Referer (checked 2026-12-15). The Penoptes User-Agent is refused.
 
 export const ANRE_HOST = 'www.enecho.meti.go.jp';
 export const ANRE_RESULTS_URL = `https://${ANRE_HOST}/statistics/petroleum_and_lpgas/pl007/results.html`;

@@ -52,7 +52,7 @@ function requestFor(caller: Caller): Request {
           [INTERNAL_MCP_VERIFIED_HEADER]: getInternalMcpVerifiedNonce(),
           [TRUSTED_USER_ID_HEADER]: USER,
         };
-  return new Request("https://www.worldmonitor.app/api/chat-analyst", { headers });
+  return new Request("https://app.penoptes.space/api/chat-analyst", { headers });
 }
 
 beforeEach(() => {
@@ -189,7 +189,7 @@ describe("Convex paid fallback through the marker cache and premium resolver", (
   });
 
   test("operator and complimentary role grants do not depend on an entitlement", async () => {
-    expect(await resolvePremiumCallerIdentity(new Request("https://www.worldmonitor.app/api/chat-analyst", {
+    expect(await resolvePremiumCallerIdentity(new Request("https://app.penoptes.space/api/chat-analyst", {
       headers: { "X-WorldMonitor-Key": "operator-test-key" },
     }))).toMatchObject({
       isPremium: true,

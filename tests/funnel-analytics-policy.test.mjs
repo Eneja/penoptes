@@ -6,7 +6,7 @@
  * notice — each one going missing blinds a segment of the funnel without
  * breaking any runtime behavior.
  *
- *  1. UMAMI_DOMAINS must list www.worldmonitor.app — the apex 301s to www in
+ *  1. UMAMI_DOMAINS must list app.penoptes.space — the apex 301s to www in
  *     production and the Umami tracker's data-domains check is an EXACT
  *     hostname match; dropping www silently disables ALL dashboard analytics
  *     on the canonical host (the pre-#4931 state).
@@ -31,13 +31,13 @@ test('UMAMI_DOMAINS covers the canonical www host and all hosted variants', () =
   assert.ok(m, 'UMAMI_DOMAINS constant not found');
   const domains = m[1].split(',');
   for (const host of [
-    'worldmonitor.app',
-    'www.worldmonitor.app',
-    'tech.worldmonitor.app',
-    'finance.worldmonitor.app',
-    'commodity.worldmonitor.app',
-    'happy.worldmonitor.app',
-    'energy.worldmonitor.app',
+    'penoptes.space',
+    'app.penoptes.space',
+    'tech.penoptes.space',
+    'finance.penoptes.space',
+    'commodity.penoptes.space',
+    'happy.penoptes.space',
+    'energy.penoptes.space',
   ]) {
     assert.ok(
       domains.includes(host),
@@ -124,12 +124,12 @@ test('checkout-return reconciliation fires success/failed events', () => {
 test('/pro and welcome pages load the Umami tracker (www + nonce)', () => {
   for (const page of ['pro-test/index.html', 'pro-test/welcome.html']) {
     const html = read(page);
-    const tag = html.match(/<script[^>]+abacus\.worldmonitor\.app\/script\.js[^>]*>/);
+    const tag = html.match(/<script[^>]+abacus\.penoptes\.space\/script\.js[^>]*>/);
     assert.ok(tag, `${page}: Umami tracker script tag missing`);
     assert.ok(tag[0].includes('data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc"'),
       `${page}: tracker website id missing/changed`);
-    assert.ok(/data-domains="[^"]*www\.worldmonitor\.app/.test(tag[0]),
-      `${page}: www.worldmonitor.app missing from tracker data-domains`);
+    assert.ok(/data-domains="[^"]*app\.penoptes\.space/.test(tag[0]),
+      `${page}: app.penoptes.space missing from tracker data-domains`);
     assert.ok(tag[0].includes('nonce="wm-static-bootstrap"'),
       `${page}: static CSP nonce missing — strict-dynamic CSP will block the tracker`);
   }
@@ -161,7 +161,7 @@ test('/pro checkout service fires checkout-start on both paths', () => {
 
 test('tracker tags are async', () => {
   for (const page of ['pro-test/index.html', 'pro-test/welcome.html']) {
-    const tag = read(page).match(/<script[^>]+abacus\.worldmonitor\.app\/script\.js[^>]*>/)[0];
+    const tag = read(page).match(/<script[^>]+abacus\.penoptes\.space\/script\.js[^>]*>/)[0];
     assert.ok(/\basync\b/.test(tag),
       `${page}: tracker must be async — a plain defer script delays DOMContentLoaded behind the analytics host`);
   }
@@ -187,12 +187,12 @@ for (const page of ['pro-test/index.html', 'pro-test/welcome.html']) test(`${pag
   // Behaviour: run the real script.
   const vm = await import('node:vm');
   const win = {};
-  vm.runInNewContext(hookScript[1], { window: win, location: { origin: 'https://www.worldmonitor.app' }, URL, Object });
+  vm.runInNewContext(hookScript[1], { window: win, location: { origin: 'https://app.penoptes.space' }, URL, Object });
   const hook = win.__wmUmamiBeforeSend;
   const sensitive = ['wm_checkout_ref', 'wm_checkout_discount', 'wm_checkout_account', '__clerk_ticket', '__clerk_status', 'token', 'email'];
   const url = `/pro?utm_source=mcp&utm_medium=tool&wm_checkout_product=pdt_1&${sensitive.map((k) => `${k}=x`).join('&')}#frag`;
   const out = hook('event', { url, referrer: `https://x.test/?token=t&utm_source=chatgpt.com` });
-  const params = new URL(out.url, 'https://www.worldmonitor.app').searchParams;
+  const params = new URL(out.url, 'https://app.penoptes.space').searchParams;
   for (const k of sensitive) assert.equal(params.has(k), false, `${page}: ${k} must be removed`);
   assert.equal(params.get('utm_source'), 'mcp');
   assert.equal(params.get('utm_medium'), 'tool');

@@ -33,7 +33,7 @@ export const JSON_DOMAIN_SURFACES = [
   SERVER_CARD_DOMAIN_SURFACE,
   {
     path: 'public/.well-known/ai-catalog.json',
-    valuePath: ['entries', { identifier: 'urn:air:worldmonitor.app:mcp:worldmonitor' }, 'description'],
+    valuePath: ['entries', { identifier: 'urn:air:penoptes.space:mcp:worldmonitor' }, 'description'],
     prefix: 'briefs in these domains: ',
     suffix: '.',
   },

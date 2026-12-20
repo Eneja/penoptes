@@ -31,7 +31,7 @@ export function getCorporateUpgradeNudge(
 
 /** English-only Settings → Account callout copy, matching the Pro Business upgrade dialog. */
 export function corporateUpgradeHeading(domain: string): string {
-  return `Using World Monitor at ${domain}?`;
+  return `Using Penoptes at ${domain}?`;
 }
 
 export const CORPORATE_UPGRADE_DESC =

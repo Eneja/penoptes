@@ -1,11 +1,11 @@
 ---
 name: market-snapshot
-description: Give a market snapshot from World Monitor - equity, commodity and crypto movers, sector performance and the Fear and Greed index - with quote times. Use when the user asks how markets are doing, for the biggest movers, or for a pre-market or end-of-day summary.
+description: Give a market snapshot from Penoptes - equity, commodity and crypto movers, sector performance and the Fear and Greed index - with quote times. Use when the user asks how markets are doing, for the biggest movers, or for a pre-market or end-of-day summary.
 ---
 
 # Market snapshot
 
-Summarize World Monitor's curated market snapshot.
+Summarize Penoptes's curated market snapshot.
 
 ## Tools
 

@@ -27,7 +27,7 @@ function stubData() {
 }
 
 const call = (deps) => dispatchToolsCall(
-  new Request('https://worldmonitor.app/mcp'),
+  new Request('https://penoptes.space/mcp'),
   CONTEXT,
   deps,
   { id: 7, params: { name: TOOL, arguments: { country_code: 'EG' } } },
@@ -75,7 +75,7 @@ describe('MCP operator-key daily ceiling', () => {
     const fetches = stubData();
     const mock = makePipelineMock({ initialCount: OPERATOR_KEY_DAILY_CEILINGS.mcpUnits });
     const response = await dispatchToolsCall(
-      new Request('https://worldmonitor.app/mcp'),
+      new Request('https://penoptes.space/mcp'),
       CONTEXT,
       { redisPipeline: mock.pipeline },
       { id: 8, params: { name: 'open_country_brief', arguments: { topic: 'economy' } } },

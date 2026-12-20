@@ -1,5 +1,5 @@
 /**
- * PanelLayoutManager's side of WM Analyst dashboard actions (#11637): the
+ * PanelLayoutManager's side of Penoptes Analyst dashboard actions (#11637): the
  * Settings/billing handoffs keep the mobile Analyst sheet open, a map action
  * on a phone expands a collapsed map and Undo puts it back, and leaving a
  * transient investigation restores the Analyst window placement.
@@ -122,7 +122,7 @@ it('waits for confirmed billing and excludes lapsed or still-covered subscriptio
   expect(discovery.track.mock.calls).toEqual([['free', 'floating-hud']]);
 });
 
-describe('Settings and billing handoffs from WM Analyst', () => {
+describe('Settings and billing handoffs from Penoptes Analyst', () => {
   it('suspends the mobile sheet focus trap instead of closing the sheet when opening Settings', () => {
     const hud = makeHud(() => null);
     const { layout, unifiedSettings } = layoutWith({ hud });
@@ -146,7 +146,7 @@ describe('Settings and billing handoffs from WM Analyst', () => {
   });
 });
 
-describe('map reveal for WM Analyst actions', () => {
+describe('map reveal for Penoptes Analyst actions', () => {
   it('expands a collapsed mobile map for the action and collapses it again on Undo', () => {
     const placementRestore = vi.fn();
     const hud = makeHud(() => ({ peeked: true, sessionToken: 1, restore: placementRestore }));

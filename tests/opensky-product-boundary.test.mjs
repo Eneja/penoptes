@@ -39,14 +39,14 @@ describe('OpenSky legacy proxy product boundary', () => {
     for (const headers of [
       { 'X-WorldMonitor-Key': 'wms_browser-session' },
       { 'X-Api-Key': 'desktop-product-key' },
-      { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': 'wms_browser-session' },
+      { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': 'wms_browser-session' },
       { Origin: 'tauri://localhost' },
       { Origin: 'tauri://localhost', 'X-WorldMonitor-Key': 'wrong-key' },
       { Origin: 'tauri://localhost', 'X-WorldMonitor-Key': 'wms_browser-session' },
       { Origin: 'http://127.0.0.1:43127' },
       { Origin: 'http://127.0.0.1:43127', 'X-WorldMonitor-Key': 'wrong-key' },
     ]) {
-      const response = await handler(new Request('https://worldmonitor.app/api/opensky', { headers }));
+      const response = await handler(new Request('https://penoptes.space/api/opensky', { headers }));
       assert.equal(response.status, 404);
       assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
       assert.equal(response.headers.get('CDN-Cache-Control'), 'no-store');
@@ -64,7 +64,7 @@ describe('OpenSky legacy proxy product boundary', () => {
       });
     };
 
-    const response = await handler(new Request('https://worldmonitor.app/api/opensky?icao24=abc123', {
+    const response = await handler(new Request('https://penoptes.space/api/opensky?icao24=abc123', {
       headers: {
         Origin: 'tauri://localhost',
         'X-WorldMonitor-Key': 'desktop-product-key',
@@ -90,9 +90,9 @@ describe('OpenSky legacy proxy product boundary', () => {
 
     for (const headers of [
       { Origin: 'http://127.0.0.1:43127', 'X-WorldMonitor-Key': 'desktop-product-key' },
-      { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': 'desktop-product-key' },
+      { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': 'desktop-product-key' },
     ]) {
-      const response = await handler(new Request('https://worldmonitor.app/api/opensky', { headers }));
+      const response = await handler(new Request('https://penoptes.space/api/opensky', { headers }));
       assert.equal(response.status, 200);
       assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
       assert.equal(response.headers.get('CDN-Cache-Control'), 'no-store');

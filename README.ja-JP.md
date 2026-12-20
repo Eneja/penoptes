@@ -1,24 +1,24 @@
-# World Monitor
+# Penoptes
 
 [English](README.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
 
 **リアルタイム・グローバルインテリジェンスダッシュボード** — AI によるニュース集約、地政学モニタリング、インフラ追跡を統合された状況認識インターフェースで提供します。
 
-[![GitHub stars](https://img.shields.io/github/stars/koala73/worldmonitor?style=social)](https://github.com/koala73/worldmonitor/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/koala73/worldmonitor?style=social)](https://github.com/Eneja/penoptes/stargazers)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Last commit](https://img.shields.io/github/last-commit/koala73/worldmonitor)](https://github.com/koala73/worldmonitor/commits/main)
-[![Latest release](https://img.shields.io/github/v/release/koala73/worldmonitor?style=flat)](https://github.com/koala73/worldmonitor/releases/latest)
+[![Last commit](https://img.shields.io/github/last-commit/koala73/worldmonitor)](https://github.com/Eneja/penoptes/commits/main)
+[![Latest release](https://img.shields.io/github/v/release/koala73/worldmonitor?style=flat)](https://github.com/Eneja/penoptes/releases/latest)
 [![npm: worldmonitor](https://img.shields.io/npm/v/worldmonitor?logo=npm&label=npm)](https://www.npmjs.com/package/worldmonitor)
 [![skills.sh](https://skills.sh/b/koala73/worldmonitor)](https://skills.sh/koala73/worldmonitor)
 
 <p align="center">
-  <a href="https://www.worldmonitor.app"><img src="https://img.shields.io/badge/Web_App-worldmonitor.app-blue?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web App"></a>&nbsp;
-  <a href="https://tech.worldmonitor.app"><img src="https://img.shields.io/badge/Tech_Variant-tech.worldmonitor.app-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Tech Variant"></a>&nbsp;
-  <a href="https://finance.worldmonitor.app"><img src="https://img.shields.io/badge/Finance_Variant-finance.worldmonitor.app-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Finance Variant"></a>&nbsp;
-  <a href="https://commodity.worldmonitor.app"><img src="https://img.shields.io/badge/Commodity_Variant-commodity.worldmonitor.app-b45309?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Commodity Variant"></a>&nbsp;
-  <a href="https://happy.worldmonitor.app"><img src="https://img.shields.io/badge/Happy_Variant-happy.worldmonitor.app-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Happy Variant"></a>&nbsp;
-  <a href="https://energy.worldmonitor.app"><img src="https://img.shields.io/badge/Energy_Variant-energy.worldmonitor.app-eab308?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Energy Variant"></a>
+  <a href="https://app.penoptes.space"><img src="https://img.shields.io/badge/Web_App-penoptes.space-blue?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web App"></a>&nbsp;
+  <a href="https://tech.penoptes.space"><img src="https://img.shields.io/badge/Tech_Variant-tech.penoptes.space-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Tech Variant"></a>&nbsp;
+  <a href="https://finance.penoptes.space"><img src="https://img.shields.io/badge/Finance_Variant-finance.penoptes.space-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Finance Variant"></a>&nbsp;
+  <a href="https://commodity.penoptes.space"><img src="https://img.shields.io/badge/Commodity_Variant-commodity.penoptes.space-b45309?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Commodity Variant"></a>&nbsp;
+  <a href="https://happy.penoptes.space"><img src="https://img.shields.io/badge/Happy_Variant-happy.penoptes.space-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Happy Variant"></a>&nbsp;
+  <a href="https://energy.penoptes.space"><img src="https://img.shields.io/badge/Energy_Variant-energy.penoptes.space-eab308?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Energy Variant"></a>
 </p>
 
 <p align="center">
@@ -26,23 +26,23 @@
   <a href="https://www.npmjs.com/package/worldmonitor"><img src="https://img.shields.io/badge/CLI-npx%20worldmonitor-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npx worldmonitor"></a>&nbsp;
   <a href="https://pypi.org/project/worldmonitor-sdk/"><img src="https://img.shields.io/pypi/v/worldmonitor-sdk?style=for-the-badge&logo=pypi&logoColor=white&label=pip%20install%20worldmonitor-sdk&color=3775A9" alt="pip install worldmonitor-sdk"></a>&nbsp;
   <a href="https://rubygems.org/gems/worldmonitor"><img src="https://img.shields.io/gem/v/worldmonitor?style=for-the-badge&logo=rubygems&logoColor=white&label=gem%20install%20worldmonitor&color=E9573F" alt="gem install worldmonitor"></a>&nbsp;
-  <a href="https://pkg.go.dev/github.com/koala73/worldmonitor/sdk/go"><img src="https://img.shields.io/badge/go%20get-sdk%2Fgo-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="go get github.com/koala73/worldmonitor/sdk/go"></a>
+  <a href="https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go"><img src="https://img.shields.io/badge/go%20get-sdk%2Fgo-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="go get github.com/Eneja/penoptes/sdk/go"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.worldmonitor.app/api/download?platform=windows-exe"><img src="https://img.shields.io/badge/Download-Windows_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows"></a>&nbsp;
-  <a href="https://www.worldmonitor.app/api/download?platform=macos-arm64"><img src="https://img.shields.io/badge/Download-macOS_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS ARM"></a>&nbsp;
-  <a href="https://www.worldmonitor.app/api/download?platform=macos-x64"><img src="https://img.shields.io/badge/Download-macOS_Intel-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Intel"></a>&nbsp;
-  <a href="https://www.worldmonitor.app/api/download?platform=linux-appimage"><img src="https://img.shields.io/badge/Download-Linux_(.AppImage)-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux"></a>
+  <a href="https://app.penoptes.space/api/download?platform=windows-exe"><img src="https://img.shields.io/badge/Download-Windows_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows"></a>&nbsp;
+  <a href="https://app.penoptes.space/api/download?platform=macos-arm64"><img src="https://img.shields.io/badge/Download-macOS_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS ARM"></a>&nbsp;
+  <a href="https://app.penoptes.space/api/download?platform=macos-x64"><img src="https://img.shields.io/badge/Download-macOS_Intel-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Intel"></a>&nbsp;
+  <a href="https://app.penoptes.space/api/download?platform=linux-appimage"><img src="https://img.shields.io/badge/Download-Linux_(.AppImage)-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.worldmonitor.app/docs/documentation"><strong>ドキュメント</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/koala73/worldmonitor/releases/latest"><strong>リリース</strong></a> &nbsp;·&nbsp;
-  <a href="https://www.worldmonitor.app/docs/contributing"><strong>コントリビューション</strong></a>
+  <a href="https://app.penoptes.space/docs/documentation"><strong>ドキュメント</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Eneja/penoptes/releases/latest"><strong>リリース</strong></a> &nbsp;·&nbsp;
+  <a href="https://app.penoptes.space/docs/contributing"><strong>コントリビューション</strong></a>
 </p>
 
-![World Monitor Dashboard](docs/images/worldmonitor-7-mar-2026.jpg)
+![Penoptes Dashboard](docs/images/worldmonitor-7-mar-2026.jpg)
 
 ---
 
@@ -58,7 +58,7 @@
 - **ネイティブデスクトップアプリ** (Tauri 2) — macOS、Windows、Linux 対応
 - **多言語対応** — 各言語のネイティブフィードと RTL サポート
 
-機能の全一覧、アーキテクチャ、データソース、アルゴリズムについては **[ドキュメント](https://www.worldmonitor.app/docs/documentation)** を参照してください。
+機能の全一覧、アーキテクチャ、データソース、アルゴリズムについては **[ドキュメント](https://app.penoptes.space/docs/documentation)** を参照してください。
 
 ---
 
@@ -68,17 +68,17 @@
 
 | 提供形態 | ステータス | 備考 |
 |---------|--------|-------|
-| `worldmonitor.app`、`tech.`、`finance.`、`commodity.`、`happy.`、`energy.` | 安定 | 本リポジトリからビルドされる公開デプロイ。積極的にメンテナンス中 |
+| `penoptes.space`、`tech.`、`finance.`、`commodity.`、`happy.`、`energy.` | 安定 | 本リポジトリからビルドされる公開デプロイ。積極的にメンテナンス中 |
 | デスクトップバイナリ (Windows / macOS Apple Silicon / macOS Intel / Linux AppImage) | 安定 | アプリ内でバリアントを切り替えられる単一の Tauri バイナリ。現在の CI リリース対象は `full` と `tech` |
 
-上記に対して報告された Issue は同一のバックログでトリアージされます。現在オープン中の作業は [Issue ボード](https://github.com/koala73/worldmonitor/issues) を参照してください。
+上記に対して報告された Issue は同一のバックログでトリアージされます。現在オープン中の作業は [Issue ボード](https://github.com/Eneja/penoptes/issues) を参照してください。
 
 ---
 
 ## クイックスタート
 
 ```bash
-git clone https://github.com/koala73/worldmonitor.git
+git clone https://github.com/Eneja/penoptes.git
 cd worldmonitor
 npm install
 npm run dev
@@ -91,14 +91,14 @@ npm run dev
 バリアント別の開発:
 
 ```bash
-npm run dev:tech       # tech.worldmonitor.app
-npm run dev:finance    # finance.worldmonitor.app
-npm run dev:commodity  # commodity.worldmonitor.app
-npm run dev:happy      # happy.worldmonitor.app
-npm run dev:energy     # energy.worldmonitor.app
+npm run dev:tech       # tech.penoptes.space
+npm run dev:finance    # finance.penoptes.space
+npm run dev:commodity  # commodity.penoptes.space
+npm run dev:happy      # happy.penoptes.space
+npm run dev:energy     # energy.penoptes.space
 ```
 
-デプロイ方法 (Vercel、Docker、静的ホスティング) については **[セルフホスティングガイド](https://www.worldmonitor.app/docs/getting-started)** を参照してください。
+デプロイ方法 (Vercel、Docker、静的ホスティング) については **[セルフホスティングガイド](https://app.penoptes.space/docs/getting-started)** を参照してください。
 
 ---
 
@@ -113,16 +113,16 @@ npm run dev:energy     # energy.worldmonitor.app
 | **デプロイ** | Vercel Edge Functions、Railway リレー、Tauri、PWA |
 | **キャッシュ** | Redis (Upstash)、3 層キャッシュ、CDN、Service Worker |
 
-スタックの詳細は **[アーキテクチャドキュメント](https://www.worldmonitor.app/docs/architecture)** を参照してください。
+スタックの詳細は **[アーキテクチャドキュメント](https://app.penoptes.space/docs/architecture)** を参照してください。
 
 ---
 
 ## プログラマティックアクセス
 
-World Monitor はブラウザだけでなく、エージェントやスクリプトからの利用も想定して設計されています:
+Penoptes はブラウザだけでなく、エージェントやスクリプトからの利用も想定して設計されています:
 
-- **MCP サーバー** — `https://worldmonitor.app/mcp` (Streamable HTTP)。`tools/list` は公開。`tools/call` は `X-WorldMonitor-Key` ヘッダーまたは OAuth で認証します。
-- **REST API** — ベース URL は `https://api.worldmonitor.app`。仕様は [OpenAPI spec](https://worldmonitor.app/openapi.yaml) を参照。
+- **MCP サーバー** — `https://penoptes.space/mcp` (Streamable HTTP)。`tools/list` は公開。`tools/call` は `X-WorldMonitor-Key` ヘッダーまたは OAuth で認証します。
+- **REST API** — ベース URL は `https://api.penoptes.space`。仕様は [OpenAPI spec](https://penoptes.space/openapi.yaml) を参照。
 - **CLI** — 公式 npm パッケージ [`worldmonitor`](https://www.npmjs.com/package/worldmonitor) (ソースは [`cli/`](cli/)):
 
   ```sh
@@ -132,9 +132,9 @@ World Monitor はブラウザだけでなく、エージェントやスクリプ
   worldmonitor risk IR --api-key wm_xxx
   ```
 
-- **SDK** — CLI と同等の機能を持つ、依存関係ゼロの公式クライアントライブラリ: Python [`worldmonitor-sdk`](https://pypi.org/project/worldmonitor-sdk/) (ソースは [`sdk/python/`](sdk/python/))、Ruby [`worldmonitor`](https://rubygems.org/gems/worldmonitor) ([`sdk/ruby/`](sdk/ruby/))、Go [`github.com/koala73/worldmonitor/sdk/go`](https://pkg.go.dev/github.com/koala73/worldmonitor/sdk/go) ([`sdk/go/`](sdk/go/))。ガイド: [worldmonitor.app/docs/sdks](https://www.worldmonitor.app/docs/sdks)。
+- **SDK** — CLI と同等の機能を持つ、依存関係ゼロの公式クライアントライブラリ: Python [`worldmonitor-sdk`](https://pypi.org/project/worldmonitor-sdk/) (ソースは [`sdk/python/`](sdk/python/))、Ruby [`worldmonitor`](https://rubygems.org/gems/worldmonitor) ([`sdk/ruby/`](sdk/ruby/))、Go [`github.com/Eneja/penoptes/sdk/go`](https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go) ([`sdk/go/`](sdk/go/))。ガイド: [penoptes.space/docs/sdks](https://app.penoptes.space/docs/sdks)。
 
-エージェント向けディスカバリーファイル: [`llms.txt`](https://worldmonitor.app/llms.txt) · [agent-skills マニフェスト](https://worldmonitor.app/.well-known/agent-skills/index.json) · [api-catalog](https://worldmonitor.app/.well-known/api-catalog)。API キーは [worldmonitor.app/pro](https://www.worldmonitor.app/pro) から取得できます。
+エージェント向けディスカバリーファイル: [`llms.txt`](https://penoptes.space/llms.txt) · [agent-skills マニフェスト](https://penoptes.space/.well-known/agent-skills/index.json) · [api-catalog](https://penoptes.space/.well-known/api-catalog)。API キーは [penoptes.space/pro](https://app.penoptes.space/pro) から取得できます。
 
 ---
 
@@ -146,13 +146,13 @@ World Monitor はブラウザだけでなく、エージェントやスクリプ
 
 ## サポート
 
-World Monitor の Web アプリと API は [Vercel](https://vercel.com?utm_source=worldmonitor&utm_medium=referral&utm_campaign=worldmonitor) 上で稼働しています。プロジェクトへの手厚いご支援に、Vercel に感謝いたします。
+Penoptes の Web アプリと API は [Vercel](https://vercel.com?utm_source=worldmonitor&utm_medium=referral&utm_campaign=worldmonitor) 上で稼働しています。プロジェクトへの手厚いご支援に、Vercel に感謝いたします。
 
 ---
 
 ## データソース
 
-WorldMonitor は、地政学、金融、エネルギー、気候、航空、サイバー、軍事、インフラ、ニュースインテリジェンスの各分野にわたる外部プロバイダーと API を集約しています。厳選フィードと鮮度モニターで追跡されます。プロバイダー、フィードのティア、収集方法の詳細は [データソースカタログ](https://www.worldmonitor.app/docs/data-sources) を参照してください。
+Penoptes は、地政学、金融、エネルギー、気候、航空、サイバー、軍事、インフラ、ニュースインテリジェンスの各分野にわたる外部プロバイダーと API を集約しています。厳選フィードと鮮度モニターで追跡されます。プロバイダー、フィードのティア、収集方法の詳細は [データソースカタログ](https://app.penoptes.space/docs/data-sources) を参照してください。
 
 ---
 
@@ -191,7 +191,7 @@ Copyright (C) 2026 Elie Habib. All rights reserved.
 
 ## コントリビューター
 
-<a href="https://github.com/koala73/worldmonitor/graphs/contributors">
+<a href="https://github.com/Eneja/penoptes/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=koala73/worldmonitor" />
 </a>
 
@@ -206,10 +206,10 @@ Copyright (C) 2026 Elie Habib. All rights reserved.
 ---
 
 <p align="center">
-  <a href="https://www.worldmonitor.app">worldmonitor.app</a> &nbsp;·&nbsp;
-  <a href="https://www.worldmonitor.app/docs/documentation">docs.worldmonitor.app</a> &nbsp;·&nbsp;
-  <a href="https://finance.worldmonitor.app">finance.worldmonitor.app</a> &nbsp;·&nbsp;
-  <a href="https://commodity.worldmonitor.app">commodity.worldmonitor.app</a>
+  <a href="https://app.penoptes.space">penoptes.space</a> &nbsp;·&nbsp;
+  <a href="https://app.penoptes.space/docs/documentation">docs.penoptes.space</a> &nbsp;·&nbsp;
+  <a href="https://finance.penoptes.space">finance.penoptes.space</a> &nbsp;·&nbsp;
+  <a href="https://commodity.penoptes.space">commodity.penoptes.space</a>
 </p>
 
 ## Star History

@@ -70,7 +70,7 @@ function harness() {
   let nonce = 0;
   const fetchImpl = async (url, options) => control.fetch(new Request(url, options));
   const client = (role) => new RailwayReconcileControlClient({
-    baseUrl: 'https://railway-reconcile-control.worldmonitor.app',
+    baseUrl: 'https://railway-reconcile-control.penoptes.space',
     role,
     secret: secrets[role],
     now: () => now,

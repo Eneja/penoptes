@@ -87,7 +87,7 @@ describe('country map focus zoom buckets', () => {
           headers: { 'Content-Type': 'application/json' },
         }));
       }
-      if (url === 'https://maps.worldmonitor.app/country-boundary-overrides.geojson') {
+      if (url === 'https://maps.penoptes.space/country-boundary-overrides.geojson') {
         return Promise.resolve(new Response(JSON.stringify({
           type: 'FeatureCollection',
           features: [],

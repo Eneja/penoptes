@@ -25,7 +25,7 @@ describe('createDigestTrialIntent Day-2+ S1 vs legacy S0 attribution', () => {
 
     let replacedUrl = '';
     const captured = intent.capture(
-      { href: 'https://www.worldmonitor.app/dashboard?action=start-digest-trial&utm_source=email&utm_content=s1' },
+      { href: 'https://app.penoptes.space/dashboard?action=start-digest-trial&utm_source=email&utm_content=s1' },
       (next) => { replacedUrl = next; },
     );
     assert.equal(captured, true);
@@ -62,7 +62,7 @@ describe('createDigestTrialIntent Day-2+ S1 vs legacy S0 attribution', () => {
 
     assert.equal(
       intent.capture(
-        { href: 'https://www.worldmonitor.app/dashboard?action=start-digest-trial&utm_content=s0' },
+        { href: 'https://app.penoptes.space/dashboard?action=start-digest-trial&utm_content=s0' },
         () => {},
       ),
       true,

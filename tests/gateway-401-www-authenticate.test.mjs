@@ -15,8 +15,8 @@ import { wwwAuthHeader as mcpWwwAuthHeader } from '../api/mcp/auth.ts';
 import resourceMetadata from '../api/oauth-protected-resource.ts';
 
 const VALID_KEY = 'www-authenticate-test-operator-key';
-const MCP_CHALLENGE = 'Bearer realm="worldmonitor", resource_metadata="https://worldmonitor.app/.well-known/oauth-protected-resource"';
-const APEX_CHALLENGE = 'ApiKey realm="worldmonitor", header="X-WorldMonitor-Key", resource_metadata="https://worldmonitor.app/.well-known/oauth-protected-resource/api"';
+const MCP_CHALLENGE = 'Bearer realm="worldmonitor", resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource"';
+const APEX_CHALLENGE = 'ApiKey realm="worldmonitor", header="X-WorldMonitor-Key", resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource/api"';
 
 function gateway() {
   return createDomainGateway([
@@ -31,18 +31,18 @@ function gateway() {
 describe('shared bearer challenge helper', () => {
   it('is the single definition the MCP transport re-exports', () => {
     assert.equal(mcpWwwAuthHeader, wwwAuthHeader);
-    assert.equal(wwwAuthHeader('https://worldmonitor.app/.well-known/oauth-protected-resource'), MCP_CHALLENGE);
+    assert.equal(wwwAuthHeader('https://penoptes.space/.well-known/oauth-protected-resource'), MCP_CHALLENGE);
     assert.equal(
-      wwwAuthHeader('https://worldmonitor.app/.well-known/oauth-protected-resource', 'invalid_token'),
-      'Bearer realm="worldmonitor", error="invalid_token", resource_metadata="https://worldmonitor.app/.well-known/oauth-protected-resource"',
+      wwwAuthHeader('https://penoptes.space/.well-known/oauth-protected-resource', 'invalid_token'),
+      'Bearer realm="worldmonitor", error="invalid_token", resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource"',
     );
   });
 
   it('derives the metadata URL from an allowed Host and falls back to the apex otherwise', () => {
-    const req = (host) => new Request('https://worldmonitor.app/api/x', { headers: { host } });
-    assert.equal(protectedResourceMetadataUrl(req('api.worldmonitor.app')), 'https://api.worldmonitor.app/.well-known/oauth-protected-resource');
-    assert.equal(protectedResourceMetadataUrl(req('www.worldmonitor.app')), 'https://www.worldmonitor.app/.well-known/oauth-protected-resource');
-    assert.equal(protectedResourceMetadataUrl(req('evil.com')), 'https://worldmonitor.app/.well-known/oauth-protected-resource');
+    const req = (host) => new Request('https://penoptes.space/api/x', { headers: { host } });
+    assert.equal(protectedResourceMetadataUrl(req('api.penoptes.space')), 'https://api.penoptes.space/.well-known/oauth-protected-resource');
+    assert.equal(protectedResourceMetadataUrl(req('app.penoptes.space')), 'https://app.penoptes.space/.well-known/oauth-protected-resource');
+    assert.equal(protectedResourceMetadataUrl(req('evil.com')), 'https://penoptes.space/.well-known/oauth-protected-resource');
     assert.equal(apiKeyChallenge(req('evil.com')), APEX_CHALLENGE);
   });
 });
@@ -56,7 +56,7 @@ describe('REST gateway 401 challenge (#4840)', () => {
 
   it('a request without credentials gets 401 + the apex challenge', async () => {
     process.env.WORLDMONITOR_VALID_KEYS = VALID_KEY;
-    const res = await gateway()(new Request('https://worldmonitor.app/api/seismology/v1/list-earthquakes'));
+    const res = await gateway()(new Request('https://penoptes.space/api/seismology/v1/list-earthquakes'));
     assert.equal(res.status, 401);
     assert.equal(res.headers.get('www-authenticate'), APEX_CHALLENGE);
     assert.equal(res.headers.get('cache-control'), 'no-store');
@@ -65,7 +65,7 @@ describe('REST gateway 401 challenge (#4840)', () => {
 
   it('an invalid API key gets the same challenge', async () => {
     process.env.WORLDMONITOR_VALID_KEYS = VALID_KEY;
-    const res = await gateway()(new Request('https://worldmonitor.app/api/seismology/v1/list-earthquakes', {
+    const res = await gateway()(new Request('https://penoptes.space/api/seismology/v1/list-earthquakes', {
       headers: { 'X-WorldMonitor-Key': 'not-the-key' },
     }));
     assert.equal(res.status, 401);
@@ -76,7 +76,7 @@ describe('REST gateway 401 challenge (#4840)', () => {
     process.env.WORLDMONITOR_VALID_KEYS = VALID_KEY;
     const path = '/api/intelligence/v1/get-country-coverage';
     const premium = createDomainGateway([{ method: 'GET', path, handler: async () => Response.json({ source: 'rpc' }) }]);
-    const res = await premium(new Request(`https://worldmonitor.app${path}`, {
+    const res = await premium(new Request(`https://penoptes.space${path}`, {
       headers: { Authorization: 'Bearer definitely-not-a-session' },
     }));
     assert.equal(res.status, 401);
@@ -87,15 +87,15 @@ describe('REST gateway 401 challenge (#4840)', () => {
   it('points at the metadata document of the request host, never a spoofed one', async () => {
     process.env.WORLDMONITOR_VALID_KEYS = VALID_KEY;
     const g = gateway();
-    const api = await g(new Request('https://api.worldmonitor.app/api/seismology/v1/list-earthquakes', {
-      headers: { host: 'api.worldmonitor.app' },
+    const api = await g(new Request('https://api.penoptes.space/api/seismology/v1/list-earthquakes', {
+      headers: { host: 'api.penoptes.space' },
     }));
     assert.equal(api.status, 401);
     assert.equal(
       api.headers.get('www-authenticate'),
-      'ApiKey realm="worldmonitor", header="X-WorldMonitor-Key", resource_metadata="https://api.worldmonitor.app/.well-known/oauth-protected-resource/api"',
+      'ApiKey realm="worldmonitor", header="X-WorldMonitor-Key", resource_metadata="https://api.penoptes.space/.well-known/oauth-protected-resource/api"',
     );
-    const spoofed = await g(new Request('https://worldmonitor.app/api/seismology/v1/list-earthquakes', {
+    const spoofed = await g(new Request('https://penoptes.space/api/seismology/v1/list-earthquakes', {
       headers: { host: 'evil.com' },
     }));
     assert.equal(spoofed.status, 401);
@@ -104,7 +104,7 @@ describe('REST gateway 401 challenge (#4840)', () => {
 
   it('a valid key still succeeds without a challenge', async () => {
     process.env.WORLDMONITOR_VALID_KEYS = VALID_KEY;
-    const res = await gateway()(new Request('https://worldmonitor.app/api/seismology/v1/list-earthquakes', {
+    const res = await gateway()(new Request('https://penoptes.space/api/seismology/v1/list-earthquakes', {
       headers: { 'X-WorldMonitor-Key': VALID_KEY },
     }));
     assert.equal(res.status, 200);
@@ -113,7 +113,7 @@ describe('REST gateway 401 challenge (#4840)', () => {
 
   it('follows REST discovery to an accepted credential without advertising MCP OAuth', async () => {
     process.env.WORLDMONITOR_VALID_KEYS = VALID_KEY;
-    const url = 'https://api.worldmonitor.app/api/seismology/v1/list-earthquakes';
+    const url = 'https://api.penoptes.space/api/seismology/v1/list-earthquakes';
     const g = gateway();
     const denied = await g(new Request(url));
     const challenge = denied.headers.get('www-authenticate');
@@ -122,12 +122,12 @@ describe('REST gateway 401 challenge (#4840)', () => {
     const metadata = resourceMetadata(new Request(metadataUrl));
     assert.equal(metadata.status, 200);
     const info = await metadata.json();
-    assert.equal(info.resource, 'https://api.worldmonitor.app/api');
+    assert.equal(info.resource, 'https://api.penoptes.space/api');
     assert.deepEqual(info.authorization_servers, []);
     assert.deepEqual(info.scopes_supported, []);
     assert.equal(info.api_key_header, 'X-WorldMonitor-Key');
-    assert.equal(info.api_key_registration_uri, 'https://www.worldmonitor.app/pro');
-    assert.equal(info.resource_documentation, 'https://www.worldmonitor.app/docs/usage-auth#api-key-mode');
+    assert.equal(info.api_key_registration_uri, 'https://app.penoptes.space/pro');
+    assert.equal(info.resource_documentation, 'https://app.penoptes.space/docs/usage-auth#api-key-mode');
     const accepted = await g(new Request(url, { headers: { [info.api_key_header]: VALID_KEY } }));
     assert.equal(accepted.status, 200);
     assert.deepEqual(await accepted.json(), { source: 'rpc' });

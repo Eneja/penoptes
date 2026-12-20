@@ -136,10 +136,10 @@ function installWindow(kind: 'desktop' | 'web'): void {
   const desktop = kind === 'desktop';
   const location = {
     protocol: desktop ? 'tauri:' : 'https:',
-    host: desktop ? 'tauri.localhost' : 'worldmonitor.app',
-    hostname: desktop ? 'tauri.localhost' : 'worldmonitor.app',
-    origin: desktop ? 'tauri://localhost' : 'https://worldmonitor.app',
-    href: desktop ? 'tauri://localhost/index.html' : 'https://worldmonitor.app/dashboard',
+    host: desktop ? 'tauri.localhost' : 'penoptes.space',
+    hostname: desktop ? 'tauri.localhost' : 'penoptes.space',
+    origin: desktop ? 'tauri://localhost' : 'https://penoptes.space',
+    href: desktop ? 'tauri://localhost/index.html' : 'https://penoptes.space/dashboard',
     assign: (url: string) => {
       if (probe.assignThrowsSecurityError) throw makeSecurityError();
       probe.assigned.push(url);
@@ -244,10 +244,10 @@ describe('openExternalUrl — desktop', () => {
   it('hands the URL to the OS browser and never navigates the WebView', async () => {
     installWindow('desktop');
 
-    assert.equal(await openExternalUrl('https://worldmonitor.app/docs'), 'native');
+    assert.equal(await openExternalUrl('https://penoptes.space/docs'), 'native');
 
     assert.deepEqual(probe.invocations, [
-      { command: 'open_url', payload: { url: 'https://worldmonitor.app/docs' } },
+      { command: 'open_url', payload: { url: 'https://penoptes.space/docs' } },
     ]);
     // The whole point: neither of the two ways the WebView could be replaced.
     assert.deepEqual(probe.assigned, []);
@@ -258,7 +258,7 @@ describe('openExternalUrl — desktop', () => {
     installWindow('desktop');
     const stray = makeTab();
 
-    assert.equal(await openExternalUrl('https://worldmonitor.app/docs', stray), 'native');
+    assert.equal(await openExternalUrl('https://penoptes.space/docs', stray), 'native');
 
     assert.equal(stray.closed, true, 'a blank WebView window must not be left behind the browser');
     assert.equal(stray.location.href, '', 'the reserved tab must never be navigated on desktop');
@@ -275,7 +275,7 @@ describe('openExternalUrl — desktop', () => {
     probe.invokeHangs = true;
     mock.timers.enable({ apis: ['setTimeout'] });
     try {
-      const pending = openExternalUrl('https://worldmonitor.app/docs');
+      const pending = openExternalUrl('https://penoptes.space/docs');
       mock.timers.tick(5_000);
       assert.equal(await pending, 'failed', 'the timeout must resolve the caller, not strand it');
     } finally {
@@ -294,7 +294,7 @@ describe('openExternalUrl — desktop', () => {
     probe.invokeRejects = true;
     probe.popupBlocked = true;
 
-    assert.equal(await openExternalUrl('https://worldmonitor.app/docs'), 'failed');
+    assert.equal(await openExternalUrl('https://penoptes.space/docs'), 'failed');
 
     assert.equal(probe.invocations.length, 1, 'the native path must be tried first');
     assert.deepEqual(probe.assigned, [], 'and the WebView must still not be replaced');
@@ -313,11 +313,11 @@ describe('openExternalUrl — desktop', () => {
     installWindow('desktop');
     probe.invokeRejects = true;
 
-    assert.equal(await openExternalUrl('https://worldmonitor.app/docs'), 'popup');
+    assert.equal(await openExternalUrl('https://penoptes.space/docs'), 'popup');
 
     assert.equal(probe.invocations.length, 1, 'the native path must be tried first');
     assert.deepEqual(probe.opened, [
-      ['https://worldmonitor.app/docs', '_blank', undefined],
+      ['https://penoptes.space/docs', '_blank', undefined],
     ]);
     assert.deepEqual(probe.assigned, [], 'the fallback must still not replace the app');
   });
@@ -327,10 +327,10 @@ describe('openExternalUrl — desktop', () => {
   it('marks an exit to /pro as a desktop checkout handoff', async () => {
     installWindow('desktop');
 
-    assert.equal(await openExternalUrl('https://worldmonitor.app/pro#pricing'), 'native');
+    assert.equal(await openExternalUrl('https://penoptes.space/pro#pricing'), 'native');
 
     assert.deepEqual(probe.invocations, [
-      { command: 'open_url', payload: { url: 'https://worldmonitor.app/pro?wm_checkout_handoff=desktop#pricing' } },
+      { command: 'open_url', payload: { url: 'https://penoptes.space/pro?wm_checkout_handoff=desktop#pricing' } },
     ]);
   });
 });
@@ -508,7 +508,7 @@ describe('openExternalUrl — web', () => {
 describe('isOpenableExternalUrl — the gate both the router and the interceptor use', () => {
   it('mirrors the native allowlist exactly (src-tauri/src/main.rs open_url)', () => {
     for (const ok of [
-      'https://worldmonitor.app/pro',
+      'https://penoptes.space/pro',
       'https://example.org/a?b=c#d',
       'http://localhost:5173/x',
       'http://127.0.0.1:46123/health',

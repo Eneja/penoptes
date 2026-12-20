@@ -15,7 +15,7 @@ import { scrubSentryCredentials } from '../shared/sensitive-url-params.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
-const INVITE = 'https://www.worldmonitor.app/settings?accept-business-invite=g1&token=SECRET_TOKEN&tab=team';
+const INVITE = 'https://app.penoptes.space/settings?accept-business-invite=g1&token=SECRET_TOKEN&tab=team';
 
 describe('scrubSentryCredentials', () => {
   it('drops credential params from event URLs and keeps identity and benign params', () => {
@@ -23,7 +23,7 @@ describe('scrubSentryCredentials', () => {
       user: { id: 'user_abc', ip_address: '{{auto}}' },
       request: {
         url: INVITE,
-        headers: { Referer: 'https://www.worldmonitor.app/?__clerk_ticket=TICKET&view=map', 'User-Agent': 'UA' },
+        headers: { Referer: 'https://app.penoptes.space/?__clerk_ticket=TICKET&view=map', 'User-Agent': 'UA' },
         query_string: 'license_key=LK&q=iran',
       },
       breadcrumbs: [

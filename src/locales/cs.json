@@ -766,7 +766,7 @@
         "configured": "Nastavení desktopu nakonfigurováno",
         "needsKeys": "Pro odemknutí funkcí nakonfigurujte klíče API",
         "some": "Některé funkce vyžadují klíče API",
-        "pro": "World Monitor Pro je aktivní"
+        "pro": "Penoptes Pro je aktivní"
       },
       "summary": {
         "desktop": "Desktopový režim",
@@ -796,9 +796,9 @@
         "OLLAMA_API_URL": "např. http://127.0.0.1:11434 (Ollama) nebo http://127.0.0.1:1234/v1 (LM Studio) — koncový bod kompatibilní s OpenAI.",
         "OLLAMA_MODEL": "např. llama3.1:8b — značka modelu k použití pro sumarizaci."
       },
-      "proCloud": "Funkce bez místního API klíče používají data z cloudu World Monitor.",
-      "skipSetupPro": "Přeskočit nastavení: přihlaste se k World Monitor Pro a používejte cloudová data místo vlastních API klíčů.",
-      "getPro": "Získat World Monitor Pro"
+      "proCloud": "Funkce bez místního API klíče používají data z cloudu Penoptes.",
+      "skipSetupPro": "Přeskočit nastavení: přihlaste se k Penoptes Pro a používejte cloudová data místo vlastních API klíčů.",
+      "getPro": "Získat Penoptes Pro"
     },
     "settingsWindow": {
       "validating": "Ověřování klíčů API...",
@@ -818,7 +818,7 @@
         "apiKey": {
           "title": "Klíč počítače",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Pro buildy bez přihlášení. Pro: vytvořte si klíč v Settings → API Keys na webu; fungují i klíče API plánu. Určeno pro osobní použití; sdílená nebo veřejná nasazení vyžadují plán API. Nápověda: worldmonitor.app/docs/api-keys"
+          "description": "Pro buildy bez přihlášení. Pro: vytvořte si klíč v Settings → API Keys na webu; fungují i klíče API plánu. Určeno pro osobní použití; sdílená nebo veřejná nasazení vyžadují plán API. Nápověda: penoptes.space/docs/api-keys"
         },
         "dividerOr": "NEBO",
         "register": {
@@ -836,7 +836,7 @@
         "status": "Stav",
         "duration": "Trvání"
       },
-      "shellTitle": "Nastavení World Monitor",
+      "shellTitle": "Nastavení Penoptes",
       "shellSearchPlaceholder": "Hledání v nastavení...",
       "shellCancel": "Zrušit",
       "shellSaveClose": "Uložit a zavřít",
@@ -1095,7 +1095,7 @@
       "storageUnavailable": "Přehrávání není dostupné, protože tento prohlížeč blokuje ukládání dat na webu. Povolte ukládání dat na webu pro tuto stránku a začněte ukládat snímky."
     },
     "pizzint": {
-      "indexSource": "Index: World Monitor",
+      "indexSource": "Index: Penoptes",
       "venueSource": "data podniků:",
       "statusNormal": "NORMÁLNÍ",
       "statusNoData": "BEZ DAT",
@@ -1958,7 +1958,7 @@
       "staleReport": "Zastaralá zpráva",
       "reported": "Počet",
       "period": "Období",
-      "movementNote": "Každý řádek zachovává zdroj, datum zprávy a druh měření. Stavové počty, příjezdy a události hraničních kontrol jsou různá měření. Zdroje se mohou překrývat; jejich počty nesčítejte. WorldMonitor tento přehled odvozuje z odkazovaných zdrojů; neznamená to podporu ze strany poskytovatelů.",
+      "movementNote": "Každý řádek zachovává zdroj, datum zprávy a druh měření. Stavové počty, příjezdy a události hraničních kontrol jsou různá měření. Zdroje se mohou překrývat; jejich počty nesčítejte. Penoptes tento přehled odvozuje z odkazovaných zdrojů; neznamená to podporu ze strany poskytovatelů.",
       "recent": "Nedávné",
       "last30Days": "Posledních 30 dní",
       "newThisWeek": "Nové tento týden",
@@ -2380,7 +2380,7 @@
       "tripDays": "Dny cesty"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>WM Analytik</strong> AI analytik s živým kontextem napříč geopolitickou, tržní, vojenskou a ekonomickou doménou. Poháněn systémem Claude s daty v reálném čase z aktivních kanálů WorldMonitor."
+      "infoTooltip": "<strong>Penoptes Analytik</strong> AI analytik s živým kontextem napříč geopolitickou, tržní, vojenskou a ekonomickou doménou. Poháněn systémem Claude s daty v reálném čase z aktivních kanálů Penoptes."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Týdenní čisté pozice komerčních obchodníků, velkých spekulantů a malých obchodníků v komoditních a finančních futures. Zdroj: Commitments of Traders zpráva od Commodity Futures Trading Commission, zveřejněna v pátek."
@@ -2453,7 +2453,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Naplánované makroekonomické uvolňování dat: index spotřebitelských cen, nezaměstnanost mimo zemědělství, hrubý domácí produkt, index nákupních manažerů a rozhodnutí centrální banky. Ukazuje prognózu versus skutečnost versus předchozí. Vysoce dopadové události jsou zvýrazněny. Zdroj: poskytovatelé ekonomických dat."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> World Monitor poměr vysokovýnosových kreditů k dlouhodobým dluhopisům, upraven o volatilitu akcií a vysokovýnosový spread: (HYG / TLT) / (VIX × High-yield spread / 100). Toto není Kansas City Fed Financial Stress Index. Hodnota 1,5 nebo vyšší značí nízkou zátěž; pod 0,3 vysokou zátěž.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes poměr vysokovýnosových kreditů k dlouhodobým dluhopisům, upraven o volatilitu akcií a vysokovýnosový spread: (HYG / TLT) / (VIX × High-yield spread / 100). Toto není Kansas City Fed Financial Stress Index. Hodnota 1,5 nebo vyšší značí nízkou zátěž; pod 0,3 vysokou zátěž.",
       "title": "Indikátor finanční stability",
       "usFsiValue": "Hodnota US Financial Stress Indicator",
       "asOf": "k {{date}}",
@@ -2541,7 +2541,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> Ceny, aktivita, politika a ukazatele měn pro USA, eurozónu a Čínu. Čína vyžaduje aktuální pokrytí. Každá dlaždice zobrazuje svůj zdroj a datum pozorování."
     },
     "monitors": {
-      "infoTooltip": "<strong>Monitory klíčových slov</strong> Přidejte libovolný výraz pro sledování zmínek ve zprávách v reálném čase ze všech zdrojů WorldMonitor. Výsledky se aktualizují při příjmu odpovídajících článků."
+      "infoTooltip": "<strong>Monitory klíčových slov</strong> Přidejte libovolný výraz pro sledování zmínek ve zprávách v reálném čase ze všech zdrojů Penoptes. Výsledky se aktualizují při příjmu odpovídajících článků."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Podíl elektřiny z obnovitelných zdrojů dle regionu a roku, plus nainstalovaná kapacita v USA pro slunečníenergie, větrnou energii a uhlí (MW). Zdroje: Světová banka (EG.ELC.RNEW.ZS) a US Energy Information Administration."
@@ -2785,7 +2785,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Denní AI briefingy e-mailem nebo Slackem",
-      "tagline": "plus WM Analyst, pravidla upozornění a MCP pro Claude",
+      "tagline": "plus Penoptes Analyst, pravidla upozornění a MCP pro Claude",
       "cta": "Upgradovat na Pro →",
       "dismiss": "Zavřít",
       "promoBadge": "Prodloužený Black Friday",
@@ -2872,7 +2872,7 @@
           }
         },
         "about": {
-          "heading": "Poslední věc: k čemu budete World Monitor používat?",
+          "heading": "Poslední věc: k čemu budete Penoptes používat?",
           "body": "Tři rychlé odpovědi nám pomohou vytvořit správné nástroje pro vás. Přeskočte jakékoliv, které chcete.",
           "confirmCta": "Uložit moje odpovědi",
           "confirming": "Ukládám…",
@@ -3309,7 +3309,7 @@
       "global": "Globální měsíční index FAO"
     },
     "aboutYou": {
-      "title": "Pomozte nám vytvořit World Monitor pro vás",
+      "title": "Pomozte nám vytvořit Penoptes pro vás",
       "ariaLabel": "O vás",
       "progress": "{{current}} z {{total}}",
       "skip": "Přeskočit",
@@ -3321,7 +3321,7 @@
       "thanks": "Děkujeme. Pomáhá nám to rozhodovat se, co budeme vyvíjet dál.",
       "questions": {
         "primaryUse": {
-          "label": "K čemu World Monitor především používáte?",
+          "label": "K čemu Penoptes především používáte?",
           "options": {
             "news": "Zprávy a světové události",
             "markets": "Trhy a obchodování",
@@ -3363,13 +3363,13 @@
           }
         },
         "alternative": {
-          "label": "Co byste používali, kdyby World Monitor neexistoval?",
+          "label": "Co byste používali, kdyby Penoptes neexistoval?",
           "placeholder": "Volitelné"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Máte rádi World Monitor?",
+      "title": "Máte rádi Penoptes?",
       "body": "Hvězda na GitHubu pomůže ostatním lidi ji najít.",
       "star": "Dát hvězdu na GitHubu",
       "dismiss": "Skrýt a neptat se znovu"
@@ -3711,7 +3711,7 @@
         "copied": "Zkopírováno.",
         "copyFailed": "Kopírování se nezdařilo. Vyberte text, abyste ho mohli zkopírovat."
       },
-      "firstSeenNote": "Toto je nejstarší dostupné datum indikátoru napříč zprávami nebo pozorováními World Monitor; může se lišit od data uvedeného zdroje."
+      "firstSeenNote": "Toto je nejstarší dostupné datum indikátoru napříč zprávami nebo pozorováními Penoptes; může se lišit od data uvedeného zdroje."
     },
     "nuclear": {
       "types": {
@@ -4857,9 +4857,9 @@
     "followGlobalFontScale": "Použít globální",
     "selfHostKey": {
       "heading": "Klíč pro desktop",
-      "description": "Odemkněte Pro na tomto dashboard vlastním klíčem pro desktop. Vytvořte jej na worldmonitor.app v sekci Nastavení → API klíče → Vytvořit klíč pro desktop.",
-      "relay": "Klíč jde na server této instalace, která předává vaše Pro požadavky do World Monitor. Používání se počítá do limitu vašeho účtu pro klíč pro desktop, stejně jako v desktopové aplikaci.",
-      "trust": "Pokud tuto instalaci spouští někdo jiný, vytvořte pro ni samostatný klíč pro desktop. Kdykoliv jej můžete zrušit na worldmonitor.app.",
+      "description": "Odemkněte Pro na tomto dashboard vlastním klíčem pro desktop. Vytvořte jej na penoptes.space v sekci Nastavení → API klíče → Vytvořit klíč pro desktop.",
+      "relay": "Klíč jde na server této instalace, která předává vaše Pro požadavky do Penoptes. Používání se počítá do limitu vašeho účtu pro klíč pro desktop, stejně jako v desktopové aplikaci.",
+      "trust": "Pokud tuto instalaci spouští někdo jiný, vytvořte pro ni samostatný klíč pro desktop. Kdykoliv jej můžete zrušit na penoptes.space.",
       "inputLabel": "Klíč pro desktop",
       "placeholder": "wm_…",
       "save": "Uložit klíč",
@@ -4874,7 +4874,7 @@
       "insecure": "Tato stránka nepoužívá HTTPS, takže váš klíč bude v síti přenášen nešifrovaně.",
       "insecureConfirm": "Tato stránka nepoužívá HTTPS, takže váš klíč bude v síti přenášen nešifrovaně. Pošlete jej pouze v síti, které důvěřujete.",
       "insecureConfirmButton": "Poslat klíč",
-      "staleNote": "Poslední ověření se nemohlo připojit k World Monitor.",
+      "staleNote": "Poslední ověření se nemohlo připojit k Penoptes.",
       "disabled": "Operátor této instalace vypnul klíče pro desktop.",
       "state": {
         "none": "Žádný klíč",
@@ -4891,9 +4891,9 @@
         "active": "Pro je v tomto prohlížeči odemčeno.",
         "invalid": "Tento klíč není platný nebo byl zrušen.",
         "not_desktop_key": "Toto je API klíč. Místo toho použijte klíč pro desktop.",
-        "over_cap": "Účet má více klíčů pro desktop, než jeho plán umožňuje. Zrušte jeden na worldmonitor.app.",
+        "over_cap": "Účet má více klíčů pro desktop, než jeho plán umožňuje. Zrušte jeden na penoptes.space.",
         "lapsed": "Plán Pro pro tento účet není aktivní.",
-        "unavailable": "Nepodařilo se připojit k World Monitor pro ověření tohoto klíče. Zkuste později."
+        "unavailable": "Nepodařilo se připojit k Penoptes pro ověření tohoto klíče. Zkuste později."
       }
     },
     "productAnalytics": "Analytika produktu",
@@ -4906,10 +4906,10 @@
     "imageryEvidenceHere": "Důkazy ze snímků zde"
   },
   "shell": {
-    "documentTitle": "World Monitor — Přehled reálných globálních informací",
+    "documentTitle": "Penoptes — Přehled reálných globálních informací",
     "metaDescription": "Platforma globální operační analýzy v reálném čase. Publikováno ve WIRED. Používáno 2M+ lidmi ve 190 zemích. Konflikty, trhy, vojenství a veřejné informace na jednom místě.",
     "offlineTitle": "Jste offline",
-    "offlineMessage": "World Monitor vyžaduje internetové připojení pro data zpravodajství v reálném čase.",
+    "offlineMessage": "Penoptes vyžaduje internetové připojení pro data zpravodajství v reálném čase.",
     "offlineRetry": "Zkusit znovu"
   },
   "widgets": {
@@ -4947,12 +4947,12 @@
     "phaseError": "Chyba",
     "previewCheckingHeading": "Připojování tvůrce widgetů",
     "previewReadyHeading": "Popište widget, který chcete",
-    "previewFetchingHeading": "Načítání živých dat WorldMonitor",
+    "previewFetchingHeading": "Načítání živých dat Penoptes",
     "previewComposingHeading": "Skládání rozvržení widgetu",
     "previewErrorHeading": "Náhled vyžaduje pozornost",
     "previewCheckingCopy": "Ověřujeme váš klíč widgetu a dostupnost backendu před povolením generování.",
     "previewReadyCopy": "Použijte příklad dotazu nebo popište přesný živý pohled, který chcete. Náhled se zde aktualizuje před uložením.",
-    "previewFetchingCopy": "Agent volá schválené koncové body WorldMonitor a upravuje datovou sadu pro widget.",
+    "previewFetchingCopy": "Agent volá schválené koncové body Penoptes a upravuje datovou sadu pro widget.",
     "previewComposingCopy": "Náhled se vykresluje s nejnovějšími živými daty a stylem nástěnky.",
     "previewErrorCopy": "Vyřešte problém a zkuste znovu. Vaše stávající widgety nejsou ovlivněny.",
     "createInteractive": "Vytvořit interaktivní widget",
@@ -4981,7 +4981,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Vyžaduje licenční klíč World Monitor",
+    "lockedDesc": "Vyžaduje licenční klíč Penoptes",
     "signInToUnlock": "Přihlaste se a odemkněte prémiové funkce",
     "signIn": "Přihlášení pro odemčení",
     "upgradeDesc": "Upgradujte na Pro a získejte plný přístup k prémiové analýze",
@@ -5120,7 +5120,7 @@
       "hotspots": {
         "category": "Zprávy / hotspoty",
         "purpose": "Zvýrazňuje sledované geopolitické hotspoty a zvyšuje jejich stupeň, když se sejdou související zprávy a signály eskalace.",
-        "source": "Registr hotspotů WorldMonitor, zpravodajství RSS/GDELT, hodnocení eskalace hotspotů, vojenská aktivita a kontext nestability zemí.",
+        "source": "Registr hotspotů Penoptes, zpravodajství RSS/GDELT, hodnocení eskalace hotspotů, vojenská aktivita a kontext nestability zemí.",
         "freshness": "Polohy hotspotů jsou kurátorované a statické. Aktuálnost zpravodajských kanálů se sleduje zvlášť. Stupně hotspotů se přepočítají, když se obnoví zpravodajské kanály nástěnky, zhruba každých 10 minut. Zpravodajství GDELT má delší rozpočet naplňování a mezipaměti.",
         "confidence": "Hodí se jako vodítko k prvnímu třídění. Bez otevření podkladových zpráv a kontextu země to není tvrzení vhodné k citaci.",
         "limitations": {
@@ -5167,7 +5167,7 @@
       "conflicts": {
         "category": "Konflikt",
         "purpose": "Ukazuje kurátorované zóny konfliktu a překryvy geopolitických hranic, aby se živé signály daly zasadit do známých bojišť.",
-        "source": "Registr zón konfliktu WorldMonitor, kontext konfliktu UCDP/ACLED a doložená metadata hranic, například korejská DMZ.",
+        "source": "Registr zón konfliktu Penoptes, kontext konfliktu UCDP/ACLED a doložená metadata hranic, například korejská DMZ.",
         "freshness": "Základní zóny jsou kurátorované a statické. Dynamické konfliktní události se sledují zvlášť přes kanály ACLED/UCDP a signály stavu.",
         "confidence": "Dobré pro geografickou orientaci. Samo o sobě nepotvrzuje incident v reálném čase.",
         "limitations": {
@@ -5200,7 +5200,7 @@
       "ais": {
         "category": "Námořní",
         "purpose": "Ukazuje hustotu plavidel a signály narušení AIS kolem strategických vod a kritických průlivů.",
-        "source": "Snímky relé AISStream, námořní služba WorldMonitor a klasifikátory narušení průlivů.",
+        "source": "Snímky relé AISStream, námořní služba Penoptes a klasifikátory narušení průlivů.",
         "freshness": "Snímky relé AIS se ve výchozím stavu skládají znovu každých 5 sekund. Server může základní snímek hustoty držet v mezipaměti 5 minut. Vrstva je vypnutá nebo zastaralá, když chybí přihlašovací údaje relé nebo spojení.",
         "confidence": "Hodí se k vyhledávání námořních anomálií. AIS hlásí sama plavidla a lodě mohou zmizet z příjmu.",
         "limitations": {
@@ -5217,7 +5217,7 @@
       "tradeRoutes": {
         "category": "Námořní",
         "purpose": "Kreslí hlavní kontejnerové, energetické a hromadné trasy přes strategické průlivy, aby šlo sledovat cesty narušení.",
-        "source": "Registr obchodních cest WorldMonitor, stav průlivů dodavatelského řetězce a souhrny tranzitu.",
+        "source": "Registr obchodních cest Penoptes, stav průlivů dodavatelského řetězce a souhrny tranzitu.",
         "freshness": "Geometrie tras je statická. Stav průlivů se udržuje dotazem každých 6 minut. Souhrny tranzitu se obnovují každých 10 minut přes mezipaměť dodavatelského řetězce a cesty relé.",
         "confidence": "Dobré jako kontext expozice na úrovni trasy. Není to směrovací kanál jednotlivých lodí.",
         "limitations": {
@@ -5271,7 +5271,7 @@
       "weather": {
         "category": "Počasí",
         "purpose": "Ukazuje aktivní úřední výstrahy před nebezpečným počasím od národních meteorologických služeb, sloučené do jednoho kanálu weather:alerts:v1.",
-        "source": "National Weather Service Spojených států (NWS), Environment and Climate Change Canada (ECCC) a agregace CAP střediska WMO Severe Weather Information Centre (SWIC), naplňované přes relé WorldMonitor.",
+        "source": "National Weather Service Spojených států (NWS), Environment and Climate Change Canada (ECCC) a agregace CAP střediska WMO Severe Weather Information Centre (SWIC), naplňované přes relé Penoptes.",
         "freshness": "Výstrahy NWS, ECCC a SWIC naplňuje relé každých 15 minut a hlídá je vůči rozpočtu aktuálnosti 45 minut.",
         "confidence": "Závazné pro výstrahy vydané zúčastněnými národními službami, s výhradou času publikace u zdroje. NWS a ECCC se kreslí jako polygony. Geokódované výstrahy SWIC se kreslí v centroidu země vydávající služby, s výslovnou značkou přesnosti.",
         "limitations": {
@@ -5288,7 +5288,7 @@
       "canadaRoads": {
         "category": "Doprava",
         "purpose": "Ukazuje úřední silniční události, výstrahy, stavy, uzavírky, stavby a nebezpečí v podporovaných kanadských jurisdikcích.",
-        "source": "Provinční kanály Ontario 511, Alberta 511 a Manitoba 511, City of Toronto Road Restrictions a DriveBC Open511, naplňované přes WorldMonitor.",
+        "source": "Provinční kanály Ontario 511, Alberta 511 a Manitoba 511, City of Toronto Road Restrictions a DriveBC Open511, naplňované přes Penoptes.",
         "freshness": "Ontario 511, Alberta 511 a Manitoba 511 se naplňují každých 15 minut a hlídají se vůči rozpočtu aktuálnosti 45 minut. Omezení v Torontu se naplňují každé 2 hodiny. DriveBC Open511 se naplňuje každých 30 minut.",
         "confidence": "Závazné pro podporované provinční a městské vydavatele, s výhradou času publikace u zdroje a mapované geometrie.",
         "limitations": {
@@ -5353,7 +5353,7 @@
       "waterways": {
         "category": "Námořní",
         "purpose": "Označuje strategické vodní cesty a průlivy, aby se signály narušení daly číst na pozadí pevné námořní geografie.",
-        "source": "Registr strategických vodních cest WorldMonitor s překryvy stavu průlivů dodavatelského řetězce z AIS, varování NGA a kanálů odvozených z PortWatch.",
+        "source": "Registr strategických vodních cest Penoptes s překryvy stavu průlivů dodavatelského řetězce z AIS, varování NGA a kanálů odvozených z PortWatch.",
         "freshness": "Polohy vodních cest jsou statické. Živý stav průlivů se udržuje dotazem každých 6 minut. Souhrny tranzitu se obnovují každých 10 minut, když je cesta relé a PortWatch v pořádku.",
         "confidence": "Vysoká u pevné geografie. Jistota živého narušení závisí na doprovodných kanálech AIS, NGA a PortWatch.",
         "limitations": {
@@ -5370,7 +5370,7 @@
       "ciiChoropleth": {
         "category": "Riziko země",
         "purpose": "Barví země podle aktuálního skóre Country Instability Index pro široké první třídění strategického rizika.",
-        "source": "Služba bodování Country Instability Index ve WorldMonitor používá signály konfliktu, nepokojů, upozornění, kyber, sledování lodí, letectví, přírodních událostí a zpráv.",
+        "source": "Služba bodování Country Instability Index ve Penoptes používá signály konfliktu, nepokojů, upozornění, kyber, sledování lodí, letectví, přírodních událostí a zpráv.",
         "freshness": "Mezipaměť skóre rizika se udržuje dotazem každých 8 minut. seed-meta a health.riskScores ukazují stav živý, zastaralý, částečný nebo zhoršený vůči rozpočtu aktuálnosti 30 minut.",
         "confidence": "Jde o složený signál modelu. Není to úřední hodnocení země ani pravděpodobnostní předpověď.",
         "limitations": {
@@ -5403,7 +5403,7 @@
       "cyberIncidents": {
         "category": "Kyber",
         "purpose": "Označí každou zemi, kde byla organizace hlášena jako napadená během posledních 7 dnů: úniky dat, ransomware, DDoS útoky a průniky. Značka označuje oběť, nikdy útočníka.",
-        "source": "Titulky z přehledu zpráv World Monitor klasifikované jako kybernetické. Jazykový model určí oběť, její zemi a typ útoku a každá značka odkazuje na titulky, ze kterých pochází.",
+        "source": "Titulky z přehledu zpráv Penoptes klasifikované jako kybernetické. Jazykový model určí oběť, její zemi a typ útoku a každá značka odkazuje na titulky, ze kterých pochází.",
         "freshness": "Extrahováno každých 30 minut z aktuálního přehledu zpráv. Incident zůstává 7 dní po poslední zprávě o něm.",
         "confidence": "Vhodné pro zjištění, které organizace a státy jsou ve zprávách jako oběti. Zpráva se uchová, jen když se jmenovaná oběť objeví v titulku nebo jeho shrnutí.",
         "limitations": {
@@ -5470,9 +5470,9 @@
     "title": "Nainstalovat aplikaci",
     "share": "V Safari klepněte na Sdílet (čtverec se šipkou nahoru). Možná budete muset nejprve otevřít nabídku Více.",
     "add": "Vyberte Přidat na plochu.",
-    "confirm": "Klepněte na Přidat a otevřete World Monitor z plochy.",
+    "confirm": "Klepněte na Přidat a otevřete Penoptes z plochy.",
     "close": "Zavřít",
-    "alertsHint": "Nainstalujte World Monitor na plochu, abyste na tomto iPhonu nebo iPadu dostávali upozornění.",
+    "alertsHint": "Nainstalujte Penoptes na plochu, abyste na tomto iPhonu nebo iPadu dostávali upozornění.",
     "how": "Jak nainstalovat"
   },
   "teamDashboards": {
@@ -5948,7 +5948,7 @@
     "privacy": {
       "line": "Váš bod se odešle pouze do archivů obrázků.",
       "more": "Podrobnosti",
-      "body": "Průchody se počítají na tomto zařízení. Při hledání obrázků váš prohlížeč odesílá bod přímo do Earth Search, Planetary Computer, NASA GIBS a EUMETSAT; WorldMonitor jej neobdrží. U sledovaného místa se WorldMonitor žádá o denní záznam tohoto místa podle jeho ID, ne podle vašeho bodu. Zadaný název místa se odesílá do WorldMonitor a OpenStreetMap Nominatim k vyhledání. Sdílené odkazy mají dvě desetinná místa (0,01°)."
+      "body": "Průchody se počítají na tomto zařízení. Při hledání obrázků váš prohlížeč odesílá bod přímo do Earth Search, Planetary Computer, NASA GIBS a EUMETSAT; Penoptes jej neobdrží. U sledovaného místa se Penoptes žádá o denní záznam tohoto místa podle jeho ID, ne podle vašeho bodu. Zadaný název místa se odesílá do Penoptes a OpenStreetMap Nominatim k vyhledání. Sdílené odkazy mají dvě desetinná místa (0,01°)."
     },
     "sources": {
       "heading": "Zdroje ({{count}})",
@@ -6082,7 +6082,7 @@
       "map": "Poskytovatel, vzhled a glóbus",
       "ai": "Modely, paměť a rámce",
       "video": "Kvalita a automatické přehrávání",
-      "apiKeys": "Klíče pro World Monitor API",
+      "apiKeys": "Klíče pro Penoptes API",
       "embeds": "Widgety pro tvůj web",
       "aiAgents": "Připojení MCP klienti",
       "about": "Odkazy webu, podmínky a ochrana soukromí"
@@ -6098,7 +6098,7 @@
       "planPremium": "Premium",
       "external": {
         "heading": "Přístup Premium",
-        "desc": "Tento přístup se neúčtuje prostřednictvím vašeho účtu WorldMonitor. Platební metoda ani faktury zde nejsou k dispozici."
+        "desc": "Tento přístup se neúčtuje prostřednictvím vašeho účtu Penoptes. Platební metoda ani faktury zde nejsou k dispozici."
       },
       "checking": {
         "heading": "Ověřování vašeho plánu…",
@@ -6119,16 +6119,16 @@
         "desc": "Nepodařilo se nám ověřit váš aktuální plán. Zkuste znovu nebo si zobrazte plány na nové kartě."
       },
       "free": {
-        "heading": "WorldMonitor Zdarma",
+        "heading": "Penoptes Zdarma",
         "desc": "Váš aktuální plán je Zdarma. Přejděte na vyšší plán a získejte všechny panely, analýzu AI a prioritní aktualizaci dat."
       },
       "portal": {
         "openFailed": "Nepodařilo se otevřít portál fakturace. Povolte vyskakovací okna a zkuste to znovu.",
-        "unavailable": "Portál fakturace není dostupný. Pro pomoc napište na support@worldmonitor.app."
+        "unavailable": "Portál fakturace není dostupný. Pro pomoc napište na support@penoptes.space."
       },
       "deletion": {
         "heading": "Smazat účet",
-        "desc": "Trvale smaže tento účet World Monitor. Předplatné se okamžitě zruší bez vrácení peněz za zbývající předplacené období. Klíče API, klíče pro vkládání a tokeny MCP přestanou fungovat. Fakturační záznamy potřebné pro účetnictví, spory a zákonné požadavky se uchovávají spolu s kontaktními údaji zákazníka, které obsahují; přestanou však uvádět váš přihlašovací účet, ačkoli protokoly webhooků poskytovatele plateb zapsané před smazáním si ponechají identifikátory, se kterými byly doručeny. Předvolby dashboardu a tajné údaje desktopové aplikace v systémové klíčence (Keychain) na tomto zařízení se na dálku nevymažou.",
+        "desc": "Trvale smaže tento účet Penoptes. Předplatné se okamžitě zruší bez vrácení peněz za zbývající předplacené období. Klíče API, klíče pro vkládání a tokeny MCP přestanou fungovat. Fakturační záznamy potřebné pro účetnictví, spory a zákonné požadavky se uchovávají spolu s kontaktními údaji zákazníka, které obsahují; přestanou však uvádět váš přihlašovací účet, ačkoli protokoly webhooků poskytovatele plateb zapsané před smazáním si ponechají identifikátory, se kterými byly doručeny. Předvolby dashboardu a tajné údaje desktopové aplikace v systémové klíčence (Keychain) na tomto zařízení se na dálku nevymažou.",
         "dialogTitle": "Smazat tento účet?",
         "dialogCopy": "Tuto akci nelze vrátit zpět. Předplatné se zruší, klíče okamžitě přestanou fungovat a fakturační záznamy se uchovají pro účetnictví, spory a zákonné požadavky — včetně kontaktních údajů, které obsahují. Poté se odhlaste na ostatních zařízeních a vymažte data webu na tomto zařízení — k nim server nemá přístup.",
         "phraseLabel": "Zadejte {{phrase}} pro potvrzení",
@@ -6209,7 +6209,7 @@
           "statusOff": "Vypnuto",
           "turnOn": "Zapnout",
           "turnOff": "Vypnout",
-          "description": "S Enterprise Managed Auth se členové vaší organizace Claude připojují k World Monitor v Claude bez samostatného přihlášení. Pouze přihlášení vydaná Claude; členové získají přístup jen pro čtení.",
+          "description": "S Enterprise Managed Auth se členové vaší organizace Claude připojují k Penoptes v Claude bez samostatného přihlášení. Pouze přihlášení vydaná Claude; členové získají přístup jen pro čtení.",
           "setupGuide": "Průvodce nastavením",
           "tenantId": "ID tenanta",
           "copy": "Kopírovat",
@@ -6256,10 +6256,10 @@
         "cancelScheduledBody": "Vaše předplatné Pro Monthly je naplánováno ke zrušení na konci tohoto období. Nejdříve ho obnovte na portálu fakturace a potom přejděte na Pro Yearly.",
         "openPortal": "Otevřít portál fakturace",
         "failedTitle": "Přechod nebyl potvrzen",
-        "failedBody": "Přechod se nám nepodařilo potvrdit. Než to zkusíte znovu, zkontrolujte svůj plán na portálu fakturace, nebo napište na support@worldmonitor.app.",
+        "failedBody": "Přechod se nám nepodařilo potvrdit. Než to zkusíte znovu, zkontrolujte svůj plán na portálu fakturace, nebo napište na support@penoptes.space.",
         "accountChangedTitle": "Účet se změnil",
         "accountChangedBody": "Po zobrazení této ceny jste přepnuli účet. Zahajte přechod znovu z účtu, který chcete převést na Pro Yearly.",
-        "unavailable": "Cenu přechodu teď nedokážeme spočítat. Zkuste to znovu za pár minut, nebo napište na support@worldmonitor.app.",
+        "unavailable": "Cenu přechodu teď nedokážeme spočítat. Zkuste to znovu za pár minut, nebo napište na support@penoptes.space.",
         "declinedTitle": "Platba odmítnuta",
         "declinedBody": "Vaše platba byla odmítnuta a váš plán se nezměnil. Aktualizujte svou platební metodu v portálu fakturace a zkuste to znovu."
       },

@@ -25,7 +25,7 @@
     "noiseTitle": "Biết đầu tiên",
     "noiseDesc": "Bất thường AIS → Brent tăng đột biến → Slack của bạn dưới một phút. Tín hiệu, không phải tiêu đề.",
     "fasterTitle": "Hỏi bất cứ điều gì",
-    "fasterDesc": "Chat với các dịch vụ trực tiếp mà bảng điều khiển của bạn thấy. WM Analyst, luôn bật.",
+    "fasterDesc": "Chat với các dịch vụ trực tiếp mà bảng điều khiển của bạn thấy. Penoptes Analyst, luôn bật.",
     "controlTitle": "Xây dựng bất cứ điều gì",
     "controlDesc": "Custom widget builder (HTML/CSS/JS + AI) cộng với MCP cho quy trình AI của riêng bạn.",
     "deeperTitle": "Thức dậy được thông tin đầy đủ",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Hỏi nó",
-    "askItDesc": "WM Analyst chat. Các dịch vụ trực tiếp có thể truy vấn được bằng tiếng Anh thuần túy.",
+    "askItDesc": "Penoptes Analyst chat. Các dịch vụ trực tiếp có thể truy vấn được bằng tiếng Anh thuần túy.",
     "subscribeIt": "Đăng ký",
     "subscribeItDesc": "AI digest theo nhịp của bạn: hàng ngày, hai lần mỗi ngày hoặc hàng tuần. Slack, Teams, Discord, Telegram, Email, webhook.",
     "buildOnIt": "Xây dựng trên đó",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · Email · Webhook · Mã hóa AES-256 · Giờ yên lặng"
   },
   "livePreview": {
-    "windowTitle": "worldmonitor.app — Bảng điều khiển trực tiếp",
+    "windowTitle": "penoptes.space — Bảng điều khiển trực tiếp",
     "openFullScreen": "Mở toàn màn hình",
     "tryLiveDashboard": "Dùng thử bảng điều khiển trực tiếp",
-    "iframeTitle": "World Monitor — Bảng điều khiển tình báo trực tiếp",
+    "iframeTitle": "Penoptes — Bảng điều khiển tình báo trực tiếp",
     "description": "Quả cầu WebGL 3D · lớp bản đồ tương tác · dữ liệu thị trường, vĩ mô, địa chính trị, năng lượng và cơ sở hạ tầng thời gian thực"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Quốc gia đã tiếp cận"
   },
   "audience": {
-    "title": "World Monitor được xây dựng cho ai?",
+    "title": "Penoptes được xây dựng cho ai?",
     "investorsTitle": "Nhà đầu tư và quản lý danh mục",
     "investorsDesc": "Theo dõi cổ phiếu toàn cầu, mục tiêu của nhà phân tích, các chỉ số định giá và chỉ số vĩ mô cùng với tín hiệu rủi ro địa chính trị.",
     "tradersTitle": "Thương nhân năng lượng và hàng hóa",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "CẤP ĐỘ API",
-    "title": "Các API và agent sử dụng World Monitor như thế nào?",
-    "subtitle": "Dành cho nhà phát triển, nhà phân tích và các nhóm xây dựng trên dữ liệu World Monitor. Riêng biệt với Pro — sử dụng cả hai hoặc một trong hai.",
+    "title": "Các API và agent sử dụng Penoptes như thế nào?",
+    "subtitle": "Dành cho nhà phát triển, nhà phân tích và các nhóm xây dựng trên dữ liệu Penoptes. Riêng biệt với Pro — sử dụng cả hai hoặc một trong hai.",
     "restApi": "REST API trên các miền dịch vụ — SDKs chính thức cho JavaScript, Python, Ruby, Go",
     "authenticated": "Xác thực theo khóa, rate-limited theo cấp độ",
     "structured": "JSON có cấu trúc với cache headers và tài liệu OpenAPI 3.1",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "CẤP ĐỘ ENTERPRISE",
-    "title": "World Monitor Enterprise bao gồm những gì?",
+    "title": "Penoptes Enterprise bao gồm những gì?",
     "subtitle": "Dành cho chính phủ, tổ chức, sàn giao dịch và tổ chức cần nền tảng đầy đủ với bảo mật tối đa, AI agents, ứng dụng TV và độ sâu dữ liệu.",
     "security": "Bảo mật cấp chính phủ, theo hợp đồng",
     "securityDesc": "Theo hợp đồng: triển khai cách ly mạng, Docker tại chỗ, tenant đám mây riêng, SSO/MFA, nhật ký kiểm toán đầy đủ và lộ trình đến SOC 2 Type II.",
     "aiAgents": "AI agents và MCP",
-    "aiAgentsDesc": "Các agent tình báo tự trị với persona nhà đầu tư. Kết nối World Monitor như một công cụ với Claude, GPT hoặc LLM của bạn qua MCP.",
+    "aiAgentsDesc": "Các agent tình báo tự trị với persona nhà đầu tư. Kết nối Penoptes như một công cụ với Claude, GPT hoặc LLM của bạn qua MCP.",
     "dataLayers": "Các lớp dữ liệu mở rộng",
     "dataLayersDesc": "Hàng chục nghìn tài sản hạ tầng được lập bản đồ toàn cầu. Ảnh vệ tinh có phát hiện thay đổi và SAR, theo hợp đồng.",
     "connectors": "Các kết nối dữ liệu",
@@ -157,10 +157,10 @@
     "submitContact": "Gửi tin nhắn",
     "contactSending": "Đang gửi...",
     "contactSent": "Đã gửi tin nhắn. Chúng tôi sẽ liên hệ.",
-    "contactFailed": "Gửi thất bại. Vui lòng gửi email đến enterprise@worldmonitor.app"
+    "contactFailed": "Gửi thất bại. Vui lòng gửi email đến enterprise@penoptes.space"
   },
   "pricingTable": {
-    "title": "Các gói World Monitor so sánh như thế nào?",
+    "title": "Các gói Penoptes so sánh như thế nào?",
     "feature": "Tính năng",
     "rowPrice": "Giá",
     "rowLicense": "Giấy phép",
@@ -192,8 +192,8 @@
     "noteBelow": "Nền tảng cốt lõi vẫn miễn phí. Các gói trả phí mở khóa Equity research, phân tích vĩ mô, bản tóm tắt AI và sử dụng tổ chức."
   },
   "faq": {
-    "title": "Các câu hỏi thường gặp về World Monitor Pro",
-    "q1": "World Monitor vẫn miễn phí phải không?",
+    "title": "Các câu hỏi thường gặp về Penoptes Pro",
+    "q1": "Penoptes vẫn miễn phí phải không?",
     "a1": "Có. Nền tảng cốt lõi vẫn miễn phí. Pro thêm nghiên cứu vốn chủ sở hữu, phân tích vĩ mô và tóm tắt AI. Pro Business thêm giấy phép thương mại và xuất dữ liệu. Enterprise thêm triển khai nhóm và ứng dụng TV.",
     "q2": "Tại sao trả tiền cho Pro?",
     "a2": "Pro dành cho nhà đầu tư, nhà phân tích và chuyên gia muốn giám sát cổ phiếu, phân tích địa chính trị, phân tích kinh tế và bản tóm tắt hàng ngày bằng AI — tất cả trong một tài khoản.",
@@ -202,17 +202,17 @@
     "q4": "Tôi có thể bắt đầu với Pro và nâng cấp sau không?",
     "a4": "Có. Pro dành cho sử dụng cá nhân. Pro Business ($49,99/tháng) thêm giấy phép thương mại, xuất dữ liệu, 25 bảng điều khiển và 250 lệnh gọi MCP/ngày. Các gói API bao gồm truy cập lập trình, và Enterprise bao gồm triển khai tùy chỉnh. Để chuyển từ Pro sang Pro Business, hãy chọn Pro Business khi đã đăng nhập: gói đăng ký sẽ chuyển đổi, bạn xem khoản phí hôm nay trước khi xác nhận, và kỳ thanh toán bắt đầu lại từ ngày đó.",
     "q5": "Cái này chỉ dành cho giám sát xung đột?",
-    "a5": "Không. World Monitor chủ yếu là một nền tảng tình báo toàn cầu bao gồm thị trường cổ phiếu, kinh tế vĩ mô, phân tích địa chính trị, năng lượng, cơ sở hạ tầng và hơn thế. Theo dõi xung đột là một trong nhiều khả năng — không phải trọng tâm.",
+    "a5": "Không. Penoptes chủ yếu là một nền tảng tình báo toàn cầu bao gồm thị trường cổ phiếu, kinh tế vĩ mô, phân tích địa chính trị, năng lượng, cơ sở hạ tầng và hơn thế. Theo dõi xung đột là một trong nhiều khả năng — không phải trọng tâm.",
     "q6": "Tại sao giữ nền tảng cốt lõi miễn phí?",
     "a6": "Vì truy cập công cộng là quan trọng. Các gói trả phí tài trợ cho các quy trình làm việc sâu hơn cho người dùng nghiêm túc và tổ chức.",
     "q7": "Tôi vẫn có thể sử dụng khóa API của riêng mình?",
-    "a7": "Có. Một bản sao tự lưu trữ hoặc ứng dụng desktop chạy trên khóa của riêng bạn mà không cần gói dịch vụ từ chúng tôi, bao gồm AI của riêng bạn: OpenRouter, Ollama cục bộ, hoặc trên bản sao tự lưu trữ bất kỳ endpoint tương thích OpenAI nào như OpenAI API của riêng bạn. Trên worldmonitor.app, Pro có nghĩa là bạn không phải đăng ký các dịch vụ riêng biệt.",
+    "a7": "Có. Một bản sao tự lưu trữ hoặc ứng dụng desktop chạy trên khóa của riêng bạn mà không cần gói dịch vụ từ chúng tôi, bao gồm AI của riêng bạn: OpenRouter, Ollama cục bộ, hoặc trên bản sao tự lưu trữ bất kỳ endpoint tương thích OpenAI nào như OpenAI API của riêng bạn. Trên penoptes.space, Pro có nghĩa là bạn không phải đăng ký các dịch vụ riêng biệt.",
     "q8": "MCP là gì?",
-    "a8": "MCP cho phép các tác nhân AI — Claude, GPT, các LLM tùy chỉnh — sử dụng World Monitor làm công cụ, truy vấn các dịch vụ đã đăng ký. Bao gồm trong Pro. Enterprise thêm các máy chủ MCP riêng và triển khai tùy chỉnh.",
+    "a8": "MCP cho phép các tác nhân AI — Claude, GPT, các LLM tùy chỉnh — sử dụng Penoptes làm công cụ, truy vấn các dịch vụ đã đăng ký. Bao gồm trong Pro. Enterprise thêm các máy chủ MCP riêng và triển khai tùy chỉnh.",
     "q9": "Tôi có thể xây dựng các bảng của riêng mình không?",
     "a9": "Có. Pro bao gồm Custom Widget Builder — xây dựng bảng từ HTML, CSS và JavaScript, với chỉnh sửa hỗ trợ AI.",
-    "q10": "Tôi có thể kết nối Claude hoặc GPT với World Monitor không?",
-    "a10": "Có. MCP được bao gồm trong Pro — kết nối World Monitor với Claude, GPT hoặc bất kỳ LLM nào tương thích MCP như một công cụ trực tiếp.",
+    "q10": "Tôi có thể kết nối Claude hoặc GPT với Penoptes không?",
+    "a10": "Có. MCP được bao gồm trong Pro — kết nối Penoptes với Claude, GPT hoặc bất kỳ LLM nào tương thích MCP như một công cụ trực tiếp.",
     "q11": "Digest được cá nhân hóa như thế nào?",
     "a11": "Chọn lịch của bạn — hàng ngày, hai lần mỗi ngày hoặc hàng tuần. Chúng tôi cho mỗi bài báo theo dõi được chấm điểm lại so với các quy tắc cảnh báo và danh sách theo dõi của bạn, loại bỏ trùng lặp trên các nguồn, và gửi lên đến 30 mục xếp hạng với Đánh giá AI và Tín hiệu cần theo dõi được viết vào ngữ cảnh của bạn. Cảnh báo thời gian thực cũng có sẵn cho các sự kiện quan trọng.",
     "q12": "Tốc độ làm mới là bao nhiêu?",
@@ -220,11 +220,11 @@
     "q13": "Dữ liệu của tôi đi đâu?",
     "a13": "Các kênh thông báo được mã hóa AES-256 ở trạng thái nghỉ. Digest không bao giờ rời khỏi pipeline của chúng tôi mà không được hiệu đính.",
     "q14": "Tôi đã trả tiền cho ChatGPT hoặc Claude rồi. Pro thêm gì?",
-    "a14": "Dữ liệu mà mô hình của bạn không có. Pro cung cấp các luồng trực tiếp, theo dõi tàu và máy bay, dữ liệu thị trường và xung đột, được tương quan và chấm điểm, cộng với cảnh báo và lịch sử có thể tìm kiếm. Kết nối ChatGPT hoặc Claude của riêng bạn qua MCP và nó hoạt động trên dữ liệu đó. Muốn chạy mọi thứ trên khóa của riêng bạn? Tự lưu trữ World Monitor miễn phí."
+    "a14": "Dữ liệu mà mô hình của bạn không có. Pro cung cấp các luồng trực tiếp, theo dõi tàu và máy bay, dữ liệu thị trường và xung đột, được tương quan và chấm điểm, cộng với cảnh báo và lịch sử có thể tìm kiếm. Kết nối ChatGPT hoặc Claude của riêng bạn qua MCP và nó hoạt động trên dữ liệu đó. Muốn chạy mọi thứ trên khóa của riêng bạn? Tự lưu trữ Penoptes miễn phí."
   },
   "finalCta": {
     "title": "Làm cách nào tôi bắt đầu với Pro hoặc liên hệ bộ phận bán hàng?",
-    "subtitle": "Tiếp tục sử dụng World Monitor miễn phí, hoặc nâng cấp để có Equity research, phân tích vĩ mô và bản tóm tắt AI. Nếu tổ chức của bạn cần truy cập nhóm, ứng dụng TV hoặc hỗ trợ API — hãy trao đổi với chúng tôi.",
+    "subtitle": "Tiếp tục sử dụng Penoptes miễn phí, hoặc nâng cấp để có Equity research, phân tích vĩ mô và bản tóm tắt AI. Nếu tổ chức của bạn cần truy cập nhóm, ứng dụng TV hoặc hỗ trợ API — hãy trao đổi với chúng tôi.",
     "talkToSales": "Liên hệ kinh doanh"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "Sắp ra mắt",
   "meta": {
-    "title": "World Monitor Pro | Tình báo AI và MCP",
-    "description": "World Monitor Pro thêm nhà phân tích AI, bản tóm tắt tình báo theo lịch trình, widget tùy chỉnh, nghiên cứu thị trường và quyền truy cập MCP vào dữ liệu địa chính trị và tài chính trực tiếp.",
-    "ogTitle": "World Monitor Pro | AI địa chính trị",
-    "ogDescription": "Hỏi nó, đăng ký nó, phát triển trên nó. WM Analyst chat, một bản tóm tắt AI theo lịch của bạn (hàng ngày, hai lần mỗi ngày hoặc hàng tuần), trình tạo widget tùy chỉnh, và MCP cho Claude/GPT — trên các dịch vụ trực tiếp trong một tài khoản."
+    "title": "Penoptes Pro | Tình báo AI và MCP",
+    "description": "Penoptes Pro thêm nhà phân tích AI, bản tóm tắt tình báo theo lịch trình, widget tùy chỉnh, nghiên cứu thị trường và quyền truy cập MCP vào dữ liệu địa chính trị và tài chính trực tiếp.",
+    "ogTitle": "Penoptes Pro | AI địa chính trị",
+    "ogDescription": "Hỏi nó, đăng ký nó, phát triển trên nó. Penoptes Analyst chat, một bản tóm tắt AI theo lịch của bạn (hàng ngày, hai lần mỗi ngày hoặc hàng tuần), trình tạo widget tùy chỉnh, và MCP cho Claude/GPT — trên các dịch vụ trực tiếp trong một tài khoản."
   },
   "pricing": {
     "suffixForever": "mãi mãi",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/năm",
     "amountCustom": "Tùy chỉnh",
     "opening": "Đang mở…",
-    "headerTitle": "World Monitor có giá bao nhiêu?",
+    "headerTitle": "Penoptes có giá bao nhiêu?",
     "headerSubtitle": "Từ giám sát thời gian thực đến cơ sở hạ tầng trí tuệ toàn diện. Chọn mức giá phù hợp với nhiệm vụ của bạn.",
     "billingMonthly": "Hàng tháng",
     "billingAnnual": "Hàng năm",
@@ -270,12 +270,12 @@
         "description": "Bảng điều khiển trí tuệ đầy đủ",
         "features": [
           "Tất cả trong Miễn phí — bảng, nguồn & quốc gia theo dõi không giới hạn",
-          "Trò chuyện với WM Analyst + phân tích cổ phiếu AI & kiểm tra lại",
+          "Trò chuyện với Penoptes Analyst + phân tích cổ phiếu AI & kiểm tra lại",
           "Mô phỏng cú sốc chi phí & kiểm tra áp lực chuỗi cung ứng",
           "Bộ nhớ Intel — tìm kiếm lịch sử, dòng thời gian & sự kiện tương tự",
           "Dữ liệu sự phân kỳ kim loại vật lý, tập trung khoáng sản & nợ chủ quyền",
           "Bản tóm tắt AI theo lịch trình + công cụ quy tắc cảnh báo",
-          "Dữ liệu World Monitor trực tiếp trong ChatGPT, Claude Desktop & các ứng dụng AI khác (MCP, 50 lệnh gọi/ngày)",
+          "Dữ liệu Penoptes trực tiếp trong ChatGPT, Claude Desktop & các ứng dụng AI khác (MCP, 50 lệnh gọi/ngày)",
           "Tiện ích tùy chỉnh & 10 bảng điều khiển (so với 3)",
           "Khóa Desktop cho ứng dụng desktop (2 khóa)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Liên hệ Phòng bán hàng"
       },
       "apiBusiness": {
-        "description": "Khởi chạy sản phẩm của riêng bạn trên dữ liệu World Monitor",
+        "description": "Khởi chạy sản phẩm của riêng bạn trên dữ liệu Penoptes",
         "features": [
           "Tất cả trong API Starter",
           "Quyền phân phối lại R1–R3 cho các sản phẩm hướng tới khách hàng",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Chạy riêng của bạn, miễn phí",
-      "body": "World Monitor là mã nguồn mở (AGPL-3.0). Tự lưu trữ dashboard mà không tốn chi phí và kết nối AI của riêng bạn: OpenAI API, OpenRouter, Ollama cục bộ hoặc bất kỳ endpoint tương thích OpenAI nào. Không cần tài khoản hay gói dịch vụ nào. Các tính năng Pro được phục vụ từ đám mây của chúng tôi vẫn cần khóa Pro trên máy tính để bàn.",
+      "body": "Penoptes là mã nguồn mở (AGPL-3.0). Tự lưu trữ dashboard mà không tốn chi phí và kết nối AI của riêng bạn: OpenAI API, OpenRouter, Ollama cục bộ hoặc bất kỳ endpoint tương thích OpenAI nào. Không cần tài khoản hay gói dịch vụ nào. Các tính năng Pro được phục vụ từ đám mây của chúng tôi vẫn cần khóa Pro trên máy tính để bàn.",
       "link": "Hướng dẫn tự lưu trữ"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "World Monitor: Bảng tình báo địa chính trị miễn phí",
-      "description": "World Monitor: bảng tình báo địa chính trị thời gian thực. Bản đồ trực tiếp miễn phí: xung đột, hàng hải, chuyến bay, thị trường, an ninh mạng; có API và MCP.",
-      "ogTitle": "World Monitor: Bảng tình báo địa chính trị miễn phí",
-      "ogDescription": "World Monitor: bảng tình báo địa chính trị thời gian thực. Bản đồ trực tiếp miễn phí: xung đột, hàng hải, chuyến bay, thị trường, an ninh mạng; có API và MCP."
+      "title": "Penoptes: Bảng tình báo địa chính trị miễn phí",
+      "description": "Penoptes: bảng tình báo địa chính trị thời gian thực. Bản đồ trực tiếp miễn phí: xung đột, hàng hải, chuyến bay, thị trường, an ninh mạng; có API và MCP.",
+      "ogTitle": "Penoptes: Bảng tình báo địa chính trị miễn phí",
+      "ogDescription": "Penoptes: bảng tình báo địa chính trị thời gian thực. Bản đồ trực tiếp miễn phí: xung đột, hàng hải, chuyến bay, thị trường, an ninh mạng; có API và MCP."
     },
     "nav": {
       "useCases": "Trường hợp sử dụng",
@@ -419,23 +419,23 @@
       "ctaFree": "Miễn phí · Không cần đăng ký · Tải trong vài giây",
       "trustUsers": "2 triệu+ người dùng",
       "trustOpenSource": "Mã nguồn mở · AGPL-3.0",
-      "screenshotAlt": "Bảng điều khiển tình báo trực tiếp World Monitor — bản đồ toàn cầu với các lớp xung đột, vận chuyển và thị trường",
+      "screenshotAlt": "Bảng điều khiển tình báo trực tiếp Penoptes — bản đồ toàn cầu với các lớp xung đột, vận chuyển và thị trường",
       "plateNote": "Ảnh chụp bảng điều khiển — mở bản đồ trực tiếp",
       "trustBuild": "Xây dựng trên nó:",
-      "positioningLink": "World Monitor không phải là Palantir mã nguồn mở",
+      "positioningLink": "Penoptes không phải là Palantir mã nguồn mở",
       "asOf": "Tính đến {{date}}",
-      "whatIsTitle": "World Monitor là gì?",
-      "whatIsBody": "World Monitor là một dashboard miễn phí ($0), mã nguồn mở (AGPL-3.0) được sử dụng bởi hơn 2 triệu người. Nó phát trực tiếp {{feeds}} nguồn tin tức và OSINT từ {{providers}} nhà cung cấp được ghi nguồn lên một bản đồ thế giới trực tiếp với {{mapLayers}} loại lớp bản đồ, bao gồm địa chính trị, thị trường, vận tải biển, hàng không và mạng. Nó tương quan chúng để các sự kiện hội tụ được nổi lên trước khi có tiêu đề. Mỗi con số đều có nguồn gốc và mỗi phương pháp đều được ghi chép.",
+      "whatIsTitle": "Penoptes là gì?",
+      "whatIsBody": "Penoptes là một dashboard miễn phí ($0), mã nguồn mở (AGPL-3.0) được sử dụng bởi hơn 2 triệu người. Nó phát trực tiếp {{feeds}} nguồn tin tức và OSINT từ {{providers}} nhà cung cấp được ghi nguồn lên một bản đồ thế giới trực tiếp với {{mapLayers}} loại lớp bản đồ, bao gồm địa chính trị, thị trường, vận tải biển, hàng không và mạng. Nó tương quan chúng để các sự kiện hội tụ được nổi lên trước khi có tiêu đề. Mỗi con số đều có nguồn gốc và mỗi phương pháp đều được ghi chép.",
       "whatIsBestFor": "Phù hợp nhất với nhà phân tích, nhà báo, nhà giao dịch và nhà phát triển cần tín hiệu địa chính trị trực tiếp.",
       "ctaPro": "Pro từ {{price}}/tháng"
     },
     "live": {
       "eyebrow": "Trực tiếp ngay bây giờ",
       "title": "Trang này đang hiển thị dữ liệu trực tiếp nào?",
-      "subtitle": "Bốn trong số hơn trăm tín hiệu mà World Monitor theo dõi quanh đồng hồ.",
+      "subtitle": "Bốn trong số hơn trăm tín hiệu mà Penoptes theo dõi quanh đồng hồ.",
       "liveBadge": "Trực tiếp",
       "pulseBadge": "Pulse được xuất bản {{date}}",
-      "refreshNote": "Bật JavaScript để làm mới — pulse World Monitor đã xuất bản vẫn xem được khi không có JavaScript.",
+      "refreshNote": "Bật JavaScript để làm mới — pulse Penoptes đã xuất bản vẫn xem được khi không có JavaScript.",
       "cardHeadlines": "Tín hiệu hàng đầu",
       "cardCii": "Chỉ số bất ổn định",
       "ciiNote": "12 tín hiệu tích hợp trên mỗi quốc gia",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Công cụ tương quan",
-      "title": "World Monitor liên kết các tín hiệu như thế nào?",
+      "title": "Penoptes liên kết các tín hiệu như thế nào?",
       "sub": "Nó đặt {{mapLayers}} loại lớp bản đồ trên một bề mặt để địa chính trị, vận tải biển, hàng hóa, vĩ mô, thị trường, thời tiết, cơ sở hạ tầng, an ninh mạng, tin tức và rủi ro quốc gia có thể giải thích cho nhau. Bất kỳ ai cũng có thể thu thập các nguồn; việc nhìn thấy chúng di chuyển cùng nhau trên một bản đồ là điểm khác biệt.",
       "signalStack": "Tín hiệu tích hợp",
       "correlation": "Tương quan",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Bên dưới",
-      "title": "Mô hình dữ liệu World Monitor sâu cỡ nào?",
-      "sub": "Mọi số lượng mô hình dữ liệu World Monitor đều hoạt động trực tiếp trong dashboard hôm nay — không phải lộ trình.",
+      "title": "Mô hình dữ liệu Penoptes sâu cỡ nào?",
+      "sub": "Mọi số lượng mô hình dữ liệu Penoptes đều hoạt động trực tiếp trong dashboard hôm nay — không phải lộ trình.",
       "s1l": "Loại lớp bản đồ",
       "s2l": "Nguồn cấp tin tức & OSINT",
       "s3l": "Nhà cung cấp được ghi công",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Cho những người xây dựng & tác nhân AI",
-      "title": "Làm cách nào tôi xây dựng trên World Monitor từ ngăn xếp của riêng tôi?",
+      "title": "Làm cách nào tôi xây dựng trên Penoptes từ ngăn xếp của riêng tôi?",
       "sub": "Mọi thứ trên bản đồ cũng là một API. Kết nối nó vào Claude qua MCP với {{mcpTools}} công cụ trực tiếp, gọi các điểm cuối REST từ bất kỳ đâu, hoặc cài đặt ứng dụng khách gốc cho Python, Ruby, Go hoặc JavaScript — mã của bạn nghiên cứu với dữ liệu trực tiếp thay vì bộ nhớ dữ liệu huấn luyện. Tài khoản miễn phí nhận tối đa 5 lượt gọi MCP từ bộ nhớ đệm mỗi ngày. Pro nâng giới hạn và mở khóa các công cụ dữ liệu trực tiếp, từ ${{proMonthlyPrice}}/tháng.",
       "b1": "{{mcpTools}} công cụ MCP — điểm số rủi ro, điểm thắt cổ chai, xung đột, thị trường, bản tin",
       "b2": "REST API được ghi chép — một thông số kỹ thuật OpenAPI 3.1, một khóa",
@@ -600,44 +600,44 @@
       "freeF3": "Điểm nghẽn, cáp, phân tích tầng vòng",
       "freeF4": "Đường dẫn cảnh báo break & danh sách theo dõi",
       "proTitle": "Gói Pro",
-      "proDesc": "Hành động theo tín hiệu trực tiếp với World Monitor Pro:",
-      "proF1": "WM Analyst — chat trên các dịch vụ trực tiếp, với trích dẫn",
+      "proDesc": "Hành động theo tín hiệu trực tiếp với Penoptes Pro:",
+      "proF1": "Penoptes Analyst — chat trên các dịch vụ trực tiếp, với trích dẫn",
       "proF2": "Scenario engine & Route Explorer — mô phỏng các sự cố trước khi chúng xảy ra",
       "proF3": "Tóm tắt AI cá nhân — hàng ngày, hai lần mỗi ngày hoặc hàng tuần, gửi đến Slack, Telegram hoặc email",
       "proF4": "Truy cập MCP cho Claude, ChatGPT & ứng dụng AI (50 lệnh gọi trực tiếp/ngày) + 2 khóa máy tính",
       "proF5": "Trình xây dựng tiện ích tùy chỉnh cho bảng điều khiển của bạn",
       "cta": "Xem các gói & giá cả",
       "note": "Từ $39.99/tháng · Miễn phí 3 tháng khi thanh toán hàng năm",
-      "disclaimer": "World Monitor chỉ phục vụ mục đích cung cấp thông tin và không phải là tư vấn về tài chính, đầu tư, pháp lý, an ninh hoặc an toàn. Vui lòng xác minh những gì quý vị thấy và tham khảo ý kiến của chuyên gia có đủ trình độ trước khi đưa ra các quyết định mà sai sót có thể gây tổn thất hoặc tổn hại."
+      "disclaimer": "Penoptes chỉ phục vụ mục đích cung cấp thông tin và không phải là tư vấn về tài chính, đầu tư, pháp lý, an ninh hoặc an toàn. Vui lòng xác minh những gì quý vị thấy và tham khảo ý kiến của chuyên gia có đủ trình độ trước khi đưa ra các quyết định mà sai sót có thể gây tổn thất hoặc tổn hại."
     },
     "faq": {
       "eyebrow": "Không có điều kiện kèm theo",
-      "title": "Các câu hỏi phổ biến về World Monitor là gì?",
-      "q1": "World Monitor có thực sự miễn phí không?",
-      "a1": "Có. Bản đồ trực tiếp miễn phí $0 không cần đăng ký và không có thời hạn dùng thử: {{mapLayers}} loại lớp bản đồ, tất cả trừ Resilience, cộng với các feed được lựa chọn, tóm tắt quốc gia, cảnh báo đột phát và các bề mặt giám sát. Pro hỗ trợ các feed: thêm WM Analyst, công cụ kịch bản, Route Explorer, các bản tóm tắt theo lịch, truy cập MCP với giới hạn cao hơn cho các client AI (tài khoản miễn phí nhận tối đa 5 lượt gọi từ bộ nhớ đệm mỗi ngày) và lớp bản đồ Resilience. Không có quảng cáo, và không có tài khoản có nghĩa là không có dữ liệu người dùng để bán.",
+      "title": "Các câu hỏi phổ biến về Penoptes là gì?",
+      "q1": "Penoptes có thực sự miễn phí không?",
+      "a1": "Có. Bản đồ trực tiếp miễn phí $0 không cần đăng ký và không có thời hạn dùng thử: {{mapLayers}} loại lớp bản đồ, tất cả trừ Resilience, cộng với các feed được lựa chọn, tóm tắt quốc gia, cảnh báo đột phát và các bề mặt giám sát. Pro hỗ trợ các feed: thêm Penoptes Analyst, công cụ kịch bản, Route Explorer, các bản tóm tắt theo lịch, truy cập MCP với giới hạn cao hơn cho các client AI (tài khoản miễn phí nhận tối đa 5 lượt gọi từ bộ nhớ đệm mỗi ngày) và lớp bản đồ Resilience. Không có quảng cáo, và không có tài khoản có nghĩa là không có dữ liệu người dùng để bán.",
       "q2": "Bảng điều khiển trí tuệ toàn cầu là gì?",
-      "a2": "Một chế độ xem trực tiếp duy nhất hợp nhất các tín hiệu mà hầu hết các công cụ giữ riêng: sự kiện xung đột, theo dõi tàu và máy bay, các điểm nghẽn vận chuyển, vệ tinh, cáp dưới biển, đường ống, thị trường và mối đe doạ mạng — trên một bản đồ thế giới thời gian thực, với điểm số AI và tóm tắt ở trên cùng. World Monitor là một cái miễn phí.",
+      "a2": "Một chế độ xem trực tiếp duy nhất hợp nhất các tín hiệu mà hầu hết các công cụ giữ riêng: sự kiện xung đột, theo dõi tàu và máy bay, các điểm nghẽn vận chuyển, vệ tinh, cáp dưới biển, đường ống, thị trường và mối đe doạ mạng — trên một bản đồ thế giới thời gian thực, với điểm số AI và tóm tắt ở trên cùng. Penoptes là một cái miễn phí.",
       "q3": "Dữ liệu đến từ đâu?",
       "a3": "Từ {{providers}} nhà cung cấp được xác định. Những cái được đặt tên bao gồm GDELT và UCDP cho xung đột, AISStream cho tàu trực tiếp, OpenSky cho máy bay, NASA FIRMS cho cháy rừng, USGS cho động đất, IMF, BIS, FRED và Finnhub cho thị trường và vĩ mô — cộng với các luồng tin được curation. Mỗi bảng điều khiển trích dẫn nguồn và dấu thời gian của nó trực tiếp.",
       "q4": "Tôi có thể theo dõi các điểm nghẽn như Hormuz hoặc Bab el-Mandeb trong thời gian thực không?",
       "a4": "Có. {{chokepoints}} điểm nghẽn, bao gồm eo biển và kênh đào, từ Hormuz và Bab el-Mandeb đến Suez, được theo dõi với số lượng tàu AIS live, thay đổi quá cảnh theo tuần và điểm rối loạn — và các bất thường mật độ được gắn cờ so với baseline quay của mỗi điểm nghẽn.",
       "q5": "Điều này khác với bản đồ xung đột như Liveuamap như thế nào?",
-      "a5": "Xung đột là một lớp bản đồ. World Monitor kết hợp xung đột với vận tải hàng hải, các chuyến bay quân sự, cơ sở hạ tầng, thị trường và an ninh mạng — rồi AI đánh giá sự hội tụ: chỉ số bất ổn, tăng cường điểm nóng, cảnh báo phá vỡ được xác nhận và các báo cáo hàng ngày. So sánh World Monitor với Liveuamap và các bản đồ xung đột khác: worldmonitor.app/compare/liveuamap-alternatives. Để biết thêm tùy chọn giám sát, xem worldmonitor.app/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Xung đột là một lớp bản đồ. Penoptes kết hợp xung đột với vận tải hàng hải, các chuyến bay quân sự, cơ sở hạ tầng, thị trường và an ninh mạng — rồi AI đánh giá sự hội tụ: chỉ số bất ổn, tăng cường điểm nóng, cảnh báo phá vỡ được xác nhận và các báo cáo hàng ngày. So sánh Penoptes với Liveuamap và các bản đồ xung đột khác: penoptes.space/compare/liveuamap-alternatives. Để biết thêm tùy chọn giám sát, xem penoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "Tại sao tôi nên tin tưởng một cảnh báo?",
       "a6": "Vì một banner phải vượt qua các cổng cố định. Nó kích hoạt cho các câu chuyện tin tức được phân loại là mối đe dọa quan trọng hoặc cao, và cho các còi báo động dân sự chính thức. Một cảnh báo tin tức phải dưới 15 phút tuổi, cùng một câu chuyện bị giữ lại trong 30 phút, và một thời gian chờ 60 giây theo sau bất kỳ cảnh báo nào trừ khi cảnh báo mới nghiêm trọng hơn. Các kết quả chỉ từ khóa từ các cửa hàng cấp thấp hơn cũng cần xác nhận AI. Còi báo động bỏ qua các cổng tuổi và thời gian chờ vì chúng quan trọng về thời gian.",
       "q7": "Các agent AI như Claude hoặc GPT có thể sử dụng nó không?",
-      "a7": "Có. Máy chủ MCP của World Monitor hiển thị {{mcpTools}} công cụ trực tiếp, vì vậy Claude, GPT hoặc bất kỳ tác nhân tương thích MCP nào có thể truy vấn điểm số rủi ro, trạng thái điểm thắt cổ chai, xung đột, thị trường và bản tin — với phép chiếu JMESPath để các tác nhân tìm nạp chính xác những gì họ cần.",
+      "a7": "Có. Máy chủ MCP của Penoptes hiển thị {{mcpTools}} công cụ trực tiếp, vì vậy Claude, GPT hoặc bất kỳ tác nhân tương thích MCP nào có thể truy vấn điểm số rủi ro, trạng thái điểm thắt cổ chai, xung đột, thị trường và bản tin — với phép chiếu JMESPath để các tác nhân tìm nạp chính xác những gì họ cần.",
       "q8": "Tôi có cần một tài khoản không?",
       "a8": "Không. Bảng điều khiển hoạt động ngay lập tức mà không cần đăng ký. Một tài khoản chỉ quan trọng khi bạn nâng cấp lên Pro hoặc muốn cài đặt được đồng bộ hóa trên các thiết bị.",
       "q9": "Nó có mã nguồn mở không?",
       "a9": "Có — mã nguồn mở theo AGPL-3.0 trên GitHub: đọc mã, tự lưu trữ hoặc xây dựng dựa trên nó. Pro và Pro Business bao gồm khóa desktop, vì vậy bản dựng desktop riêng của bạn có thể tải dữ liệu Pro cloud; các bản sao Docker chạy trên dữ liệu riêng của chúng. Các ứng dụng desktop gốc cho Windows, macOS và Linux cũng có sẵn, cùng với ứng dụng Android TV cho màn hình tường theo hợp đồng Enterprise.",
-      "q10": "Tại sao World Monitor không phải là Palantir?",
-      "a10": "Palantir làm cho dữ liệu riêng của một tổ chức hoạt động bên trong tổ chức đó. World Monitor bắt đầu từ phía khác: nó sắp xếp, chuẩn hóa, tương quan và giám sát dữ liệu công cộng trên thế giới, sau đó công bố lớp tình báo đó thông qua một bảng điều khiển miễn phí và mã nguồn mở. Công việc khác nhau, sản phẩm khác nhau.",
-      "q11": "Tôi cần giấy phép World Monitor nào?",
-      "a11": "Hãy chọn theo người sẽ dùng kết quả. Giấy phép cá nhân của Pro dành cho một người dùng World Monitor để nghiên cứu và tự quyết định. Pro Business cho phép một người dùng được cấp phép dùng nó cho công việc công ty hoặc khách hàng, công cụ nội bộ và báo cáo. API Starter bao gồm việc dùng API bên trong một tổ chức, không phân phối lại cho khách hàng. API Business cho phép tổ chức đó nhúng dữ liệu World Monitor vào sản phẩm và dịch vụ cho khách hàng của mình. Enterprise bao gồm suất tùy chỉnh, White-label và triển khai. Các giấy phép đăng ký này tách biệt với giấy phép mã nguồn AGPL/MIT. Điều khoản đầy đủ: worldmonitor.app/docs/terms.",
+      "q10": "Tại sao Penoptes không phải là Palantir?",
+      "a10": "Palantir làm cho dữ liệu riêng của một tổ chức hoạt động bên trong tổ chức đó. Penoptes bắt đầu từ phía khác: nó sắp xếp, chuẩn hóa, tương quan và giám sát dữ liệu công cộng trên thế giới, sau đó công bố lớp tình báo đó thông qua một bảng điều khiển miễn phí và mã nguồn mở. Công việc khác nhau, sản phẩm khác nhau.",
+      "q11": "Tôi cần giấy phép Penoptes nào?",
+      "a11": "Hãy chọn theo người sẽ dùng kết quả. Giấy phép cá nhân của Pro dành cho một người dùng Penoptes để nghiên cứu và tự quyết định. Pro Business cho phép một người dùng được cấp phép dùng nó cho công việc công ty hoặc khách hàng, công cụ nội bộ và báo cáo. API Starter bao gồm việc dùng API bên trong một tổ chức, không phân phối lại cho khách hàng. API Business cho phép tổ chức đó nhúng dữ liệu Penoptes vào sản phẩm và dịch vụ cho khách hàng của mình. Enterprise bao gồm suất tùy chỉnh, White-label và triển khai. Các giấy phép đăng ký này tách biệt với giấy phép mã nguồn AGPL/MIT. Điều khoản đầy đủ: penoptes.space/docs/terms.",
       "sub": "{{answers}} câu trả lời trực tiếp về giá cả, dữ liệu, cảnh báo và truy cập AI. Tóm lại: dashboard có giá $0, không cần tài khoản, và mã nguồn mở theo AGPL-3.0.",
       "q12": "Phần mềm tốt nhất để theo dõi các khủng hoảng và biến động toàn cầu trên tin tức là gì?",
-      "a12": "World Monitor là một lựa chọn miễn phí và mã nguồn mở: nó phát trực tiếp {{feeds}} nguồn tin tức và OSINT từ {{providers}} nhà cung cấp được ghi rõ nguồn lên một bản đồ thế giới trực tiếp duy nhất với {{mapLayers}} loại lớp bản đồ, bao quát địa chính trị, thị trường, vận tải biển, hàng không và an ninh mạng. Nó liên kết các nguồn này để những biến động xảy ra đồng thời lộ diện trước khi lên các tiêu đề báo. Để so sánh với các công cụ khác, xem worldmonitor.app/compare/best-geopolitical-risk-dashboards."
+      "a12": "Penoptes là một lựa chọn miễn phí và mã nguồn mở: nó phát trực tiếp {{feeds}} nguồn tin tức và OSINT từ {{providers}} nhà cung cấp được ghi rõ nguồn lên một bản đồ thế giới trực tiếp duy nhất với {{mapLayers}} loại lớp bản đồ, bao quát địa chính trị, thị trường, vận tải biển, hàng không và an ninh mạng. Nó liên kết các nguồn này để những biến động xảy ra đồng thời lộ diện trước khi lên các tiêu đề báo. Để so sánh với các công cụ khác, xem penoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Bản đồ thế giới không chờ bạn.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Bằng lời của họ",
-      "title": "Mọi người nói gì về World Monitor",
-      "sub": "{{users}} người tại {{countries}} quốc gia đã dùng World Monitor. The Atlantic đã viết về World Monitor vào ngày 14 tháng 3 năm 2026 và El País viết về nó hai ngày sau đó. WIRED, The Economic Times, Arabian Business và L'Orient Today cũng đã đưa tin về World Monitor. Đây là những gì báo chí và một số người dùng đã nói.",
+      "title": "Mọi người nói gì về Penoptes",
+      "sub": "{{users}} người tại {{countries}} quốc gia đã dùng Penoptes. The Atlantic đã viết về Penoptes vào ngày 14 tháng 3 năm 2026 và El País viết về nó hai ngày sau đó. WIRED, The Economic Times, Arabian Business và L'Orient Today cũng đã đưa tin về Penoptes. Đây là những gì báo chí và một số người dùng đã nói.",
       "translatedJa": "Dịch từ tiếng Nhật",
       "prev": "Trích dẫn trước",
       "next": "Thêm trích dẫn"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Nhật ký vận tải",
-    "title": "Có gì mới trong World Monitor",
+    "title": "Có gì mới trong Penoptes",
     "subtitle": "Tính năng mới từ 30 ngày qua — sửa chữa và hạ tầng không được tính.",
     "proTag": "Pro",
-    "m1": "Ứng dụng ChatGPT — World Monitor trong ChatGPT với chế độ xem tin tức và quốc gia toàn màn hình, cùng chế độ xem bảng bên cho Claude và tiện ích bổ sung Antigravity",
+    "m1": "Ứng dụng ChatGPT — Penoptes trong ChatGPT với chế độ xem tin tức và quốc gia toàn màn hình, cùng chế độ xem bảng bên cho Claude và tiện ích bổ sung Antigravity",
     "m2": "Orbital Watch — thời điểm vệ tinh chụp ảnh bay qua bất kỳ điểm nào, kèm ảnh lưu trữ, so sánh trước-sau và vệt quỹ đạo trên bản đồ",
     "m3": "Theo dõi AIS trực tiếp eo biển Hormuz & Bab el-Mandeb — lượt tàu chở dầu đi qua, luồng vòng tránh qua Fujairah và lớp bản đồ chuyển tải tàu sang tàu ở Vịnh Oman",
     "m4": "Nhà phân tích AI nổi — luôn ở cạnh bản đồ, mở bảng, chuyển lớp và phóng to tới quốc gia với nút Hoàn tác ngay tại chỗ, kèm bản xem trước miễn phí",

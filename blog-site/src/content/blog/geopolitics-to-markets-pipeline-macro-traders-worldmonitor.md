@@ -1,7 +1,7 @@
 ---
 title: "Geopolitical Risk Monitoring for Traders and Analysts"
 description: "Connect geopolitical reporting to market exposure. Build a research watchlist, compare source dates and separate observed prices from hypothetical scenarios."
-metaTitle: "Geopolitics-to-Markets Pipeline | World Monitor"
+metaTitle: "Geopolitics-to-Markets Pipeline | Penoptes"
 keywords: "geopolitics to markets, macro trading workflow, geopolitical market risk, market implications, macro radar, commodity risk"
 audience: "Macro traders, portfolio managers, market strategists, risk analysts"
 heroImage: "/blog/images/blog/geopolitics-to-markets-pipeline-macro-traders-worldmonitor.jpg"
@@ -9,7 +9,7 @@ pubDate: "2026-06-13"
 modifiedDate: "2026-11-17"
 ---
 
-World Monitor helps analysts connect geopolitical reporting with country, energy, shipping and market context. Start with a possible transmission path, identify observations that could support or weaken it, and track them over a stated time horizon. A risk score, price move or AI scenario does not establish why a market changed or what a portfolio should do next.
+Penoptes helps analysts connect geopolitical reporting with country, energy, shipping and market context. Start with a possible transmission path, identify observations that could support or weaken it, and track them over a stated time horizon. A risk score, price move or AI scenario does not establish why a market changed or what a portfolio should do next.
 
 *Cover: an archived dashboard image. Displayed readings and interface details are illustrative, not current observations.*
 
@@ -59,7 +59,7 @@ A useful research note says what was observed and what would invalidate the hypo
 
 ## Frequently Asked Questions
 
-**Can World Monitor tell me why a price moved?**
+**Can Penoptes tell me why a price moved?**
 
 It provides context for investigating possible explanations. A shared timeline or generated narrative does not establish market causation.
 
@@ -75,4 +75,4 @@ No. Source schedules, market hours and caches differ. Compare observation period
 
 Record its assumptions, inspect coverage and use it to identify further research. Keep modeled results separate from observed facts.
 
-Start at [World Monitor](https://www.worldmonitor.app) with one exposure question and a short list of evidence that could change your view.
+Start at [Penoptes](https://app.penoptes.space) with one exposure question and a short list of evidence that could change your view.

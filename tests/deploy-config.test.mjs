@@ -87,25 +87,25 @@ const vercelIgnoreSource = readFileSync(resolve(__dirname, '../scripts/vercel-ig
 const variantDashboardSource = readFileSync(resolve(__dirname, '../src/config/variant-dashboard-html.ts'), 'utf-8');
 const SPA_HTML_CACHE_SOURCE = '/((?!api|mcp|a2a|ask|oauth|assets|plugin/assets|blog|docs|country-instability-index|countries|chokepoints|compare|crises|tools|research|reference|changelog|sources|use-cases|accuracy|monitor-the-situation|src|tmp|server|embed|embed\\.html|favico|map-styles|data|textures|pro|sw\\.js|workbox-[a-f0-9]+\\.js|manifest\\.webmanifest|offline\\.html|robots\\.txt|robots\\.www\\.txt|robots\\.variant\\.txt|robots\\.api\\.txt|sitemap\\.xml|sitemap-main\\.xml|schemamap\\.xml|schema-feed\\.jsonl|sandbox|llms\\.txt|llms-full\\.txt|llms\\*\\.txt|openapi\\.yaml|openapi\\.json|plugin\\.json|auth\\.md|pricing\\.md|support\\.md|ai-search\\.md|agents\\.md|developers\\.md|developers/llms\\.txt|mcp-server\\.md|openapi\\.md|sdks\\.md|world-monitor\\.md|api-versioning\\.md|agent\\.txt|\\.well-known|wm-widget-sandbox\\.html|mcp-grant\\.html|mcp-grant|mcp-upgrade\\.html|mcp-upgrade|desktop-sign-in\\.html|desktop-sign-in|.*\\.md$).*)';
 const GLOBAL_SECURITY_HEADER_SOURCE = '/((?!docs|embed|embed\\.html|wm-widget-sandbox\\.html).*)';
-const APP_ROOT_HOST_PATTERN = '^(?:(?:www|tech|finance|commodity|happy|energy)\\.)?worldmonitor\\.app$';
-const WEBMCP_PRODUCTION_HOST_PATTERN = '^(?:www|tech|finance|commodity|happy|energy)\\.worldmonitor\\.app$';
+const APP_ROOT_HOST_PATTERN = '^(?:(?:www|tech|finance|commodity|happy|energy)\\.)?penoptes\\.space$';
+const WEBMCP_PRODUCTION_HOST_PATTERN = '^(?:www|tech|finance|commodity|happy|energy)\\.penoptes\\.space$';
 const WEBMCP_PRODUCTION_HOSTS = [
-  'www.worldmonitor.app',
-  'tech.worldmonitor.app',
-  'finance.worldmonitor.app',
-  'commodity.worldmonitor.app',
-  'happy.worldmonitor.app',
-  'energy.worldmonitor.app',
+  'app.penoptes.space',
+  'tech.penoptes.space',
+  'finance.penoptes.space',
+  'commodity.penoptes.space',
+  'happy.penoptes.space',
+  'energy.penoptes.space',
 ];
 const WEBMCP_TRIAL_EXPIRY = 1_806_364_800;
 const WEBMCP_TOKEN_RENEWAL_BUFFER_SECONDS = 14 * 24 * 60 * 60;
 const WEBMCP_TOKEN_SHA256_BY_HOST = {
-  'www.worldmonitor.app': '552d58ed3da1968f39f1576e7d94402079869f7f344d81b78c6bb883129acbc4',
-  'tech.worldmonitor.app': '675f2fadcf1999b06566207fd29b71c40300dcb95de2393f369e9671592cda2a',
-  'finance.worldmonitor.app': '0c87a1ec606efb59910f4744204c6ee8fff2eb42a418a68cc29f3c1ea801c449',
-  'commodity.worldmonitor.app': 'c6ae7f7c91dc7cda5c7143e10ac1fe95ab61c528be8c73c389df0288feaad924',
-  'happy.worldmonitor.app': '9c3337b1b80f2050f473ed64943f0d6d135d9c9ca0126b2631cef01fdf97b0da',
-  'energy.worldmonitor.app': '49eb184a6eb92c01c868c97620168f8a2881b0106416955b4309512decd7b71f',
+  'app.penoptes.space': '552d58ed3da1968f39f1576e7d94402079869f7f344d81b78c6bb883129acbc4',
+  'tech.penoptes.space': '675f2fadcf1999b06566207fd29b71c40300dcb95de2393f369e9671592cda2a',
+  'finance.penoptes.space': '0c87a1ec606efb59910f4744204c6ee8fff2eb42a418a68cc29f3c1ea801c449',
+  'commodity.penoptes.space': 'c6ae7f7c91dc7cda5c7143e10ac1fe95ab61c528be8c73c389df0288feaad924',
+  'happy.penoptes.space': '9c3337b1b80f2050f473ed64943f0d6d135d9c9ca0126b2631cef01fdf97b0da',
+  'energy.penoptes.space': '49eb184a6eb92c01c868c97620168f8a2881b0106416955b4309512decd7b71f',
 };
 const GLOBAL_CSP_INLINE_SCRIPT_HTML_FILES = [
   'index.html',
@@ -556,11 +556,11 @@ describe('open data under /data/v1', () => {
 });
 
 describe('self-host installer at /install.sh', () => {
-  const INSTALLER_SOURCE = 'https://raw.githubusercontent.com/koala73/worldmonitor/main/scripts/install.sh';
+  const INSTALLER_SOURCE = 'https://raw.githubusercontent.com/Eneja/penoptes/main/scripts/install.sh';
 
-  it('serves the repo installer from www.worldmonitor.app without a redirect', () => {
-    assert.equal(firstRedirectFor({ host: 'www.worldmonitor.app', path: '/install.sh' }), null);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/install.sh' })?.destination, INSTALLER_SOURCE);
+  it('serves the repo installer from app.penoptes.space without a redirect', () => {
+    assert.equal(firstRedirectFor({ host: 'app.penoptes.space', path: '/install.sh' }), null);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/install.sh' })?.destination, INSTALLER_SOURCE);
   });
 
   it('proxies a script that exists, with no public/ copy shadowing the rewrite', () => {
@@ -568,10 +568,10 @@ describe('self-host installer at /install.sh', () => {
     assert.equal(existsSync(resolve(__dirname, '..', 'public/install.sh')), false);
   });
 
-  it('documents the worldmonitor.app URL wherever the one-liner appears', () => {
+  it('documents the penoptes.space URL wherever the one-liner appears', () => {
     for (const file of ['README.md', 'SELF_HOSTING.md', 'scripts/install.sh']) {
       const text = readFileSync(resolve(__dirname, '..', file), 'utf8');
-      assert.match(text, /curl -fsSL https:\/\/www\.worldmonitor\.app\/install\.sh \| bash/, file);
+      assert.match(text, /curl -fsSL https:\/\/app\.penoptes\.space\/install\.sh \| bash/, file);
       assert.doesNotMatch(text, /raw\.githubusercontent\.com\/koala73\/worldmonitor\/main\/scripts\/install\.sh/, file);
     }
   });
@@ -1029,7 +1029,7 @@ describe('crawlable content corpus deployment contracts', () => {
       assert.equal(effectiveHeader(path, 'X-Robots-Tag'), null, path);
     }
     for (const symbol of ['AAPL', 'ZZZZFAKE', 'BRK.B', '7203.T']) {
-      assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: `/stocks/${symbol}` })?.destination, DASHBOARD_HTML_DESTINATION);
+      assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: `/stocks/${symbol}` })?.destination, DASHBOARD_HTML_DESTINATION);
     }
   });
 
@@ -1146,15 +1146,15 @@ describe('crawlable content corpus deployment contracts', () => {
       );
     }
 
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/stocks' })?.destination, DASHBOARD_HTML_DESTINATION);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/stocks/AAPL' })?.destination, DASHBOARD_HTML_DESTINATION);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/story' })?.destination, DASHBOARD_HTML_DESTINATION);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/stocks/foo/bar' }), null);
-    assert.equal(firstRedirectFor({ host: 'www.worldmonitor.app', path: '/story/' })?.destination, '/story');
-    assert.equal(firstRedirectFor({ host: 'www.worldmonitor.app', path: '/dashboard/' })?.destination, '/dashboard');
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks' })?.destination, DASHBOARD_HTML_DESTINATION);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks/AAPL' })?.destination, DASHBOARD_HTML_DESTINATION);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/story' })?.destination, DASHBOARD_HTML_DESTINATION);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks/foo/bar' }), null);
+    assert.equal(firstRedirectFor({ host: 'app.penoptes.space', path: '/story/' })?.destination, '/story');
+    assert.equal(firstRedirectFor({ host: 'app.penoptes.space', path: '/dashboard/' })?.destination, '/dashboard');
     // Unknown garbage used to soft-404 the dashboard through the catch-all.
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/this-is-not-a-page' }), null);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/security' }), null);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/this-is-not-a-page' }), null);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/security' }), null);
   });
 
   it('serves static corpus HTML with public revalidating cache headers', () => {
@@ -1316,9 +1316,9 @@ describe('crawlable content corpus deployment contracts', () => {
   });
 
   it('keeps robots.txt advertising root, blog, and Mintlify docs sitemaps', () => {
-    assert.match(robotsSource, /^Sitemap: https:\/\/www\.worldmonitor\.app\/sitemap\.xml$/m);
-    assert.match(robotsSource, /^Sitemap: https:\/\/www\.worldmonitor\.app\/blog\/sitemap-index\.xml$/m);
-    assert.match(robotsSource, /^Sitemap: https:\/\/www\.worldmonitor\.app\/docs\/sitemap\.xml$/m);
+    assert.match(robotsSource, /^Sitemap: https:\/\/app\.penoptes\.space\/sitemap\.xml$/m);
+    assert.match(robotsSource, /^Sitemap: https:\/\/app\.penoptes\.space\/blog\/sitemap-index\.xml$/m);
+    assert.match(robotsSource, /^Sitemap: https:\/\/app\.penoptes\.space\/docs\/sitemap\.xml$/m);
   });
 
   // #7749 gave the sitemaps the Vercel half of the pair and deliberately left
@@ -1337,8 +1337,8 @@ describe('crawlable content corpus deployment contracts', () => {
 
   it('keeps the root sitemap generated while delegating blog and docs inventories', () => {
     assert.ok(sitemapSource.includes('Generated by npm run build:sitemap. Do not edit by hand.'));
-    assert.ok(!sitemapSource.includes('https://www.worldmonitor.app/blog/'));
-    assert.ok(!sitemapSource.includes('https://www.worldmonitor.app/docs/'));
+    assert.ok(!sitemapSource.includes('https://app.penoptes.space/blog/'));
+    assert.ok(!sitemapSource.includes('https://app.penoptes.space/docs/'));
     assert.ok(!sitemapSource.includes('<changefreq>'));
     assert.ok(!sitemapSource.includes('<priority>'));
   });
@@ -1350,42 +1350,42 @@ describe('crawlable content corpus deployment contracts', () => {
       writeFixturePage(
         publicDir,
         'countries/ukraine/index.html',
-        '<link rel="canonical" href="https://www.worldmonitor.app/countries/ukraine/" /><meta name="lastmod" content="2026-07-08" />'
+        '<link rel="canonical" href="https://app.penoptes.space/countries/ukraine/" /><meta name="lastmod" content="2026-07-08" />'
       );
       writeFixturePage(
         publicDir,
         'chokepoints/suez-canal/index.html',
-        '<link rel="canonical" href="https://www.worldmonitor.app/chokepoints/suez-canal/" />'
+        '<link rel="canonical" href="https://app.penoptes.space/chokepoints/suez-canal/" />'
       );
       writeFixturePage(
         publicDir,
         'crises/ukraine-war/index.html',
-        '<link rel="canonical" href="https://www.worldmonitor.app/crises/ukraine-war/" />'
+        '<link rel="canonical" href="https://app.penoptes.space/crises/ukraine-war/" />'
       );
       writeFixturePage(
         publicDir,
         'tools/natural-hazard-pulse/index.html',
-        '<link rel="canonical" href="https://www.worldmonitor.app/tools/natural-hazard-pulse/" />'
+        '<link rel="canonical" href="https://app.penoptes.space/tools/natural-hazard-pulse/" />'
       );
       writeFixturePage(
         publicDir,
         'reference/changelog/index.html',
-        '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /><link rel="canonical" href="https://www.worldmonitor.app/reference/changelog/" /><link rel="next" href="https://www.worldmonitor.app/reference/changelog/page/2/" />'
+        '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /><link rel="canonical" href="https://app.penoptes.space/reference/changelog/" /><link rel="next" href="https://app.penoptes.space/reference/changelog/page/2/" />'
       );
       writeFixturePage(
         publicDir,
         'reference/changelog/page/2/index.html',
-        '<meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://www.worldmonitor.app/reference/changelog/page/2/" /><link rel="prev" href="https://www.worldmonitor.app/reference/changelog/" />'
+        '<meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://app.penoptes.space/reference/changelog/page/2/" /><link rel="prev" href="https://app.penoptes.space/reference/changelog/" />'
       );
 
       const pages = discoverContentCorpusPages({ publicDir });
       const locations = pages.map((page) => page.loc).sort();
       assert.deepEqual(locations, [
-        'https://www.worldmonitor.app/reference/changelog/',
-        'https://www.worldmonitor.app/chokepoints/suez-canal/',
-        'https://www.worldmonitor.app/crises/ukraine-war/',
-        'https://www.worldmonitor.app/countries/ukraine/',
-        'https://www.worldmonitor.app/tools/natural-hazard-pulse/',
+        'https://app.penoptes.space/reference/changelog/',
+        'https://app.penoptes.space/chokepoints/suez-canal/',
+        'https://app.penoptes.space/crises/ukraine-war/',
+        'https://app.penoptes.space/countries/ukraine/',
+        'https://app.penoptes.space/tools/natural-hazard-pulse/',
       ].sort());
       assert.ok(
         !locations.some((loc) => loc.includes('/changelog/page/')),
@@ -1395,7 +1395,7 @@ describe('crawlable content corpus deployment contracts', () => {
       writeFixturePage(
         publicDir,
         'reference/changelog/page/3/index.html',
-        '<meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://www.worldmonitor.app/reference/changelog/page/3/" />'
+        '<meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://app.penoptes.space/reference/changelog/page/3/" />'
       );
       assert.throws(
         () => discoverContentCorpusPages({ publicDir }),
@@ -1413,12 +1413,12 @@ describe('crawlable content corpus deployment contracts', () => {
       writeFixturePage(
         publicDir,
         'reference/changelog/index.html',
-        '<meta name="robots" content="index, follow" /><link rel="canonical" href="https://www.worldmonitor.app/reference/changelog/" /><link rel="next" href="https://www.worldmonitor.app/reference/changelog/page/2/" />'
+        '<meta name="robots" content="index, follow" /><link rel="canonical" href="https://app.penoptes.space/reference/changelog/" /><link rel="next" href="https://app.penoptes.space/reference/changelog/page/2/" />'
       );
       writeFixturePage(
         publicDir,
         'reference/changelog/page/2/index.html',
-        '<meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://www.worldmonitor.app/reference/changelog/page/3/" /><link rel="prev" href="https://www.worldmonitor.app/reference/changelog/" />'
+        '<meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://app.penoptes.space/reference/changelog/page/3/" /><link rel="prev" href="https://app.penoptes.space/reference/changelog/" />'
       );
 
       assert.throws(
@@ -1666,9 +1666,9 @@ const DASHBOARD_HTML_DESTINATION = '/dashboard.html';
 // Root marketing landing page — a second HTML entry in the pro-test bundle
 // (vite rollupOptions.input), served from public/pro/welcome.html on the full
 // site and app variant roots. Variant dashboards live at /dashboard so the root
-// welcome route is consistent across worldmonitor.app, finance.worldmonitor.app,
-// tech.worldmonitor.app, commodity.worldmonitor.app, happy.worldmonitor.app, and
-// energy.worldmonitor.app.
+// welcome route is consistent across penoptes.space, finance.penoptes.space,
+// tech.penoptes.space, commodity.penoptes.space, happy.penoptes.space, and
+// energy.penoptes.space.
 // The dashboard source template remains index.html, but the web build renames
 // its output to dashboard.html so Vercel's filesystem cannot shadow the /
 // rewrite. /welcome and /index.html redirect to root so crawlers and humans do
@@ -1684,7 +1684,7 @@ const AFFILIATE_PARAM_IN_URL = /[?&](?:ref|wm_referral)=/;
 // would make the scan silently skip every CTA the moment tagging stops.
 // The tail includes a quoted concatenation (`DASHBOARD_PATH + '?utm_source=…'`).
 // Stopping at the space left that tail empty, so the CTA still counted as clean.
-const DASHBOARD_CTA = /href[=:]\s*[{`'"]*(?:\$\{DASHBOARD_PATH\}|DASHBOARD_PATH|https:\/\/[a-z]+\.worldmonitor\.app\/dashboard)((?:[^`'"\s,}]|\s*\+\s*['"][^'"]*['"])*)/g;
+const DASHBOARD_CTA = /href[=:]\s*[{`'"]*(?:\$\{DASHBOARD_PATH\}|DASHBOARD_PATH|https:\/\/[a-z]+\.penoptes\.space\/dashboard)((?:[^`'"\s,}]|\s*\+\s*['"][^'"]*['"])*)/g;
 const INDEX_NOISE_IN_HREF = /href\s*[:=]\s*["'`][^"'`]*[?&](?:utm_[a-z0-9_]+|ref|wm_referral)=/i;
 
 function readWelcomeSources() {
@@ -1728,7 +1728,7 @@ describe('welcome landing page routing', () => {
     assert.ok(rewrite, 'expected a rewrite for /');
     assert.equal(rewrite.destination, '/pro/welcome.html');
     assert.deepEqual(rewrite.has, [
-      { type: 'host', value: '^(?:www\\.)?worldmonitor\\.app$' },
+      { type: 'host', value: '^(?:www\\.)?penoptes\\.space$' },
     ]);
   });
 
@@ -1756,12 +1756,12 @@ describe('welcome landing page routing', () => {
   });
 
   it('routes app roots to welcome; unknown-host and variant roots never soft-404 the dashboard', () => {
-    assert.equal(rootDestinationForHost('worldmonitor.app'), '/pro/welcome.html');
-    assert.equal(rootDestinationForHost('www.worldmonitor.app'), '/pro/welcome.html');
+    assert.equal(rootDestinationForHost('penoptes.space'), '/pro/welcome.html');
+    assert.equal(rootDestinationForHost('app.penoptes.space'), '/pro/welcome.html');
     // #6575: a host outside the product family gets a real 404 at /.
-    assert.equal(rootDestinationForHost('worldmonitor.app.evil.example'), null);
+    assert.equal(rootDestinationForHost('penoptes.space.evil.example'), null);
 
-    const variantHosts = getVariantHosts().filter((host) => host !== 'www.worldmonitor.app');
+    const variantHosts = getVariantHosts().filter((host) => host !== 'app.penoptes.space');
     for (const host of variantHosts) {
       const redirect = firstRedirectFor({ host, path: '/' });
       assert.equal(redirect?.destination, '/dashboard', `${host}/ must 308 to /dashboard in production`);
@@ -1784,7 +1784,7 @@ describe('welcome landing page routing', () => {
   });
 
   it('keeps preview root routing off production homepages, unknown pages, and lookalike hosts', () => {
-    for (const host of ['worldmonitor.app', 'www.worldmonitor.app', 'example.com', 'preview.vercel.app.evil.example']) {
+    for (const host of ['penoptes.space', 'app.penoptes.space', 'example.com', 'preview.vercel.app.evil.example']) {
       assert.equal(firstRedirectFor({ host, path: '/' }), null);
     }
     assert.equal(firstRedirectFor({ host: 'preview.vercel.app', path: '/missing-page' }), null);
@@ -1792,7 +1792,7 @@ describe('welcome landing page routing', () => {
 
   it('keeps variant canonicals aligned with the /dashboard routing strategy', () => {
     const variantUrls = getVariantUrls();
-    assert.equal(variantUrls.full, 'https://www.worldmonitor.app/dashboard');
+    assert.equal(variantUrls.full, 'https://app.penoptes.space/dashboard');
 
     const nonFullUrls = Object.entries(variantUrls).filter(([variant]) => variant !== 'full');
     assert.ok(nonFullUrls.length >= 5, 'expected non-full variant metadata entries');
@@ -1898,7 +1898,7 @@ describe('welcome landing page routing', () => {
 
   it('sends a followed Clerk virtual-router href back to the dashboard instead of a 404', () => {
     const redirect = firstRedirectFor({
-      host: 'www.worldmonitor.app',
+      host: 'app.penoptes.space',
       path: '/CLERK-ROUTER/VIRTUAL/sign-in/factor-one',
     });
     assert.ok(redirect, 'expected a redirect for /CLERK-ROUTER/*');
@@ -1937,7 +1937,7 @@ describe('welcome landing page routing', () => {
   });
 
   it('redirects blog and /pro URLs onto the form their canonical declares', () => {
-    const www = 'www.worldmonitor.app';
+    const www = 'app.penoptes.space';
     const cases = [
       ['/blog', '/blog/'],
       ['/blog/posts', '/blog/'],
@@ -1969,8 +1969,8 @@ describe('welcome landing page routing', () => {
     ]) {
       assert.equal(firstRedirectFor({ host: www, path }), null, `${path} is final and must not redirect`);
     }
-    const variant = firstRedirectFor({ host: 'tech.worldmonitor.app', path: '/blog' });
-    assert.equal(variant?.destination, 'https://www.worldmonitor.app/blog/', 'variant hosts still leave for www first');
+    const variant = firstRedirectFor({ host: 'tech.penoptes.space', path: '/blog' });
+    assert.equal(variant?.destination, 'https://app.penoptes.space/blog/', 'variant hosts still leave for www first');
   });
 
   it('redirects bare corpus roots to canonical generated pages', () => {
@@ -2029,7 +2029,7 @@ describe('welcome landing page routing', () => {
     ['/claude', 'https://claude.ai/customize/plugins/id/5c3272eb-b95f-45f5-ae17-8bfe98582990%40anthropic-plugin-directory?via=directory'],
   ]) {
     it(`sends ${shortcut} to the plugin listing with a temporary redirect`, () => {
-      for (const host of ['www.worldmonitor.app', 'worldmonitor.app']) {
+      for (const host of ['app.penoptes.space', 'penoptes.space']) {
         for (const path of [shortcut, `${shortcut}/`]) {
           const redirect = firstRedirectFor({ host, path });
           assert.ok(redirect, `expected a redirect for ${host}${path}`);
@@ -2057,18 +2057,18 @@ describe('welcome landing page routing', () => {
   it('sitemap lists dashboard routes and does not list legacy /welcome', () => {
     const sitemap = readFileSync(resolve(__dirname, '../public/sitemap-main.xml'), 'utf-8');
     assert.ok(
-      sitemap.includes('<loc>https://www.worldmonitor.app/dashboard</loc>'),
-      'public/sitemap-main.xml must list https://www.worldmonitor.app/dashboard'
+      sitemap.includes('<loc>https://app.penoptes.space/dashboard</loc>'),
+      'public/sitemap-main.xml must list https://app.penoptes.space/dashboard'
     );
     for (const host of ['tech', 'finance', 'commodity', 'happy', 'energy']) {
       assert.ok(
-        sitemap.includes(`<loc>https://${host}.worldmonitor.app/dashboard</loc>`),
-        `public/sitemap-main.xml must list https://${host}.worldmonitor.app/dashboard`
+        sitemap.includes(`<loc>https://${host}.penoptes.space/dashboard</loc>`),
+        `public/sitemap-main.xml must list https://${host}.penoptes.space/dashboard`
       );
     }
     assert.ok(
-      !sitemap.includes('<loc>https://www.worldmonitor.app/welcome</loc>'),
-      'public/sitemap-main.xml must not list legacy https://www.worldmonitor.app/welcome'
+      !sitemap.includes('<loc>https://app.penoptes.space/welcome</loc>'),
+      'public/sitemap-main.xml must not list legacy https://app.penoptes.space/welcome'
     );
   });
 
@@ -2077,27 +2077,27 @@ describe('welcome landing page routing', () => {
     const generatedWelcomeHtml = readFileSync(resolve(__dirname, '../public/pro/welcome.html'), 'utf-8');
     const dashboardHtml = readFileSync(resolve(__dirname, '../index.html'), 'utf-8');
     assert.ok(
-      welcomeHtml.includes('<link rel="canonical" href="https://www.worldmonitor.app/" />'),
+      welcomeHtml.includes('<link rel="canonical" href="https://app.penoptes.space/" />'),
       'welcome source must canonicalize to root'
     );
     assert.ok(
-      !welcomeHtml.includes('https://www.worldmonitor.app/welcome'),
+      !welcomeHtml.includes('https://app.penoptes.space/welcome'),
       'welcome source must not emit legacy /welcome SEO URLs'
     );
     assert.ok(
-      generatedWelcomeHtml.includes('<link rel="canonical" href="https://www.worldmonitor.app/" />'),
+      generatedWelcomeHtml.includes('<link rel="canonical" href="https://app.penoptes.space/" />'),
       'generated welcome HTML must canonicalize to root'
     );
     assert.ok(
-      !generatedWelcomeHtml.includes('https://www.worldmonitor.app/welcome'),
+      !generatedWelcomeHtml.includes('https://app.penoptes.space/welcome'),
       'generated welcome HTML must not emit legacy /welcome SEO URLs'
     );
     assert.ok(
-      generatedWelcomeHtml.includes('https://www.worldmonitor.app/dashboard'),
+      generatedWelcomeHtml.includes('https://app.penoptes.space/dashboard'),
       'generated welcome HTML must launch the dashboard at /dashboard'
     );
     assert.ok(
-      dashboardHtml.includes('<link rel="canonical" href="https://www.worldmonitor.app/dashboard" />'),
+      dashboardHtml.includes('<link rel="canonical" href="https://app.penoptes.space/dashboard" />'),
       'dashboard shell must canonicalize to /dashboard'
     );
   });
@@ -2121,7 +2121,7 @@ describe('welcome landing page routing', () => {
     // fall through Vercel's exact-value mode=agent rewrite back onto the
     // welcome page — so it stays forbidden.
     const rootWelcomeLaunchLink = /href\s*[:=]\s*["'`]\/\?(?!mode=agent["'`](?!\s*\+))/;
-    const variantRootWelcomeLaunchLink = /https:\/\/(?:tech|finance|commodity|happy|energy)\.worldmonitor\.app\/\?/;
+    const variantRootWelcomeLaunchLink = /https:\/\/(?:tech|finance|commodity|happy|energy)\.penoptes\.space\/\?/;
     assert.doesNotMatch(
       'href="/?mode=agent"',
       rootWelcomeLaunchLink,
@@ -2241,7 +2241,7 @@ describe('welcome landing page routing', () => {
     for (const clean of [
       'href={DASHBOARD_PATH}',
       'href={`${DASHBOARD_PATH}`}',
-      'href="https://tech.worldmonitor.app/dashboard"',
+      'href="https://tech.penoptes.space/dashboard"',
     ]) {
       const tails = [...clean.matchAll(DASHBOARD_CTA)].map((match) => match[1]);
       assert.deepEqual(tails, [''], clean);
@@ -2367,7 +2367,7 @@ describe('welcome landing page routing', () => {
       'positive control: the prerendered welcome page must render a second <nav> (the legal footer row) or the containment check below proves nothing'
     );
     const window = new Window({
-      url: 'https://www.worldmonitor.app/',
+      url: 'https://app.penoptes.space/',
       settings: {
         disableJavaScriptEvaluation: true,
         disableJavaScriptFileLoading: true,
@@ -2687,11 +2687,11 @@ describe('security header guardrails', () => {
         env: {
           WM_REQUIRE_WEBMCP: '1',
           WM_WEBMCP_PRODUCTION: '1',
-          WM_WEBMCP_PRODUCTION_URL: 'https://www.worldmonitor.app',
+          WM_WEBMCP_PRODUCTION_URL: 'https://app.penoptes.space',
           WM_WEBMCP_DEPLOYED_SHA: deployedSha,
         },
         expected: {
-          baseURL: 'https://www.worldmonitor.app',
+          baseURL: 'https://app.penoptes.space',
           hasWebServer: false,
           testingFlag: false,
           testMatch: '**/webmcp.spec.ts',
@@ -2726,7 +2726,7 @@ describe('security header guardrails', () => {
     const matrix = [
       {
         name: 'URL without production mode',
-        env: { WM_WEBMCP_PRODUCTION_URL: 'https://www.worldmonitor.app' },
+        env: { WM_WEBMCP_PRODUCTION_URL: 'https://app.penoptes.space' },
         error: /WM_WEBMCP_PRODUCTION_URL requires WM_WEBMCP_PRODUCTION=1/,
       },
       {
@@ -2738,7 +2738,7 @@ describe('security header guardrails', () => {
         name: 'explicit local mode with a remote URL',
         env: {
           WM_WEBMCP_PRODUCTION: '0',
-          WM_WEBMCP_PRODUCTION_URL: 'https://www.worldmonitor.app',
+          WM_WEBMCP_PRODUCTION_URL: 'https://app.penoptes.space',
         },
         error: /WM_WEBMCP_PRODUCTION_URL requires WM_WEBMCP_PRODUCTION=1/,
       },
@@ -2770,7 +2770,7 @@ describe('security header guardrails', () => {
         name: 'production mode without strict WebMCP mode',
         env: {
           WM_WEBMCP_PRODUCTION: '1',
-          WM_WEBMCP_PRODUCTION_URL: 'https://www.worldmonitor.app',
+          WM_WEBMCP_PRODUCTION_URL: 'https://app.penoptes.space',
           WM_WEBMCP_DEPLOYED_SHA: deployedSha,
         },
         error: /WM_WEBMCP_PRODUCTION=1 requires WM_REQUIRE_WEBMCP=1/,
@@ -2782,24 +2782,24 @@ describe('security header guardrails', () => {
           WM_WEBMCP_PRODUCTION: '1',
           WM_WEBMCP_DEPLOYED_SHA: deployedSha,
         },
-        error: /WM_WEBMCP_PRODUCTION_URL must be https:\/\/www\.worldmonitor\.app/,
+        error: /WM_WEBMCP_PRODUCTION_URL must be https:\/\/app\.penoptes\.space/,
       },
       {
         name: 'production mode with a different URL',
         env: {
           WM_REQUIRE_WEBMCP: '1',
           WM_WEBMCP_PRODUCTION: '1',
-          WM_WEBMCP_PRODUCTION_URL: 'https://tech.worldmonitor.app',
+          WM_WEBMCP_PRODUCTION_URL: 'https://tech.penoptes.space',
           WM_WEBMCP_DEPLOYED_SHA: deployedSha,
         },
-        error: /WM_WEBMCP_PRODUCTION_URL must be https:\/\/www\.worldmonitor\.app/,
+        error: /WM_WEBMCP_PRODUCTION_URL must be https:\/\/app\.penoptes\.space/,
       },
       {
         name: 'production mode without a deployed SHA',
         env: {
           WM_REQUIRE_WEBMCP: '1',
           WM_WEBMCP_PRODUCTION: '1',
-          WM_WEBMCP_PRODUCTION_URL: 'https://www.worldmonitor.app',
+          WM_WEBMCP_PRODUCTION_URL: 'https://app.penoptes.space',
         },
         error: /WM_WEBMCP_DEPLOYED_SHA must record the exact 40-character SHA/,
       },
@@ -2808,7 +2808,7 @@ describe('security header guardrails', () => {
         env: {
           WM_REQUIRE_WEBMCP: '1',
           WM_WEBMCP_PRODUCTION: '1',
-          WM_WEBMCP_PRODUCTION_URL: 'https://www.worldmonitor.app',
+          WM_WEBMCP_PRODUCTION_URL: 'https://app.penoptes.space',
           WM_WEBMCP_DEPLOYED_SHA: 'not-a-sha',
         },
         error: /WM_WEBMCP_DEPLOYED_SHA must record the exact 40-character SHA/,
@@ -2853,7 +2853,7 @@ describe('security header guardrails', () => {
     // needs it. Both must stay or one runner-image major loses the native provider.
     assert.match(playwrightConfigSource, /--enable-features=WebMCPTesting,WebMCP'/);
     assert.match(playwrightConfigSource, /requireWebMcp && !webMcpProduction/);
-    assert.match(playwrightConfigSource, /https:\/\/www\.worldmonitor\.app/);
+    assert.match(playwrightConfigSource, /https:\/\/app\.penoptes\.space/);
     assert.match(playwrightConfigSource, /WM_WEBMCP_DEPLOYED_SHA/);
     assert.match(webMcpE2eSource, /document\.modelContext/);
     assert.match(webMcpE2eSource, /\.getTools\(\)/);
@@ -2884,7 +2884,7 @@ describe('security header guardrails', () => {
     assert.match(webMcpE2eSource, /webmcp-production-matrix\.json/);
     assert.match(webMcpE2eSource, /build-hash\.txt/);
     assert.match(webMcpE2eSource, /expect\(servedSha,[\s\S]*?\.toBe\(expectedDeployedSha\)/);
-    assert.match(webMcpE2eSource, /https:\/\/tech\.worldmonitor\.app\/embed/);
+    assert.match(webMcpE2eSource, /https:\/\/tech\.penoptes\.space\/embed/);
     assert.match(webMcpE2eSource, /redirectHeaders\['origin-trial'\]/);
     assert.match(playwrightConfigSource, /preserveOutput:\s*'always'/);
     assert.match(embedE2eSource, /WEBMCP_MIN_CHROME_MAJOR = 149/);
@@ -2936,7 +2936,7 @@ describe('security header guardrails', () => {
   });
 
   it('keeps every self-hosted image route out of search indexes', () => {
-    // Self-hosted pages keep www.worldmonitor.app canonicals, so an indexed copy can
+    // Self-hosted pages keep app.penoptes.space canonicals, so an indexed copy can
     // only compete with the official page (wm.tanukihitokiri.ru, 2026-11).
     const noindex = /add_header X-Robots-Tag "noindex, follow" always;/;
 
@@ -2977,7 +2977,7 @@ describe('security header guardrails', () => {
       const hostRules = rules.filter((rule) =>
         rule.has?.some((condition) => condition.type === 'host' && condition.value === hostPattern)
       );
-      const expectedSources = host === 'www.worldmonitor.app'
+      const expectedSources = host === 'app.penoptes.space'
         ? ['/', '/(es|pt|ru|fr|de|ar|id|ja)/', '/dashboard', '/dashboard.html']
         : ['/dashboard', '/dashboard.html'];
       assert.deepEqual(
@@ -2985,7 +2985,7 @@ describe('security header guardrails', () => {
         expectedSources.slice().sort(),
         host + ' must enroll only documents that directly return WebMCP HTML',
       );
-      if (host === 'www.worldmonitor.app') {
+      if (host === 'app.penoptes.space') {
         const rootRule = hostRules.find((rule) => rule.source === '/');
         assert.ok(rootRule, host + ' must define a homepage origin-trial rule');
         assert.deepEqual(
@@ -3064,12 +3064,12 @@ describe('security header guardrails', () => {
       'Preview deployments must not receive WebMCP trial tokens',
     );
     for (const request of [
-      { path: '/embed', host: 'www.worldmonitor.app' },
-      { path: '/embed.html', host: 'www.worldmonitor.app' },
-      { path: '/docs/documentation', host: 'www.worldmonitor.app' },
-      { path: '/api/health', host: 'www.worldmonitor.app' },
-      { path: '/oauth/authorize', host: 'www.worldmonitor.app' },
-      { path: '/dashboard', host: 'worldmonitor.app' },
+      { path: '/embed', host: 'app.penoptes.space' },
+      { path: '/embed.html', host: 'app.penoptes.space' },
+      { path: '/docs/documentation', host: 'app.penoptes.space' },
+      { path: '/api/health', host: 'app.penoptes.space' },
+      { path: '/oauth/authorize', host: 'app.penoptes.space' },
+      { path: '/dashboard', host: 'penoptes.space' },
       { path: '/dashboard', host: 'worldmonitor-git-main-example.vercel.app' },
     ]) {
       assert.equal(
@@ -3165,13 +3165,13 @@ describe('security header guardrails', () => {
   it('desktop (Tauri) CSP admits the production Clerk Frontend API and Turnstile (#9134)', () => {
     // loadClerkUmd() derives the script host from the publishable key, so a
     // pk_live build loads clerk.browser.js and ui.browser.js from
-    // clerk.worldmonitor.app, not *.clerk.accounts.dev. Sign-up then loads
+    // clerk.penoptes.space, not *.clerk.accounts.dev. Sign-up then loads
     // Turnstile from challenges.cloudflare.com as a script and a frame.
     const tauriConfig = JSON.parse(readFileSync(resolve(__dirname, '../src-tauri/tauri.conf.json'), 'utf-8'));
     const tauriCsp = tauriConfig.app.security.csp;
     const scriptSrc = getCspDirectiveTokens(tauriCsp, 'script-src');
     const frameSrc = getCspDirectiveTokens(tauriCsp, 'frame-src');
-    for (const origin of ['https://clerk.worldmonitor.app', 'https://challenges.cloudflare.com']) {
+    for (const origin of ['https://clerk.penoptes.space', 'https://challenges.cloudflare.com']) {
       assert.ok(scriptSrc.includes(origin), `Tauri CSP script-src must allow ${origin}`);
       assert.ok(frameSrc.includes(origin), `Tauri CSP frame-src must allow ${origin}`);
     }
@@ -3200,7 +3200,7 @@ describe('security header guardrails', () => {
       "'self'",
       "'wasm-unsafe-eval'",
       'https://*.clerk.accounts.dev',
-      'https://clerk.worldmonitor.app',
+      'https://clerk.penoptes.space',
       'https://challenges.cloudflare.com',
     ]), []);
   });
@@ -3394,7 +3394,7 @@ describe('security header guardrails', () => {
     const csp = getHeaderValue('Content-Security-Policy');
     const frameSrc = csp.match(/frame-src\s+([^;]+)/)?.[1] ?? '';
     assert.ok(
-      frameSrc.includes('clerk.accounts.dev') || frameSrc.includes('clerk.worldmonitor.app'),
+      frameSrc.includes('clerk.accounts.dev') || frameSrc.includes('clerk.penoptes.space'),
       'CSP frame-src must include Clerk origin for sign-in modal'
     );
   });
@@ -3408,7 +3408,7 @@ describe('security header guardrails', () => {
     assert.ok(nginxCsp, 'nginx-security-headers.conf must have a Content-Security-Policy header');
     const frameSrc = nginxCsp.match(/frame-src\s+([^;]+)/)?.[1] ?? '';
     assert.ok(
-      frameSrc.includes('clerk.accounts.dev') || frameSrc.includes('clerk.worldmonitor.app'),
+      frameSrc.includes('clerk.accounts.dev') || frameSrc.includes('clerk.penoptes.space'),
       'docker/nginx CSP frame-src must include Clerk origin for the self-hosted sign-in modal'
     );
   });
@@ -3574,7 +3574,7 @@ describe('security header guardrails', () => {
     }
     // ...and must stay quiet on the bounded sources the policy legitimately has.
     assert.deepEqual(
-      findOpenFrameSources(["'self'", 'https://www.worldmonitor.app', ...KNOWN_FRAME_WILDCARDS]),
+      findOpenFrameSources(["'self'", 'https://app.penoptes.space', ...KNOWN_FRAME_WILDCARDS]),
       []
     );
   });
@@ -3911,10 +3911,10 @@ describe('agent readiness: api-catalog + openapi build', () => {
   const pkg = JSON.parse(readFileSync(resolve(__dirname, '../package.json'), 'utf-8'));
 
   const catalogEntry = apiCatalog.linkset[0];
-  const apiEntry = apiCatalog.linkset.find((entry) => entry.anchor === 'https://api.worldmonitor.app/');
+  const apiEntry = apiCatalog.linkset.find((entry) => entry.anchor === 'https://api.penoptes.space/');
 
   it('linkset[0] is the catalog anchor and enumerates each API via RFC 9727 item links', () => {
-    assert.equal(catalogEntry.anchor, 'https://worldmonitor.app/.well-known/api-catalog');
+    assert.equal(catalogEntry.anchor, 'https://penoptes.space/.well-known/api-catalog');
     assert.ok(Array.isArray(catalogEntry.item), 'linkset[0] must carry an "item" array (RFC 9727 §4)');
     assert.ok(catalogEntry.item.length > 0, 'linkset[0].item must enumerate at least one API');
     // Each item MUST resolve to a linkset context object that describes that API.
@@ -3927,10 +3927,10 @@ describe('agent readiness: api-catalog + openapi build', () => {
       );
     }
     const itemHrefs = catalogEntry.item.map((i) => i.href);
-    assert.ok(itemHrefs.includes('https://api.worldmonitor.app/'), 'item list must enumerate the REST API host root');
-    assert.ok(itemHrefs.includes('https://worldmonitor.app/mcp'), 'item list must enumerate the MCP server');
+    assert.ok(itemHrefs.includes('https://api.penoptes.space/'), 'item list must enumerate the REST API host root');
+    assert.ok(itemHrefs.includes('https://penoptes.space/mcp'), 'item list must enumerate the MCP server');
     assert.ok(
-      itemHrefs.includes('https://www.worldmonitor.app/docs/mcp'),
+      itemHrefs.includes('https://app.penoptes.space/docs/mcp'),
       'item list must enumerate the docs MCP server (#4958 — it ran unadvertised for weeks)'
     );
   });
@@ -3940,7 +3940,7 @@ describe('agent readiness: api-catalog + openapi build', () => {
   // advertisement anywhere. Every agent-facing discovery surface must name it
   // so multi-surface MCP coverage is discoverable.
   it('advertises the docs MCP server on every discovery surface', () => {
-    const docsMcpUrl = 'https://www.worldmonitor.app/docs/mcp';
+    const docsMcpUrl = 'https://app.penoptes.space/docs/mcp';
     for (const surface of ['llms.txt', 'agents.md', 'api/llms.txt']) {
       const content = readFileSync(resolve(__dirname, `../public/${surface}`), 'utf-8');
       assert.ok(content.includes(docsMcpUrl), `public/${surface} must advertise the docs MCP server`);
@@ -3948,12 +3948,12 @@ describe('agent readiness: api-catalog + openapi build', () => {
   });
 
   it('the docs MCP anchor describes itself with the first-party server-card (service-desc parity with product MCP)', () => {
-    const docsAnchor = apiCatalog.linkset.find((e) => e.anchor === 'https://www.worldmonitor.app/docs/mcp');
+    const docsAnchor = apiCatalog.linkset.find((e) => e.anchor === 'https://app.penoptes.space/docs/mcp');
     assert.ok(docsAnchor, 'api-catalog must carry a context object anchored at the docs MCP endpoint');
     const desc = docsAnchor['service-desc'] ?? [];
     // Must be the first-party card, NOT Mintlify's card (whose url 404s) — #4964 review.
     assert.ok(
-      desc.some((d) => d.href === 'https://www.worldmonitor.app/.well-known/mcp/docs-server-card.json'),
+      desc.some((d) => d.href === 'https://app.penoptes.space/.well-known/mcp/docs-server-card.json'),
       'docs MCP anchor must advertise the first-party server-card as service-desc'
     );
     assert.ok(
@@ -3965,12 +3965,12 @@ describe('agent readiness: api-catalog + openapi build', () => {
   it('the first-party docs server-card advertises the working /docs/mcp endpoint, not the dead mintlify url', () => {
     // The whole point of #4964's fix: a card-following agent must land on an
     // endpoint that actually initializes. worldmonitor.mintlify.dev/mcp 404s;
-    // www.worldmonitor.app/docs/mcp returns 200. The committed card must carry
+    // app.penoptes.space/docs/mcp returns 200. The committed card must carry
     // the working facade URL and must not smuggle the mintlify.dev host.
     const card = JSON.parse(
       readFileSync(resolve(__dirname, '../public/.well-known/mcp/docs-server-card.json'), 'utf-8')
     );
-    const WORKING = 'https://www.worldmonitor.app/docs/mcp';
+    const WORKING = 'https://app.penoptes.space/docs/mcp';
     assert.equal(card.url, WORKING, 'docs card url must be the working /docs/mcp facade');
     assert.equal(card.serverUrl, WORKING, 'docs card serverUrl must be the working /docs/mcp facade');
     assert.ok(
@@ -3988,7 +3988,7 @@ describe('agent readiness: api-catalog + openapi build', () => {
     // <server URL>/server-card, matched on remotes[].url. The Link header
     // alone left the docs server without a card.
     const catalog = JSON.parse(readFileSync(resolve(__dirname, '../public/.well-known/ai-catalog.json'), 'utf-8'));
-    const docsEntry = catalog.entries.find((e) => e.url === 'https://www.worldmonitor.app/.well-known/mcp/docs-server-card.json');
+    const docsEntry = catalog.entries.find((e) => e.url === 'https://app.penoptes.space/.well-known/mcp/docs-server-card.json');
     assert.ok(docsEntry, 'ai-catalog must list the docs MCP server card');
     assert.equal(docsEntry.type, 'application/mcp-server-card+json');
 
@@ -4011,11 +4011,11 @@ describe('agent readiness: api-catalog + openapi build', () => {
     assert.equal(getHeaderValueForSource('/mcp/server-card', 'Access-Control-Allow-Origin'), '*');
     assert.equal(getHeaderValueForSource('/mcp/server-card', 'Cache-Control'), 'public, max-age=3600');
     const card = JSON.parse(readFileSync(resolve(__dirname, '../public/.well-known/mcp/server-card.json'), 'utf-8'));
-    assert.deepEqual(card.remotes.map((r) => r.url), ['https://worldmonitor.app/mcp']);
+    assert.deepEqual(card.remotes.map((r) => r.url), ['https://penoptes.space/mcp']);
   });
 
   it('the api host root has its own context object', () => {
-    assert.ok(apiEntry, 'linkset must contain a context object anchored at https://api.worldmonitor.app/');
+    assert.ok(apiEntry, 'linkset must contain a context object anchored at https://api.penoptes.space/');
   });
 
   it('status href points at the KEYLESS compact form of /api/health', () => {
@@ -4029,12 +4029,12 @@ describe('agent readiness: api-catalog + openapi build', () => {
     //       and flagged the whole status surface as broken).
     const statusHref = apiEntry.status[0].href;
     assert.ok(
-      statusHref.startsWith('https://api.worldmonitor.app'),
-      `status href must be on api.worldmonitor.app, got: ${statusHref}`
+      statusHref.startsWith('https://api.penoptes.space'),
+      `status href must be on api.penoptes.space, got: ${statusHref}`
     );
     assert.equal(
       statusHref,
-      'https://api.worldmonitor.app/api/health?compact=1',
+      'https://api.penoptes.space/api/health?compact=1',
       'status href must be the keyless compact health form'
     );
   });
@@ -4064,21 +4064,21 @@ describe('agent readiness: api-catalog + openapi build', () => {
     const hrefs = meta.map((entry) => entry.href);
     // www, not apex: neither path is on the Cloudflare apex-exemption list, so
     // the apex form is a 301 an agent pays for before reaching the file (#7660).
-    assert.ok(hrefs.includes('https://www.worldmonitor.app/pricing.md'), 'service-meta must advertise pricing.md');
+    assert.ok(hrefs.includes('https://app.penoptes.space/pricing.md'), 'service-meta must advertise pricing.md');
     assert.ok(
-      hrefs.includes('https://www.worldmonitor.app/api/product-catalog'),
+      hrefs.includes('https://app.penoptes.space/api/product-catalog'),
       'service-meta must advertise the live product-catalog JSON endpoint'
     );
-    assert.ok(hrefs.includes('https://www.worldmonitor.app/support.md'), 'service-meta must advertise support.md');
-    assert.ok(hrefs.includes('https://www.worldmonitor.app/agents.md'), 'service-meta must advertise agents.md (#4952)');
-    assert.ok(hrefs.includes('https://www.worldmonitor.app/world-monitor.md'), 'service-meta must advertise world-monitor.md');
-    assert.ok(hrefs.includes('https://www.worldmonitor.app/api-versioning.md'), 'service-meta must advertise api-versioning.md');
-    assert.ok(hrefs.includes('https://www.worldmonitor.app/plugin.json'), 'service-meta must advertise /plugin.json');
+    assert.ok(hrefs.includes('https://app.penoptes.space/support.md'), 'service-meta must advertise support.md');
+    assert.ok(hrefs.includes('https://app.penoptes.space/agents.md'), 'service-meta must advertise agents.md (#4952)');
+    assert.ok(hrefs.includes('https://app.penoptes.space/world-monitor.md'), 'service-meta must advertise world-monitor.md');
+    assert.ok(hrefs.includes('https://app.penoptes.space/api-versioning.md'), 'service-meta must advertise api-versioning.md');
+    assert.ok(hrefs.includes('https://app.penoptes.space/plugin.json'), 'service-meta must advertise /plugin.json');
     // The Commerce spec lives outside the root openapi bundle (size budget,
     // #4853) — without this link no advertised descriptor reaches it
     // (post-#4867 review finding); Mintlify serves the raw YAML at this URL.
     const commerceSpec = meta.find(
-      (entry) => entry.href === 'https://www.worldmonitor.app/docs/openapi/CommerceService.openapi.yaml'
+      (entry) => entry.href === 'https://app.penoptes.space/docs/openapi/CommerceService.openapi.yaml'
     );
     assert.ok(commerceSpec, 'service-meta must link the Commerce OpenAPI spec');
     assert.equal(commerceSpec.type, 'application/vnd.oai.openapi');
@@ -4098,7 +4098,7 @@ describe('agent readiness: api-catalog + openapi build', () => {
     // through a JSON parser; YAML input trips them ("found but failed to
     // parse"). The JSON mirror is a second service-desc so those scanners
     // have a parseable spec. YAML stays at [0] (human-readable canonical).
-    // Read from apiEntry (the api.worldmonitor.app context object), not
+    // Read from apiEntry (the api.penoptes.space context object), not
     // linkset[0] — since #4691 added the RFC 9727 catalog anchor, linkset[0]
     // is the catalog itself (item enumeration, no service-desc). The sibling
     // /openapi.yaml assertion above already uses apiEntry for the same reason.
@@ -4112,8 +4112,8 @@ describe('agent readiness: api-catalog + openapi build', () => {
   });
 
   it('has a second anchor for the MCP server-card', () => {
-    const mcpEntry = apiCatalog.linkset.find((entry) => entry.anchor === 'https://worldmonitor.app/mcp');
-    assert.ok(mcpEntry, 'linkset must contain an anchor for https://worldmonitor.app/mcp');
+    const mcpEntry = apiCatalog.linkset.find((entry) => entry.anchor === 'https://penoptes.space/mcp');
+    assert.ok(mcpEntry, 'linkset must contain an anchor for https://penoptes.space/mcp');
     const mcpServiceDesc = mcpEntry['service-desc']?.[0];
     assert.ok(mcpServiceDesc, 'mcp anchor must have a service-desc entry');
     assert.ok(
@@ -4271,7 +4271,7 @@ describe('agent readiness: MCP/OAuth origin alignment', () => {
     const handler = mod.default;
     assert.equal(typeof handler, 'function', 'handler must be the default export');
 
-    const hosts = ['worldmonitor.app', 'www.worldmonitor.app', 'api.worldmonitor.app'];
+    const hosts = ['penoptes.space', 'app.penoptes.space', 'api.penoptes.space'];
     for (const host of hosts) {
       const req = new Request(`https://${host}/.well-known/oauth-protected-resource`, {
         headers: { host },
@@ -4295,7 +4295,7 @@ describe('agent readiness: MCP/OAuth origin alignment', () => {
     const u = new URL(mcpCard.authentication.resource);
     assert.equal(u.protocol, 'https:');
     assert.ok(
-      ['worldmonitor.app', 'www.worldmonitor.app', 'api.worldmonitor.app'].includes(u.host),
+      ['penoptes.space', 'app.penoptes.space', 'api.penoptes.space'].includes(u.host),
       `unexpected host: ${u.host}`
     );
   });
@@ -4315,9 +4315,9 @@ describe('agent readiness: MCP/OAuth origin alignment', () => {
       + readFileSync(resolve(__dirname, '../api/_www-authenticate.ts'), 'utf-8');
     // Must NOT contain a hardcoded apex or api URL for resource_metadata —
     // that regressed once (PR #3351 review: apex pointer emitted from
-    // api.worldmonitor.app/mcp 401s) and the grep-only test didn't catch it.
+    // api.penoptes.space/mcp 401s) and the grep-only test didn't catch it.
     assert.ok(
-      !/resource_metadata="https:\/\/(?:api\.)?worldmonitor\.app\/\.well-known\//.test(source),
+      !/resource_metadata="https:\/\/(?:api\.)?penoptes\.space\/\.well-known\//.test(source),
       'api/mcp.ts must not hardcode resource_metadata URL — derive from request host'
     );
     // Must contain a template-literal construction that uses a host variable.
@@ -4355,7 +4355,7 @@ describe('agent readiness: MCP/OAuth origin alignment', () => {
     const handler = mod.default;
     assert.equal(typeof handler, 'function', 'handler must be the default export');
 
-    const hosts = ['worldmonitor.app', 'www.worldmonitor.app', 'api.worldmonitor.app'];
+    const hosts = ['penoptes.space', 'app.penoptes.space', 'api.penoptes.space'];
     for (const host of hosts) {
       const req = new Request(`https://${host}/.well-known/oauth-authorization-server`, {
         headers: { host },
@@ -4384,7 +4384,7 @@ describe('agent readiness: MCP/OAuth origin alignment', () => {
       // ora.ai compares skill with the /auth.md published on the scanned domain,
       // so every host names the apex copy. The apex serves it because /auth.md
       // is exempt from the Cloudflare apex→www 301 (ARCHITECTURE.md §2).
-      assert.equal(json.agent_auth.skill, 'https://worldmonitor.app/auth.md', `skill is the apex /auth.md for ${host}`);
+      assert.equal(json.agent_auth.skill, 'https://penoptes.space/auth.md', `skill is the apex /auth.md for ${host}`);
       assert.equal(json.agent_auth.register_uri, `https://${host}/oauth/register`);
       // auth.md v0.2's identity_endpoint takes {"type":"anonymous"} and returns
       // an identity_assertion; /oauth/register is RFC 7591 DCR, so it must not
@@ -4425,36 +4425,36 @@ describe('agent readiness: MCP/OAuth origin alignment', () => {
     const as = (await import('../api/oauth-authorization-server.ts')).default;
 
     // Spoofed / unrecognized Host → apex fallback, never reflected.
-    for (const host of ['evil.com', 'worldmonitor.app.evil.com', 'evilworldmonitor.app', 'x.y.worldmonitor.app']) {
-      const prmRes = await prm(new Request('https://worldmonitor.app/.well-known/oauth-protected-resource', { headers: { host } }));
+    for (const host of ['evil.com', 'penoptes.space.evil.com', 'evilpenoptes.space', 'x.y.penoptes.space']) {
+      const prmRes = await prm(new Request('https://penoptes.space/.well-known/oauth-protected-resource', { headers: { host } }));
       const prmJson = await prmRes.json();
-      assert.equal(prmJson.resource, 'https://worldmonitor.app', `PRM must not reflect spoofed host ${host}`);
-      assert.deepEqual(prmJson.authorization_servers, ['https://worldmonitor.app']);
+      assert.equal(prmJson.resource, 'https://penoptes.space', `PRM must not reflect spoofed host ${host}`);
+      assert.deepEqual(prmJson.authorization_servers, ['https://penoptes.space']);
 
-      const asRes = await as(new Request('https://worldmonitor.app/.well-known/oauth-authorization-server', { headers: { host } }));
+      const asRes = await as(new Request('https://penoptes.space/.well-known/oauth-authorization-server', { headers: { host } }));
       const asJson = await asRes.json();
-      assert.equal(asJson.issuer, 'https://worldmonitor.app', `AS must not reflect spoofed host ${host}`);
-      assert.equal(asJson.token_endpoint, 'https://worldmonitor.app/oauth/token', `AS token_endpoint must not carry spoofed host ${host}`);
-      assert.equal(asJson.agent_auth.register_uri, 'https://worldmonitor.app/oauth/register');
-      assert.equal(asJson.agent_auth.claim_uri, 'https://worldmonitor.app/oauth/authorize', `AS claim_uri must not carry spoofed host ${host}`);
-      assert.equal(asJson.agent_auth.anonymous.claim_uri, 'https://worldmonitor.app/oauth/authorize');
+      assert.equal(asJson.issuer, 'https://penoptes.space', `AS must not reflect spoofed host ${host}`);
+      assert.equal(asJson.token_endpoint, 'https://penoptes.space/oauth/token', `AS token_endpoint must not carry spoofed host ${host}`);
+      assert.equal(asJson.agent_auth.register_uri, 'https://penoptes.space/oauth/register');
+      assert.equal(asJson.agent_auth.claim_uri, 'https://penoptes.space/oauth/authorize', `AS claim_uri must not carry spoofed host ${host}`);
+      assert.equal(asJson.agent_auth.anonymous.claim_uri, 'https://penoptes.space/oauth/authorize');
     }
 
     // Legit subdomain still self-describes.
-    const variant = await as(new Request('https://tech.worldmonitor.app/.well-known/oauth-authorization-server', { headers: { host: 'tech.worldmonitor.app' } }));
-    assert.equal((await variant.json()).issuer, 'https://tech.worldmonitor.app');
+    const variant = await as(new Request('https://tech.penoptes.space/.well-known/oauth-authorization-server', { headers: { host: 'tech.penoptes.space' } }));
+    assert.equal((await variant.json()).issuer, 'https://tech.penoptes.space');
 
     // Method guard: OPTIONS → 204 preflight, other verbs → 405 + Allow, GET → 200.
     for (const handler of [prm, as]) {
-      const opt = await handler(new Request('https://worldmonitor.app/x', { method: 'OPTIONS', headers: { host: 'worldmonitor.app' } }));
+      const opt = await handler(new Request('https://penoptes.space/x', { method: 'OPTIONS', headers: { host: 'penoptes.space' } }));
       assert.equal(opt.status, 204, 'OPTIONS is a CORS preflight');
       assert.equal(opt.headers.get('access-control-allow-methods'), 'GET, HEAD, OPTIONS');
 
-      const post = await handler(new Request('https://worldmonitor.app/x', { method: 'POST', headers: { host: 'worldmonitor.app' } }));
+      const post = await handler(new Request('https://penoptes.space/x', { method: 'POST', headers: { host: 'penoptes.space' } }));
       assert.equal(post.status, 405, 'non-GET/HEAD is rejected');
       assert.equal(post.headers.get('allow'), 'GET, HEAD, OPTIONS');
 
-      const get = await handler(new Request('https://worldmonitor.app/x', { headers: { host: 'worldmonitor.app' } }));
+      const get = await handler(new Request('https://penoptes.space/x', { headers: { host: 'penoptes.space' } }));
       assert.equal(get.status, 200, 'GET is served');
     }
   });
@@ -4482,7 +4482,7 @@ describe('agent readiness: auth.md walkthrough', () => {
   it('opens with its title and describes API key and OAuth authentication', () => {
     assert.match(
       authMd,
-      /^# WorldMonitor — Agent Authentication \(auth\.md\)\n/,
+      /^# Penoptes — Agent Authentication \(auth\.md\)\n/,
       'auth.md must open directly with its H1 for scanner compatibility'
     );
     assert.match(authMd, /API keys?.*OAuth|OAuth.*API keys?/i);
@@ -4527,7 +4527,7 @@ describe('agent readiness: auth.md walkthrough', () => {
   it('advertises a register endpoint that resolves (matches the agent_auth register_uri path)', () => {
     assert.match(
       authMd,
-      /https:\/\/(?:api\.)?worldmonitor\.app\/oauth\/register/,
+      /https:\/\/(?:api\.)?penoptes\.space\/oauth\/register/,
       'auth.md must document the reachable /oauth/register endpoint so the discovery chain is not stale'
     );
   });
@@ -4567,7 +4567,7 @@ describe('agent readiness: /api/download.md URL twin', () => {
     assert.equal(getHeaderValueForSource('/api/download.md', 'Access-Control-Allow-Origin'), '*');
     assert.equal(
       getHeaderValueForSource('/api/download.md', 'Link'),
-      '<https://www.worldmonitor.app/api/download.md>; rel="canonical"'
+      '<https://app.penoptes.space/api/download.md>; rel="canonical"'
     );
   });
 
@@ -4615,10 +4615,10 @@ describe('agent readiness: generic markdown URL-fallback rewrite', () => {
   });
 
   it('sends content-page .md twins to the generator, not the dashboard shell', () => {
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/dashboard.md' })?.destination, '/api/md-twin?path=:mdPath');
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/stocks/AAPL.md' })?.destination, '/api/md-twin?path=:mdPath');
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/index.md' })?.destination, '/pro/home.md');
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/api/health.md' }), null);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/dashboard.md' })?.destination, '/api/md-twin?path=:mdPath');
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks/AAPL.md' })?.destination, '/api/md-twin?path=:mdPath');
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/index.md' })?.destination, '/pro/home.md');
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/api/health.md' }), null);
   });
 
   it('keeps HTML-cache catch-all from applying to generated .md twins', () => {
@@ -4693,7 +4693,7 @@ describe('agent readiness: remaining markdown twins', () => {
     assert.ok(SPA_HTML_CACHE_SOURCE.includes('|agent\\.txt|'), 'HTML cache catch-all must keep excluding /agent.txt');
     const agentTxt = readFileSync(resolve(__dirname, '../public/agent.txt'), 'utf-8');
     assert.match(agentTxt, /When to use/i, 'agent.txt must carry when-to-use guidance');
-    assert.ok(agentTxt.includes('https://worldmonitor.app/mcp'), 'agent.txt must point at the MCP server');
+    assert.ok(agentTxt.includes('https://penoptes.space/mcp'), 'agent.txt must point at the MCP server');
   });
 });
 
@@ -4768,7 +4768,7 @@ describe('agent readiness: public document Link headers', () => {
 
       assert.match(
         linkHeader.value,
-        /<\/\.well-known\/mcp\/server-card\.json>[^,]*anchor="https:\/\/worldmonitor\.app\/mcp"/,
+        /<\/\.well-known\/mcp\/server-card\.json>[^,]*anchor="https:\/\/penoptes\.space\/mcp"/,
         'mcp-server-card rel must carry the absolute canonical anchor; anchor="/mcp" resolves to www/mcp, which answers 410'
       );
 
@@ -5526,8 +5526,8 @@ describe('agent readiness: registry branding + ARD catalog', () => {
     assert.ok(serverCard.description, 'server-card must have a description');
     assert.match(
       serverCard.icon ?? '',
-      /^https:\/\/(www\.)?worldmonitor\.app\//,
-      'server-card icon must be an absolute worldmonitor.app URL'
+      /^https:\/\/(www\.)?penoptes\.space\//,
+      'server-card icon must be an absolute penoptes.space URL'
     );
     const iconPath = new URL(serverCard.icon).pathname;
     assert.ok(
@@ -5536,10 +5536,10 @@ describe('agent readiness: registry branding + ARD catalog', () => {
     );
   });
 
-  it('ai-catalog.json declares the World Monitor host identity', () => {
+  it('ai-catalog.json declares the Penoptes host identity', () => {
     assert.strictEqual(aiCatalog.specVersion, '1.0');
-    assert.strictEqual(aiCatalog.host?.displayName, 'World Monitor');
-    assert.strictEqual(aiCatalog.host?.identifier, 'did:web:worldmonitor.app');
+    assert.strictEqual(aiCatalog.host?.displayName, 'Penoptes');
+    assert.strictEqual(aiCatalog.host?.identifier, 'did:web:penoptes.space');
     assert.ok(Array.isArray(aiCatalog.entries) && aiCatalog.entries.length >= 2);
   });
 
@@ -5548,7 +5548,7 @@ describe('agent readiness: registry branding + ARD catalog', () => {
       const label = `ai-catalog entry ${entry.identifier}`;
       assert.match(
         entry.identifier ?? '',
-        /^urn:air:worldmonitor\.app:[a-z-]+:[a-z0-9-]+$/,
+        /^urn:air:penoptes\.space:[a-z-]+:[a-z0-9-]+$/,
         `${label} must be a domain-anchored urn:air URN`
       );
       assert.ok(entry.displayName, `${label} needs a displayName`);
@@ -5556,12 +5556,12 @@ describe('agent readiness: registry branding + ARD catalog', () => {
       assert.ok(entry.description, `${label} needs a description`);
       assert.match(
         entry.url ?? '',
-        /^https:\/\/(www\.)?worldmonitor\.app\//,
+        /^https:\/\/(www\.)?penoptes\.space\//,
         `${label} URL must be same-origin`
       );
       assert.strictEqual(
         entry.trustManifest?.identity,
-        'did:web:worldmonitor.app',
+        'did:web:penoptes.space',
         `${label} trust identity must be the domain DID`
       );
     }
@@ -5589,7 +5589,7 @@ describe('variant subdomain dashboard SEO (#4996)', () => {
     .filter((r) => r.has)
     .map((r) => {
       const host = (r.has ?? []).find((h) => h.type === 'host')?.value ?? '';
-      return host.replace('.worldmonitor.app', '');
+      return host.replace('.penoptes.space', '');
     })
     .sort();
 
@@ -5613,8 +5613,8 @@ describe('variant subdomain dashboard SEO (#4996)', () => {
   it('each variant host rewrite targets its generated variant file', () => {
     for (const rule of dashboardRewrites.filter((r) => r.has)) {
       const host = (rule.has ?? []).find((h) => h.type === 'host')?.value ?? '';
-      const variant = host.replace('.worldmonitor.app', '');
-      assert.match(host, /^[a-z]+\.worldmonitor\.app$/, `unexpected host condition shape: ${host}`);
+      const variant = host.replace('.penoptes.space', '');
+      assert.match(host, /^[a-z]+\.penoptes\.space$/, `unexpected host condition shape: ${host}`);
       assert.strictEqual(
         rule.destination,
         `/dashboard-${variant}.html`,
@@ -5659,7 +5659,7 @@ describe('docs host scoping — Mintlify proxy is www-only (#5345)', () => {
 
   it('redirects subdomain /docs/* to www permanently', () => {
     assert.ok(docsHostRedirect, 'expected a host-conditioned redirect for /docs/:match(.*)');
-    assert.equal(docsHostRedirect.destination, 'https://www.worldmonitor.app/docs/:match');
+    assert.equal(docsHostRedirect.destination, 'https://app.penoptes.space/docs/:match');
     assert.equal(docsHostRedirect.permanent, true);
   });
 
@@ -5667,10 +5667,10 @@ describe('docs host scoping — Mintlify proxy is www-only (#5345)', () => {
     const hostValue = (docsHostRedirect?.has ?? []).find((h) => h.type === 'host')?.value ?? '';
     const hostRe = new RegExp(hostValue);
     assert.ok(variantHosts.length > 0, 'variant host extraction from /dashboard rewrites found nothing');
-    for (const host of [...variantHosts, 'api.worldmonitor.app']) {
+    for (const host of [...variantHosts, 'api.penoptes.space']) {
       assert.match(host, hostRe, `${host} must be caught by the docs host redirect`);
     }
-    assert.ok(!hostRe.test('www.worldmonitor.app'), 'www must keep serving the docs proxy');
+    assert.ok(!hostRe.test('app.penoptes.space'), 'www must keep serving the docs proxy');
   });
 
   it('redirects prefix-less /api-reference/* (Googlebot fetches Mintlify RSC route strings) into /docs on www', () => {
@@ -5680,7 +5680,7 @@ describe('docs host scoping — Mintlify proxy is www-only (#5345)', () => {
     // catch-all excludes ^api), flooding GSC.
     const redirect = vercelConfig.redirects.find((r) => r.source === '/api-reference/:match*');
     assert.ok(redirect, 'expected a redirect for /api-reference/:match*');
-    assert.equal(redirect.destination, 'https://www.worldmonitor.app/docs/api-reference/:match*');
+    assert.equal(redirect.destination, 'https://app.penoptes.space/docs/api-reference/:match*');
     assert.equal(redirect.permanent, true);
     assert.equal(redirect.has, undefined, 'must apply on every host, www included');
   });
@@ -5717,7 +5717,7 @@ describe('OAuth callback and widget sandbox headers', () => {
     assert.match(getHeaderValueForSource(source, 'Strict-Transport-Security') ?? '', /max-age=\d+/);
     assert.match(
       getHeaderValueForSource(source, 'Content-Security-Policy') ?? '',
-      /frame-ancestors 'self' https:\/\/\*\.worldmonitor\.app https:\/\/worldmonitor\.app;/,
+      /frame-ancestors 'self' https:\/\/\*\.penoptes\.space https:\/\/penoptes\.space;/,
     );
   });
 });
@@ -5733,7 +5733,7 @@ describe('markdown canonical Link headers (#4999)', () => {
     it(`${page} declares a self-referencing canonical Link header`, () => {
       assert.strictEqual(
         getHeaderValueForSource(page, 'Link'),
-        `<https://www.worldmonitor.app${page}>; rel="canonical"`,
+        `<https://app.penoptes.space${page}>; rel="canonical"`,
         `${page} must self-canonicalize on the www host via the Link header`
       );
       assert.strictEqual(
@@ -5749,7 +5749,7 @@ describe('markdown canonical Link headers (#4999)', () => {
     it(`${page} declares a www canonical Link header`, () => {
       assert.strictEqual(
         getHeaderValueForSource(page, 'Link'),
-        `<https://www.worldmonitor.app${page}>; rel="canonical"`,
+        `<https://app.penoptes.space${page}>; rel="canonical"`,
         `${page} must self-canonicalize on the www host via the Link header`
       );
     });
@@ -5760,7 +5760,7 @@ describe('markdown canonical Link headers (#4999)', () => {
     // now the list IndexNow announces, so the canonical-header sweep reads it.
     const mdUrls = MACHINE_READABLE_URLS
       .map((url) => new URL(url))
-      .filter((url) => url.hostname === 'www.worldmonitor.app' && url.pathname.endsWith('.md'))
+      .filter((url) => url.hostname === 'app.penoptes.space' && url.pathname.endsWith('.md'))
       .map((url) => url.pathname);
     assert.ok(mdUrls.length > 0, 'expected .md entries in MACHINE_READABLE_URLS');
     for (const path of mdUrls) {
@@ -5770,17 +5770,17 @@ describe('markdown canonical Link headers (#4999)', () => {
 });
 
 // #4953 — developer-resource discoverability: an agent web-searching "World
-// Monitor MCP server", "World Monitor OpenAPI", "World Monitor developer
-// portal", or "World Monitor SDK" must land on a crawlable page whose H1 names
+// Monitor MCP server", "Penoptes OpenAPI", "Penoptes developer
+// portal", or "Penoptes SDK" must land on a crawlable page whose H1 names
 // that resource type. Each named page mirrors the auth.md/ai-search.md serving
 // pattern (static public/*.md, excluded from the SPA catch-all, advertised in
 // the discovery chain).
 describe('agent readiness: named developer-resource pages (#4953)', () => {
   const DEV_PAGES = [
-    { file: 'developers.md', path: '/developers.md', h1: '# World Monitor Developer Portal' },
-    { file: 'mcp-server.md', path: '/mcp-server.md', h1: '# World Monitor MCP Server' },
-    { file: 'openapi.md', path: '/openapi.md', h1: '# World Monitor OpenAPI Specification' },
-    { file: 'sdks.md', path: '/sdks.md', h1: '# World Monitor SDKs' },
+    { file: 'developers.md', path: '/developers.md', h1: '# Penoptes Developer Portal' },
+    { file: 'mcp-server.md', path: '/mcp-server.md', h1: '# Penoptes MCP Server' },
+    { file: 'openapi.md', path: '/openapi.md', h1: '# Penoptes OpenAPI Specification' },
+    { file: 'sdks.md', path: '/sdks.md', h1: '# Penoptes SDKs' },
   ];
 
 
@@ -5818,7 +5818,7 @@ describe('agent readiness: named developer-resource pages (#4953)', () => {
       f,
       readFileSync(resolve(__dirname, `../public/${f}`), 'utf-8'),
     ]);
-    // IndexNow and the indexed "Build on World Monitor" blog post are the two
+    // IndexNow and the indexed "Build on Penoptes" blog post are the two
     // web-search discovery surfaces (candidate fixes #1/#3 of the issue). The
     // pages left the sitemap in #8608 because they are files, not pages; the
     // IndexNow list replaced it here.
@@ -5829,7 +5829,7 @@ describe('agent readiness: named developer-resource pages (#4953)', () => {
     );
     for (const page of DEV_PAGES) {
       // www, not apex (#7660): the developer-resource pages 301 off the apex.
-      const url = `https://www.worldmonitor.app${page.path}`;
+      const url = `https://app.penoptes.space${page.path}`;
       assert.ok(catalogHrefs.includes(url), `api-catalog must advertise ${url}`);
       for (const [name, content] of surfaces) {
         assert.ok(content.includes(page.path), `public/${name} must link ${page.path}`);
@@ -5874,9 +5874,9 @@ describe('NLWeb schemamap (/schemamap.xml)', () => {
     const locs = [...schemamapSource.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.ok(locs.length >= 2, 'schemamap must index at least the schema.org JSONL feed and RSS feed');
     const resolvable = {
-      'https://www.worldmonitor.app/schema-feed.jsonl': () =>
+      'https://app.penoptes.space/schema-feed.jsonl': () =>
         existsSync(resolve(__dirname, '../public/schema-feed.jsonl')),
-      'https://www.worldmonitor.app/blog/rss.xml': () =>
+      'https://app.penoptes.space/blog/rss.xml': () =>
         existsSync(resolve(__dirname, '../blog-site/src/pages/rss.xml.ts')),
     };
     for (const loc of locs) {
@@ -5906,7 +5906,7 @@ describe('NLWeb schemamap (/schemamap.xml)', () => {
       assert.equal(typeof obj['@type'], 'string', `line ${idx + 1} must declare @type`);
       assert.ok(obj['@id'] || obj.url, `line ${idx + 1} must declare @id or url`);
       if (typeof obj.url === 'string') {
-        assert.equal(new URL(obj.url).origin, 'https://www.worldmonitor.app', `line ${idx + 1} url must use canonical www host`);
+        assert.equal(new URL(obj.url).origin, 'https://app.penoptes.space', `line ${idx + 1} url must use canonical www host`);
       }
       types.add(obj['@type']);
     }
@@ -5946,8 +5946,8 @@ describe('docs MCP facade (/docs/mcp)', () => {
     const card = JSON.parse(
       readFileSync(resolve(__dirname, '../public/.well-known/mcp/docs-server-card.json'), 'utf-8')
     );
-    assert.equal(card.url, 'https://www.worldmonitor.app/docs/mcp');
-    assert.equal(card.serverUrl, 'https://www.worldmonitor.app/docs/mcp');
+    assert.equal(card.url, 'https://app.penoptes.space/docs/mcp');
+    assert.equal(card.serverUrl, 'https://app.penoptes.space/docs/mcp');
   });
 });
 
@@ -5964,12 +5964,12 @@ describe('section-scoped llms.txt files', () => {
   it('the site-wide llms.txt cross-links every section file and the sandbox', () => {
     const llms = readFileSync(resolve(__dirname, '../public/llms.txt'), 'utf-8');
     for (const url of [
-      'https://www.worldmonitor.app/api/llms.txt',
-      'https://www.worldmonitor.app/docs/llms.txt',
-      'https://www.worldmonitor.app/developers/llms.txt',
-      'https://www.worldmonitor.app/blog/llms.txt',
-      'https://www.worldmonitor.app/sandbox/index.json',
-      'https://www.worldmonitor.app/schemamap.xml',
+      'https://app.penoptes.space/api/llms.txt',
+      'https://app.penoptes.space/docs/llms.txt',
+      'https://app.penoptes.space/developers/llms.txt',
+      'https://app.penoptes.space/blog/llms.txt',
+      'https://app.penoptes.space/sandbox/index.json',
+      'https://app.penoptes.space/schemamap.xml',
     ]) {
       assert.ok(llms.includes(url), `public/llms.txt must link ${url}`);
     }
@@ -5984,8 +5984,8 @@ describe('skeleton brand text extraction (#5541)', () => {
     assert.ok(match, 'index.html must contain .skeleton-brand element');
     // Simulate raw textContent: strip all HTML tags
     const rawText = match[1].replace(/<[^>]+>/g, '');
-    assert.doesNotMatch(rawText, /WWorld/, 'skeleton-brand raw text must not concatenate as "WWorld Monitor"');
-    assert.match(rawText, /World Monitor/, 'skeleton-brand raw text must contain "World Monitor"');
+    assert.doesNotMatch(rawText, /WWorld/, 'skeleton-brand raw text must not concatenate as "WPenoptes"');
+    assert.match(rawText, /Penoptes/, 'skeleton-brand raw text must contain "Penoptes"');
   });
 
   it('.skeleton-brand-mark is aria-hidden and has no text content', () => {
@@ -6041,11 +6041,11 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
 
   it('keeps the docs host regex as the single shared-content host list', () => {
     assert.ok(sharedHostValue, 'docs host redirect must exist so shared-content 308s can share its host list');
-    for (const host of [...dashboardVariantHosts, 'api.worldmonitor.app']) {
+    for (const host of [...dashboardVariantHosts, 'api.penoptes.space']) {
       assert.match(host, sharedHostRe, `${host} must stay in the shared-content host regex`);
     }
-    assert.ok(!sharedHostRe.test('www.worldmonitor.app'), 'www must not be redirected off itself');
-    assert.ok(!sharedHostRe.test('worldmonitor.app'), 'apex must not inherit variant 308s');
+    assert.ok(!sharedHostRe.test('app.penoptes.space'), 'www must not be redirected off itself');
+    assert.ok(!sharedHostRe.test('penoptes.space'), 'apex must not inherit variant 308s');
   });
 
   for (const prefix of SHARED_WWW_PREFIXES) {
@@ -6053,7 +6053,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     it(`308s variant/api /${prefix}/* to www (#6833)`, () => {
       const redirect = hostRedirect(`/${prefix}/:match(.*)`, 'tech');
       assert.ok(redirect, `expected a host-conditioned 308 for /${prefix}/:match(.*)`);
-      assert.equal(redirect.destination, `https://www.worldmonitor.app/${canonicalPrefix}/:match`);
+      assert.equal(redirect.destination, `https://app.penoptes.space/${canonicalPrefix}/:match`);
       assert.equal(redirect.permanent, true);
       const hostValue = (redirect.has ?? []).find((h) => h.type === 'host')?.value;
       assert.equal(
@@ -6080,21 +6080,21 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
         ? [`/${prefix}/example/`, `/${prefix}/example`]
         : [`/${prefix}/`, `/${prefix}/example/`, `/${prefix}/example`];
       for (const path of paths) {
-        const redirect = firstRedirectFor({ host: 'tech.worldmonitor.app', path });
-        assert.ok(redirect, `${path} must 308 off tech.worldmonitor.app, not serve a duplicate 200`);
+        const redirect = firstRedirectFor({ host: 'tech.penoptes.space', path });
+        assert.ok(redirect, `${path} must 308 off tech.penoptes.space, not serve a duplicate 200`);
         assert.equal(
           redirect.destination,
-          `https://www.worldmonitor.app/${canonicalPrefix}/:match`,
+          `https://app.penoptes.space/${canonicalPrefix}/:match`,
           `${path} must land on the www canonical`,
         );
       }
 
       if (prefix !== 'reference') {
-        const bareRedirect = firstRedirectFor({ host: 'tech.worldmonitor.app', path: `/${prefix}` });
-        assert.ok(bareRedirect, `/${prefix} must 308 directly off tech.worldmonitor.app`);
+        const bareRedirect = firstRedirectFor({ host: 'tech.penoptes.space', path: `/${prefix}` });
+        assert.ok(bareRedirect, `/${prefix} must 308 directly off tech.penoptes.space`);
         assert.equal(
           bareRedirect.destination,
-          `https://www.worldmonitor.app/${canonicalPrefix}/`,
+          `https://app.penoptes.space/${canonicalPrefix}/`,
           `/${prefix} must reach the www canonical in a single 308 hop`,
         );
         assert.equal(bareRedirect.permanent, true);
@@ -6110,14 +6110,14 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
       let path = `/${prefix}`;
       let landed = null;
       for (let hop = 0; hop < 4; hop += 1) {
-        const redirect = firstRedirectFor({ host: 'tech.worldmonitor.app', path });
+        const redirect = firstRedirectFor({ host: 'tech.penoptes.space', path });
         assert.ok(
           redirect,
-          `/${prefix} must not be served as a 200 duplicate on tech.worldmonitor.app`
+          `/${prefix} must not be served as a 200 duplicate on tech.penoptes.space`
             + ` (chain stalled at ${path} after ${hop} hop(s))`,
         );
         const destination = String(redirect.destination);
-        if (destination.startsWith('https://www.worldmonitor.app')) {
+        if (destination.startsWith('https://app.penoptes.space')) {
           landed = destination;
           break;
         }
@@ -6128,7 +6128,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
         assert.notEqual(destination, path, `/${prefix} redirect loop at ${path}`);
         path = destination;
       }
-      assert.ok(landed, `/${prefix} must reach www.worldmonitor.app within 4 hops`);
+      assert.ok(landed, `/${prefix} must reach app.penoptes.space within 4 hops`);
     });
   }
 
@@ -6140,16 +6140,16 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
       for (const source of [`/${slug}`, `/${slug}/`]) {
         const redirect = hostRedirect(source, 'tech');
         assert.ok(redirect, `expected a host-conditioned 308 for ${source}`);
-        assert.equal(redirect.destination, `https://www.worldmonitor.app/${slug}/`);
+        assert.equal(redirect.destination, `https://app.penoptes.space/${slug}/`);
         assert.equal(redirect.permanent, true);
         assert.equal((redirect.has ?? []).find((h) => h.type === 'host')?.value, sharedHostValue);
-        for (const host of ['tech.worldmonitor.app', 'api.worldmonitor.app']) {
+        for (const host of ['tech.penoptes.space', 'api.penoptes.space']) {
           const hit = firstRedirectFor({ host, path: source });
-          assert.equal(hit?.destination, `https://www.worldmonitor.app/${slug}/`, `${host}${source} must 308 to www`);
+          assert.equal(hit?.destination, `https://app.penoptes.space/${slug}/`, `${host}${source} must 308 to www`);
         }
       }
       for (const subpath of untouchedSubpaths) {
-        for (const host of ['tech.worldmonitor.app', 'api.worldmonitor.app']) {
+        for (const host of ['tech.penoptes.space', 'api.penoptes.space']) {
           assert.equal(
             firstRedirectFor({ host, path: subpath }),
             null,
@@ -6163,7 +6163,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
   it('308s variant/api /pro exactly, never /pro/assets (#6833)', () => {
     const redirect = hostRedirect('/pro', 'tech');
     assert.ok(redirect, 'expected a host-conditioned 308 for /pro');
-    assert.equal(redirect.destination, 'https://www.worldmonitor.app/pro');
+    assert.equal(redirect.destination, 'https://app.penoptes.space/pro');
     assert.equal(redirect.permanent, true);
     assert.equal((redirect.has ?? []).find((h) => h.type === 'host')?.value, sharedHostValue);
     assert.equal(
@@ -6176,7 +6176,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
   it('308s prefix-less /zh/* into /docs/zh on www on every host (#6833)', () => {
     const redirect = vercelConfig.redirects.find((r) => r.source === '/zh/:match*');
     assert.ok(redirect, 'expected a redirect for /zh/:match*');
-    assert.equal(redirect.destination, 'https://www.worldmonitor.app/docs/zh/:match*');
+    assert.equal(redirect.destination, 'https://app.penoptes.space/docs/zh/:match*');
     assert.equal(redirect.permanent, true);
     assert.equal(redirect.has, undefined, '/zh/* is a Mintlify leak — must apply on www too');
   });
@@ -6192,46 +6192,46 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     for (const host of dashboardVariantHosts) {
       assert.match(host, hostRe, `${host}/ must 308 to /dashboard`);
     }
-    assert.ok(!hostRe.test('www.worldmonitor.app'), 'www / must stay the welcome page');
-    assert.ok(!hostRe.test('worldmonitor.app'), 'apex / must stay the welcome page');
-    assert.ok(!hostRe.test('api.worldmonitor.app'), 'api / is not a product variant');
+    assert.ok(!hostRe.test('app.penoptes.space'), 'www / must stay the welcome page');
+    assert.ok(!hostRe.test('penoptes.space'), 'apex / must stay the welcome page');
+    assert.ok(!hostRe.test('api.penoptes.space'), 'api / is not a product variant');
   });
 
   it('308s api / to www / (#6833)', () => {
-    const redirect = firstRedirectFor({ host: 'api.worldmonitor.app', path: '/' });
-    assert.ok(redirect, 'expected a host-conditioned 308 for api.worldmonitor.app/');
-    assert.equal(redirect.destination, 'https://www.worldmonitor.app/');
+    const redirect = firstRedirectFor({ host: 'api.penoptes.space', path: '/' });
+    assert.ok(redirect, 'expected a host-conditioned 308 for api.penoptes.space/');
+    assert.equal(redirect.destination, 'https://app.penoptes.space/');
     assert.equal(redirect.permanent, true);
     const hostValue = (redirect.has ?? []).find((h) => h.type === 'host')?.value ?? '';
-    assert.ok(new RegExp(hostValue).test('api.worldmonitor.app'));
-    assert.ok(!new RegExp(hostValue).test('www.worldmonitor.app'));
+    assert.ok(new RegExp(hostValue).test('api.penoptes.space'));
+    assert.ok(!new RegExp(hostValue).test('app.penoptes.space'));
   });
 
   it('evaluates first-match redirects by host and path (#6833)', () => {
-    const tech = 'tech.worldmonitor.app';
+    const tech = 'tech.penoptes.space';
     assert.equal(firstRedirectFor({ host: tech, path: '/' })?.destination, '/dashboard');
     assert.equal(firstRedirectFor({ host: tech, path: '/', query: { mode: 'agent' } }), null);
-    assert.equal(firstRedirectFor({ host: 'www.worldmonitor.app', path: '/' }), null);
-    assert.equal(firstRedirectFor({ host: 'worldmonitor.app', path: '/' }), null);
-    assert.equal(firstRedirectFor({ host: 'api.worldmonitor.app', path: '/' })?.destination, 'https://www.worldmonitor.app/');
+    assert.equal(firstRedirectFor({ host: 'app.penoptes.space', path: '/' }), null);
+    assert.equal(firstRedirectFor({ host: 'penoptes.space', path: '/' }), null);
+    assert.equal(firstRedirectFor({ host: 'api.penoptes.space', path: '/' })?.destination, 'https://app.penoptes.space/');
     assert.equal(
       firstRedirectFor({ host: tech, path: '/blog/rss.xml' })?.destination,
-      'https://www.worldmonitor.app/blog/:match'
+      'https://app.penoptes.space/blog/:match'
     );
-    assert.equal(firstRedirectFor({ host: tech, path: '/pro' })?.destination, 'https://www.worldmonitor.app/pro');
-    assert.equal(firstRedirectFor({ host: tech, path: '/pro/' })?.destination, 'https://www.worldmonitor.app/pro');
+    assert.equal(firstRedirectFor({ host: tech, path: '/pro' })?.destination, 'https://app.penoptes.space/pro');
+    assert.equal(firstRedirectFor({ host: tech, path: '/pro/' })?.destination, 'https://app.penoptes.space/pro');
     assert.equal(firstRedirectFor({ host: tech, path: '/pro/assets/index-abc.js' }), null);
     assert.equal(firstRedirectFor({ host: tech, path: '/dashboard' }), null);
     assert.equal(
       firstRedirectFor({ host: tech, path: '/zh/mcp-error-catalog' })?.destination,
-      'https://www.worldmonitor.app/docs/zh/:match*'
+      'https://app.penoptes.space/docs/zh/:match*'
     );
     assert.equal(firstRewriteFor({ host: tech, path: '/', query: { mode: 'agent' } })?.destination, '/agent-view.json');
   });
 
   it('does not 308 variant /dashboard to www (#6833)', () => {
     const dashboardToWww = vercelConfig.redirects.filter((r) =>
-      r.source === '/dashboard' && String(r.destination).includes('www.worldmonitor.app')
+      r.source === '/dashboard' && String(r.destination).includes('app.penoptes.space')
     );
     assert.deepEqual(dashboardToWww, [], 'variant /dashboard is the indexable product URL');
   });
@@ -6247,7 +6247,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
   it('advertises the www RSS feed as the user-selected canonical (#6834)', () => {
     assert.equal(
       getHeaderValueForSource('/blog/rss.xml', 'Link'),
-      '<https://www.worldmonitor.app/blog/rss.xml>; rel="canonical"'
+      '<https://app.penoptes.space/blog/rss.xml>; rel="canonical"'
     );
     assert.equal(getHeaderValueForSource('/blog/rss.xml', 'X-Robots-Tag'), 'noindex, follow');
   });
@@ -6256,7 +6256,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     const layout = readFileSync(resolve(__dirname, '../blog-site/src/layouts/Base.astro'), 'utf-8');
     assert.match(
       layout,
-      /rel="alternate"[^>]*type="application\/rss\+xml"[^>]*href="https:\/\/www\.worldmonitor\.app\/blog\/rss\.xml"/
+      /rel="alternate"[^>]*type="application\/rss\+xml"[^>]*href="https:\/\/app\.penoptes\.space\/blog\/rss\.xml"/
     );
     assert.doesNotMatch(
       layout,
@@ -6264,7 +6264,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
       'relative /blog/rss.xml on a variant-host 200 teaches Google a new feed URL'
     );
     const rss = readFileSync(resolve(__dirname, '../blog-site/src/pages/rss.xml.ts'), 'utf-8');
-    assert.match(rss, /atom:link href="https:\/\/www\.worldmonitor\.app\/blog\/rss\.xml" rel="self"/);
+    assert.match(rss, /atom:link href="https:\/\/app\.penoptes\.space\/blog\/rss\.xml" rel="self"/);
   });
 
   it('rewrites variant and api /robots.txt to dedicated files (#6835)', () => {
@@ -6274,10 +6274,10 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
       'public/robots.txt would win filesystem precedence and ignore host rewrites (#4825 class)'
     );
     assert.ok(existsSync(resolve(__dirname, '../public/robots.www.txt')));
-    assert.equal(firstRewriteFor({ host: 'tech.worldmonitor.app', path: '/robots.txt' })?.destination, '/robots.variant.txt');
-    assert.equal(firstRewriteFor({ host: 'happy.worldmonitor.app', path: '/robots.txt' })?.destination, '/robots.variant.txt');
-    assert.equal(firstRewriteFor({ host: 'api.worldmonitor.app', path: '/robots.txt' })?.destination, '/robots.api.txt');
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/robots.txt' })?.destination, '/robots.www.txt');
+    assert.equal(firstRewriteFor({ host: 'tech.penoptes.space', path: '/robots.txt' })?.destination, '/robots.variant.txt');
+    assert.equal(firstRewriteFor({ host: 'happy.penoptes.space', path: '/robots.txt' })?.destination, '/robots.variant.txt');
+    assert.equal(firstRewriteFor({ host: 'api.penoptes.space', path: '/robots.txt' })?.destination, '/robots.api.txt');
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/robots.txt' })?.destination, '/robots.www.txt');
     assert.equal(
       vercelConfig.redirects.some((r) => r.source === '/robots.txt'),
       false,
@@ -6305,7 +6305,7 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     assert.match(body, /^Allow: \/dashboard\$$/m);
     assert.doesNotMatch(body, /^Allow: \/dashboard$/m);
     assert.doesNotMatch(body, /^Disallow: \/dashboard\$?$/m);
-    assert.match(body, /^Sitemap: https:\/\/www\.worldmonitor\.app\/sitemap\.xml$/m);
+    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/sitemap\.xml$/m);
   });
 
   it('api robots.txt does not invite a marketing crawl of / (#6835)', () => {
@@ -6322,22 +6322,22 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
 
   it('308s www /reference/ to the changelog so empty :match* is not a 404', () => {
     assert.equal(
-      firstRedirectFor({ host: 'www.worldmonitor.app', path: '/reference/' })?.destination,
+      firstRedirectFor({ host: 'app.penoptes.space', path: '/reference/' })?.destination,
       '/reference/changelog/',
     );
     assert.equal(
-      firstRedirectFor({ host: 'tech.worldmonitor.app', path: '/reference/' })?.destination,
+      firstRedirectFor({ host: 'tech.penoptes.space', path: '/reference/' })?.destination,
       '/reference/changelog/',
     );
     // Bare `/reference` is normalised on the variant host first, then handed to
     // www by the shared-content 308 — two hops, same destination.
     assert.equal(
-      firstRedirectFor({ host: 'tech.worldmonitor.app', path: '/reference' })?.destination,
+      firstRedirectFor({ host: 'tech.penoptes.space', path: '/reference' })?.destination,
       '/reference/changelog/',
     );
     assert.equal(
-      firstRedirectFor({ host: 'tech.worldmonitor.app', path: '/reference/changelog/' })?.destination,
-      'https://www.worldmonitor.app/reference/:match',
+      firstRedirectFor({ host: 'tech.penoptes.space', path: '/reference/changelog/' })?.destination,
+      'https://app.penoptes.space/reference/:match',
     );
   });
 
@@ -6387,10 +6387,10 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
       assert.equal(shadow, undefined, `${path} must 404 instead of serving dashboard.html`);
     }
     // The real client-side History routes keep reaching the SPA document.
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/stocks' })?.destination, DASHBOARD_HTML_DESTINATION);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/stocks/AAPL' })?.destination, DASHBOARD_HTML_DESTINATION);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/story' })?.destination, DASHBOARD_HTML_DESTINATION);
-    assert.equal(firstRewriteFor({ host: 'www.worldmonitor.app', path: '/stocks/foo/bar' }), null);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks' })?.destination, DASHBOARD_HTML_DESTINATION);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks/AAPL' })?.destination, DASHBOARD_HTML_DESTINATION);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/story' })?.destination, DASHBOARD_HTML_DESTINATION);
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks/foo/bar' }), null);
     assert.ok(SPA_HTML_CACHE_SOURCE.includes('|src|'), 'HTML cache catch-all must exclude /src');
     assert.ok(SPA_HTML_CACHE_SOURCE.includes('|tmp|'), 'HTML cache catch-all must exclude /tmp');
     assert.ok(SPA_HTML_CACHE_SOURCE.includes('|server|'), 'HTML cache catch-all must exclude /server');
@@ -6450,7 +6450,7 @@ describe('Google Connected Apps verification route', () => {
   const path = '/.well-known/google-connected-apps';
 
   it('is served directly as JSON on every host Google may fetch', () => {
-    for (const host of ['worldmonitor.app', 'www.worldmonitor.app']) {
+    for (const host of ['penoptes.space', 'app.penoptes.space']) {
       assert.equal(firstRedirectFor({ host, path }), null, `${host}${path} must not redirect`);
       assert.equal(firstRewriteFor({ host, path }), null, `${host}${path} must serve the static file`);
     }
@@ -6465,7 +6465,7 @@ describe('Google Connected Apps verification route', () => {
 });
 
 // Muse (Meta) verifies control of the MCP host by fetching
-// https://worldmonitor.app/.well-known/muse-challenge/<token> over HTTPS. It
+// https://penoptes.space/.well-known/muse-challenge/<token> over HTTPS. It
 // needs HTTP 200 with no redirect or sign-in, and a plain-text body holding
 // only `muse-challenge=<token>`. The connector portal issues the token.
 describe('Muse connector verification route', () => {
@@ -6483,7 +6483,7 @@ describe('Muse connector verification route', () => {
   it('is served directly as plain text on the MCP host', () => {
     for (const token of tokens) {
       const path = `/.well-known/muse-challenge/${token}`;
-      for (const host of ['worldmonitor.app', 'www.worldmonitor.app']) {
+      for (const host of ['penoptes.space', 'app.penoptes.space']) {
         assert.equal(firstRedirectFor({ host, path }), null, `${host}${path} must not redirect`);
         assert.equal(firstRewriteFor({ host, path }), null, `${host}${path} must serve the static file`);
       }

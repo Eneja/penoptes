@@ -1226,9 +1226,9 @@ describe('freeze crawlable live pulse coverage gates', () => {
     const mcpUrl = new URL(mcp[0].href);
     assert.equal(mcp[0].href, MCP_CANONICAL_ENDPOINT);
     assert.equal(isMcpAliasRequest(mcpUrl.host, mcpUrl.pathname), false);
-    assert.equal(isMcpAliasRequest('tech.worldmonitor.app', '/mcp'), true, 'the guard can fail');
+    assert.equal(isMcpAliasRequest('tech.penoptes.space', '/mcp'), true, 'the guard can fail');
     assert.notEqual(mcpUrl.origin, new URL(STAGING_BASE).origin, 'never the REST API base');
-    assert.equal(mcp[0].options.headers.Origin, 'https://worldmonitor.app');
+    assert.equal(mcp[0].options.headers.Origin, 'https://penoptes.space');
     assert.equal(mcp[0].options.method, 'POST');
     assert.equal(mcp[0].options.headers['X-WorldMonitor-Key'], 'test-key');
     assert.deepEqual(JSON.parse(mcp[0].options.body).params, { name: 'get_forecast_scorecard', arguments: {} });
@@ -2413,7 +2413,7 @@ describe('freeze per-country developments capture', () => {
       const thin = await runFreeze({ serviceKey: 'test-key' });
       assert.equal(thin.snapshot.coverage.briefEvidenceCitedCount, 0);
       assert.ok(thin.snapshot.errors.developments.some((entry) => (
-        entry.stage === 'brief-evidence' && entry.message.includes('cited no World Monitor data point')
+        entry.stage === 'brief-evidence' && entry.message.includes('cited no Penoptes data point')
       )), JSON.stringify(thin.snapshot.errors.developments));
     });
 

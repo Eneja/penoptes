@@ -14,7 +14,7 @@ import { WATCHED_SITES } from './shared/orbital-watched-sites.generated.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE_WATER_OUTPUT = 'scripts/shared/orbital-site-water.mjs';
 const STATISTICS_URL = 'https://planetarycomputer.microsoft.com/api/data/v1/item/statistics';
-const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://www.worldmonitor.app)';
+const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://app.penoptes.space)';
 const WATER_CLASS = 80;
 
 /** The WorldCover 2021 tile holding a point: tiles are 3 degrees, named by their south-west corner. */

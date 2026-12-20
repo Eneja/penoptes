@@ -143,7 +143,7 @@ test.describe('PRO widget sandbox', () => {
     await page.evaluate(() => {
       document.body.innerHTML = '<style>body{font:18px system-ui;padding:24px}iframe{width:700px;height:240px;display:block;margin:20px 0}</style><h1>Widget sandbox security check</h1><p>Controlled local fixture. Same-origin widget below.</p>';
     });
-    const frame = await mountSandboxWidget(page, 'visible-widget', `<!doctype html><body style="font:20px system-ui;background:#142130;color:white;padding:20px"><h2>WorldMonitor widget</h2><p id="rendered">Same-origin render passed</p><script>try { parent.document.body.dataset.compromised = 'true'; } catch { document.body.dataset.isolated = 'true'; }</script></body>`, { iframeSandbox: false });
+    const frame = await mountSandboxWidget(page, 'visible-widget', `<!doctype html><body style="font:20px system-ui;background:#142130;color:white;padding:20px"><h2>Penoptes widget</h2><p id="rendered">Same-origin render passed</p><script>try { parent.document.body.dataset.compromised = 'true'; } catch { document.body.dataset.isolated = 'true'; }</script></body>`, { iframeSandbox: false });
     await expect(frame.locator('#rendered')).toBeVisible();
     expect(await frame.evaluate(() => document.body.dataset.isolated)).toBe('true');
     expect(await page.evaluate(() => document.body.dataset.compromised)).toBeUndefined();

@@ -17,8 +17,8 @@ describe('Postman quickstart', () => {
     assert.equal(auth.key, 'X-WorldMonitor-Key');
     assert.equal(auth.value, '{{apiKey}}');
     assert.equal(auth.in, 'header');
-    assert.equal(variables.baseUrl, 'https://api.worldmonitor.app');
-    assert.equal(variables.mcpUrl, 'https://worldmonitor.app/mcp');
+    assert.equal(variables.baseUrl, 'https://api.penoptes.space');
+    assert.equal(variables.mcpUrl, 'https://penoptes.space/mcp');
     assert.ok(anonymous.item.length > 0);
     for (const { request } of anonymous.item) {
       assert.equal(request.method, 'POST');

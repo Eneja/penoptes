@@ -1,5 +1,5 @@
 {
-  "note": "The #12011 probes: questions WM Analyst answered with 'no data' on 2026-12-06 while World Monitor held the data. `datasets` is what each must load. `answered` is scored against tests/fixtures/analyst-datasets-snapshot.json: an answer counts as answered from data when every pattern matches. `supplementary` marks a probe whose dataset adds to an answer the news already carries, so an answer that leaves out a failed load is not scored.",
+  "note": "The #12011 probes: questions Penoptes Analyst answered with 'no data' on 2026-12-06 while Penoptes held the data. `datasets` is what each must load. `answered` is scored against tests/fixtures/analyst-datasets-snapshot.json: an answer counts as answered from data when every pattern matches. `supplementary` marks a probe whose dataset adds to an answer the news already carries, so an answer that leaves out a failed load is not scored.",
   "probes": [
     {
       "id": "earthquakes",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Measures what WM Analyst can reach and say for a fixed set of questions
+// Measures what Penoptes Analyst can reach and say for a fixed set of questions
 // (#12102). It runs the real context assembly (and in answer mode the real
 // prompt and model) against live data, so a change to routing, a dataset
 // block or the data router is judged on numbers instead of on a hunch.

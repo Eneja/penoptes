@@ -70,7 +70,7 @@ export function buildUpgradePreviewBody(planDisplayName: string, preview: ProBus
 /** Settings → Account entry for an active Pro owner. English only, like the dialog it opens. */
 export const UPGRADE_ENTRY_LABEL = 'Upgrade to Pro Business';
 export const UPGRADE_UNAVAILABLE_BODY =
-  'We could not price the upgrade right now. Try again in a few minutes, or email support@worldmonitor.app.';
+  'We could not price the upgrade right now. Try again in a few minutes, or email support@penoptes.space.';
 
 export const UPGRADE_SUCCESS_TITLE = 'Upgraded to Pro Business';
 export const UPGRADE_SUCCESS_BODY =
@@ -81,7 +81,7 @@ export const UPGRADE_CANCEL_SCHEDULED_BODY =
 
 // A lost response can follow an accepted change, so this never promises "no charge".
 export const UPGRADE_FAILED_BODY =
-  'We could not confirm the upgrade. Check your plan in the billing portal before you try again, or email support@worldmonitor.app.';
+  'We could not confirm the upgrade. Check your plan in the billing portal before you try again, or email support@penoptes.space.';
 
 // Dodo declined the charge and the server kept the old plan
 // (PLAN_CHANGE_PAYMENT_FAILED), so this one can say the plan is unchanged.

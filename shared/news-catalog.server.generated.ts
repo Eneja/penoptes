@@ -4497,7 +4497,7 @@ export const SERVER_NEWS_CATALOG: ServerNewsCatalog = {
         },
         {
           "name": "MIIT (China)",
-          "url": "https://api.worldmonitor.app/api/miit-news",
+          "url": "https://api.penoptes.space/api/miit-news",
           "lang": "zh",
           "strategicDefault": true,
           "deadlinePriority": 100

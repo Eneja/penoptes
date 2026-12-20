@@ -43,7 +43,7 @@ afterEach(() => {
 
 function premiumContext() {
   const headers = { 'X-WorldMonitor-Key': 'test-operator-key' };
-  const request = new Request('https://api.worldmonitor.app/api/news/v1/summarize-article', { method: 'POST', headers });
+  const request = new Request('https://api.penoptes.space/api/news/v1/summarize-article', { method: 'POST', headers });
   return { request, pathParams: {}, headers };
 }
 
@@ -127,8 +127,8 @@ describe('MCP analyze_news_headlines language', () => {
       bodies.push(JSON.parse(String(init?.body)));
       return Response.json({ summary: 'ok', status: 'success' });
     }) as typeof fetch;
-    await tool._execute!({ headlines: ['A', 'B'], lang: 'pt-BR' }, 'https://www.worldmonitor.app', caller, undefined);
-    await tool._execute!({ headlines: ['A'], mode: 'translate', lang: 'zh-Hant' }, 'https://www.worldmonitor.app', caller, undefined);
+    await tool._execute!({ headlines: ['A', 'B'], lang: 'pt-BR' }, 'https://app.penoptes.space', caller, undefined);
+    await tool._execute!({ headlines: ['A'], mode: 'translate', lang: 'zh-Hant' }, 'https://app.penoptes.space', caller, undefined);
     assert.equal(bodies[0]!.lang, 'pt');
     assert.equal(bodies[1]!.variant, 'zh-TW');
   });
@@ -136,7 +136,7 @@ describe('MCP analyze_news_headlines language', () => {
   it('refuses an unsupported language before calling the API', async () => {
     globalThis.fetch = (async () => { throw new Error('must not fetch'); }) as typeof fetch;
     await assert.rejects(
-      tool._execute!({ headlines: ['A', 'B'], lang: 'xx-YY' }, 'https://www.worldmonitor.app', caller, undefined),
+      tool._execute!({ headlines: ['A', 'B'], lang: 'xx-YY' }, 'https://app.penoptes.space', caller, undefined),
       { name: 'RpcValidationError' },
     );
   });

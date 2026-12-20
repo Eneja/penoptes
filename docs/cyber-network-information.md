@@ -6,7 +6,7 @@ Threat-feed observations remain separate from network context. RIPEstat's `prefi
 
 ## Provider activation
 
-The integration is **disabled by default**. Before setting `RIPESTAT_NETWORK_INFO_ENABLED=true` on the server, obtain written permission from RIPE NCC for WorldMonitor's intended commercial reuse and redistribution. [RIPEstat service terms](https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/) section 3.3 restricts commercial reuse and redistribution. This setting records an operator decision; it does not grant a license. Unset it to stop provider requests and reads from the lookup cache. This change does not activate or deploy the integration.
+The integration is **disabled by default**. Before setting `RIPESTAT_NETWORK_INFO_ENABLED=true` on the server, obtain written permission from RIPE NCC for Penoptes's intended commercial reuse and redistribution. [RIPEstat service terms](https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/) section 3.3 restricts commercial reuse and redistribution. This setting records an operator decision; it does not grant a license. Unset it to stop provider requests and reads from the lookup cache. This change does not activate or deploy the integration.
 
 Attribution in the popup names RIPEstat / RIPE NCC and RIS / WHOIS, with a link to the queried resource. The requests identify `sourceapp=worldmonitor` and include a User-Agent. Follow the [API usage rules](https://stat.ripe.net/docs/data-api/ripestat-data-api): register regular usage over 1,000 requests/day before increasing the limits.
 

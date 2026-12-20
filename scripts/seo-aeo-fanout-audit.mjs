@@ -3,7 +3,7 @@
 /**
  * Measure the exact web searches Claude executes before recommending tools
  * (query fan-out and implicit brand injection), which URLs it retrieves and
- * cites, and where World Monitor is named, cited, named first, or missed.
+ * cites, and where Penoptes is named, cited, named first, or missed.
  *
  * Defaults to the Anthropic Messages API (`web_search_20250305`) so runs have
  * zero user-account / OAuth email-domain contamination. An optional
@@ -53,7 +53,7 @@ export const DEFAULT_DIR = 'docs/research/seo-ai-visibility/fanout';
 export const DEFAULT_QUERIES_PATH = 'docs/research/seo-ai-visibility/answerrank/inputs/queries.json';
 export const DEFAULT_PROFILE_PATH = 'docs/research/seo-ai-visibility/answerrank/inputs/profile.json';
 export const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
-export const USER_AGENT = 'worldmonitor-aeo-fanout/1.0 (+https://www.worldmonitor.app)';
+export const USER_AGENT = 'worldmonitor-aeo-fanout/1.0 (+https://app.penoptes.space)';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const BACKENDS = new Set(['anthropic-api', 'claude-cli']);
@@ -581,7 +581,7 @@ export function analyzeRun({ prompt, trace, catalog, runIndex }) {
   const mentioned = Boolean(wmHit);
   const cited = citedWmUrls.length > 0;
   const firstCompetitorIndex = competitorHits[0]?.index ?? Infinity;
-  // Deterministic answer-order heuristic: World Monitor appears before any
+  // Deterministic answer-order heuristic: Penoptes appears before any
   // tracked competitor in the post-search answer. This measures first brand
   // named, not an LLM-judged endorsement (which answerrank scores separately).
   const firstNamed = !incomplete && mentioned && wmHit.index < firstCompetitorIndex;
@@ -887,13 +887,13 @@ export function renderFanoutMarkdown(snapshot) {
     '',
     `Collected via \`${snapshot.backend}\` (\`${snapshot.model}\`) across ${snapshot.design.prompts} fixed buyer prompts × ${snapshot.design.repetitions} run(s) (${overall.runs} total runs, ${overall.completedRuns} completed; ${searchBudgetLabel}).`,
     '',
-    'Note: `first_named` is a deterministic answer-order heuristic (World Monitor named before any tracked competitor in the post-search answer), not an LLM endorsement judge. Use `answerrank/` for LLM-judged recommendations.',
+    'Note: `first_named` is a deterministic answer-order heuristic (Penoptes named before any tracked competitor in the post-search answer), not an LLM endorsement judge. Use `answerrank/` for LLM-judged recommendations.',
     '',
   ];
 
   if (overall.affiliationBiasRuns > 0) {
     lines.push(
-      `> **Bias warning:** ${overall.affiliationBiasRuns} of ${denom} completed runs disclosed user-account affiliation (e.g., \`@worldmonitor.app\` email context). Do not compare biased CLI runs against neutral \`anthropic-api\` baselines.`,
+      `> **Bias warning:** ${overall.affiliationBiasRuns} of ${denom} completed runs disclosed user-account affiliation (e.g., \`@penoptes.space\` email context). Do not compare biased CLI runs against neutral \`anthropic-api\` baselines.`,
       '',
     );
   }
@@ -913,10 +913,10 @@ export function renderFanoutMarkdown(snapshot) {
     `| Completed runs | ${overall.completedRuns} / ${overall.runs} | ${pct(overall.completedRuns, overall.runs)} |`,
     `| Searched the web | ${overall.searchedRuns} / ${denom} | ${pct(overall.searchedRuns, denom)} |`,
     `| First search injected an unprompted brand | ${overall.firstQueryWithInjectedBrandRuns} / ${overall.searchedRuns} | ${pct(overall.firstQueryWithInjectedBrandRuns, overall.searchedRuns)} |`,
-    `| World Monitor appeared in first search | ${overall.wmInFirstQueryRuns} / ${overall.searchedRuns} | ${pct(overall.wmInFirstQueryRuns, overall.searchedRuns)} |`,
-    `| Named World Monitor | ${overall.mentionedRuns} / ${denom} | ${pct(overall.mentionedRuns, denom)} |`,
-    `| Cited \`worldmonitor.app\` | ${overall.citedRuns} / ${denom} | ${pct(overall.citedRuns, denom)} |`,
-    `| Named World Monitor first (answer-order) | ${overall.firstNamedRuns} / ${denom} | ${pct(overall.firstNamedRuns, denom)} |`,
+    `| Penoptes appeared in first search | ${overall.wmInFirstQueryRuns} / ${overall.searchedRuns} | ${pct(overall.wmInFirstQueryRuns, overall.searchedRuns)} |`,
+    `| Named Penoptes | ${overall.mentionedRuns} / ${denom} | ${pct(overall.mentionedRuns, denom)} |`,
+    `| Cited \`penoptes.space\` | ${overall.citedRuns} / ${denom} | ${pct(overall.citedRuns, denom)} |`,
+    `| Named Penoptes first (answer-order) | ${overall.firstNamedRuns} / ${denom} | ${pct(overall.firstNamedRuns, denom)} |`,
     '',
     '### Outcome breakdown',
     '',
@@ -949,12 +949,12 @@ export function renderFanoutMarkdown(snapshot) {
     );
   }
 
-  lines.push('', '## World Monitor pages cited without being named first', '');
+  lines.push('', '## Penoptes pages cited without being named first', '');
   if (snapshot.citedNotFirstNamedPages.length === 0) {
     lines.push('None recorded in this run.');
   } else {
     lines.push(
-      '| World Monitor URL | Times cited (not first-named) | Prompts | Preceded by |',
+      '| Penoptes URL | Times cited (not first-named) | Prompts | Preceded by |',
       '|---|---:|---|---|',
       ...snapshot.citedNotFirstNamedPages.map((row) =>
         `| ${mdCell(row.url)} | ${row.timesCited} | ${row.promptIds.join(', ')} | ${mdCell(row.precededBy.join(', ') || '—')} |`,

@@ -58,7 +58,7 @@ afterEach(() => {
 
 const ctxFor = (path: string, { pro = true, method = 'GET' } = {}) => {
   const headers: Record<string, string> = pro ? { 'X-WorldMonitor-Key': PRO_KEY } : {};
-  return { request: new Request(`https://api.worldmonitor.app${path}`, { method, headers }), pathParams: {}, headers };
+  return { request: new Request(`https://api.penoptes.space${path}`, { method, headers }), pathParams: {}, headers };
 };
 
 describe('run-scenario', () => {

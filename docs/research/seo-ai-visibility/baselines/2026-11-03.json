@@ -940,7 +940,7 @@
     {
       "priority": 3,
       "title": "Correct and centralize AI-surfaced product facts",
-      "evidence": "The four answers used conflicting source, feed, layer, adoption, SDK, and feature counts; all were therefore marked mixed accuracy even when they cited World Monitor.",
+      "evidence": "The four answers used conflicting source, feed, layer, adoption, SDK, and feature counts; all were therefore marked mixed accuracy even when they cited Penoptes.",
       "experiment": "Audit the cited homepage, explainer, pricing, machine-readable product files, and repository description against the canonical product-fact source before the next observation window.",
       "successCriteria": "Repeated answers cite first-party pages with current, mutually consistent facts; mixed/inaccurate entity-answer observations decline without rewriting history.",
       "queryIds": [
@@ -954,9 +954,9 @@
     {
       "priority": 4,
       "title": "Earn a first-party Perplexity citation for the category query",
-      "evidence": "Perplexity mentioned World Monitor positively but cited only a third-party directory, while ChatGPT, Google AI, and Copilot linked first-party pages.",
+      "evidence": "Perplexity mentioned Penoptes positively but cited only a third-party directory, while ChatGPT, Google AI, and Copilot linked first-party pages.",
       "experiment": "Improve the first-party category explainer's dated evidence, visible source links, entity clarity, and internal path from homepage to explainer; then rerun q01 unchanged.",
-      "successCriteria": "Perplexity links a worldmonitor.app URL directly for q01 without paid placement, reciprocal-link manipulation, or a claim-only content rewrite.",
+      "successCriteria": "Perplexity links a penoptes.space URL directly for q01 without paid placement, reciprocal-link manipulation, or a claim-only content rewrite.",
       "queryIds": [
         "q01",
         "q03",
@@ -985,7 +985,7 @@
   ],
   "guardrails": [
     "Do not automate unauthorized search-result scraping.",
-    "Do not treat an AI mention without a worldmonitor.app source link as a direct citation.",
+    "Do not treat an AI mention without a penoptes.space source link as a direct citation.",
     "Do not claim causal uplift from a single observation.",
     "Do not store personal prompts, account identifiers, or sensitive query context.",
     "Do not convert unavailable data to zero or estimate it from unrelated public results.",

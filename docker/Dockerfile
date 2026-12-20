@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-# Multi-stage build for the World Monitor web app (frontend only).
+# Multi-stage build for the Penoptes web app (frontend only).
 
 # Stage 1: Build the frontend with TypeScript + Vite.
 # Only static assets reach nginx. Keep Node native to avoid QEMU crashes during npm ci.
@@ -44,7 +44,7 @@ COPY . .
 # Build-time configuration. Pass via --build-arg. Other VITE_* vars can be
 # added here for custom builds; see .env.example for the full list.
 ARG VITE_VARIANT=full
-ARG VITE_WS_API_URL=https://api.worldmonitor.app
+ARG VITE_WS_API_URL=https://api.penoptes.space
 
 ENV VITE_VARIANT=${VITE_VARIANT}
 ENV VITE_WS_API_URL=${VITE_WS_API_URL}
@@ -94,7 +94,7 @@ FROM nginx:alpine@sha256:72ba65eb42c10344912a84ff42408db7d34f2feb642204570ab8fc5
 
 WORKDIR /usr/share/nginx/html
 
-ENV API_UPSTREAM=https://api.worldmonitor.app
+ENV API_UPSTREAM=https://api.penoptes.space
 
 # Copy built assets, nginx template (API_UPSTREAM substituted at startup), and entrypoint.
 COPY --from=builder /app/dist/ ./

@@ -1,4 +1,4 @@
-// WM Analyst prompt behaviour found in the 2026-12-06 Pro dogfood run:
+// Penoptes Analyst prompt behaviour found in the 2026-12-06 Pro dogfood run:
 // requested formats ignored (#12015), reply language not pinned (#12016),
 // source questions refused and background knowledge withheld (#12018), and
 // answers that describe the prompt instead of the world (#12029).
@@ -487,7 +487,7 @@ describe('#12018 — sources are published product facts, and background knowled
       'Where does your data come from?',
       'Where do you get your information?',
       'What are your sources?',
-      'Which news feeds does World Monitor use?',
+      'Which news feeds does Penoptes use?',
       'How fresh is your data?',
       'How often is the data updated?',
       'How up to date is this data?',
@@ -565,7 +565,7 @@ describe('#12018 — sources are published product facts, and background knowled
 
   it('answers from a server-authored list of dataset families and how often each refreshes', () => {
     const help = buildProductHelpContext('sources');
-    assert.match(help, /^WORLD MONITOR DATA SOURCES & FRESHNESS/);
+    assert.match(help, /^PENOPTES DATA SOURCES & FRESHNESS/);
     assert.match(help, /\d+ news and OSINT feed hosts from \d+ attributed providers/);
     // A cadence, not an age limit: the health budget lets the weekly tier run to 14 days.
     assert.match(help, /and how often each refreshes:/);
@@ -574,7 +574,7 @@ describe('#12018 — sources are published product facts, and background knowled
       assert.ok(help.includes(tier.refresh), tier.refresh);
       assert.ok(help.includes(tier.datasets), tier.datasets);
     }
-    assert.match(help, /https:\/\/www\.worldmonitor\.app\/docs\/data-sources/);
+    assert.match(help, /https:\/\/app\.penoptes\.space\/docs\/data-sources/);
     assert.match(help, /Settings -> Sources/);
     assert.deepEqual(findUnsupportedPrices(help, ''), [], 'the list states no price');
   });
@@ -662,7 +662,7 @@ describe('#12029 — answers state facts, they do not describe the prompt', () =
       ...ctx(),
       relevantArticles: '[1] Hezbollah fires rockets at northern Israel',
       articleCitations: [{ n: 1, title: 'Hezbollah fires rockets at northern Israel', url: 'https://www.reuters.com/a', source: 'Reuters' }],
-      datasetBlocks: [{ id: 'earthquakes', label: 'Earthquakes', loaded: true, text: 'World Monitor Data: Earthquakes\n- M5.1 Japan' } as never],
+      datasetBlocks: [{ id: 'earthquakes', label: 'Earthquakes', loaded: true, text: 'Penoptes Data: Earthquakes\n- M5.1 Japan' } as never],
       watchedSiteImagery: 'Watched-Site Imagery:\n- Site A: imaged 2026-12-01',
       intelHistory: '- 2026-11-01: precedent',
     };
@@ -789,7 +789,7 @@ describe('counted list requests and company-beneficiary guidance', () => {
 // it, most of them after answering the question (2026-12-07).
 describe('#12103 — the prompt never hands the model the no-current-reporting sentence', () => {
   const STOCK_GAP = /no (?:current )?reporting\b|reporting available right now/i;
-  const stockCtx: AnalystContext = { ...ctx(), stockTechnicals: '## World Monitor Data: Stock Technicals\n- AAPL close $190.00 (2026-12-04)' } as AnalystContext;
+  const stockCtx: AnalystContext = { ...ctx(), stockTechnicals: '## Penoptes Data: Stock Technicals\n- AAPL close $190.00 (2026-12-04)' } as AnalystContext;
   const empty: AnalystContext = { ...ctx(), worldBrief: '', riskScores: '', forecasts: '', marketData: '', liveHeadlines: '', activeSources: [] };
   const history = [{ role: 'user' as const, content: 'Give me 5 cybersecurity companies benefiting from recent attacks.' }, { role: 'assistant' as const, content: '1. CrowdStrike\n2. Palo Alto Networks' }];
 

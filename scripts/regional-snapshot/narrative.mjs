@@ -67,8 +67,8 @@ const DEFAULT_PROVIDERS = [
     headers: (key) => ({
       Authorization: `Bearer ${key}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://worldmonitor.app',
-      'X-Title': 'World Monitor',
+      'HTTP-Referer': 'https://penoptes.space',
+      'X-Title': 'Penoptes',
       'User-Agent': CHROME_UA,
     }),
     extraBody: { reasoning: { enabled: false }, provider: OPENROUTER_PROVIDER_ROUTING },
@@ -82,8 +82,8 @@ const DEFAULT_PROVIDERS = [
     headers: (key) => ({
       Authorization: `Bearer ${key}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://worldmonitor.app',
-      'X-Title': 'World Monitor',
+      'HTTP-Referer': 'https://penoptes.space',
+      'X-Title': 'Penoptes',
       'User-Agent': CHROME_UA,
     }),
     extraBody: { reasoning: { enabled: false }, provider: OPENROUTER_PROVIDER_ROUTING },

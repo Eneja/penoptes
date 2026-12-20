@@ -6,7 +6,7 @@ security:
     - WorldMonitorKey: []
     - ApiKeyHeader: []
 servers:
-    - url: https://api.worldmonitor.app
+    - url: https://api.penoptes.space
 paths:
     /api/company-monitoring/v1/create-monitored-company:
         post:
@@ -42,7 +42,7 @@ paths:
                                     - "example-id"
                                 "locations":
                                     - "example"
-                                "name": "WorldMonitor Analyst"
+                                "name": "Penoptes Analyst"
                         schema:
                             $ref: '#/components/schemas/CreateMonitoredCompanyRequest'
                 required: true
@@ -238,7 +238,7 @@ paths:
                                       "value": "example"
                                 "customerReference": "example"
                                 "domicileCountry": "DOMICILE_COUNTRY_US"
-                                "name": "WorldMonitor Analyst"
+                                "name": "Penoptes Analyst"
                                 "removeClaimIds":
                                     - "cm_claim_01ARZ3NDEKTSV4RRFFQ69G5FAV"
                         schema:
@@ -623,7 +623,7 @@ paths:
                                         - "example-id"
                                     "locations":
                                         - "example"
-                                    "name": "WorldMonitor Analyst"
+                                    "name": "Penoptes Analyst"
                                   "ordinal": 0
                         schema:
                             $ref: '#/components/schemas/ImportMonitoredCompanyBatchRequest'
@@ -781,7 +781,7 @@ paths:
                 - name: jmespath
                   in: query
                   description: |-
-                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://www.worldmonitor.app/docs/mcp-jmespath.
+                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://app.penoptes.space/docs/mcp-jmespath.
                   required: false
                   example: "keys(@)"
                   schema:
@@ -962,7 +962,7 @@ paths:
                 - name: jmespath
                   in: query
                   description: |-
-                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://www.worldmonitor.app/docs/mcp-jmespath.
+                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://app.penoptes.space/docs/mcp-jmespath.
                   required: false
                   example: "keys(@)"
                   schema:
@@ -1101,7 +1101,7 @@ paths:
                 - name: jmespath
                   in: query
                   description: |-
-                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://www.worldmonitor.app/docs/mcp-jmespath.
+                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://app.penoptes.space/docs/mcp-jmespath.
                   required: false
                   example: "keys(@)"
                   schema:
@@ -1229,7 +1229,7 @@ paths:
                 - name: jmespath
                   in: query
                   description: |-
-                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://www.worldmonitor.app/docs/mcp-jmespath.
+                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://app.penoptes.space/docs/mcp-jmespath.
                   required: false
                   example: "keys(@)"
                   schema:
@@ -1369,7 +1369,7 @@ paths:
                 - name: jmespath
                   in: query
                   description: |-
-                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://www.worldmonitor.app/docs/mcp-jmespath.
+                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://app.penoptes.space/docs/mcp-jmespath.
                   required: false
                   example: "keys(@)"
                   schema:
@@ -1488,7 +1488,7 @@ paths:
                 - name: jmespath
                   in: query
                   description: |-
-                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://www.worldmonitor.app/docs/mcp-jmespath.
+                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://app.penoptes.space/docs/mcp-jmespath.
                   required: false
                   example: "keys(@)"
                   schema:
@@ -1600,12 +1600,12 @@ components:
             type: apiKey
             in: header
             name: X-WorldMonitor-Key
-            description: User-issued WorldMonitor API key.
+            description: User-issued Penoptes API key.
         ApiKeyHeader:
             type: apiKey
             in: header
             name: X-Api-Key
-            description: Alias header for the WorldMonitor API key (X-WorldMonitor-Key).
+            description: Alias header for the Penoptes API key (X-WorldMonitor-Key).
     schemas:
         JmespathProjectionError:
             description: Returned when a REST jmespath projection is invalid or exceeds the expression/output byte limits.
@@ -1814,7 +1814,7 @@ components:
                 companyId:
                     type: string
                     pattern: ^cm_company_[0-9A-HJKMNP-TV-Z]{26}$
-                    description: Stable WorldMonitor logical ID; never a storage-layer document ID.
+                    description: Stable Penoptes logical ID; never a storage-layer document ID.
                 name:
                     type: string
                 domicileCountry:
@@ -1870,7 +1870,7 @@ components:
                 claimId:
                     type: string
                     pattern: ^cm_claim_[0-9A-HJKMNP-TV-Z]{26}$
-                    description: Stable WorldMonitor logical ID; never a storage-layer document ID.
+                    description: Stable Penoptes logical ID; never a storage-layer document ID.
                 type:
                     type: string
                     enum:
@@ -2179,7 +2179,7 @@ components:
                 impactId:
                     type: string
                     pattern: ^cm_impact_[0-9A-HJKMNP-TV-Z]{26}$
-                    description: Stable WorldMonitor logical IDs; never storage-layer document IDs.
+                    description: Stable Penoptes logical IDs; never storage-layer document IDs.
                 eventId:
                     type: string
                     pattern: ^cm_event_[0-9A-HJKMNP-TV-Z]{26}$
@@ -2344,7 +2344,7 @@ components:
                 eventId:
                     type: string
                     pattern: ^cm_event_[0-9A-HJKMNP-TV-Z]{26}$
-                    description: Stable WorldMonitor logical ID; never a storage-layer document ID.
+                    description: Stable Penoptes logical ID; never a storage-layer document ID.
                 revision:
                     type: integer
                     minimum: 1
@@ -2374,7 +2374,7 @@ components:
                 evidenceId:
                     type: string
                     pattern: ^cm_evidence_[0-9A-HJKMNP-TV-Z]{26}$
-                    description: Stable WorldMonitor logical ID; never a storage-layer document ID.
+                    description: Stable Penoptes logical ID; never a storage-layer document ID.
                 provider:
                     type: string
                     enum:

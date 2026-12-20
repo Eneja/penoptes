@@ -46,9 +46,9 @@ for (const [locale, names] of Object.entries(locales)) {
         sent = JSON.parse(String(init?.body));
         return Response.json({ summary: 'fixture', status: 'success' });
       };
-      await tool._execute!({ headlines: ['Talks resume'], lang: locale }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture' }, undefined);
+      await tool._execute!({ headlines: ['Talks resume'], lang: locale }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture' }, undefined);
       assert.equal(sent.lang, locale);
-      await tool._execute!({ headlines: ['Talks resume'], mode: 'translate', lang: locale }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture' }, undefined);
+      await tool._execute!({ headlines: ['Talks resume'], mode: 'translate', lang: locale }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture' }, undefined);
       assert.equal(sent.variant, locale);
     });
   });

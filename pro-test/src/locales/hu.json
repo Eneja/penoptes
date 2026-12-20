@@ -25,7 +25,7 @@
     "noiseTitle": "Tudja meg elsőként",
     "noiseDesc": "AIS-anomália → Brent-ugrás → Slack-értesítés egy percen belül. Jel, nem címlapzaj.",
     "fasterTitle": "Kérdezzen bármit",
-    "fasterDesc": "Beszélgess ugyanazokkal az élő szolgáltatásokkal, amelyeket az irányítópultod lát. WM Analyst, mindig elérhető.",
+    "fasterDesc": "Beszélgess ugyanazokkal az élő szolgáltatásokkal, amelyeket az irányítópultod lát. Penoptes Analyst, mindig elérhető.",
     "controlTitle": "Építsen bármit",
     "controlDesc": "Custom widget builder (HTML/CSS/JS + AI) és MCP a saját AI-munkafolyamataihoz.",
     "deeperTitle": "Ébredjen tájékozottan",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Kérdezze",
-    "askItDesc": "WM Analyst chat. Élő szolgáltatások lekérdezhetők egyszerű angolsággal.",
+    "askItDesc": "Penoptes Analyst chat. Élő szolgáltatások lekérdezhetők egyszerű angolsággal.",
     "subscribeIt": "Iratkozzon fel rá",
     "subscribeItDesc": "AI digest az Ön ütemezése szerint — naponta, naponta kétszer vagy hetente. Slack, Teams, Discord, Telegram, e-mail, webhook.",
     "buildOnIt": "Építsen rá",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · E-mail · Webhook · AES-256 titkosítás · Csendes órák"
   },
   "livePreview": {
-    "windowTitle": "worldmonitor.app — Élő irányítópult",
+    "windowTitle": "penoptes.space — Élő irányítópult",
     "openFullScreen": "Megnyitás teljes képernyőn",
     "tryLiveDashboard": "Próbálja ki az élő irányítópultot",
-    "iframeTitle": "World Monitor — Élő hírszerzési irányítópult",
+    "iframeTitle": "Penoptes — Élő hírszerzési irányítópult",
     "description": "3D WebGL földgömb · interaktív térképrétegek · valós idejű piaci, makroökonómiai, geopolitikai, energetikai és infrastrukturális adatok"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Elért országok"
   },
   "audience": {
-    "title": "Kinek készült a World Monitor?",
+    "title": "Kinek készült a Penoptes?",
     "investorsTitle": "Befektetők és portfóliókezelők",
     "investorsDesc": "Kövesse a globális részvényeket, elemzői célárakat, értékelési mutatókat és makróindikátorokat a geopolitikai kockázati jelekkel együtt.",
     "tradersTitle": "Energia- és árupiaci kereskedők",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "API SZINT",
-    "title": "Hogyan használják az API-k és ágensek a World Monitor-t?",
-    "subtitle": "Fejlesztőknek, elemzőknek és csapatoknak, akik World Monitor adatokra építenek. Különálló a Pro csomagtól — használhatja mindkettőt vagy bármelyiket.",
+    "title": "Hogyan használják az API-k és ágensek a Penoptes-t?",
+    "subtitle": "Fejlesztőknek, elemzőknek és csapatoknak, akik Penoptes adatokra építenek. Különálló a Pro csomagtól — használhatja mindkettőt vagy bármelyiket.",
     "restApi": "REST API szolgáltatási tartományokon — hivatalos SDK-k JavaScripthez, Pythonhoz, Rubyhoz, Go-hoz",
     "authenticated": "Kulcsonként hitelesített, csomagonként rate-limitált",
     "structured": "Strukturált JSON cache fejlécekkel és OpenAPI 3.1 dokumentációval",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "ENTERPRISE SZINT",
-    "title": "Mit tartalmaz a World Monitor Enterprise?",
+    "title": "Mit tartalmaz a Penoptes Enterprise?",
     "subtitle": "Kormányoknak, intézményeknek, kereskedési deskeknek és szervezeteknek, amelyeknek a teljes platform kell maximális biztonsággal, AI-ügynökökkel, TV-appokkal és mély adatokkal.",
     "security": "Kormányzati szintű biztonság, szerződés alapján",
     "securityDesc": "Szerződés alapján: hálózattól elszigetelt telepítés, helyszíni Docker, dedikált felhőbérlő, SSO/MFA, teljes auditnapló és út a SOC 2 Type II felé.",
     "aiAgents": "AI-ügynökök és MCP",
-    "aiAgentsDesc": "Autonóm hírszerzési ügynökök befektetői personákkal. Csatlakoztassa a World Monitort eszközként Claude-hoz, GPT-hez vagy saját LLM-ekhez MCP-n keresztül.",
+    "aiAgentsDesc": "Autonóm hírszerzési ügynökök befektetői personákkal. Csatlakoztassa a Penoptest eszközként Claude-hoz, GPT-hez vagy saját LLM-ekhez MCP-n keresztül.",
     "dataLayers": "Bővített adatrétegek",
     "dataLayersDesc": "Több tízezer infrastruktúra-elem világszerte feltérképezve. Műholdképek változásészleléssel és SAR-ral, szerződés alapján.",
     "connectors": "Adatösszekötők",
@@ -157,10 +157,10 @@
     "submitContact": "Üzenet küldése",
     "contactSending": "Küldés...",
     "contactSent": "Az üzenet elküldve. Jelentkezünk.",
-    "contactFailed": "A küldés sikertelen. Írjon az enterprise@worldmonitor.app címre"
+    "contactFailed": "A küldés sikertelen. Írjon az enterprise@penoptes.space címre"
   },
   "pricingTable": {
-    "title": "Hogyan hasonlítanak össze a World Monitor-csomagok?",
+    "title": "Hogyan hasonlítanak össze a Penoptes-csomagok?",
     "feature": "Funkció",
     "rowPrice": "Ár",
     "rowLicense": "Licenc",
@@ -192,8 +192,8 @@
     "noteBelow": "Az alapplatform ingyenes marad. A fizetős csomagok részvénykutatást, makróanalitikát, AI-briefeket és szervezeti használatot nyitnak meg."
   },
   "faq": {
-    "title": "Gyakran ismételt kérdések a World Monitor Pro-ról",
-    "q1": "A World Monitor továbbra is ingyenes?",
+    "title": "Gyakran ismételt kérdések a Penoptes Pro-ról",
+    "q1": "A Penoptes továbbra is ingyenes?",
     "a1": "Igen. Az alapplatform ingyenes marad. A Pro kiegészíti az értékpapír-kutatást, makroökonómiai elemzéseket és AI-összefoglalókat. A Pro Business hozzáadja a kereskedelmi licencet és adatexportálást. Az Enterprise csapatos telepítéseket és TV-alkalmazásokat biztosít.",
     "q2": "Miért érdemes a Pro csomagért fizetni?",
     "a2": "A Pro befektetőknek, elemzőknek és szakembereknek készült, akik részvényfigyelést, geopolitikai elemzést, gazdasági analitikát és AI-alapú napi briefeket szeretnének — mindezt egyetlen fiókban.",
@@ -202,17 +202,17 @@
     "q4": "Kezdhetek Pro csomaggal, és később frissíthetek?",
     "a4": "Igen. A Pro személyes használatra való. A Pro Business (49,99 USD/hó) hozzáadja a kereskedelmi licencet, adatexportálást, 25 irányítópultot és 250 MCP hívást/nap. Az API-csomagok programozási hozzáférésre, az Enterprise pedig egyéni telepítésekre vonatkoznak. A Pro-ról Pro Businessre váltáshoz válassza bejelentkezve a Pro Businesst: az előfizetése átvált, megerősítés előtt látja a mai összeget, és a számlázási időszak aznap újraindul.",
     "q5": "Ez csak konfliktusmonitoringra való?",
-    "a5": "Nem. A World Monitor elsősorban globális hírszerzési platform, amely részvénypiacokat, makrogazdaságot, geopolitikai elemzést, energiát, infrastruktúrát és még sok mást fed le. A konfliktuskövetés csak egy a sok képesség közül — nem ez a fókusz.",
+    "a5": "Nem. A Penoptes elsősorban globális hírszerzési platform, amely részvénypiacokat, makrogazdaságot, geopolitikai elemzést, energiát, infrastruktúrát és még sok mást fed le. A konfliktuskövetés csak egy a sok képesség közül — nem ez a fókusz.",
     "q6": "Miért marad ingyenes az alapplatform?",
     "a6": "Mert a nyilvános hozzáférés számít. A fizetős csomagok mélyebb munkafolyamatokat finanszíroznak komoly felhasználóknak és szervezeteknek.",
     "q7": "Továbbra is használhatom a saját API-kulcsaimat?",
-    "a7": "Igen. Egy önálló üzemeltetett másolat vagy az asztali alkalmazás saját kulcsodon fut terv nélkül tőlünk, beleértve saját AI-d: OpenRouter, helyi Ollama, önállóan üzemeltetett példányon pedig bármilyen OpenAI-kompatibilis végpont, például a saját OpenAI API-d. A worldmonitor.app-on a Pro azt jelenti, hogy nem kell külön szolgáltatásokra regisztrálnod.",
+    "a7": "Igen. Egy önálló üzemeltetett másolat vagy az asztali alkalmazás saját kulcsodon fut terv nélkül tőlünk, beleértve saját AI-d: OpenRouter, helyi Ollama, önállóan üzemeltetett példányon pedig bármilyen OpenAI-kompatibilis végpont, például a saját OpenAI API-d. A penoptes.space-on a Pro azt jelenti, hogy nem kell külön szolgáltatásokra regisztrálnod.",
     "q8": "Mi az MCP?",
-    "a8": "Az MCP lehetővé teszi a mesterséges intelligencia ügynököknek — Claude, GPT, egyéni LLM-ek — hogy a World Monitor-t eszközként használják, regisztrált szolgáltatások lekérdezésével. A Pro-ban szerepel. Az Enterprise magánMCP-szervereket és egyéni telepítéseket ad hozzá.",
+    "a8": "Az MCP lehetővé teszi a mesterséges intelligencia ügynököknek — Claude, GPT, egyéni LLM-ek — hogy a Penoptes-t eszközként használják, regisztrált szolgáltatások lekérdezésével. A Pro-ban szerepel. Az Enterprise magánMCP-szervereket és egyéni telepítéseket ad hozzá.",
     "q9": "Építhetek saját paneleket?",
     "a9": "Igen. A Pro tartalmazza a Custom Widget Buildert — építsen paneleket HTML-ből, CSS-ből és JavaScriptből, AI-asszisztált módosítással.",
-    "q10": "Csatlakoztathatom Claude-ot vagy GPT-t a World Monitorhoz?",
-    "a10": "Igen. Az MCP benne van a Pro csomagban — kösse a World Monitort Claude-hoz, GPT-hez vagy bármely MCP-kompatibilis LLM-hez élő eszközként.",
+    "q10": "Csatlakoztathatom Claude-ot vagy GPT-t a Penopteshoz?",
+    "a10": "Igen. Az MCP benne van a Pro csomagban — kösse a Penoptest Claude-hoz, GPT-hez vagy bármely MCP-kompatibilis LLM-hez élő eszközként.",
     "q11": "Mennyire személyre szabott a digest?",
     "a11": "Válaszd meg az ütemezésedet — napi, napanta kétszer vagy hetente. Minden nyomon követett történetet újrapontozunk a riasztási szabályaid és figyelőlistád szerint, forrásokon közösen eltávolítjuk, és legfeljebb 30 rangsorolt elemet küldünk AI Assessment és Signals to watch írásommal a kontextusodba. Valós idejű riasztások is elérhetők kritikus eseményekhez.",
     "q12": "Milyen gyakori a frissítés?",
@@ -220,11 +220,11 @@
     "q13": "Hová kerülnek az adataim?",
     "a13": "Az értesítési csatornák nyugalmi állapotban AES-256-tal titkosítottak. A digestek soha nem hagyják el a pipeline-unkat az érzékeny adatok kitakarása nélkül.",
     "q14": "Már fizetek a ChatGPT-ért vagy a Claude-ért. Mit ad hozzá a Pro?",
-    "a14": "Azt az adatot, amely az AI-modellnek nincs meg. A Pro élő feedeket, hajó- és repülőgép-követést, piaci és konfliktusadatokat nyújt, korrelálva és pontszámozva, valamint riasztásokat és kereshető előzményeket. Csatlakoztasd saját ChatGPT-d vagy Claude-d az MCP-n keresztül, és működik ezeken az adatokon. Inkább mindezt saját kulcsokkal futtatnád? Futtasd ingyen a World Monitor-t önálló üzemeltetéssel."
+    "a14": "Azt az adatot, amely az AI-modellnek nincs meg. A Pro élő feedeket, hajó- és repülőgép-követést, piaci és konfliktusadatokat nyújt, korrelálva és pontszámozva, valamint riasztásokat és kereshető előzményeket. Csatlakoztasd saját ChatGPT-d vagy Claude-d az MCP-n keresztül, és működik ezeken az adatokon. Inkább mindezt saját kulcsokkal futtatnád? Futtasd ingyen a Penoptes-t önálló üzemeltetéssel."
   },
   "finalCta": {
     "title": "Hogyan kezdhetek a Pro-val vagy beszélhetek az értékesítéssel?",
-    "subtitle": "Használja tovább ingyen a World Monitort, vagy frissítsen részvénykutatásért, makróanalitikáért és AI-briefekért. Ha szervezetének csapathozzáférésre, TV-appokra vagy API-támogatásra van szüksége, beszéljen velünk.",
+    "subtitle": "Használja tovább ingyen a Penoptest, vagy frissítsen részvénykutatásért, makróanalitikáért és AI-briefekért. Ha szervezetének csapathozzáférésre, TV-appokra vagy API-támogatásra van szüksége, beszéljen velünk.",
     "talkToSales": "Beszéljen az értékesítéssel"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "Hamarosan",
   "meta": {
-    "title": "World Monitor Pro | AI-hírszerzés és MCP",
-    "description": "A World Monitor Pro AI-elemzőt, ütemezett hírösszefoglalókat, egyéni widgeteket, piackutatást és MCP-hozzáférést ad az élő geopolitikai és pénzügyi adatokhoz.",
-    "ogTitle": "World Monitor Pro | Geopolitikai AI",
-    "ogDescription": "Kérdezd meg, iratkozz fel, fejlessz tovább. WM Analyst chat, mesterséges intelligencia alapú összefoglaló az ütemezésed szerint (napi, naponta kétszer vagy hetente), egyéni widget builder és MCP Claude/GPT-hez — összes élő szolgáltatás egyetlen fiókban."
+    "title": "Penoptes Pro | AI-hírszerzés és MCP",
+    "description": "A Penoptes Pro AI-elemzőt, ütemezett hírösszefoglalókat, egyéni widgeteket, piackutatást és MCP-hozzáférést ad az élő geopolitikai és pénzügyi adatokhoz.",
+    "ogTitle": "Penoptes Pro | Geopolitikai AI",
+    "ogDescription": "Kérdezd meg, iratkozz fel, fejlessz tovább. Penoptes Analyst chat, mesterséges intelligencia alapú összefoglaló az ütemezésed szerint (napi, naponta kétszer vagy hetente), egyéni widget builder és MCP Claude/GPT-hez — összes élő szolgáltatás egyetlen fiókban."
   },
   "pricing": {
     "suffixForever": "örökre",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/év",
     "amountCustom": "Egyedi",
     "opening": "Megnyitás…",
-    "headerTitle": "Mennyibe kerül a World Monitor?",
+    "headerTitle": "Mennyibe kerül a Penoptes?",
     "headerSubtitle": "A valós idejű monitoringtól a teljes hírszerzési infrastruktúráig. Válassza ki a küldetéséhez illő szintet.",
     "billingMonthly": "Havi",
     "billingAnnual": "Éves",
@@ -270,12 +270,12 @@
         "description": "Teljes hírszerzési irányítópult",
         "features": [
           "Minden a Free-ben — panelek, források és követett országok korlátlanul",
-          "WM Analyst csevegés + AI részvényelemzés és backtesting",
+          "Penoptes Analyst csevegés + AI részvényelemzés és backtesting",
           "Költségsokkot modellezés és ellátási lánc stressztesztek",
           "Intel memória — historikus keresés, idősorok és hasonló események",
           "Fizikai fémek divergenciája, ásványi anyag koncentrációja és szuverén adósság adat",
           "Ütemezett AI kivonat + riasztási szabálymotor",
-          "Élő World Monitor adatok ChatGPT-ben, Claude Desktop-ban és más AI kliensekben (MCP, 50 hívás/nap)",
+          "Élő Penoptes adatok ChatGPT-ben, Claude Desktop-ban és más AI kliensekben (MCP, 50 hívás/nap)",
           "Egyéni widgetek és 10 dashboard (vs 3)",
           "Asztali kulcs az asztali alkalmazáshoz (2 kulcs)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Kapcsolat az értékesítéssel"
       },
       "apiBusiness": {
-        "description": "Saját termék indítása World Monitor adatokkal",
+        "description": "Saját termék indítása Penoptes adatokkal",
         "features": [
           "Minden az API Starter csomagból",
           "R1–R3 újraterjesztési jogok ügyfélre nézve nyitott termékekhez",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Futtasd magad, ingyen",
-      "body": "A World Monitor nyílt forráskódú (AGPL-3.0). Önálló üzemeltetéssel ingyen futtathatod a dashboardot és csatlakoztathatsz saját AI-t: az OpenAI API-d, az OpenRouter, egy helyi Ollama vagy bármilyen OpenAI-kompatibilis végpont. Nincs szükség fiókra vagy tervre. A Pro funkciók a felhőből továbbra is Pro asztali kulcsot igényelnek.",
+      "body": "A Penoptes nyílt forráskódú (AGPL-3.0). Önálló üzemeltetéssel ingyen futtathatod a dashboardot és csatlakoztathatsz saját AI-t: az OpenAI API-d, az OpenRouter, egy helyi Ollama vagy bármilyen OpenAI-kompatibilis végpont. Nincs szükség fiókra vagy tervre. A Pro funkciók a felhőből továbbra is Pro asztali kulcsot igényelnek.",
       "link": "Önálló üzemeltetési útmutató"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "World Monitor: Ingyenes geopolitikai hírszerző irányítópult",
-      "description": "World Monitor: valós idejű geopolitikai hírszerzési irányítópult. Ingyenes élő térkép: konfliktusok, hajózás, járatok, piacok és kiber, API-val és MCP-vel.",
-      "ogTitle": "World Monitor: Ingyenes geopolitikai hírszerző irányítópult",
-      "ogDescription": "World Monitor: valós idejű geopolitikai hírszerzési irányítópult. Ingyenes élő térkép: konfliktusok, hajózás, járatok, piacok és kiber, API-val és MCP-vel."
+      "title": "Penoptes: Ingyenes geopolitikai hírszerző irányítópult",
+      "description": "Penoptes: valós idejű geopolitikai hírszerzési irányítópult. Ingyenes élő térkép: konfliktusok, hajózás, járatok, piacok és kiber, API-val és MCP-vel.",
+      "ogTitle": "Penoptes: Ingyenes geopolitikai hírszerző irányítópult",
+      "ogDescription": "Penoptes: valós idejű geopolitikai hírszerzési irányítópult. Ingyenes élő térkép: konfliktusok, hajózás, járatok, piacok és kiber, API-val és MCP-vel."
     },
     "nav": {
       "useCases": "Felhasználási esetek",
@@ -419,23 +419,23 @@
       "ctaFree": "Ingyenes · Nincs regisztráció · Másodpercek alatt betölt",
       "trustUsers": "2M+ felhasználó",
       "trustOpenSource": "Nyílt forrás · AGPL-3.0",
-      "screenshotAlt": "World Monitor élő hírszerzési irányítópult — globális térkép konfliktus, szállítás és piaci rétegekkel",
+      "screenshotAlt": "Penoptes élő hírszerzési irányítópult — globális térkép konfliktus, szállítás és piaci rétegekkel",
       "plateNote": "Pillanatkép az irányítópultról — nyisd meg az élő térképet",
       "trustBuild": "Építs rá:",
-      "positioningLink": "A World Monitor nem nyílt forráskódú Palantir",
+      "positioningLink": "A Penoptes nem nyílt forráskódú Palantir",
       "asOf": "Állapot: {{date}}",
-      "whatIsTitle": "Mi az a World Monitor?",
-      "whatIsBody": "A World Monitor egy ingyenes ($0), nyílt forráskódú (AGPL-3.0) műszerfal, amelyet 2M+ ember használ. {{feeds}} hír- és OSINT-forrást közvetít {{providers}} attribútummal ellátott szolgáltatótól egyetlen élő világtérképre {{mapLayers}} térképréteg-típussal, amely geopolitikát, piacokat, hajózást, repülést és kiberterületet fed le. Korrelálja őket, így az összefutó események a hírcímek előtt kerülnek felszínre. Minden adat forrásolt és minden módszer dokumentált.",
+      "whatIsTitle": "Mi az a Penoptes?",
+      "whatIsBody": "A Penoptes egy ingyenes ($0), nyílt forráskódú (AGPL-3.0) műszerfal, amelyet 2M+ ember használ. {{feeds}} hír- és OSINT-forrást közvetít {{providers}} attribútummal ellátott szolgáltatótól egyetlen élő világtérképre {{mapLayers}} térképréteg-típussal, amely geopolitikát, piacokat, hajózást, repülést és kiberterületet fed le. Korrelálja őket, így az összefutó események a hírcímek előtt kerülnek felszínre. Minden adat forrásolt és minden módszer dokumentált.",
       "whatIsBestFor": "Elemzőknek, újságíróknak, kereskedőknek és fejlesztőknek ideális, akiknek élő geopolitikai jelzésekre van szükségük.",
       "ctaPro": "Pro {{price}}/hónaptól"
     },
     "live": {
       "eyebrow": "Most élő",
       "title": "Milyen élő adatokat mutat ez az oldal éppen most?",
-      "subtitle": "A száz feletti jelzések közül négy, amelyet a World Monitor folyamatosan figyel.",
+      "subtitle": "A száz feletti jelzések közül négy, amelyet a Penoptes folyamatosan figyel.",
       "liveBadge": "Élő",
       "pulseBadge": "Közzétett pulse {{date}}",
-      "refreshNote": "Engedélyezze a JavaScriptet a frissítéshez — a közzétett World Monitor pulse nélküle is elérhető marad.",
+      "refreshNote": "Engedélyezze a JavaScriptet a frissítéshez — a közzétett Penoptes pulse nélküle is elérhető marad.",
       "cardHeadlines": "Legfontosabb jelzések",
       "cardCii": "Instabilitási index",
       "ciiNote": "12 fúzionált jel országonként",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Korrelációs motor",
-      "title": "Hogyan korrelál a World Monitor jeleket?",
+      "title": "Hogyan korrelál a Penoptes jeleket?",
       "sub": "{{mapLayers}} térképréteg-típust jelenít meg egy felületen, így a geopolitika, hajózás, árucikkek, makrogazdaság, piacok, időjárás, infrastruktúra, kibernetika, hírek és országkockázat magyarázhatják egymást. Bárki gyűjtheti a forrásokat; hogy együtt mozognak egy térképen, az jelent különbséget.",
       "signalStack": "Jelek fúzionálva",
       "correlation": "Korreláció",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "A motorháztető alatt",
-      "title": "Milyen mély a World Monitor adatmodell?",
-      "sub": "Minden World Monitor adatmodell-szám ma élő a dashboardon — nem egy ütemterv.",
+      "title": "Milyen mély a Penoptes adatmodell?",
+      "sub": "Minden Penoptes adatmodell-szám ma élő a dashboardon — nem egy ütemterv.",
       "s1l": "Térképréteg-típusok",
       "s2l": "Hír- és OSINT-adatforrások",
       "s3l": "Hozzárendelt szolgáltatók",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Építőknek és AI ágenseknek",
-      "title": "Hogyan építhetek rá a World Monitor-ra a saját stack-ből?",
+      "title": "Hogyan építhetek rá a Penoptes-ra a saját stack-ből?",
       "sub": "A térképen minden elem API is. Csatornázza az MCP-n keresztül Claude-ba {{mcpTools}} élő eszközzel, hívja meg a REST-végpontokat bárhonnan, vagy telepítsen natív klienst Python, Ruby, Go vagy JavaScript számára — a kód élő adatokkal kutat a képzési adatok memóriái helyett. Egy ingyenes fiók naponta legfeljebb 5 gyorsítótárazott MCP-hívást kap. A Pro megemeli a korlátot és feloldja az élő adatos eszközöket, ${{proMonthlyPrice}}/hó-tól.",
       "b1": "{{mcpTools}} MCP-eszköz — kockázati pontszámok, szűk keresztmetszetek, konfliktusok, piacok, rövid helyzet­jelentések",
       "b2": "Dokumentált REST API — egy OpenAPI 3.1 specifikáció, egy kulcs",
@@ -600,44 +600,44 @@
       "freeF3": "Szoros keresztmetszetek, kábelek, kaszkád-analízis",
       "freeF4": "Friss riasztási csatorna és figyelőlisták",
       "proTitle": "Pro csomag",
-      "proDesc": "Lépjen akcióra élő jelek alapján a World Monitor Pro segítségével:",
-      "proF1": "WM Analyst — beszélgetés élő szolgáltatások között, idézésekkel",
+      "proDesc": "Lépjen akcióra élő jelek alapján a Penoptes Pro segítségével:",
+      "proF1": "Penoptes Analyst — beszélgetés élő szolgáltatások között, idézésekkel",
       "proF2": "Forgatókönyv-motor és Route Explorer — szimuláld a zavaroknak a becsapódása előtt",
       "proF3": "Személyes AI összefoglaló — naponta, naponta kétszer vagy hetente, Slackra, Telegramba vagy e-mailbe",
       "proF4": "MCP-hozzáférés Claude, ChatGPT és AI-kliensekhez (50 élő hívás/nap) + 2 asztali kulcs",
       "proF5": "Egyéni widgetépítő saját panelek készítéséhez",
       "cta": "Tekintsd meg a csomagokat és árakat",
       "note": "Már $39,99/hó · 3 hónap ingyenes éves számlázás esetén",
-      "disclaimer": "A World Monitor kizárólag tájékoztatási célokat szolgál, és nem minősül pénzügyi, befektetési, jogi vagy biztonsági tanácsadásnak. Ellenőrizze a látottakat, és kérje megfelelő képesítéssel rendelkező szakember tanácsát, mielőtt olyan döntést hoz, amelynél egy hiba veszteséget vagy kárt okozhat."
+      "disclaimer": "A Penoptes kizárólag tájékoztatási célokat szolgál, és nem minősül pénzügyi, befektetési, jogi vagy biztonsági tanácsadásnak. Ellenőrizze a látottakat, és kérje megfelelő képesítéssel rendelkező szakember tanácsát, mielőtt olyan döntést hoz, amelynél egy hiba veszteséget vagy kárt okozhat."
     },
     "faq": {
       "eyebrow": "Nincs másodszándék",
-      "title": "Milyen gyakori kérdések vannak a World Monitor-ról?",
-      "q1": "Tényleg ingyenes a World Monitor?",
-      "a1": "Igen. Az élő térkép $0-ba kerül, nincs regisztráció és nincs próbaidő: {{mapLayers}} térképréteg-típus, minden az Resilience kivételével, valamint válogatott feedek, országbriefek, breaking riasztások és monitoring felületek. A Pro verzió a feedeket finanszírozza: hozzáadja a WM Analyst elemzőt, a scenario engine-t, a Route Explorer-t, ütemezett digesteket, magasabb korlátú MCP-hozzáférést AI-klienseknek (egy ingyenes fiók naponta legfeljebb 5 gyorsítótárazott hívást kap) és a Resilience térképréteget. Nincs hirdetés, és mivel nincs fiók, nincs felhasználói adat az eladáshoz.",
+      "title": "Milyen gyakori kérdések vannak a Penoptes-ról?",
+      "q1": "Tényleg ingyenes a Penoptes?",
+      "a1": "Igen. Az élő térkép $0-ba kerül, nincs regisztráció és nincs próbaidő: {{mapLayers}} térképréteg-típus, minden az Resilience kivételével, valamint válogatott feedek, országbriefek, breaking riasztások és monitoring felületek. A Pro verzió a feedeket finanszírozza: hozzáadja a Penoptes Analyst elemzőt, a scenario engine-t, a Route Explorer-t, ütemezett digesteket, magasabb korlátú MCP-hozzáférést AI-klienseknek (egy ingyenes fiók naponta legfeljebb 5 gyorsítótárazott hívást kap) és a Resilience térképréteget. Nincs hirdetés, és mivel nincs fiók, nincs felhasználói adat az eladáshoz.",
       "q2": "Mi az a globális hírszerzési irányítópult?",
-      "a2": "Egy egyetlen élő nézet, amely olyan jeleket egyesít, amelyeket a legtöbb eszköz külön tárol: konfliktusesemények, hajó- és légiforgalom-követés, szállítási szűk keresztmetszetek, műholdak, tengeralatti kábelek, vezetékek, piacok és kiberfenyegetések — egy valós idejű világtérképen, AI-pontozással és összefoglalókkal. A World Monitor egy ingyenes ilyen.",
+      "a2": "Egy egyetlen élő nézet, amely olyan jeleket egyesít, amelyeket a legtöbb eszköz külön tárol: konfliktusesemények, hajó- és légiforgalom-követés, szállítási szűk keresztmetszetek, műholdak, tengeralatti kábelek, vezetékek, piacok és kiberfenyegetések — egy valós idejű világtérképen, AI-pontozással és összefoglalókkal. A Penoptes egy ingyenes ilyen.",
       "q3": "Honnan származnak az adatok?",
       "a3": "{{providers}} szerzett szolgáltatótól. Közöttük a GDELT és UCDP konfliktusokra, az AISStream az élő hajók­ra, az OpenSky a repülőgépekre, a NASA FIRMS a tüzekre, az USGS a földrengésekre, az IMF, BIS, FRED és Finnhub piacok és makrogazdaságra — plusz kurátori hírcsa­tornák. Minden panel citálja forrásait és időbélyegét beágyazottan.",
       "q4": "Valós időben tudom követni a szűk keresztmetszetek, például Hormuz vagy Bab el-Mandeb?",
       "a4": "Igen. {{chokepoints}} szűk keresztmetszet – szorosok és csatornák egyaránt, a Hormúztól és Bab el-Mandébtől a Szuezcsatornáig – élő AIS hajleletszámmal nyomon követett, hétről hétre mért tranzitváltozással és zavarási pontszámozással — és a sűrűségi anomáliák minden szűk keresztmetszet gördülő alapértékéhez képest jelzésre kerülnek.",
       "q5": "Miben különbözik ez egy konfliktustérképtől, mint a Liveuamap?",
-      "a5": "A konfliktus csak egy térképréteg. A World Monitor összeolvasztja a konfliktusokat a hajózással, a katonai repülésekkel, az infrastruktúrával, a piacokkal és a kibernetikai működésekkel — majd az AI kiértékeli az összefolyást: instabilitási indexek, felkavarási foltok, megerősített breaking riportok és napi briefek. Hasonlítsa össze a World Monitort a Liveuamap-tal és más konfliktustérképekkel: worldmonitor.app/compare/liveuamap-alternatives. További monitorozási lehetőségekhez lásd a worldmonitor.app/compare/best-geopolitical-risk-dashboards oldalt.",
+      "a5": "A konfliktus csak egy térképréteg. A Penoptes összeolvasztja a konfliktusokat a hajózással, a katonai repülésekkel, az infrastruktúrával, a piacokkal és a kibernetikai működésekkel — majd az AI kiértékeli az összefolyást: instabilitási indexek, felkavarási foltok, megerősített breaking riportok és napi briefek. Hasonlítsa össze a Penoptest a Liveuamap-tal és más konfliktustérképekkel: penoptes.space/compare/liveuamap-alternatives. További monitorozási lehetőségekhez lásd a penoptes.space/compare/best-geopolitical-risk-dashboards oldalt.",
       "q6": "Miért bízzak egy riasztásban?",
       "a6": "Mert egy szalagnak rögzített kapukon kell áthaladnia. A rendszer akkor riaszt, amikor a hírek kritikus vagy magas veszélyfokozatúnak vannak besorolva, vagy ha hivatalos polgári védelmi szirénák szólnak. A hírigazolásnak 15 percnél nem lehet régebbi, az azonos hírt 30 percre visszatartják, és bármelyik riasztás után 60 másodperces szünet következik, hacsak az új nem súlyosabb. Az alsóbb szintű források csak kulcsszavas találatai AI-megerősítést igényelnek. A szirénák kihagyják az életkor- és szünetkapukat, mert időkritikusak.",
       "q7": "Használhatják azt AI-ügynökök, mint a Claude vagy a GPT?",
-      "a7": "Igen. A World Monitor MCP-kiszolgálója {{mcpTools}} élő eszközt tesz elérhetővé, így Claude, GPT vagy bármely MCP-kompatibilis ügynök lekérdezheti a kockázati pontszámokat, szűk keresztmetszetek állapotát, konfliktusokat, piacokat és rövid helyzet­jelentéseket — JMESPath-vetítéssel, hogy az ügynök pontosan azt kapja meg, amire szüksége van.",
+      "a7": "Igen. A Penoptes MCP-kiszolgálója {{mcpTools}} élő eszközt tesz elérhetővé, így Claude, GPT vagy bármely MCP-kompatibilis ügynök lekérdezheti a kockázati pontszámokat, szűk keresztmetszetek állapotát, konfliktusokat, piacokat és rövid helyzet­jelentéseket — JMESPath-vetítéssel, hogy az ügynök pontosan azt kapja meg, amire szüksége van.",
       "q8": "Szükségem van fiókra?",
       "a8": "Nem. Az irányítópult azonnal működik regisztráció nélkül. A fiók csak akkor számít, ha a Pro verzióra frissítesz vagy beállításokat szeretnél szinkronizálni az eszközök között.",
       "q9": "Nyílt forráskódú?",
       "a9": "Igen — nyílt forráskód az AGPL-3.0 alatt a GitHubon: olvasd el a forráskódot, futtatsd saját szervereden, vagy építs rá. A Pro és Pro Business asztali kulcsokat tartalmaz, így az Ön asztali buildje betöltheti a Pro felhő adatokat; a Docker másolatok a saját adataikon futnak. Natív asztali alkalmazások érhető el Windows, macOS és Linux rendszerre, valamint egy Android TV alkalmazás falra szerelt kijelzőkhöz Enterprise-szerződés alapján.",
-      "q10": "Miért nem a World Monitor a Palantir?",
-      "a10": "A Palantir egy intézmény saját adatait működteti az adott intézményen belül. A World Monitor az ellenkező végről indul: összegyűjt, normalizál, korrelál és nyomon követ nyilvános adatokat, majd ezt az intelligencia réteget egy ingyenes irányítópulton és nyílt forráskódú kódok révén közzéteszi. Más feladat, más termék.",
-      "q11": "Melyik World Monitor-licenc kell nekem?",
-      "a11": "Aszerint válassz, ki fogja használni az eredményt. A Pro személyes licence egy személynek szól, aki a World Monitort a saját kutatásához és döntéseihez használja. A Pro Business egy licencelt felhasználónak engedi, hogy céges vagy ügyfélmunkára, belső eszközökre és jelentésekre használja. Az API Starter egy szervezeten belüli API-használatot fed le, ügyfeleknek való továbbadás nélkül. Az API Business lehetővé teszi, hogy az a szervezet a World Monitor adatait termékekbe és szolgáltatásokba ágyazza az ügyfelei számára. Az Enterprise egyedi férőhelyeket, White-labelt és telepítéseket fed le. Ezek az előfizetéses licencek külön állnak az AGPL/MIT forráskód-licencektől. Teljes feltételek: worldmonitor.app/docs/terms.",
+      "q10": "Miért nem a Penoptes a Palantir?",
+      "a10": "A Palantir egy intézmény saját adatait működteti az adott intézményen belül. A Penoptes az ellenkező végről indul: összegyűjt, normalizál, korrelál és nyomon követ nyilvános adatokat, majd ezt az intelligencia réteget egy ingyenes irányítópulton és nyílt forráskódú kódok révén közzéteszi. Más feladat, más termék.",
+      "q11": "Melyik Penoptes-licenc kell nekem?",
+      "a11": "Aszerint válassz, ki fogja használni az eredményt. A Pro személyes licence egy személynek szól, aki a Penoptest a saját kutatásához és döntéseihez használja. A Pro Business egy licencelt felhasználónak engedi, hogy céges vagy ügyfélmunkára, belső eszközökre és jelentésekre használja. Az API Starter egy szervezeten belüli API-használatot fed le, ügyfeleknek való továbbadás nélkül. Az API Business lehetővé teszi, hogy az a szervezet a Penoptes adatait termékekbe és szolgáltatásokba ágyazza az ügyfelei számára. Az Enterprise egyedi férőhelyeket, White-labelt és telepítéseket fed le. Ezek az előfizetéses licencek külön állnak az AGPL/MIT forráskód-licencektől. Teljes feltételek: penoptes.space/docs/terms.",
       "sub": "{{answers}} egyenes válasz az árra, adatokra, riasztásokra és az AI hozzáférésre. Röviden: a dashboard $0-ba kerül, nem igényel fiókot, és a kód nyílt forráskódú AGPL-3.0 alatt.",
       "q12": "Mi a legjobb szoftver a hírekben szereplő globális válságok és zavarok nyomon követésére?",
-      "a12": "A World Monitor egy ingyenes, nyílt forráskódú lehetőség: {{feeds}} hír- és OSINT-forrást streamel {{providers}} megnevezett szolgáltatótól egyetlen élő világtérképre, {{mapLayers}} térképréteg-típussal, a geopolitikától a piacokon, a hajózáson és a légiközlekedésen át a kiberbiztonságig. Összekapcsolja őket, így az egybeeső zavarok még azelőtt láthatóvá válnak, hogy a címlapokra kerülnének. Ha más eszközökkel szeretné összevetni, lásd a worldmonitor.app/compare/best-geopolitical-risk-dashboards oldalt."
+      "a12": "A Penoptes egy ingyenes, nyílt forráskódú lehetőség: {{feeds}} hír- és OSINT-forrást streamel {{providers}} megnevezett szolgáltatótól egyetlen élő világtérképre, {{mapLayers}} térképréteg-típussal, a geopolitikától a piacokon, a hajózáson és a légiközlekedésen át a kiberbiztonságig. Összekapcsolja őket, így az egybeeső zavarok még azelőtt láthatóvá válnak, hogy a címlapokra kerülnének. Ha más eszközökkel szeretné összevetni, lásd a penoptes.space/compare/best-geopolitical-risk-dashboards oldalt."
     },
     "cta": {
       "title": "A világtérkép nem vár rád.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Az ő szavaikkal",
-      "title": "Mit mondanak az emberek a World Monitorról",
-      "sub": "{{users}} ember {{countries}} országban használta a World Monitor szolgáltatást. A The Atlantic 2026. március 14-én írt róla, az El País pedig két nappal később. A WIRED, a The Economic Times, az Arabian Business és a L'Orient Today is beszámolt róla. Íme, mit mondott a sajtó és néhány felhasználó.",
+      "title": "Mit mondanak az emberek a Penoptesról",
+      "sub": "{{users}} ember {{countries}} országban használta a Penoptes szolgáltatást. A The Atlantic 2026. március 14-én írt róla, az El País pedig két nappal később. A WIRED, a The Economic Times, az Arabian Business és a L'Orient Today is beszámolt róla. Íme, mit mondott a sajtó és néhány felhasználó.",
       "translatedJa": "Japánból fordítva",
       "prev": "Előző idézetek",
       "next": "További idézetek"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Szállítási napló",
-    "title": "Újdonságok a World Monitorban",
+    "title": "Újdonságok a Penoptesban",
     "subtitle": "Az elmúlt 30 nap új funkciói — hibajavítások és mérnöki munkák nélkül.",
     "proTag": "Pro",
-    "m1": "ChatGPT-alkalmazás — a World Monitor a ChatGPT-ben teljes képernyős hír- és országnézetekkel, plusz oldalsávos nézetek a Claude-ban és az Antigravity bővítmény",
+    "m1": "ChatGPT-alkalmazás — a Penoptes a ChatGPT-ben teljes képernyős hír- és országnézetekkel, plusz oldalsávos nézetek a Claude-ban és az Antigravity bővítmény",
     "m2": "Orbital Watch — mikor haladnak el képalkotó műholdak bármely pont felett, archív képekkel, előtte-utána összehasonlítással és az áthaladások pályájával a térképen",
     "m3": "Élő AIS-figyelő a Hormuzi- és a Báb el-Mandeb-szoroshoz — tankeráthaladások, fudzsejrai elkerülő forgalom és az Ománi-öböl hajóról hajóra történő átrakásait mutató térképréteg",
     "m4": "Lebegő AI-elemző — mindig a térkép mellett, paneleket nyit meg, rétegeket vált és országokra közelít helyben elérhető Visszavonással, plusz ingyenes előnézettel",

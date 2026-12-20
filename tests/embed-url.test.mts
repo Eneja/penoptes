@@ -119,7 +119,7 @@ describe('embed URL contract', () => {
     layers.conflicts = true;
     layers.ais = true;
     layers.weather = true;
-    const url = buildEmbedMapUrl('https://www.worldmonitor.app/embed?country=US&expanded=true', {
+    const url = buildEmbedMapUrl('https://app.penoptes.space/embed?country=US&expanded=true', {
       layers,
       center: { lat: 25.12345, lon: 55.98765 },
       zoom: 4.567,
@@ -150,8 +150,8 @@ describe('embed URL contract', () => {
   });
 
   it('escapes iframe snippet attributes', () => {
-    const snippet = buildEmbedIframeSnippet('https://www.worldmonitor.app/embed?layers=weather&x="><script>');
-    assert.ok(snippet.includes('title="World Monitor live map"'));
+    const snippet = buildEmbedIframeSnippet('https://app.penoptes.space/embed?layers=weather&x="><script>');
+    assert.ok(snippet.includes('title="Penoptes live map"'));
     assert.ok(snippet.includes('loading="lazy"'));
     assert.ok(snippet.includes('referrerpolicy="strict-origin-when-cross-origin"'));
     assert.ok(snippet.includes('&quot;&gt;&lt;script&gt;'));
@@ -159,7 +159,7 @@ describe('embed URL contract', () => {
   });
 
   it('builds panel URLs and a script-tag loader snippet without putting the API key in the iframe URL', () => {
-    const url = buildEmbedPanelUrl('https://www.worldmonitor.app/embed', {
+    const url = buildEmbedPanelUrl('https://app.penoptes.space/embed', {
       panel: 'fear-greed',
       theme: 'light',
     });
@@ -169,12 +169,12 @@ describe('embed URL contract', () => {
     assert.equal(parsed.searchParams.has('key'), false);
 
     const snippet = buildEmbedLoaderSnippet({
-      src: 'https://www.worldmonitor.app/embed.js',
+      src: 'https://app.penoptes.space/embed.js',
       panel: 'chokepoint-strip',
       theme: 'dark',
       height: '360',
     });
-    assert.ok(snippet.includes('src="https://www.worldmonitor.app/embed.js"'));
+    assert.ok(snippet.includes('src="https://app.penoptes.space/embed.js"'));
     assert.ok(snippet.includes('data-panel="chokepoint-strip"'));
     assert.ok(snippet.includes(`data-key="${EMBED_KEY_PLACEHOLDER}"`));
     assert.equal(EMBED_KEY_PLACEHOLDER, 'YOUR_WME_EMBED_KEY');
@@ -186,7 +186,7 @@ describe('embed URL contract', () => {
     // while the free iframe snippet beside it rendered the user's real view —
     // the paid form looking worse than the free one.
     const snippet = buildEmbedLoaderSnippet({
-      src: 'https://www.worldmonitor.app/embed.js',
+      src: 'https://app.penoptes.space/embed.js',
       panel: 'map',
       layerIds: ['conflicts', 'protests', 'cables', 'conflicts'],
       center: { lat: 25.2048, lon: 55.2708 },
@@ -203,7 +203,7 @@ describe('embed URL contract', () => {
 
   it('clamps and escapes everything the loader snippet interpolates', () => {
     const snippet = buildEmbedLoaderSnippet({
-      src: 'https://www.worldmonitor.app/embed.js',
+      src: 'https://app.penoptes.space/embed.js',
       panel: 'map',
       center: { lat: 999, lon: -999 },
       zoom: 99,
@@ -219,7 +219,7 @@ describe('embed URL contract', () => {
     // A plaintext embed key is shown once at mint time and unrecoverable
     // afterwards, so a snippet built later can only say where to paste one.
     const snippet = buildEmbedLoaderSnippet({
-      src: 'https://www.worldmonitor.app/embed.js',
+      src: 'https://app.penoptes.space/embed.js',
       panel: 'map',
       key: '   ',
     });

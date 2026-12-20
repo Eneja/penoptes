@@ -231,7 +231,7 @@ describe('#12097 — end-to-end analyst context, Stock Analysis parity, and pric
 
     assert.ok(block);
     assert.equal(block.loaded, true);
-    assert.match(block.text, /^World Monitor Data: Stock Technicals/);
+    assert.match(block.text, /^Penoptes Data: Stock Technicals/);
     assert.match(block.text, new RegExp(`CRWD \\(\\$${expectedTech.currentPrice.toFixed(2)}`));
     assert.match(block.text, new RegExp(`Rating ${expectedTech.signal} \\(score ${expectedTech.signalScore}/100\\)`));
     assert.match(block.text, new RegExp(`RSI\\(6/12/24\\) ${expectedTech.rsi6} / ${expectedTech.rsi12} / ${expectedTech.rsi24}`));
@@ -239,7 +239,7 @@ describe('#12097 — end-to-end analyst context, Stock Analysis parity, and pric
     assert.match(block.text, new RegExp(`EMA200 \\$${expectedZ.ema.toFixed(2)}`));
     assert.match(block.text, new RegExp(`21d z-score of % distance from 200d EMA = ${expectedZ.zScore >= 0 ? '\\+' : ''}${expectedZ.zScore.toFixed(2)}`));
     assert.match(block.text, /ZZZZ: daily price history unavailable/);
-    assert.match(block.text, /In World Monitor: the Stock Analysis panel\./);
+    assert.match(block.text, /In Penoptes: the Stock Analysis panel\./);
 
     const ctx = await assembleAnalystContext(undefined, 'all', query, query, {
       prevAssistantTurn: prevAssistant,
@@ -259,7 +259,7 @@ describe('#12097 — end-to-end analyst context, Stock Analysis parity, and pric
     });
     assert.match(messages[0]!.content, /Stock Analysis panel/);
     assert.match(messages[0]!.content, /state plainly which specific indicators or tickers cannot be computed/i);
-    assert.ok(messages[messages.length - 1]!.content.includes('## World Monitor Data: Stock Technicals'));
+    assert.ok(messages[messages.length - 1]!.content.includes('## Penoptes Data: Stock Technicals'));
 
     const groundText = buildAnalystPriceGroundText({
       context: ctx,

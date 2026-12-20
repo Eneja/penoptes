@@ -9,7 +9,7 @@ import { ValidationError } from '../src/generated/server/worldmonitor/economic/v
 const SUPPORTED = [...ALLOWED_FRED_SERIES].sort();
 
 test('an unsupported series ID is rejected with the supported IDs in the message', async () => {
-  const request = new Request('https://api.worldmonitor.app/api/economic/v1/get-fred-series?series_id=DEXUSEU');
+  const request = new Request('https://api.penoptes.space/api/economic/v1/get-fred-series?series_id=DEXUSEU');
   await assert.rejects(
     getFredSeries({ request, pathParams: {}, headers: {} }, { seriesId: 'DEXUSEU', limit: 0 }),
     (error: unknown) => {

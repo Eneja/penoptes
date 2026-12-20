@@ -87,7 +87,7 @@ test('an omitted (zero) pageSize returns the default page, not one repo', async 
   process.env.UPSTASH_REDIS_REST_TOKEN = 'fixture';
   const repos = Array.from({ length: 3 }, (_, index) => ({ fullName: `octo/repo-${index}` }));
   globalThis.fetch = async () => Response.json({ result: JSON.stringify({ repos }) });
-  const context = { request: new Request('https://worldmonitor.app/research'), headers: {}, pathParams: {} };
+  const context = { request: new Request('https://penoptes.space/research'), headers: {}, pathParams: {} };
   const response = await listTrendingRepos(context, { language: 'python', period: 'daily', pageSize: 0, cursor: '' });
   assert.equal(response.repos.length, 3);
 });

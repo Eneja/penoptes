@@ -25,7 +25,7 @@ g.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
   calls.push({ url: String(input), init });
   return handler(input, init);
 };
-g.location = { href: 'https://worldmonitor.app/', origin: 'https://worldmonitor.app', hostname: 'worldmonitor.app', protocol: 'https:', host: 'worldmonitor.app' };
+g.location = { href: 'https://penoptes.space/', origin: 'https://penoptes.space', hostname: 'penoptes.space', protocol: 'https:', host: 'penoptes.space' };
 
 let mod: typeof import('../src/services/wm-session.ts');
 before(async () => { mod = await import('../src/services/wm-session.ts'); });

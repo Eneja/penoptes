@@ -168,7 +168,7 @@ export interface GateActionDeps {
 }
 
 // Absolute origin (WEB_APP_ORIGIN): the desktop runtime's webview has no
-// worldmonitor.app origin, so a relative href would resolve against
+// penoptes.space origin, so a relative href would resolve against
 // tauri://localhost. `openExternalUrl` then routes it to the OS browser on
 // desktop rather than opening another WebView window (#5911).
 function openProPage(path: string): void {

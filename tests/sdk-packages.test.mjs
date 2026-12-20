@@ -14,7 +14,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 // workflows cross-check against the release tag — these assertions stop any
 // of that wiring from silently drifting.
 
-const HOMEPAGE = 'https://worldmonitor.app';
+const HOMEPAGE = 'https://penoptes.space';
 
 describe('Python SDK package (sdk/python → PyPI worldmonitor-sdk)', () => {
   const pyproject = read('sdk/python/pyproject.toml');
@@ -36,7 +36,7 @@ describe('Python SDK package (sdk/python → PyPI worldmonitor-sdk)', () => {
   it('sends a self-identifying User-Agent (Cloudflare WAF blocks the python-urllib default)', () => {
     // Only the two properties the WAF rule depends on: it names the client and
     // carries the product domain. The exact format string is not a contract.
-    assert.match(module, /USER_AGENT = "worldmonitor-python[^"]*worldmonitor\.app[^"]*"/);
+    assert.match(module, /USER_AGENT = "worldmonitor-python[^"]*penoptes\.space[^"]*"/);
   });
 });
 
@@ -58,7 +58,7 @@ describe('Ruby SDK package (sdk/ruby → gem worldmonitor)', () => {
   });
 
   it('sends a self-identifying User-Agent', () => {
-    assert.match(lib, /USER_AGENT = "worldmonitor-ruby[^"]*worldmonitor\.app[^"]*"/);
+    assert.match(lib, /USER_AGENT = "worldmonitor-ruby[^"]*penoptes\.space[^"]*"/);
   });
 });
 
@@ -75,7 +75,7 @@ describe('Go SDK module (sdk/go → pkg.go.dev)', () => {
   });
 
   it('documents the product domain and sends a self-identifying User-Agent', () => {
-    assert.match(source, /const UserAgent = "worldmonitor-go[\s\S]{0,80}worldmonitor\.app/);
+    assert.match(source, /const UserAgent = "worldmonitor-go[\s\S]{0,80}penoptes\.space/);
   });
 });
 
@@ -85,7 +85,7 @@ describe('Rust SDK package (sdk/rust → crates.io worldmonitor)', () => {
 
   it('declares official identity and registry discovery metadata', () => {
     assert.match(manifest, /^name = "worldmonitor"$/m);
-    assert.match(manifest, /^homepage = "https:\/\/worldmonitor\.app"$/m);
+    assert.match(manifest, /^homepage = "https:\/\/penoptes\.space"$/m);
     assert.match(manifest, /^repository = "https:\/\/github\.com\/koala73\/worldmonitor"$/m);
     assert.match(manifest, /^license = "MIT"$/m);
     assert.match(manifest, /^keywords = .*"osint".*"mcp"/m);

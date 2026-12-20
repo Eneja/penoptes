@@ -336,7 +336,7 @@ describe('api/mcp.ts — capability parity (advertised AND non-empty)', () => {
   // mcp.cloudflare.com) reject an `authorization_servers` entry whose origin
   // differs from `resource`. Assert the copy against the handler rather than
   // against a second hardcoded origin list — a hand-copied constant is how it
-  // drifted to api.worldmonitor.app against an apex `resource` in the first place.
+  // drifted to api.penoptes.space against an apex `resource` in the first place.
   it('server-card authentication mirrors the RFC 9728 handler (same-origin, allowlisted, same scopes)', async () => {
     const card = JSON.parse(
       readFileSync(new URL('../public/.well-known/mcp/server-card.json', import.meta.url), 'utf8'),

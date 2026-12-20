@@ -3,11 +3,11 @@
   "mcpServers": {
     "worldmonitor": {
       "type": "streamable-http",
-      "url": "https://worldmonitor.app/mcp"
+      "url": "https://penoptes.space/mcp"
     },
     "worldmonitor-docs": {
       "type": "streamable-http",
-      "url": "https://www.worldmonitor.app/docs/mcp"
+      "url": "https://app.penoptes.space/docs/mcp"
     }
   }
 }

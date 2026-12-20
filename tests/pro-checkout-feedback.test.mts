@@ -3,7 +3,7 @@ import { afterEach, before, it, mock } from 'node:test';
 import { build } from 'esbuild';
 import { Window } from 'happy-dom';
 
-const SITE_DATA_BLOCKED_MESSAGE = 'Your browser is blocking cookies and site data for worldmonitor.app. Allow them for this site, then try again.';
+const SITE_DATA_BLOCKED_MESSAGE = 'Your browser is blocking cookies and site data for penoptes.space. Allow them for this site, then try again.';
 
 let moduleUrl: string;
 let browser: Window;
@@ -52,7 +52,7 @@ async function fixture(options: {
   response?: () => Promise<Response>;
 } = {}) {
   mock.method(console, 'error', () => {});
-  browser = new Window({ url: 'https://www.worldmonitor.app/pro#pricing' });
+  browser = new Window({ url: 'https://app.penoptes.space/pro#pricing' });
   const navigations: string[] = [];
   const signIns: Array<{ forceRedirectUrl?: string; signUpForceRedirectUrl?: string }> = [];
   const signUps: Array<{ forceRedirectUrl?: string; signInForceRedirectUrl?: string }> = [];
@@ -158,11 +158,11 @@ it('tells the buyer to allow site data, without paging Sentry, when the browser 
 it('names the likely blocker and a support route, and keeps the Sentry report, for any other auth load failure', async () => {
   const f = await fixture({ clerkError: true });
   assert.equal(await f.checkout.startCheckout('synthetic-product'), false);
-  // A blocked clerk.worldmonitor.app fails every retry, so "try again" alone
+  // A blocked clerk.penoptes.space fails every retry, so "try again" alone
   // stranded the buyer (Sentry WORLDMONITOR-1HV / -1HW, 2026-12-04).
   assert.equal(
     document.querySelector('[role="alert"]')?.textContent,
-    'Sign-in could not load. An ad blocker, privacy extension or VPN may be blocking clerk.worldmonitor.app. Allow it or try another browser. Still stuck? Email support@worldmonitor.app.',
+    'Sign-in could not load. An ad blocker, privacy extension or VPN may be blocking clerk.penoptes.space. Allow it or try another browser. Still stuck? Email support@penoptes.space.',
   );
   assert.equal(f.captures.length, 1);
   assert.deepEqual(f.captures[0]?.[1], {

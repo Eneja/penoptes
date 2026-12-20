@@ -1,6 +1,6 @@
 // @ts-check
 //
-// Content-age clock for the curated Energy Atlas registries (#11885).
+// Content-age clock for the curated Penoptes Energy registries (#11885).
 //
 // The pipeline and storage seeders republish hand-curated JSON. No job
 // refreshes the evidence, so seed-meta.fetchedAt stays fresh while evidence

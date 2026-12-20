@@ -33,7 +33,7 @@ Desktop headline translation with a local reasoning model failed on v2.11.4, aft
 ## What Didn't Work
 
 - The original fix for #9137 (PR #9430) and the routing fix (PR #9477) both assumed the request only had to reach the local handler. Their tests used a fake Ollama that answered instantly and ignored reasoning fields, so neither could see either fault below.
-- `extraBody: { think: false }` looked correct because `think` is a real field on Ollama's native `/api/chat`. It is not a field on the OpenAI-compatible endpoint that every World Monitor Ollama config targets.
+- `extraBody: { think: false }` looked correct because `think` is a real field on Ollama's native `/api/chat`. It is not a field on the OpenAI-compatible endpoint that every Penoptes Ollama config targets.
 
 ## Solution
 

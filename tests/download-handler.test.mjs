@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import test from 'node:test';
 import handler from '../api/download.js';
 
-const RELEASES_PAGE = 'https://github.com/koala73/worldmonitor/releases/latest';
+const RELEASES_PAGE = 'https://github.com/Eneja/penoptes/releases/latest';
 const WORLD_APPIMAGE = 'https://downloads.example/World.Monitor_2.5.7_amd64.AppImage';
 
 function makeGitHubReleaseResponse(assets) {
@@ -25,7 +25,7 @@ async function download(query, assets) {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => makeGitHubReleaseResponse(assets ?? worldMonitorAssets());
   try {
-    return await handler(new Request(`https://worldmonitor.app/api/download?${query}`));
+    return await handler(new Request(`https://penoptes.space/api/download?${query}`));
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -43,7 +43,7 @@ test('resolves the platform asset when no variant is supplied', async () => {
   assert.equal(response.headers.get('location'), WORLD_APPIMAGE);
 });
 
-test('applies the World Monitor identity filter even with no variant supplied', async () => {
+test('applies the Penoptes identity filter even with no variant supplied', async () => {
   // The desktop updater stopped sending `variant` under the one-binary model,
   // so the no-variant path is the app's own download path. A stray branded
   // asset ordered first must not win it.
@@ -106,7 +106,7 @@ test('is case-insensitive about the variant', async () => {
   assert.equal(response.headers.get('location'), WORLD_APPIMAGE);
 });
 
-test('still resolves to the World Monitor asset when a stray branded asset is present', async () => {
+test('still resolves to the Penoptes asset when a stray branded asset is present', async () => {
   // Defends the collapse itself: a leftover per-variant artifact on a release
   // must not resurrect per-variant asset selection.
   const response = await download('platform=linux-appimage&variant=tech', [
@@ -137,7 +137,7 @@ test('rejects an unsupported variant without calling GitHub', async () => {
   };
   try {
     const response = await handler(
-      new Request('https://worldmonitor.app/api/download?platform=linux-appimage&variant=nonsense')
+      new Request('https://penoptes.space/api/download?platform=linux-appimage&variant=nonsense')
     );
     assert.equal(response.status, 302);
     assert.equal(response.headers.get('location'), RELEASES_PAGE);

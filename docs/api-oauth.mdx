@@ -1,9 +1,9 @@
 ---
 title: "OAuth 2.1 Server"
-description: "Dynamic client registration, authorization, and token exchange endpoints that back the World Monitor MCP server's OAuth 2.1 authentication flow."
+description: "Dynamic client registration, authorization, and token exchange endpoints that back the Penoptes MCP server's OAuth 2.1 authentication flow."
 ---
 
-WorldMonitor runs a minimal OAuth 2.1 authorization server whose only client-facing purpose today is **granting access to the MCP server** at `/api/mcp`. It implements:
+Penoptes runs a minimal OAuth 2.1 authorization server whose only client-facing purpose today is **granting access to the MCP server** at `/api/mcp`. It implements:
 
 - [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591) — Dynamic Client Registration
 - [RFC 7636](https://datatracker.ietf.org/doc/html/rfc7636) — PKCE (required, S256 only)
@@ -66,7 +66,7 @@ At most **8** `redirect_uris` per registration; more returns `400 invalid_reques
 
 ### `GET /api/oauth/authorize`
 
-Starts the OAuth flow. On worldmonitor.app hosts it stores the request and redirects (`302`) to the `worldmonitor.app/mcp-grant` consent page, where the user signs in with Clerk and approves; the flow then issues an authorization code bound to the caller's entitlement. `GET /oauth/authorize?nonce=<n>`, linked from that page as **Use API key instead**, renders the API-key form for a flow started in the same browser. The Pro sign-in leg of the consent flow is served by the sibling `GET /oauth/authorize-pro` (HTML; not called directly by clients). It admits Pro subscribers and confirmed free accounts; a provider-confirmed lapse is reclassified onto the free-account path, so authorization continues with a restricted, allowance-metered token. Retryable verification failures return `503`, while genuinely insufficient states such as an expired or disabled paid row without a confirmed lapse render the Pro-required page.
+Starts the OAuth flow. On penoptes.space hosts it stores the request and redirects (`302`) to the `penoptes.space/mcp-grant` consent page, where the user signs in with Clerk and approves; the flow then issues an authorization code bound to the caller's entitlement. `GET /oauth/authorize?nonce=<n>`, linked from that page as **Use API key instead**, renders the API-key form for a flow started in the same browser. The Pro sign-in leg of the consent flow is served by the sibling `GET /oauth/authorize-pro` (HTML; not called directly by clients). It admits Pro subscribers and confirmed free accounts; a provider-confirmed lapse is reclassified onto the free-account path, so authorization continues with a restricted, allowance-metered token. Retryable verification failures return `503`, while genuinely insufficient states such as an expired or disabled paid row without a confirmed lapse render the Pro-required page.
 
 **Required query params**:
 
@@ -157,7 +157,7 @@ client_id=<from DCR>
 
 ## Enterprise Managed Auth
 
-[Enterprise Managed Auth](https://claude.com/docs/connectors/building/enterprise-managed-auth) lets Claude sign members of a World Monitor Enterprise account in without a browser. Only Claude-issued assertions are accepted. The admin guide is [Enterprise Managed Auth for Claude](/enterprise-managed-auth).
+[Enterprise Managed Auth](https://claude.com/docs/connectors/building/enterprise-managed-auth) lets Claude sign members of a Penoptes Enterprise account in without a browser. Only Claude-issued assertions are accepted. The admin guide is [Enterprise Managed Auth for Claude](/enterprise-managed-auth).
 
 **Grant type: `urn:ietf:params:oauth:grant-type:jwt-bearer`** ([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)):
 ```

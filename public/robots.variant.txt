@@ -85,6 +85,6 @@ User-agent: CCBot
 User-agent: Bytespider
 Disallow: /
 
-Sitemap: https://www.worldmonitor.app/sitemap.xml
-Sitemap: https://www.worldmonitor.app/blog/sitemap-index.xml
-Sitemap: https://www.worldmonitor.app/docs/sitemap.xml
+Sitemap: https://app.penoptes.space/sitemap.xml
+Sitemap: https://app.penoptes.space/blog/sitemap-index.xml
+Sitemap: https://app.penoptes.space/docs/sitemap.xml

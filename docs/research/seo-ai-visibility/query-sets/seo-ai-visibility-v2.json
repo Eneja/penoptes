@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "querySetId": "seo-ai-visibility-v2",
   "reviewedAt": "2026-11-13",
-  "reviewNotes": "The twenty-five English-language decision queries of seo-ai-visibility-v1, unchanged, plus eight short searches (q26-q33) that Search Console reported for World Monitor in both trailing windows on 2026-11-13. Search Console reported none of the twenty-five long queries in either window. Reference entities are comparison candidates or primary sources to inspect; their inclusion is not an endorsement or a ranking claim.",
+  "reviewNotes": "The twenty-five English-language decision queries of seo-ai-visibility-v1, unchanged, plus eight short searches (q26-q33) that Search Console reported for Penoptes in both trailing windows on 2026-11-13. Search Console reported none of the twenty-five long queries in either window. Reference entities are comparison candidates or primary sources to inspect; their inclusion is not an endorsement or a ranking claim.",
   "queries": [
     {
       "id": "q01",
@@ -11,7 +11,7 @@
       "targetAudience": "Security analysts and cross-domain risk teams",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard",
       "referenceEntities": [
@@ -34,7 +34,7 @@
       "targetAudience": "OSINT practitioners, journalists, and researchers",
       "targetPage": {
         "family": "dashboard",
-        "url": "https://www.worldmonitor.app/dashboard"
+        "url": "https://app.penoptes.space/dashboard"
       },
       "conversionGoal": "Open the live map and inspect a source",
       "referenceEntities": [
@@ -57,7 +57,7 @@
       "targetAudience": "New evaluators and non-specialist decision-makers",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/"
+        "url": "https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/"
       },
       "conversionGoal": "Continue from the explainer to the dashboard",
       "referenceEntities": [
@@ -68,8 +68,8 @@
         },
         {
           "role": "source",
-          "name": "World Monitor GitHub repository",
-          "url": "https://github.com/koala73/worldmonitor"
+          "name": "Penoptes GitHub repository",
+          "url": "https://github.com/Eneja/penoptes"
         }
       ]
     },
@@ -80,7 +80,7 @@
       "targetAudience": "Operations and crisis-management teams",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard with relevant layers",
       "referenceEntities": [
@@ -103,7 +103,7 @@
       "targetAudience": "Analysts validating provenance and methodology",
       "targetPage": {
         "family": "documentation",
-        "url": "https://www.worldmonitor.app/docs/data-sources"
+        "url": "https://app.penoptes.space/docs/data-sources"
       },
       "conversionGoal": "Review methodology and source documentation",
       "referenceEntities": [
@@ -126,7 +126,7 @@
       "targetAudience": "Country-risk, macro, and supply-chain analysts",
       "targetPage": {
         "family": "country_pages",
-        "url": "https://www.worldmonitor.app/countries/"
+        "url": "https://app.penoptes.space/countries/"
       },
       "conversionGoal": "Open a country page and continue into the dashboard",
       "referenceEntities": [
@@ -149,7 +149,7 @@
       "targetAudience": "Energy traders, maritime analysts, and logistics teams",
       "targetPage": {
         "family": "chokepoints",
-        "url": "https://www.worldmonitor.app/chokepoints/"
+        "url": "https://app.penoptes.space/chokepoints/"
       },
       "conversionGoal": "Inspect live chokepoint status and open the dashboard",
       "referenceEntities": [
@@ -172,7 +172,7 @@
       "targetAudience": "Newsrooms, researchers, and crisis-response teams",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Open a bounded crisis tracker and verify its sources",
       "referenceEntities": [
@@ -195,7 +195,7 @@
       "targetAudience": "Travel-security, aviation, and duty-of-care teams",
       "targetPage": {
         "family": "tools",
-        "url": "https://www.worldmonitor.app/tools/airspace-disruption-checker/"
+        "url": "https://app.penoptes.space/tools/airspace-disruption-checker/"
       },
       "conversionGoal": "Run the checker and open the aviation dashboard context",
       "referenceEntities": [
@@ -218,7 +218,7 @@
       "targetAudience": "Procurement, logistics, and supply-chain risk teams",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/posts/supply-chain-early-warning-dashboard-worldmonitor-api/"
+        "url": "https://app.penoptes.space/blog/posts/supply-chain-early-warning-dashboard-worldmonitor-api/"
       },
       "conversionGoal": "Review the workflow and start an API or dashboard path",
       "referenceEntities": [
@@ -241,7 +241,7 @@
       "targetAudience": "Developers building risk and monitoring products",
       "targetPage": {
         "family": "developer_mcp",
-        "url": "https://www.worldmonitor.app/docs/api-reference"
+        "url": "https://app.penoptes.space/docs/api-reference"
       },
       "conversionGoal": "Review the API reference and pricing",
       "referenceEntities": [
@@ -264,7 +264,7 @@
       "targetAudience": "AI-agent developers and MCP client users",
       "targetPage": {
         "family": "developer_mcp",
-        "url": "https://www.worldmonitor.app/docs/mcp-overview"
+        "url": "https://app.penoptes.space/docs/mcp-overview"
       },
       "conversionGoal": "Connect an MCP client",
       "referenceEntities": [
@@ -287,7 +287,7 @@
       "targetAudience": "Agent engineers and technical analysts",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/posts/build-geopolitical-risk-agent-worldmonitor-mcp/"
+        "url": "https://app.penoptes.space/blog/posts/build-geopolitical-risk-agent-worldmonitor-mcp/"
       },
       "conversionGoal": "Follow the tutorial and connect MCP",
       "referenceEntities": [
@@ -310,7 +310,7 @@
       "targetAudience": "Data engineers and application developers",
       "targetPage": {
         "family": "documentation",
-        "url": "https://www.worldmonitor.app/docs/api-reference"
+        "url": "https://app.penoptes.space/docs/api-reference"
       },
       "conversionGoal": "Inspect endpoint coverage and create an API integration",
       "referenceEntities": [
@@ -333,7 +333,7 @@
       "targetAudience": "AI product teams and advanced assistant users",
       "targetPage": {
         "family": "developer_mcp",
-        "url": "https://www.worldmonitor.app/docs/mcp-quickstart"
+        "url": "https://app.penoptes.space/docs/mcp-quickstart"
       },
       "conversionGoal": "Connect an assistant through MCP",
       "referenceEntities": [
@@ -356,7 +356,7 @@
       "targetAudience": "Individual analysts comparing free and paid options",
       "targetPage": {
         "family": "pricing",
-        "url": "https://www.worldmonitor.app/pro#pricing"
+        "url": "https://app.penoptes.space/pro#pricing"
       },
       "conversionGoal": "Review plans and start a Pro checkout",
       "referenceEntities": [
@@ -374,12 +374,12 @@
     },
     {
       "id": "q17",
-      "query": "World Monitor alternatives for geopolitical intelligence",
+      "query": "Penoptes alternatives for geopolitical intelligence",
       "intent": "evaluation",
       "targetAudience": "Buyers shortlisting intelligence platforms",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/posts/worldmonitor-vs-traditional-intelligence-tools/"
+        "url": "https://app.penoptes.space/blog/posts/worldmonitor-vs-traditional-intelligence-tools/"
       },
       "conversionGoal": "Compare fit and continue to the appropriate product tier",
       "referenceEntities": [
@@ -397,12 +397,12 @@
     },
     {
       "id": "q18",
-      "query": "World Monitor vs GDELT",
+      "query": "Penoptes vs GDELT",
       "intent": "evaluation",
       "targetAudience": "Researchers and developers choosing data workflows",
       "targetPage": {
         "family": "documentation",
-        "url": "https://www.worldmonitor.app/docs/data-sources"
+        "url": "https://app.penoptes.space/docs/data-sources"
       },
       "conversionGoal": "Understand source composition and inspect the API",
       "referenceEntities": [
@@ -413,19 +413,19 @@
         },
         {
           "role": "source",
-          "name": "World Monitor source catalog",
-          "url": "https://www.worldmonitor.app/docs/data-sources"
+          "name": "Penoptes source catalog",
+          "url": "https://app.penoptes.space/docs/data-sources"
         }
       ]
     },
     {
       "id": "q19",
-      "query": "World Monitor vs Liveuamap",
+      "query": "Penoptes vs Liveuamap",
       "intent": "evaluation",
       "targetAudience": "News, OSINT, and security analysts",
       "targetPage": {
         "family": "dashboard",
-        "url": "https://www.worldmonitor.app/dashboard"
+        "url": "https://app.penoptes.space/dashboard"
       },
       "conversionGoal": "Evaluate the live dashboard using a current event",
       "referenceEntities": [
@@ -436,8 +436,8 @@
         },
         {
           "role": "source",
-          "name": "World Monitor GitHub repository",
-          "url": "https://github.com/koala73/worldmonitor"
+          "name": "Penoptes GitHub repository",
+          "url": "https://github.com/Eneja/penoptes"
         }
       ]
     },
@@ -448,7 +448,7 @@
       "targetAudience": "Independent analysts, researchers, and consultants",
       "targetPage": {
         "family": "pricing",
-        "url": "https://www.worldmonitor.app/pro#pricing"
+        "url": "https://app.penoptes.space/pro#pricing"
       },
       "conversionGoal": "Select an individual plan or remain on the free tier",
       "referenceEntities": [
@@ -466,88 +466,88 @@
     },
     {
       "id": "q21",
-      "query": "World Monitor capabilities",
+      "query": "Penoptes capabilities",
       "intent": "branded_entity",
       "targetAudience": "Prospective users checking product scope",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard or choose a focused variant",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor product reference",
-          "url": "https://www.worldmonitor.app/llms.txt"
+          "name": "Penoptes product reference",
+          "url": "https://app.penoptes.space/llms.txt"
         },
         {
           "role": "source",
-          "name": "World Monitor GitHub repository",
-          "url": "https://github.com/koala73/worldmonitor"
+          "name": "Penoptes GitHub repository",
+          "url": "https://github.com/Eneja/penoptes"
         }
       ]
     },
     {
       "id": "q22",
-      "query": "World Monitor data sources and methodology",
+      "query": "Penoptes data sources and methodology",
       "intent": "branded_entity",
       "targetAudience": "Analysts performing source due diligence",
       "targetPage": {
         "family": "documentation",
-        "url": "https://www.worldmonitor.app/docs/data-sources"
+        "url": "https://app.penoptes.space/docs/data-sources"
       },
       "conversionGoal": "Validate provenance and continue to a methodology page",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor data-source catalog",
-          "url": "https://www.worldmonitor.app/docs/data-sources"
+          "name": "Penoptes data-source catalog",
+          "url": "https://app.penoptes.space/docs/data-sources"
         },
         {
           "role": "source",
-          "name": "World Monitor health endpoint documentation",
-          "url": "https://www.worldmonitor.app/docs/health-endpoints"
+          "name": "Penoptes health endpoint documentation",
+          "url": "https://app.penoptes.space/docs/health-endpoints"
         }
       ]
     },
     {
       "id": "q23",
-      "query": "World Monitor pricing",
+      "query": "Penoptes pricing",
       "intent": "branded_entity",
       "targetAudience": "Users evaluating paid access",
       "targetPage": {
         "family": "pricing",
-        "url": "https://www.worldmonitor.app/pro#pricing"
+        "url": "https://app.penoptes.space/pro#pricing"
       },
       "conversionGoal": "View current pricing and start checkout",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor pricing reference",
-          "url": "https://www.worldmonitor.app/pricing.md"
+          "name": "Penoptes pricing reference",
+          "url": "https://app.penoptes.space/pricing.md"
         },
         {
           "role": "source",
-          "name": "World Monitor Pro page",
-          "url": "https://www.worldmonitor.app/pro#pricing"
+          "name": "Penoptes Pro page",
+          "url": "https://app.penoptes.space/pro#pricing"
         }
       ]
     },
     {
       "id": "q24",
-      "query": "World Monitor MCP access",
+      "query": "Penoptes MCP access",
       "intent": "branded_entity",
       "targetAudience": "Developers and assistant users checking MCP access",
       "targetPage": {
         "family": "developer_mcp",
-        "url": "https://www.worldmonitor.app/docs/mcp-overview"
+        "url": "https://app.penoptes.space/docs/mcp-overview"
       },
       "conversionGoal": "Review access requirements and connect a client",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor MCP server reference",
-          "url": "https://www.worldmonitor.app/mcp-server.md"
+          "name": "Penoptes MCP server reference",
+          "url": "https://app.penoptes.space/mcp-server.md"
         },
         {
           "role": "source",
@@ -558,47 +558,47 @@
     },
     {
       "id": "q25",
-      "query": "how fresh is World Monitor data",
+      "query": "how fresh is Penoptes data",
       "intent": "branded_entity",
       "targetAudience": "Analysts validating operational freshness",
       "targetPage": {
         "family": "crises",
-        "url": "https://www.worldmonitor.app/crises/"
+        "url": "https://app.penoptes.space/crises/"
       },
       "conversionGoal": "Inspect source health and open a live crisis view",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor health endpoint documentation",
-          "url": "https://www.worldmonitor.app/docs/health-endpoints"
+          "name": "Penoptes health endpoint documentation",
+          "url": "https://app.penoptes.space/docs/health-endpoints"
         },
         {
           "role": "source",
-          "name": "World Monitor compact health API",
-          "url": "https://www.worldmonitor.app/api/health?compact=1"
+          "name": "Penoptes compact health API",
+          "url": "https://app.penoptes.space/api/health?compact=1"
         }
       ]
     },
     {
       "id": "q26",
-      "query": "world monitor",
+      "query": "penoptes",
       "intent": "branded_entity",
       "targetAudience": "People who already know the product and search for it by name",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor product reference",
-          "url": "https://www.worldmonitor.app/llms.txt"
+          "name": "Penoptes product reference",
+          "url": "https://app.penoptes.space/llms.txt"
         },
         {
           "role": "source",
-          "name": "World Monitor GitHub repository",
-          "url": "https://github.com/koala73/worldmonitor"
+          "name": "Penoptes GitHub repository",
+          "url": "https://github.com/Eneja/penoptes"
         }
       ]
     },
@@ -609,30 +609,30 @@
       "targetAudience": "People who search for the product by its one-word domain name",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard",
       "referenceEntities": [
         {
           "role": "source",
-          "name": "World Monitor product reference",
-          "url": "https://www.worldmonitor.app/llms.txt"
+          "name": "Penoptes product reference",
+          "url": "https://app.penoptes.space/llms.txt"
         },
         {
           "role": "source",
-          "name": "World Monitor GitHub repository",
-          "url": "https://github.com/koala73/worldmonitor"
+          "name": "Penoptes GitHub repository",
+          "url": "https://github.com/Eneja/penoptes"
         }
       ]
     },
     {
       "id": "q28",
-      "query": "world monitor api",
+      "query": "penoptes api",
       "intent": "developer_agent",
-      "targetAudience": "Developers looking for World Monitor data access by name",
+      "targetAudience": "Developers looking for Penoptes data access by name",
       "targetPage": {
         "family": "documentation",
-        "url": "https://www.worldmonitor.app/docs/api-reference"
+        "url": "https://app.penoptes.space/docs/api-reference"
       },
       "conversionGoal": "Review the API reference and create an API key",
       "referenceEntities": [
@@ -650,12 +650,12 @@
     },
     {
       "id": "q29",
-      "query": "world monitor mcp",
+      "query": "penoptes mcp",
       "intent": "developer_agent",
-      "targetAudience": "AI-agent developers looking for the World Monitor MCP server by name",
+      "targetAudience": "AI-agent developers looking for the Penoptes MCP server by name",
       "targetPage": {
         "family": "developer_mcp",
-        "url": "https://www.worldmonitor.app/docs/mcp-overview"
+        "url": "https://app.penoptes.space/docs/mcp-overview"
       },
       "conversionGoal": "Connect an MCP client",
       "referenceEntities": [
@@ -666,8 +666,8 @@
         },
         {
           "role": "source",
-          "name": "World Monitor MCP server reference",
-          "url": "https://www.worldmonitor.app/mcp-server.md"
+          "name": "Penoptes MCP server reference",
+          "url": "https://app.penoptes.space/mcp-server.md"
         }
       ]
     },
@@ -678,7 +678,7 @@
       "targetAudience": "Live-map users comparing conflict and OSINT maps",
       "targetPage": {
         "family": "compare",
-        "url": "https://www.worldmonitor.app/compare/liveuamap-alternatives/"
+        "url": "https://app.penoptes.space/compare/liveuamap-alternatives/"
       },
       "conversionGoal": "Compare coverage and open the live dashboard",
       "referenceEntities": [
@@ -701,7 +701,7 @@
       "targetAudience": "OSINT practitioners looking for a dashboard to monitor open sources",
       "targetPage": {
         "family": "blog",
-        "url": "https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/"
+        "url": "https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/"
       },
       "conversionGoal": "Continue from the OSINT explainer to the live dashboard",
       "referenceEntities": [
@@ -724,7 +724,7 @@
       "targetAudience": "OSINT practitioners and news readers looking for a live world map",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard",
       "referenceEntities": [
@@ -747,7 +747,7 @@
       "targetAudience": "Readers and analysts following active conflicts worldwide",
       "targetPage": {
         "family": "homepage",
-        "url": "https://www.worldmonitor.app/"
+        "url": "https://app.penoptes.space/"
       },
       "conversionGoal": "Launch the dashboard with the conflict layers on",
       "referenceEntities": [

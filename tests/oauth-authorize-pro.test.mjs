@@ -120,7 +120,7 @@ async function makeDeps(overrides = {}) {
 }
 
 function makeReq(query) {
-  const url = new URL('https://api.worldmonitor.app/oauth/authorize-pro');
+  const url = new URL('https://api.penoptes.space/oauth/authorize-pro');
   for (const [k, v] of Object.entries(query)) {
     if (v != null) url.searchParams.set(k, v);
   }
@@ -128,7 +128,7 @@ function makeReq(query) {
 }
 
 function makeReqMethod(method) {
-  return new Request('https://api.worldmonitor.app/oauth/authorize-pro?nonce=x&grant=y', { method });
+  return new Request('https://api.penoptes.space/oauth/authorize-pro?nonce=x&grant=y', { method });
 }
 
 // ===========================================================================
@@ -229,7 +229,7 @@ describe('authorizeProHandler — happy path', () => {
     const grant = await makeGrantToken();
     const { deps } = await makeDeps({
       redisGetDel: async (key) => {
-        if (key === `oauth:nonce:${NONCE}`) return { ...BASE_NONCE_REDIS, iss: 'https://www.worldmonitor.app' };
+        if (key === `oauth:nonce:${NONCE}`) return { ...BASE_NONCE_REDIS, iss: 'https://app.penoptes.space' };
         if (key === `mcp-grant:${NONCE}`) return BASE_GRANT_REDIS;
         return null;
       },
@@ -237,7 +237,7 @@ describe('authorizeProHandler — happy path', () => {
     const res = await authorizeProHandler(makeReq({ nonce: NONCE, grant }), deps);
     assert.equal(res.status, 302);
     const loc = new URL(res.headers.get('Location'));
-    assert.equal(loc.searchParams.get('iss'), 'https://www.worldmonitor.app');
+    assert.equal(loc.searchParams.get('iss'), 'https://app.penoptes.space');
     assert.equal(loc.searchParams.get('state'), 'state_round_trip_value');
   });
 
@@ -950,7 +950,7 @@ describe('authorizeProHandler — Enterprise Managed Auth setup', () => {
     ...BASE_NONCE_REDIS,
     client_id: CLAUDE_CLIENT,
     requested_scope: 'ema_issuer:manage',
-    iss: 'https://api.worldmonitor.app',
+    iss: 'https://api.penoptes.space',
   };
   const ADMIN = async () => ({ kind: 'admin', accountId: 'acct_1', accountName: 'Acme' });
 
@@ -974,7 +974,7 @@ describe('authorizeProHandler — Enterprise Managed Auth setup', () => {
     assert.equal(loc.origin + loc.pathname, REDIRECT_URI);
     assert.equal(loc.searchParams.get('code'), FIXED_CODE);
     assert.equal(loc.searchParams.get('state'), 'state_round_trip_value');
-    assert.equal(loc.searchParams.get('iss'), 'https://api.worldmonitor.app');
+    assert.equal(loc.searchParams.get('iss'), 'https://api.penoptes.space');
 
     const codeWrite = setExCalls.find((c) => c.key === `oauth:code:${FIXED_CODE}`);
     assert.deepEqual(codeWrite.value, {
@@ -985,7 +985,7 @@ describe('authorizeProHandler — Enterprise Managed Auth setup', () => {
       redirect_uri: REDIRECT_URI,
       code_challenge: CODE_CHALLENGE,
       scope: 'ema_issuer:manage',
-      iss: 'https://api.worldmonitor.app',
+      iss: 'https://api.penoptes.space',
     });
     assert.equal(issueCalls.length, 0, 'setup never mints an MCP token row');
     assert.deepEqual(contextCalls, [USER_ID]);

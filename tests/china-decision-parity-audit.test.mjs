@@ -595,7 +595,7 @@ describe('China decision-signal audit CLI (#5643)', () => {
 
   it('refuses probe targets that are not public https endpoints', () => {
     for (const url of [
-      'http://www.worldmonitor.app',
+      'http://app.penoptes.space',
       'https://localhost/api',
       'https://127.0.0.1',
       'https://[::1]',
@@ -613,7 +613,7 @@ describe('China decision-signal audit CLI (#5643)', () => {
   });
 
   it('accepts ordinary public probe targets', () => {
-    for (const url of ['https://www.worldmonitor.app', 'https://api-staging.example', 'https://staging.example:8443/base']) {
+    for (const url of ['https://app.penoptes.space', 'https://api-staging.example', 'https://staging.example:8443/base']) {
       const parsed = parseChinaParityAuditArgs(['--url', url]);
       assert.equal(parsed.error, null, `expected ${url} to be accepted`);
       assert.equal(parsed.url, url);

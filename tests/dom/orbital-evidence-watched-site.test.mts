@@ -1,7 +1,7 @@
 /**
  * #10713 unit 1: when a looked-up point falls on a watched site, the evidence
  * sheet names the site and shows its public daily record. The site is matched
- * in the browser; only its registry id is sent to WorldMonitor, never the point.
+ * in the browser; only its registry id is sent to Penoptes, never the point.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 

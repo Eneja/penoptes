@@ -49,14 +49,14 @@ test('dashboard entry opens the actual feed panels with empty arguments', () => 
   assert.equal(publicTool._meta?.['ui/resourceUri'], 'ui://worldmonitor/news-dashboard-v5.html');
   assert.deepEqual(publicTool._meta?.['openai/ui']?.entrypoints, [{type: 'global'}, {type: 'thread'}]);
   assert.deepEqual(publicTool._meta?.['com.google.antigravity/ui']?.entrypoints, [
-    { type: 'aux_pane', title: 'WorldMonitor News & Maps' },
-    { type: 'global', title: 'WorldMonitor News & Maps' },
+    { type: 'aux_pane', title: 'Penoptes News & Maps' },
+    { type: 'global', title: 'Penoptes News & Maps' },
   ]);
   const countryTool = TOOL_REGISTRY.find(t => t.name === 'open_country_brief')!;
   const publicCountryTool = buildPublicTool(countryTool, { compressDescriptions: false });
   assert.deepEqual(publicCountryTool._meta?.['com.google.antigravity/ui']?.entrypoints, [
-    { type: 'aux_pane', title: 'WorldMonitor Country Brief' },
-    { type: 'global', title: 'WorldMonitor Country Brief' },
+    { type: 'aux_pane', title: 'Penoptes Country Brief' },
+    { type: 'global', title: 'Penoptes Country Brief' },
   ]);
 });
 
@@ -99,14 +99,14 @@ test('the news and country views ask Claude and ChatGPT for fullscreen; other vi
 test('dashboard resource serves only the fixed build origin and never forwards credentials', async () => {
   let redirect: RequestRedirect | undefined;
   globalThis.fetch = async (input, init) => {
-    assert.equal(String(input), 'https://www.worldmonitor.app/plugin/plugin.html');
+    assert.equal(String(input), 'https://app.penoptes.space/plugin/plugin.html');
     redirect = init?.redirect;
     assert.equal(new Headers(init?.headers).get('Authorization'), null);
     return new Response('<!DOCTYPE html><html><head></head><body><main id="pluginRoot"></main></body></html>', { headers: { 'Content-Type': 'text/html' } });
   };
   const body = await (await readNewsDashboard(1, {})).json();
   assert.equal(redirect, 'manual');
-  assert.match(body.result.contents[0].text, /<base href="https:\/\/www.worldmonitor.app\/">/);
+  assert.match(body.result.contents[0].text, /<base href="https:\/\/app.penoptes.space\/">/);
   assert.deepEqual(body.result.contents[0]._meta.ui.csp.frameDomains, []);
 });
 
@@ -135,11 +135,11 @@ test('dashboard data uses the existing authenticated endpoint and does not claim
   const tool = TOOL_REGISTRY.find(t => t.name === 'open_news_dashboard')!;
   assert.ok(tool._execute);
   globalThis.fetch = async (input, init) => {
-    assert.equal(String(input), 'https://www.worldmonitor.app/api/news/v1/list-feed-digest?variant=full&lang=en');
+    assert.equal(String(input), 'https://app.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en');
     assert.equal(new Headers(init?.headers).get('X-WorldMonitor-Key'), 'fixture-key');
     return Response.json({ categories: {}, feedStatuses: {}, generatedAt: 'fixture' });
   };
-  const result = await tool._execute({ query: 'shipping', jmespath: 'categories' }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture-key' }, undefined) as Record<string, unknown>;
+  const result = await tool._execute({ query: 'shipping', jmespath: 'categories' }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined) as Record<string, unknown>;
   assert.deepEqual(result.requestedView, { query: 'shipping' });
   assert.equal(result.applied, undefined);
 });
@@ -148,14 +148,14 @@ test('billing denials from the news endpoint propagate instead of becoming empty
   const tool = TOOL_REGISTRY.find(t => t.name === 'open_news_dashboard')!;
   assert.ok(tool._execute);
   globalThis.fetch = async () => Response.json({ error: 'subscription_lapsed' }, { status: 403 });
-  await assert.rejects(tool._execute({}, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture-key' }, undefined));
+  await assert.rejects(tool._execute({}, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined));
 });
 
 test('invalid map-center intent fails validation before any downstream request', async () => {
   const tool = TOOL_REGISTRY.find(t => t.name === 'open_news_dashboard')!;
   assert.ok(tool._execute);
   globalThis.fetch = async () => { throw new Error('Must not fetch'); };
-  await assert.rejects(tool._execute({ map_latitude: 30 }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture-key' }, undefined), { name: 'RpcValidationError' });
+  await assert.rejects(tool._execute({ map_latitude: 30 }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined), { name: 'RpcValidationError' });
 });
 
 test('map layer intent is closed and duplicate selections fail before requesting news', async () => {
@@ -167,7 +167,7 @@ test('map layer intent is closed and duplicate selections fail before requesting
   assert.equal(validate({ map_layers: ['natural', 'natural'] }), false);
   globalThis.fetch = async () => { throw new Error('Must not fetch'); };
   for (const map_layers of [['military'], ['natural', 'natural']]) {
-    await assert.rejects(tool._execute!({ map_layers }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture-key' }, undefined), { name: 'RpcValidationError' });
+    await assert.rejects(tool._execute!({ map_layers }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined), { name: 'RpcValidationError' });
   }
 });
 
@@ -180,14 +180,14 @@ test('headline translation sends the target language through the existing RPC co
     assert.equal(request.lang, '');
     return Response.json({ summary: 'ارتفعت البطالة في ألمانيا', status: 'success' });
   };
-  const result = await tool._execute!({ headlines: ['Germany unemployment rises'], mode: 'translate', lang: 'ar' }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture-key' }, undefined) as Record<string, unknown>;
+  const result = await tool._execute!({ headlines: ['Germany unemployment rises'], mode: 'translate', lang: 'ar' }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined) as Record<string, unknown>;
   assert.equal(result.status, 'success');
 });
 
 test('translation rejects multiple headlines instead of silently dropping all but the first', async () => {
   const tool = TOOL_REGISTRY.find(t => t.name === 'analyze_news_headlines')!;
   globalThis.fetch = async () => { throw new Error('Must not fetch'); };
-  await assert.rejects(tool._execute!({ headlines: ['First', 'Second'], mode: 'translate', lang: 'ar' }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture-key' }, undefined), { name: 'RpcValidationError' });
+  await assert.rejects(tool._execute!({ headlines: ['First', 'Second'], mode: 'translate', lang: 'ar' }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined), { name: 'RpcValidationError' });
 });
 
 test('brief analysis retains the full dashboard variant and requested summary language', async () => {
@@ -200,7 +200,7 @@ test('brief analysis retains the full dashboard variant and requested summary la
     assert.equal(request.lang, 'fr');
     return Response.json({ summary: 'Résumé', status: 'success' });
   };
-  await tool._execute!({ headlines: ['First', 'Second'], lang: 'fr' }, 'https://www.worldmonitor.app', { kind: 'env_key', apiKey: 'fixture-key' }, undefined);
+  await tool._execute!({ headlines: ['First', 'Second'], lang: 'fr' }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined);
 });
 
 test('headline schema advertises the summarize-article per-headline cap', async () => {

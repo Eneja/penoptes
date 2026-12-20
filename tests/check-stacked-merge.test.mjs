@@ -30,7 +30,7 @@ import {
 const PARENT_6996 = Object.freeze({
   number: 6996,
   title: 'fix(aviation): bind budget to live access',
-  html_url: 'https://github.com/koala73/worldmonitor/pull/6996',
+  html_url: 'https://github.com/Eneja/penoptes/pull/6996',
   state: 'closed',
   merged_at: '2026-08-20T12:53:04Z',
   head: { ref: 'fix/aviation-budget-binds-v2' },
@@ -39,7 +39,7 @@ const PARENT_6996 = Object.freeze({
 const CHILD_6997 = Object.freeze({
   number: 6997,
   title: 'fix(aviation): require live access for airport flights',
-  html_url: 'https://github.com/koala73/worldmonitor/pull/6997',
+  html_url: 'https://github.com/Eneja/penoptes/pull/6997',
   state: 'closed',
   merged: true,
   merged_at: '2026-08-20T12:53:16Z',
@@ -51,7 +51,7 @@ const CHILD_6997 = Object.freeze({
 const PARENT_6991 = Object.freeze({
   number: 6991,
   title: 'fix(aviation): cache ttl 900',
-  html_url: 'https://github.com/koala73/worldmonitor/pull/6991',
+  html_url: 'https://github.com/Eneja/penoptes/pull/6991',
   state: 'closed',
   merged_at: '2026-08-20T11:13:25Z',
   head: { ref: 'fix/aviation-cache-ttl-900' },
@@ -60,7 +60,7 @@ const PARENT_6991 = Object.freeze({
 const CHILD_6993 = Object.freeze({
   number: 6993,
   title: 'fix(aviation): stacked follow-up',
-  html_url: 'https://github.com/koala73/worldmonitor/pull/6993',
+  html_url: 'https://github.com/Eneja/penoptes/pull/6993',
   state: 'closed',
   merged: true,
   merged_at: '2026-08-20T11:28:36Z',
@@ -445,7 +445,7 @@ describe('checkStackedMerge orchestrator', () => {
         },
         create: (issue) => {
           created.push(issue);
-          return { number: 7007, html_url: 'https://github.com/koala73/worldmonitor/issues/7007' };
+          return { number: 7007, html_url: 'https://github.com/Eneja/penoptes/issues/7007' };
         },
         comment: (prNumber, body) => {
           comments.push({ prNumber, body });
@@ -498,7 +498,7 @@ describe('checkStackedMerge orchestrator', () => {
         number: 7003,
         merged: true,
         merge_commit_sha: 'e'.repeat(40),
-        html_url: 'https://github.com/koala73/worldmonitor/pull/7003',
+        html_url: 'https://github.com/Eneja/penoptes/pull/7003',
         title: 're-land',
         base: { ref: 'main', repo: { owner: { login: 'koala73' } } },
       }, { action: 'closed' }),
@@ -688,7 +688,7 @@ describe('CLI replay of the recorded tombstone', () => {
       writeFileSync(ghPath, `#!/bin/sh
 case "$*" in
   *pulls/6997) echo '{"number":6997,"base":{"ref":"fix/aviation-budget-binds-v2"}}' ;;
-  *) echo '[[{"number":6996,"merged_at":"2026-08-20T12:53:04Z","title":"parent","html_url":"https://github.com/koala73/worldmonitor/pull/6996","state":"closed","base":{"ref":"main"}}]]' ;;
+  *) echo '[[{"number":6996,"merged_at":"2026-08-20T12:53:04Z","title":"parent","html_url":"https://github.com/Eneja/penoptes/pull/6996","state":"closed","base":{"ref":"main"}}]]' ;;
 esac
 `);
       chmodSync(ghPath, 0o755);
@@ -840,7 +840,7 @@ console.log(JSON.stringify(answer));
 const PARENT_8518 = Object.freeze({
   number: 8518,
   title: 'fix(live-news): play Live News through the verified live video session (3/5)',
-  html_url: 'https://github.com/koala73/worldmonitor/pull/8518',
+  html_url: 'https://github.com/Eneja/penoptes/pull/8518',
   state: 'closed',
   merged: true,
   merged_at: '2026-09-22T20:45:49Z',
@@ -1180,7 +1180,7 @@ describe('retargetStackedChildren executor', () => {
   const PARENT_9950 = Object.freeze({
     number: 9950,
     title: 'feat(feedback): add POST /api/feedback/v1/submit-report',
-    html_url: 'https://github.com/koala73/worldmonitor/pull/9950',
+    html_url: 'https://github.com/Eneja/penoptes/pull/9950',
     state: 'closed',
     merged: true,
     merged_at: '2026-11-01T07:49:53Z',
@@ -1190,7 +1190,7 @@ describe('retargetStackedChildren executor', () => {
   const CHILD_9958 = Object.freeze({
     number: 9958,
     title: 'feat(mcp): add report_issue, the agent feedback tool',
-    html_url: 'https://github.com/koala73/worldmonitor/pull/9958',
+    html_url: 'https://github.com/Eneja/penoptes/pull/9958',
     state: 'closed',
     merged: false,
     merged_at: null,

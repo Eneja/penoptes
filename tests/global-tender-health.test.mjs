@@ -469,7 +469,7 @@ test('Contracts Finder health checks the canonical payload, not the positive sou
       return { result: 'OK' };
     })));
   });
-  const read = async () => (await handler(new Request('https://api.worldmonitor.app/api/health?compact=1'))).json();
+  const read = async () => (await handler(new Request('https://api.penoptes.space/api/health?compact=1'))).json();
   const initial = await read();
   assert.equal(initial.problems[CF_NAME].containmentUntil, new Date(CF_NOW + CF_CONTAIN_MS).toISOString());
   canonical = await failedEmptyContractsFinder();

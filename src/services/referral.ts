@@ -109,7 +109,7 @@ export type ShareResult = 'shared' | 'copied' | 'blocked' | 'error';
 
 export async function shareReferral(profile: ReferralProfile): Promise<ShareResult> {
   const url = profile.shareUrl;
-  const text = 'Get geopolitical intelligence in a daily editorial brief. Join me on WorldMonitor:';
+  const text = 'Get geopolitical intelligence in a daily editorial brief. Join me on Penoptes:';
   // Web Share — mobile primary path.
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {

@@ -100,7 +100,7 @@ function installRedisMock({ activated, meta }) {
 }
 
 async function seedHealthEntry() {
-  const response = await handleSeedHealth(new Request('https://api.worldmonitor.app/api/seed-health', {
+  const response = await handleSeedHealth(new Request('https://api.penoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   }), { now });
   return (await response.json()).seeds['orbital:sites'];

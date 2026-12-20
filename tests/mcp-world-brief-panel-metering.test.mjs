@@ -30,7 +30,7 @@ describe('World Brief closed paid admission', () => {
     delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
     seed = payload();
     globalThis.fetch = async (input, options) => {
-      const url = new URL(String(input)); assert.equal(url.origin, 'https://api.worldmonitor.app');
+      const url = new URL(String(input)); assert.equal(url.origin, 'https://api.penoptes.space');
       assert.equal(url.pathname, '/api/infrastructure/v1/get-bootstrap-data'); assert.equal(url.search, '?keys=insights');
       assert.ok(options.headers['User-Agent']); assert.ok(options.signal); calls.push({ url: url.href, method: options.method ?? 'GET' });
       if (advance !== null) { now = advance; advance = null; }
@@ -225,7 +225,7 @@ describe('World Brief closed paid admission', () => {
     process.env.WORLDMONITOR_VALID_KEYS = 'world-brief-fixture-operator';
     const bundle = makeProDeps();
     for (const args of [{}, { geo_context: 17 }]) {
-      const request = new Request('https://worldmonitor.app/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': process.env.WORLDMONITOR_VALID_KEYS }, body: JSON.stringify(callBody('get_world_brief', args)) });
+      const request = new Request('https://penoptes.space/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': process.env.WORLDMONITOR_VALID_KEYS }, body: JSON.stringify(callBody('get_world_brief', args)) });
       const body = await (await handler(request, bundle.deps)).json();
       if (args.geo_context !== undefined) assert.equal(body.error?.code, -32602);
       else { assert.equal(body.error, undefined); assert.equal(body.result.structuredContent.panelRequest, undefined); }

@@ -57,7 +57,7 @@ const PINNED_REPRESENTATIVE_FIXTURE_CONTRACTS = Object.freeze({
 
 test('frozen production ledger is complete and cannot shrink silently', () => {
   assert.equal(PRODUCTION_CAPTURE.capturedAt, '2026-08-21T14:51:50Z');
-  assert.equal(PRODUCTION_CAPTURE.origin, 'https://worldmonitor.app');
+  assert.equal(PRODUCTION_CAPTURE.origin, 'https://penoptes.space');
   assert.match(PRODUCTION_CAPTURE.completeness, /missing: \[\]/);
   assert.match(PRODUCTION_CAPTURE.limitation, /not the full daily #7047 U1\/RUM baseline/);
 

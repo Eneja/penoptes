@@ -1,10 +1,10 @@
 ---
 title: "Seed Pipeline and Edge Functions"
 sidebarTitle: "Seeds & edge functions"
-description: "The Railway seed data pipeline, per-domain edge function architecture, cold-start optimization and single-deployment variant consolidation in World Monitor."
+description: "The Railway seed data pipeline, per-domain edge function architecture, cold-start optimization and single-deployment variant consolidation in Penoptes."
 ---
 
-Part of the [Architecture and Design Philosophy](/architecture) guide, which indexes every topic. For deployment topology, directory layout and CI/CD, see [`ARCHITECTURE.md`](https://github.com/koala73/worldmonitor/blob/main/ARCHITECTURE.md).
+Part of the [Architecture and Design Philosophy](/architecture) guide, which indexes every topic. For deployment topology, directory layout and CI/CD, see [`ARCHITECTURE.md`](https://github.com/Eneja/penoptes/blob/main/ARCHITECTURE.md).
 
 ---
 
@@ -59,7 +59,7 @@ Seeds use `cachedFetchJson` with in-flight promise coalescing — if a seed run 
 
 ### Edge Function Architecture
 
-World Monitor uses Vercel Edge Functions as a lightweight API layer, split into two generations. Legacy endpoints in `api/*.js` each handle a single data source concern — proxying, caching, or transforming external APIs. The newer proto-first endpoints use **per-domain thin entry points**, each importing only its own handler module. This replaced the original monolithic gateway that loaded every domain on each cold start. Each domain's function tree-shakes to include only its dependencies, reducing cold-start time by ~85% (sub-100ms for most endpoints vs. 500ms+ with the monolithic handler). A shared `server/gateway.ts` provides common routing logic. Both generations coexist, with new features built proto-first. This architecture avoids a monolithic backend while keeping API keys server-side:
+Penoptes uses Vercel Edge Functions as a lightweight API layer, split into two generations. Legacy endpoints in `api/*.js` each handle a single data source concern — proxying, caching, or transforming external APIs. The newer proto-first endpoints use **per-domain thin entry points**, each importing only its own handler module. This replaced the original monolithic gateway that loaded every domain on each cold start. Each domain's function tree-shakes to include only its dependencies, reducing cold-start time by ~85% (sub-100ms for most endpoints vs. 500ms+ with the monolithic handler). A shared `server/gateway.ts` provides common routing logic. Both generations coexist, with new features built proto-first. This architecture avoids a monolithic backend while keeping API keys server-side:
 
 - **RSS Proxy** — domain-allowlisted proxy for the registered feed catalog, preventing CORS issues and hiding origin servers. The Edge proxy and Railway relay both keep redirects manual and re-check the RSS domain allowlist before every hop. Feeds from domains that block Vercel IPs are automatically routed through the Railway relay.
 - **AI Pipeline** — Ollama and OpenRouter summarization edge functions with Redis deduplication, so identical headlines across concurrent users only trigger one LLM call. The classify-event endpoint pauses its queue on 500 errors to avoid wasting API quota.
@@ -89,12 +89,12 @@ All published dashboard variants serve from a **single Vercel deployment**. The 
 
 | Hostname | Variant |
 | --- | --- |
-| `tech.worldmonitor.app` | `tech` |
-| `finance.worldmonitor.app` | `finance` |
-| `commodity.worldmonitor.app` | `commodity` |
-| `happy.worldmonitor.app` | `happy` |
-| `energy.worldmonitor.app` | `energy` |
-| `worldmonitor.app` (default) | `full` |
+| `tech.penoptes.space` | `tech` |
+| `finance.penoptes.space` | `finance` |
+| `commodity.penoptes.space` | `commodity` |
+| `happy.penoptes.space` | `happy` |
+| `energy.penoptes.space` | `energy` |
+| `penoptes.space` (default) | `full` |
 
 On the desktop app, the variant is stored in `localStorage['worldmonitor-variant']` and can be switched without rebuilding. The variant selector in the header bar navigates between deployed domains on the web or toggles the localStorage value on desktop.
 
@@ -103,4 +103,4 @@ This architecture replaced the original multi-deployment approach (separate Verc
 - **Instant switching** — users toggle variants in the header bar without a full page navigation or DNS lookup
 - **Shared CDN cache** — the static SPA assets are identical across variants; only runtime configuration differs. CDN cache hit rates are 4× higher than with separate deployments
 - **Single CI pipeline** — one build, one deployment, one set of edge functions. No cross-deployment configuration drift
-- **Social bot routing** — the OG image endpoint generates variant-specific preview cards based on the requesting hostname, so sharing a Tech Monitor link produces tech-branded social previews
+- **Social bot routing** — the OG image endpoint generates variant-specific preview cards based on the requesting hostname, so sharing a Penoptes Tech link produces tech-branded social previews

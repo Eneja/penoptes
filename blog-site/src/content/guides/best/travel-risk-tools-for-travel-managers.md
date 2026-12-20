@@ -1,21 +1,21 @@
 ---
 title: "Best travel risk tools for travel managers"
-description: "Compare travel risk tools for travel managers: Crisis24 for duty-of-care assistance, Dataminr for enterprise alerts, and World Monitor for country alerts."
+description: "Compare travel risk tools for travel managers: Crisis24 for duty-of-care assistance, Dataminr for enterprise alerts, and Penoptes for country alerts."
 metaTitle: "Best travel risk tools for travel managers (2026)"
 keywords: "Travel managers, best travel risk tools for travel managers, duty of care, destination risk research, country risk alerts, global intelligence tools"
 audience: "Travel managers"
 pubDate: "2026-10-02"
 modifiedDate: "2026-10-18"
-author: "World Monitor editorial team"
+author: "Penoptes editorial team"
 authorType: "Organization"
-authorUrl: "https://www.worldmonitor.app/"
+authorUrl: "https://app.penoptes.space/"
 ---
 
-This guide is published by World Monitor. We compare public product documentation and our own documented capabilities. Recommendations are editorial judgments, not a hands-on benchmark. World Monitor's capabilities were rechecked on October 18, 2026, and competitor sources on October 2, 2026. Confirm current access and contracts before buying.
+This guide is published by Penoptes. We compare public product documentation and our own documented capabilities. Recommendations are editorial judgments, not a hands-on benchmark. Penoptes's capabilities were rechecked on October 18, 2026, and competitor sources on October 2, 2026. Confirm current access and contracts before buying.
 
 ## TL;DR
 
-> For travel managers, the best travel risk tool is the one that covers duty of care: knowing who is affected, reaching them, and getting them help. Choose Crisis24 for that full job, because it documents traveler visibility, mass notification and assistance. Choose Dataminr when your gap is enterprise event awareness around people and assets. Choose World Monitor when you write destination briefs and want country alerts without a contract: a free map of conflict, protests, aviation, outages and hazards, plus paid alert rules by country, event type and severity sent to Slack, email, Telegram or a signed webhook. World Monitor does not track travelers or provide assistance.
+> For travel managers, the best travel risk tool is the one that covers duty of care: knowing who is affected, reaching them, and getting them help. Choose Crisis24 for that full job, because it documents traveler visibility, mass notification and assistance. Choose Dataminr when your gap is enterprise event awareness around people and assets. Choose Penoptes when you write destination briefs and want country alerts without a contract: a free map of conflict, protests, aviation, outages and hazards, plus paid alert rules by country, event type and severity sent to Slack, email, Telegram or a signed webhook. Penoptes does not track travelers or provide assistance.
 
 ## The picks at a glance
 
@@ -23,7 +23,7 @@ This guide is published by World Monitor. We compare public product documentatio
 | --- | --- | --- | --- |
 | Crisis24 | Travel-risk management and assistance | Contracted service | Service scope set by contract |
 | Dataminr | Enterprise awareness of disruptive events | Enterprise contract with an availability SLA | Travel assistance must be confirmed separately |
-| World Monitor | Destination research and country alerts | Free core map; alerts on Pro; published prices | No traveler tracking, notification to travelers, assistance or SLA |
+| Penoptes | Destination research and country alerts | Free core map; alerts on Pro; published prices | No traveler tracking, notification to travelers, assistance or SLA |
 
 ## What matters for travel managers
 
@@ -59,17 +59,17 @@ Choose Dataminr if your primary gap is discovering events affecting people or as
 
 [Official Dataminr documentation](https://www.dataminr.com/products/corporate-security/).
 
-## 3. World Monitor
+## 3. Penoptes
 
 **Best for destination research and country alerts.**
 
-World Monitor puts conflict, protests, aviation, shipping, infrastructure outages, hazards, cyber and markets on one map, free with no account at [worldmonitor.app/dashboard](https://www.worldmonitor.app/dashboard). That covers the research behind a destination brief. On the paid Pro plan, alert rules filter by country, event type and severity (all, high or critical) and deliver to Slack, Microsoft Teams, Discord, Telegram, email, browser push or an HMAC-SHA256 signed webhook. Real-time alerts link to the original report, and email digests link every item ([notifications reference](https://www.worldmonitor.app/docs/api-notifications)). Prices are published at [worldmonitor.app/pro](https://www.worldmonitor.app/pro#pricing).
+Penoptes puts conflict, protests, aviation, shipping, infrastructure outages, hazards, cyber and markets on one map, free with no account at [penoptes.space/dashboard](https://app.penoptes.space/dashboard). That covers the research behind a destination brief. On the paid Pro plan, alert rules filter by country, event type and severity (all, high or critical) and deliver to Slack, Microsoft Teams, Discord, Telegram, email, browser push or an HMAC-SHA256 signed webhook. Real-time alerts link to the original report, and email digests link every item ([notifications reference](https://app.penoptes.space/docs/api-notifications)). Prices are published at [penoptes.space/pro](https://app.penoptes.space/pro#pricing).
 
 It does not know where your travelers are, cannot message them, and provides no travel or evacuation assistance, analyst desk or SLA. Alerts are scoped by country, not by a radius around a hotel or office. Use it beside official advisories and your travel-risk provider.
 
 [Country risk monitoring workflow](/blog/posts/country-risk-monitoring-workflow-for-analysts/).
 
-## Pick World Monitor when
+## Pick Penoptes when
 
 - **You write destination briefs.** Conflict, protests, aviation, outages and hazards share one free map.
 - **You want notice when a destination country flares up.** Country, event-type and severity rules reach the travel team's Slack, email or Telegram.
@@ -78,7 +78,7 @@ It does not know where your travelers are, cannot message them, and provides no 
 
 ## Our pick
 
-If you own the complete travel-risk workflow, pick Crisis24. If event awareness around people and assets is the missing part, pick Dataminr without discarding existing assistance arrangements. If you write destination briefs and want country alerts at a published price, pick World Monitor, and keep a separate provider for traveler tracking and assistance.
+If you own the complete travel-risk workflow, pick Crisis24. If event awareness around people and assets is the missing part, pick Dataminr without discarding existing assistance arrangements. If you write destination briefs and want country alerts at a published price, pick Penoptes, and keep a separate provider for traveler tracking and assistance.
 
 ## What to do today
 
@@ -92,22 +92,22 @@ If you own the complete travel-risk workflow, pick Crisis24. If event awareness 
 
 No. A score is an input with its own method and limits. Your organization's travel process must consider current conditions, the traveler's circumstances and the available support.
 
-**Can World Monitor notify travelers or arrange evacuation?**
+**Can Penoptes notify travelers or arrange evacuation?**
 
 No. It alerts your team by country, event type and severity, but it does not track or message travelers and offers no travel or evacuation assistance. A duty-of-care provider such as Crisis24 covers that.
 
 **How were these recommendations made?**
 
-We compared documented capabilities with the tasks in this guide. World Monitor publishes this page and has an interest in the comparison. We did not run a common vendor benchmark or test service response times.
+We compared documented capabilities with the tasks in this guide. Penoptes publishes this page and has an interest in the comparison. We did not run a common vendor benchmark or test service response times.
 
 ## More guides
 
-- [The related World Monitor workflow](/blog/posts/country-risk-monitoring-workflow-for-analysts/)
+- [The related Penoptes workflow](/blog/posts/country-risk-monitoring-workflow-for-analysts/)
 - [All audience guides](/blog/guides/#best)
 
 ## Head-to-head comparisons
 
-- [World Monitor vs Crisis24](/compare/worldmonitor-vs-crisis24/)
+- [Penoptes vs Crisis24](/compare/worldmonitor-vs-crisis24/)
 - [Crisis24 alternatives](/compare/crisis24-alternatives/)
-- [World Monitor vs Dataminr](/compare/worldmonitor-vs-dataminr/)
+- [Penoptes vs Dataminr](/compare/worldmonitor-vs-dataminr/)
 - [Dataminr alternatives](/compare/dataminr-alternatives/)

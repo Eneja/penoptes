@@ -13,7 +13,7 @@
 # environment: OPENROUTER_API_KEY, ANTHROPIC_API_KEY, EXA_API_KEY.
 
 target:
-  url: https://www.worldmonitor.app
+  url: https://app.penoptes.space
   name: ""
   description: ""
   competitors: ["Liveuamap", "ACLED", "GDELT", "Dataminr", "Recorded Future", "DeepStateMap"]

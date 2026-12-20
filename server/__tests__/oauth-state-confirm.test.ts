@@ -17,19 +17,19 @@ const ROUTES = [
   {
     name: 'discord',
     modulePath: '../../api/discord/oauth/start.ts',
-    url: 'https://worldmonitor.app/api/discord/oauth/start',
+    url: 'https://penoptes.space/api/discord/oauth/start',
     clientId: 'DISCORD_CLIENT_ID',
     redirect: 'DISCORD_REDIRECT_URI',
-    redirectValue: 'https://worldmonitor.app/api/discord/oauth/callback',
+    redirectValue: 'https://penoptes.space/api/discord/oauth/callback',
     host: 'discord.com',
   },
   {
     name: 'slack',
     modulePath: '../../api/slack/oauth/start.ts',
-    url: 'https://worldmonitor.app/api/slack/oauth/start',
+    url: 'https://penoptes.space/api/slack/oauth/start',
     clientId: 'SLACK_CLIENT_ID',
     redirect: 'SLACK_REDIRECT_URI',
-    redirectValue: 'https://worldmonitor.app/api/slack/oauth/callback',
+    redirectValue: 'https://penoptes.space/api/slack/oauth/callback',
     host: 'slack.com',
   },
 ] as const;
@@ -37,7 +37,7 @@ const ROUTES = [
 function requestFor(url: string): Request {
   return new Request(url, {
     method: 'POST',
-    headers: { Authorization: 'Bearer test-jwt', Origin: 'https://worldmonitor.app' },
+    headers: { Authorization: 'Bearer test-jwt', Origin: 'https://penoptes.space' },
   });
 }
 

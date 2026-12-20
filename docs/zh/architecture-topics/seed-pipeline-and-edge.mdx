@@ -1,9 +1,9 @@
 ---
 title: "种子管道与边缘函数"
-description: "World Monitor 的 Railway 种子数据管道、按领域拆分的边缘函数架构、冷启动优化以及单一部署变体合并，说明数据如何写入 Redis 并经由边缘函数提供给仪表盘，以及各环节的失败处理方式，面向评估平台的工程师与希望参与贡献的开发者阅读。"
+description: "Penoptes 的 Railway 种子数据管道、按领域拆分的边缘函数架构、冷启动优化以及单一部署变体合并，说明数据如何写入 Redis 并经由边缘函数提供给仪表盘，以及各环节的失败处理方式，面向评估平台的工程师与希望参与贡献的开发者阅读。"
 ---
 
-本页属于[设计哲学](/zh/architecture)指南，该页索引全部主题。部署拓扑、目录结构与 CI/CD 请参阅 [`ARCHITECTURE.md`](https://github.com/koala73/worldmonitor/blob/main/ARCHITECTURE.md)。
+本页属于[设计哲学](/zh/architecture)指南，该页索引全部主题。部署拓扑、目录结构与 CI/CD 请参阅 [`ARCHITECTURE.md`](https://github.com/Eneja/penoptes/blob/main/ARCHITECTURE.md)。
 
 ---
 
@@ -58,7 +58,7 @@ Railway 定时服务持续用从外部 API 预计算的数据刷新 Redis 缓存
 
 ### 边缘函数架构
 
-World Monitor 使用 Vercel Edge Functions 作为轻量 API 层，分为两代。`api/*.js` 中的遗留端点各自处理单一数据源问题 — 代理、缓存或转换外部 API。较新的 proto 优先端点使用**每领域薄入口点**，每个仅导入其自身的处理器模块。这取代了原来在每次冷启动时加载全部领域的单体网关。每个领域的函数经 tree-shaking 仅包含其依赖，将冷启动时间减少约 85%（大多数端点低于 100ms，而单体处理器需 500ms+）。共享的 `server/gateway.ts` 提供通用路由逻辑。两代共存，新功能以 proto 优先方式构建。此架构避免了单体后端同时保持 API 密钥服务端：
+Penoptes 使用 Vercel Edge Functions 作为轻量 API 层，分为两代。`api/*.js` 中的遗留端点各自处理单一数据源问题 — 代理、缓存或转换外部 API。较新的 proto 优先端点使用**每领域薄入口点**，每个仅导入其自身的处理器模块。这取代了原来在每次冷启动时加载全部领域的单体网关。每个领域的函数经 tree-shaking 仅包含其依赖，将冷启动时间减少约 85%（大多数端点低于 100ms，而单体处理器需 500ms+）。共享的 `server/gateway.ts` 提供通用路由逻辑。两代共存，新功能以 proto 优先方式构建。此架构避免了单体后端同时保持 API 密钥服务端：
 
 - **RSS 代理** — 域名白名单代理，支持完整的订阅源目录，防止 CORS 问题并隐藏源服务器。Edge 代理和 Railway 中继都保持重定向为手动，并在每一跳前重新检查 RSS 域名白名单。来自屏蔽 Vercel IP 的域名的订阅源自动通过 Railway 中继路由。
 - **AI 管道** — Ollama 和 OpenRouter 摘要边缘函数配 Redis 去重，使并发用户间的相同标题仅触发一次 LLM 调用。classify-event 端点在 500 错误时暂停其队列以避免浪费 API 配额。
@@ -84,16 +84,16 @@ World Monitor 使用 Vercel Edge Functions 作为轻量 API 层，分为两代�
 
 ### 单一部署变体合并
 
-所有六个仪表盘变体（World Monitor、Tech Monitor、Finance Monitor、Commodity Monitor、Happy Monitor、Energy Monitor）从**单一 Vercel 部署**提供服务。变体在运行时通过主机名检测确定：
+所有六个仪表盘变体（Penoptes、Penoptes Tech、Penoptes Finance、Penoptes Commodity、Penoptes Good News、Energy Monitor）从**单一 Vercel 部署**提供服务。变体在运行时通过主机名检测确定：
 
 | 主机名 | 变体 |
 | --- | --- |
-| `tech.worldmonitor.app` | `tech` |
-| `finance.worldmonitor.app` | `finance` |
-| `commodity.worldmonitor.app` | `commodity` |
-| `happy.worldmonitor.app` | `happy` |
-| `energy.worldmonitor.app` | `energy` |
-| `worldmonitor.app`（默认） | `full` |
+| `tech.penoptes.space` | `tech` |
+| `finance.penoptes.space` | `finance` |
+| `commodity.penoptes.space` | `commodity` |
+| `happy.penoptes.space` | `happy` |
+| `energy.penoptes.space` | `energy` |
+| `penoptes.space`（默认） | `full` |
 
 在桌面应用上，变体存储在 `localStorage['worldmonitor-variant']` 中，可在不重新构建的情况下切换。标题栏中的变体选择器在 Web 上在已部署域名间导航，或在桌面端切换 localStorage 值。
 
@@ -102,4 +102,4 @@ World Monitor 使用 Vercel Edge Functions 作为轻量 API 层，分为两代�
 - **即时切换** — 用户在标题栏切换变体，无需整页导航或 DNS 查询
 - **共享 CDN 缓存** — 静态 SPA 资源在各变体间相同；只有运行时配置不同。CDN 缓存命中率比独立部署高 4 倍
 - **单一 CI 管道** — 一次构建、一次部署、一套边缘函数。无跨部署配置漂移
-- **社交机器人路由** — OG 图片端点根据请求主机名生成变体专属预览卡片，因此分享 Tech Monitor 链接会生成科技品牌社交预览
+- **社交机器人路由** — OG 图片端点根据请求主机名生成变体专属预览卡片，因此分享 Penoptes Tech 链接会生成科技品牌社交预览

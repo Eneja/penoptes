@@ -110,7 +110,7 @@ function installFetchMock() {
 // about TTL, so it authenticates and lets the auth suite own the gate.
 function ctxFor(path: string) {
   return {
-    request: new Request(`https://worldmonitor.app${path}`, {
+    request: new Request(`https://penoptes.space${path}`, {
       headers: { 'X-WorldMonitor-Key': 'test-key' },
     }),
     pathParams: {},

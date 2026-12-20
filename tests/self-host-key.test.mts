@@ -142,7 +142,7 @@ describe('self-host key boot read', () => {
       assert.equal(h.intervals.length, 0, 'no polling timer');
       assert.equal(changes.count, 1);
 
-      // A premium denial and an explicit refresh on worldmonitor.app make no call.
+      // A premium denial and an explicit refresh on penoptes.space make no call.
       noteSelfHostPremiumDenial();
       await refreshSelfHostKey();
       await settle();
@@ -405,10 +405,10 @@ describe('self-host key save and remove', () => {
 
 it('the hosted site never probes the self-host route', async () => {
   const { isHostedWorldMonitorHost } = await import('../src/services/self-host-key.ts');
-  for (const host of ['worldmonitor.app', 'www.worldmonitor.app', 'tech.worldmonitor.app', 'WWW.WORLDMONITOR.APP']) {
+  for (const host of ['penoptes.space', 'app.penoptes.space', 'tech.penoptes.space', 'WWW.WORLDMONITOR.APP']) {
     assert.equal(isHostedWorldMonitorHost(host), true, host);
   }
-  for (const host of ['localhost', '192.168.1.20', 'worldmonitor.example.org', 'notworldmonitor.app', 'worldmonitor.app.evil.test', undefined]) {
+  for (const host of ['localhost', '192.168.1.20', 'worldmonitor.example.org', 'notpenoptes.space', 'penoptes.space.evil.test', undefined]) {
     assert.equal(isHostedWorldMonitorHost(host), false, String(host));
   }
 });

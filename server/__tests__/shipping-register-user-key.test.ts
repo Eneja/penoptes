@@ -122,7 +122,7 @@ const registerHandler = vi.fn(registerWebhook);
 const routes = createShippingV2ServiceRoutes({ listWebhooks: vi.fn(), registerWebhook: registerHandler, routeIntelligence: vi.fn() }, serverOptions);
 const gateway = createDomainGateway(routes);
 const payload = { callbackUrl: 'https://93.184.216.34/hook', chokepointIds: ['suez'], alertThreshold: 50 };
-const request = (key?: string, extra: Record<string, string> = {}, body = payload) => new Request('https://www.worldmonitor.app/api/v2/shipping/webhooks', {
+const request = (key?: string, extra: Record<string, string> = {}, body = payload) => new Request('https://app.penoptes.space/api/v2/shipping/webhooks', {
   method: 'POST', headers: { 'Content-Type': 'application/json', ...(key ? { 'X-Api-Key': key } : {}), ...extra }, body: JSON.stringify(body),
 });
 const context = { waitUntil: () => {} };
@@ -203,7 +203,7 @@ test('enterprise cookie keeps its owner with an anonymous header', async () => {
 });
 
 const manage = (subscriberId: string, action: string, key?: string, extra: Record<string, string> = {}) => {
-  const req = new Request(`https://www.worldmonitor.app/api/v2/shipping/webhooks/${subscriberId}${action ? `/${action}` : ''}`, {
+  const req = new Request(`https://app.penoptes.space/api/v2/shipping/webhooks/${subscriberId}${action ? `/${action}` : ''}`, {
     method: action ? 'POST' : 'GET', headers: { ...(key ? { 'X-Api-Key': key } : {}), ...extra },
   });
   return action ? actionHandler(req) : statusHandler(req);
@@ -288,9 +288,9 @@ for (const action of ['', 'rotate-secret', 'reactivate']) {
 }
 
 test('management preflight allows POST', async () => {
-  const res = await actionHandler(new Request('https://www.worldmonitor.app/api/v2/shipping/webhooks/wh_test/rotate-secret', {
+  const res = await actionHandler(new Request('https://app.penoptes.space/api/v2/shipping/webhooks/wh_test/rotate-secret', {
     method: 'OPTIONS',
-    headers: { Origin: 'https://worldmonitor.app' },
+    headers: { Origin: 'https://penoptes.space' },
   }));
   expect(res.status).toBe(204);
   expect(res.headers.get('Access-Control-Allow-Methods')).toBe('POST, OPTIONS');

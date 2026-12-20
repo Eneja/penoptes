@@ -46,9 +46,9 @@ const DEPLOYED_ROUTES = new Map<string, string>([
 ]);
 
 const ENGLISH_ONLY_DOCUMENTS = [
-  { path: 'index.html', canonical: 'https://www.worldmonitor.app/dashboard' },
-  { path: 'pro-test/index.html', canonical: 'https://www.worldmonitor.app/pro' },
-  { path: 'public/pro/index.html', canonical: 'https://www.worldmonitor.app/pro' },
+  { path: 'index.html', canonical: 'https://app.penoptes.space/dashboard' },
+  { path: 'pro-test/index.html', canonical: 'https://app.penoptes.space/pro' },
+  { path: 'public/pro/index.html', canonical: 'https://app.penoptes.space/pro' },
 ];
 
 const clusterEntries = () => landingHreflangCluster().map(({ hreflang, href }): [string, string] => [hreflang, href]);
@@ -258,12 +258,12 @@ describe('international SEO application-locale mode (#5666)', { skip: shouldSkip
 
     for (const locale of locales) {
       for (const [route] of DEPLOYED_ROUTES) {
-        const request = new URL(route, 'https://www.worldmonitor.app');
+        const request = new URL(route, 'https://app.penoptes.space');
         request.searchParams.set('lang', locale);
         const response = await fetchStaticRoute(request.href);
         assert.equal(response.status, 200, `${request.href}: HTTP status`);
         const document = parseDocument(response.body);
-        assert.equal(document.canonical, new URL(route, 'https://www.worldmonitor.app').href, `${request.href}: base canonical`);
+        assert.equal(document.canonical, new URL(route, 'https://app.penoptes.space').href, `${request.href}: base canonical`);
         for (const href of document.hreflang.values()) {
           assert.equal(new URL(href).search, '', `${request.href}: hreflang must not use query-string targets`);
         }
@@ -286,7 +286,7 @@ describe('international SEO application-locale mode (#5666)', { skip: shouldSkip
       );
     }
     for (const route of ['/dashboard', '/pro']) {
-      const url = new URL(route, 'https://www.worldmonitor.app').href;
+      const url = new URL(route, 'https://app.penoptes.space').href;
       assert.deepEqual(await validateHreflangCluster(url, fetchStaticRoute), [], url);
     }
   });

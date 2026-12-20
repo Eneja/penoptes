@@ -2056,7 +2056,7 @@ describe('pre-crisis and current-flows Gulf share baselines (Comtrade monthly, r
 describe('get-country-cost-shock surfaces an unmodeled oil scenario as unavailable', () => {
   const ORIGINAL_VALID_KEYS = process.env.WORLDMONITOR_VALID_KEYS;
   const premiumCtx = () => ({
-    request: new Request('https://api.worldmonitor.app/api/supply-chain/v1/get-country-cost-shock', {
+    request: new Request('https://api.penoptes.space/api/supply-chain/v1/get-country-cost-shock', {
       headers: { 'X-WorldMonitor-Key': 'wm_shock_fixture' },
     }),
   });

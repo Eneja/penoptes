@@ -1,15 +1,15 @@
 ---
 title: "咽喉要道方法论"
-description: "World Monitor 如何对全球 13 个受监控的海事咽喉要道进行评分，其中包括基于 EIA 能源基线通行量校准的七项实时流量子集：霍尔木兹、马六甲、苏伊士、曼德海峡、土耳其海峡、丹麦海峡与巴拿马运河，详解评分算法权重、数据来源、更新频率与全球油气航运态势的方法论。"
+description: "Penoptes 如何对全球 13 个受监控的海事咽喉要道进行评分，其中包括基于 EIA 能源基线通行量校准的七项实时流量子集：霍尔木兹、马六甲、苏伊士、曼德海峡、土耳其海峡、丹麦海峡与巴拿马运河，详解评分算法权重、数据来源、更新频率与全球油气航运态势的方法论。"
 ---
 
-_本方法论由 World Monitor 创始人 [Elie Habib](https://www.worldmonitor.app/blog/authors/elie-habib/) 维护。已发布的修订记录在[更正日志](/zh/corrections)中。_
+_本方法论由 Penoptes 创始人 [Elie Habib](https://app.penoptes.space/blog/authors/elie-habib/) 维护。已发布的修订记录在[更正日志](/zh/corrections)中。_
 
 ## 从这里开始
 
 少数几条狭窄水道，承担着与其宽度极不相称的世界贸易份额。仅霍尔木兹海峡的基线通行量就约为每日 2100 万桶——大致相当于全球石油液体消费量的五分之一。关掉其中任何一条，影响会在几周内抵达每一块大陆。
 
-WorldMonitor 监控其中 13 条，并持续回答：**这里出问题了吗？谁会受影响？**
+Penoptes 监控其中 13 条，并持续回答：**这里出问题了吗？谁会受影响？**
 
 ### 一行咽喉要道数据告诉你什么
 
@@ -34,7 +34,7 @@ WorldMonitor 监控其中 13 条，并持续回答：**这里出问题了吗？�
 
 ## 我们追踪什么
 
-WorldMonitor 在规范咽喉要道注册表和 `GetChokepointStatus` RPC 中拥有 **13 个受监测水道**。状态 RPC 为每个规范 id 返回一行：
+Penoptes 在规范咽喉要道注册表和 `GetChokepointStatus` RPC 中拥有 **13 个受监测水道**。状态 RPC 为每个规范 id 返回一行：
 `suez`、`malacca_strait`、`hormuz_strait`、`bab_el_mandeb`、`panama`、
 `taiwan_strait`、`cape_of_good_hope`、`gibraltar`、`bosphorus`、
 `korea_strait`、`dover_strait`、`kerch_strait` 和 `lombok_strait`。
@@ -216,11 +216,11 @@ top1 * 0.5 + top2 * 0.3 + top3 * 0.2
 所有受监测咽喉要道的每日状态以开放数据集的形式发布，采用
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可，无需密钥或注册。
 
-- [最新快照（JSON）](https://www.worldmonitor.app/data/v1/chokepoints/latest.json)
-- [最新快照（CSV）](https://www.worldmonitor.app/data/v1/chokepoints/latest.csv)
-- [可用日期](https://www.worldmonitor.app/data/v1/chokepoints/index.json)
-- [数据说明（英文）](https://www.worldmonitor.app/data/v1/chokepoints/README.md)：字段、未公开字段、许可和限制
-- [JSON Schema](https://www.worldmonitor.app/data/v1/chokepoints/schema.json)
+- [最新快照（JSON）](https://app.penoptes.space/data/v1/chokepoints/latest.json)
+- [最新快照（CSV）](https://app.penoptes.space/data/v1/chokepoints/latest.csv)
+- [可用日期](https://app.penoptes.space/data/v1/chokepoints/index.json)
+- [数据说明（英文）](https://app.penoptes.space/data/v1/chokepoints/README.md)：字段、未公开字段、许可和限制
+- [JSON Schema](https://app.penoptes.space/data/v1/chokepoints/schema.json)
 
 每天约 06:23 UTC 发布一份快照，数据来自本页所述的公开
 `GetChokepointStatus` 响应。每天还会保留一份按日期命名的文件
@@ -234,7 +234,7 @@ EIA 基线和 PortWatch 原始计数等第三方数据不包含在数据集中�
   水道尚未发布 mb/d 估算。
 - 多佛尔海峡实时流量行当前映射到 EIA `danish` 基线 id。
   请将 `baselineMbd` 视为来源参考，将 `id` 视为规范的
-  WorldMonitor 行 id。
+  Penoptes 行 id。
 - AIS 和 PortWatch 覆盖在严重干扰或冲突密集
   地区附近可能下降。缺失的上游覆盖以不可用数据呈现，而非
   被合成为零交通。
@@ -246,4 +246,4 @@ EIA 基线和 PortWatch 原始计数等第三方数据不包含在数据集中�
 
 请参阅 [`/corrections`](/zh/corrections) 了解计划的修订日志格式。如果您
 今天发现一个错误的数字，请在
-[公开仓库](https://github.com/koala73/worldmonitor/issues) 提交一个 GitHub issue。
+[公开仓库](https://github.com/Eneja/penoptes/issues) 提交一个 GitHub issue。

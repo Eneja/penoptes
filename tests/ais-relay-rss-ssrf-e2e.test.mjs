@@ -366,7 +366,7 @@ const EDGE_HEADER_CASES = [
   {
     target: 'www.bleepingcomputer.com',
     feedPath: '/feed/',
-    required: { 'user-agent': 'WorldMonitor/1.0 (+https://www.worldmonitor.app)' },
+    required: { 'user-agent': 'WorldMonitor/1.0 (+https://app.penoptes.space)' },
     refuse: 'challenge',
   },
 ];

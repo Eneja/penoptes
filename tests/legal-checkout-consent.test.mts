@@ -31,7 +31,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SRC = join(ROOT, 'src');
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');
 
-const ORIGIN = 'https://worldmonitor.app';
+const ORIGIN = 'https://penoptes.space';
 
 /**
  * Call sites only. A bare `startCheckout` substring also matches the dozen

@@ -49,7 +49,7 @@ function readyChecks() {
   };
 }
 
-function localRunner(root, { offline = true, status = '', detached = false, behind = false, origin = 'https://github.com/koala73/worldmonitor.git' } = {}) {
+function localRunner(root, { offline = true, status = '', detached = false, behind = false, origin = 'https://github.com/Eneja/penoptes.git' } = {}) {
   const calls = [];
   const runner = (file, args) => {
     const command = args.join(' ');
@@ -569,7 +569,7 @@ describe('agent preflight', () => {
           return { status: 0, stderr: '', stdout: 'codex/agent-tools\n' };
         }
         if (command === 'remote get-url origin') {
-          return { status: 0, stderr: '', stdout: 'https://github.com/koala73/worldmonitor.git\n' };
+          return { status: 0, stderr: '', stdout: 'https://github.com/Eneja/penoptes.git\n' };
         }
         if (command === 'rev-parse HEAD' || command === 'rev-parse origin/main') {
           return { status: 0, stderr: '', stdout: `${headOid}\n` };
@@ -632,7 +632,7 @@ describe('agent preflight', () => {
           return { status: 0, stderr: '', stdout: 'codex/agent-tools\n' };
         }
         if (command === 'remote get-url origin') {
-          return { status: 0, stderr: '', stdout: 'https://github.com/koala73/worldmonitor.git\n' };
+          return { status: 0, stderr: '', stdout: 'https://github.com/Eneja/penoptes.git\n' };
         }
         if (command === 'rev-parse HEAD' || command === 'rev-parse origin/main') {
           return { status: 0, stderr: '', stdout: `${headOid}\n` };

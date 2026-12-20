@@ -79,7 +79,7 @@ const EXTRACT_TEXT_MAX_CHARS = 2048; // issue #5697's 2 KB arbitrary-text cap
 // response deadline is 22 s) is reported as a retryable source outage.
 const NLP_DIGEST_TIMEOUT_MS = 18_000;
 const NLP_UA = 'worldmonitor-mcp-edge/1.0';
-/** verify_claim's published fact-checks (#9094): cited ratings, never a WorldMonitor verdict. */
+/** verify_claim's published fact-checks (#9094): cited ratings, never a Penoptes verdict. */
 type FactCheckBlock = { state: FactCheckLookup['state']; label: string; caveat: string; items: FactCheckLookup['factChecks'] };
 
 /**
@@ -743,7 +743,7 @@ export const NLP_TOOLS: ToolDef[] = [
     name: 'classify_event',
     title: 'Classify a news event',
     _outputBudgetBytes: 4096,
-    description: 'Classify one supplied headline or short text (1-500 characters) into {category, level, severity, confidence} with the enum-validated WorldMonitor event classifier (temperature 0, cached 24 h per title, never free-form LLM output). classification is null when the classifier cannot produce an enum-valid result; longer input is rejected, not truncated. Operates only on the text passed in; no news lookup. Requires a paid plan; one downstream request, weight 2 on API plans. Read-only.',
+    description: 'Classify one supplied headline or short text (1-500 characters) into {category, level, severity, confidence} with the enum-validated Penoptes event classifier (temperature 0, cached 24 h per title, never free-form LLM output). classification is null when the classifier cannot produce an enum-valid result; longer input is rejected, not truncated. Operates only on the text passed in; no news lookup. Requires a paid plan; one downstream request, weight 2 on API plans. Read-only.',
     inputSchema: {
       type: 'object',
       properties: {

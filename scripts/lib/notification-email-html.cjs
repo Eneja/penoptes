@@ -19,7 +19,7 @@ const {
 } = require('../shared/notify-fields.cjs');
 const { UNSUBSCRIBE_SLOT } = require('./email-unsubscribe.cjs');
 
-const LOGO_URL = 'https://www.worldmonitor.app/favico/android-chrome-192x192.png';
+const LOGO_URL = 'https://app.penoptes.space/favico/android-chrome-192x192.png';
 const FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const SEVERITY_COLORS = { critical: '#ef4444', high: '#f97316', medium: '#eab308' };
 const ACCENT = '#4ade80';
@@ -130,7 +130,7 @@ function emailShell({ preheader = '', kicker = '', body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<title>WorldMonitor</title>
+<title>Penoptes</title>
 </head>
 <body style="margin: 0; padding: 0; background: #111;">
 <div style="display: none; max-height: 0; overflow: hidden; opacity: 0; color: #111;">${escapeHtml(preheader)}</div>
@@ -144,10 +144,10 @@ function emailShell({ preheader = '', kicker = '', body }) {
             <table cellpadding="0" cellspacing="0" border="0" role="presentation">
               <tr>
                 <td style="width: 36px; height: 36px; vertical-align: middle;">
-                  <img src="${LOGO_URL}" width="36" height="36" alt="WorldMonitor" style="border-radius: 50%; display: block;" />
+                  <img src="${LOGO_URL}" width="36" height="36" alt="Penoptes" style="border-radius: 50%; display: block;" />
                 </td>
                 <td style="padding-left: 10px;">
-                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">WORLD MONITOR</div>
+                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">PENOPTES</div>
                 </td>
               </tr>
             </table>
@@ -163,10 +163,10 @@ ${body}
       <div style="margin-bottom: 12px;">
         <a href="https://x.com/worldmonitorai" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">X / Twitter</a>
         <a href="https://www.youtube.com/@WorldMonitorai" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">YouTube</a>
-        <a href="https://github.com/koala73/worldmonitor" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
+        <a href="https://github.com/Eneja/penoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
       </div>
       <p style="font-size: 10px; color: #444; margin: 0; line-height: 1.5;">
-        <a href="https://worldmonitor.app" style="color: ${ACCENT}; text-decoration: none;">worldmonitor.app</a>
+        <a href="https://penoptes.space" style="color: ${ACCENT}; text-decoration: none;">penoptes.space</a>
       </p>
       <p style="font-size: 10px; color: #444; margin: 8px 0 0; line-height: 1.5;">${UNSUBSCRIBE_SLOT}</p>
     </div>
@@ -271,7 +271,7 @@ function buildWelcomeEmailHtml() {
       <div style="font-size: 14px; color: #bbb; line-height: 1.6; margin-bottom: 8px;">You'll get an email here when an event matches your alert rules.</div>
       <div style="font-size: 13px; color: #888; line-height: 1.6;">Choose the countries, event types and delivery schedule in your notification settings.</div>
       <div style="padding: 24px 0 28px;">
-        ${primaryButton('https://www.worldmonitor.app/dashboard?settings=notifications', 'Notification settings')}
+        ${primaryButton('https://app.penoptes.space/dashboard?settings=notifications', 'Notification settings')}
       </div>`;
   return emailShell({ preheader: "You'll get an email here when an event matches your alert rules.", kicker: 'Connected', body });
 }

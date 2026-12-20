@@ -129,8 +129,8 @@ describe('company-monitoring classifier client', () => {
     const headers = requestInit?.headers as Record<string, string>;
     assert.equal(headers.Authorization, `Bearer ${apiKey}`);
     assert.equal(headers['Content-Type'], 'application/json');
-    assert.equal(headers['HTTP-Referer'], 'https://worldmonitor.app');
-    assert.equal(headers['X-Title'], 'World Monitor');
+    assert.equal(headers['HTTP-Referer'], 'https://penoptes.space');
+    assert.equal(headers['X-Title'], 'Penoptes');
     assert.equal(headers['X-OpenRouter-Metadata'], 'enabled');
     assert.match(headers['User-Agent'], /^WorldMonitor-CompanyMonitoring\//);
 

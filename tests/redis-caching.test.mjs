@@ -1985,7 +1985,7 @@ describe('theater posture caching behavior', { concurrency: 1 }, () => {
     };
 
     try {
-      const result = await module.getTheaterPosture({ request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture') }, {});
+      const result = await module.getTheaterPosture({ request: new Request('https://penoptes.space/api/military/v1/get-theater-posture') }, {});
       assert.equal(openskyFetchCount, 0, 'must not call upstream APIs (Redis-read-only)');
       assert.deepEqual(result, liveData, 'should return live Redis data');
     } finally {
@@ -2020,12 +2020,12 @@ describe('theater posture caching behavior', { concurrency: 1 }, () => {
 
     try {
       const product = await module.getTheaterPosture({
-        request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture'),
+        request: new Request('https://penoptes.space/api/military/v1/get-theater-posture'),
       }, {});
       assert.deepEqual(product, { theaters: openskyData.theaters });
 
       const api = await module.getTheaterPosture({
-        request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture', {
+        request: new Request('https://penoptes.space/api/military/v1/get-theater-posture', {
           headers: { 'X-WorldMonitor-Key': 'wm_commercial-api-key' },
         }),
       }, {});
@@ -2062,7 +2062,7 @@ describe('theater posture caching behavior', { concurrency: 1 }, () => {
 
     try {
       const result = await module.getTheaterPosture({
-        request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture', {
+        request: new Request('https://penoptes.space/api/military/v1/get-theater-posture', {
           headers: { 'X-WorldMonitor-Key': 'wm_commercial-api-key' },
         }),
       }, {});
@@ -2098,7 +2098,7 @@ describe('theater posture caching behavior', { concurrency: 1 }, () => {
 
     try {
       const result = await module.getTheaterPosture({
-        request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture', {
+        request: new Request('https://penoptes.space/api/military/v1/get-theater-posture', {
           headers: { 'X-WorldMonitor-Key': 'wm_commercial-api-key' },
         }),
       }, {});
@@ -2147,7 +2147,7 @@ describe('theater posture caching behavior', { concurrency: 1 }, () => {
     };
 
     try {
-      const result = await module.getTheaterPosture({ request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture') }, {});
+      const result = await module.getTheaterPosture({ request: new Request('https://penoptes.space/api/military/v1/get-theater-posture') }, {});
       assert.deepEqual(result, staleData, 'should return stale cache when upstreams fail');
     } finally {
       cleanup();
@@ -2184,7 +2184,7 @@ describe('theater posture caching behavior', { concurrency: 1 }, () => {
     };
 
     try {
-      const result = await module.getTheaterPosture({ request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture') }, {});
+      const result = await module.getTheaterPosture({ request: new Request('https://penoptes.space/api/military/v1/get-theater-posture') }, {});
       assert.deepEqual(result, { theaters: [] }, 'should return empty when all tiers exhausted');
     } finally {
       cleanup();
@@ -2215,7 +2215,7 @@ describe('theater posture caching behavior', { concurrency: 1 }, () => {
     };
 
     try {
-      await module.getTheaterPosture({ request: new Request('https://worldmonitor.app/api/military/v1/get-theater-posture') }, {});
+      await module.getTheaterPosture({ request: new Request('https://penoptes.space/api/military/v1/get-theater-posture') }, {});
       assert.equal(cacheWrites.length, 0, 'handler must not write to Redis (read-only)');
     } finally {
       cleanup();
@@ -2401,7 +2401,7 @@ describe('country intel brief caching behavior', { concurrency: 1 }, () => {
     const setKeys = [];
     const userPrompts = [];
     store.set('intelligence:advisories:v1', JSON.stringify({ byCountry: { FI: 'caution' }, fetchedAt: new Date().toISOString() }));
-    const risk = 'The most severe government travel advisory World Monitor tracks for Finland is Exercise Increased Caution.';
+    const risk = 'The most severe government travel advisory Penoptes tracks for Finland is Exercise Increased Caution.';
     installIntelFetchMock({ store, setKeys, userPrompts, counters, completion: JSON.stringify({
       situation: [{ text: 'Finland completes border fence', sources: [1], evidence: [] }],
       implications: [], risks: [{ text: risk, sources: [], evidence: ['E1'] }], outlook: [], watch: [],
@@ -2762,7 +2762,7 @@ describe('country intel brief caching behavior', { concurrency: 1 }, () => {
     store.set('intelligence:advisories:v1', JSON.stringify({ byCountry: { FI: 'caution' }, fetchedAt: new Date().toISOString() }));
     const userPrompts = [];
     const systemPrompts = [];
-    const risk = 'The most severe government travel advisory World Monitor tracks for Finland is Exercise Increased Caution.';
+    const risk = 'The most severe government travel advisory Penoptes tracks for Finland is Exercise Increased Caution.';
     installIntelFetchMock({
       store, setKeys: [], userPrompts, systemPrompts, counters: { llmCalls: 0 },
       completion: JSON.stringify({
@@ -2782,7 +2782,7 @@ describe('country intel brief caching behavior', { concurrency: 1 }, () => {
         makeCtx(`https://example.com/api/intelligence/v1/get-country-intel-brief?country_code=FI&context=${encodeURIComponent(context)}`),
         { countryCode: 'FI' },
       );
-      assert.match(userPrompts[0], /World Monitor data points:\n\[E1\] \(advisory\) .*Exercise Increased Caution/);
+      assert.match(userPrompts[0], /Penoptes data points:\n\[E1\] \(advisory\) .*Exercise Increased Caution/);
       assert.match(systemPrompts[0], /never use a number from a headline/);
       assert.equal(out.brief, `SITUATION NOW\nFinland completes border fence [1]\n\nKEY RISKS\n${risk} [E1]`);
       assert.deepEqual(out.evidence.map((item) => [item.id, item.kind, item.value]), [['E1', 'advisory', 'Exercise Increased Caution']]);
@@ -3256,7 +3256,7 @@ export const RATE_LIMIT_DEGRADED_HEADERS = { 'X-RateLimit-Mode': 'degraded', 'Re
     };
 
     try {
-      const result = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const result = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         swLat: 10,
         swLon: 10,
         neLat: 11,
@@ -3304,13 +3304,13 @@ export const RATE_LIMIT_DEGRADED_HEADERS = { 'X-RateLimit-Mode': 'degraded', 'Re
     };
 
     try {
-      const quiet = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const quiet = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         swLat: 10,
         swLon: 10,
         neLat: 11,
         neLon: 11,
       });
-      const recovered = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const recovered = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         swLat: 20,
         swLon: 20,
         neLat: 21,
@@ -3364,7 +3364,7 @@ export const RATE_LIMIT_DEGRADED_HEADERS = { 'X-RateLimit-Mode': 'degraded', 'Re
     };
 
     try {
-      const result = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const result = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         icao24: '4b1805',
         swLat: 0,
         swLon: 0,
@@ -3408,7 +3408,7 @@ export const RATE_LIMIT_DEGRADED_HEADERS = { 'X-RateLimit-Mode': 'degraded', 'Re
     };
 
     try {
-      const result = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const result = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         icao24: '4b1805',
         swLat: 0,
         swLon: 0,
@@ -3454,7 +3454,7 @@ export const RATE_LIMIT_DEGRADED_HEADERS = { 'X-RateLimit-Mode': 'degraded', 'Re
     };
 
     try {
-      const result = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const result = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         icao24: '4b1805',
         swLat: 0,
         swLon: 0,
@@ -3543,7 +3543,7 @@ export const RATE_LIMIT_DEGRADED_HEADERS = { 'X-RateLimit-Mode': 'degraded', 'Re
     };
 
     try {
-      const result = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const result = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         icao24: '',
         callsign: '',
         swLat: 10,
@@ -3582,7 +3582,7 @@ export const RATE_LIMIT_DEGRADED_HEADERS = { 'X-RateLimit-Mode': 'degraded', 'Re
     };
 
     try {
-      const result = await module.trackAircraft({ request: new Request('https://api.worldmonitor.app/api/aviation/v1/track-aircraft') }, {
+      const result = await module.trackAircraft({ request: new Request('https://api.penoptes.space/api/aviation/v1/track-aircraft') }, {
         swLat: 10,
         swLon: 10,
         neLat: 11,

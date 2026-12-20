@@ -467,7 +467,7 @@ describe('Telegram notifications', () => {
       window: { from: '2026-12-19T04:00:00.000Z', to: '2026-12-19T08:00:00.000Z' },
       alerts: [...rate, ...dead],
     };
-    const runUrl = 'https://github.com/koala73/worldmonitor/actions/runs/123456789';
+    const runUrl = 'https://github.com/Eneja/penoptes/actions/runs/123456789';
     const text = formatTelegramAlertText({ kind: 'threshold-exceeded', report, runUrl });
     assert.ok(text.length <= 3800, `length ${text.length}`);
     assert.match(text, /x{57}7z: 0 of 100000 calls succeeded/);
@@ -481,7 +481,7 @@ describe('Telegram notifications', () => {
       GITHUB_REPOSITORY: 'koala73/worldmonitor',
       GITHUB_RUN_ID: '123456789',
     });
-    assert.equal(runUrl, 'https://github.com/koala73/worldmonitor/actions/runs/123456789');
+    assert.equal(runUrl, 'https://github.com/Eneja/penoptes/actions/runs/123456789');
     assert.equal(buildGitHubRunUrl({ GITHUB_SERVER_URL: 'not-a-url', GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '1' }), null);
 
     const report = evaluateLlmErrors({

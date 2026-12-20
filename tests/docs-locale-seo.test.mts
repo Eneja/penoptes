@@ -21,10 +21,10 @@ import {
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ORGANIZATION_AUTHOR = {
-  '@id': 'https://www.worldmonitor.app/#organization',
+  '@id': 'https://app.penoptes.space/#organization',
   '@type': 'Organization',
-  name: 'World Monitor',
-  url: 'https://www.worldmonitor.app/',
+  name: 'Penoptes',
+  url: 'https://app.penoptes.space/',
 };
 
 describe('docs locale SEO path gating', () => {
@@ -42,7 +42,7 @@ describe('docs locale SEO path gating', () => {
     assert.equal(isDocsGeneratedApiEndpointPath('/docs/zh/api-reference/marketservice/getfeargreedindex/'), true);
     assert.equal(isDocsGeneratedApiEndpointPath('/docs/api-reference'), false);
     assert.equal(isDocsGeneratedApiEndpointPath('/docs/api-reference/shippingv2service/chokepoint-disruption-alert-outbound-signed'), false);
-    const filtered = filterDocsSitemapXml('<urlset><url><loc>https://www.worldmonitor.app/docs/api-reference</loc></url><url><loc>https://www.worldmonitor.app/docs/api-reference/marketservice/getfeargreedindex</loc></url></urlset>');
+    const filtered = filterDocsSitemapXml('<urlset><url><loc>https://app.penoptes.space/docs/api-reference</loc></url><url><loc>https://app.penoptes.space/docs/api-reference/marketservice/getfeargreedindex</loc></url></urlset>');
     assert.match(filtered, /\/docs\/api-reference</);
     assert.doesNotMatch(filtered, /getfeargreedindex/);
   });
@@ -50,7 +50,7 @@ describe('docs locale SEO path gating', () => {
   it('skips RSC / flight requests', () => {
     assert.equal(
       isDocsFullDocumentRequest(
-        new Request('https://www.worldmonitor.app/docs/zh/about', {
+        new Request('https://app.penoptes.space/docs/zh/about', {
           headers: { accept: 'text/html', rsc: '1' },
         }),
       ),
@@ -58,7 +58,7 @@ describe('docs locale SEO path gating', () => {
     );
     assert.equal(
       isDocsFullDocumentRequest(
-        new Request('https://www.worldmonitor.app/docs/zh/about', {
+        new Request('https://app.penoptes.space/docs/zh/about', {
           headers: { accept: 'text/html' },
         }),
       ),
@@ -66,7 +66,7 @@ describe('docs locale SEO path gating', () => {
     );
     assert.equal(
       isDocsFullDocumentRequest(
-        new Request('https://www.worldmonitor.app/docs/zh/about', {
+        new Request('https://app.penoptes.space/docs/zh/about', {
           headers: { accept: '*/*' },
         }),
       ),
@@ -162,13 +162,13 @@ describe('rewriteDocsLocaleHtml', () => {
 
   const zhSeed = `<!DOCTYPE html><html lang="en" class="x"><head>
 <meta name="og:locale" content="en_US"/>
-<link rel="canonical" href="https://www.worldmonitor.app/docs/zh/about"/>
+<link rel="canonical" href="https://app.penoptes.space/docs/zh/about"/>
 <title>关于</title>
 </head><body></body></html>`;
 
   const enSeed = `<!DOCTYPE html><html lang="en"><head>
 <meta name="og:locale" content="en_US"/>
-<link rel="canonical" href="https://www.worldmonitor.app/docs/about"/>
+<link rel="canonical" href="https://app.penoptes.space/docs/about"/>
 <title>About</title>
 </head><body></body></html>`;
 
@@ -178,15 +178,15 @@ describe('rewriteDocsLocaleHtml', () => {
     assert.match(html, /name="og:locale"[^>]*content="zh_CN"/);
     assert.match(
       html,
-      /hreflang="zh-Hans" href="https:\/\/www\.worldmonitor\.app\/docs\/zh\/about"/,
+      /hreflang="zh-Hans" href="https:\/\/app\.penoptes\.space\/docs\/zh\/about"/,
     );
     assert.match(
       html,
-      /hreflang="en" href="https:\/\/www\.worldmonitor\.app\/docs\/about"/,
+      /hreflang="en" href="https:\/\/app\.penoptes\.space\/docs\/about"/,
     );
     assert.match(
       html,
-      /hreflang="x-default" href="https:\/\/www\.worldmonitor\.app\/docs\/about"/,
+      /hreflang="x-default" href="https:\/\/app\.penoptes\.space\/docs\/about"/,
     );
   });
 
@@ -195,18 +195,18 @@ describe('rewriteDocsLocaleHtml', () => {
     assert.match(html, /<html[^>]*\blang="en"/);
     assert.match(
       html,
-      /hreflang="zh-Hans" href="https:\/\/www\.worldmonitor\.app\/docs\/zh\/about"/,
+      /hreflang="zh-Hans" href="https:\/\/app\.penoptes\.space\/docs\/zh\/about"/,
     );
     assert.match(
       html,
-      /hreflang="en" href="https:\/\/www\.worldmonitor\.app\/docs\/about"/,
+      /hreflang="en" href="https:\/\/app\.penoptes\.space\/docs\/about"/,
     );
   });
 
   it('replaces a broken Mintlify hreflang set instead of duplicating it', () => {
     const seeded = enSeed.replace(
       '</head>',
-      '<link rel="alternate" hreflang="en" href="https://www.worldmonitor.app/docs/about"></head>',
+      '<link rel="alternate" hreflang="en" href="https://app.penoptes.space/docs/about"></head>',
     );
     const html = rewriteDocsLocaleHtml(seeded, '/docs/about');
     const matches = html.match(/rel="alternate" hreflang=/g) ?? [];
@@ -235,11 +235,11 @@ describe('rewriteDocsLocaleHtml', () => {
 });
 
 describe('docs entity-graph rewrite (#7459d)', () => {
-  const CANONICAL_WEBSITE = 'https://www.worldmonitor.app/#website';
+  const CANONICAL_WEBSITE = 'https://app.penoptes.space/#website';
   const mintlifySeed = `<!DOCTYPE html><html lang="en"><head>
-<link rel="canonical" href="https://www.worldmonitor.app/docs/getting-started"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"World Monitor","creator":{"@type":"Organization","name":"Mintlify","url":"https://mintlify.com"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.worldmonitor.app/#organization","name":"World Monitor"},{"@type":"WebSite","@id":"https://www.worldmonitor.app/docs#website","name":"World Monitor","url":"https://www.worldmonitor.app/docs","publisher":{"@id":"https://www.worldmonitor.app/#organization"}},{"@type":"WebPage","@id":"https://www.worldmonitor.app/docs/getting-started#webpage","isPartOf":{"@id":"https://www.worldmonitor.app/docs#website"}}]}</script>
+<link rel="canonical" href="https://app.penoptes.space/docs/getting-started"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Penoptes","creator":{"@type":"Organization","name":"Mintlify","url":"https://mintlify.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://app.penoptes.space/#organization","name":"Penoptes"},{"@type":"WebSite","@id":"https://app.penoptes.space/docs#website","name":"Penoptes","url":"https://app.penoptes.space/docs","publisher":{"@id":"https://app.penoptes.space/#organization"}},{"@type":"WebPage","@id":"https://app.penoptes.space/docs/getting-started#webpage","isPartOf":{"@id":"https://app.penoptes.space/docs#website"}}]}</script>
 </head><body></body></html>`;
 
   function jsonLdBlocks(html: string): Record<string, unknown>[] {
@@ -279,7 +279,7 @@ describe('docs entity-graph rewrite (#7459d)', () => {
   // dateModified and publisher but no author, which Google requires — the docs
   // were rich-result ineligible (#7530). Use the real upstream shape.
   const articleSeed = `<!DOCTYPE html><html lang="en"><head>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Article","TechArticle"],"@id":"https://www.worldmonitor.app/docs/about#article","headline":"About World Monitor","dateModified":"2026-08-30T00:00:00Z","publisher":{"@id":"https://www.worldmonitor.app/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Article","TechArticle"],"@id":"https://app.penoptes.space/docs/about#article","headline":"About Penoptes","dateModified":"2026-08-30T00:00:00Z","publisher":{"@id":"https://app.penoptes.space/#organization"}}]}</script>
 </head><body></body></html>`;
 
   it('attributes the docs Article to the canonical Organization', async () => {
@@ -289,7 +289,7 @@ describe('docs entity-graph rewrite (#7459d)', () => {
     const article = graph.find((node) => Array.isArray(node['@type']));
     assert.ok(article, 'the Article node must survive the rewrite');
     assert.deepEqual(article.author, ORGANIZATION_AUTHOR);
-    assert.deepEqual(article.publisher, { '@id': 'https://www.worldmonitor.app/#organization' });
+    assert.deepEqual(article.publisher, { '@id': 'https://app.penoptes.space/#organization' });
     assert.equal(article.dateModified, '2026-08-30T00:00:00Z');
     assert.equal(article.datePublished, DOCS_PAGE_DATES.about.datePublished);
   });
@@ -317,7 +317,7 @@ describe('docs entity-graph rewrite (#7459d)', () => {
 
     const stub = articleSeed.replace(
       '"publisher"',
-      '"author":{"@id":"https://www.worldmonitor.app/#organization"},"publisher"',
+      '"author":{"@id":"https://app.penoptes.space/#organization"},"publisher"',
     );
     const stubGraph = jsonLdBlocks(rewriteDocsLocaleHtml(stub, '/docs/about'))
       .find((block) => Array.isArray(block['@graph']))?.['@graph'] as Record<string, unknown>[];
@@ -339,11 +339,11 @@ describe('docs entity-graph rewrite (#7459d)', () => {
   // the docs are generated or unbylined product documentation; Person is the
   // honest author here, and it is the Expertise signal the scored pages lean on.
   const PERSON = {
-    '@id': 'https://www.worldmonitor.app/blog/authors/elie-habib/#person',
+    '@id': 'https://app.penoptes.space/blog/authors/elie-habib/#person',
     '@type': 'Person',
     name: 'Elie Habib',
   };
-  const ORGANIZATION = { '@id': 'https://www.worldmonitor.app/#organization' };
+  const ORGANIZATION = { '@id': 'https://app.penoptes.space/#organization' };
 
   // Attribution keys on the PATHNAME, so vary only that. An earlier version of
   // this test also rewrote the seed's `@id` per pathname, which quietly implied
@@ -386,7 +386,7 @@ describe('docs entity-graph rewrite (#7459d)', () => {
   // author to Organization leaves every other guard in this file green.
   it('attributes an INJECTED methodology Article to the Person (#7980)', () => {
     const barePage = `<!DOCTYPE html><html lang="en"><head>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CII Risk Scoring Methodology","url":"https://www.worldmonitor.app/docs/methodology/cii-risk-scores"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CII Risk Scoring Methodology","url":"https://app.penoptes.space/docs/methodology/cii-risk-scores"}</script>
 </head><body></body></html>`;
 
     const injected = jsonLdBlocks(rewriteDocsLocaleHtml(barePage, '/docs/methodology/cii-risk-scores'))
@@ -413,7 +413,7 @@ describe('docs entity-graph rewrite (#7459d)', () => {
   it('names the maintainer on every page it attributes to the Person (#7980)', () => {
     const families = [
       { dir: 'docs/methodology', prefix: '/docs/methodology', byline: 'Methodology maintained by [Elie Habib]' },
-      { dir: 'docs/zh/methodology', prefix: '/docs/zh/methodology', byline: '本方法论由 World Monitor 创始人 [Elie Habib]' },
+      { dir: 'docs/zh/methodology', prefix: '/docs/zh/methodology', byline: '本方法论由 Penoptes 创始人 [Elie Habib]' },
     ];
     let checked = 0;
     for (const { dir, prefix, byline } of families) {
@@ -444,7 +444,7 @@ describe('docs entity-graph rewrite (#7459d)', () => {
 // survive shapes other than the one the seed fixture happens to use. Each case
 // below was verified to SURVIVE the pre-fix implementation.
 describe('docs entity-graph rewrite handles alternate vendor shapes (#7459d)', () => {
-  const CANONICAL_WEBSITE = 'https://www.worldmonitor.app/#website';
+  const CANONICAL_WEBSITE = 'https://app.penoptes.space/#website';
   const MINTLIFY = { '@type': 'Organization', name: 'Mintlify', url: 'https://mintlify.com' };
 
   const wrap = (payload: unknown) =>
@@ -465,22 +465,22 @@ describe('docs entity-graph rewrite handles alternate vendor shapes (#7459d)', (
 
   it('drops a vendor WebSite inside a top-level array', () => {
     const html = rewriteDocsEntityGraph(wrap([
-      { '@type': 'WebSite', name: 'World Monitor', creator: MINTLIFY },
-      { '@type': 'WebPage', '@id': 'https://www.worldmonitor.app/docs/x#webpage' },
+      { '@type': 'WebSite', name: 'Penoptes', creator: MINTLIFY },
+      { '@type': 'WebPage', '@id': 'https://app.penoptes.space/docs/x#webpage' },
     ]));
     assert.equal(survivingMintlify(html), false);
   });
 
   it('drops a WebSite attributed via publisher rather than creator', () => {
     const html = rewriteDocsEntityGraph(wrap({
-      '@graph': [{ '@type': 'WebSite', name: 'World Monitor', publisher: MINTLIFY }],
+      '@graph': [{ '@type': 'WebSite', name: 'Penoptes', publisher: MINTLIFY }],
     }));
     assert.equal(survivingMintlify(html), false);
   });
 
   it('drops a WebSite whose @type is an array', () => {
     const html = rewriteDocsEntityGraph(wrap({
-      '@graph': [{ '@type': ['WebSite', 'Thing'], name: 'World Monitor', creator: MINTLIFY }],
+      '@graph': [{ '@type': ['WebSite', 'Thing'], name: 'Penoptes', creator: MINTLIFY }],
     }));
     assert.equal(survivingMintlify(html), false);
   });
@@ -488,14 +488,14 @@ describe('docs entity-graph rewrite handles alternate vendor shapes (#7459d)', (
   it('drops a vendor WebSite nested below the first @graph level', () => {
     const html = rewriteDocsEntityGraph(wrap({
       '@type': 'WebPage',
-      mainEntity: { '@type': 'WebSite', name: 'World Monitor', creator: MINTLIFY },
+      mainEntity: { '@type': 'WebSite', name: 'Penoptes', creator: MINTLIFY },
     }));
     assert.equal(survivingMintlify(html), false);
   });
 
   it('retargets the trailing-slash docs WebSite id onto the canonical node', () => {
     const html = rewriteDocsEntityGraph(wrap({
-      '@graph': [{ '@type': 'WebSite', '@id': 'https://www.worldmonitor.app/docs/#website', name: 'Docs' }],
+      '@graph': [{ '@type': 'WebSite', '@id': 'https://app.penoptes.space/docs/#website', name: 'Docs' }],
     }));
     assert.doesNotMatch(html, /docs\/?#website/);
     const graph = blocks(html)[0]['@graph'];
@@ -533,7 +533,7 @@ describe('docs entity-graph rewrite handles alternate vendor shapes (#7459d)', (
 // production /docs/architecture); the rewrite injects the article from the
 // page node plus the build-time date manifest (#7616 U6).
 describe('docs article injection for bare WebPage output', () => {
-  const ORG_ID = 'https://www.worldmonitor.app/#organization';
+  const ORG_ID = 'https://app.penoptes.space/#organization';
 
   const seed = (page: unknown) =>
     `<html><head><script type="application/ld+json">${JSON.stringify(page)}</script></head><body></body></html>`;
@@ -561,9 +561,9 @@ describe('docs article injection for bare WebPage output', () => {
     const html = rewriteDocsEntityGraph(seed({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': 'https://www.worldmonitor.app/docs/architecture#webpage',
-      name: 'Design Philosophy - World Monitor',
-      url: 'https://www.worldmonitor.app/docs/architecture',
+      '@id': 'https://app.penoptes.space/docs/architecture#webpage',
+      name: 'Design Philosophy - Penoptes',
+      url: 'https://app.penoptes.space/docs/architecture',
     }), '/docs/architecture');
     const article = flatNodes(html).find(isArticle);
     assert.ok(article, 'a bare WebPage must gain an Article node');
@@ -577,9 +577,9 @@ describe('docs article injection for bare WebPage output', () => {
     const html = rewriteDocsEntityGraph(seed({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': 'https://www.worldmonitor.app/docs/no-such-page#webpage',
+      '@id': 'https://app.penoptes.space/docs/no-such-page#webpage',
       name: 'Nowhere',
-      url: 'https://www.worldmonitor.app/docs/no-such-page',
+      url: 'https://app.penoptes.space/docs/no-such-page',
     }), '/docs/no-such-page');
     assert.equal(flatNodes(html).filter(isArticle).length, 0);
   });
@@ -590,9 +590,9 @@ describe('docs article injection for bare WebPage output', () => {
       '@context': 'https://schema.org',
       '@graph': [{
         '@type': ['Article', 'TechArticle'],
-        '@id': 'https://www.worldmonitor.app/docs/about#article',
-        headline: 'About World Monitor',
-        publisher: { '@id': 'https://www.worldmonitor.app/#organization' },
+        '@id': 'https://app.penoptes.space/docs/about#article',
+        headline: 'About Penoptes',
+        publisher: { '@id': 'https://app.penoptes.space/#organization' },
       }],
     }), '/docs/about');
     const article = flatNodes(html).find(isArticle);
@@ -624,15 +624,15 @@ describe('docs article injection for bare WebPage output', () => {
 <script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': 'https://www.worldmonitor.app/docs/about#webpage',
-      name: 'About World Monitor',
-      url: 'https://www.worldmonitor.app/docs/about',
+      '@id': 'https://app.penoptes.space/docs/about#webpage',
+      name: 'About Penoptes',
+      url: 'https://app.penoptes.space/docs/about',
     })}</script>
 <script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Article',
-      '@id': 'https://www.worldmonitor.app/docs/about#article',
-      headline: 'About World Monitor',
+      '@id': 'https://app.penoptes.space/docs/about#article',
+      headline: 'About Penoptes',
     })}</script>
 </head><body></body></html>`, '/docs/about');
     const nodes = flatNodes(html);
@@ -653,14 +653,14 @@ describe('docs article injection for bare WebPage output', () => {
 <script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: 'About World Monitor',
-      url: 'https://www.worldmonitor.app/docs/about',
+      name: 'About Penoptes',
+      url: 'https://app.penoptes.space/docs/about',
     })}</script>
 <script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: 'About World Monitor alternate graph',
-      url: 'https://www.worldmonitor.app/docs/about',
+      name: 'About Penoptes alternate graph',
+      url: 'https://app.penoptes.space/docs/about',
     })}</script>
 </head><body></body></html>`, '/docs/about');
 
@@ -672,9 +672,9 @@ describe('docs article injection for bare WebPage output', () => {
     const html = rewriteDocsEntityGraph(seed({
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      '@id': 'https://www.worldmonitor.app/docs/zh/about#webpage',
-      name: '关于 World Monitor',
-      url: 'https://www.worldmonitor.app/docs/zh/about',
+      '@id': 'https://app.penoptes.space/docs/zh/about#webpage',
+      name: '关于 Penoptes',
+      url: 'https://app.penoptes.space/docs/zh/about',
     }), '/docs/zh/about');
     const article = flatNodes(html).find(isArticle);
     assert.ok(article, 'a bare zh WebPage must gain an Article node');

@@ -1,11 +1,11 @@
 ---
 title: "Source Attribution"
-description: "Machine-generated inventory of every source host World Monitor uses — provider identity, observed surface, and source references."
+description: "Machine-generated inventory of every source host Penoptes uses — provider identity, observed surface, and source references."
 ---
 
-This page is the provenance companion to [Data Sources](/data-sources). That page explains **what** World Monitor covers and **which** providers power each domain. This page lists every source host observed in the source tree, its surface type, and where it is referenced.
+This page is the provenance companion to [Data Sources](/data-sources). That page explains **what** Penoptes covers and **which** providers power each domain. This page lists every source host observed in the source tree, its surface type, and where it is referenced.
 
-A host is the observed transport. The public [source catalog](https://www.worldmonitor.app/sources/) groups related hosts under the logical publisher and separately records country of origin versus countries covered. Syndication transports such as FeedBurner and Google News stay in this host ledger; they are not catalog publishers.
+A host is the observed transport. The public [source catalog](https://app.penoptes.space/sources/) groups related hosts under the logical publisher and separately records country of origin versus countries covered. Syndication transports such as FeedBurner and Google News stay in this host ledger; they are not catalog publishers.
 
 The inventory is **generated, not hand-written**: `scripts/source-attribution.mjs` scans source declarations in `scripts/`, `server/`, `api/`, and `src/`, and joins them against the committed manifest (`shared/source-attribution-manifest.json`). A host that appears in code but not in the manifest fails CI, so this disclosure cannot silently drift from the configured source inventory.
 
@@ -24,7 +24,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | 247preview.foxnews.com (247preview.foxnews.com) | feed — src/config/live-video-sources.ts |
 | 36kr.com (36kr.com) | feed — scripts/shared/news-catalog.json |
 | 444.hu (444.hu) | feed — scripts/shared/news-catalog.json |
-| abacus.worldmonitor.app (abacus.worldmonitor.app) | structured — scripts/check-analytics-collector.mjs, scripts/seo-umami-collect.mjs, src/services/analytics.ts |
+| abacus.penoptes.space (abacus.penoptes.space) | structured — scripts/check-analytics-collector.mjs, scripts/seo-umami-collect.mjs, src/services/analytics.ts |
 | abc-iview-mediapackagestreams-2.akamaized.net (abc-iview-mediapackagestreams-2.akamaized.net) | feed — src/config/live-video-sources.ts |
 | abcnews.al (abcnews.al) | feed — scripts/shared/news-catalog.json |
 | abplivetv.pc.cdn.bitgravity.com (abplivetv.pc.cdn.bitgravity.com) | Excluded / candidate — No current fetch observed |
@@ -245,7 +245,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | CoinPaprika (api.coinpaprika.com) | structured — scripts/_seed-utils.mjs, scripts/ais-relay.cjs, server/worldmonitor/market/v1/_shared.ts |
 | cointelegraph.com (cointelegraph.com) | feed — scripts/shared/news-catalog.json |
 | collisionconf.com (collisionconf.com) | Excluded / candidate — No current fetch observed |
-| commodity.worldmonitor.app (commodity.worldmonitor.app) | structured — scripts/lib/discovery-drops.mjs, src/app/panel-layout.ts, src/config/variant-meta.ts |
+| commodity.penoptes.space (commodity.penoptes.space) | structured — scripts/lib/discovery-drops.mjs, src/app/panel-layout.ts, src/config/variant-meta.ts |
 | comtradeapi.un.org (comtradeapi.un.org) | structured — scripts/seed-comtrade-bilateral-hs4.mjs, scripts/seed-oil-trade-series.mjs, scripts/seed-recovery-import-hhi.mjs, scripts/seed-recovery-reexport-share.mjs, +3 more |
 | confidencial.digital (confidencial.digital) | feed — scripts/shared/news-catalog.json |
 | confluence.status.atlassian.com (confluence.status.atlassian.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
@@ -372,7 +372,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | en.wikipedia.org (en.wikipedia.org) | structured — scripts/seed-sovereign-wealth.mjs, server/worldmonitor/intelligence/v1/get-country-facts.ts |
 | Enab Baladi English (english.enabbaladi.net) | feed — scripts/shared/news-catalog.json |
 | energy.ec.europa.eu (energy.ec.europa.eu) | structured — scripts/seed-fuel-prices.mjs |
-| energy.worldmonitor.app (energy.worldmonitor.app) | structured — src/app/panel-layout.ts, src/config/variant-meta.ts |
+| energy.penoptes.space (energy.penoptes.space) | structured — src/app/panel-layout.ts, src/config/variant-meta.ts |
 | eng.lsm.lv (eng.lsm.lv) | feed — scripts/shared/news-catalog.json |
 | english-livebkali.cgtn.com (english-livebkali.cgtn.com) | feed — src/config/live-video-sources.ts |
 | english.ahram.org.eg (english.ahram.org.eg) | feed — scripts/shared/news-catalog.json |
@@ -436,7 +436,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | fema.gov (fema.gov) | feed — scripts/shared/news-catalog.json |
 | feodotracker.abuse.ch (feodotracker.abuse.ch) | structured — scripts/seed-cyber-threats.mjs |
 | fijisun.com.fj (fijisun.com.fj) | feed — scripts/shared/news-catalog.json |
-| finance.worldmonitor.app (finance.worldmonitor.app) | structured — scripts/lib/discovery-drops.mjs, src/app/panel-layout.ts, src/config/variant-meta.ts |
+| finance.penoptes.space (finance.penoptes.space) | structured — scripts/lib/discovery-drops.mjs, src/app/panel-layout.ts, src/config/variant-meta.ts |
 | finance.yahoo.com (finance.yahoo.com) | feed — scripts/shared/news-catalog.json |
 | Financial Action Task Force (FATF) (www.fatf-gafi.org) | structured — scripts/seed-fatf-listing.mjs |
 | financialpost.com (financialpost.com) | feed — scripts/shared/news-catalog.json |
@@ -504,7 +504,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | Handelsblatt (www.handelsblatt.com) | feed — scripts/shared/news-catalog.json |
 | hani.co.kr (hani.co.kr) | feed — scripts/shared/news-catalog.json |
 | hapi.humdata.org (hapi.humdata.org) | structured — scripts/_conflict-hapi.mjs |
-| happy.worldmonitor.app (happy.worldmonitor.app) | structured — scripts/lib/discovery-drops.mjs, src/config/variant-meta.ts |
+| happy.penoptes.space (happy.penoptes.space) | structured — scripts/lib/discovery-drops.mjs, src/config/variant-meta.ts |
 | Havana Times (havanatimes.org) | feed — scripts/shared/news-catalog.json |
 | health.aws.amazon.com (health.aws.amazon.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
 | hetq.am (hetq.am) | feed — scripts/shared/news-catalog.json |
@@ -671,7 +671,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | maldivesindependent.com (maldivesindependent.com) | feed — scripts/shared/news-catalog.json |
 | maltatoday.com.mt (maltatoday.com.mt) | feed — scripts/shared/news-catalog.json |
 | Manitoba 511 (www.manitoba511.ca) | structured — scripts/lib/provincial-511.mjs |
-| maps.worldmonitor.app (maps.worldmonitor.app) | structured — src/services/country-geometry.ts |
+| maps.penoptes.space (maps.penoptes.space) | Excluded / candidate — No current fetch observed |
 | mapservices.weather.noaa.gov (mapservices.weather.noaa.gov) | structured — scripts/seed-natural-events.mjs |
 | marketwatch.com (marketwatch.com) | feed — scripts/shared/news-catalog.json |
 | marshallislandsjournal.com (marshallislandsjournal.com) | feed — scripts/shared/news-catalog.json |
@@ -810,6 +810,11 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | partner-feeds.publishing.tamedia.ch (partner-feeds.publishing.tamedia.ch) | feed — scripts/shared/news-catalog.json |
 | patents.google.com (patents.google.com) | structured — scripts/_defense-patents-source.mjs |
 | pe-fa-lp02a.9c9media.com (pe-fa-lp02a.9c9media.com) | Excluded / candidate — No current fetch observed |
+| Penoptes hosted API (api.penoptes.space) | feed+structured — api/a2a.ts, api/internal/mcp-grant-mint.ts, api/mcp/downstream.ts, api/mcp/skill-extension/generated.ts, +20 more |
+| Penoptes proxy (proxy.penoptes.space) | structured — api/widget-agent.ts, scripts/seed-security-advisories.mjs, src/utils/proxy.ts |
+| Penoptes test origin (worldmonitor.invalid) | structured — api/_md-url-twin.ts, src/shared/public-rpc-cache.ts, src/utils/dom-utils.ts |
+| Penoptes web app (app.penoptes.space) | structured — api/_cors.js, api/a2a.ts, api/ask.ts, api/customer-portal.ts, +74 more |
+| Penoptes web app (penoptes.space) | structured — api/_agent-metadata.ts, api/a2a.ts, api/ask.ts, api/internal/_mcp-oauth-nonce.ts, +55 more |
 | petrobangla.org.bd (petrobangla.org.bd) | structured — scripts/shared/regional-energy-feeds.json |
 | ph.usembassy.gov (ph.usembassy.gov) | structured — scripts/seed-security-advisories.mjs |
 | phnompenhpost.com (phnompenhpost.com) | feed — scripts/shared/news-catalog.json |
@@ -973,12 +978,12 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | status.gitlab.com (status.gitlab.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
 | status.npmjs.org (status.npmjs.org) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
 | status.openai.com (status.openai.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
+| status.penoptes.space (status.penoptes.space) | structured — scripts/status-page-smoke.mjs |
 | status.render.com (status.render.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
 | status.sentry.io (status.sentry.io) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
 | status.stripe.com (status.stripe.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
 | status.supabase.com (status.supabase.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
 | status.twilio.com (status.twilio.com) | operational-status — server/worldmonitor/infrastructure/v1/list-service-statuses.ts |
-| status.worldmonitor.app (status.worldmonitor.app) | structured — scripts/status-page-smoke.mjs |
 | stluciastar.com (stluciastar.com) | feed — scripts/shared/news-catalog.json |
 | stluciatimes.com (stluciatimes.com) | feed — scripts/shared/news-catalog.json |
 | storage.data.gov.my (storage.data.gov.my) | structured — scripts/lib/food-prices-adapters/pricecatcher.mjs |
@@ -1013,7 +1018,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | tcb.gov.bd (tcb.gov.bd) | structured — scripts/lib/food-prices-adapters/tcb.mjs |
 | Tchadinfos (tchadinfos.com) | feed — scripts/shared/news-catalog.json |
 | tech.eu (tech.eu) | feed — scripts/shared/news-catalog.json |
-| tech.worldmonitor.app (tech.worldmonitor.app) | structured — scripts/lib/discovery-drops.mjs, src/app/panel-layout.ts, src/config/variant-meta.ts |
+| tech.penoptes.space (tech.penoptes.space) | structured — scripts/lib/discovery-drops.mjs, src/app/panel-layout.ts, src/config/variant-meta.ts |
 | techafricanews.com (techafricanews.com) | feed — scripts/shared/news-catalog.json |
 | techcabal.com (techcabal.com) | feed — scripts/shared/news-catalog.json |
 | techcentral.co.za (techcentral.co.za) | feed — scripts/shared/news-catalog.json |
@@ -1078,7 +1083,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | thevoiceslu.com (thevoiceslu.com) | feed — scripts/shared/news-catalog.json |
 | thinkglobalhealth.github.io (thinkglobalhealth.github.io) | structured — scripts/seed-disease-outbreaks.mjs, scripts/seed-vpd-tracker.mjs |
 | ticotimes.net (ticotimes.net) | feed — scripts/shared/news-catalog.json |
-| tiles.openfreemap.org (tiles.openfreemap.org) | structured — src/config/basemap.ts |
+| tiles.openfreemap.org (tiles.openfreemap.org) | structured — api/mcp/ui/news-dashboard-app.ts, src/config/basemap.ts |
 | Times of India (timesofindia.indiatimes.com) | feed — scripts/shared/news-catalog.json |
 | Times of Israel (timesofisrael.com) | feed — scripts/shared/news-catalog.json |
 | times.co.sz (times.co.sz) | feed — scripts/shared/news-catalog.json |
@@ -1179,11 +1184,6 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | World Air Quality Index (WAQI) (api.waqi.info) | structured — scripts/seed-health-air-quality.mjs |
 | World Bank Open Data (api.worldbank.org) | structured — scripts/_defense-industrial-source.mjs, scripts/_demographics-capability-source.mjs, scripts/ais-relay.cjs, scripts/seed-bis-lbs.mjs, +15 more |
 | World Bank Open Data (datacatalogfiles.worldbank.org) | structured — scripts/seed-cii-structural-prior.mjs |
-| World Monitor hosted API (api.worldmonitor.app) | feed+structured — api/a2a.ts, api/internal/mcp-grant-mint.ts, api/mcp/downstream.ts, api/mcp/skill-extension/generated.ts, +20 more |
-| World Monitor proxy (proxy.worldmonitor.app) | structured — api/widget-agent.ts, scripts/seed-security-advisories.mjs, src/utils/proxy.ts |
-| World Monitor web app (worldmonitor.app) | structured — api/_agent-metadata.ts, api/a2a.ts, api/ask.ts, api/internal/_mcp-oauth-nonce.ts, +55 more |
-| World Monitor web app (www.worldmonitor.app) | structured — api/_cors.js, api/a2a.ts, api/ask.ts, api/customer-portal.ts, +74 more |
-| WorldMonitor test origin (worldmonitor.invalid) | structured — api/_md-url-twin.ts, src/shared/public-rpc-cache.ts, src/utils/dom-utils.ts |
 | worldmonitor.mintlify.dev (worldmonitor.mintlify.dev) | structured — api/docs-mcp.ts, src/config/docs-locale-seo.ts |
 | ws.cso.ie (ws.cso.ie) | structured — scripts/lib/food-prices-adapters/cso.mjs |
 | wublockchain.com (wublockchain.com) | feed — scripts/shared/news-catalog.json |

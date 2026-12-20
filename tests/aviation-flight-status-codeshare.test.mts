@@ -45,7 +45,7 @@ afterEach(() => {
 });
 
 function status(flightNumber: string) {
-  const request = new Request(`https://api.worldmonitor.app/api/aviation/v1/get-flight-status?flight_number=${flightNumber}&date=2026-11-27`, {
+  const request = new Request(`https://api.penoptes.space/api/aviation/v1/get-flight-status?flight_number=${flightNumber}&date=2026-11-27`, {
     headers: { 'X-WorldMonitor-Key': KEY },
   });
   return getFlightStatus({ request, pathParams: {}, headers: {} } as never, { flightNumber, date: '2026-11-27', origin: '' } as never);

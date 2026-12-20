@@ -23,7 +23,7 @@ const forecast = {
 };
 const payload = (predictions, fields = {}) => ({ cached_at: '2026-10-03T17:00:00Z', data: { predictions: { predictions, generatedAt: Date.parse('2026-10-03T16:55:00Z'), ...fields } } });
 async function mount(data = payload([forecast])) {
-  const win = new Window({ url: 'https://worldmonitor.app/' });
+  const win = new Window({ url: 'https://penoptes.space/' });
   windows.push(win);
   win.document.write(FORECASTS_APP_HTML);
   const messages = [];
@@ -710,7 +710,7 @@ describe('published reliability and original evidence continuity', () => {
   it('matches website measured/stale/unmeasured text, baseline, accessible hint and accuracy destination', async () => {
     const { doc, send } = await mount(compact()); let badge = doc.querySelector('.fc-reliability');
     assert.equal(badge?.textContent, 'Energy n=45 · Brier 0.213 vs base rate 0.240');
-    assert.equal(badge.getAttribute('href'), 'https://www.worldmonitor.app/accuracy/#by-domain');
+    assert.equal(badge.getAttribute('href'), 'https://app.penoptes.space/accuracy/#by-domain');
     assert.match(badge.getAttribute('aria-label'), /45.*90/); assert.equal(badge.hasAttribute('title'), false);
     send(compact(reliability({ stale: true }))); badge = doc.querySelector('.fc-reliability');
     assert.match(badge.textContent, /^Out of date · Energy n=45/);
@@ -722,7 +722,7 @@ describe('published reliability and original evidence continuity', () => {
     const audited = { status: 'unavailable', underAudit: { since: '2026-10-07', issue: 8990, reason: 'Scoring errors.' }, windowDays: 90, stale: false, freshnessUnknown: false, byDomain: [] };
     const { doc } = await mount(compact(audited)); const badge = doc.querySelector('.fc-reliability');
     assert.equal(badge?.textContent, 'Accuracy under audit');
-    assert.equal(badge.getAttribute('href'), 'https://www.worldmonitor.app/accuracy/');
+    assert.equal(badge.getAttribute('href'), 'https://app.penoptes.space/accuracy/');
     assert.equal(badge.getAttribute('data-fc-reliability-state'), 'under-audit');
     assert.match(badge.getAttribute('aria-label'), /since 2026-10-07/);
     assert.doesNotMatch(badge.getAttribute('aria-label'), /Brier|\d\.\d{3}/);

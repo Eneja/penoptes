@@ -46,9 +46,9 @@ their emission sites with the preview component.
 
 Funnel events exist only for hosts listed in `UMAMI_DOMAINS`
 (`src/services/analytics.ts`) — the tracker self-disables everywhere else.
-All six hosted dashboard variants (`worldmonitor.app`, `www.worldmonitor.app`,
-`tech.worldmonitor.app`, `finance.worldmonitor.app`, `commodity.worldmonitor.app`,
-`happy.worldmonitor.app`, and `energy.worldmonitor.app`) are enabled following
+All six hosted dashboard variants (`penoptes.space`, `app.penoptes.space`,
+`tech.penoptes.space`, `finance.penoptes.space`, `commodity.penoptes.space`,
+`happy.penoptes.space`, and `energy.penoptes.space`) are enabled following
 the Umami `#4183` remediation in `Dockerfile.umami` (`#6034`, `#6051`, `#6057`).
 Preview deployments and self-hosted origins remain excluded. Historical snapshots
 before `tech`, `commodity`, and `energy` were re-enabled contain no funnel data

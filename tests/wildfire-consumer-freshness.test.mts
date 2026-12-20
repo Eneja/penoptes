@@ -166,7 +166,7 @@ it('real seeder envelopes hydrate through Redis and CDN without renewing or inve
       };
       globalThis.fetch = fetchFn as typeof fetch;
       const body = transport === 'redis'
-        ? await (await bootstrap(new Request('https://api.worldmonitor.app/api/bootstrap?tier=slow&public=1'))).json()
+        ? await (await bootstrap(new Request('https://api.penoptes.space/api/bootstrap?tier=slow&public=1'))).json()
         : await assembleBootstrapTierPayload({ wildfires: key }, { env, fetchFn });
       const payload = JSON.parse(JSON.stringify(body.data.wildfires));
       assert.equal(reads, 1, 'one existing pipeline, no metadata lookup');

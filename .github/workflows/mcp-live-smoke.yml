@@ -1,7 +1,7 @@
 name: MCP Live Smoke
 
 # Anonymous strict-client walk of the PRODUCTION MCP surface on the
-# canonical product origin (`https://worldmonitor.app`), plus alias
+# canonical product origin (`https://penoptes.space`), plus alias
 # 308/410 migration probes and direct www `/api/mcp-proxy` liveness.
 # This is the regression net for #4937/#4938, two outages that were
 # structurally invisible to unit tests:

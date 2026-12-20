@@ -346,7 +346,7 @@ describe('querySearchIndex', () => {
     it('finds the headline when the email subject or a message line is pasted whole', () => {
       const news = source('news', [{ id: 'news-same', title: 'Iran closes Hormuz strait to tankers' }]);
       for (const pasted of [
-        'WorldMonitor Alert: Iran closes Hormuz strait to tankers',
+        'Penoptes Alert: Iran closes Hormuz strait to tankers',
         '[CRITICAL] Iran closes Hormuz strait to tankers',
         '[high]   Iran closes Hormuz strait to tankers',
       ]) {

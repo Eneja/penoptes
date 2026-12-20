@@ -169,14 +169,14 @@ afterEach(() => {
 
 function premiumCtx(): ServerContext {
   return {
-    request: new Request(`https://api.worldmonitor.app${ROUTE}`, {
+    request: new Request(`https://api.penoptes.space${ROUTE}`, {
       headers: { 'X-WorldMonitor-Key': ENTERPRISE_KEY },
     }),
   } as ServerContext;
 }
 
 function freeCtx(): ServerContext {
-  return { request: new Request(`https://api.worldmonitor.app${ROUTE}`) } as ServerContext;
+  return { request: new Request(`https://api.penoptes.space${ROUTE}`) } as ServerContext;
 }
 
 function request(partial: Partial<GetBilateralTariffRequest>): GetBilateralTariffRequest {

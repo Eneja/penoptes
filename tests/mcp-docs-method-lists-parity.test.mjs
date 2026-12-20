@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
 const handler = read('api/mcp/handler.ts');
-const CANONICAL_MCP_ENDPOINT = new URL('https://worldmonitor.app/mcp');
+const CANONICAL_MCP_ENDPOINT = new URL('https://penoptes.space/mcp');
 const MCP_TRANSPORT_PATHS = new Set(['/mcp', '/api/mcp']);
 
 const publicMethodsBlock = handler.match(/const PUBLIC_MCP_METHODS[^=]*= new Set\(\[([\s\S]*?)\]\)/);
@@ -68,7 +68,7 @@ describe('MCP docs method lists match api/mcp/handler.ts', () => {
   });
 
   it('does not accept a canonical endpoint embedded in another URL', () => {
-    const endpoints = publishedMcpTransportUrls('https://untrusted.example/?target=https://worldmonitor.app/mcp');
+    const endpoints = publishedMcpTransportUrls('https://untrusted.example/?target=https://penoptes.space/mcp');
     assert.deepEqual(endpoints, []);
   });
 

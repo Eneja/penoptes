@@ -13,12 +13,12 @@ import { COUNTRY_CORPUS_NAMES, COUNTRY_CORPUS_SLUGS } from './_country-corpus-sl
 
 // Canonical www origin for indexable destinations. The share stub itself keeps
 // serving from the bare-host api origin; only its canonical target moves.
-const WWW_ORIGIN = 'https://www.worldmonitor.app';
+const WWW_ORIGIN = 'https://app.penoptes.space';
 
 const BOT_UA = /twitterbot|facebookexternalhit|linkedinbot|slackbot|telegrambot|whatsapp|discordbot|redditbot|googlebot/i;
 
 export default function handler(req, res) {
-  const url = new URL(req.url, 'https://worldmonitor.app');
+  const url = new URL(req.url, 'https://penoptes.space');
   const countryCode = (url.searchParams.get('c') || '').toUpperCase();
   const type = url.searchParams.get('t') || 'ciianalysis';
   const ts = url.searchParams.get('ts') || '';
@@ -30,7 +30,7 @@ export default function handler(req, res) {
 
   res.setHeader('Vary', 'User-Agent');
 
-  const baseUrl = 'https://worldmonitor.app';
+  const baseUrl = 'https://penoptes.space';
   const storyParams = new URLSearchParams({ c: countryCode, t: type });
   if (ts) storyParams.set('ts', ts);
   const dashboardUrl = `${WWW_ORIGIN}/dashboard`;
@@ -55,7 +55,7 @@ export default function handler(req, res) {
   const corpusSlug = COUNTRY_CORPUS_SLUGS[countryCode] || '';
   const corpusUrl = corpusSlug ? `${WWW_ORIGIN}/countries/${corpusSlug}/` : '';
   const canonicalUrl = corpusUrl || dashboardUrl;
-  const title = `${countryName} Intelligence Brief | World Monitor`;
+  const title = `${countryName} Intelligence Brief | Penoptes`;
   const description = `Real-time instability analysis for ${countryName}. Country Instability Index, military posture, threat classification, and prediction markets. Free, open-source geopolitical intelligence.`;
   const imageParams = new URLSearchParams({ c: countryCode, t: type });
   if (score) imageParams.set('s', score);
@@ -77,7 +77,7 @@ export default function handler(req, res) {
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:url" content="${esc(storyUrl)}"/>
-  <meta property="og:site_name" content="World Monitor"/>
+  <meta property="og:site_name" content="Penoptes"/>
 
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:site" content="@WorldMonitorApp"/>

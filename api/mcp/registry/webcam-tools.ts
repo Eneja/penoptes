@@ -138,7 +138,7 @@ export const WEBCAM_TOOLS: ToolDef[] = [
         playerUrl: { type: 'string', description: 'Short-lived provider player URL for a timelapse or live view; empty when none.' },
         windyUrl: { type: 'string', description: 'Camera page on Windy, the link-back target for displayed images.' },
         lastUpdated: { type: 'string', description: 'Image capture timestamp supplied by Windy; empty when unknown. Never the resolution time.' },
-        resolvedAt: { type: 'string', description: 'Time WorldMonitor resolved the URLs, retained on cache hits; empty when unknown.' },
+        resolvedAt: { type: 'string', description: 'Time Penoptes resolved the URLs, retained on cache hits; empty when unknown.' },
         refreshAfter: { type: 'string', description: 'Conservative re-resolution deadline, five minutes after resolvedAt; not a guaranteed provider expiry.' },
         mediaType: { type: 'string', enum: ['', 'snapshot', 'timelapse', 'live'], description: 'Selected provider media type. live only means Windy supplied a live player URL, without a connectivity check.' },
         urlExpiryGuidance: { type: 'string', description: 'How long the URLs can be used and how to refresh them.' },

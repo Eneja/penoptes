@@ -3,7 +3,7 @@
  *
  * Without the binding, an attacker could start an authorization on their own
  * MCP client, copy the nonce out of the consent page, and send the victim the
- * worldmonitor.app/mcp-grant?nonce=… link (or a consent form). The victim's
+ * penoptes.space/mcp-grant?nonce=… link (or a consent form). The victim's
  * approval would mint a code for the VICTIM's account and deliver it to the
  * attacker's redirect_uri and state. Each redemption path (API-key consent
  * POST, grant context, grant mint) must refuse a request that lacks the
@@ -73,7 +73,7 @@ after(() => {
 
 const { default: authorizeHandler } = await import('../api/oauth/authorize.js');
 
-async function startFlow({ host = 'api.worldmonitor.app', cookie } = {}) {
+async function startFlow({ host = 'api.penoptes.space', cookie } = {}) {
   store.set(`oauth:client:${CLIENT_ID}`, JSON.stringify({ client_name: 'Claude', redirect_uris: [REDIRECT_URI] }));
   const url = new URL(`https://${host}/oauth/authorize`);
   url.search = new URLSearchParams({
@@ -87,7 +87,7 @@ async function startFlow({ host = 'api.worldmonitor.app', cookie } = {}) {
   const before = new Set(store.keys());
   const res = await authorizeHandler(new Request(url, { headers: { host, ...(cookie ? { cookie } : {}) } }));
   // Our hosts hand off to the grant page; a preview host renders consent.
-  assert.equal(res.status, host.endsWith('worldmonitor.app') ? 302 : 200);
+  assert.equal(res.status, host.endsWith('penoptes.space') ? 302 : 200);
   const nonceKey = [...store.keys()].find((k) => k.startsWith('oauth:nonce:') && !before.has(k));
   assert.ok(nonceKey);
   const setCookie = res.headers.get('Set-Cookie') ?? '';
@@ -100,7 +100,7 @@ async function startFlow({ host = 'api.worldmonitor.app', cookie } = {}) {
 }
 
 function submitConsent(nonce, cookie) {
-  const host = 'api.worldmonitor.app';
+  const host = 'api.penoptes.space';
   return authorizeHandler(new Request(`https://${host}/oauth/authorize`, {
     method: 'POST',
     headers: {
@@ -114,11 +114,11 @@ function submitConsent(nonce, cookie) {
 }
 
 describe('GET /oauth/authorize sets the browser binding', () => {
-  it('sets a Secure HttpOnly Lax cookie scoped to worldmonitor.app and stores only its hash', async () => {
+  it('sets a Secure HttpOnly Lax cookie scoped to penoptes.space and stores only its hash', async () => {
     installRedisStub();
-    const { setCookie, cookie, nonceData } = await startFlow({ host: 'www.worldmonitor.app' });
+    const { setCookie, cookie, nonceData } = await startFlow({ host: 'app.penoptes.space' });
     assert.match(setCookie, /^__Secure-wm_oauth_bind_[a-f0-9-]{36}=[A-Za-z0-9_-]{43};/);
-    for (const attr of ['Max-Age=600', 'Path=/', 'Domain=worldmonitor.app', 'Secure', 'HttpOnly', 'SameSite=Lax']) {
+    for (const attr of ['Max-Age=600', 'Path=/', 'Domain=penoptes.space', 'Secure', 'HttpOnly', 'SameSite=Lax']) {
       assert.ok(setCookie.split('; ').includes(attr), `missing ${attr}`);
     }
     assert.match(nonceData.bind_hash, /^[0-9a-f]{64}$/);
@@ -135,7 +135,7 @@ describe('GET /oauth/authorize sets the browser binding', () => {
     assert.equal((await submitConsent(second.nonce, cookies)).status, 302);
   });
 
-  it('omits Domain off worldmonitor.app hosts (preview deployments)', async () => {
+  it('omits Domain off penoptes.space hosts (preview deployments)', async () => {
     installRedisStub();
     const { setCookie } = await startFlow({ host: 'wm-preview.vercel.app' });
     assert.ok(!setCookie.includes('Domain='));
@@ -154,7 +154,7 @@ describe('API-key consent POST requires the binding', () => {
   it('renews the binding cookie with a retry nonce so the retry outlives the original cookie', async () => {
     installRedisStub();
     const { nonce, cookie } = await startFlow();
-    const host = 'api.worldmonitor.app';
+    const host = 'api.penoptes.space';
     const res = await authorizeHandler(new Request(`https://${host}/oauth/authorize`, {
       method: 'POST',
       headers: { host, origin: `https://${host}`, 'Content-Type': 'application/x-www-form-urlencoded', cookie },
@@ -227,7 +227,7 @@ describe('Pro grant bridge requires the binding', () => {
   }
 
   function mintReq(nonce, cookie) {
-    return new Request('https://worldmonitor.app/api/internal/mcp-grant-mint', {
+    return new Request('https://penoptes.space/api/internal/mcp-grant-mint', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt', ...(cookie ? { cookie } : {}) },
       body: JSON.stringify({ nonce }),
@@ -235,7 +235,7 @@ describe('Pro grant bridge requires the binding', () => {
   }
 
   function contextReq(nonce, cookie) {
-    return new Request(`https://worldmonitor.app/api/internal/mcp-grant-context?nonce=${nonce}`, {
+    return new Request(`https://penoptes.space/api/internal/mcp-grant-context?nonce=${nonce}`, {
       headers: { Authorization: 'Bearer jwt', ...(cookie ? { cookie } : {}) },
     });
   }

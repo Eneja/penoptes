@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to World Monitor are documented here.
+All notable changes to Penoptes are documented here.
 
 ## [Unreleased]
 
 ### Added
 
-- **`worldmonitor login`: the CLI signs in with your World Monitor account** (#12673, npm `worldmonitor` 0.2.3). `worldmonitor login` opens World Monitor sign-in in your browser over OAuth, the same way MCP clients such as Claude connect, and data commands then use that account. A free account covers the free-account tools, such as `markets`, `conflicts` and `news`, within the free daily allowance, so trying the CLI no longer needs a paid API key. The sign-in is saved to `~/.config/worldmonitor/credentials.json`, readable only by your user on macOS and Linux, renewed on its own, and sent only to the MCP endpoint you signed in to. `worldmonitor logout` revokes it. An API key still takes precedence. `--no-open` and `--port` let you sign in on a remote machine through `ssh -L`.
+- **`worldmonitor login`: the CLI signs in with your Penoptes account** (#12673, npm `worldmonitor` 0.2.3). `worldmonitor login` opens Penoptes sign-in in your browser over OAuth, the same way MCP clients such as Claude connect, and data commands then use that account. A free account covers the free-account tools, such as `markets`, `conflicts` and `news`, within the free daily allowance, so trying the CLI no longer needs a paid API key. The sign-in is saved to `~/.config/worldmonitor/credentials.json`, readable only by your user on macOS and Linux, renewed on its own, and sent only to the MCP endpoint you signed in to. `worldmonitor logout` revokes it. An API key still takes precedence. `--no-open` and `--port` let you sign in on a remote machine through `ssh -L`.
 - **New price feed: Japan weekly retail fuel prices** (#12569): the fuel price panel adds a Japan row with national regular gasoline and diesel in US$/L, converted from the Agency for Natural Resources and Energy (ANRE) weekly service-station survey. The feed also stores high-octane and the prefecture and bureau averages in JPY per litre, and kerosene store and delivery prices in JPY per 18 litres, which the panel does not show. The survey is published under the Public Data License 1.0.
 - **New price feed: Thailand Bangkok retail fuel prices** (#12061): the fuel price panel adds a Thailand row with the Gasohol 95 E10 and diesel prices in US$/L, converted from Bangkok retail reference prices in the Energy Policy and Planning Office (EPPO) daily price-structure workbook. The feed also stores the workbook's Gasohol 91, E20, E85, premium gasoline and B20 prices in THB per litre and the LPG price in THB per kilogram, which the panel does not show.
 - **AI Data Centers map layer: Epoch AI Frontier campuses, every campus a circle sized by power** (free for everyone): the layer adds the AI campuses from Epoch AI's Frontier Data Centers dataset, and every campus now draws as a purple circle whose area follows its facility power on one shared scale, so the gigawatt campuses draw largest at every zoom instead of as same-size squares and count bubbles. A campus with no reported power is sized from its GPU count. The 3D globe draws the same circles; the SVG map draws them for campuses with at least 10,000 GPUs or H100 equivalents.
@@ -35,11 +35,11 @@ All notable changes to World Monitor are documented here.
 
 ### Added
 
-- **Cross-Modal Physical Verification methodology and MCP `verify_claim` physical mode docs** (#11761, #11762, #11763, #11764, #11766, #11767, #11814): documents `POST /api/news/v1/verify-claim-physical` (`15` req/`60 s` per client) and `verify_claim` (`include_physical: true` with optional `lat`, `lon`, `claimed_at_ms`, `media_urls`) across orbital STAC passes, NASA FIRMS thermal detections, UKMTO/NGA maritime warnings, aviation NOTAM/delay feeds, Cloudflare Radar country outages, and USGS/NRCan `M4.5+` seismology; explains read-only live canonical URL sighting lookups (`media:sighting:v1:url:<sha256>`, exact URL/hash sighting attachment, no remote HTTP fetches) versus input-supplied perceptual `dHash` (`<= 6` Hamming distance) grouping and `>= 24 h` recycle detection in `media-provenance` / replay, plus fail-closed `0.75` pinning calibrated on the synthetic `18`/`12` uploader-disjoint fixture set (`tests/fixtures/physical-verify/uploader-holdout.json`), the three-way Read Outcome invariant, `VerdictTrace` audits, `/verify` and breaking-alert badges (`src/services/physical-verdict-badge.ts`), and `scripts/replay-physical-verdicts.mjs`. [Methodology](https://www.worldmonitor.app/docs/methodology/physical-verification).
+- **Cross-Modal Physical Verification methodology and MCP `verify_claim` physical mode docs** (#11761, #11762, #11763, #11764, #11766, #11767, #11814): documents `POST /api/news/v1/verify-claim-physical` (`15` req/`60 s` per client) and `verify_claim` (`include_physical: true` with optional `lat`, `lon`, `claimed_at_ms`, `media_urls`) across orbital STAC passes, NASA FIRMS thermal detections, UKMTO/NGA maritime warnings, aviation NOTAM/delay feeds, Cloudflare Radar country outages, and USGS/NRCan `M4.5+` seismology; explains read-only live canonical URL sighting lookups (`media:sighting:v1:url:<sha256>`, exact URL/hash sighting attachment, no remote HTTP fetches) versus input-supplied perceptual `dHash` (`<= 6` Hamming distance) grouping and `>= 24 h` recycle detection in `media-provenance` / replay, plus fail-closed `0.75` pinning calibrated on the synthetic `18`/`12` uploader-disjoint fixture set (`tests/fixtures/physical-verify/uploader-holdout.json`), the three-way Read Outcome invariant, `VerdictTrace` audits, `/verify` and breaking-alert badges (`src/services/physical-verdict-badge.ts`), and `scripts/replay-physical-verdicts.mjs`. [Methodology](https://app.penoptes.space/docs/methodology/physical-verification).
 
 ### Fixed
 
-- **Desktop WM Analyst no longer fails with Error 404** (#12079): the desktop app streams Analyst and Widget Builder answers from the cloud instead of timing out after 3 seconds, and reports a timeout as 504 instead of 404.
+- **Desktop Penoptes Analyst no longer fails with Error 404** (#12079): the desktop app streams Analyst and Widget Builder answers from the cloud instead of timing out after 3 seconds, and reports a timeout as 504 instead of 404.
 
 ## [2.11.10] - 2026-12-05
 
@@ -54,7 +54,7 @@ All notable changes to World Monitor are documented here.
 - **Dashboard tabs sync across devices** (#11403).
 - **Server-generated intelligence findings on every alert channel** (#11690, #11702), including military surge and foreign presence findings.
 - **Region-scoped intel timeline** (#11498), including UN M49 sub-regions and African regions.
-- **Tech Monitor worldwide sweep** (#11781, #11773, #11804): hubs, labs, unicorns, cloud regions, AI regulation and AI research labs, with fuller coverage of Africa.
+- **Penoptes Tech worldwide sweep** (#11781, #11773, #11804): hubs, labs, unicorns, cloud regions, AI regulation and AI research labs, with fuller coverage of Africa.
 - **Physical sensor corroboration on /verify** (#11790, #11796): a corroboration matrix, a confidence-gated map pin and physical badges on the breaking banner.
 - **New price feeds**: Saudi Arabia GASTAT monthly average food prices (#11598) and Peru Osinergmin distributor fuel prices (#11596).
 - **7-day Pro digest trial for new free accounts** (#11597).
@@ -81,15 +81,15 @@ All notable changes to World Monitor are documented here.
 
 ### Added
 
-- **AppImage delta updates** (#5757, #11416): Linux AppImages embed `gh-releases-zsync` update information for the latest GitHub release, and each release publishes a `.zsync` next to each AppImage. AppImageUpdate, AppImageLauncher and similar tools can update World Monitor in place and download only the changed blocks. The desktop app's own updater is unchanged: it notifies and links the installer (#11408).
+- **AppImage delta updates** (#5757, #11416): Linux AppImages embed `gh-releases-zsync` update information for the latest GitHub release, and each release publishes a `.zsync` next to each AppImage. AppImageUpdate, AppImageLauncher and similar tools can update Penoptes in place and download only the changed blocks. The desktop app's own updater is unchanged: it notifies and links the installer (#11408).
 
-- **Travel risk assessment drafts through MCP** (#10451, MCP server 1.53.0, 104 tools): `prepare_travel_risk_assessment` drafts a travel risk assessment for 1 to 6 countries in travel order, with optional cities and dates, as Markdown and structured blocks in 9 sections (summary and rating, government advice, security, natural hazards, health, getting in and out, communications, empty analyst headings, and sources with capture time). Every finding names its source and date, and a source that cannot be read is marked unavailable with the reason instead of failing the draft. The new `travelRiskAssessment` plan flag limits it to Pro Business, API Business and Enterprise; other plans get `-32002` with `data.planFeature` before validation or metering. Trip details are kept out of logs, telemetry and cache keys. The `tools/list` description budget moves from 68 KiB to 70 KiB. Recipe `prepare-travel-risk-assessment`; [guide](https://www.worldmonitor.app/docs/travel-risk-assessment). In-app export is a later phase.
+- **Travel risk assessment drafts through MCP** (#10451, MCP server 1.53.0, 104 tools): `prepare_travel_risk_assessment` drafts a travel risk assessment for 1 to 6 countries in travel order, with optional cities and dates, as Markdown and structured blocks in 9 sections (summary and rating, government advice, security, natural hazards, health, getting in and out, communications, empty analyst headings, and sources with capture time). Every finding names its source and date, and a source that cannot be read is marked unavailable with the reason instead of failing the draft. The new `travelRiskAssessment` plan flag limits it to Pro Business, API Business and Enterprise; other plans get `-32002` with `data.planFeature` before validation or metering. Trip details are kept out of logs, telemetry and cache keys. The `tools/list` description budget moves from 68 KiB to 70 KiB. Recipe `prepare-travel-risk-assessment`; [guide](https://app.penoptes.space/docs/travel-risk-assessment). In-app export is a later phase.
 
-- **Strategic Water Levels: reservoir and lake levels from satellite lidar** (#10492, #10498, #10503, #10528; MCP `get_reservoir_levels` in #10526, MCP server 1.52.0, 103 tools): a daily seeder reads NASA ICESat-2 ATL13 water-surface heights through SlideRule Earth for 50 reservoirs and lakes that matter for hydropower, irrigation, shipping and transboundary water disputes, with ATL06 for Darbandikhan and Gibe III, which ATL13 covers poorly, and a backfill from October 2018. `GET /api/climate/v1/list-reservoir-levels` returns each one's latest level in metres above the EGM2008 geoid, the change since the previous pass and over 30, 90 and 365 days, the seasonal anomaly, the recorded range and a status such as `record_low` or `falling_fast`. The Strategic Water Levels panel, on by default in the Energy variant, sorts records and fast moves first and filters to All, Needs attention or Transboundary; the opt-in Water Levels map layer colours one dot per reservoir by status. MCP `get_reservoir_levels` filters by `country` (riparian countries included), `status` and `id`, adds 36 months of passes with `include_series`, and is included in the signed-in free allowance. Levels are not storage volumes, and NASA publishes each pass 50 to 70 days after it is measured. Against the Lake Mead gauge, 156 matched overpasses agree with an RMSE of 0.052 m after removing a 0.046 m datum offset. [Methodology](https://www.worldmonitor.app/docs/data-sources#strategic-water-levels).
+- **Strategic Water Levels: reservoir and lake levels from satellite lidar** (#10492, #10498, #10503, #10528; MCP `get_reservoir_levels` in #10526, MCP server 1.52.0, 103 tools): a daily seeder reads NASA ICESat-2 ATL13 water-surface heights through SlideRule Earth for 50 reservoirs and lakes that matter for hydropower, irrigation, shipping and transboundary water disputes, with ATL06 for Darbandikhan and Gibe III, which ATL13 covers poorly, and a backfill from October 2018. `GET /api/climate/v1/list-reservoir-levels` returns each one's latest level in metres above the EGM2008 geoid, the change since the previous pass and over 30, 90 and 365 days, the seasonal anomaly, the recorded range and a status such as `record_low` or `falling_fast`. The Strategic Water Levels panel, on by default in the Energy variant, sorts records and fast moves first and filters to All, Needs attention or Transboundary; the opt-in Water Levels map layer colours one dot per reservoir by status. MCP `get_reservoir_levels` filters by `country` (riparian countries included), `status` and `id`, adds 36 months of passes with `include_series`, and is included in the signed-in free allowance. Levels are not storage volumes, and NASA publishes each pass 50 to 70 days after it is measured. Against the Lake Mead gauge, 156 matched overpasses agree with an RMSE of 0.052 m after removing a 0.046 m datum offset. [Methodology](https://app.penoptes.space/docs/data-sources#strategic-water-levels).
 
 ### Changed
 
-- **Disease alert level `v2`** (part of #11273): a headline that dates its outbreak to an earlier year than its publication ("Canada's 2025 measles outbreak offers a cautionary tale") stays WATCH instead of ALERT. The Disease Outbreaks payload now carries `alertLevelMethodologyVersion: "v2"`. [Methodology](https://www.worldmonitor.app/docs/methodology/disease-alert-level).
+- **Disease alert level `v2`** (part of #11273): a headline that dates its outbreak to an earlier year than its publication ("Canada's 2025 measles outbreak offers a cautionary tale") stays WATCH instead of ALERT. The Disease Outbreaks payload now carries `alertLevelMethodologyVersion: "v2"`. [Methodology](https://app.penoptes.space/docs/methodology/disease-alert-level).
 
 ### Security
 
@@ -99,7 +99,7 @@ All notable changes to World Monitor are documented here.
 
 ### Added
 
-- **Pro panels on self-hosted dashboards with your own desktop key** (#10137): a Pro or Pro Business subscriber enters their own desktop key in a self-hosted dashboard's Settings. The install checks it with `GET /api/desktop-key/status` and forwards that browser's Pro requests to World Monitor with the key, metered against the owner's desktop allowance (7,500 a day, 120 a minute). Each user enters their own key; no operator key unlocks every visitor. Operators turn the relay off with `WORLDMONITOR_SELFHOST_RELAY=off`. Tester keys now grant Pro only after the server accepts them, and a reload restores them from `GET /api/wm-session`.
+- **Pro panels on self-hosted dashboards with your own desktop key** (#10137): a Pro or Pro Business subscriber enters their own desktop key in a self-hosted dashboard's Settings. The install checks it with `GET /api/desktop-key/status` and forwards that browser's Pro requests to Penoptes with the key, metered against the owner's desktop allowance (7,500 a day, 120 a minute). Each user enters their own key; no operator key unlocks every visitor. Operators turn the relay off with `WORLDMONITOR_SELFHOST_RELAY=off`. Tester keys now grant Pro only after the server accepts them, and a reload restores them from `GET /api/wm-session`.
 
 - **Native (non-Docker) self-host installs** (#10124): `SRH_BIND_HOST` and `RELAY_BIND_HOST` bind the Redis REST proxy and the relay to one interface; the military-bases seeder's Lua scripts are in the proxy allowlist; `fetch-osm-bases.mjs` sends a User-Agent, which Overpass requires. `SELF_HOSTING.md` documents installing where the `@bufbuild/buf` install script refuses to run.
 
@@ -123,7 +123,7 @@ All notable changes to World Monitor are documented here.
 
 - **Per-country subsea cable exposure in MCP** (#9722): `simulate_infrastructure_cascade` takes `countries` (up to 10) and returns `data.exposure` with each country's landing cables, distinct landing stations, the chokepoints those cables cross and the share each carries, and cables the cable-health monitor flags `FAULT` or `DEGRADED`. The MCP cable adapter now keeps route geometry, and a cable that lands inside the Red Sea and also on the Indian Ocean or Mediterranean side counts as crossing Bab el-Mandeb or Suez. Before this, `cut_cables_through` for `chokepoint:bab_el_mandeb` or `chokepoint:suez` reported that no cable crossed. No new tool.
 
-- **Five-factor country scorecard REST routes are free** (#9742): `GET /api/scorecard/v1/get-five-factor-scorecard`, `get-bloc-scorecard` and `list-five-factor-scorecards` now return 200 for anonymous and free-account callers — removed from `ENDPOINT_ENTITLEMENTS` (`server/_shared/entitlement-check.ts`) and `PREMIUM_RPC_PATHS` (`src/shared/premium-paths.ts`), and from the widget agent's Pro-only exclusion list (`scripts/_widget-data-policy.cjs`), which now advertises the three routes to the anonymous widget session. The Country Deep Dive panel's five-factor scorecard section no longer shows a Pro lock or resubscribes on auth/entitlement changes; it always loads. The MCP tools `get_five_factor_scorecard` and `list_five_factor_scorecards` are unchanged and still require a WorldMonitor subscription — MCP tool calls authenticate separately from the REST API, and every other MCP data tool besides `get_sources` requires credentials by design (`tests/mcp-free-tier-subset.test.mjs`). Every other derived-analytics dataset in the [Pro Intelligence Suite](docs/pro-intelligence-suite.mdx) stays Pro-gated.
+- **Five-factor country scorecard REST routes are free** (#9742): `GET /api/scorecard/v1/get-five-factor-scorecard`, `get-bloc-scorecard` and `list-five-factor-scorecards` now return 200 for anonymous and free-account callers — removed from `ENDPOINT_ENTITLEMENTS` (`server/_shared/entitlement-check.ts`) and `PREMIUM_RPC_PATHS` (`src/shared/premium-paths.ts`), and from the widget agent's Pro-only exclusion list (`scripts/_widget-data-policy.cjs`), which now advertises the three routes to the anonymous widget session. The Country Deep Dive panel's five-factor scorecard section no longer shows a Pro lock or resubscribes on auth/entitlement changes; it always loads. The MCP tools `get_five_factor_scorecard` and `list_five_factor_scorecards` are unchanged and still require a Penoptes subscription — MCP tool calls authenticate separately from the REST API, and every other MCP data tool besides `get_sources` requires credentials by design (`tests/mcp-free-tier-subset.test.mjs`). Every other derived-analytics dataset in the [Pro Intelligence Suite](docs/pro-intelligence-suite.mdx) stays Pro-gated.
 
 ### Security
 
@@ -272,7 +272,7 @@ Versions 2.6.5 to 2.8.0 were never tagged, so the work they shipped is listed he
 
 - **Global inflation (all countries)** — the Consumer Prices panel gains a **World** tab surfacing IMF WEO official annual CPI inflation for every reporting economy (~195 countries), sorted highest-first, leading with year-over-year period-average inflation and an end-of-period secondary column, plus a country filter and severity colour bands. Reuses the already-hydrated `imfMacro` bootstrap bundle (no new network). Discoverable via CMD+K — typing "inflation", "global inflation", or "inflation by country" lands directly on the tab through the new `panel:consumer-prices@world` deep-link command.
 
-- **Unified OpenAPI bundle** — `docs/api/worldmonitor.openapi.yaml` is now emitted alongside per-service specs, merging every WorldMonitor RPC into a single OpenAPI 3.1 document (190 operations). Powered by sebuf v0.11.1's origin-level bundle support ([SebastienMelki/sebuf#158](https://github.com/SebastienMelki/sebuf/issues/158)). Bumps `SEBUF_VERSION` in the Makefile from v0.7.0 to v0.11.1 — rerun `make install-plugins` after pulling.
+- **Unified OpenAPI bundle** — `docs/api/worldmonitor.openapi.yaml` is now emitted alongside per-service specs, merging every Penoptes RPC into a single OpenAPI 3.1 document (190 operations). Powered by sebuf v0.11.1's origin-level bundle support ([SebastienMelki/sebuf#158](https://github.com/SebastienMelki/sebuf/issues/158)). Bumps `SEBUF_VERSION` in the Makefile from v0.7.0 to v0.11.1 — rerun `make install-plugins` after pulling.
 
 - **Route Explorer**: standalone full-screen modal (CMD+K) for planning shipments between any two countries. Includes Current/Alternatives/Land/Impact tabs, keyboard-first navigation, URL state sharing, strategic-product trade data, dependency flags, and free-tier blur with public route highlight (#2980, #2982, #2994, #2996, #2997, #2998)
 
@@ -396,7 +396,7 @@ Versions 2.6.5 to 2.8.0 were never tagged, so the work they shipped is listed he
   - `/api/supply-chain/v1/country-products` → `/api/supply-chain/v1/get-country-products`
   - `/api/supply-chain/v1/multi-sector-cost-shock` → `/api/supply-chain/v1/get-multi-sector-cost-shock`
 
-  Aliases will retire at the next v1→v2 break ([#3282](https://github.com/koala73/worldmonitor/issues/3282)).
+  Aliases will retire at the next v1→v2 break ([#3282](https://github.com/Eneja/penoptes/issues/3282)).
 
 - `POST /api/scenario/v1/run-scenario` now returns `200 OK` instead of the pre-migration `202 Accepted` on successful enqueue. sebuf's HTTP annotations don't support per-RPC status codes. Branch on response body `status === "pending"` instead of `response.status === 202`. `statusUrl` is preserved.
 
@@ -418,7 +418,7 @@ Versions 2.6.5 to 2.8.0 were never tagged, so the work they shipped is listed he
 
 ### Security
 
-- CDN-Cache-Control header now only set for trusted origins (worldmonitor.app, Vercel previews, Tauri); no-origin server-side requests always reach the edge function so `validateApiKey` can run, closing a potential cache-bypass path for external scrapers
+- CDN-Cache-Control header now only set for trusted origins (penoptes.space, Vercel previews, Tauri); no-origin server-side requests always reach the edge function so `validateApiKey` can run, closing a potential cache-bypass path for external scrapers
 
 - **Shipping v2 webhook tenant isolation (#3242)** — `POST /api/v2/shipping/webhooks` (register) and `GET /api/v2/shipping/webhooks` (list) now enforce `validateApiKey(req, { forceKey: true })`, matching the sibling `[subscriberId]{,/[action]}` routes and the documented contract in `docs/api-shipping-v2.mdx`. Without this gate, a Clerk-authenticated pro user with no API key would fall through `callerFingerprint()` to the shared `'anon'` bucket and see/overwrite webhooks owned by other `'anon'`-bucket tenants.
 
@@ -719,7 +719,7 @@ Versions 2.6.5 to 2.8.0 were never tagged, so the work they shipped is listed he
 ### Added
 
 - **Edge caching**: Complete Cloudflare edge cache tier coverage with degraded-response policy (#484)
-- **Edge caching**: Cloudflare edge caching for proxy.worldmonitor.app (#478) and api.worldmonitor.app (#471)
+- **Edge caching**: Cloudflare edge caching for proxy.penoptes.space (#478) and api.penoptes.space (#471)
 - **Edge caching**: Tiered edge Cache-Control aligned to upstream TTLs (#474)
 - **API migration**: Convert 52 API endpoints from POST to GET for edge caching (#468)
 - **Gateway**: Configurable VITE_WS_API_URL + harden POST-to-GET shim (#480)
@@ -935,7 +935,7 @@ Versions 2.6.5 to 2.8.0 were never tagged, so the work they shipped is listed he
 
 ### Added
 
-- **Finance variant**: Added a dedicated market-first variant (`finance.worldmonitor.app`) with finance/trading-focused feeds, panels, and map defaults
+- **Finance variant**: Added a dedicated market-first variant (`finance.penoptes.space`) with finance/trading-focused feeds, panels, and map defaults
 - **Finance desktop profile**: Added finance-specific desktop config and build profile for Tauri packaging
 
 ### Changed

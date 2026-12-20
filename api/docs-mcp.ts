@@ -46,7 +46,7 @@ const RATE_LIMIT_WINDOW = RATE_LIMIT_POLICY.window;
 // Request headers worth forwarding to the upstream MCP transport. Everything
 // else (cookies, CF headers, x-forwarded-*) stays on our side. `authorization`
 // is deliberately absent: the docs MCP is anonymous, and an MCP client that
-// reuses a WorldMonitor bearer for every path on this origin would otherwise
+// reuses a Penoptes bearer for every path on this origin would otherwise
 // hand that credential to the third-party docs host.
 const FORWARDED_REQUEST_HEADERS = [
   'accept',
@@ -164,9 +164,9 @@ export function liftProtocolErrorFromToolResult(rpc: unknown): Record<string, un
 // suffixes each name with the site, e.g. `search_world_monitor`). An unknown
 // tool keeps its upstream description.
 const DOCS_TOOL_DESCRIPTIONS: ReadonlyArray<readonly [prefix: string, description: string]> = [
-  ['search_', 'Search the World Monitor documentation: guides, API and MCP references, data sources and methodology. Use when you need to answer a question about World Monitor or find the page that covers a feature. Returns matching passages with page titles and links. To read a whole page, pass its path plus `.mdx` to the filesystem tool, e.g. `head -200 /some/page.mdx`.'],
-  ['query_docs_filesystem', 'Run a read-only, stateless shell query over a virtual filesystem holding only the World Monitor docs (`.mdx` pages) and OpenAPI specs; nothing runs on a real machine. Use when you need a whole page, an exact-text match or an OpenAPI spec. Returns the command output as text. Read a page with `cat` or `head` on `/<url-path>.mdx`, search exactly with `rg -il "term" /`, explore with `tree / -L 2` or `ls`. OpenAPI specs are under `/openapi/api/` (`ls /openapi/api`). Supports rg, grep, find, tree, ls, cat, head, tail, wc, sort, uniq, cut, sed, awk and jq. The working directory resets to `/` on every call; chain commands with `&&`. Never guess paths: a missing path means the guess was wrong, not that the topic is undocumented.'],
-  ['submit_feedback', 'Report a problem with a World Monitor documentation page so the docs team can fix it. Use when a page is wrong, outdated, confusing, incomplete or has a broken example. Not for product support or feedback about this tool.'],
+  ['search_', 'Search the Penoptes documentation: guides, API and MCP references, data sources and methodology. Use when you need to answer a question about Penoptes or find the page that covers a feature. Returns matching passages with page titles and links. To read a whole page, pass its path plus `.mdx` to the filesystem tool, e.g. `head -200 /some/page.mdx`.'],
+  ['query_docs_filesystem', 'Run a read-only, stateless shell query over a virtual filesystem holding only the Penoptes docs (`.mdx` pages) and OpenAPI specs; nothing runs on a real machine. Use when you need a whole page, an exact-text match or an OpenAPI spec. Returns the command output as text. Read a page with `cat` or `head` on `/<url-path>.mdx`, search exactly with `rg -il "term" /`, explore with `tree / -L 2` or `ls`. OpenAPI specs are under `/openapi/api/` (`ls /openapi/api`). Supports rg, grep, find, tree, ls, cat, head, tail, wc, sort, uniq, cut, sed, awk and jq. The working directory resets to `/` on every call; chain commands with `&&`. Never guess paths: a missing path means the guess was wrong, not that the topic is undocumented.'],
+  ['submit_feedback', 'Report a problem with a Penoptes documentation page so the docs team can fix it. Use when a page is wrong, outdated, confusing, incomplete or has a broken example. Not for product support or feedback about this tool.'],
 ];
 
 export function compactDocsToolList(rpc: unknown): Record<string, unknown> | null {

@@ -361,7 +361,7 @@ export class MediaPerspectivePanel extends Panel {
     cta.dataset.dashboardInteraction = 'upgrade';
     cta.addEventListener('click', () => {
       import('@/services/upgrade-flow').then((m) => m.openUpgradePlans()).catch(() => {
-        window.open('https://worldmonitor.app/pro', '_blank', 'noopener,noreferrer');
+        window.open('https://penoptes.space/pro', '_blank', 'noopener,noreferrer');
       });
     });
     return h('div', { className: 'panel-locked-state media-perspective-gate' },

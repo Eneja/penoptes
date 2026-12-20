@@ -154,7 +154,7 @@ function createHealthyFixtureServer({ setupHtml = COMMITTED_SETUP_HTML, onTransp
       'content-type': 'text/markdown',
       'cache-control': 'no-store',
       vary: 'Accept, Last-Event-ID',
-      link: '<https://worldmonitor.app/mcp>; rel="canonical"',
+      link: '<https://penoptes.space/mcp>; rel="canonical"',
     };
 
     // Production negotiates on Accept (#10519): an explicit text/html gets the
@@ -169,7 +169,7 @@ function createHealthyFixtureServer({ setupHtml = COMMITTED_SETUP_HTML, onTransp
       } else if (/text\/html/i.test(req.headers.accept ?? '')) {
         res.writeHead(200, guideHeadersFor(req.headers.accept)).end(setupHtml);
       } else {
-        res.writeHead(200, commonGuideHeaders).end('World Monitor MCP Server');
+        res.writeHead(200, commonGuideHeaders).end('Penoptes MCP Server');
       }
       return;
     }
@@ -387,7 +387,7 @@ test('fails when the HTML representation of /mcp is not the setup page', async (
 });
 
 test('fails when agent_auth.skill is not the canonical host /auth.md', async () => {
-  const server = createHealthyFixtureServer({ skillFor: () => 'https://www.worldmonitor.app/auth.md' });
+  const server = createHealthyFixtureServer({ skillFor: () => 'https://app.penoptes.space/auth.md' });
   const { exitCode, report } = await runSmokeAgainst(server, 'wm-mcp-live-smoke-skill-host-');
 
   assert.equal(exitCode, 1);
@@ -398,7 +398,7 @@ test('fails when agent_auth.skill is not the canonical host /auth.md', async () 
 test('fails when the canonical /auth.md redirects instead of serving markdown', async () => {
   const server = createHealthyFixtureServer({
     onAuthMd: (_req, res) => {
-      res.writeHead(301, { location: 'https://www.worldmonitor.app/auth.md' }).end();
+      res.writeHead(301, { location: 'https://app.penoptes.space/auth.md' }).end();
       return true;
     },
   });
@@ -497,11 +497,11 @@ test('the smoke CLI asserts alias 308/410 migration and www proxy liveness', asy
   const goneHeaders = {
     'cache-control': 'no-store',
     'access-control-allow-origin': '*',
-    link: '<https://worldmonitor.app/mcp>; rel="canonical"',
+    link: '<https://penoptes.space/mcp>; rel="canonical"',
     vary: 'Accept, Last-Event-ID',
   };
   const redirectHeaders = {
-    location: 'https://worldmonitor.app/mcp',
+    location: 'https://penoptes.space/mcp',
     vary: 'Accept, Last-Event-ID',
   };
 
@@ -517,8 +517,8 @@ test('the smoke CLI asserts alias 308/410 migration and www proxy liveness', asy
           id: null,
           error: {
             code: -32000,
-            message: 'Use https://worldmonitor.app/mcp',
-            data: { reason: 'canonical_endpoint_required', endpoint: 'https://worldmonitor.app/mcp' },
+            message: 'Use https://penoptes.space/mcp',
+            data: { reason: 'canonical_endpoint_required', endpoint: 'https://penoptes.space/mcp' },
           },
         });
         res.writeHead(410, { 'content-type': 'application/json', ...goneHeaders });
@@ -540,8 +540,8 @@ test('the smoke CLI asserts alias 308/410 migration and www proxy liveness', asy
         id: rpc?.id ?? null,
         error: {
           code: -32000,
-          message: 'Use https://worldmonitor.app/mcp',
-          data: { reason: 'canonical_endpoint_required', endpoint: 'https://worldmonitor.app/mcp' },
+          message: 'Use https://penoptes.space/mcp',
+          data: { reason: 'canonical_endpoint_required', endpoint: 'https://penoptes.space/mcp' },
         },
       }, goneHeaders);
       return;
@@ -605,7 +605,7 @@ test('the smoke CLI asserts the served alias challenges with its own OAuth docum
         try { id = JSON.parse(raw).id; } catch { /* not JSON */ }
         if (!served) {
           res.writeHead(410, { 'content-type': 'application/json' }).end(JSON.stringify({
-            jsonrpc: '2.0', id, error: { code: -32000, message: 'Use https://worldmonitor.app/mcp' },
+            jsonrpc: '2.0', id, error: { code: -32000, message: 'Use https://penoptes.space/mcp' },
           }));
           return;
         }

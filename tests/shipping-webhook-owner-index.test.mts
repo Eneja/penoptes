@@ -6,7 +6,7 @@ import { callerFingerprint, ownerIndexKey, webhookKey } from '../server/worldmon
 
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
-const request = new Request('https://worldmonitor.app/api/v2/shipping/webhooks', { headers: { 'X-WorldMonitor-Key': 'pro-test-key' } });
+const request = new Request('https://penoptes.space/api/v2/shipping/webhooks', { headers: { 'X-WorldMonitor-Key': 'pro-test-key' } });
 const ctx = { request, pathParams: {}, headers: {} };
 beforeEach(() => {
   process.env.WORLDMONITOR_VALID_KEYS = 'pro-test-key';
@@ -16,7 +16,7 @@ beforeEach(() => {
 afterEach(() => { globalThis.fetch = originalFetch; process.env = { ...originalEnv }; });
 
 test('callerFingerprint refuses to mint an owner tag without a credential', async () => {
-  const bare = new Request('https://worldmonitor.app/api/v2/shipping/webhooks');
+  const bare = new Request('https://penoptes.space/api/v2/shipping/webhooks');
   await assert.rejects(callerFingerprint(bare), (err: unknown) =>
     err instanceof Error && err.name === 'ApiError' && (err as { statusCode?: number }).statusCode === 401);
   await assert.rejects(callerFingerprint(bare, ''), (err: unknown) =>

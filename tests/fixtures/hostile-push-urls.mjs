@@ -20,7 +20,7 @@ export const HOSTILE_SCHEMES = [
   { raw: 'javascript:alert(1)', why: 'script execution' },
   { raw: 'data:text/html,<script>1</script>', why: 'inline document' },
   { raw: 'http://example.com/', why: 'downgrade from the https dashboard' },
-  { raw: 'https://worldmonitor.app@example.com/', why: 'credentials make a hostile host read as ours' },
+  { raw: 'https://penoptes.space@example.com/', why: 'credentials make a hostile host read as ours' },
 ];
 
 /**
@@ -35,18 +35,18 @@ export const HOSTILE_SCHEMES = [
  * authority-shaped pathname the parser can produce.
  */
 export const FIRST_PARTY_PATH_LAUNDERING = [
-  { raw: 'https://worldmonitor.app//evil.com', why: 'double-slash pathname' },
-  { raw: 'https://worldmonitor.app/\\evil.com', why: 'backslash normalizes to the same authority' },
+  { raw: 'https://penoptes.space//evil.com', why: 'double-slash pathname' },
+  { raw: 'https://penoptes.space/\\evil.com', why: 'backslash normalizes to the same authority' },
 ];
 
 /**
  * First-party by host AND authority-shaped in a way that survives the origin
- * round-trip: '//www.worldmonitor.app/x' resolves back to us, so it is not
+ * round-trip: '//app.penoptes.space/x' resolves back to us, so it is not
  * hostile — but returning it unresolved pins the click to www even when the
  * worker runs on a vertical, re-admitting the origin coupling.
  */
 export const FIRST_PARTY_AUTHORITY_SHAPED = [
-  { raw: 'https://worldmonitor.app//www.worldmonitor.app/x', expectedPath: '/x', why: 'authority-shaped but first-party' },
+  { raw: 'https://penoptes.space//app.penoptes.space/x', expectedPath: '/x', why: 'authority-shaped but first-party' },
 ];
 
 /** Inputs that make `new URL()` itself throw, even with a base supplied. */
@@ -57,14 +57,14 @@ export const UNPARSEABLE = [
 
 /** Schemes whose parsed origin equals ours, so an origin-first check lets them through. */
 export const ORIGIN_SPOOFING_SCHEMES = [
-  { raw: 'blob:https://www.worldmonitor.app/8e7-uuid', why: 'URL.origin returns the inner origin' },
-  { raw: 'blob:https://worldmonitor.app/8e7-uuid', why: 'same, on the apex' },
+  { raw: 'blob:https://app.penoptes.space/8e7-uuid', why: 'URL.origin returns the inner origin' },
+  { raw: 'blob:https://penoptes.space/8e7-uuid', why: 'same, on the apex' },
 ];
 
 /** Hosts that merely LOOK first-party. Exact-equality host checks reject them; substring checks do not. */
 export const LOOKALIKE_HOSTS = [
-  { raw: 'https://worldmonitor.app.evil.com/dashboard', why: 'suffix-style lookalike' },
-  { raw: 'https://wwwworldmonitor.app/dashboard', why: 'missing separator' },
+  { raw: 'https://penoptes.space.evil.com/dashboard', why: 'suffix-style lookalike' },
+  { raw: 'https://wwwpenoptes.space/dashboard', why: 'missing separator' },
 ];
 
 /** Everything above, for suites that assert a single property across the whole corpus. */

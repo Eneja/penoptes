@@ -109,7 +109,7 @@ export async function fetchJapanXOutcome({
         trace('x_request');
         const response = await fetchFn(url.href, { redirect: 'error',
           headers: { Authorization: `Bearer ${token.trim()}`, Accept: 'application/json',
-            'User-Agent': 'WorldMonitor/2.10 (+https://worldmonitor.app)' },
+            'User-Agent': 'WorldMonitor/2.10 (+https://penoptes.space)' },
           signal: AbortSignal.timeout(20000) });
         trace('x_response', { status: Number.isInteger(response.status) ? response.status : null });
         const reader = response.body.getReader();

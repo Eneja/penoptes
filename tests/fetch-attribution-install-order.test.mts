@@ -236,9 +236,9 @@ describe('installFetchFailureAttribution — idempotence', () => {
     try {
       installFetchFailureAttribution();
       const init = { method: 'POST' };
-      return fakeWindow.fetch('https://api.worldmonitor.app/x', init).then((r: Response) => {
+      return fakeWindow.fetch('https://api.penoptes.space/x', init).then((r: Response) => {
         assert.equal(r, response, 'the original Response must be returned unchanged');
-        assert.deepEqual(calls, [['https://api.worldmonitor.app/x', init]],
+        assert.deepEqual(calls, [['https://api.penoptes.space/x', init]],
           'input and init must be forwarded unmodified');
       });
     } finally {
@@ -288,15 +288,15 @@ describe('installFetchFailureAttribution — idempotence', () => {
     }) as unknown as typeof fetch;
     const fakeWindow = { fetch: failing };
     (globalThis as Record<string, unknown>).window = fakeWindow;
-    (globalThis as Record<string, unknown>).location = { href: 'https://www.worldmonitor.app/dashboard' };
+    (globalThis as Record<string, unknown>).location = { href: 'https://app.penoptes.space/dashboard' };
     try {
       installFetchFailureAttribution();
-      return fakeWindow.fetch('https://abacus.worldmonitor.app/api/send').then(
+      return fakeWindow.fetch('https://abacus.penoptes.space/api/send').then(
         () => assert.fail('expected rejection'),
         (error: unknown) => {
           assert.equal(
             error instanceof Error ? error.message : String(error),
-            'Failed to fetch (abacus.worldmonitor.app)',
+            'Failed to fetch (abacus.penoptes.space)',
           );
         },
       );

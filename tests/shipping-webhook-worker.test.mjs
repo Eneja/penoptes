@@ -934,7 +934,7 @@ describe('runTick', () => {
     };
     const summary = await tick(fresh, deliverStub([]).deliver, { env: { WORLDMONITOR_RELAY_KEY: 'relay-key' }, fetchImpl });
     assert.equal(summary.riskSource, 'rpc');
-    assert.deepEqual(requests, ['https://api.worldmonitor.app/api/intelligence/v1/get-risk-scores']);
+    assert.deepEqual(requests, ['https://api.penoptes.space/api/intelligence/v1/get-risk-scores']);
   });
 
   it('reports an unreadable score feed and delivers nothing', async () => {

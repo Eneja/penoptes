@@ -28,7 +28,7 @@ function directFetchHosts() {
       if (!/^https?:\/\//.test(url)) continue;
       const { hostname } = new URL(url);
       // Google News is the aggregator, and our own API host is never relayed.
-      if (hostname === 'news.google.com' || hostname.endsWith('worldmonitor.app')) continue;
+      if (hostname === 'news.google.com' || hostname.endsWith('penoptes.space')) continue;
       if (!hosts.has(hostname)) hosts.set(hostname, feed.name);
     }
   }

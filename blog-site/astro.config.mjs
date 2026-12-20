@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 import { POST_DATES } from './post-dates.mjs';
 
 export default defineConfig({
-  site: 'https://www.worldmonitor.app',
+  site: 'https://app.penoptes.space',
   base: '/blog',
   output: 'static',
   integrations: [

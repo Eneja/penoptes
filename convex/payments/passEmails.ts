@@ -25,10 +25,10 @@ import {
   passReminderRecipient,
 } from "./subscriptionHelpers";
 
-const FROM = "World Monitor <noreply@worldmonitor.app>";
-const ADMIN_EMAIL = "elie@worldmonitor.app";
-const DASHBOARD_URL = "https://www.worldmonitor.app/";
-const PRICING_URL = "https://www.worldmonitor.app/pro#pricing";
+const FROM = "Penoptes <noreply@penoptes.space>";
+const ADMIN_EMAIL = "elie@penoptes.space";
+const DASHBOARD_URL = "https://app.penoptes.space/";
+const PRICING_URL = "https://app.penoptes.space/pro#pricing";
 // A reminder is for the pass end it was booked for. Coverage that moved past
 // it (another pass, a subscription) means the buyer already kept Pro.
 const SAME_END_TOLERANCE_MS = 60_000;
@@ -59,7 +59,7 @@ function passEmailShell(parts: {
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #e0e0e0;">
   <div style="background: #4ade80; height: 4px;"></div>
   <div style="padding: 40px 32px 0;">
-    <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px; text-align: center; margin-bottom: 32px;">WORLD MONITOR</div>
+    <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px; text-align: center; margin-bottom: 32px;">PENOPTES</div>
     <div style="background: #111; border: 1px solid #1a1a1a; border-left: 3px solid #4ade80; padding: 20px 24px; margin-bottom: 28px;">
       <p style="font-size: 18px; font-weight: 600; color: #fff; margin: 0 0 12px;">${parts.headline}</p>
       <p style="font-size: 14px; line-height: 1.6; color: #ccc; margin: 0 0 12px;">${parts.bodyEn}</p>
@@ -77,10 +77,10 @@ export function passPurchaseEmail(accessUntil: number): { subject: string; html:
   const en = formatAccessEndDate(accessUntil);
   const zh = formatAccessEndDateZh(accessUntil);
   return {
-    subject: `World Monitor Pro is active until ${en} / Pro 已开通至 ${zh}`,
+    subject: `Penoptes Pro is active until ${en} / Pro 已开通至 ${zh}`,
     html: passEmailShell({
       headline: `Pro is active until ${en} (UTC)`,
-      bodyEn: `Thanks for your payment. It was a one-time payment for 30 days of Pro, so nothing renews and you will not be charged again. To keep Pro after ${en}, buy another 30 days or subscribe on the World Monitor pricing page.`,
+      bodyEn: `Thanks for your payment. It was a one-time payment for 30 days of Pro, so nothing renews and you will not be charged again. To keep Pro after ${en}, buy another 30 days or subscribe on the Penoptes pricing page.`,
       bodyZh: `感谢您的付款。Pro 已开通，有效期至 ${zh}（UTC）。这是一次性付款，不会自动续费，也不会再次扣款。如需在到期后继续使用 Pro，请在定价页面再购买 30 天或选择订阅。`,
       ctaLabel: "Open dashboard / 打开仪表板",
       ctaHref: DASHBOARD_URL,
@@ -92,7 +92,7 @@ export function passExpiryReminderEmail(accessUntil: number): { subject: string;
   const en = formatAccessEndDate(accessUntil);
   const zh = formatAccessEndDateZh(accessUntil);
   return {
-    subject: `Your World Monitor Pro ends on ${en} / 您的 Pro 将于 ${zh} 到期`,
+    subject: `Your Penoptes Pro ends on ${en} / 您的 Pro 将于 ${zh} 到期`,
     html: passEmailShell({
       headline: `Your Pro ends on ${en} (UTC)`,
       bodyEn: `Your 30 days of Pro end on ${en}. They do not renew. To keep Pro, buy another 30 days with WeChat Pay or subscribe on the pricing page.`,

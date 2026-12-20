@@ -48,7 +48,7 @@ import {
 } from '../server/_shared/high-usage-alarm';
 import { hashKeySync } from '../server/_shared/usage-identity';
 
-const RELAY_BASE = 'https://proxy.worldmonitor.app';
+const RELAY_BASE = 'https://proxy.penoptes.space';
 const WIDGET_AGENT_KEY = process.env.WIDGET_AGENT_KEY ?? '';
 const PRO_WIDGET_KEY = process.env.PRO_WIDGET_KEY ?? '';
 const WORLDMONITOR_VALID_KEYS = (process.env.WORLDMONITOR_VALID_KEYS ?? '')
@@ -265,7 +265,7 @@ export default async function handler(
     return await proxyWidgetAgent(req, corsHeaders, ctx);
   } catch (err) {
     // `name` + `message` are the phase discriminator on-call needs: an
-    // unreachable relay reads `TypeError: … ENOTFOUND proxy.worldmonitor.app`,
+    // unreachable relay reads `TypeError: … ENOTFOUND proxy.penoptes.space`,
     // a health check that outran its budget reads `TimeoutError` (the
     // DOMException `AbortSignal.timeout` throws), and an entitlement-lookup
     // blip reads as neither. Nothing here echoes a key or a token.

@@ -137,8 +137,8 @@
       ]
     },
     {
-      "host": "abacus.worldmonitor.app",
-      "provider": "abacus.worldmonitor.app",
+      "host": "abacus.penoptes.space",
+      "provider": "abacus.penoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -898,7 +898,7 @@
       "provider": "Axiom telemetry",
       "kind": "structured",
       "observed": true,
-      "license": "Excluded: World Monitor operational telemetry, not an external data provider",
+      "license": "Excluded: Penoptes operational telemetry, not an external data provider",
       "attribution": "Excluded from the provider count: internal usage telemetry.",
       "status": "excluded",
       "references": [
@@ -1313,7 +1313,7 @@
       "provider": "India Meteorological Department",
       "kind": "structured",
       "observed": true,
-      "license": "IMD public API is account- and key-gated. RTI IMETD/R/E/25/00381 states APIs are without charges for non-commercial use only. World Monitor public-display and redistribution rights are validated.",
+      "license": "IMD public API is account- and key-gated. RTI IMETD/R/E/25/00381 states APIs are without charges for non-commercial use only. Penoptes public-display and redistribution rights are validated.",
       "attribution": "Data source: India Meteorological Department. Link https://api.imd.gov.in/public/api_reference.html and the official product page.",
       "status": "reviewed",
       "references": [
@@ -1455,6 +1455,89 @@
       "license": "Provider terms for this upstream API/dataset; verify before redistribution",
       "attribution": "Credit api.ossinsight.io and link to the original upstream API/dataset.",
       "status": "excluded"
+    },
+    {
+      "host": "api.penoptes.space",
+      "provider": "Penoptes hosted API",
+      "kind": "feed+structured",
+      "observed": true,
+      "license": "Excluded: Penoptes own service/control plane",
+      "attribution": "Excluded from the external-provider count: first-party API endpoint.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "api/a2a.ts"
+        },
+        {
+          "path": "api/internal/mcp-grant-mint.ts"
+        },
+        {
+          "path": "api/mcp/downstream.ts"
+        },
+        {
+          "path": "api/mcp/skill-extension/generated.ts"
+        },
+        {
+          "path": "scripts/_widget-data-policy.cjs"
+        },
+        {
+          "path": "scripts/ais-relay.cjs"
+        },
+        {
+          "path": "scripts/audit-resilience-cohorts.mjs"
+        },
+        {
+          "path": "scripts/capture-seed-recovery.mjs"
+        },
+        {
+          "path": "scripts/freeze-resilience-ranking.mjs"
+        },
+        {
+          "path": "scripts/openapi-inject-servers.mjs"
+        },
+        {
+          "path": "scripts/seed-china-decision-signals.mjs"
+        },
+        {
+          "path": "scripts/seed-infra.mjs"
+        },
+        {
+          "path": "scripts/seed-insights.mjs"
+        },
+        {
+          "path": "scripts/seed-military-maritime-news.mjs"
+        },
+        {
+          "path": "scripts/seed-resilience-scores.mjs"
+        },
+        {
+          "path": "scripts/seed-service-statuses.mjs"
+        },
+        {
+          "path": "scripts/shared/news-catalog.json"
+        },
+        {
+          "path": "scripts/shipping-webhook-worker.mjs"
+        },
+        {
+          "path": "scripts/validate-rss-feeds.mjs"
+        },
+        {
+          "path": "scripts/validate-seed-migration.mjs"
+        },
+        {
+          "path": "scripts/verify-import-hhi-coverage.mjs"
+        },
+        {
+          "path": "src/app/desktop-updater.ts"
+        },
+        {
+          "path": "src/mcp-grant-main.ts"
+        },
+        {
+          "path": "src/services/runtime.ts"
+        }
+      ]
     },
     {
       "host": "api.planespotters.net",
@@ -1931,89 +2014,6 @@
       ]
     },
     {
-      "host": "api.worldmonitor.app",
-      "provider": "World Monitor hosted API",
-      "kind": "feed+structured",
-      "observed": true,
-      "license": "Excluded: World Monitor own service/control plane",
-      "attribution": "Excluded from the external-provider count: first-party API endpoint.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "api/a2a.ts"
-        },
-        {
-          "path": "api/internal/mcp-grant-mint.ts"
-        },
-        {
-          "path": "api/mcp/downstream.ts"
-        },
-        {
-          "path": "api/mcp/skill-extension/generated.ts"
-        },
-        {
-          "path": "scripts/_widget-data-policy.cjs"
-        },
-        {
-          "path": "scripts/ais-relay.cjs"
-        },
-        {
-          "path": "scripts/audit-resilience-cohorts.mjs"
-        },
-        {
-          "path": "scripts/capture-seed-recovery.mjs"
-        },
-        {
-          "path": "scripts/freeze-resilience-ranking.mjs"
-        },
-        {
-          "path": "scripts/openapi-inject-servers.mjs"
-        },
-        {
-          "path": "scripts/seed-china-decision-signals.mjs"
-        },
-        {
-          "path": "scripts/seed-infra.mjs"
-        },
-        {
-          "path": "scripts/seed-insights.mjs"
-        },
-        {
-          "path": "scripts/seed-military-maritime-news.mjs"
-        },
-        {
-          "path": "scripts/seed-resilience-scores.mjs"
-        },
-        {
-          "path": "scripts/seed-service-statuses.mjs"
-        },
-        {
-          "path": "scripts/shared/news-catalog.json"
-        },
-        {
-          "path": "scripts/shipping-webhook-worker.mjs"
-        },
-        {
-          "path": "scripts/validate-rss-feeds.mjs"
-        },
-        {
-          "path": "scripts/validate-seed-migration.mjs"
-        },
-        {
-          "path": "scripts/verify-import-hhi-coverage.mjs"
-        },
-        {
-          "path": "src/app/desktop-updater.ts"
-        },
-        {
-          "path": "src/mcp-grant-main.ts"
-        },
-        {
-          "path": "src/services/runtime.ts"
-        }
-      ]
-    },
-    {
       "host": "api.wto.org",
       "provider": "api.wto.org",
       "kind": "structured",
@@ -2092,6 +2092,251 @@
       "references": [
         {
           "path": "scripts/seo-aio-collect.mjs"
+        }
+      ]
+    },
+    {
+      "host": "app.penoptes.space",
+      "provider": "Penoptes web app",
+      "kind": "structured",
+      "observed": true,
+      "license": "Excluded: Penoptes own web application",
+      "attribution": "Excluded from the external-provider count: first-party web origin.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "api/_cors.js"
+        },
+        {
+          "path": "api/a2a.ts"
+        },
+        {
+          "path": "api/ask.ts"
+        },
+        {
+          "path": "api/customer-portal.ts"
+        },
+        {
+          "path": "api/mcp/auth.ts"
+        },
+        {
+          "path": "api/mcp/skill-extension/generated.ts"
+        },
+        {
+          "path": "api/mcp/ui/news-dashboard-app.ts"
+        },
+        {
+          "path": "api/mcp/ui/shell.ts"
+        },
+        {
+          "path": "api/not-found.ts"
+        },
+        {
+          "path": "api/oauth-protected-resource.ts"
+        },
+        {
+          "path": "api/oauth/_ema-assertion.ts"
+        },
+        {
+          "path": "api/story.js"
+        },
+        {
+          "path": "scripts/ais-relay.cjs"
+        },
+        {
+          "path": "scripts/backfill-clerk-users.mjs"
+        },
+        {
+          "path": "scripts/build-accuracy-page.mjs"
+        },
+        {
+          "path": "scripts/build-agent-skills-index.mjs"
+        },
+        {
+          "path": "scripts/build-ai-search.mjs"
+        },
+        {
+          "path": "scripts/build-crawlable-corpus.mjs"
+        },
+        {
+          "path": "scripts/build-open-data-chokepoints.mjs"
+        },
+        {
+          "path": "scripts/build-openapi-json.mjs"
+        },
+        {
+          "path": "scripts/build-research-reports.mjs"
+        },
+        {
+          "path": "scripts/build-sitemap.mjs"
+        },
+        {
+          "path": "scripts/build-un-m49-regions.mjs"
+        },
+        {
+          "path": "scripts/build-use-cases.mjs"
+        },
+        {
+          "path": "scripts/capture-resilience-energy-v2-acceptance.mjs"
+        },
+        {
+          "path": "scripts/check-live-video-sources.mjs"
+        },
+        {
+          "path": "scripts/check-population-exposure.mjs"
+        },
+        {
+          "path": "scripts/check-storage-facility-coordinates.mjs"
+        },
+        {
+          "path": "scripts/comparison-shortlist.mjs"
+        },
+        {
+          "path": "scripts/deploy-error-canary.mjs"
+        },
+        {
+          "path": "scripts/discover-content-corpus-pages.mjs"
+        },
+        {
+          "path": "scripts/freeze-crawlable-live-pulse.mjs"
+        },
+        {
+          "path": "scripts/freeze-resilience-ranking.mjs"
+        },
+        {
+          "path": "scripts/generate-orbital-mission-coverage.mjs"
+        },
+        {
+          "path": "scripts/generate-sandbox-fixtures.mjs"
+        },
+        {
+          "path": "scripts/github-stars-snapshot.mjs"
+        },
+        {
+          "path": "scripts/lib/discovery-drops.mjs"
+        },
+        {
+          "path": "scripts/lib/email-unsubscribe.cjs"
+        },
+        {
+          "path": "scripts/lib/grid-clock-sources.mjs"
+        },
+        {
+          "path": "scripts/lib/internal-links.mjs"
+        },
+        {
+          "path": "scripts/lib/notification-email-html.cjs"
+        },
+        {
+          "path": "scripts/live-pages/common.mjs"
+        },
+        {
+          "path": "scripts/llm-error-monitor.mjs"
+        },
+        {
+          "path": "scripts/mcp-proxy-live-smoke.mjs"
+        },
+        {
+          "path": "scripts/measure-composited-layers.mjs"
+        },
+        {
+          "path": "scripts/measure-dashboard-render-axis.mjs"
+        },
+        {
+          "path": "scripts/measure-desktop-mainthread.mjs"
+        },
+        {
+          "path": "scripts/measure-orbital-site-water.mjs"
+        },
+        {
+          "path": "scripts/notification-relay.cjs"
+        },
+        {
+          "path": "scripts/replay-orbital-change.mjs"
+        },
+        {
+          "path": "scripts/seed-no2-activity.mjs"
+        },
+        {
+          "path": "scripts/seo-aeo-fanout-audit.mjs"
+        },
+        {
+          "path": "scripts/seo-indexnow-submit.mjs"
+        },
+        {
+          "path": "scripts/shared/rss-host-headers.cjs"
+        },
+        {
+          "path": "scripts/syndication-candidates.mjs"
+        },
+        {
+          "path": "scripts/verify-agent-readiness.mjs"
+        },
+        {
+          "path": "scripts/verify-sitemaps.mjs"
+        },
+        {
+          "path": "server/_shared/deprecation-policy.ts"
+        },
+        {
+          "path": "server/_shared/entitlement-coverage.ts"
+        },
+        {
+          "path": "server/_shared/investigations-client.ts"
+        },
+        {
+          "path": "server/worldmonitor/cyber/v1/get-network-info.ts"
+        },
+        {
+          "path": "server/worldmonitor/intelligence/v1/_country-brief-evidence.ts"
+        },
+        {
+          "path": "src/app/panel-layout.ts"
+        },
+        {
+          "path": "src/components/CountryBriefController.ts"
+        },
+        {
+          "path": "src/components/CountryDeepDivePanel.ts"
+        },
+        {
+          "path": "src/components/EnterpriseSeatsSection.ts"
+        },
+        {
+          "path": "src/components/RuntimeConfigPanel.ts"
+        },
+        {
+          "path": "src/config/dashboard-reference-links.ts"
+        },
+        {
+          "path": "src/config/docs-locale-seo.ts"
+        },
+        {
+          "path": "src/config/schema-graph-ids.ts"
+        },
+        {
+          "path": "src/config/variant-meta.ts"
+        },
+        {
+          "path": "src/embed/embed-url.ts"
+        },
+        {
+          "path": "src/mcp-grant-main.ts"
+        },
+        {
+          "path": "src/mcp-upgrade-main.ts"
+        },
+        {
+          "path": "src/plugin-country-main.ts"
+        },
+        {
+          "path": "src/services/country-brief-host-transport.ts"
+        },
+        {
+          "path": "src/services/country-brief-source.ts"
+        },
+        {
+          "path": "src/services/orbital/credits.ts"
         }
       ]
     },
@@ -2743,7 +2988,7 @@
       "provider": "Binance",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Binance and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -3191,7 +3436,7 @@
       "provider": "Chainwire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Chainwire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -3517,7 +3762,7 @@
       "provider": "Coinbase",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Coinbase and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -3550,8 +3795,8 @@
       "status": "excluded"
     },
     {
-      "host": "commodity.worldmonitor.app",
-      "provider": "commodity.worldmonitor.app",
+      "host": "commodity.penoptes.space",
+      "provider": "commodity.penoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -4317,7 +4562,7 @@
       "kind": "structured",
       "observed": true,
       "license": "ODP footer states datasets are CC BY 4.0 (observed 2026-10-19).",
-      "attribution": "UNHCR Operational Data Portal; link the situation and CC BY 4.0. WorldMonitor normalizes and derives the view. No UNHCR endorsement.",
+      "attribution": "UNHCR Operational Data Portal; link the situation and CC BY 4.0. Penoptes normalizes and derives the view. No UNHCR endorsement.",
       "status": "reviewed",
       "references": [
         {
@@ -5415,8 +5660,8 @@
       ]
     },
     {
-      "host": "energy.worldmonitor.app",
-      "provider": "energy.worldmonitor.app",
+      "host": "energy.penoptes.space",
+      "provider": "energy.penoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -5962,7 +6207,7 @@
       "provider": "Business Wire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Business Wire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -6290,8 +6535,8 @@
       ]
     },
     {
-      "host": "finance.worldmonitor.app",
-      "provider": "finance.worldmonitor.app",
+      "host": "finance.penoptes.space",
+      "provider": "finance.penoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -7051,7 +7296,7 @@
       "provider": "GTA Update",
       "kind": "structured",
       "observed": true,
-      "license": "Reuse permission held by WorldMonitor, as confirmed by the repository owner on 2026-08-21. The private grant is not stored in this public repository. Production activation remains separately blocked on official TPS/TFS upstream provenance and the safety, cadence, capacity, and product acceptance gates in issue #7012.",
+      "license": "Reuse permission held by Penoptes, as confirmed by the repository owner on 2026-08-21. The private grant is not stored in this public repository. Production activation remains separately blocked on official TPS/TFS upstream provenance and the safety, cadence, capacity, and product acceptance gates in issue #7012.",
       "attribution": "GTA Update (unofficial third-party TPS/TFS dispatch mirror; not official, not verified, entertainment-only per publisher). Used with permission. Production disabled pending upstream provenance and product activation. https://gtaupdate.com/about.php",
       "status": "reviewed",
       "catalogActive": false,
@@ -7216,8 +7461,8 @@
       ]
     },
     {
-      "host": "happy.worldmonitor.app",
-      "provider": "happy.worldmonitor.app",
+      "host": "happy.penoptes.space",
+      "provider": "happy.penoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -7774,7 +8019,7 @@
       "provider": "Interfax",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Interfax and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -8007,7 +8252,7 @@
       "provider": "Jin10",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Jin10 and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -9293,18 +9538,13 @@
       ]
     },
     {
-      "host": "maps.worldmonitor.app",
-      "provider": "maps.worldmonitor.app",
+      "host": "maps.penoptes.space",
+      "provider": "maps.penoptes.space",
       "kind": "structured",
-      "observed": true,
+      "observed": false,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
       "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/services/country-geometry.ts"
-        }
-      ]
+      "status": "excluded"
     },
     {
       "host": "mapservices.weather.noaa.gov",
@@ -9409,7 +9649,7 @@
       "provider": "India Meteorological Department",
       "kind": "structured",
       "observed": true,
-      "license": "Public IMD sea-area and coastal bulletin pages, parsed without an account or key. The RTI IMETD/R/E/25/00381 non-commercial-only terms recorded for the IMD API apply to these pages too. World Monitor public-display and redistribution rights are validated.",
+      "license": "Public IMD sea-area and coastal bulletin pages, parsed without an account or key. The RTI IMETD/R/E/25/00381 non-commercial-only terms recorded for the IMD API apply to these pages too. Penoptes public-display and redistribution rights are validated.",
       "attribution": "Data source: India Meteorological Department. Link the official marine/coastal bulletin page.",
       "status": "reviewed",
       "references": [
@@ -9788,7 +10028,7 @@
       "provider": "Fox Business",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Fox Business and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -11182,6 +11422,194 @@
       "status": "excluded"
     },
     {
+      "host": "penoptes.space",
+      "provider": "Penoptes web app",
+      "kind": "structured",
+      "observed": true,
+      "license": "Excluded: Penoptes own web application",
+      "attribution": "Excluded from the external-provider count: first-party web origin.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "api/_agent-metadata.ts"
+        },
+        {
+          "path": "api/a2a.ts"
+        },
+        {
+          "path": "api/ask.ts"
+        },
+        {
+          "path": "api/internal/_mcp-oauth-nonce.ts"
+        },
+        {
+          "path": "api/mcp/skill-extension/generated.ts"
+        },
+        {
+          "path": "api/miit-news.js"
+        },
+        {
+          "path": "api/notification-suppressions.js"
+        },
+        {
+          "path": "api/oauth/authorize.js"
+        },
+        {
+          "path": "api/og-story.js"
+        },
+        {
+          "path": "api/opensky.js"
+        },
+        {
+          "path": "api/referral/me.ts"
+        },
+        {
+          "path": "api/reverse-geocode.js"
+        },
+        {
+          "path": "api/seed-contract-probe.ts"
+        },
+        {
+          "path": "api/story.js"
+        },
+        {
+          "path": "api/telegram-feed.js"
+        },
+        {
+          "path": "scripts/_country-stock-index-moex.mjs"
+        },
+        {
+          "path": "scripts/_upstash-rest.mjs"
+        },
+        {
+          "path": "scripts/build-agent-skills-index.mjs"
+        },
+        {
+          "path": "scripts/capture-mcp-fixture.mjs"
+        },
+        {
+          "path": "scripts/china-coverage-health.mjs"
+        },
+        {
+          "path": "scripts/china-macro/calendar.mjs"
+        },
+        {
+          "path": "scripts/cross-strait-activity/adapters.mjs"
+        },
+        {
+          "path": "scripts/cross-strait-activity/japan-x.mjs"
+        },
+        {
+          "path": "scripts/eval-classify-labels.mjs"
+        },
+        {
+          "path": "scripts/eval-classify-saudi-posts.mjs"
+        },
+        {
+          "path": "scripts/lib/brief-embedding.mjs"
+        },
+        {
+          "path": "scripts/lib/company-monitoring-classifier-client.mjs"
+        },
+        {
+          "path": "scripts/lib/digest-email-html.mjs"
+        },
+        {
+          "path": "scripts/lib/x-news-accounts.cjs"
+        },
+        {
+          "path": "scripts/mcp-live-smoke.mjs"
+        },
+        {
+          "path": "scripts/mcp-proxy-live-smoke.mjs"
+        },
+        {
+          "path": "scripts/mcp-tool-canary.mjs"
+        },
+        {
+          "path": "scripts/measure-mobile-mainthread.mjs"
+        },
+        {
+          "path": "scripts/publish-mcp-registry.mjs"
+        },
+        {
+          "path": "scripts/seed-digest-notifications.mjs"
+        },
+        {
+          "path": "scripts/seed-five-factor-scorecard.mjs"
+        },
+        {
+          "path": "scripts/seed-hyperliquid-flow.mjs"
+        },
+        {
+          "path": "scripts/seed-infra.mjs"
+        },
+        {
+          "path": "scripts/seed-insights.mjs"
+        },
+        {
+          "path": "scripts/seed-military-maritime-news.mjs"
+        },
+        {
+          "path": "scripts/seed-service-statuses.mjs"
+        },
+        {
+          "path": "scripts/seed-wb-indicators.mjs"
+        },
+        {
+          "path": "scripts/seo-bing-collect.mjs"
+        },
+        {
+          "path": "scripts/shared/notify-fields.cjs"
+        },
+        {
+          "path": "scripts/shipping-webhook-worker.mjs"
+        },
+        {
+          "path": "scripts/validate-seed-migration.mjs"
+        },
+        {
+          "path": "server/_shared/brief-url.ts"
+        },
+        {
+          "path": "server/_shared/channel-oauth-state.ts"
+        },
+        {
+          "path": "server/_shared/intel-history-embed.ts"
+        },
+        {
+          "path": "server/_shared/notify-fields.ts"
+        },
+        {
+          "path": "server/gateway.ts"
+        },
+        {
+          "path": "server/worldmonitor/infrastructure/v1/reverse-geocode.ts"
+        },
+        {
+          "path": "src/bootstrap/web-vitals-utils.ts"
+        },
+        {
+          "path": "src/config/mcp-agent-clients.ts"
+        },
+        {
+          "path": "src/config/web-origin.ts"
+        },
+        {
+          "path": "src/mcp-upgrade-main.ts"
+        },
+        {
+          "path": "src/services/premium-fetch.ts"
+        },
+        {
+          "path": "src/services/runtime.ts"
+        },
+        {
+          "path": "src/settings-main.ts"
+        }
+      ]
+    },
+    {
       "host": "petrobangla.org.bd",
       "provider": "petrobangla.org.bd",
       "kind": "structured",
@@ -11523,11 +11951,11 @@
       ]
     },
     {
-      "host": "proxy.worldmonitor.app",
-      "provider": "World Monitor proxy",
+      "host": "proxy.penoptes.space",
+      "provider": "Penoptes proxy",
       "kind": "structured",
       "observed": true,
-      "license": "Excluded: World Monitor own service/control plane",
+      "license": "Excluded: Penoptes own service/control plane",
       "attribution": "Excluded from the external-provider count: first-party proxy endpoint.",
       "status": "excluded",
       "references": [
@@ -13612,6 +14040,20 @@
       ]
     },
     {
+      "host": "status.penoptes.space",
+      "provider": "status.penoptes.space",
+      "kind": "structured",
+      "observed": true,
+      "license": "Excluded: first-party, control-plane, UI, or rendering transport",
+      "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "scripts/status-page-smoke.mjs"
+        }
+      ]
+    },
+    {
       "host": "status.render.com",
       "provider": "status.render.com",
       "kind": "operational-status",
@@ -13678,20 +14120,6 @@
       "references": [
         {
           "path": "server/worldmonitor/infrastructure/v1/list-service-statuses.ts"
-        }
-      ]
-    },
-    {
-      "host": "status.worldmonitor.app",
-      "provider": "status.worldmonitor.app",
-      "kind": "structured",
-      "observed": true,
-      "license": "Excluded: first-party, control-plane, UI, or rendering transport",
-      "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "scripts/status-page-smoke.mjs"
         }
       ]
     },
@@ -14149,8 +14577,8 @@
       ]
     },
     {
-      "host": "tech.worldmonitor.app",
-      "provider": "tech.worldmonitor.app",
+      "host": "tech.penoptes.space",
+      "provider": "tech.penoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -14957,6 +15385,9 @@
       "status": "excluded",
       "references": [
         {
+          "path": "api/mcp/ui/news-dashboard-app.ts"
+        },
+        {
           "path": "src/config/basemap.ts"
         }
       ]
@@ -15008,7 +15439,7 @@
       "provider": "Times of India",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Times of India and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -15106,7 +15537,7 @@
       "provider": "transparency.ems.rs",
       "kind": "structured",
       "observed": true,
-      "license": "All rights reserved (AD Elektromreža Srbije site footer); reuse cleared by the WorldMonitor owner on 2026-11-26",
+      "license": "All rights reserved (AD Elektromreža Srbije site footer); reuse cleared by the Penoptes owner on 2026-11-26",
       "attribution": "Credit Elektromreža Srbije (EMS) transparency platform and link to https://transparency.ems.rs/; hour placement in UTC is derived.",
       "status": "reviewed",
       "references": [
@@ -15587,7 +16018,7 @@
       "provider": "Sentry error tracking",
       "kind": "structured",
       "observed": true,
-      "license": "Excluded: World Monitor operational telemetry, not an external data provider",
+      "license": "Excluded: Penoptes operational telemetry, not an external data provider",
       "attribution": "Excluded from the provider count: internal error-tracking request.",
       "status": "excluded",
       "references": [
@@ -16079,196 +16510,8 @@
       ]
     },
     {
-      "host": "worldmonitor.app",
-      "provider": "World Monitor web app",
-      "kind": "structured",
-      "observed": true,
-      "license": "Excluded: World Monitor own web application",
-      "attribution": "Excluded from the external-provider count: first-party web origin.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "api/_agent-metadata.ts"
-        },
-        {
-          "path": "api/a2a.ts"
-        },
-        {
-          "path": "api/ask.ts"
-        },
-        {
-          "path": "api/internal/_mcp-oauth-nonce.ts"
-        },
-        {
-          "path": "api/mcp/skill-extension/generated.ts"
-        },
-        {
-          "path": "api/miit-news.js"
-        },
-        {
-          "path": "api/notification-suppressions.js"
-        },
-        {
-          "path": "api/oauth/authorize.js"
-        },
-        {
-          "path": "api/og-story.js"
-        },
-        {
-          "path": "api/opensky.js"
-        },
-        {
-          "path": "api/referral/me.ts"
-        },
-        {
-          "path": "api/reverse-geocode.js"
-        },
-        {
-          "path": "api/seed-contract-probe.ts"
-        },
-        {
-          "path": "api/story.js"
-        },
-        {
-          "path": "api/telegram-feed.js"
-        },
-        {
-          "path": "scripts/_country-stock-index-moex.mjs"
-        },
-        {
-          "path": "scripts/_upstash-rest.mjs"
-        },
-        {
-          "path": "scripts/build-agent-skills-index.mjs"
-        },
-        {
-          "path": "scripts/capture-mcp-fixture.mjs"
-        },
-        {
-          "path": "scripts/china-coverage-health.mjs"
-        },
-        {
-          "path": "scripts/china-macro/calendar.mjs"
-        },
-        {
-          "path": "scripts/cross-strait-activity/adapters.mjs"
-        },
-        {
-          "path": "scripts/cross-strait-activity/japan-x.mjs"
-        },
-        {
-          "path": "scripts/eval-classify-labels.mjs"
-        },
-        {
-          "path": "scripts/eval-classify-saudi-posts.mjs"
-        },
-        {
-          "path": "scripts/lib/brief-embedding.mjs"
-        },
-        {
-          "path": "scripts/lib/company-monitoring-classifier-client.mjs"
-        },
-        {
-          "path": "scripts/lib/digest-email-html.mjs"
-        },
-        {
-          "path": "scripts/lib/x-news-accounts.cjs"
-        },
-        {
-          "path": "scripts/mcp-live-smoke.mjs"
-        },
-        {
-          "path": "scripts/mcp-proxy-live-smoke.mjs"
-        },
-        {
-          "path": "scripts/mcp-tool-canary.mjs"
-        },
-        {
-          "path": "scripts/measure-mobile-mainthread.mjs"
-        },
-        {
-          "path": "scripts/publish-mcp-registry.mjs"
-        },
-        {
-          "path": "scripts/seed-digest-notifications.mjs"
-        },
-        {
-          "path": "scripts/seed-five-factor-scorecard.mjs"
-        },
-        {
-          "path": "scripts/seed-hyperliquid-flow.mjs"
-        },
-        {
-          "path": "scripts/seed-infra.mjs"
-        },
-        {
-          "path": "scripts/seed-insights.mjs"
-        },
-        {
-          "path": "scripts/seed-military-maritime-news.mjs"
-        },
-        {
-          "path": "scripts/seed-service-statuses.mjs"
-        },
-        {
-          "path": "scripts/seed-wb-indicators.mjs"
-        },
-        {
-          "path": "scripts/seo-bing-collect.mjs"
-        },
-        {
-          "path": "scripts/shared/notify-fields.cjs"
-        },
-        {
-          "path": "scripts/shipping-webhook-worker.mjs"
-        },
-        {
-          "path": "scripts/validate-seed-migration.mjs"
-        },
-        {
-          "path": "server/_shared/brief-url.ts"
-        },
-        {
-          "path": "server/_shared/channel-oauth-state.ts"
-        },
-        {
-          "path": "server/_shared/intel-history-embed.ts"
-        },
-        {
-          "path": "server/_shared/notify-fields.ts"
-        },
-        {
-          "path": "server/gateway.ts"
-        },
-        {
-          "path": "server/worldmonitor/infrastructure/v1/reverse-geocode.ts"
-        },
-        {
-          "path": "src/bootstrap/web-vitals-utils.ts"
-        },
-        {
-          "path": "src/config/mcp-agent-clients.ts"
-        },
-        {
-          "path": "src/config/web-origin.ts"
-        },
-        {
-          "path": "src/mcp-upgrade-main.ts"
-        },
-        {
-          "path": "src/services/premium-fetch.ts"
-        },
-        {
-          "path": "src/services/runtime.ts"
-        },
-        {
-          "path": "src/settings-main.ts"
-        }
-      ]
-    },
-    {
       "host": "worldmonitor.invalid",
-      "provider": "WorldMonitor test origin",
+      "provider": "Penoptes test origin",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: test-only origin",
@@ -17172,7 +17415,7 @@
       "provider": "Business Insider",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Business Insider and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -19021,7 +19264,7 @@
       "provider": "GlobeNewswire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit GlobeNewswire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -19283,7 +19526,7 @@
       "provider": "Handelsblatt",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Handelsblatt and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -19611,7 +19854,7 @@
       "provider": "Interfax",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Interfax and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -20482,7 +20725,7 @@
       "provider": "www.mepso.com.mk",
       "kind": "structured",
       "observed": true,
-      "license": "All rights reserved (MEPSO site footer); reuse cleared by the WorldMonitor owner on 2026-11-26",
+      "license": "All rights reserved (MEPSO site footer); reuse cleared by the Penoptes owner on 2026-11-26",
       "attribution": "Credit MEPSO, the North Macedonia transmission system operator, daily information report, and link to https://www.mepso.com.mk/; net cross-border flow is derived.",
       "status": "reviewed",
       "references": [
@@ -20969,7 +21212,7 @@
       "provider": "www.nosbih.ba",
       "kind": "structured",
       "observed": true,
-      "license": "Copyright footer of the Independent System Operator in Bosnia and Herzegovina, no data licence; reuse cleared by the WorldMonitor owner on 2026-11-26",
+      "license": "Copyright footer of the Independent System Operator in Bosnia and Herzegovina, no data licence; reuse cleared by the Penoptes owner on 2026-11-26",
       "attribution": "Credit NOS BiH (Independent System Operator in Bosnia and Herzegovina) and link to https://www.nosbih.ba/en/ees/graf-potrosnje/; hour placement in UTC is derived.",
       "status": "reviewed",
       "references": [
@@ -21536,7 +21779,7 @@
       "provider": "PR Newswire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit PR Newswire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -22726,7 +22969,7 @@
       "provider": "The Telegraph",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit The Telegraph and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -23088,7 +23331,7 @@
       "provider": "Toronto Fire Services",
       "kind": "structured",
       "observed": true,
-      "license": "Direct permission: World Monitor's owner confirmed on 2026-08-21 that World Monitor holds redistribution and public-display rights for the Toronto Fire Services live CAD XML. This does not claim that the feed is licensed under the City of Toronto Open Government Licence: no data-bound CKAN package was found for toronto-fire-active-incidents or livecad.xml. City of Toronto copyright and the source-specific permission still apply. Not the historical fire-incidents CKAN datasets.",
+      "license": "Direct permission: Penoptes's owner confirmed on 2026-08-21 that Penoptes holds redistribution and public-display rights for the Toronto Fire Services live CAD XML. This does not claim that the feed is licensed under the City of Toronto Open Government Licence: no data-bound CKAN package was found for toronto-fire-active-incidents or livecad.xml. City of Toronto copyright and the source-specific permission still apply. Not the historical fire-incidents CKAN datasets.",
       "attribution": "Toronto Fire Services, Active Incidents (CAD). https://www.toronto.ca/community-people/public-safety-alerts/alerts-notifications/toronto-fire-active-incidents/",
       "status": "reviewed",
       "references": [
@@ -23455,7 +23698,7 @@
       "provider": "Welt",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Welt and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -23540,7 +23783,7 @@
       "provider": "Wired",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the World Monitor agreement",
+      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
       "attribution": "Credit Wired and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -23560,251 +23803,6 @@
       "references": [
         {
           "path": "server/worldmonitor/resilience/v1/_indicator-source-policy.ts"
-        }
-      ]
-    },
-    {
-      "host": "www.worldmonitor.app",
-      "provider": "World Monitor web app",
-      "kind": "structured",
-      "observed": true,
-      "license": "Excluded: World Monitor own web application",
-      "attribution": "Excluded from the external-provider count: first-party web origin.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "api/_cors.js"
-        },
-        {
-          "path": "api/a2a.ts"
-        },
-        {
-          "path": "api/ask.ts"
-        },
-        {
-          "path": "api/customer-portal.ts"
-        },
-        {
-          "path": "api/mcp/auth.ts"
-        },
-        {
-          "path": "api/mcp/skill-extension/generated.ts"
-        },
-        {
-          "path": "api/mcp/ui/news-dashboard-app.ts"
-        },
-        {
-          "path": "api/mcp/ui/shell.ts"
-        },
-        {
-          "path": "api/not-found.ts"
-        },
-        {
-          "path": "api/oauth-protected-resource.ts"
-        },
-        {
-          "path": "api/oauth/_ema-assertion.ts"
-        },
-        {
-          "path": "api/story.js"
-        },
-        {
-          "path": "scripts/ais-relay.cjs"
-        },
-        {
-          "path": "scripts/backfill-clerk-users.mjs"
-        },
-        {
-          "path": "scripts/build-accuracy-page.mjs"
-        },
-        {
-          "path": "scripts/build-agent-skills-index.mjs"
-        },
-        {
-          "path": "scripts/build-ai-search.mjs"
-        },
-        {
-          "path": "scripts/build-crawlable-corpus.mjs"
-        },
-        {
-          "path": "scripts/build-open-data-chokepoints.mjs"
-        },
-        {
-          "path": "scripts/build-openapi-json.mjs"
-        },
-        {
-          "path": "scripts/build-research-reports.mjs"
-        },
-        {
-          "path": "scripts/build-sitemap.mjs"
-        },
-        {
-          "path": "scripts/build-un-m49-regions.mjs"
-        },
-        {
-          "path": "scripts/build-use-cases.mjs"
-        },
-        {
-          "path": "scripts/capture-resilience-energy-v2-acceptance.mjs"
-        },
-        {
-          "path": "scripts/check-live-video-sources.mjs"
-        },
-        {
-          "path": "scripts/check-population-exposure.mjs"
-        },
-        {
-          "path": "scripts/check-storage-facility-coordinates.mjs"
-        },
-        {
-          "path": "scripts/comparison-shortlist.mjs"
-        },
-        {
-          "path": "scripts/deploy-error-canary.mjs"
-        },
-        {
-          "path": "scripts/discover-content-corpus-pages.mjs"
-        },
-        {
-          "path": "scripts/freeze-crawlable-live-pulse.mjs"
-        },
-        {
-          "path": "scripts/freeze-resilience-ranking.mjs"
-        },
-        {
-          "path": "scripts/generate-orbital-mission-coverage.mjs"
-        },
-        {
-          "path": "scripts/generate-sandbox-fixtures.mjs"
-        },
-        {
-          "path": "scripts/github-stars-snapshot.mjs"
-        },
-        {
-          "path": "scripts/lib/discovery-drops.mjs"
-        },
-        {
-          "path": "scripts/lib/email-unsubscribe.cjs"
-        },
-        {
-          "path": "scripts/lib/grid-clock-sources.mjs"
-        },
-        {
-          "path": "scripts/lib/internal-links.mjs"
-        },
-        {
-          "path": "scripts/lib/notification-email-html.cjs"
-        },
-        {
-          "path": "scripts/live-pages/common.mjs"
-        },
-        {
-          "path": "scripts/llm-error-monitor.mjs"
-        },
-        {
-          "path": "scripts/mcp-proxy-live-smoke.mjs"
-        },
-        {
-          "path": "scripts/measure-composited-layers.mjs"
-        },
-        {
-          "path": "scripts/measure-dashboard-render-axis.mjs"
-        },
-        {
-          "path": "scripts/measure-desktop-mainthread.mjs"
-        },
-        {
-          "path": "scripts/measure-orbital-site-water.mjs"
-        },
-        {
-          "path": "scripts/notification-relay.cjs"
-        },
-        {
-          "path": "scripts/replay-orbital-change.mjs"
-        },
-        {
-          "path": "scripts/seed-no2-activity.mjs"
-        },
-        {
-          "path": "scripts/seo-aeo-fanout-audit.mjs"
-        },
-        {
-          "path": "scripts/seo-indexnow-submit.mjs"
-        },
-        {
-          "path": "scripts/shared/rss-host-headers.cjs"
-        },
-        {
-          "path": "scripts/syndication-candidates.mjs"
-        },
-        {
-          "path": "scripts/verify-agent-readiness.mjs"
-        },
-        {
-          "path": "scripts/verify-sitemaps.mjs"
-        },
-        {
-          "path": "server/_shared/deprecation-policy.ts"
-        },
-        {
-          "path": "server/_shared/entitlement-coverage.ts"
-        },
-        {
-          "path": "server/_shared/investigations-client.ts"
-        },
-        {
-          "path": "server/worldmonitor/cyber/v1/get-network-info.ts"
-        },
-        {
-          "path": "server/worldmonitor/intelligence/v1/_country-brief-evidence.ts"
-        },
-        {
-          "path": "src/app/panel-layout.ts"
-        },
-        {
-          "path": "src/components/CountryBriefController.ts"
-        },
-        {
-          "path": "src/components/CountryDeepDivePanel.ts"
-        },
-        {
-          "path": "src/components/EnterpriseSeatsSection.ts"
-        },
-        {
-          "path": "src/components/RuntimeConfigPanel.ts"
-        },
-        {
-          "path": "src/config/dashboard-reference-links.ts"
-        },
-        {
-          "path": "src/config/docs-locale-seo.ts"
-        },
-        {
-          "path": "src/config/schema-graph-ids.ts"
-        },
-        {
-          "path": "src/config/variant-meta.ts"
-        },
-        {
-          "path": "src/embed/embed-url.ts"
-        },
-        {
-          "path": "src/mcp-grant-main.ts"
-        },
-        {
-          "path": "src/mcp-upgrade-main.ts"
-        },
-        {
-          "path": "src/plugin-country-main.ts"
-        },
-        {
-          "path": "src/services/country-brief-host-transport.ts"
-        },
-        {
-          "path": "src/services/country-brief-source.ts"
-        },
-        {
-          "path": "src/services/orbital/credits.ts"
         }
       ]
     },

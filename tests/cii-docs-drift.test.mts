@@ -39,7 +39,7 @@ it('current public and translated CII claims use the published formula version',
     if (path === 'public/llms.txt') {
       // The Current figures bullet cites the version that produced the frozen
       // weekly pulse, which can lag or lead CII_FORMULA_VERSION across a bump.
-      const figureLine = body.match(/^- \[Country Instability Index\]\([^)]+\):[^\n]*\(World Monitor CII (v\d+); \d{4}-\d{2}-\d{2}\)$/m);
+      const figureLine = body.match(/^- \[Country Instability Index\]\([^)]+\):[^\n]*\(Penoptes CII (v\d+); \d{4}-\d{2}-\d{2}\)$/m);
       assert.ok(figureLine, 'public/llms.txt must state the frozen CII reading version');
       assert.equal(figureLine[1], pulseCiiVersion, 'public/llms.txt Current figures CII version must match the committed pulse');
       body = body.replace(figureLine[0], '');
@@ -188,7 +188,7 @@ describe('CII docs drift guards', () => {
     const riskLevels = markdownSection(doc, '### Risk Levels');
     const trendSection = markdownSection(doc, '### Trend Detection');
     const pizzintSection = markdownSection(doc, '### DEFCON-Style Alerting');
-    const gdeltSection = markdownSection(doc, '### World Monitor Tension Pairs');
+    const gdeltSection = markdownSection(doc, '### Penoptes Tension Pairs');
     const multipliersSection = markdownSection(doc, '### Event Significance Multipliers');
 
     assert.match(
@@ -264,7 +264,7 @@ describe('CII docs drift guards', () => {
       /USA ↔ Venezuela/,
       'strategic-risk tension table must omit unsupported or low-volume pairs',
     );
-    assert.match(gdeltSection, /World Monitor tension scores computed independently from GDELT event exports/);
+    assert.match(gdeltSection, /Penoptes tension scores computed independently from GDELT event exports/);
     assert.equal(CII_COUNTRY_WEIGHTS.US.eventMultiplier, 0.3);
     assert.match(
       multipliersSection,
@@ -553,7 +553,7 @@ describe('CII docs drift guards', () => {
   });
 
   it('public CII surfaces point to the canonical live rankings page', () => {
-    const canonical = 'https://www.worldmonitor.app/country-instability-index/';
+    const canonical = 'https://app.penoptes.space/country-instability-index/';
     const surfaces = [
       'README.md',
       'public/ai-search.md',

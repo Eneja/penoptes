@@ -116,7 +116,7 @@ export async function mountEmbedChokepointStrip(root: HTMLElement, credential: E
   attribution.href = buildWorldMonitorAttributionUrl(new URL('/dashboard', window.location.origin).toString(), getReferrerHost());
   attribution.target = '_blank';
   attribution.rel = 'noopener noreferrer';
-  attribution.textContent = 'Chokepoint Monitor by World Monitor';
+  attribution.textContent = 'Chokepoint Monitor by Penoptes';
   wrap.appendChild(attribution);
 
   root.appendChild(wrap);

@@ -281,7 +281,7 @@ describe('geo filter argument validation', () => {
   }
 
   it('the MCP handler answers an invalid combination with -32602 before reading any data', async () => {
-    const response = await handler(new Request('https://worldmonitor.app/mcp', {
+    const response = await handler(new Request('https://penoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': 'wm_geo_fixture' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_natural_disasters',

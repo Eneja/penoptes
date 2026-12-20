@@ -283,7 +283,7 @@ afterEach(() => {
 // ---------------------------------------------------------------------------
 async function buildSignedRequest({
   method = 'POST',
-  url = 'https://api.worldmonitor.app/api/news/v1/summarize-article',
+  url = 'https://api.penoptes.space/api/news/v1/summarize-article',
   body = JSON.stringify({ provider: 'auto', mode: 'brief' }),
   userId = PRO_USER_ID,
   secret = HMAC_SECRET,
@@ -471,7 +471,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
 
   it('same signed internal-MCP request succeeds once, then replay is rejected before handler trust', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const body = JSON.stringify({ provider: 'auto', mode: 'brief' });
     const signed = await signInternalMcpRequest({
       method: 'POST',
@@ -512,7 +512,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
 
     const WINDOW = INTERNAL_MCP_TIMESTAMP_WINDOW_SECONDS;
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const body = JSON.stringify({ provider: 'auto', mode: 'brief' });
     const tsSec = 1_800_000_000; // fixed signer timestamp (unix seconds)
     const signed = await signInternalMcpRequest({
@@ -587,7 +587,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
   it('isCallerPremium returns true for a verified-marker request from tier-1 mcpAccess user', async () => {
     // Synthesize the post-gateway request shape: trusted markers set,
     // no inbound HMAC headers (gateway already consumed them).
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/summarize-article', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/summarize-article', {
       method: 'POST',
       headers: {
         [INTERNAL_MCP_VERIFIED_HEADER]: VERIFIED_NONCE,
@@ -599,7 +599,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
   });
 
   it('isCallerPremium returns FALSE when a request claims to be verified but the userId is tier 0 (defensive re-fetch)', async () => {
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/summarize-article', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/summarize-article', {
       method: 'POST',
       headers: {
         [INTERNAL_MCP_VERIFIED_HEADER]: VERIFIED_NONCE,
@@ -611,7 +611,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
   });
 
   it('isCallerPremium returns FALSE when verified-marker carries tier-1 user without mcpAccess (defensive re-fetch)', async () => {
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/summarize-article', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/summarize-article', {
       method: 'POST',
       headers: {
         [INTERNAL_MCP_VERIFIED_HEADER]: VERIFIED_NONCE,
@@ -625,8 +625,8 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
   it('reordered query params still verify (canonicalisation sorts keys)', async () => {
     const handler = makeGateway();
     // Sign a URL with `?a=1&b=2`, send with `?b=2&a=1`.
-    const url1 = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest?a=1&b=2';
-    const url2 = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest?b=2&a=1';
+    const url1 = 'https://api.penoptes.space/api/news/v1/list-feed-digest?a=1&b=2';
+    const url2 = 'https://api.penoptes.space/api/news/v1/list-feed-digest?b=2&a=1';
     const signed = await signInternalMcpRequest({ method: 'GET', url: url1, body: null, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(url2, {
       method: 'GET',
@@ -642,7 +642,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
 
   it('GET (no body) hashes empty string consistently between sign and verify', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest';
+    const url = 'https://api.penoptes.space/api/news/v1/list-feed-digest';
     const signed = await signInternalMcpRequest({ method: 'GET', url, body: null, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(url, {
       method: 'GET',
@@ -669,8 +669,8 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
   // -------------------------------------------------------------------------
   it('Vercel-injected ?rpc=<last-segment> on the inbound URL still verifies (signer never saw it)', async () => {
     const handler = makeGateway();
-    const signedUrl = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest?lang=en';
-    const inboundUrl = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest?lang=en&rpc=list-feed-digest';
+    const signedUrl = 'https://api.penoptes.space/api/news/v1/list-feed-digest?lang=en';
+    const inboundUrl = 'https://api.penoptes.space/api/news/v1/list-feed-digest?lang=en&rpc=list-feed-digest';
     const signed = await signInternalMcpRequest({ method: 'GET', url: signedUrl, body: null, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(inboundUrl, {
       method: 'GET',
@@ -686,8 +686,8 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
 
   it('Vercel-injected ?rpc=<last-segment> with NO other query params still verifies', async () => {
     const handler = makeGateway();
-    const signedUrl = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest';
-    const inboundUrl = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest?rpc=list-feed-digest';
+    const signedUrl = 'https://api.penoptes.space/api/news/v1/list-feed-digest';
+    const inboundUrl = 'https://api.penoptes.space/api/news/v1/list-feed-digest?rpc=list-feed-digest';
     const signed = await signInternalMcpRequest({ method: 'GET', url: signedUrl, body: null, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(inboundUrl, {
       method: 'GET',
@@ -703,8 +703,8 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
 
   it('caller-appended ?rpc with a value ≠ last path segment still breaks the signature → 401', async () => {
     const handler = makeGateway();
-    const signedUrl = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest';
-    const inboundUrl = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest?rpc=evil-other-route';
+    const signedUrl = 'https://api.penoptes.space/api/news/v1/list-feed-digest';
+    const inboundUrl = 'https://api.penoptes.space/api/news/v1/list-feed-digest?rpc=evil-other-route';
     const signed = await signInternalMcpRequest({ method: 'GET', url: signedUrl, body: null, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(inboundUrl, {
       method: 'GET',
@@ -727,7 +727,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
     // future endpoint legitimately needs a query param named rpc, the
     // signer and verifier have to agree on new handling first.
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest?rpc=list-feed-digest';
+    const url = 'https://api.penoptes.space/api/news/v1/list-feed-digest?rpc=list-feed-digest';
     const signed = await signInternalMcpRequest({ method: 'GET', url, body: null, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(url, {
       method: 'GET',
@@ -748,7 +748,7 @@ describe('gateway internal-MCP HMAC verify — happy paths', () => {
 describe('gateway internal-MCP HMAC verify — error paths', () => {
   it('missing X-WM-MCP-User-Id but X-WM-MCP-Internal present → 401 invalid_internal_mcp_signature', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const body = JSON.stringify({ x: 1 });
     const signed = await signInternalMcpRequest({ method: 'POST', url, body, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(url, {
@@ -786,8 +786,8 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
 
   it('replay against a different path → 401 (path bound in payload)', async () => {
     const handler = makeGateway();
-    const url1 = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest';
-    const url2 = 'https://api.worldmonitor.app/api/intelligence/v1/deduct-situation';
+    const url1 = 'https://api.penoptes.space/api/news/v1/list-feed-digest';
+    const url2 = 'https://api.penoptes.space/api/intelligence/v1/deduct-situation';
     const body = JSON.stringify({ x: 1 });
     const signed = await signInternalMcpRequest({ method: 'POST', url: url1, body, userId: PRO_USER_ID, secret: HMAC_SECRET });
     const req = new Request(url2, {
@@ -806,7 +806,7 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
 
   it('replay against a different method → 401', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest';
+    const url = 'https://api.penoptes.space/api/news/v1/list-feed-digest';
     const signed = await signInternalMcpRequest({ method: 'GET', url, body: null, userId: PRO_USER_ID, secret: HMAC_SECRET });
     // Send as POST with body.
     const req = new Request(url, {
@@ -825,7 +825,7 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
 
   it('replay with mutated body → 401', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const original = JSON.stringify({ country_code: 'US' });
     const tampered = JSON.stringify({ country_code: 'RU' });
     const signed = await signInternalMcpRequest({ method: 'POST', url, body: original, userId: PRO_USER_ID, secret: HMAC_SECRET });
@@ -879,7 +879,7 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
 
   it('malformed signature header (no dot) → 401', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const req = new Request(url, {
       method: 'POST',
       headers: {
@@ -895,7 +895,7 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
 
   it('malformed signature header (multiple dots) → 401', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const req = new Request(url, {
       method: 'POST',
       headers: {
@@ -911,7 +911,7 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
 
   it('malformed signature header (non-numeric ts) → 401', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const req = new Request(url, {
       method: 'POST',
       headers: {
@@ -930,7 +930,7 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
     delete process.env.MCP_PRO_GRANT_HMAC_SECRET;
     delete process.env.MCP_INTERNAL_HMAC_SECRET;
     const handler = makeGateway();
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/summarize-article', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/summarize-article', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -952,7 +952,7 @@ describe('gateway internal-MCP HMAC verify — error paths', () => {
     const handler = makeGateway();
     // wm_-key flow: send a valid WORLDMONITOR_VALID_KEYS key on a non-tier-gated route.
     // Use list-feed-digest which is public-ish but in routes table.
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/list-feed-digest', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/list-feed-digest', {
       method: 'GET',
       headers: { 'X-WorldMonitor-Key': 'wm_test_key_123' },
     });
@@ -1037,7 +1037,7 @@ describe('gateway internal-MCP — header injection defense', () => {
     const handler = makeGateway();
     // External attacker sends a guessed marker value (constant '1', the
     // pre-nonce design) with a hopeful spoof of x-user-id.
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/list-feed-digest', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/list-feed-digest', {
       method: 'GET',
       headers: {
         'X-WorldMonitor-Key': 'wm_test_key_123',
@@ -1068,7 +1068,7 @@ describe('gateway internal-MCP — header injection defense', () => {
   it('attacker who somehow guesses the per-process nonce ALSO gets stripped at gateway entry', async () => {
     disableRedisForLegacyGatewayCheck();
     const handler = makeGateway();
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/list-feed-digest', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/list-feed-digest', {
       method: 'GET',
       headers: {
         'X-WorldMonitor-Key': 'wm_test_key_123',
@@ -1096,7 +1096,7 @@ describe('gateway internal-MCP — header injection defense', () => {
     // Models the case where someone bypasses the gateway in tests / dev. The
     // header check alone admits this — the defensive re-fetch must still
     // confirm against Convex, and only PRO_USER_ID's entitlement passes.
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/summarize-article', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/summarize-article', {
       method: 'POST',
       headers: {
         [INTERNAL_MCP_VERIFIED_HEADER]: VERIFIED_NONCE,
@@ -1113,7 +1113,7 @@ describe('gateway internal-MCP — header injection defense', () => {
     // spoofed marker). An attacker sending the constant '1' (the pre-
     // nonce design value) cannot get past the timing-safe nonce compare
     // in `isCallerPremium`, so premium semantics are NOT granted.
-    const req = new Request('https://api.worldmonitor.app/api/widget-agent', {
+    const req = new Request('https://api.penoptes.space/api/widget-agent', {
       method: 'POST',
       headers: {
         [INTERNAL_MCP_VERIFIED_HEADER]: '1',
@@ -1127,19 +1127,19 @@ describe('gateway internal-MCP — header injection defense', () => {
   it('isCallerPremium enterprise key path accepts exact keys and rejects length mismatches', async () => {
     process.env.WORLDMONITOR_VALID_KEYS = 'enterprise-short,enterprise-key-with-a-distinct-length';
 
-    const exact = new Request('https://api.worldmonitor.app/api/mcp-proxy', {
+    const exact = new Request('https://api.penoptes.space/api/mcp-proxy', {
       method: 'GET',
       headers: { 'X-WorldMonitor-Key': 'enterprise-key-with-a-distinct-length' },
     });
     assert.equal(await isCallerPremium(exact), true);
 
-    const prefixOnly = new Request('https://api.worldmonitor.app/api/mcp-proxy', {
+    const prefixOnly = new Request('https://api.penoptes.space/api/mcp-proxy', {
       method: 'GET',
       headers: { 'X-WorldMonitor-Key': 'enterprise-key-with-a-distinct' },
     });
     assert.equal(await isCallerPremium(prefixOnly), false);
 
-    const longerMismatch = new Request('https://api.worldmonitor.app/api/mcp-proxy', {
+    const longerMismatch = new Request('https://api.penoptes.space/api/mcp-proxy', {
       method: 'GET',
       headers: { 'X-WorldMonitor-Key': 'enterprise-short-extra' },
     });
@@ -1167,7 +1167,7 @@ describe('gateway internal-MCP — header injection defense', () => {
 
   it('present-but-invalid HMAC + valid wm_ key: invalid path fails closed (does not chain to legacy)', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/list-feed-digest';
+    const url = 'https://api.penoptes.space/api/news/v1/list-feed-digest';
     // Sign with the WRONG secret, then attach a valid wm_ key to try to chain.
     const signed = await signInternalMcpRequest({ method: 'GET', url, body: null, userId: PRO_USER_ID, secret: 'wrong-secret-not-the-real-one' });
     const req = new Request(url, {
@@ -1193,7 +1193,7 @@ describe('gateway internal-MCP — legacy unaffected', () => {
   it('no internal-MCP headers at all → legacy validateApiKey path runs (request reaches handler when key is valid)', async () => {
     disableRedisForLegacyGatewayCheck();
     const handler = makeGateway();
-    const req = new Request('https://api.worldmonitor.app/api/news/v1/list-feed-digest', {
+    const req = new Request('https://api.penoptes.space/api/news/v1/list-feed-digest', {
       method: 'GET',
       headers: { 'X-WorldMonitor-Key': 'wm_test_key_123' },
     });
@@ -1351,7 +1351,7 @@ describe('gateway internal-MCP — F7: HMAC headers stripped before handler sees
 describe('gateway internal-MCP — F8: body size cap', () => {
   it('Content-Length > 256 KB → 413 payload_too_large (HMAC-verify path)', async () => {
     const handler = makeGateway();
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     // Sign a small body so the signature is shaped correctly; the gate
     // should fire on Content-Length BEFORE verify even runs.
     const body = JSON.stringify({ x: 1 });
@@ -1384,7 +1384,7 @@ describe('gateway internal-MCP — F8: body size cap', () => {
     const handler = makeGateway();
     // No HMAC sig — but trust markers present trigger the strip-then-construct
     // block, which also has the body-size guard.
-    const url = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+    const url = 'https://api.penoptes.space/api/news/v1/summarize-article';
     const req = new Request(url, {
       method: 'POST',
       headers: {
@@ -1411,7 +1411,7 @@ describe('gateway internal-MCP — F8: body size cap', () => {
 // must not.
 // ===========================================================================
 describe('gateway internal-MCP HMAC verify — failure-mode telemetry', () => {
-  const URL_UNDER_TEST = 'https://api.worldmonitor.app/api/news/v1/summarize-article';
+  const URL_UNDER_TEST = 'https://api.penoptes.space/api/news/v1/summarize-article';
   const BODY = JSON.stringify({ provider: 'auto', mode: 'brief' });
 
   function lastRequestEvent() {

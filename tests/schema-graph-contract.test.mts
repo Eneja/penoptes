@@ -27,12 +27,12 @@ import {
   withoutUnbuiltProPaths,
 } from './_lib/pro-built-output.mjs';
 
-const ORGANIZATION_ID = 'https://www.worldmonitor.app/#organization';
-const WEBSITE_ID = 'https://www.worldmonitor.app/#website';
-const SOFTWARE_ID = 'https://www.worldmonitor.app/#software';
-const SOURCE_ID = 'https://www.worldmonitor.app/#source';
-const PERSON_ID = 'https://www.worldmonitor.app/blog/authors/elie-habib/#person';
-const CANONICAL_ORIGIN = 'https://www.worldmonitor.app/';
+const ORGANIZATION_ID = 'https://app.penoptes.space/#organization';
+const WEBSITE_ID = 'https://app.penoptes.space/#website';
+const SOFTWARE_ID = 'https://app.penoptes.space/#software';
+const SOURCE_ID = 'https://app.penoptes.space/#source';
+const PERSON_ID = 'https://app.penoptes.space/blog/authors/elie-habib/#person';
+const CANONICAL_ORIGIN = 'https://app.penoptes.space/';
 const PRODUCT_WIKIDATA_URL = 'https://www.wikidata.org/wiki/Q141237754';
 // Person role filler: anchored on the canonical @id AND self-describing, so the
 // reference resolves inside a single document (#7459a). The strong sameAs
@@ -197,7 +197,7 @@ function docsMiddlewareDocuments(): Map<string, string> {
       for (const type of ['WebPage', ['Article', 'TechArticle']]) {
         const html = `<html><head><script type="application/ld+json">${JSON.stringify({
           '@context': 'https://schema.org', '@type': type, name: slug, headline: slug,
-          url: `https://www.worldmonitor.app/docs/${slug}`,
+          url: `https://app.penoptes.space/docs/${slug}`,
         })}</script></head><body></body></html>`;
         const rewritten = rewriteDocsLocaleHtml(
           rewriteDocsLocaleHtml(html, `/docs/${slug}`),
@@ -297,7 +297,7 @@ describe('canonical schema graph', () => {
     assert.equal(webSite.potentialAction?.['@type'], 'SearchAction');
     assert.equal(
       webSite.potentialAction?.target?.urlTemplate,
-      'https://www.worldmonitor.app/dashboard?q={search_term_string}',
+      'https://app.penoptes.space/dashboard?q={search_term_string}',
     );
     const webPage = blocksOfType(welcomeBlocks, 'WebPage')[0];
     const crumbs = blocksOfType(welcomeBlocks, 'BreadcrumbList')[0];
@@ -307,7 +307,7 @@ describe('canonical schema graph', () => {
     assert.equal(application['@id'], SOFTWARE_ID);
     assert.deepEqual(application.isBasedOn, { '@id': SOURCE_ID });
     assert.equal(sourceCode['@id'], SOURCE_ID);
-    assert.equal(sourceCode.codeRepository, 'https://github.com/koala73/worldmonitor');
+    assert.equal(sourceCode.codeRepository, 'https://github.com/Eneja/penoptes');
     assert.equal(sourceCode.license, 'https://www.gnu.org/licenses/agpl-3.0.html');
     assert.deepEqual(sourceCode.targetProduct, { '@id': SOFTWARE_ID });
   });
@@ -318,7 +318,7 @@ describe('canonical schema graph', () => {
     const webSite = blocksOfType(blocks, 'WebSite')[0];
     const webPage = blocksOfType(blocks, 'WebPage')[0];
     const crumbs = blocksOfType(blocks, 'BreadcrumbList')[0];
-    const dashboardUrl = 'https://www.worldmonitor.app/dashboard';
+    const dashboardUrl = 'https://app.penoptes.space/dashboard';
 
     assert.equal(application['@id'], SOFTWARE_ID);
     assert.equal(webSite['@id'], WEBSITE_ID);
@@ -334,12 +334,12 @@ describe('canonical schema graph', () => {
     assert.deepEqual(webPage.breadcrumb, { '@id': `${dashboardUrl}#breadcrumb` });
     assert.equal(crumbs['@id'], `${dashboardUrl}#breadcrumb`);
     assert.deepEqual(crumbs.itemListElement, [
-      { '@type': 'ListItem', position: 1, name: 'World Monitor', item: CANONICAL_ORIGIN },
+      { '@type': 'ListItem', position: 1, name: 'Penoptes', item: CANONICAL_ORIGIN },
       { '@type': 'ListItem', position: 2, name: 'Dashboard', item: dashboardUrl },
     ]);
   });
 
-  it('binds every canonical product surface to the World Monitor Wikidata item (#7373)', () => {
+  it('binds every canonical product surface to the Penoptes Wikidata item (#7373)', () => {
     const dashboardBlocks = jsonLdBlocks(read('index.html'));
     const proBlocks = jsonLdBlocks(read('pro-test/index.html'));
     const welcomeBlocks = jsonLdBlocks(read('pro-test/welcome.html'));
@@ -599,7 +599,7 @@ describe('canonical schema graph', () => {
     assert.equal(application['@id'], SOFTWARE_ID);
     assert.deepEqual(application.publisher, { '@id': ORGANIZATION_ID });
     assert.deepEqual(application.author, PERSON_ROLE);
-    assert.equal(webPage['@id'], 'https://www.worldmonitor.app/pro#webpage');
+    assert.equal(webPage['@id'], 'https://app.penoptes.space/pro#webpage');
     assert.deepEqual(webPage.isPartOf, { '@id': WEBSITE_ID });
     assert.deepEqual(webPage.mainEntity, { '@id': SOFTWARE_ID });
     assert.deepEqual(webPage.speakable, {
@@ -611,9 +611,9 @@ describe('canonical schema graph', () => {
       /<section id="pro-overview"[^>]*>\s*<p>/,
       'the Pro speakable paragraph selector must match the static main content',
     );
-    assert.deepEqual(webPage.breadcrumb, { '@id': 'https://www.worldmonitor.app/pro#breadcrumb' });
+    assert.deepEqual(webPage.breadcrumb, { '@id': 'https://app.penoptes.space/pro#breadcrumb' });
     const crumbs = blocksOfType(blocks, 'BreadcrumbList')[0];
-    assert.equal(crumbs['@id'], 'https://www.worldmonitor.app/pro#breadcrumb');
+    assert.equal(crumbs['@id'], 'https://app.penoptes.space/pro#breadcrumb');
   });
 
   it('uses bare publisher references in the blog and includes author breadcrumbs', () => {
@@ -639,11 +639,11 @@ describe('canonical schema graph', () => {
     const docs = JSON.parse(read('docs/docs.json'));
     assert.deepEqual(docs.seo.organization, {
       id: ORGANIZATION_ID,
-      name: 'World Monitor',
+      name: 'Penoptes',
       url: CANONICAL_ORIGIN,
-      logo: 'https://www.worldmonitor.app/favico/apple-touch-icon.png',
+      logo: 'https://app.penoptes.space/favico/apple-touch-icon.png',
       sameAs: [
-        'https://github.com/koala73/worldmonitor',
+        'https://github.com/Eneja/penoptes',
         'https://www.npmjs.com/package/worldmonitor',
         'https://x.com/worldmonitorai',
         'https://x.com/eliehabib',
@@ -665,7 +665,7 @@ describe('canonical schema graph', () => {
       const html = read(path);
       assert.match(
         html,
-        /"author": \{\s*"@id": "https:\/\/www\.worldmonitor\.app\/blog\/authors\/elie-habib\/#person"/,
+        /"author": \{\s*"@id": "https:\/\/app\.penoptes\.space\/blog\/authors\/elie-habib\/#person"/,
         `${path} must anchor the author on the canonical @id`,
       );
       // Every Person node must carry the canonical @id. Banning the literal
@@ -697,7 +697,7 @@ describe('canonical schema graph', () => {
     assert.deepEqual(WORLD_MONITOR_ORG, {
       '@id': ORGANIZATION_ID,
       '@type': 'Organization',
-      name: 'World Monitor',
+      name: 'Penoptes',
       url: CANONICAL_ORIGIN,
     });
     // The role filler must stay RESOLVABLE: `@id` alone would reference a node
@@ -708,7 +708,7 @@ describe('canonical schema graph', () => {
 
   it('disambiguates the Organization from the live name collisions (#7373)', () => {
     // Four live confusables share the name: worldmonitor.io, world-monitor.app,
-    // an impersonating "World Monitor Pro" GitHub repo, and three App Store
+    // an impersonating "Penoptes Pro" GitHub repo, and three App Store
     // apps. `alternateName` alone cannot separate them -- it only adds a second
     // string that all four also match. `disambiguatingDescription` is the
     // property schema.org defines for exactly this, and it must state the
@@ -719,12 +719,12 @@ describe('canonical schema graph', () => {
 
       assert.equal(typeof disambiguation, 'string', `${path} must carry disambiguatingDescription`);
       assert.ok(
-        disambiguation.includes('www.worldmonitor.app'),
+        disambiguation.includes('app.penoptes.space'),
         `${path} disambiguation must name the canonical domain, since the collision is on the name`,
       );
       assert.ok(
         disambiguation.includes('Q141237754'),
-        `${path} disambiguation must name the World Monitor product Wikidata item`,
+        `${path} disambiguation must name the Penoptes product Wikidata item`,
       );
       assert.ok(
         disambiguation !== organization.description,
@@ -737,7 +737,7 @@ describe('canonical schema graph', () => {
       );
       assert.match(
         disambiguation,
-        /World Monitor Pro/,
+        /Penoptes Pro/,
         `${path} disambiguation must disclaim the similarly named repository`,
       );
       assert.match(

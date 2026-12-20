@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
  * queue drains normally or is flushed on unload.
  */
 
-const UMAMI_SEND_URL = 'https://abacus.worldmonitor.app/api/send';
+const UMAMI_SEND_URL = 'https://abacus.penoptes.space/api/send';
 
 type WindowLifecycleHandler = (event?: { persisted?: boolean }) => void;
 const windowListeners: Record<string, WindowLifecycleHandler[]> = {};

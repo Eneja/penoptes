@@ -74,7 +74,7 @@ const GOOGLE_CONNECTED_APPS_CALLBACKS = [
   'https://oauth-redirect-test.googleusercontent.com/r/worldmonitor-12345',
   'https://oauth-redirect.googleusercontent.com/a/worldmonitor-12345',
   'https://oauth-redirect-sandbox.googleusercontent.com/a/worldmonitor-12345',
-  'https://oauth-redirect-test.googleusercontent.com/a/worldmonitor.app/v1',
+  'https://oauth-redirect-test.googleusercontent.com/a/penoptes.space/v1',
 ];
 
 const LOOPBACK = [
@@ -230,7 +230,7 @@ describe('POST /oauth/register', () => {
     };
   }
 
-  const register = (body) => registerHandler(new Request('https://api.worldmonitor.app/oauth/register', {
+  const register = (body) => registerHandler(new Request('https://api.penoptes.space/oauth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -371,7 +371,7 @@ describe('POST /oauth/register', () => {
     const json = await res.json();
     assert.equal(json.error, 'invalid_redirect_uri');
     assert.match(json.error_description, /https:\/\/evil\.example\/cb/);
-    assert.match(json.error_description, /https:\/\/www\.worldmonitor\.app\/docs\/mcp-overview#redirect-uri-allowlist/);
+    assert.match(json.error_description, /https:\/\/app\.penoptes\.space\/docs\/mcp-overview#redirect-uri-allowlist/);
     assert.equal(stored.length, 0);
   });
 });

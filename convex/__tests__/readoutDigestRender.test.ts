@@ -254,7 +254,7 @@ function buildCompositeAllStatesFixture(): DigestRenderedData {
             links: [
               {
                 label: "GSC 2026-12-08",
-                href: "https://github.com/koala73/worldmonitor/blob/main/docs/research/seo-ai-visibility/gsc/2026-12-08.json",
+                href: "https://github.com/Eneja/penoptes/blob/main/docs/research/seo-ai-visibility/gsc/2026-12-08.json",
               },
             ],
           },
@@ -295,8 +295,8 @@ describe("generic digest & immediate-alert renderer", () => {
   });
 
   test("escapes XSS payloads, strips Unicode bidi/control chars, rejects non-https URLs, and keeps headlines out of subject/preheader", () => {
-    expect(sanitizeHttpsUrl("https://github.com/koala73/worldmonitor")).toBe(
-      "https://github.com/koala73/worldmonitor",
+    expect(sanitizeHttpsUrl("https://github.com/Eneja/penoptes")).toBe(
+      "https://github.com/Eneja/penoptes",
     );
     expect(sanitizeHttpsUrl("javascript:alert(1)")).toBeNull();
     expect(sanitizeHttpsUrl("data:text/html,<script>alert(1)</script>")).toBeNull();
@@ -342,7 +342,7 @@ describe("generic digest & immediate-alert renderer", () => {
               links: [
                 { label: "Bad JS", href: "javascript:alert(1)" },
                 { label: "Bad Data", href: "data:text/html,hi" },
-                { label: "Good", href: "https://www.worldmonitor.app/" },
+                { label: "Good", href: "https://app.penoptes.space/" },
               ],
             },
           ],
@@ -356,7 +356,7 @@ describe("generic digest & immediate-alert renderer", () => {
     expect(out.html).not.toContain("\u202E");
     expect(out.html).not.toContain("javascript:alert");
     expect(out.html).not.toContain("data:text/html");
-    expect(out.html).toContain("https://www.worldmonitor.app/");
+    expect(out.html).toContain("https://app.penoptes.space/");
     expect(out.subject).not.toContain("Injected");
     expect(out.text).not.toContain("javascript:alert");
   });

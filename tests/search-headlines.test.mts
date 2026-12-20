@@ -854,7 +854,7 @@ describe('headline search access', () => {
     assert.ok(!PREMIUM_RPC_PATHS.has('/api/news/v1/search-headlines'));
     for (const path of ['/api/news/v1/search-headlines', '/api/news/v1/search-headline-archive']) {
       assert.ok(!PUBLIC_NO_AUTH_RPC_PATHS.has(path), `${path} needs a session or key`);
-      assert.ok(!isPublicSharedRpcRequest(`https://www.worldmonitor.app${path}?query=iran&public=1`), `${path} is not an anonymous shared-cache route`);
+      assert.ok(!isPublicSharedRpcRequest(`https://app.penoptes.space${path}?query=iran&public=1`), `${path} is not an anonymous shared-cache route`);
     }
   });
 });

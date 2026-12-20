@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2025-05-01"
 
 [[routes]]
-pattern = "railway-reconcile-control.worldmonitor.app"
+pattern = "railway-reconcile-control.penoptes.space"
 custom_domain = true
 
 [[durable_objects.bindings]]

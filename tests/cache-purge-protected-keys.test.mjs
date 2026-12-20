@@ -38,7 +38,7 @@ after(() => {
 const { default: handler } = await import('../api/cache-purge.js');
 
 function purge(body) {
-  return handler(new Request('https://api.worldmonitor.app/api/cache-purge', {
+  return handler(new Request('https://api.penoptes.space/api/cache-purge', {
     method: 'POST',
     headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...body, dryRun: true }),
@@ -59,7 +59,7 @@ describe('cache-purge protects auth state', () => {
     };
     try {
       for (const body of [{ keys: protectedKeys }, { patterns: ['preview:*'] }]) {
-        const response = await handler(new Request('https://worldmonitor.app/api/cache-purge', {
+        const response = await handler(new Request('https://penoptes.space/api/cache-purge', {
           method: 'POST', headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
         }));
         assert.equal(response.status, 200);
@@ -79,7 +79,7 @@ describe('cache-purge protects auth state', () => {
       return Response.json([{ result: 1 }]);
     };
     try {
-      const response = await handler(new Request('https://worldmonitor.app/api/cache-purge', {
+      const response = await handler(new Request('https://penoptes.space/api/cache-purge', {
         method: 'POST', headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ patterns: ['preview:*'] }),
       }));
       assert.equal(response.status, 200);

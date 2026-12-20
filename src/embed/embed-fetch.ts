@@ -69,7 +69,7 @@ function setCredentialHeaders(headers: Headers, credential: EmbedCredential): He
 
 /**
  * Fetch wrapper for keyed embed RPCs. Always omits cookies so a logged-in
- * World Monitor viewer cannot authenticate the partner's embed as themselves.
+ * Penoptes viewer cannot authenticate the partner's embed as themselves.
  */
 export function createKeyedEmbedFetch(credential: EmbedCredential): typeof fetch {
   return (input, init) => {
@@ -151,7 +151,7 @@ export async function mintEmbedGrant(
       console.warn(
         `[worldmonitor-embed] This embed key does not list ${credential.origin || 'this website'} `
         + 'as an allowed website, so the map shows its free tier. Create a key that lists it: '
-        + 'World Monitor dashboard → Settings → Embeds.',
+        + 'Penoptes dashboard → Settings → Embeds.',
       );
     }
     return { status: 'denied' };

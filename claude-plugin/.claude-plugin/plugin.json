@@ -1,18 +1,18 @@
 {
   "name": "worldmonitor",
-  "displayName": "World Monitor",
+  "displayName": "Penoptes",
   "version": "1.0.4",
-  "description": "Source-backed global intelligence in Claude: world news briefs, country risk, armed conflict, maritime chokepoints, natural hazards and market snapshots from the World Monitor MCP server, with skills that keep sources, observation times and data gaps in every answer.",
+  "description": "Source-backed global intelligence in Claude: world news briefs, country risk, armed conflict, maritime chokepoints, natural hazards and market snapshots from the Penoptes MCP server, with skills that keep sources, observation times and data gaps in every answer.",
   "author": {
-    "name": "World Monitor",
-    "url": "https://www.worldmonitor.app"
+    "name": "Penoptes",
+    "url": "https://app.penoptes.space"
   },
-  "homepage": "https://www.worldmonitor.app/docs/mcp-overview",
-  "privacyPolicyUrl": "https://www.worldmonitor.app/docs/privacy",
-  "termsOfServiceUrl": "https://www.worldmonitor.app/legal/terms.pdf",
-  "supportUrl": "https://www.worldmonitor.app/support.md",
-  "documentationUrl": "https://www.worldmonitor.app/docs/mcp-quickstart",
-  "repository": "https://github.com/koala73/worldmonitor",
+  "homepage": "https://app.penoptes.space/docs/mcp-overview",
+  "privacyPolicyUrl": "https://app.penoptes.space/docs/privacy",
+  "termsOfServiceUrl": "https://app.penoptes.space/legal/terms.pdf",
+  "supportUrl": "https://app.penoptes.space/support.md",
+  "documentationUrl": "https://app.penoptes.space/docs/mcp-quickstart",
+  "repository": "https://github.com/Eneja/penoptes",
   "license": "AGPL-3.0-only",
   "keywords": [
     "geopolitics",

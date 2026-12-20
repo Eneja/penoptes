@@ -1,7 +1,7 @@
 syntax = "proto3";
 package worldmonitor.intelligence.v1;
 import "sebuf/http/annotations.proto";
-option go_package = "github.com/koala73/worldmonitor/worldmonitor/intelligence/v1";
+option go_package = "github.com/Eneja/penoptes/worldmonitor/intelligence/v1";
 
 message ComputeEnergyShockScenarioRequest {
   // ISO 3166-1 alpha-2 country code for the affected energy market.

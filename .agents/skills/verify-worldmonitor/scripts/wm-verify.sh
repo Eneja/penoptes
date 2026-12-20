@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WorldMonitor verification harness.
+# Penoptes verification harness.
 #
 #   .agents/skills/verify-worldmonitor/scripts/wm-verify.sh launch [port]
 #   .agents/skills/verify-worldmonitor/scripts/wm-verify.sh doctor

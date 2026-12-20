@@ -57,7 +57,7 @@ describe('content attribution contract', () => {
 
   it('keeps destination URLs bounded and preserves existing query fields', () => {
     const url = new URL(appendContentAttributionToUrl(
-      'https://www.worldmonitor.app/pro?ref=affiliate&utm_source=chatgpt.com#pricing',
+      'https://app.penoptes.space/pro?ref=affiliate&utm_source=chatgpt.com#pricing',
       {
         source: 'worldmonitor-blog',
         medium: 'owned-content',
@@ -76,7 +76,7 @@ describe('content attribution contract', () => {
 
   it('copies inbound UTMs without overwriting or copying affiliate parameters', () => {
     const url = new URL(appendInboundUtmParams(
-      'https://www.worldmonitor.app/pro?ref=affiliate&utm_campaign=existing',
+      'https://app.penoptes.space/pro?ref=affiliate&utm_campaign=existing',
       '?utm_source=chatgpt.com&utm_campaign=inbound&utm_medium=referral&wm_referral=partner',
     ));
 
@@ -224,7 +224,7 @@ describe('content attribution contract', () => {
   it('captures a direct handoff once, cleans the URL, and persists the record', () => {
     const storage = new MemoryStorage();
     const location = {
-      href: 'https://www.worldmonitor.app/dashboard'
+      href: 'https://app.penoptes.space/dashboard'
         + '?wm_content_source=worldmonitor-blog'
         + '&wm_content_medium=owned-content'
         + '&wm_content_campaign=country-risk'

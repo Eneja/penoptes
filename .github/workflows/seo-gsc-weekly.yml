@@ -6,13 +6,13 @@ name: Weekly Search Console Snapshot
 # the Bing Webmaster snapshot (#10024) when BING_WEBMASTER_API_KEY is set, and
 # the Umami referral snapshot when UMAMI_API_USERNAME and UMAMI_API_PASSWORD are.
 # It also asks AI models a fixed set of buyer questions through answerrank and
-# records how often they name World Monitor (answerrank/<date>.json), when
+# records how often they name Penoptes (answerrank/<date>.json), when
 # OPENROUTER_API_KEY, ANTHROPIC_API_KEY and EXA_API_KEY are set. That runs in
 # its own read-only job, because it executes third-party code; the collect job
 # takes its snapshot as an artifact. A significant drop since the last
 # comparable week opens an issue, so a regression does not hide inside a PR
 # that merges itself.
-# It also records how many US Google searches cite worldmonitor.app in their
+# It also records how many US Google searches cite penoptes.space in their
 # AI Overview (aio/<date>.json), from DataForSEO Labs through OpenSEO, when
 # OPENSEO_API_KEY is set; the scorecard's Google AI Overview row points at that
 # count.
@@ -283,7 +283,7 @@ jobs:
         id: aio
         if: steps.collect.outcome == 'success'
         # Optional and non-blocking, like Bing: DataForSEO Labs rows for the US
-        # searches whose AI Overview cites worldmonitor.app, fetched through
+        # searches whose AI Overview cites penoptes.space, fetched through
         # OpenSEO 100 at a time (one call per 100 cited searches, billed in
         # OpenSEO credits), compared with the newest earlier aio/ snapshot.
         continue-on-error: true
@@ -394,13 +394,13 @@ jobs:
           elif [ -f "$aio_file" ]; then
             # A partial snapshot holds only the rows DataForSEO returned, so its
             # count is a floor, and a comparison with one is not a measured change.
-            aio_note=$(jq -r '"Google AI Overview: DataForSEO Labs reports " + (if .availability == "available" then "" else "at least " end) + "\(.totalCitations) US searches whose AI Overview cites worldmonitor.app, across \(.uniqueUrls) URLs" + (if .comparison == null then "" elif .comparison.complete then " (\(.comparison.previousCitations) on \(.comparison.previousDate))" else " (not compared with \(.comparison.previousDate): a snapshot is partial)" end) + ". See aio/\(.observedAt[0:10]).md."' "$aio_file")
+            aio_note=$(jq -r '"Google AI Overview: DataForSEO Labs reports " + (if .availability == "available" then "" else "at least " end) + "\(.totalCitations) US searches whose AI Overview cites penoptes.space, across \(.uniqueUrls) URLs" + (if .comparison == null then "" elif .comparison.complete then " (\(.comparison.previousCitations) on \(.comparison.previousDate))" else " (not compared with \(.comparison.previousDate): a snapshot is partial)" end) + ". See aio/\(.observedAt[0:10]).md."' "$aio_file")
           else
             aio_note="No Google AI Overview snapshot this week: OPENSEO_API_KEY is not configured."
           fi
           answerrank_file="docs/research/seo-ai-visibility/answerrank/${ANSWERRANK_DATE}.json"
           if [ "$ANSWERRANK_ADD_OUTCOME" = "success" ] && [ -f "$answerrank_file" ]; then
-            answerrank_note=$(jq -r '"AI-answer snapshot: World Monitor named in \(.overall.mentions) of \(.overall.answers) model answers; change since \(.comparison.previousDate // "the last comparable week"): \(.comparison.verdict). See answerrank/\(.date).md."' "$answerrank_file")
+            answerrank_note=$(jq -r '"AI-answer snapshot: Penoptes named in \(.overall.mentions) of \(.overall.answers) model answers; change since \(.comparison.previousDate // "the last comparable week"): \(.comparison.verdict). See answerrank/\(.date).md."' "$answerrank_file")
           elif [ "$ANSWERRANK_STATE" = "no-keys" ]; then
             answerrank_note="No AI-answer snapshot this week: OPENROUTER_API_KEY, ANTHROPIC_API_KEY and EXA_API_KEY are not all configured."
           else

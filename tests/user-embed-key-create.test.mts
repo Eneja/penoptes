@@ -61,11 +61,11 @@ beforeEach(() => {
 const clerkCalls = () => calls.filter(c => c.includes('api.clerk.com'));
 const relayCalls = () => calls.filter(c => c.includes('/relay/'));
 async function request(claims: Record<string, unknown> = { sid: 'sess_live' }, body: unknown = { name: 'key', keyPrefix: 'wme_aaaaa', keyHash: 'a'.repeat(64), userId: 'user_attacker', clerkPlan: 'free' }) {
-  const token = await new SignJWT({ azp: 'https://www.worldmonitor.app', v: 2, ...claims })
+  const token = await new SignJWT({ azp: 'https://app.penoptes.space', v: 2, ...claims })
     .setProtectedHeader({ alg: 'RS256', kid: 'k1' }).setIssuer(ISSUER).setSubject(verifiedUser)
     .setIssuedAt().setExpirationTime('60s').sign(privateKey);
-  return new Request('https://www.worldmonitor.app/api/user-embed-keys', {
-    method: 'POST', headers: { Authorization: `Bearer ${token}`, Origin: 'https://www.worldmonitor.app', 'Content-Type': 'application/json' },
+  return new Request('https://app.penoptes.space/api/user-embed-keys', {
+    method: 'POST', headers: { Authorization: `Bearer ${token}`, Origin: 'https://app.penoptes.space', 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
 }
@@ -197,11 +197,11 @@ describe('Embed-key creation request contract', () => {
     assert.equal(response.status, 503);
     assert.deepEqual(await response.json(), { error: 'unavailable' });
     assert.equal(response.headers.get('Cache-Control'), 'no-store');
-    assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://www.worldmonitor.app');
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://app.penoptes.space');
   });
   it('accepts OPTIONS and rejects GET without authentication', async () => {
     for (const [method, status] of [['OPTIONS', 204], ['GET', 405]] as const) {
-      const response = await route(new Request('https://www.worldmonitor.app/api/user-embed-keys', { method }));
+      const response = await route(new Request('https://app.penoptes.space/api/user-embed-keys', { method }));
       assert.equal(response.status, status);
       assert.equal(response.headers.get('Cache-Control'), 'no-store');
     }

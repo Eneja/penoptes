@@ -8,7 +8,7 @@ import {
 } from '../src/config/docs-locale-seo.ts';
 
 function docsHtmlRequest(): Request {
-  return new Request('https://www.worldmonitor.app/docs/zh/about', {
+  return new Request('https://app.penoptes.space/docs/zh/about', {
     headers: {
       accept: 'text/html',
       'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)',
@@ -18,13 +18,13 @@ function docsHtmlRequest(): Request {
 
 describe('middleware docs locale SEO proxy', () => {
   it('replaces canonical Organization bodies with references throughout upstream JSON-LD (#7861)', async () => {
-    const id = 'https://www.worldmonitor.app/#organization';
+    const id = 'https://app.penoptes.space/#organization';
     const organization = {
       '@id': id,
       '@type': ['Organization'],
-      name: 'World Monitor',
-      logo: { '@type': 'ImageObject', url: 'https://www.worldmonitor.app/logo.png' },
-      sameAs: ['https://github.com/koala73/worldmonitor'],
+      name: 'Penoptes',
+      logo: { '@type': 'ImageObject', url: 'https://app.penoptes.space/logo.png' },
+      sameAs: ['https://github.com/Eneja/penoptes'],
     };
     const otherOrganization = { '@type': 'Organization', '@id': 'https://example.org/#organization', name: 'Source' };
     const upstream = `<html><head><script TYPE = 'application/ld+json'>${JSON.stringify({
@@ -35,7 +35,7 @@ describe('middleware docs locale SEO proxy', () => {
     mock.method(globalThis, 'fetch', async () => new Response(upstream, { headers: { 'content-type': 'text/html' } }));
     try {
       for (const path of ['/docs/about', '/docs/zh/about']) {
-        const response = await middleware(new Request(`https://www.worldmonitor.app${path}`, { headers: { accept: 'text/html' } }));
+        const response = await middleware(new Request(`https://app.penoptes.space${path}`, { headers: { accept: 'text/html' } }));
         assert.ok(response instanceof Response);
         const html = await response.text();
         const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])['@graph'];
@@ -44,8 +44,8 @@ describe('middleware docs locale SEO proxy', () => {
         assert.deepEqual(graph[1].author, {
           '@id': id,
           '@type': 'Organization',
-          name: 'World Monitor',
-          url: 'https://www.worldmonitor.app/',
+          name: 'Penoptes',
+          url: 'https://app.penoptes.space/',
         });
         assert.deepEqual(graph[1].provider, otherOrganization);
       }
@@ -62,14 +62,14 @@ describe('middleware docs locale SEO proxy', () => {
     ));
     try {
       for (const [host, noindex] of [
-        ['www.worldmonitor.app', false],
+        ['app.penoptes.space', false],
         ['WWW.WORLDMONITOR.APP:443', false],
         ['copy.example', true],
         ['worldmonitor-preview.vercel.app', true],
-        ['www.worldmonitor.app.copy.example', true],
+        ['app.penoptes.space.copy.example', true],
       ] as const) {
         const request = new Request('https://copy.example/docs/zh/about?ref=test', {
-          headers: { accept: 'text/html', host, 'x-forwarded-host': 'www.worldmonitor.app' },
+          headers: { accept: 'text/html', host, 'x-forwarded-host': 'app.penoptes.space' },
         });
         const response = await middleware(request);
         assert.ok(response instanceof Response);
@@ -77,7 +77,7 @@ describe('middleware docs locale SEO proxy', () => {
         assert.match(response.headers.get('vary') ?? '', /host/);
         assert.match(response.headers.get('vary') ?? '', /accept-encoding/);
         const body = await response.text();
-        assert.match(body, /rel="canonical" href="https:\/\/www\.worldmonitor\.app\/docs\/zh\/about"/);
+        assert.match(body, /rel="canonical" href="https:\/\/app\.penoptes\.space\/docs\/zh\/about"/);
         assert.doesNotMatch(body, /copy\.example/);
       }
       assert.equal(globalThis.fetch.mock.calls.length, 5, 'one upstream fetch per document');
@@ -90,7 +90,7 @@ describe('middleware docs locale SEO proxy', () => {
     const originalFetch = globalThis.fetch;
     try {
       for (const status of [200, 304]) {
-        for (const host of ['www.worldmonitor.app', 'copy.example']) {
+        for (const host of ['app.penoptes.space', 'copy.example']) {
           const upstream = new Response(null, {
             status,
             headers: { ...(status === 200 ? { 'content-type': 'text/html' } : {}), etag: '"docs"' },
@@ -141,7 +141,7 @@ describe('middleware docs locale SEO proxy', () => {
   it('rewrites Chinese docs HTML lang and injects reciprocal hreflang', async () => {
     const upstreamHtml = `<!DOCTYPE html><html lang="en"><head>
 <meta name="og:locale" content="en_US"/>
-<link rel="canonical" href="https://www.worldmonitor.app/docs/zh/about"/>
+<link rel="canonical" href="https://app.penoptes.space/docs/zh/about"/>
 <title>关于</title>
 </head><body>ok</body></html>`;
 
@@ -160,9 +160,9 @@ describe('middleware docs locale SEO proxy', () => {
       assert.equal(res.headers.get('x-wm-docs-locale-seo'), '1');
       const body = await res.text();
       assert.match(body, /<html[^>]*\blang="zh-Hans"/);
-      assert.match(body, /hreflang="zh-Hans" href="https:\/\/www\.worldmonitor\.app\/docs\/zh\/about"/);
-      assert.match(body, /hreflang="en" href="https:\/\/www\.worldmonitor\.app\/docs\/about"/);
-      assert.match(body, /hreflang="x-default" href="https:\/\/www\.worldmonitor\.app\/docs\/about"/);
+      assert.match(body, /hreflang="zh-Hans" href="https:\/\/app\.penoptes\.space\/docs\/zh\/about"/);
+      assert.match(body, /hreflang="en" href="https:\/\/app\.penoptes\.space\/docs\/about"/);
+      assert.match(body, /hreflang="x-default" href="https:\/\/app\.penoptes\.space\/docs\/about"/);
       assert.match(
         String(globalThis.fetch.mock.calls[0].arguments[0]),
         /^https:\/\/worldmonitor\.mintlify\.dev\/docs\/zh\/about$/,
@@ -175,7 +175,7 @@ describe('middleware docs locale SEO proxy', () => {
   it('strips hop-by-hop framing after decoding a Brotli HTML body', async () => {
     const upstreamHtml = `<!DOCTYPE html><html lang="en"><head>
 <meta name="og:locale" content="en_US"/>
-<link rel="canonical" href="https://www.worldmonitor.app/docs/zh/about"/>
+<link rel="canonical" href="https://app.penoptes.space/docs/zh/about"/>
 <title>关于</title>
 </head><body>ok</body></html>`;
 
@@ -194,7 +194,7 @@ describe('middleware docs locale SEO proxy', () => {
     );
 
     try {
-      const req = new Request('https://www.worldmonitor.app/docs/zh/about', {
+      const req = new Request('https://app.penoptes.space/docs/zh/about', {
         headers: {
           accept: 'text/html',
           'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)',
@@ -241,7 +241,7 @@ describe('middleware docs locale SEO proxy', () => {
             },
           });
         });
-        const response = await middleware(new Request(`https://www.worldmonitor.app${path}`, {
+        const response = await middleware(new Request(`https://app.penoptes.space${path}`, {
           method,
           body,
           headers: { [header]: value, cookie: 'app-cookie=value', authorization: 'Bearer app-token' },
@@ -260,7 +260,7 @@ describe('middleware docs locale SEO proxy', () => {
 
   it('leaves the two first-party MCP routes to Vercel', () => {
     for (const path of ['/docs/mcp', '/docs/mcp/server-card']) {
-      assert.equal(middleware(new Request(`https://www.worldmonitor.app${path}`)), undefined);
+      assert.equal(middleware(new Request(`https://app.penoptes.space${path}`)), undefined);
     }
   });
 
@@ -363,7 +363,7 @@ describe('middleware docs locale SEO proxy', () => {
           push = bound.push;
           return new Response(bound.stream, { headers: { 'content-type': 'application/javascript' } });
         });
-        const res = await middleware(new Request('https://www.worldmonitor.app/docs/_mintlify/assets/app.js'));
+        const res = await middleware(new Request('https://app.penoptes.space/docs/_mintlify/assets/app.js'));
         assert.ok(res instanceof Response);
         assert.equal(res.status, 200);
         await tick(DOCS_UPSTREAM_TIMEOUT_MS + 1);
@@ -399,10 +399,10 @@ describe('middleware docs locale SEO proxy', () => {
     const originalFetch = globalThis.fetch;
     const rawSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.worldmonitor.app/docs/api-reference</loc></url>
-  <url><loc>https://www.worldmonitor.app/docs/api-reference/marketservice/getfeargreedindex</loc></url>
-  <url><loc>https://www.worldmonitor.app/docs/zh/api-reference/marketservice/getfeargreedindex</loc></url>
-  <url><loc>https://www.worldmonitor.app/docs/api-reference/shippingv2service/chokepoint-disruption-alert-outbound-signed</loc></url>
+  <url><loc>https://app.penoptes.space/docs/api-reference</loc></url>
+  <url><loc>https://app.penoptes.space/docs/api-reference/marketservice/getfeargreedindex</loc></url>
+  <url><loc>https://app.penoptes.space/docs/zh/api-reference/marketservice/getfeargreedindex</loc></url>
+  <url><loc>https://app.penoptes.space/docs/api-reference/shippingv2service/chokepoint-disruption-alert-outbound-signed</loc></url>
 </urlset>`;
     const forwardedHeaders: Headers[] = [];
     mock.method(globalThis, 'fetch', async (_input: RequestInfo | URL, init?: RequestInit) => {
@@ -416,7 +416,7 @@ describe('middleware docs locale SEO proxy', () => {
       });
     });
     try {
-      const sitemapRes = await middleware(new Request('https://www.worldmonitor.app/docs/sitemap.xml', {
+      const sitemapRes = await middleware(new Request('https://app.penoptes.space/docs/sitemap.xml', {
         headers: {
           'if-none-match': '"stale"',
           'if-modified-since': 'Thu, 01 Jan 2026 00:00:00 GMT',
@@ -433,13 +433,13 @@ describe('middleware docs locale SEO proxy', () => {
       assert.match(xml, /chokepoint-disruption-alert-outbound-signed<\/loc>/);
       assert.doesNotMatch(xml, /getfeargreedindex/);
 
-      const leafRes = await middleware(new Request('https://www.worldmonitor.app/docs/api-reference/marketservice/getfeargreedindex', {
+      const leafRes = await middleware(new Request('https://app.penoptes.space/docs/api-reference/marketservice/getfeargreedindex', {
         headers: { accept: 'text/html' },
       }));
       assert.equal(leafRes!.status, 200);
       assert.equal(leafRes!.headers.get('x-robots-tag'), 'noindex, follow');
 
-      const webhookRes = await middleware(new Request('https://www.worldmonitor.app/docs/api-reference/shippingv2service/chokepoint-disruption-alert-outbound-signed', {
+      const webhookRes = await middleware(new Request('https://app.penoptes.space/docs/api-reference/shippingv2service/chokepoint-disruption-alert-outbound-signed', {
         headers: { accept: 'text/html' },
       }));
       assert.equal(webhookRes!.headers.get('x-robots-tag'), null);

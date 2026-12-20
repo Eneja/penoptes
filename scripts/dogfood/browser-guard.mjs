@@ -12,7 +12,7 @@
 // the agent chose: `eval`, and every option outside a short allowlist, because several options evaluate
 // JavaScript (`wait --fn`, `--restore-check-fn`, `--init-script`, `--enable`) and new ones can appear. It also
 // refuses network mocking (`network route` can serve a script), `get cdp-url`, and URL arguments that are not
-// https on a worldmonitor.app host, including the ones `read`, `tab new` and `record start` would load. Navigation
+// https on a penoptes.space host, including the ones `read`, `tab new` and `record start` would load. Navigation
 // the agent starts can then reach only the product's own hosts; a page reached by clicking a third-party link
 // cannot learn the debugging port or a target id.
 //
@@ -56,14 +56,14 @@ const NAVIGATING = new Set(['open', 'goto', 'navigate', 'read']);
 const DESTINATION_COMMANDS = new Set([...NAVIGATING, 'tab', 'record']);
 const URL_LIKE = /:\/\/|^(javascript|data|blob|file|about|chrome|chrome-[a-z-]+|devtools|view-source|filesystem|ws|wss|http):/i;
 
-/** True for https://worldmonitor.app or a subdomain, written plainly. */
+/** True for https://penoptes.space or a subdomain, written plainly. */
 export function isProductUrl(value) {
   if (!/^https:\/\/[a-z0-9.-]+(?:[/?#]|$)/i.test(value) || /[\\\s]/.test(value)) return false;
   let url;
   try { url = new URL(value); } catch { return false; }
   const host = url.hostname.toLowerCase();
   return url.protocol === 'https:' && !url.username && !url.password && !url.port
-    && (host === 'worldmonitor.app' || host.endsWith('.worldmonitor.app'));
+    && (host === 'penoptes.space' || host.endsWith('.penoptes.space'));
 }
 
 /** The refusal reason for one agent-browser call, or null when it may run. */
@@ -115,12 +115,12 @@ export function refusal(args, { lockedDown = false } = {}) {
   if (NAVIGATING.has(command)) {
     if (positional.length === 0 && command !== 'read') return `${command} with no URL`;
     const bad = offProduct(positional);
-    if (bad !== undefined) return `opening ${bad}: only https URLs on worldmonitor.app hosts`;
+    if (bad !== undefined) return `opening ${bad}: only https URLs on penoptes.space hosts`;
   }
   // `tab new [url]` loads its argument; other tab operations take ids and labels and load nothing.
   if (command === 'tab' && positional.includes('new')) {
     const bad = offProduct(positional.slice(positional.indexOf('new') + 1));
-    if (bad !== undefined) return `opening ${bad}: only https URLs on worldmonitor.app hosts`;
+    if (bad !== undefined) return `opening ${bad}: only https URLs on penoptes.space hosts`;
   }
   // `record start|restart <absolute path> [url]`.
   if (command === 'record') {
@@ -129,11 +129,11 @@ export function refusal(args, { lockedDown = false } = {}) {
       const [path, ...urls] = positional.slice(at + 1);
       if (path !== undefined && !path.startsWith('/')) return `record to ${path}: give an absolute path`;
       const bad = offProduct(urls);
-      if (bad !== undefined) return `opening ${bad}: only https URLs on worldmonitor.app hosts`;
+      if (bad !== undefined) return `opening ${bad}: only https URLs on penoptes.space hosts`;
     }
   }
   const urlArg = words.find((word) => URL_LIKE.test(word) && !isProductUrl(word));
-  if (urlArg !== undefined) return `the URL ${urlArg}: only https URLs on worldmonitor.app hosts`;
+  if (urlArg !== undefined) return `the URL ${urlArg}: only https URLs on penoptes.space hosts`;
   return null;
 }
 

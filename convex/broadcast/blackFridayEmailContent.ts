@@ -73,7 +73,7 @@ export type BlackFridayVersion = (typeof BLACK_FRIDAY_VERSIONS)[number];
 export type BlackFridayRecipient = "account" | "waitlist";
 
 const UTM = "utm_source=email&utm_medium=broadcast&utm_campaign=black-friday-2026";
-const SITE = "https://www.worldmonitor.app";
+const SITE = "https://app.penoptes.space";
 
 /** True for the versions whose CTA is the in-place switch in Settings. */
 export function isSwitchVersion(version: BlackFridayVersion): boolean {
@@ -219,7 +219,7 @@ const EN: BlackFridayLocaleCopy = {
   ends: "Offer ends December 4, 2026 at 23:45 UTC.",
   checkoutNote:
     "The discount is applied at checkout. There is no code to enter. Prices are in US dollars; taxes or VAT may be added at checkout.",
-  waitlistNote: "Checkout asks you to create a WorldMonitor account first.",
+  waitlistNote: "Checkout asks you to create a Penoptes account first.",
   switchNote:
     "The discount is applied when you switch. There is no code to enter. Prices are in US dollars; taxes or VAT may be added.",
   switchPath: "The button opens {settings} → {account} in the dashboard. Choose “{switchToYearly}” there.",
@@ -232,7 +232,7 @@ const EN: BlackFridayLocaleCopy = {
   switchSummary:
     "Switching moves your current subscription to Pro Yearly immediately. The charge is prorated: $144 less the unused part of this month. No new subscription is created.",
   greeting:
-    "Hi, it's Elie, founder of WorldMonitor. We shipped a lot this year, and most of it never made it into an email.",
+    "Hi, it's Elie, founder of Penoptes. We shipped a lot this year, and most of it never made it into an email.",
   featuresTitle: "What's new",
   features: [
     {
@@ -253,7 +253,7 @@ const EN: BlackFridayLocaleCopy = {
     },
     {
       title: "Check a claim before you share it.",
-      body: "worldmonitor.app/verify shows who is reporting a story, whether they are independent, and any published fact-check.",
+      body: "penoptes.space/verify shows who is reporting a story, whether they are independent, and any published fact-check.",
     },
     {
       title: "Search that remembers.",
@@ -262,21 +262,21 @@ const EN: BlackFridayLocaleCopy = {
   ],
   replyLetter: "If something is missing for you, reply and tell me. I read every reply.",
   reply: "Questions? Reply to this email.",
-  reasonAccount: "You are receiving this email because you have a WorldMonitor account.",
-  reasonWaitlist: "You are receiving this email because you joined the WorldMonitor waitlist.",
+  reasonAccount: "You are receiving this email because you have a Penoptes account.",
+  reasonWaitlist: "You are receiving this email because you joined the Penoptes waitlist.",
   unsubscribe: "Unsubscribe",
   versions: {
     "new-buyer": {
-      subject: "WorldMonitor has changed since you signed up",
+      subject: "Penoptes has changed since you signed up",
       preheader:
         "What's new, and 70% off Pro until December 4: $144 for the first year, then $359.99/year. Cancel anytime.",
-      headline: "What WorldMonitor does now",
+      headline: "What Penoptes does now",
       intro:
         "Until December 4, the first year of Pro Yearly is $144: $12 a month, against $39.99 paying monthly. That is 70% off.",
       cta: "Get Pro for $144",
     },
     lapsed: {
-      subject: "Come back to WorldMonitor Pro: $144 for the first year",
+      subject: "Come back to Penoptes Pro: $144 for the first year",
       preheader:
         "70% off Pro against paying monthly, until December 4. Renews at $359.99/year. Cancel anytime.",
       headline: "70% off Pro",
@@ -294,7 +294,7 @@ const EN: BlackFridayLocaleCopy = {
       cta: "Switch to yearly",
     },
     "last-day": {
-      subject: "Last day: 70% off WorldMonitor Pro ends today at 23:45 UTC",
+      subject: "Last day: 70% off Penoptes Pro ends today at 23:45 UTC",
       preheader: "$144 for the first year of Pro Yearly. Renews at $359.99/year. Cancel anytime.",
       headline: "Last day: 70% off Pro",
       intro:
@@ -323,7 +323,7 @@ const ZH: BlackFridayLocaleCopy = {
   renews: "之后按 $359.99/年续费。可随时取消。",
   ends: "优惠截至 UTC 时间 2026 年 12 月 4 日 23:45。",
   checkoutNote: "折扣将在结账时自动生效，无需输入优惠码。价格以美元计价；结账时可能另加税费或增值税。",
-  waitlistNote: "结账前需要先创建 WorldMonitor 账户。",
+  waitlistNote: "结账前需要先创建 Penoptes 账户。",
   switchNote: "折扣将在切换时自动生效，无需输入优惠码。价格以美元计价；可能另加税费或增值税。",
   switchPath: "上方按钮会打开仪表板中的“{settings}”→“{account}”页面，请在该页面点击“{switchToYearly}”。",
   stepsTitle: "切换后会发生什么",
@@ -335,7 +335,7 @@ const ZH: BlackFridayLocaleCopy = {
   switchSummary:
     "切换会立即将您现有的订阅变为 Pro 年度版。费用按比例计算：$144 减去本月未使用部分的费用。不会新建订阅。",
   greeting:
-    "您好，我是 WorldMonitor 创始人 Elie。今年我们推出了很多新功能，但大多数从未在邮件里介绍过。",
+    "您好，我是 Penoptes 创始人 Elie。今年我们推出了很多新功能，但大多数从未在邮件里介绍过。",
   featuresTitle: "新功能",
   features: [
     {
@@ -356,7 +356,7 @@ const ZH: BlackFridayLocaleCopy = {
     },
     {
       title: "分享之前先核实。",
-      body: "worldmonitor.app/verify 会显示哪些媒体在报道某条新闻、它们是否相互独立，以及已发布的事实核查结果。",
+      body: "penoptes.space/verify 会显示哪些媒体在报道某条新闻、它们是否相互独立，以及已发布的事实核查结果。",
     },
     {
       title: "会记忆的搜索。",
@@ -365,19 +365,19 @@ const ZH: BlackFridayLocaleCopy = {
   ],
   replyLetter: "如果您觉得还缺少什么，请直接回复告诉我。每封回复我都会看。",
   reply: "有疑问？直接回复此邮件即可。",
-  reasonAccount: "您收到此邮件，是因为您拥有 WorldMonitor 账户。",
-  reasonWaitlist: "您收到此邮件，是因为您加入了 WorldMonitor 候补名单。",
+  reasonAccount: "您收到此邮件，是因为您拥有 Penoptes 账户。",
+  reasonWaitlist: "您收到此邮件，是因为您加入了 Penoptes 候补名单。",
   unsubscribe: "退订",
   versions: {
     "new-buyer": {
       subject: "自您注册以来，WorldMonitor 有了很大变化",
       preheader: "新功能一览，以及 12 月 4 日前 Pro 立省 70%：首年 $144，之后按 $359.99/年续费，可随时取消。",
-      headline: "WorldMonitor 现在能做什么",
+      headline: "Penoptes 现在能做什么",
       intro: "12 月 4 日前，Pro 年度版首年只需 $144，相当于每月 $12；按月支付则是每月 $39.99。立省 70%。",
       cta: "以 $144 订阅 Pro",
     },
     lapsed: {
-      subject: "重新订阅 WorldMonitor Pro：首年 $144",
+      subject: "重新订阅 Penoptes Pro：首年 $144",
       preheader: "与按月支付相比，Pro 立省 70%，优惠截至 12 月 4 日。之后按 $359.99/年续费，可随时取消。",
       headline: "Pro 立省 70%",
       intro:
@@ -420,7 +420,7 @@ const FR: BlackFridayLocaleCopy = {
   ends: "L'offre se termine le 4 décembre 2026 à 23\u00a0h\u00a045 UTC.",
   checkoutNote:
     "La réduction est appliquée automatiquement au moment du paiement. Aucun code à saisir. Prix en dollars américains\u00a0; des taxes ou la TVA peuvent s'y ajouter.",
-  waitlistNote: "Vous devrez d'abord créer un compte WorldMonitor pour payer.",
+  waitlistNote: "Vous devrez d'abord créer un compte Penoptes pour payer.",
   switchNote:
     "La réduction est appliquée automatiquement lors du changement. Aucun code à saisir. Prix en dollars américains\u00a0; des taxes ou la TVA peuvent s'ajouter.",
   switchPath: "Ce bouton ouvre {settings} → {account} dans le tableau de bord. Cliquez ensuite sur «\u00a0{switchToYearly}\u00a0».",
@@ -433,7 +433,7 @@ const FR: BlackFridayLocaleCopy = {
   switchSummary:
     "Le changement fait passer immédiatement votre abonnement actuel à Pro Annuel. Le montant est calculé au prorata\u00a0: $144 moins la part non utilisée du mois en cours. Aucun nouvel abonnement n'est créé.",
   greeting:
-    "Bonjour, c'est Elie, fondateur de WorldMonitor. Nous avons lancé beaucoup de choses cette année, et la plupart n'ont jamais fait l'objet d'un e-mail.",
+    "Bonjour, c'est Elie, fondateur de Penoptes. Nous avons lancé beaucoup de choses cette année, et la plupart n'ont jamais fait l'objet d'un e-mail.",
   featuresTitle: "Nouveautés",
   features: [
     {
@@ -454,7 +454,7 @@ const FR: BlackFridayLocaleCopy = {
     },
     {
       title: "Vérifiez une affirmation avant de la partager.",
-      body: "worldmonitor.app/verify montre qui rapporte une information, si ces sources sont indépendantes, et les vérifications des faits déjà publiées.",
+      body: "penoptes.space/verify montre qui rapporte une information, si ces sources sont indépendantes, et les vérifications des faits déjà publiées.",
     },
     {
       title: "Une recherche qui se souvient.",
@@ -463,21 +463,21 @@ const FR: BlackFridayLocaleCopy = {
   ],
   replyLetter: "S'il vous manque quelque chose, répondez-moi pour me le dire. Je lis chaque réponse.",
   reply: "Une question\u00a0? Répondez à cet e-mail.",
-  reasonAccount: "Vous recevez cet e-mail parce que vous avez un compte WorldMonitor.",
-  reasonWaitlist: "Vous recevez cet e-mail parce que vous vous êtes inscrit sur la liste d'attente de WorldMonitor.",
+  reasonAccount: "Vous recevez cet e-mail parce que vous avez un compte Penoptes.",
+  reasonWaitlist: "Vous recevez cet e-mail parce que vous vous êtes inscrit sur la liste d'attente de Penoptes.",
   unsubscribe: "Se désabonner",
   versions: {
     "new-buyer": {
-      subject: "WorldMonitor a bien changé depuis votre inscription",
+      subject: "Penoptes a bien changé depuis votre inscription",
       preheader:
         "Les nouveautés, et 70\u00a0% de réduction sur Pro jusqu'au 4 décembre\u00a0: $144 la première année, puis $359.99/an. Annulez à tout moment.",
-      headline: "Ce que fait WorldMonitor aujourd'hui",
+      headline: "Ce que fait Penoptes aujourd'hui",
       intro:
         "Jusqu'au 4 décembre, la première année de Pro Annuel est à $144, soit $12 par mois, contre $39.99 par mois en paiement mensuel. C'est 70\u00a0% de réduction.",
       cta: "Passer à Pro pour $144",
     },
     lapsed: {
-      subject: "Revenez à WorldMonitor Pro\u00a0: $144 la première année",
+      subject: "Revenez à Penoptes Pro\u00a0: $144 la première année",
       preheader:
         "70\u00a0% de réduction sur Pro par rapport au paiement mensuel, jusqu'au 4 décembre. Renouvellement à $359.99/an. Annulez à tout moment.",
       headline: "70\u00a0% de réduction sur Pro",
@@ -495,7 +495,7 @@ const FR: BlackFridayLocaleCopy = {
       cta: "Passer à l'abonnement annuel",
     },
     "last-day": {
-      subject: "Dernier jour\u00a0: 70\u00a0% de réduction sur WorldMonitor Pro, jusqu'à 23\u00a0h\u00a045 UTC aujourd'hui",
+      subject: "Dernier jour\u00a0: 70\u00a0% de réduction sur Penoptes Pro, jusqu'à 23\u00a0h\u00a045 UTC aujourd'hui",
       preheader: "$144 pour la première année de Pro Annuel. Renouvellement à $359.99/an. Annulez à tout moment.",
       headline: "Dernier jour\u00a0: 70\u00a0% de réduction sur Pro",
       intro:
@@ -525,7 +525,7 @@ const TR: BlackFridayLocaleCopy = {
   ends: "Teklif 4 Aralık 2026, saat 23:45'te (UTC) sona eriyor.",
   checkoutNote:
     "İndirim ödeme sırasında otomatik olarak uygulanır. Kod girmeniz gerekmez. Fiyatlar ABD doları cinsindendir; ödeme sırasında vergi veya KDV eklenebilir.",
-  waitlistNote: "Ödeme için önce bir WorldMonitor hesabı oluşturmanız gerekir.",
+  waitlistNote: "Ödeme için önce bir Penoptes hesabı oluşturmanız gerekir.",
   switchNote:
     "İndirim geçiş sırasında otomatik olarak uygulanır. Kod girmeniz gerekmez. Fiyatlar ABD doları cinsindendir; vergi veya KDV eklenebilir.",
   switchPath: "Bu düğme, panoda {settings} → {account} bölümünü açar. Ardından “{switchToYearly}” düğmesine tıklayın.",
@@ -559,7 +559,7 @@ const TR: BlackFridayLocaleCopy = {
     },
     {
       title: "Paylaşmadan önce bir iddiayı doğrulayın.",
-      body: "worldmonitor.app/verify, bir haberi kimlerin verdiğini, bu kaynakların bağımsız olup olmadığını ve yayımlanmış doğruluk kontrollerini gösterir.",
+      body: "penoptes.space/verify, bir haberi kimlerin verdiğini, bu kaynakların bağımsız olup olmadığını ve yayımlanmış doğruluk kontrollerini gösterir.",
     },
     {
       title: "Hatırlayan arama.",
@@ -568,21 +568,21 @@ const TR: BlackFridayLocaleCopy = {
   ],
   replyLetter: "Eksik bir şey varsa yanıtlayıp bana yazın. Her yanıtı okuyorum.",
   reply: "Sorunuz mu var? Bu e-postayı yanıtlayın.",
-  reasonAccount: "Bu e-postayı WorldMonitor hesabınız olduğu için alıyorsunuz.",
-  reasonWaitlist: "Bu e-postayı WorldMonitor bekleme listesine katıldığınız için alıyorsunuz.",
+  reasonAccount: "Bu e-postayı Penoptes hesabınız olduğu için alıyorsunuz.",
+  reasonWaitlist: "Bu e-postayı Penoptes bekleme listesine katıldığınız için alıyorsunuz.",
   unsubscribe: "Abonelikten çık",
   versions: {
     "new-buyer": {
-      subject: "Kaydolduğunuzdan beri WorldMonitor çok değişti",
+      subject: "Kaydolduğunuzdan beri Penoptes çok değişti",
       preheader:
         "Yenilikler ve 4 Aralık'a kadar Pro'da %70 indirim: ilk yıl $144, sonrasında yılda $359.99. İstediğiniz zaman iptal edebilirsiniz.",
-      headline: "WorldMonitor artık neler yapıyor",
+      headline: "Penoptes artık neler yapıyor",
       intro:
         "4 Aralık'a kadar Pro Yıllık'ın ilk yılı $144. Bu, ayda $12 eder; aylık ödemede ise ayda $39.99. Yani %70 indirim.",
       cta: "$144 ile Pro'ya geçin",
     },
     lapsed: {
-      subject: "WorldMonitor Pro'ya geri dönün: ilk yıl $144",
+      subject: "Penoptes Pro'ya geri dönün: ilk yıl $144",
       preheader:
         "Aylık ödemeye göre Pro'da %70 indirim, 4 Aralık'a kadar. Yılda $359.99 olarak yenilenir. İstediğiniz zaman iptal edebilirsiniz.",
       headline: "Pro'da %70 indirim",
@@ -600,7 +600,7 @@ const TR: BlackFridayLocaleCopy = {
       cta: "Yıllık plana geçin",
     },
     "last-day": {
-      subject: "Son gün: WorldMonitor Pro'da %70 indirim bugün 23:45'te (UTC) bitiyor",
+      subject: "Son gün: Penoptes Pro'da %70 indirim bugün 23:45'te (UTC) bitiyor",
       preheader:
         "Pro Yıllık'ın ilk yılı $144. Yılda $359.99 olarak yenilenir. İstediğiniz zaman iptal edebilirsiniz.",
       headline: "Son gün: Pro'da %70 indirim",
@@ -631,7 +631,7 @@ const ES: BlackFridayLocaleCopy = {
   ends: "La oferta termina el 4 de diciembre de 2026 a las 23:45 UTC.",
   checkoutNote:
     "El descuento se aplica automáticamente al pagar. No hay que introducir ningún código. Precios en dólares estadounidenses; al pagar pueden añadirse impuestos o IVA.",
-  waitlistNote: "Para pagar, primero tendrás que crear una cuenta de WorldMonitor.",
+  waitlistNote: "Para pagar, primero tendrás que crear una cuenta de Penoptes.",
   switchNote:
     "El descuento se aplica automáticamente al cambiar. No hay que introducir ningún código. Precios en dólares estadounidenses; pueden añadirse impuestos o IVA.",
   switchPath: "Este botón abre {settings} → {account} en el panel. Después, haz clic en «{switchToYearly}».",
@@ -644,7 +644,7 @@ const ES: BlackFridayLocaleCopy = {
   switchSummary:
     "Al cambiar, tu suscripción actual pasa a Pro Anual de inmediato. El cobro se prorratea: $144 menos la parte no utilizada de este mes. No se crea una suscripción nueva.",
   greeting:
-    "Hola, soy Elie, fundador de WorldMonitor. Este año hemos lanzado muchas cosas, y la mayoría nunca llegó a un correo.",
+    "Hola, soy Elie, fundador de Penoptes. Este año hemos lanzado muchas cosas, y la mayoría nunca llegó a un correo.",
   featuresTitle: "Novedades",
   features: [
     {
@@ -665,7 +665,7 @@ const ES: BlackFridayLocaleCopy = {
     },
     {
       title: "Verifica una afirmación antes de compartirla.",
-      body: "worldmonitor.app/verify muestra quién informa de una noticia, si esas fuentes son independientes y cualquier verificación publicada.",
+      body: "penoptes.space/verify muestra quién informa de una noticia, si esas fuentes son independientes y cualquier verificación publicada.",
     },
     {
       title: "Una búsqueda que recuerda.",
@@ -674,21 +674,21 @@ const ES: BlackFridayLocaleCopy = {
   ],
   replyLetter: "Si te falta algo, responde y cuéntamelo. Leo todas las respuestas.",
   reply: "¿Tienes preguntas? Responde a este correo.",
-  reasonAccount: "Recibes este correo porque tienes una cuenta de WorldMonitor.",
-  reasonWaitlist: "Recibes este correo porque te uniste a la lista de espera de WorldMonitor.",
+  reasonAccount: "Recibes este correo porque tienes una cuenta de Penoptes.",
+  reasonWaitlist: "Recibes este correo porque te uniste a la lista de espera de Penoptes.",
   unsubscribe: "Darse de baja",
   versions: {
     "new-buyer": {
-      subject: "WorldMonitor ha cambiado mucho desde que te registraste",
+      subject: "Penoptes ha cambiado mucho desde que te registraste",
       preheader:
         "Las novedades, y 70\u00a0% de descuento en Pro hasta el 4 de diciembre: $144 el primer año, después $359.99 al año. Cancela en cualquier momento.",
-      headline: "Lo que hace WorldMonitor ahora",
+      headline: "Lo que hace Penoptes ahora",
       intro:
         "Hasta el 4 de diciembre, el primer año de Pro Anual cuesta $144: $12 al mes, frente a $39.99 al mes pagando mensualmente. Es un 70\u00a0% de descuento.",
       cta: "Obtener Pro por $144",
     },
     lapsed: {
-      subject: "Vuelve a WorldMonitor Pro: $144 el primer año",
+      subject: "Vuelve a Penoptes Pro: $144 el primer año",
       preheader:
         "70\u00a0% de descuento en Pro frente al pago mensual, hasta el 4 de diciembre. Se renueva a $359.99 al año. Cancela en cualquier momento.",
       headline: "70\u00a0% de descuento en Pro",
@@ -706,7 +706,7 @@ const ES: BlackFridayLocaleCopy = {
       cta: "Cambiar a facturación anual",
     },
     "last-day": {
-      subject: "Último día: 70\u00a0% de descuento en WorldMonitor Pro, hasta hoy a las 23:45 UTC",
+      subject: "Último día: 70\u00a0% de descuento en Penoptes Pro, hasta hoy a las 23:45 UTC",
       preheader: "$144 por el primer año de Pro Anual. Se renueva a $359.99 al año. Cancela en cualquier momento.",
       headline: "Último día: 70\u00a0% de descuento en Pro",
       intro:
@@ -749,7 +749,7 @@ const DE: BlackFridayLocaleCopy = {
   switchSummary:
     "Der Wechsel stellt Ihr bestehendes Abo sofort auf Pro Yearly um. Der Betrag wird anteilig berechnet: $144 abzüglich des ungenutzten Teils des laufenden Monats. Es wird kein neues Abo angelegt.",
   greeting:
-    "Hallo, hier ist Elie, Gründer von WorldMonitor. Wir haben dieses Jahr viel veröffentlicht, und das meiste davon stand nie in einer E-Mail.",
+    "Hallo, hier ist Elie, Gründer von Penoptes. Wir haben dieses Jahr viel veröffentlicht, und das meiste davon stand nie in einer E-Mail.",
   featuresTitle: "Neu",
   features: [
     {
@@ -770,7 +770,7 @@ const DE: BlackFridayLocaleCopy = {
     },
     {
       title: "Prüfen Sie eine Behauptung, bevor Sie sie teilen.",
-      body: "worldmonitor.app/verify zeigt, wer über eine Meldung berichtet, ob diese Quellen unabhängig sind, und veröffentlichte Faktenchecks.",
+      body: "penoptes.space/verify zeigt, wer über eine Meldung berichtet, ob diese Quellen unabhängig sind, und veröffentlichte Faktenchecks.",
     },
     {
       title: "Eine Suche mit Gedächtnis.",
@@ -784,16 +784,16 @@ const DE: BlackFridayLocaleCopy = {
   unsubscribe: "Abmelden",
   versions: {
     "new-buyer": {
-      subject: "WorldMonitor hat sich seit Ihrer Anmeldung stark verändert",
+      subject: "Penoptes hat sich seit Ihrer Anmeldung stark verändert",
       preheader:
         "Was neu ist, und 70\u00a0% Rabatt auf Pro bis zum 4. Dezember: $144 im ersten Jahr, danach $359.99/Jahr. Jederzeit kündbar.",
-      headline: "Was WorldMonitor jetzt kann",
+      headline: "Was Penoptes jetzt kann",
       intro:
         "Bis zum 4. Dezember kostet das erste Jahr Pro Yearly $144: $12 pro Monat statt $39.99 pro Monat bei monatlicher Zahlung. Das sind 70\u00a0% Rabatt.",
       cta: "Pro für $144 abonnieren",
     },
     lapsed: {
-      subject: "Zurück zu WorldMonitor Pro: $144 im ersten Jahr",
+      subject: "Zurück zu Penoptes Pro: $144 im ersten Jahr",
       preheader:
         "70\u00a0% Rabatt auf Pro gegenüber monatlicher Zahlung, bis zum 4. Dezember. Verlängert sich für $359.99/Jahr. Jederzeit kündbar.",
       headline: "70\u00a0% Rabatt auf Pro",
@@ -811,7 +811,7 @@ const DE: BlackFridayLocaleCopy = {
       cta: "Auf jährlich umstellen",
     },
     "last-day": {
-      subject: "Letzter Tag: 70\u00a0% Rabatt auf WorldMonitor Pro endet heute um 23:45 Uhr UTC",
+      subject: "Letzter Tag: 70\u00a0% Rabatt auf Penoptes Pro endet heute um 23:45 Uhr UTC",
       preheader: "$144 für das erste Jahr Pro Yearly. Verlängert sich für $359.99/Jahr. Jederzeit kündbar.",
       headline: "Letzter Tag: 70\u00a0% Rabatt auf Pro",
       intro:
@@ -850,7 +850,7 @@ const RULE = "#1f1f1f";
 const TEXT = "#e5e5e5";
 const MUTED = "#a3a3a3";
 const FAINT = "#8a8a8a";
-const LOGO_URL = "https://www.worldmonitor.app/favico/android-chrome-192x192.png";
+const LOGO_URL = "https://app.penoptes.space/favico/android-chrome-192x192.png";
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const MONO = "'SF Mono', Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace";
 
@@ -1047,13 +1047,13 @@ function renderHtml(args: {
   const header = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
 <td valign="middle" style="vertical-align: middle;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td width="32" valign="middle" style="width: 32px; vertical-align: middle;"><img src="${LOGO_URL}" width="32" height="32" alt="" style="display: block; width: 32px; height: 32px; border: 0; border-radius: 16px;" /></td>
-<td valign="middle" style="padding-left: 10px; vertical-align: middle; font-family: ${FONT}; font-size: 14px; line-height: 1.2; font-weight: 800; letter-spacing: 0.2px; color: #ffffff; white-space: nowrap;">WORLD MONITOR</td>
+<td valign="middle" style="padding-left: 10px; vertical-align: middle; font-family: ${FONT}; font-size: 14px; line-height: 1.2; font-weight: 800; letter-spacing: 0.2px; color: #ffffff; white-space: nowrap;">PENOPTES</td>
 </tr></table></td>
 <td align="right" valign="middle" style="vertical-align: middle; text-align: right; font-family: ${MONO}; font-size: 11px; line-height: 1.2; letter-spacing: 1.5px; color: ${EMAIL_ACCENT};">${escapeEmailHtml(upper(copy.kicker, locale))}</td>
 </tr></table>`;
 
   const footer = `<p style="margin: 0 0 8px; font-size: 12px; line-height: 1.6; color: ${FAINT};">${escapeEmailHtml(recipient === "waitlist" ? copy.reasonWaitlist : copy.reasonAccount)} <a href="${unsubscribeHref}" style="color: ${MUTED}; text-decoration: underline;">${escapeEmailHtml(copy.unsubscribe)}</a></p>
-<p style="margin: 0; font-size: 12px; line-height: 1.6; color: ${FAINT};">${escapeEmailHtml(BLACK_FRIDAY_PHYSICAL_ADDRESS)} &middot; <a href="${SITE}" style="color: ${MUTED}; text-decoration: underline;">worldmonitor.app</a></p>`;
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: ${FAINT};">${escapeEmailHtml(BLACK_FRIDAY_PHYSICAL_ADDRESS)} &middot; <a href="${SITE}" style="color: ${MUTED}; text-decoration: underline;">penoptes.space</a></p>`;
 
   return `<!DOCTYPE html>
 <html lang="${locale === "zh" ? "zh-Hans" : locale}">

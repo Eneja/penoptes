@@ -1124,7 +1124,7 @@ function showCheckoutLoadingToast(): void {
   setTimeout(() => toast.remove(), 5_000);
 }
 
-export function showCheckoutErrorToast(message = 'Checkout is unavailable right now. Please try again. If this continues, contact support@worldmonitor.app.'): void {
+export function showCheckoutErrorToast(message = 'Checkout is unavailable right now. Please try again. If this continues, contact support@penoptes.space.'): void {
   const id = 'wm-checkout-error-toast';
   document.getElementById(id)?.remove();
   const toast = document.createElement('div');
@@ -1376,7 +1376,7 @@ function proDuplicateBodyHtml(options: ProDuplicateDialogOptions): string {
     return `Your ${plan} subscription is paused because its last payment failed, so a new checkout would bill you twice. Update your payment method in the billing portal and your access comes back right away.`;
   }
   if (options.targetProductId !== undefined && PRO_BUSINESS_PRODUCT_IDS.has(options.targetProductId)) {
-    return `Your account already has an active ${plan} subscription. Pro Business is a separate plan, so the upgrade takes two steps: cancel ${plan} in the billing portal, then start the Pro Business checkout again — you don't have to wait for your current term to end. Your ${plan} access continues until the term you've already paid for runs out, and Pro Business starts a new billing cycle as soon as you buy it. Need a hand? Email <a href="mailto:support@worldmonitor.app" style="color:#44ff88;">support@worldmonitor.app</a>.`;
+    return `Your account already has an active ${plan} subscription. Pro Business is a separate plan, so the upgrade takes two steps: cancel ${plan} in the billing portal, then start the Pro Business checkout again — you don't have to wait for your current term to end. Your ${plan} access continues until the term you've already paid for runs out, and Pro Business starts a new billing cycle as soon as you buy it. Need a hand? Email <a href="mailto:support@penoptes.space" style="color:#44ff88;">support@penoptes.space</a>.`;
   }
   return `Your account already has an active ${plan} subscription. Open the billing portal to manage it — you won't be charged twice.`;
 }
@@ -1654,7 +1654,7 @@ function askCheckoutAuthForm(returnFocusTo: HTMLElement | null): Promise<Checkou
   return askChoice<CheckoutAuthForm | 'cancel' | 'dismiss'>(
     PRO_AUTH_FORM_DIALOG_ID,
     'Continue to checkout',
-    'Checkout needs a World Monitor account. Secure checkout opens right after.',
+    'Checkout needs a Penoptes account. Secure checkout opens right after.',
     [
       { choice: 'sign-up', label: 'New here? Create account', style: PRIMARY_CHOICE_STYLE },
       { choice: 'sign-in', label: 'Have an account? Sign in', style: SECONDARY_CHOICE_STYLE },

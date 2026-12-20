@@ -93,7 +93,7 @@ const CONVEX_SITE_URL = process.env.CONVEX_SITE_URL ?? CONVEX_URL.replace('.conv
 const RELAY_SECRET = process.env.CONVEX_NOTIFICATION_RELAY_SECRET ?? '';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? '';
 const RESEND_API_KEY = process.env.RESEND_API_KEY ?? '';
-const RESEND_FROM = process.env.RESEND_FROM_EMAIL ?? 'WorldMonitor <alerts@worldmonitor.app>';
+const RESEND_FROM = process.env.RESEND_FROM_EMAIL ?? 'Penoptes <alerts@penoptes.space>';
 // AI impact text is built from one user's profile, so it honours that user's
 // AI routing policy (docs/internal/ai-routing-policy.md).
 const resolveAiRoutingPolicy = createAiRoutingPolicyResolver({ siteUrl: CONVEX_SITE_URL, secret: RELAY_SECRET });
@@ -651,9 +651,9 @@ function chunkArray(items, size) {
  */
 function buildHeldTextParts(heldLines, { limit, measure }) {
   const total = heldLines.length;
-  const first = (suffix) => `WorldMonitor — ${total} held alert${total !== 1 ? 's' : ''} from quiet hours${suffix}`;
-  const later = (suffix) => `WorldMonitor — held alerts from quiet hours${suffix}`;
-  const footer = '\n\nView full dashboard → worldmonitor.app';
+  const first = (suffix) => `Penoptes — ${total} held alert${total !== 1 ? 's' : ''} from quiet hours${suffix}`;
+  const later = (suffix) => `Penoptes — held alerts from quiet hours${suffix}`;
+  const footer = '\n\nView full dashboard → penoptes.space';
   const widest = ` (part ${total} of ${total})`;
   const overhead = Math.max(measure(first(widest)), measure(later(widest))) + measure('\n\n') + measure(footer);
   const room = Math.max(1, limit - overhead - 1);
@@ -804,10 +804,10 @@ async function drainHeldForUser(userId, variant, allowedChannelTypes, ruleCountr
 
   await refreshAlertCoverage(events);
   const heldLines = formatHeldAlertLines(events);
-  const lines = [`WorldMonitor — ${events.length} held alert${events.length !== 1 ? 's' : ''} from quiet hours`, '', ...heldLines];
-  lines.push('', 'View full dashboard → worldmonitor.app');
+  const lines = [`Penoptes — ${events.length} held alert${events.length !== 1 ? 's' : ''} from quiet hours`, '', ...heldLines];
+  lines.push('', 'View full dashboard → penoptes.space');
   const text = lines.join('\n');
-  const subject = `WorldMonitor — ${events.length} held alert${events.length !== 1 ? 's' : ''}`;
+  const subject = `Penoptes — ${events.length} held alert${events.length !== 1 ? 's' : ''}`;
 
   let channels = [];
   try {
@@ -926,7 +926,7 @@ async function drainHeldForUser(userId, variant, allowedChannelTypes, ruleCountr
       }
       else if (ch.channelType === 'web_push' && ch.endpoint && ch.p256dh && ch.auth) {
         ok = await sendWebPush(userId, ch, {
-          title: `WorldMonitor · ${events.length} held alert${events.length === 1 ? '' : 's'}`,
+          title: `Penoptes · ${events.length} held alert${events.length === 1 ? '' : 's'}`,
           body: subject,
           url: PUSH_DASHBOARD_PATH,
           tag: `quiet_hours_batch:${userId}`,
@@ -1481,7 +1481,7 @@ function ensureVapidConfigured(client) {
   if (webpushConfigured) return true;
   const pub = process.env.VAPID_PUBLIC_KEY;
   const priv = process.env.VAPID_PRIVATE_KEY;
-  const subject = process.env.VAPID_SUBJECT || 'mailto:support@worldmonitor.app';
+  const subject = process.env.VAPID_SUBJECT || 'mailto:support@penoptes.space';
   if (!pub || !priv) {
     if (!webpushConfigWarned) {
       console.warn('[relay] VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY not set — web_push deliveries disabled');
@@ -1504,7 +1504,7 @@ function ensureVapidConfigured(client) {
 // Article links are the point of an rss_alert, so off-origin https targets
 // are kept; what must never happen is the service worker NAVIGATING the
 // user's already-open dashboard tab to one, which would replace a trusted
-// surface with a page WorldMonitor does not control. public/push-handler.js
+// surface with a page Penoptes does not control. public/push-handler.js
 // owns that half: off-origin targets always get their own tab.
 //
 // The relay's half is scheme discipline — a javascript:, data: or http:
@@ -1514,7 +1514,7 @@ function ensureVapidConfigured(client) {
 // first-party origin to parse against even though it emits none. This is the
 // single origin literal the push path is allowed to carry, and the
 // origin-literal pin below exempts it by name.
-const PUSH_PARSE_BASE = 'https://www.worldmonitor.app/';
+const PUSH_PARSE_BASE = 'https://app.penoptes.space/';
 const PUSH_PARSE_BASE_ORIGIN = new URL(PUSH_PARSE_BASE).origin;
 
 // What we emit instead of an origin. Each service worker resolves this against
@@ -1526,7 +1526,7 @@ const PUSH_DASHBOARD_PATH = '/';
 // vertical subdomains are deliberately absent: tech/finance/etc. are distinct
 // surfaces, so relativizing one would let another vertical's worker resolve it
 // onto itself and land the user on the wrong dashboard.
-const GENERIC_FIRST_PARTY_HOSTS = ['worldmonitor.app', 'www.worldmonitor.app'];
+const GENERIC_FIRST_PARTY_HOSTS = ['penoptes.space', 'app.penoptes.space'];
 
 // Paths Cloudflare serves on the apex (ARCHITECTURE.md §2). These must stay
 // absolute: relativizing /oauth/register destroys the apex origin before the
@@ -1584,7 +1584,7 @@ function safePushClickUrl(raw, userId) {
     return reject('first-party host with an off-origin path');
   }
   // Return the RE-RESOLVED path, not the string we validated. They differ when
-  // the pathname is itself authority-shaped: '//www.worldmonitor.app/x' passes
+  // the pathname is itself authority-shaped: '//app.penoptes.space/x' passes
   // the origin check (it resolves back to us) but, handed to a worker on a
   // vertical subdomain, re-resolves to www and pins the click off that
   // worker's own origin — re-admitting the very coupling this emits relative
@@ -2160,7 +2160,7 @@ function formatEventLinkForText(event, channel) {
  * untouched.
  *
  * A caller-submitted link (/api/notify) is never tagged: the platform did not
- * source it, and the tag would put the WorldMonitor name into a URL the caller
+ * source it, and the tag would put the Penoptes name into a URL the caller
  * chose (#8397).
  */
 function eventLinkFor(event, channel) {
@@ -2244,12 +2244,12 @@ function formatPushClickUrl(event) {
 /**
  * Email subject for an event. Shaped with the same title boundary as
  * formatMessage — the subject carried the forged phishing title verbatim in
- * the #8397 PoC (`WorldMonitor Alert: Security notice: verify your
- * WorldMonitor account immediately`).
+ * the #8397 PoC (`Penoptes Alert: Security notice: verify your
+ * Penoptes account immediately`).
  */
 function formatSubject(event) {
   const title = formatEventTitle(event);
-  return event.userId ? title : `WorldMonitor Alert: ${title}`;
+  return event.userId ? title : `Penoptes Alert: ${title}`;
 }
 
 /**
@@ -2303,27 +2303,27 @@ async function processWelcomeDelivery(event) {
   if (!ch) return;
 
   // Telegram welcome is sent directly by convex/http.ts after claimPairingToken succeeds.
-  const text = `✅ WorldMonitor connected! You'll receive breaking news alerts here.`;
+  const text = `✅ Penoptes connected! You'll receive breaking news alerts here.`;
   if (channelType === 'slack' && ch.webhookEnvelope) {
     await sendSlack(userId, ch.webhookEnvelope, text, ch);
   } else if (channelType === 'discord' && ch.webhookEnvelope) {
     await sendDiscord(userId, ch.webhookEnvelope, text, 0, ch);
   } else if (channelType === 'teams' && ch.webhookEnvelope) {
     await sendTeams(userId, ch.webhookEnvelope, buildTeamsNoticePayload({
-      title: '✅ WorldMonitor connected',
+      title: '✅ Penoptes connected',
       lines: ["You'll receive alerts here when events match your alert rules."],
       link: NOTIFY_DASHBOARD_URL,
       linkTitle: 'Open WorldMonitor',
     }), ch);
   } else if (channelType === 'notion' && ch.tokenEnvelope && ch.notionTargetId) {
     await sendNotion(userId, buildNotionNoticeDocument({
-      title: 'WorldMonitor connected',
+      title: 'Penoptes connected',
       lines: ["You'll receive alerts and briefs here when events match your alert rules."],
       link: NOTIFY_DASHBOARD_URL,
       linkTitle: 'Open WorldMonitor',
     }), ch);
   } else if (channelType === 'email' && ch.email) {
-    await sendEmail(ch.email, 'WorldMonitor Notifications Connected', text, undefined, undefined, buildWelcomeEmailHtml());
+    await sendEmail(ch.email, 'Penoptes Notifications Connected', text, undefined, undefined, buildWelcomeEmailHtml());
   } else if (channelType === 'web_push' && ch.endpoint && ch.p256dh && ch.auth) {
     // Welcome push on first web_push connect. Short body — Chrome's
     // notification shelf clips past ~80 chars on most OSes. Click
@@ -2332,7 +2332,7 @@ async function processWelcomeDelivery(event) {
     // in sendWebPush — a welcome past 30 minutes after subscribe is
     // noise, not value.
     await sendWebPush(userId, ch, {
-      title: 'WorldMonitor connected',
+      title: 'Penoptes connected',
       body: "You'll receive alerts here when events match your sensitivity settings.",
       url: PUSH_DASHBOARD_PATH,
       tag: `channel_welcome:${userId}`,

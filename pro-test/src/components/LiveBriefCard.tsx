@@ -81,7 +81,7 @@ export const LiveBriefCard = () => {
             <Globe className="w-4 h-4 text-wm-green" strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex items-baseline gap-2 flex-wrap">
-            <span className="font-medium text-wm-text">World Monitor</span>
+            <span className="font-medium text-wm-text">Penoptes</span>
             <span className="font-mono text-xs text-wm-muted">App</span>
             {stamp && <span className="font-mono text-xs text-wm-muted tabular-nums">{stamp}</span>}
           </div>

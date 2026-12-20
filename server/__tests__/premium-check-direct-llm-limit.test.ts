@@ -77,7 +77,7 @@ function entitlement(
 }
 
 function bearerRequest() {
-  return new Request("https://www.worldmonitor.app/api/chat-analyst", {
+  return new Request("https://app.penoptes.space/api/chat-analyst", {
     method: "POST",
     headers: { Authorization: "Bearer token" },
   });
@@ -102,7 +102,7 @@ function principal(keyKind: "api" | "desktop", activeKeyRank?: number) {
 }
 
 function keyRequest(path = "/api/chat-analyst") {
-  return new Request(`https://www.worldmonitor.app${path}`, {
+  return new Request(`https://app.penoptes.space${path}`, {
     method: "POST",
     headers: { "X-WorldMonitor-Key": "wm_key" },
   });
@@ -192,7 +192,7 @@ describe("premium identity carries a direct-LLM limit for every arm", () => {
     getEntitlements.mockResolvedValue(entitlement(2, 10_000, LAPSED()));
 
     const identity = await resolvePremiumCallerIdentity(
-      new Request("https://www.worldmonitor.app/api/chat-analyst", {
+      new Request("https://app.penoptes.space/api/chat-analyst", {
         method: "POST",
         headers: { "X-WorldMonitor-Key": "wm_key" },
       }),
@@ -208,7 +208,7 @@ describe("premium identity carries a direct-LLM limit for every arm", () => {
     getEntitlements.mockResolvedValue(entitlement(2, 10_000, ACTIVE()));
 
     const identity = await resolvePremiumCallerIdentity(
-      new Request("https://www.worldmonitor.app/api/chat-analyst", {
+      new Request("https://app.penoptes.space/api/chat-analyst", {
         method: "POST",
         headers: { "X-WorldMonitor-Key": "wm_key" },
       }),

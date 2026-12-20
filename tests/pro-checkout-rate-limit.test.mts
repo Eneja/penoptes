@@ -46,7 +46,7 @@ function installBrowserHarness(): void {
       removeItem: (key: string) => storage.delete(key),
     },
     location: {
-      href: 'https://www.worldmonitor.app/pro',
+      href: 'https://app.penoptes.space/pro',
       pathname: '/pro',
       search: '',
       hash: '',

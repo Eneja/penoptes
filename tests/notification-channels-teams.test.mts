@@ -43,10 +43,10 @@ function proShapedEntitlements() {
 }
 
 function makeRequest(body: Record<string, unknown>): Request {
-  return new Request('https://worldmonitor.app/api/notification-channels', {
+  return new Request('https://penoptes.space/api/notification-channels', {
     method: 'POST',
     headers: {
-      Origin: 'https://worldmonitor.app',
+      Origin: 'https://penoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },

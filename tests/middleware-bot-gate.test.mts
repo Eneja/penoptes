@@ -50,7 +50,7 @@ const MALFORMED_CAROUSEL_PATH = '/api/brief/carousel/admin/dashboard';
 function call(pathOrUrl: string, ua: string, headers: Record<string, string> = {}): Response | void {
   const url = pathOrUrl.startsWith('http')
     ? pathOrUrl
-    : `https://www.worldmonitor.app${pathOrUrl}`;
+    : `https://app.penoptes.space${pathOrUrl}`;
   const req = new Request(url, {
     headers: {
       ...(ua ? { 'user-agent': ua } : {}),
@@ -82,13 +82,13 @@ describe('middleware variant root user agents', () => {
 describe('middleware MCP host policy', () => {
   it('passes all alias MCP methods to the handler before generic routing', () => {
     for (const host of [
-      'www.worldmonitor.app',
-      'api.worldmonitor.app',
-      'tech.worldmonitor.app',
-      'finance.worldmonitor.app',
-      'commodity.worldmonitor.app',
-      'happy.worldmonitor.app',
-      'energy.worldmonitor.app',
+      'app.penoptes.space',
+      'api.penoptes.space',
+      'tech.penoptes.space',
+      'finance.penoptes.space',
+      'commodity.penoptes.space',
+      'happy.penoptes.space',
+      'energy.penoptes.space',
     ]) {
       for (const [method, headers] of [
         ['GET', { Accept: 'text/html' }],
@@ -106,7 +106,7 @@ describe('middleware MCP host policy', () => {
   });
 
   it('does not apply the alias bypass to the canonical endpoint', () => {
-    assert.equal(call('https://worldmonitor.app/mcp', CHROME_UA), undefined);
+    assert.equal(call('https://penoptes.space/mcp', CHROME_UA), undefined);
   });
 });
 
@@ -380,7 +380,7 @@ describe('middleware /api/*.md — site-wide markdown URL-fallback twins', () =>
   }
 
   it('still 403s a crawler on POST /api/health.md (bypass is GET/HEAD only)', () => {
-    const url = 'https://www.worldmonitor.app/api/health.md';
+    const url = 'https://app.penoptes.space/api/health.md';
     const req = new Request(url, {
       method: 'POST',
       headers: { 'user-agent': 'CCBot/2.0 (https://commoncrawl.org/faq/)' },
@@ -421,36 +421,36 @@ describe('middleware /api/product-catalog — agents reach the public pricing ca
 });
 
 // ── /mcp product-host canonicalization ───────────────────────────────────────
-// The MCP endpoint's canonical URL is apex (`https://worldmonitor.app/mcp`).
+// The MCP endpoint's canonical URL is apex (`https://penoptes.space/mcp`).
 // Middleware sends every product-alias MCP request to the handler. It owns the
 // protocol-shaped 308/410 response and emits one migration telemetry event.
 
 describe('middleware /mcp — product aliases reach the host-policy handler', () => {
-  it('passes GET /mcp from tech.worldmonitor.app to the handler', () => {
-    const res = call('https://tech.worldmonitor.app/mcp', CHROME_UA);
+  it('passes GET /mcp from tech.penoptes.space to the handler', () => {
+    const res = call('https://tech.penoptes.space/mcp', CHROME_UA);
     assert.equal(res, undefined);
   });
 
-  it('passes HEAD /mcp from finance.worldmonitor.app to the handler', () => {
-    const req = new Request('https://finance.worldmonitor.app/mcp', { method: 'HEAD' });
+  it('passes HEAD /mcp from finance.penoptes.space to the handler', () => {
+    const req = new Request('https://finance.penoptes.space/mcp', { method: 'HEAD' });
     const res = middleware(req) as Response | void;
     assert.equal(res, undefined);
   });
 
   it('passes /mcp from every listed production alias', () => {
     for (const host of ['www', 'api', 'tech', 'finance', 'commodity', 'happy', 'energy']) {
-      const res = call(`https://${host}.worldmonitor.app/mcp`, CHROME_UA);
+      const res = call(`https://${host}.penoptes.space/mcp`, CHROME_UA);
       assert.equal(res, undefined, `${host} must reach the handler`);
     }
   });
 
   it('passes GET /mcp from apex and www', () => {
-    assert.equal(call('https://worldmonitor.app/mcp', CHROME_UA), undefined);
-    assert.equal(call('https://www.worldmonitor.app/mcp', CHROME_UA), undefined);
+    assert.equal(call('https://penoptes.space/mcp', CHROME_UA), undefined);
+    assert.equal(call('https://app.penoptes.space/mcp', CHROME_UA), undefined);
   });
 
   it('lets POST /api/mcp on www fall through the bot gate (curl UA)', () => {
-    const req = new Request('https://www.worldmonitor.app/api/mcp', {
+    const req = new Request('https://app.penoptes.space/api/mcp', {
       method: 'POST',
       headers: { 'user-agent': GENERIC_CURL_UA, 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }),
@@ -460,7 +460,7 @@ describe('middleware /mcp — product aliases reach the host-policy handler', ()
   });
 
   it('lets SSE GET /api/mcp on www fall through the bot gate (curl UA)', () => {
-    const req = new Request('https://www.worldmonitor.app/api/mcp', {
+    const req = new Request('https://app.penoptes.space/api/mcp', {
       headers: { 'user-agent': GENERIC_CURL_UA, Accept: 'text/event-stream' },
     });
     const res = middleware(req) as Response | void;
@@ -468,7 +468,7 @@ describe('middleware /mcp — product aliases reach the host-policy handler', ()
   });
 
   it('still 403s curl on canonical apex /api/mcp (not PUBLIC_API_PATHS)', () => {
-    const res = middleware(new Request('https://worldmonitor.app/api/mcp', {
+    const res = middleware(new Request('https://penoptes.space/api/mcp', {
       method: 'POST',
       headers: { 'user-agent': GENERIC_CURL_UA, 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }),
@@ -478,13 +478,13 @@ describe('middleware /mcp — product aliases reach the host-policy handler', ()
   });
 
   it('does NOT redirect GET /mcp from apex, localhost, or preview hosts', () => {
-    assert.equal(call('https://worldmonitor.app/mcp', CHROME_UA), undefined);
+    assert.equal(call('https://penoptes.space/mcp', CHROME_UA), undefined);
     assert.equal(call('http://localhost:4173/mcp', CHROME_UA), undefined);
     assert.equal(call('https://worldmonitor-feature.vercel.app/mcp', CHROME_UA), undefined);
   });
 
   it('does NOT redirect POST /mcp from a variant subdomain (handler retires it)', () => {
-    const req = new Request('https://tech.worldmonitor.app/mcp', {
+    const req = new Request('https://tech.penoptes.space/mcp', {
       method: 'POST',
       headers: { 'user-agent': CHROME_UA, 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }),
@@ -494,7 +494,7 @@ describe('middleware /mcp — product aliases reach the host-policy handler', ()
   });
 
   it('does NOT redirect OPTIONS /mcp from a variant subdomain', () => {
-    const req = new Request('https://tech.worldmonitor.app/mcp', {
+    const req = new Request('https://tech.penoptes.space/mcp', {
       method: 'OPTIONS',
       headers: { 'user-agent': CHROME_UA },
     });
@@ -503,19 +503,19 @@ describe('middleware /mcp — product aliases reach the host-policy handler', ()
   });
 
   it('does NOT redirect variant transport GETs with SSE or replay headers', () => {
-    const mixedCaseSse = new Request('https://tech.worldmonitor.app/mcp', {
+    const mixedCaseSse = new Request('https://tech.penoptes.space/mcp', {
       headers: { Accept: 'Text/Event-Stream' },
     });
     assert.equal(middleware(mixedCaseSse), undefined, 'mixed-case SSE Accept must fall through to the transport');
 
-    const replay = new Request('https://tech.worldmonitor.app/mcp', {
+    const replay = new Request('https://tech.penoptes.space/mcp', {
       headers: { Accept: 'application/json', 'Last-Event-ID': 'stream:0' },
     });
     assert.equal(middleware(replay), undefined, 'Last-Event-ID replay must stay on the session host');
   });
 
   it('passes when SSE is explicitly unacceptable', () => {
-    const req = new Request('https://tech.worldmonitor.app/mcp', {
+    const req = new Request('https://tech.penoptes.space/mcp', {
       headers: { Accept: 'text/event-stream;q=0, text/html' },
     });
     const res = middleware(req) as Response | void;
@@ -540,7 +540,7 @@ describe('middleware /mcp — product aliases reach the host-policy handler', ()
 function assertDashboardServedInPlace(res: Response | undefined): void {
   assert.ok(res instanceof Response);
   assert.equal(res.headers.get('location'), null);
-  assert.equal(res.headers.get('x-middleware-rewrite'), 'https://www.worldmonitor.app/api/dashboard-shell');
+  assert.equal(res.headers.get('x-middleware-rewrite'), 'https://app.penoptes.space/api/dashboard-shell');
 }
 
 describe('legacy root map-state links (#7660)', () => {
@@ -555,7 +555,7 @@ describe('legacy root map-state links (#7660)', () => {
         assert.ok(res instanceof Response);
         assert.equal(res.status, 308);
         const expectedQuery = ua === GOOGLEBOT_UA ? state : `${state}&utm_source=shared`;
-        assert.equal(res.headers.get('location'), `https://www.worldmonitor.app/dashboard?${expectedQuery}#map`);
+        assert.equal(res.headers.get('location'), `https://app.penoptes.space/dashboard?${expectedQuery}#map`);
         assert.match(res.headers.get('vary') ?? '', /User-Agent/i);
         for (const header of ['cache-control', 'cdn-cache-control', 'vercel-cdn-cache-control']) {
           assert.match(res.headers.get(header) ?? '', /no-store/);
@@ -567,8 +567,8 @@ describe('legacy root map-state links (#7660)', () => {
 
   it('collapses coordinate links including entity modifiers for crawlers only', () => {
     const state = 'country=IR&expanded=1&c=IR&t=brief&ts=123&chokepoint=suez&zoom=4';
-    assert.equal(call(`/?${state}`, GOOGLEBOT_UA)?.headers.get('location'), 'https://www.worldmonitor.app/dashboard');
-    assert.equal(call(`/?${state}`, CHROME_UA)?.headers.get('location'), `https://www.worldmonitor.app/dashboard?${state}`);
+    assert.equal(call(`/?${state}`, GOOGLEBOT_UA)?.headers.get('location'), 'https://app.penoptes.space/dashboard');
+    assert.equal(call(`/?${state}`, CHROME_UA)?.headers.get('location'), `https://app.penoptes.space/dashboard?${state}`);
   });
 
   it('does not reinterpret homepage preferences or standalone modifiers as dashboard state', () => {
@@ -583,7 +583,7 @@ describe('legacy root map-state links (#7660)', () => {
     assert.equal(res.status, 308);
     assert.equal(
       res.headers.get('location'),
-      'https://www.worldmonitor.app/dashboard',
+      'https://app.penoptes.space/dashboard',
       'the map state must not be forwarded into the redirect'
     );
     assert.match(res.headers.get('vary') ?? '', /User-Agent/i);
@@ -596,7 +596,7 @@ describe('legacy root map-state links (#7660)', () => {
     assert.ok(res instanceof Response, 'legacy root state must still reach the dashboard');
     assert.equal(
       res.headers.get('location'),
-      `https://www.worldmonitor.app/dashboard?${boundedState}`,
+      `https://app.penoptes.space/dashboard?${boundedState}`,
       'only unbounded coordinate state should be collapsed'
     );
   });
@@ -604,7 +604,7 @@ describe('legacy root map-state links (#7660)', () => {
   it('collapses attribution params and map state in a single hop', () => {
     const res = call(`/?ref=affiliate&${MAP_STATE}&utm_source=newsletter`, GOOGLEBOT_UA);
     assert.ok(res instanceof Response);
-    assert.equal(res.headers.get('location'), 'https://www.worldmonitor.app/dashboard');
+    assert.equal(res.headers.get('location'), 'https://app.penoptes.space/dashboard');
   });
 
   it('keeps the map state for humans', () => {
@@ -613,7 +613,7 @@ describe('legacy root map-state links (#7660)', () => {
     assert.equal(res.status, 308);
     assert.equal(
       res.headers.get('location'),
-      `https://www.worldmonitor.app/dashboard?${MAP_STATE}`,
+      `https://app.penoptes.space/dashboard?${MAP_STATE}`,
       'a shared legacy link must still open the view it encodes'
     );
   });
@@ -687,7 +687,7 @@ describe('legacy root map-state links (#7660)', () => {
       assert.ok(res instanceof Response, `${ua} must still reach the dashboard`);
       assert.equal(
         res.headers.get('location'),
-        `https://www.worldmonitor.app/dashboard?${MAP_STATE}`,
+        `https://app.penoptes.space/dashboard?${MAP_STATE}`,
         `${ua} follows a human's link and must keep the view it encodes`
       );
     }
@@ -696,7 +696,7 @@ describe('legacy root map-state links (#7660)', () => {
       assert.ok(res instanceof Response);
       assert.equal(
         res.headers.get('location'),
-        'https://www.worldmonitor.app/dashboard',
+        'https://app.penoptes.space/dashboard',
         `${ua} crawls on its own account and must get the canonical document`
       );
     }
@@ -752,7 +752,7 @@ describe('legacy root map-state links (#7660)', () => {
     for (const path of PUBLIC_OPENAPI_GET_PATHS) {
       for (const ua of ['', 'ora-agent', GENERIC_CURL_UA, 'Mozilla/5.0 (compatible; OrankBot/1.0; +https://ora.ai)']) {
         assert.equal(
-          call(`https://api.worldmonitor.app${path}`, ua),
+          call(`https://api.penoptes.space${path}`, ua),
           undefined,
           `${path} must bypass the bot gate for UA ${JSON.stringify(ua)}`,
         );

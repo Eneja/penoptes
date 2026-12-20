@@ -25,19 +25,19 @@ const fixture = `<!doctype html>
     <link rel="canonical" href="${FULL.url}" />
     <link rel="alternate" hreflang="x-default" href="${FULL.url}" />
     <link rel="alternate" hreflang="en" href="${FULL.url}" />
-    <meta name="application-name" content="World Monitor" />
+    <meta name="application-name" content="Penoptes" />
     <meta name="subject" content="${FULL.subject}" />
     <meta name="classification" content="${FULL.classification}" />
     <meta property="og:url" content="${FULL.url}" />
     <meta property="og:title" content="${FULL.title}" />
     <meta property="og:description" content="${FULL.description}" />
-    <meta property="og:image" content="https://www.worldmonitor.app/favico/og-image.png" />
+    <meta property="og:image" content="https://app.penoptes.space/favico/og-image.png" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:site_name" content="World Monitor" />
+    <meta property="og:site_name" content="Penoptes" />
     <meta name="twitter:url" content="${FULL.url}" />
     <meta name="twitter:title" content="${FULL.title}" />
     <meta name="twitter:description" content="${FULL.description}" />
-    <meta name="twitter:image" content="https://www.worldmonitor.app/favico/og-image.png" />
+    <meta name="twitter:image" content="https://app.penoptes.space/favico/og-image.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favico/android-chrome-96x96.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favico/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favico/favicon-16x16.png" />
@@ -47,41 +47,41 @@ const fixture = `<!doctype html>
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "@id": "https://www.worldmonitor.app/#software",
-      "name": "World Monitor",
-      "alternateName": ["WorldMonitor", "World Monitor App", "WM Intelligence"],
+      "@id": "https://app.penoptes.space/#software",
+      "name": "Penoptes",
+      "alternateName": ["Penoptes", "Penoptes App", "WM Intelligence"],
       "url": "${CANONICAL_ORIGIN}",
-      "screenshot": "https://www.worldmonitor.app/favico/og-image.png",
+      "screenshot": "https://app.penoptes.space/favico/og-image.png",
       "featureList": [
         "Real-time news aggregation",
         "Stock market tracking"
       ],
-      "publisher": { "@id": "https://www.worldmonitor.app/#organization" },
-      "isPartOf": { "@id": "https://www.worldmonitor.app/#website" }
+      "publisher": { "@id": "https://app.penoptes.space/#organization" },
+      "isPartOf": { "@id": "https://app.penoptes.space/#website" }
     }
     </script>
     <script type="application/ld+json" nonce="wm-static-bootstrap">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": "https://www.worldmonitor.app/#website",
-      "name": "World Monitor",
-      "url": "https://www.worldmonitor.app/",
-      "publisher": { "@id": "https://www.worldmonitor.app/#organization" }
+      "@id": "https://app.penoptes.space/#website",
+      "name": "Penoptes",
+      "url": "https://app.penoptes.space/",
+      "publisher": { "@id": "https://app.penoptes.space/#organization" }
     }
     </script>
     <script type="application/ld+json" nonce="wm-static-bootstrap">
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "@id": "https://www.worldmonitor.app/dashboard#webpage",
-      "url": "https://www.worldmonitor.app/dashboard",
-      "name": "World Monitor — Real-Time Global Intelligence Dashboard",
+      "@id": "https://app.penoptes.space/dashboard#webpage",
+      "url": "https://app.penoptes.space/dashboard",
+      "name": "Penoptes — Real-Time Global Intelligence Dashboard",
       "description": "Open-source real-time global intelligence dashboard aggregating conflicts, military movements, markets, infrastructure, and geopolitical data.",
-      "isPartOf": { "@id": "https://www.worldmonitor.app/#website" },
-      "publisher": { "@id": "https://www.worldmonitor.app/#organization" },
-      "mainEntity": { "@id": "https://www.worldmonitor.app/#software" },
-      "breadcrumb": { "@id": "https://www.worldmonitor.app/dashboard#breadcrumb" },
+      "isPartOf": { "@id": "https://app.penoptes.space/#website" },
+      "publisher": { "@id": "https://app.penoptes.space/#organization" },
+      "mainEntity": { "@id": "https://app.penoptes.space/#software" },
+      "breadcrumb": { "@id": "https://app.penoptes.space/dashboard#breadcrumb" },
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": ["h1", ".app-seo-summary"]
@@ -92,26 +92,26 @@ const fixture = `<!doctype html>
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      "@id": "https://www.worldmonitor.app/dashboard#breadcrumb",
+      "@id": "https://app.penoptes.space/dashboard#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "World Monitor",
-          "item": "https://www.worldmonitor.app/"
+          "name": "Penoptes",
+          "item": "https://app.penoptes.space/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Dashboard",
-          "item": "https://www.worldmonitor.app/dashboard"
+          "item": "https://app.penoptes.space/dashboard"
         }
       ]
     }
     </script>
   </head>
   <body>
-    <h1 class="app-heading">World Monitor — Real-Time Global Intelligence Dashboard</h1>
+    <h1 class="app-heading">Penoptes — Real-Time Global Intelligence Dashboard</h1>
     <section class="app-seo-summary">
       <p>Full dashboard SEO summary placeholder for transform tests.</p>
     </section>
@@ -119,7 +119,7 @@ const fixture = `<!doctype html>
       <main id="dashboard-noscript" class="dashboard-noscript">
         <h2>The live dashboard requires JavaScript</h2>
         <p>Full dashboard noscript placeholder.</p>
-        <nav aria-label="World Monitor references">
+        <nav aria-label="Penoptes references">
           <ul>
             <li><a href="/countries/">Country intelligence</a></li>
           </ul>
@@ -171,8 +171,8 @@ describe('renderVariantDashboardHtml (#4996)', () => {
     const tech = VARIANT_META.tech;
     assert.ok(html.includes(`<title>${escHtml(tech.title)}</title>`), 'title');
     assert.ok(html.includes(`<meta name="description" content="${escHtml(tech.description)}" />`), 'description');
-    assert.ok(html.includes(`<meta property="og:site_name" content="Tech Monitor" />`), 'og:site_name');
-    assert.ok(html.includes(`<meta name="application-name" content="Tech Monitor" />`), 'application-name');
+    assert.ok(html.includes(`<meta property="og:site_name" content="Penoptes Tech" />`), 'og:site_name');
+    assert.ok(html.includes(`<meta name="application-name" content="Penoptes Tech" />`), 'application-name');
     assert.ok(html.includes(`<meta name="subject" content="${escHtml(tech.subject)}" />`), 'subject');
     assert.ok(
       html.includes(`<link rel="alternate" hreflang="en" href="${tech.url}" />`),
@@ -184,7 +184,7 @@ describe('renderVariantDashboardHtml (#4996)', () => {
     );
     assert.doesNotMatch(html, /hreflang="[^"]+"\s+href="[^"]*[?&]lang=/);
     assert.ok(
-      html.includes('content="https://tech.worldmonitor.app/favico/tech/og-image.png"'),
+      html.includes('content="https://tech.penoptes.space/favico/tech/og-image.png"'),
       'og/twitter image points at the variant OG asset',
     );
     assert.ok(html.includes('<meta property="og:image:width" content="1200" />'), 'og:image:width untouched');
@@ -203,20 +203,20 @@ describe('renderVariantDashboardHtml (#4996)', () => {
     );
     const webApp = blocks.find((b) => b['@type'] === 'SoftwareApplication');
     assert.equal(webApp['@id'], `${finance.url}#software`);
-    assert.equal(webApp.name, 'Finance Monitor');
+    assert.equal(webApp.name, 'Penoptes Finance');
     assert.equal(webApp.url, finance.url);
-    assert.equal(webApp.screenshot, 'https://finance.worldmonitor.app/favico/finance/og-image.png');
+    assert.equal(webApp.screenshot, 'https://finance.penoptes.space/favico/finance/og-image.png');
     assert.deepEqual(webApp.featureList, finance.features);
-    assert.deepEqual(webApp.publisher, { '@id': 'https://www.worldmonitor.app/#organization' });
-    assert.deepEqual(webApp.isPartOf, { '@id': 'https://www.worldmonitor.app/#website' });
+    assert.deepEqual(webApp.publisher, { '@id': 'https://app.penoptes.space/#organization' });
+    assert.deepEqual(webApp.isPartOf, { '@id': 'https://app.penoptes.space/#website' });
     const webPage = blocks.find((b) => b['@type'] === 'WebPage');
     assert.equal(webPage['@id'], `${finance.url}#webpage`);
-    assert.deepEqual(webPage.isPartOf, { '@id': 'https://www.worldmonitor.app/#website' });
+    assert.deepEqual(webPage.isPartOf, { '@id': 'https://app.penoptes.space/#website' });
     assert.equal(webPage.speakable['@type'], 'SpeakableSpecification');
     assert.deepEqual(webPage.breadcrumb, { '@id': `${finance.url}#breadcrumb` });
     const crumbs = blocks.find((b) => b['@type'] === 'BreadcrumbList');
     assert.equal(crumbs['@id'], `${finance.url}#breadcrumb`);
-    assert.equal(crumbs.itemListElement[1].name, 'Finance Monitor');
+    assert.equal(crumbs.itemListElement[1].name, 'Penoptes Finance');
     const injected = [...html.matchAll(/<script\b([^>]*\btype=["']application\/ld\+json["'][^>]*)>/gi)]
       .map((match) => match[1]);
     assert.equal(injected.length, 3);
@@ -233,9 +233,9 @@ describe('renderVariantDashboardHtml (#4996)', () => {
       /<section class="app-seo-summary"[^>]*aria-hidden/,
       'variant SEO summary must stay in the accessibility tree (#7607)',
     );
-    assert.match(html, /Tech Monitor is the World Monitor variant/);
+    assert.match(html, /Penoptes Tech is the Penoptes variant/);
     assert.match(html, /<main id="dashboard-noscript"/);
-    assert.match(html, /Tech Monitor requires JavaScript for the live map/);
+    assert.match(html, /Penoptes Tech requires JavaScript for the live map/);
     assert.doesNotMatch(html, /Full dashboard SEO summary placeholder/);
     assert.doesNotMatch(html, /Full dashboard noscript placeholder/);
   });

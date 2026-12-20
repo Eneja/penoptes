@@ -6,7 +6,7 @@ security:
     - WorldMonitorKey: []
     - ApiKeyHeader: []
 servers:
-    - url: https://api.worldmonitor.app
+    - url: https://api.penoptes.space
 paths:
     /api/feedback/v1/submit-report:
         post:
@@ -32,11 +32,11 @@ paths:
                     application/json:
                         example:
                             "actual": "example"
-                            "clientName": "WorldMonitor Analyst"
+                            "clientName": "Penoptes Analyst"
                             "expected": "example"
                             "kind": "example"
                             "requestId": "example-id"
-                            "summary": "Example WorldMonitor observation."
+                            "summary": "Example Penoptes observation."
                             "surface": "example"
                         schema:
                             $ref: '#/components/schemas/SubmitReportRequest'
@@ -160,12 +160,12 @@ components:
             type: apiKey
             in: header
             name: X-WorldMonitor-Key
-            description: User-issued WorldMonitor API key.
+            description: User-issued Penoptes API key.
         ApiKeyHeader:
             type: apiKey
             in: header
             name: X-Api-Key
-            description: Alias header for the WorldMonitor API key (X-WorldMonitor-Key).
+            description: Alias header for the Penoptes API key (X-WorldMonitor-Key).
     schemas:
         JmespathProjectionError:
             description: Returned when a REST jmespath projection is invalid or exceeds the expression/output byte limits.

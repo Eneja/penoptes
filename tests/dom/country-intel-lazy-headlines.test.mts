@@ -401,7 +401,7 @@ describe('CountryIntelManager lazy coverage headlines', () => {
     await harness.open();
     await vi.waitFor(() => expect(coverageMocks.premiumFetch.mock.calls.some(([input]) => String(input).includes('/get-country-intel-brief?'))).toBe(true));
     const briefCall = coverageMocks.premiumFetch.mock.calls.find(([input]) => String(input).includes('/get-country-intel-brief?'))!;
-    const url = new URL(String(briefCall[0]), 'https://worldmonitor.app');
+    const url = new URL(String(briefCall[0]), 'https://penoptes.space');
     expect(url.searchParams.get('country_code')).toBe('US');
     expect(url.searchParams.has('context')).toBe(false);
     expect(url.searchParams.has('framework')).toBe(false);
@@ -418,7 +418,7 @@ describe('CountryIntelManager lazy coverage headlines', () => {
     await harness.open();
     await vi.waitFor(() => expect(coverageMocks.premiumFetch.mock.calls.some(([input]) => String(input).includes('/get-country-intel-brief?'))).toBe(true));
     const briefCall = coverageMocks.premiumFetch.mock.calls.find(([input]) => String(input).includes('/get-country-intel-brief?'))!;
-    const url = new URL(String(briefCall[0]), 'https://worldmonitor.app');
+    const url = new URL(String(briefCall[0]), 'https://penoptes.space');
     expect(url.searchParams.get('framework')).toBe('Focus on energy.');
     expect(url.searchParams.get('context')).toContain('United States energy policy');
   });
@@ -543,7 +543,7 @@ describe('CountryIntelManager lazy coverage headlines', () => {
       value: '28/100',
       factText: 'Fiscal space scores 28 of 100.',
       asOf: '2026-09-01',
-      url: 'https://www.worldmonitor.app/country/US',
+      url: 'https://app.penoptes.space/country/US',
     };
     coverageMocks.premiumFetch.mockImplementation(async (url: string) => {
       if (!String(url).includes('get-country-intel-brief')) throw new Error('offline');

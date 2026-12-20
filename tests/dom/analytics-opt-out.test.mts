@@ -59,7 +59,7 @@ function installTracker(): Umami {
 }
 
 function trackerScriptsAppended(spy: { mock: { calls: unknown[][] } }): number {
-  return spy.mock.calls.filter(([node]) => (node as HTMLScriptElement).src?.includes('abacus.worldmonitor.app')).length;
+  return spy.mock.calls.filter(([node]) => (node as HTMLScriptElement).src?.includes('abacus.penoptes.space')).length;
 }
 
 describe('product analytics opt-out', () => {
@@ -272,7 +272,7 @@ describe('product analytics opt-out', () => {
       restoreFinished('user_1');
       await vi.waitFor(() => expect(vercelInject).toHaveBeenCalledTimes(1));
       const { beforeSend } = vercelInject.mock.calls[0]![0] as { beforeSend: (event: { type: string; url: string }) => unknown };
-      expect(beforeSend({ type: 'pageview', url: 'https://www.worldmonitor.app/dashboard' })).toBeNull();
+      expect(beforeSend({ type: 'pageview', url: 'https://app.penoptes.space/dashboard' })).toBeNull();
     });
 
     function cloudPrefsApplied(keys: string[]): void {

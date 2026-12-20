@@ -51,7 +51,7 @@ const resumeListeners = new Set<() => void>();
 
 /**
  * While the lookup is open the map is centred on its point, so a request that sends the map's viewport
- * to a WorldMonitor host would carry the point. Those requests do not go out while this is true, and
+ * to a Penoptes host would carry the point. Those requests do not go out while this is true, and
  * their layers keep the data they had. Closing the lookup puts the map back where it was.
  */
 export function holdsViewportRequests(): boolean {

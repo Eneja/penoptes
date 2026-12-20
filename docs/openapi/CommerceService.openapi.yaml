@@ -9,9 +9,9 @@ openapi: 3.1.0
 info:
     title: CommerceService API
     version: 1.0.0
-    description: Public pricing catalog for World Monitor plans. The catalog endpoint is keyless and read-only; agents evaluating the product should prefer it over scraping pricing prose.
+    description: Public pricing catalog for Penoptes plans. The catalog endpoint is keyless and read-only; agents evaluating the product should prefer it over scraping pricing prose.
 servers:
-    - url: https://www.worldmonitor.app
+    - url: https://app.penoptes.space
 paths:
     /api/product-catalog:
         get:
@@ -27,7 +27,7 @@ paths:
                 cache miss, prices are fetched live from Dodo Payments with a static
                 fallback if Dodo is unreachable. The X-Product-Catalog-Source response
                 header distinguishes cache hits ("cache") from live fetches ("dodo") and
-                fallback pricing ("fallback"). Markdown twin: https://www.worldmonitor.app/pricing.md
+                fallback pricing ("fallback"). Markdown twin: https://app.penoptes.space/pricing.md
             responses:
                 "200":
                     description: Successful response
@@ -93,7 +93,7 @@ paths:
                                       period: forever
                                     - name: Pro
                                       description: Full intelligence dashboard
-                                      features: ["Everything in Free", "WM Analyst chat, Scenario Engine, Route Explorer", "50 MCP + SDK calls/day"]
+                                      features: ["Everything in Free", "Penoptes Analyst chat, Scenario Engine, Route Explorer", "50 MCP + SDK calls/day"]
                                       highlighted: true
                                       monthlyPrice: 39.99
                                       monthlyProductId: pdt_0Nbtt71uObulf7fGXhQup

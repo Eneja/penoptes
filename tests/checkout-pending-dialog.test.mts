@@ -97,8 +97,8 @@ function installBrowserGlobals(): void {
       setInterval: () => 1,
       clearInterval: () => {},
       location: {
-        href: 'https://worldmonitor.app/dashboard',
-        origin: 'https://worldmonitor.app',
+        href: 'https://penoptes.space/dashboard',
+        origin: 'https://penoptes.space',
         pathname: '/dashboard',
         search: '',
         hash: '',

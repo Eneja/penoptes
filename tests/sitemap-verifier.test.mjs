@@ -14,87 +14,87 @@ describe('production sitemap verifier helpers', () => {
   it('parses sitemap indexes and URL sets without mixing their ownership', () => {
     const index = parseSitemapDocument(`<?xml version="1.0"?>
       <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-        <sitemap><loc>https://www.worldmonitor.app/blog/sitemap-0.xml</loc></sitemap>
+        <sitemap><loc>https://app.penoptes.space/blog/sitemap-0.xml</loc></sitemap>
       </sitemapindex>`);
     assert.deepEqual(index, {
       type: 'index',
-      locations: ['https://www.worldmonitor.app/blog/sitemap-0.xml'],
+      locations: ['https://app.penoptes.space/blog/sitemap-0.xml'],
     });
 
     const urlset = parseSitemapDocument(`<?xml version="1.0"?>
       <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-        <url><loc>https://www.worldmonitor.app/</loc></url>
-        <url><loc>https://www.worldmonitor.app/countries/norway/</loc></url>
+        <url><loc>https://app.penoptes.space/</loc></url>
+        <url><loc>https://app.penoptes.space/countries/norway/</loc></url>
       </urlset>`);
     assert.deepEqual(urlset, {
       type: 'urlset',
       locations: [
-        'https://www.worldmonitor.app/',
-        'https://www.worldmonitor.app/countries/norway/',
+        'https://app.penoptes.space/',
+        'https://app.penoptes.space/countries/norway/',
       ],
     });
     assert.throws(
       () => parseSitemapDocument(`
         <urlset>
-          <url><loc>https://www.worldmonitor.app/</loc></url>
-          <url><loc>https://www.worldmonitor.app/</loc></url>
+          <url><loc>https://app.penoptes.space/</loc></url>
+          <url><loc>https://app.penoptes.space/</loc></url>
         </urlset>`),
       /duplicate/i,
     );
     assert.throws(
-      () => parseSitemapDocument('<urlset><url><loc>https://www.worldmonitor.app/</url></urlset>'),
+      () => parseSitemapDocument('<urlset><url><loc>https://app.penoptes.space/</url></urlset>'),
       /invalid sitemap XML/i,
     );
   });
 
   it('classifies every root, blog, docs, variant, and corpus family', () => {
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/'), 'landing');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/es/'), 'landing');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/pt/'), 'landing');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/ar'), 'landing');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/'), 'landing');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/es/'), 'landing');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/pt/'), 'landing');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/ar'), 'landing');
     for (const locale of nonDefaultLandingLocales()) {
       assert.equal(classifySitemapUrl(locale.canonicalUrl), 'landing', `${locale.canonicalPath} is a registered landing`);
     }
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/dashboard'), 'dashboard');
-    assert.equal(classifySitemapUrl('https://worldmonitor.app/mcp'), 'mcp');
-    assert.equal(classifySitemapUrl('https://tech.worldmonitor.app/dashboard'), 'dashboard-variant');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/pro'), 'product');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/pricing.md'), 'machine-readable');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/countries/norway/'), 'countries');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/chokepoints/suez-canal/'), 'chokepoints');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/compare/worldmonitor-vs-acled/'), 'compare');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/crises/ukraine-war/'), 'crises');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/tools/natural-hazard-pulse/'), 'tools');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/'), 'research');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/reference/changelog/'), 'reference');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/blog/posts/example/'), 'blog');
-    assert.equal(classifySitemapUrl('https://www.worldmonitor.app/docs/get-started'), 'docs');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/dashboard'), 'dashboard');
+    assert.equal(classifySitemapUrl('https://penoptes.space/mcp'), 'mcp');
+    assert.equal(classifySitemapUrl('https://tech.penoptes.space/dashboard'), 'dashboard-variant');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/pro'), 'product');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/pricing.md'), 'machine-readable');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/countries/norway/'), 'countries');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/chokepoints/suez-canal/'), 'chokepoints');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/compare/worldmonitor-vs-acled/'), 'compare');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/crises/ukraine-war/'), 'crises');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/tools/natural-hazard-pulse/'), 'tools');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/'), 'research');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/reference/changelog/'), 'reference');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/blog/posts/example/'), 'blog');
+    assert.equal(classifySitemapUrl('https://app.penoptes.space/docs/get-started'), 'docs');
   });
 
   it('reads canonical and noindex signals from HTML and HTTP headers', () => {
     const html = inspectIndexability({
-      url: 'https://www.worldmonitor.app/countries/norway/',
+      url: 'https://app.penoptes.space/countries/norway/',
       headers: new Headers({ 'content-type': 'text/html; charset=utf-8' }),
-      body: '<html><head><link rel="canonical" href="https://www.worldmonitor.app/countries/norway/"><meta name="robots" content="index, follow"></head></html>',
+      body: '<html><head><link rel="canonical" href="https://app.penoptes.space/countries/norway/"><meta name="robots" content="index, follow"></head></html>',
     });
-    assert.equal(html.canonical, 'https://www.worldmonitor.app/countries/norway/');
+    assert.equal(html.canonical, 'https://app.penoptes.space/countries/norway/');
     assert.equal(html.indexable, true);
 
     const markdown = inspectIndexability({
-      url: 'https://www.worldmonitor.app/pricing.md',
+      url: 'https://app.penoptes.space/pricing.md',
       headers: new Headers({
         'content-type': 'text/markdown; charset=utf-8',
-        link: '<https://www.worldmonitor.app/pricing.md>; rel="canonical"',
+        link: '<https://app.penoptes.space/pricing.md>; rel="canonical"',
         'x-robots-tag': 'noindex',
       }),
       body: '# Pricing',
     });
-    assert.equal(markdown.canonical, 'https://www.worldmonitor.app/pricing.md');
+    assert.equal(markdown.canonical, 'https://app.penoptes.space/pricing.md');
     assert.equal(markdown.indexable, false);
   });
 
   it('rejects conflicting canonical signals instead of giving the HTTP header priority', () => {
-    const url = 'https://www.worldmonitor.app/docs/zh/country-instability-index';
+    const url = 'https://app.penoptes.space/docs/zh/country-instability-index';
     const inspect = (htmlHref) => inspectIndexability({
       url,
       headers: new Headers({
@@ -113,7 +113,7 @@ describe('production sitemap verifier helpers', () => {
   });
 
   it('reports duplicate, missing, invalid, relative and body-only docs canonicals', () => {
-    const url = 'https://www.worldmonitor.app/docs/about';
+    const url = 'https://app.penoptes.space/docs/about';
     for (const [head, body, error] of [
       [`<link rel="canonical" href="${url}"><link rel="canonical" href="${url}">`, '', /duplicate/i],
       ['<link rel="canonical">', '', /missing.*href/i],
@@ -135,7 +135,7 @@ describe('production sitemap verifier helpers', () => {
 
   it('does not lose earlier robots restrictions or apply another bot scope to Googlebot', () => {
     const inspect = (meta, header = '') => inspectIndexability({
-      url: 'https://www.worldmonitor.app/docs/about',
+      url: 'https://app.penoptes.space/docs/about',
       headers: new Headers({ 'content-type': 'text/html', 'x-robots-tag': header }),
       body: `<html><head>${meta}</head></html>`,
     });
@@ -151,7 +151,7 @@ describe('production sitemap verifier helpers', () => {
   });
 
   it('parses each HTTP canonical without treating quoted Link parameters as declarations', () => {
-    const url = 'https://www.worldmonitor.app/docs/about';
+    const url = 'https://app.penoptes.space/docs/about';
     const inspect = (link) => inspectIndexability({
       url, headers: new Headers({ 'content-type': 'text/html', link }),
       body: `<html><head><link rel="canonical" href="${url}"></head></html>`,
@@ -162,7 +162,7 @@ describe('production sitemap verifier helpers', () => {
   });
 
   it('GET-checks both CII locales and rejects conflicting canonicals or missing locales', async () => {
-    const origin = 'https://www.worldmonitor.app';
+    const origin = 'https://app.penoptes.space';
     const pages = ['/', '/blog/', '/docs/about', '/docs/country-instability-index', '/docs/zh/country-instability-index'];
     const documents = new Map([
       [`${origin}/robots.txt`, `Sitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/blog/sitemap-index.xml\nSitemap: ${origin}/docs/sitemap.xml`],
@@ -199,14 +199,14 @@ describe('production sitemap verifier helpers', () => {
   });
 
   it('accepts the canonical apex MCP URL in the root sitemap inventory', async () => {
-    const mcpUrl = 'https://worldmonitor.app/mcp';
-    const rootSitemap = 'https://www.worldmonitor.app/sitemap.xml';
-    const mainSitemap = 'https://www.worldmonitor.app/sitemap-main.xml';
-    const blogSitemap = 'https://www.worldmonitor.app/blog/sitemap-index.xml';
-    const docsSitemap = 'https://www.worldmonitor.app/docs/sitemap.xml';
+    const mcpUrl = 'https://penoptes.space/mcp';
+    const rootSitemap = 'https://app.penoptes.space/sitemap.xml';
+    const mainSitemap = 'https://app.penoptes.space/sitemap-main.xml';
+    const blogSitemap = 'https://app.penoptes.space/blog/sitemap-index.xml';
+    const docsSitemap = 'https://app.penoptes.space/docs/sitemap.xml';
     const responses = new Map([
       [
-        'https://www.worldmonitor.app/robots.txt',
+        'https://app.penoptes.space/robots.txt',
         `Sitemap: ${rootSitemap}\nSitemap: ${blogSitemap}\nSitemap: ${docsSitemap}\n`,
       ],
       [rootSitemap, `<sitemapindex>
@@ -215,14 +215,14 @@ describe('production sitemap verifier helpers', () => {
         <sitemap><loc>${docsSitemap}</loc></sitemap>
       </sitemapindex>`],
       [mainSitemap, `<urlset><url><loc>${mcpUrl}</loc></url></urlset>`],
-      [blogSitemap, '<urlset><url><loc>https://www.worldmonitor.app/blog/</loc></url></urlset>'],
-      [docsSitemap, '<urlset><url><loc>https://www.worldmonitor.app/docs/</loc></url></urlset>'],
-      ['https://www.worldmonitor.app/blog/', '<html><head><link rel="canonical" href="https://www.worldmonitor.app/blog/"></head></html>'],
-      ['https://www.worldmonitor.app/docs/', '<html><head><link rel="canonical" href="https://www.worldmonitor.app/docs/"></head></html>'],
-      [mcpUrl, '# World Monitor MCP'],
+      [blogSitemap, '<urlset><url><loc>https://app.penoptes.space/blog/</loc></url></urlset>'],
+      [docsSitemap, '<urlset><url><loc>https://app.penoptes.space/docs/</loc></url></urlset>'],
+      ['https://app.penoptes.space/blog/', '<html><head><link rel="canonical" href="https://app.penoptes.space/blog/"></head></html>'],
+      ['https://app.penoptes.space/docs/', '<html><head><link rel="canonical" href="https://app.penoptes.space/docs/"></head></html>'],
+      [mcpUrl, '# Penoptes MCP'],
     ]);
     for (const path of ['/docs/country-instability-index', '/docs/zh/country-instability-index']) {
-      const url = `https://www.worldmonitor.app${path}`;
+      const url = `https://app.penoptes.space${path}`;
       responses.set(docsSitemap, responses.get(docsSitemap).replace('</urlset>', `<url><loc>${url}</loc></url></urlset>`));
       responses.set(url, `<html><head><link rel="canonical" href="${url}"></head></html>`);
     }
@@ -245,28 +245,28 @@ describe('production sitemap verifier helpers', () => {
   });
 
   it('rejects a legacy root URL set when the canonical sitemap index is required', async () => {
-    const rootSitemap = 'https://www.worldmonitor.app/sitemap.xml';
-    const blogSitemap = 'https://www.worldmonitor.app/blog/sitemap-index.xml';
-    const docsSitemap = 'https://www.worldmonitor.app/docs/sitemap.xml';
+    const rootSitemap = 'https://app.penoptes.space/sitemap.xml';
+    const blogSitemap = 'https://app.penoptes.space/blog/sitemap-index.xml';
+    const docsSitemap = 'https://app.penoptes.space/docs/sitemap.xml';
     const responses = new Map([
       [
-        'https://www.worldmonitor.app/robots.txt',
+        'https://app.penoptes.space/robots.txt',
         `Sitemap: ${rootSitemap}\nSitemap: ${blogSitemap}\nSitemap: ${docsSitemap}\n`,
       ],
-      [rootSitemap, '<urlset><url><loc>https://www.worldmonitor.app/</loc></url></urlset>'],
-      [blogSitemap, '<urlset><url><loc>https://www.worldmonitor.app/blog/</loc></url></urlset>'],
-      [docsSitemap, '<urlset><url><loc>https://www.worldmonitor.app/docs/</loc></url></urlset>'],
+      [rootSitemap, '<urlset><url><loc>https://app.penoptes.space/</loc></url></urlset>'],
+      [blogSitemap, '<urlset><url><loc>https://app.penoptes.space/blog/</loc></url></urlset>'],
+      [docsSitemap, '<urlset><url><loc>https://app.penoptes.space/docs/</loc></url></urlset>'],
       [
-        'https://www.worldmonitor.app/',
-        '<html><head><link rel="canonical" href="https://www.worldmonitor.app/"></head></html>',
+        'https://app.penoptes.space/',
+        '<html><head><link rel="canonical" href="https://app.penoptes.space/"></head></html>',
       ],
       [
-        'https://www.worldmonitor.app/blog/',
-        '<html><head><link rel="canonical" href="https://www.worldmonitor.app/blog/"></head></html>',
+        'https://app.penoptes.space/blog/',
+        '<html><head><link rel="canonical" href="https://app.penoptes.space/blog/"></head></html>',
       ],
       [
-        'https://www.worldmonitor.app/docs/',
-        '<html><head><link rel="canonical" href="https://www.worldmonitor.app/docs/"></head></html>',
+        'https://app.penoptes.space/docs/',
+        '<html><head><link rel="canonical" href="https://app.penoptes.space/docs/"></head></html>',
       ],
     ]);
     const fetchImpl = async (url) => new Response(responses.get(String(url)), {
@@ -283,13 +283,13 @@ describe('production sitemap verifier helpers', () => {
   });
 
   it('fails when multiple sitemap owners advertise the same canonical URL', async () => {
-    const pageUrl = 'https://www.worldmonitor.app/blog/';
-    const rootSitemap = 'https://www.worldmonitor.app/sitemap.xml';
-    const blogSitemap = 'https://www.worldmonitor.app/blog/sitemap-index.xml';
-    const docsSitemap = 'https://www.worldmonitor.app/docs/sitemap.xml';
+    const pageUrl = 'https://app.penoptes.space/blog/';
+    const rootSitemap = 'https://app.penoptes.space/sitemap.xml';
+    const blogSitemap = 'https://app.penoptes.space/blog/sitemap-index.xml';
+    const docsSitemap = 'https://app.penoptes.space/docs/sitemap.xml';
     const responses = new Map([
       [
-        'https://www.worldmonitor.app/robots.txt',
+        'https://app.penoptes.space/robots.txt',
         `Sitemap: ${rootSitemap}\nSitemap: ${blogSitemap}\nSitemap: ${docsSitemap}\n`,
       ],
       [
@@ -302,15 +302,15 @@ describe('production sitemap verifier helpers', () => {
       ],
       [
         docsSitemap,
-        '<urlset><url><loc>https://www.worldmonitor.app/docs/</loc></url></urlset>',
+        '<urlset><url><loc>https://app.penoptes.space/docs/</loc></url></urlset>',
       ],
       [
         pageUrl,
         `<html><head><link rel="canonical" href="${pageUrl}"></head></html>`,
       ],
       [
-        'https://www.worldmonitor.app/docs/',
-        '<html><head><link rel="canonical" href="https://www.worldmonitor.app/docs/"></head></html>',
+        'https://app.penoptes.space/docs/',
+        '<html><head><link rel="canonical" href="https://app.penoptes.space/docs/"></head></html>',
       ],
     ]);
     const fetchImpl = async (url) => new Response(responses.get(String(url)), {
@@ -335,11 +335,11 @@ describe('production sitemap verifier helpers', () => {
     const fetches = [];
     const responses = new Map([
       [
-        'https://www.worldmonitor.app/robots.txt',
-        `Sitemap: https://www.worldmonitor.app/sitemap.xml\nSitemap: ${unexpectedSitemap}\n`,
+        'https://app.penoptes.space/robots.txt',
+        `Sitemap: https://app.penoptes.space/sitemap.xml\nSitemap: ${unexpectedSitemap}\n`,
       ],
       [
-        'https://www.worldmonitor.app/sitemap.xml',
+        'https://app.penoptes.space/sitemap.xml',
         '<urlset><url><loc>https://attacker.example/private</loc></url></urlset>',
       ],
     ]);
@@ -355,7 +355,7 @@ describe('production sitemap verifier helpers', () => {
 
     assert.equal(result.passed, false);
     assert.ok(result.errors.some((error) => /unexpected sitemap/.test(error)));
-    assert.ok(result.errors.some((error) => /allowed canonical WorldMonitor URL/.test(error)));
+    assert.ok(result.errors.some((error) => /allowed canonical Penoptes URL/.test(error)));
     assert.ok(!fetches.includes(unexpectedSitemap));
     assert.ok(!fetches.includes('https://attacker.example/private'));
   });
@@ -364,23 +364,23 @@ describe('production sitemap verifier helpers', () => {
 describe('mixed-owner root index traversal', () => {
   it('validates index members under their own owning family', async () => {
     const bodies = {
-      'https://www.worldmonitor.app/sitemap.xml': `<?xml version="1.0"?>
+      'https://app.penoptes.space/sitemap.xml': `<?xml version="1.0"?>
         <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-          <sitemap><loc>https://www.worldmonitor.app/sitemap-main.xml</loc></sitemap>
-          <sitemap><loc>https://www.worldmonitor.app/blog/sitemap-index.xml</loc></sitemap>
-          <sitemap><loc>https://www.worldmonitor.app/docs/sitemap.xml</loc></sitemap>
+          <sitemap><loc>https://app.penoptes.space/sitemap-main.xml</loc></sitemap>
+          <sitemap><loc>https://app.penoptes.space/blog/sitemap-index.xml</loc></sitemap>
+          <sitemap><loc>https://app.penoptes.space/docs/sitemap.xml</loc></sitemap>
         </sitemapindex>`,
-      'https://www.worldmonitor.app/sitemap-main.xml': `<?xml version="1.0"?>
+      'https://app.penoptes.space/sitemap-main.xml': `<?xml version="1.0"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-          <url><loc>https://www.worldmonitor.app/dashboard</loc></url>
+          <url><loc>https://app.penoptes.space/dashboard</loc></url>
         </urlset>`,
-      'https://www.worldmonitor.app/blog/sitemap-index.xml': `<?xml version="1.0"?>
+      'https://app.penoptes.space/blog/sitemap-index.xml': `<?xml version="1.0"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-          <url><loc>https://www.worldmonitor.app/blog/posts/example/</loc></url>
+          <url><loc>https://app.penoptes.space/blog/posts/example/</loc></url>
         </urlset>`,
-      'https://www.worldmonitor.app/docs/sitemap.xml': `<?xml version="1.0"?>
+      'https://app.penoptes.space/docs/sitemap.xml': `<?xml version="1.0"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-          <url><loc>https://www.worldmonitor.app/docs/example</loc></url>
+          <url><loc>https://app.penoptes.space/docs/example</loc></url>
         </urlset>`,
     };
     const fetchImpl = async (url) => new Response(bodies[String(url)] ?? '', {
@@ -388,22 +388,22 @@ describe('mixed-owner root index traversal', () => {
       headers: { 'content-type': 'application/xml' },
     });
     const { documents, urls, inventoryErrors } = await fetchSitemapTree(
-      [{ url: 'https://www.worldmonitor.app/sitemap.xml', owner: 'root' }],
+      [{ url: 'https://app.penoptes.space/sitemap.xml', owner: 'root' }],
       fetchImpl,
-      'https://www.worldmonitor.app',
+      'https://app.penoptes.space',
     );
     assert.deepEqual(inventoryErrors, []);
     assert.equal(documents.length, 4);
-    assert.ok(urls.has('https://www.worldmonitor.app/dashboard'));
-    assert.ok(urls.has('https://www.worldmonitor.app/blog/posts/example/'));
-    assert.ok(urls.has('https://www.worldmonitor.app/docs/example'));
+    assert.ok(urls.has('https://app.penoptes.space/dashboard'));
+    assert.ok(urls.has('https://app.penoptes.space/blog/posts/example/'));
+    assert.ok(urls.has('https://app.penoptes.space/docs/example'));
   });
 
   it('rejects a nested index edge that crosses the inherited owner family', async () => {
-    const rootSitemap = 'https://www.worldmonitor.app/sitemap.xml';
-    const mainSitemap = 'https://www.worldmonitor.app/sitemap-main.xml';
-    const blogSitemap = 'https://www.worldmonitor.app/blog/sitemap-index.xml';
-    const docsSitemap = 'https://www.worldmonitor.app/docs/sitemap.xml';
+    const rootSitemap = 'https://app.penoptes.space/sitemap.xml';
+    const mainSitemap = 'https://app.penoptes.space/sitemap-main.xml';
+    const blogSitemap = 'https://app.penoptes.space/blog/sitemap-index.xml';
+    const docsSitemap = 'https://app.penoptes.space/docs/sitemap.xml';
     const fetches = [];
     const bodies = {
       [rootSitemap]: `<?xml version="1.0"?>
@@ -414,7 +414,7 @@ describe('mixed-owner root index traversal', () => {
         </sitemapindex>`,
       [mainSitemap]: `<?xml version="1.0"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-          <url><loc>https://www.worldmonitor.app/dashboard</loc></url>
+          <url><loc>https://app.penoptes.space/dashboard</loc></url>
         </urlset>`,
       [blogSitemap]: `<?xml version="1.0"?>
         <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -422,7 +422,7 @@ describe('mixed-owner root index traversal', () => {
         </sitemapindex>`,
       [docsSitemap]: `<?xml version="1.0"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-          <url><loc>https://www.worldmonitor.app/docs/example</loc></url>
+          <url><loc>https://app.penoptes.space/docs/example</loc></url>
         </urlset>`,
     };
     const fetchImpl = async (url) => {
@@ -436,7 +436,7 @@ describe('mixed-owner root index traversal', () => {
     const { inventoryErrors } = await fetchSitemapTree(
       [{ url: rootSitemap, owner: 'root' }],
       fetchImpl,
-      'https://www.worldmonitor.app',
+      'https://app.penoptes.space',
     );
 
     assert.ok(inventoryErrors.some(

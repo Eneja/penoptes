@@ -38,7 +38,7 @@ The dashboard's "TV screen" (Live News and Live Webcams) looks healthy for a few
 
 These approaches gave wrong or misleading readings during diagnosis.
 
-- **Headless Chromium.** It always gets WorldMonitor's SVG map, never deck.gl (auto memory [claude]), so it does not show what users see. The session used headed Chrome (Playwright `channel: 'chrome'`).
+- **Headless Chromium.** It always gets Penoptes's SVG map, never deck.gl (auto memory [claude]), so it does not show what users see. The session used headed Chrome (Playwright `channel: 'chrome'`).
 - **Synthetic clicks to start playback.** `element.click()` from `page.evaluate` dispatches no `mousedown` or `mousemove`. It started playback without resetting the idle timers. The stop fired at boot+305s, not click+300s, which looks like a shorter timeout than the code sets (observed on production 2026-09-14).
 - **Probing the API with an agent user agent.** Production answers 403 `agent_request_blocked` (`shared/agent-request-policy.json:14`). The probe needs a non-agent UA. `Origin` is optional, but when sent it must be an allowed origin (`api/_cors.js:187-191`).
 - **Testing a handle's `/live` URL from a residential IP.** Those URLs returned HTTP 200 with `videoDetails` and `"isLive":true` for every tested handle except @CNN (observed 2026-09-14). The relay does not fetch from that network, so a residential success says nothing about the production path.
@@ -146,7 +146,7 @@ The structural tests of the time only checked presence. The Live News source-tex
 
 Fix (#8163, 2026-09-14):
 
-- `npm run live-video:check -- <video URL, channel URL, video ID or https .m3u8> ...` plays each YouTube entry in headless Chromium as if embedded on `https://www.worldmonitor.app`. It classifies the player with `classifyAttempt` (`src/services/live-video/model.ts`) and exits 1 when any entry is not live. The rules:
+- `npm run live-video:check -- <video URL, channel URL, video ID or https .m3u8> ...` plays each YouTube entry in headless Chromium as if embedded on `https://app.penoptes.space`. It classifies the player with `classifyAttempt` (`src/services/live-video/model.ts`) and exits 1 when any entry is not live. The rules:
   - A player error such as 150 is failed.
   - `isLive` true plus a sample taken while the player is PLAYING is live. A scheduled stream also reports `isLive` true but never plays.
   - `isLive` false that holds while playing through the recording-confirm window (`recordingConfirmMs`, 2 s) is an ended recording.
@@ -191,8 +191,8 @@ Agent user agents get 403 `agent_request_blocked` (`shared/agent-request-policy.
 
 ```bash
 UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36'
-curl -s -D - -A "$UA" -H 'Origin: https://www.worldmonitor.app' \
-  'https://api.worldmonitor.app/api/youtube/live?channel=@SkyNews'
+curl -s -D - -A "$UA" -H 'Origin: https://app.penoptes.space' \
+  'https://api.penoptes.space/api/youtube/live?channel=@SkyNews'
 ```
 
 Read `cache-control` to fingerprint the path:

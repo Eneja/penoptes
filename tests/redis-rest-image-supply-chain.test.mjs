@@ -1,6 +1,6 @@
 // The self-hosted Redis REST proxy image (docker/Dockerfile.redis-rest) holds
 // the Redis password and the REST bearer token for every self-hosted install
-// that pulls ghcr.io/koala73/worldmonitor-redis-rest:main. It used to run
+// that pulls ghcr.io/eneja/penoptes-redis-rest:main. It used to run
 // `npm install redis@4` in a throwaway package: each rebuild took whatever 4.x
 // release and dependency tree npm served that day, ran their install scripts,
 // and started the proxy as root. These checks pin the reviewed tree and the

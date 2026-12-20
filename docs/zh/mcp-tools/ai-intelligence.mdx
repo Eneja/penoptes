@@ -1,7 +1,7 @@
 ---
 title: "MCP 工具：AI 情报"
 sidebarTitle: "AI 情报"
-description: "World Monitor MCP 工具参考：世界简报、态势分析与预测。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
+description: "Penoptes MCP 工具参考：世界简报、态势分析与预测。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
 ---
 
 本页属于 [MCP 工具参考](/zh/mcp-tools-reference)，该索引列出全部工具。连接、认证、套餐与错误见 [MCP Server 概览](/zh/mcp-overview)。
@@ -30,7 +30,7 @@ description: "World Monitor MCP 工具参考：世界简报、态势分析与预
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -55,12 +55,12 @@ AI 地缘政治局势分析（DeductionPanel）。提供查询和可选的地缘
 | `framework` | string | 否 | 可选的分析框架指令，用于塑造分析视角（例如 Ray Dalio 债务周期、PMESII-PT、Porter's Five Forces） |
 
 - **API 端点：** `POST /api/intelligence/v1/deduct-situation`
-- **类型：** 实时 RPC — 每次调用代理对 WorldMonitor API 的请求。Edge 运行时超时：**25.0s**。
+- **类型：** 实时 RPC — 每次调用代理对 Penoptes API 的请求。Edge 运行时超时：**25.0s**。
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -74,7 +74,7 @@ curl -s https://worldmonitor.app/mcp \
 
 ### `get_forecast_predictions`
 
-来自 WorldMonitor 预测模型的 AI 生成地缘政治和经济预测。涵盖即将到来的风险事件和概率评估。
+来自 Penoptes 预测模型的 AI 生成地缘政治和经济预测。涵盖即将到来的风险事件和概率评估。
 
 **参数（工具特定）：**
 
@@ -97,7 +97,7 @@ curl -s https://worldmonitor.app/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -166,7 +166,7 @@ curl -s https://worldmonitor.app/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://worldmonitor.app/mcp \
+curl -s https://penoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

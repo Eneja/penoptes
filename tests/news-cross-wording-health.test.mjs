@@ -379,7 +379,7 @@ describe('/api/health newsCrossWordingMatcher (#11426)', () => {
       if (op === 'LLEN') return { result: 1 };
       return { result: 'OK' };
     }))));
-    const read = async () => (await handler(new Request('https://api.worldmonitor.app/api/health?compact=1'))).json();
+    const read = async () => (await handler(new Request('https://api.penoptes.space/api/health?compact=1'))).json();
     matcherMeta = cycles([[matched], [matched]]).meta;
     const healthy = await read();
     assert.equal(healthy.problems?.[name], undefined);

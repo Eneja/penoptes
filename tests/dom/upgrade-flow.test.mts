@@ -35,7 +35,7 @@ afterEach(() => {
 describe('openUpgradePlans', () => {
   it('opens the pricing section on the web and starts no checkout', async () => {
     await openUpgradePlans();
-    expect(openExternalUrl).toHaveBeenCalledWith('https://worldmonitor.app/pro#pricing', null, NO_POPUP);
+    expect(openExternalUrl).toHaveBeenCalledWith('https://penoptes.space/pro#pricing', null, NO_POPUP);
     expect(startCheckout).not.toHaveBeenCalled();
     expect(showCheckoutErrorToast).not.toHaveBeenCalled();
   });

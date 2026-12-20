@@ -135,15 +135,15 @@ function shouldSuppressCspViolation(
   // ships no http:// subresource loads, and every fetch directive we DO use
   // (connect-src, img-src, script-src, media-src) is set explicitly, so a genuine
   // first-party mixed-content fetch surfaces under its specific directive — never
-  // this default-src fallback. Preserve first-party worldmonitor.app http blocks
+  // this default-src fallback. Preserve first-party penoptes.space http blocks
   // so a real mixed-content regression on our own assets still surfaces
   // (WORLDMONITOR-S0 — http://www.euronews.com article prefetch, 1 user/775 ev).
   if (directive === 'default-src') {
     try {
       const u = new URL(blockedURI);
       if (u.protocol === 'http:'
-          && u.hostname !== 'worldmonitor.app'
-          && !u.hostname.endsWith('.worldmonitor.app')) return true;
+          && u.hostname !== 'penoptes.space'
+          && !u.hostname.endsWith('.penoptes.space')) return true;
     } catch { /* scheme-only values fall through */ }
   }
   // First-party Convex backend: corporate proxies / privacy extensions that mutate the
@@ -164,13 +164,13 @@ function shouldSuppressCspViolation(
   // CloudSOC, school content-filters) can strip both `'self'` and `https:` from img-src
   // in the user's effective policy, causing our own favicon and panel icons to be
   // CSP-blocked even though our policy (`img-src 'self' data: blob: https:`) allows
-  // them. Scope to `worldmonitor.app` and its subdomains — img-src blocks to foreign
+  // them. Scope to `penoptes.space` and its subdomains — img-src blocks to foreign
   // hosts (a third-party CDN we never load, attacker-controlled host) still surface
   // (WORLDMONITOR-JP). Suffix check uses a leading `.` so lookalikes like
-  // `worldmonitor.app.evil.com` do NOT match.
+  // `penoptes.space.evil.com` do NOT match.
   //
   // REQUIRE https: protocol — our CSP only allows https: for img-src, so a real
-  // mixed-content regression (`<img src="http://worldmonitor.app/...">`) would be
+  // mixed-content regression (`<img src="http://penoptes.space/...">`) would be
   // blocked by the browser. Suppressing http: blocks on first-party hosts would mask
   // that regression in Sentry. The `cspConnectSrcAllowsHttps` block above uses the
   // same protocol gate for connect-src.
@@ -178,7 +178,7 @@ function shouldSuppressCspViolation(
     try {
       const url = new URL(blockedURI);
       if (url.protocol === 'https:'
-          && (url.hostname === 'worldmonitor.app' || url.hostname.endsWith('.worldmonitor.app'))) return true;
+          && (url.hostname === 'penoptes.space' || url.hostname.endsWith('.penoptes.space'))) return true;
       // Clerk avatar CDN (`img.clerk.com`) — the only cross-origin image host
       // our UI loads (Clerk UserButton avatar). Explicitly allowed by our
       // `img-src https:`, so a block here is the same mutated-policy class as
@@ -212,8 +212,8 @@ function shouldSuppressCspViolation(
   // here: a script one of our OWN trusted scripts injects without carrying the
   // nonce forward is also cross-origin and also blocked, and that is a real
   // first-party defect. WORLDMONITOR-HP holds exactly that shape in its
-  // history — `clerk.worldmonitor.app/npm/@clerk/ui@1/dist/ui.browser.js` and
-  // `www.worldmonitor.app/assets/locale-zh-*.js` blocks through June/July —
+  // history — `clerk.penoptes.space/npm/@clerk/ui@1/dist/ui.browser.js` and
+  // `app.penoptes.space/assets/locale-zh-*.js` blocks through June/July —
   // so the cross-origin invariant is the wrong axis and the vendor host is the
   // right one. Exact parsed hostname (not a suffix) so a
   // `dhfs.heytapimage.com.evil.com` lookalike still surfaces.
@@ -320,7 +320,7 @@ function shouldSuppressCspViolation(
   // Meta Pixel's form-post beacon. An injected server-side GTM tag (stape.io
   // collect breadcrumbs) submitted a form to https://www.facebook.com/tr/
   // (WORLDMONITOR-12G: 23 events from one user). The app ships no Meta Pixel,
-  // and the dashboard's form-action admits only 'self' and api.worldmonitor.app,
+  // and the dashboard's form-action admits only 'self' and api.penoptes.space,
   // so the post is never ours. Exact host, /tr path and form-action only: other
   // facebook.com form targets and /tr under other directives still report.
   if (directive === 'form-action') {
@@ -379,7 +379,7 @@ function shouldSuppressCspViolation(
   // widget-sanitizer iframe), but never CSS — so a `style-src*` block on
   // jsDelivr is by definition third-party
   // injection (WORLDMONITOR-J0 — antd@4 CSS injection, 270 events / 26
-  // users on finance.worldmonitor.app).
+  // users on finance.penoptes.space).
   if (/^style-src(-elem)?$/.test(directive) && /^https:\/\/cdn\.jsdelivr\.net\//.test(blockedURI)) return true;
   // Google Fonts CSS injected by extensions/user-style themes (DM Sans, Syne,
   // Roboto… — families we never reference). The dashboard self-hosts all fonts
@@ -451,7 +451,7 @@ function shouldSuppressCspViolation(
       if (url.protocol === 'https:'
           && ((url.hostname === 'use.typekit.net' && /^\/[^/]+\.css$/.test(url.pathname))
             || (url.hostname === 'p.typekit.net' && url.pathname === '/p.css'))) return true;
-      // unpkg's Leaflet stylesheet. WorldMonitor renders every map with
+      // unpkg's Leaflet stylesheet. Penoptes renders every map with
       // MapLibre/deck.gl and has never depended on Leaflet — the string appears
       // nowhere in src/, api/, public/, index.html or package.json — and this
       // page's style-src is `'self' 'unsafe-inline'` with no cross-origin host,
@@ -644,7 +644,7 @@ initMetaTags();
 installFetchFailureAttribution();
 // In desktop mode, route /api/* calls to the local Tauri sidecar backend.
 installRuntimeFetchPatch();
-// In web production, route RPC calls through api.worldmonitor.app (Cloudflare edge).
+// In web production, route RPC calls through api.penoptes.space (Cloudflare edge).
 installWebApiRedirect();
 // Update tabs running a stale bundle. A deploy that changes CLIENT_COMPAT
 // force-reloads them (the class of bug where users keep a tab open across a

@@ -19,7 +19,7 @@ import { evidenceScreenshot } from './evidence-screenshot';
  *   - The Clerk service module is intercepted to provide a minimal stub
  *     (signed-in user, no-op sign-in, stable token).
  *   - /api/internal/mcp-grant-{context,mint} are route-intercepted per test.
- *   - The api.worldmonitor.app redirect target is route-intercepted so the
+ *   - The api.penoptes.space redirect target is route-intercepted so the
  *     success path never performs a live cross-origin navigation out of CI.
  *     `window.location.assign` CANNOT be patched from page script — Location's
  *     members are [LegacyUnforgeable], so the assignment silently no-ops and the
@@ -28,20 +28,20 @@ import { evidenceScreenshot } from './evidence-screenshot';
 
 const GRANT_PAGE = '/mcp-grant?nonce=test-nonce-e2e';
 const GRANT_REDIRECT =
-  'https://api.worldmonitor.app/oauth/authorize-pro?nonce=test-nonce-e2e&grant=signed-token';
+  'https://api.penoptes.space/oauth/authorize-pro?nonce=test-nonce-e2e&grant=signed-token';
 
 /** Redirects the apex page must refuse. Each one defeats a different weakening
- *  of the `target.origin !== 'https://api.worldmonitor.app'` guard: a bare
+ *  of the `target.origin !== 'https://api.penoptes.space'` guard: a bare
  *  hostname compare, an `endsWith` suffix match, an `includes`/`startsWith`
  *  substring match, and a missing scheme check. A single evil.example.com case
  *  is rejected by every one of those weakenings, so it cannot tell a correct
  *  guard from a broken one. */
 const HOSTILE_REDIRECTS: ReadonlyArray<[label: string, redirect: string]> = [
   ['unrelated host', 'https://evil.example.com/steal?grant=stolen'],
-  ['prefix lookalike', 'https://api.worldmonitor.app.evil.example/oauth/authorize-pro?grant=stolen'],
-  ['userinfo spoof', 'https://api.worldmonitor.app@evil.example/oauth/authorize-pro?grant=stolen'],
-  ['suffix lookalike', 'https://evilworldmonitor.app/oauth/authorize-pro?grant=stolen'],
-  ['scheme downgrade', 'http://api.worldmonitor.app/oauth/authorize-pro?grant=stolen'],
+  ['prefix lookalike', 'https://api.penoptes.space.evil.example/oauth/authorize-pro?grant=stolen'],
+  ['userinfo spoof', 'https://api.penoptes.space@evil.example/oauth/authorize-pro?grant=stolen'],
+  ['suffix lookalike', 'https://evilpenoptes.space/oauth/authorize-pro?grant=stolen'],
+  ['scheme downgrade', 'http://api.penoptes.space/oauth/authorize-pro?grant=stolen'],
   ['non-http scheme', 'javascript:alert(document.domain)'],
 ];
 
@@ -61,7 +61,7 @@ async function stubClerkModule(
   // openSignIn() mounts it, a dismissal removes it, and a completed sign-in sets
   // the user and emits. `isClerkSignInOpen` reads the same DOM the production
   // predicate in src/services/clerk.ts reads.
-  const initialUser = opts.signedOut ? 'null' : "{ id: 'user-a', email: 'e2e@worldmonitor.app' }";
+  const initialUser = opts.signedOut ? 'null' : "{ id: 'user-a', email: 'e2e@penoptes.space' }";
   await page.route('**/services/clerk*', async (route) => {
     await route.fulfill({
       status: 200,
@@ -78,12 +78,12 @@ async function stubClerkModule(
           window.__emitClerkSubscription?.();
         };
         window.__completeClerkSignIn = () => {
-          user = { id: 'user-a', email: 'e2e@worldmonitor.app' };
+          user = { id: 'user-a', email: 'e2e@penoptes.space' };
           document.querySelector('.cl-modalBackdrop')?.remove();
           window.__emitClerkSubscription?.();
         };
         window.__switchClerkUser = () => {
-          user = { id: 'user-b', email: 'other@worldmonitor.app' };
+          user = { id: 'user-b', email: 'other@penoptes.space' };
           window.__emitClerkSubscription?.();
         };
         let blockedLoads = ${opts.blockedLoads ?? 0};
@@ -227,7 +227,7 @@ async function expectConsentPreservedAcrossClerkRefresh(page: Page): Promise<voi
 }
 
 /**
- * Intercept the api.worldmonitor.app redirect target. Returns a getter for the
+ * Intercept the api.penoptes.space redirect target. Returns a getter for the
  * URLs the page actually tried to navigate to, so a test can assert both that
  * the success path navigates and that a refused redirect navigates nowhere.
  */
@@ -235,7 +235,7 @@ async function interceptGrantRedirect(
   page: Page,
 ): Promise<() => string[]> {
   const requested: string[] = [];
-  await page.route('https://api.worldmonitor.app/**', async (route) => {
+  await page.route('https://api.penoptes.space/**', async (route) => {
     requested.push(route.request().url());
     await route.fulfill({
       status: 200,
@@ -251,7 +251,7 @@ function stubContextSuccess(page: Page): ReturnType<Page['route']> {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ client_name: 'Claude Desktop', redirect_host: 'api.worldmonitor.app' }),
+      body: JSON.stringify({ client_name: 'Claude Desktop', redirect_host: 'api.penoptes.space' }),
     });
   });
 }
@@ -289,7 +289,7 @@ async function stubContextSuccessThenRetryable(
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ client_name: 'Claude Desktop', redirect_host: 'api.worldmonitor.app' }),
+      body: JSON.stringify({ client_name: 'Claude Desktop', redirect_host: 'api.penoptes.space' }),
     });
   });
   return { useRetryableDenial: () => { retryable = true; } };
@@ -460,7 +460,7 @@ test.describe('MCP grant consent page (#5654)', () => {
     await expect.poll(() => requests).toBe(1);
     await page.evaluate(() => (window as unknown as { __switchClerkUser: () => void }).__switchClerkUser());
     await expect(page.locator('#consent')).toBeVisible({ timeout: 5000 });
-    await expect(page.locator('#userEmail')).toHaveText('other@worldmonitor.app');
+    await expect(page.locator('#userEmail')).toHaveText('other@penoptes.space');
     const denial = page.waitForResponse(response => response.url().includes('/mcp-grant-context') && response.status() === 403);
     releaseOld();
     await denial;
@@ -514,7 +514,7 @@ test.describe('MCP grant consent page (#5654)', () => {
     await expect(page.locator('#retryContextBtn')).toBeVisible({ timeout: 3000 });
     await page.locator('#retryContextBtn').click();
     await expect(page.locator('#consent')).toBeVisible();
-    await expect(page.locator('#userEmail')).toHaveText('other@worldmonitor.app');
+    await expect(page.locator('#userEmail')).toHaveText('other@penoptes.space');
     for (const release of releases) release();
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     await expect(page.locator('#errorView')).toBeHidden();
@@ -543,7 +543,7 @@ test.describe('MCP grant consent page (#5654)', () => {
         contentType: 'application/json',
         body: JSON.stringify({
           client_name: 'Claude Desktop',
-          redirect_host: 'api.worldmonitor.app',
+          redirect_host: 'api.penoptes.space',
         }),
       });
     });
@@ -552,8 +552,8 @@ test.describe('MCP grant consent page (#5654)', () => {
 
     await expect(page.locator('#consent')).toBeVisible();
     await expect(page.locator('#clientName')).toHaveText('Claude Desktop');
-    await expect(page.locator('#clientHost')).toHaveText('api.worldmonitor.app');
-    await expect(page.locator('#userEmail')).toHaveText('e2e@worldmonitor.app');
+    await expect(page.locator('#clientHost')).toHaveText('api.penoptes.space');
+    await expect(page.locator('#userEmail')).toHaveText('e2e@penoptes.space');
     await expect(page.locator('#loading')).toBeHidden();
     await expect(page.locator('#errorView')).toBeHidden();
     await expect(page.locator('#authorizeBtn')).toBeEnabled();
@@ -659,7 +659,7 @@ test.describe('MCP grant consent page (#5654)', () => {
         contentType: 'application/json',
         body: JSON.stringify({
           client_name: 'Claude Desktop',
-          redirect_host: 'api.worldmonitor.app',
+          redirect_host: 'api.penoptes.space',
         }),
       });
     });
@@ -722,11 +722,11 @@ test.describe('MCP grant consent page (#5654)', () => {
     await expect(page.locator('#authorizeBtn')).toHaveText('Authorizing…');
 
     resolveMint();
-    await page.waitForURL(/^https:\/\/api\.worldmonitor\.app\//);
+    await page.waitForURL(/^https:\/\/api\.penoptes\.space\//);
     expect(requestedRedirects()).toHaveLength(1);
   });
 
-  test('successful mint navigates to the api.worldmonitor.app redirect', async ({ page }) => {
+  test('successful mint navigates to the api.penoptes.space redirect', async ({ page }) => {
     await stubClerkModule(page);
     await stubContextSuccess(page);
     await stubMintSuccess(page);
@@ -736,12 +736,12 @@ test.describe('MCP grant consent page (#5654)', () => {
     await expect(page.locator('#consent')).toBeVisible();
 
     await page.locator('#authorizeBtn').click();
-    await page.waitForURL(/^https:\/\/api\.worldmonitor\.app\//);
+    await page.waitForURL(/^https:\/\/api\.penoptes\.space\//);
 
     // Assert the ORIGIN, not a substring: `toContain` would also be satisfied by
-    // https://api.worldmonitor.app.evil.example/...
+    // https://api.penoptes.space.evil.example/...
     const target = new URL(page.url());
-    expect(target.origin).toBe('https://api.worldmonitor.app');
+    expect(target.origin).toBe('https://api.penoptes.space');
     expect(target.pathname).toBe('/oauth/authorize-pro');
     expect(target.searchParams.get('grant')).toBe('signed-token');
     expect(requestedRedirects()).toHaveLength(1);
@@ -1052,7 +1052,7 @@ test.describe('MCP grant consent page (#5654)', () => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ client_name: 'Claude Desktop', redirect_host: 'api.worldmonitor.app' }),
+        body: JSON.stringify({ client_name: 'Claude Desktop', redirect_host: 'api.penoptes.space' }),
       });
     });
 
@@ -1187,7 +1187,7 @@ test.describe('MCP grant consent page (#5654)', () => {
 // consent screen: it must name the client before sign-in, keep the API-key
 // path reachable without Clerk, and treat write access as an optional extra.
 test.describe('MCP Grant Consent — single consent screen', () => {
-  const KEY_VIEW = 'https://api.worldmonitor.app/oauth/authorize?nonce=test-nonce-e2e';
+  const KEY_VIEW = 'https://api.penoptes.space/oauth/authorize?nonce=test-nonce-e2e';
 
   test('signed out: the sign-in view names the client from the preview read', async ({ page }, testInfo) => {
     const previews: string[] = [];
@@ -1300,7 +1300,7 @@ test.describe('MCP Grant Consent — single consent screen', () => {
       { apiKeyMode: true },
     ).text();
     await page.route(`${KEY_VIEW}`, (route) => route.fulfill({ contentType: 'text/html', body: html }));
-    await page.route('https://api.worldmonitor.app/oauth/authorize', async (route) => {
+    await page.route('https://api.penoptes.space/oauth/authorize', async (route) => {
       expect(route.request().method()).toBe('POST');
       await route.fulfill({
         status: 400,
@@ -1310,12 +1310,12 @@ test.describe('MCP Grant Consent — single consent screen', () => {
     });
 
     await page.goto(KEY_VIEW);
-    await expect(page.locator('#pc')).toHaveAttribute('href', 'https://worldmonitor.app/mcp-grant?nonce=spent-nonce');
+    await expect(page.locator('#pc')).toHaveAttribute('href', 'https://penoptes.space/mcp-grant?nonce=spent-nonce');
     await page.locator('#api_key').fill('wm_wrong');
     await page.locator('#ab').click();
     await expect(page.locator('#ke')).toHaveText('Invalid API key.');
     await expect(page.locator('#nn')).toHaveValue('fresh-nonce');
-    await expect(page.locator('#pc')).toHaveAttribute('href', 'https://worldmonitor.app/mcp-grant?nonce=fresh-nonce');
+    await expect(page.locator('#pc')).toHaveAttribute('href', 'https://penoptes.space/mcp-grant?nonce=fresh-nonce');
   });
 
   test('a terminal error hides the API-key path', async ({ page }) => {
@@ -1367,7 +1367,7 @@ test.describe('MCP Grant Consent — single consent screen', () => {
     await expect(page.locator('#keyAlt')).toBeVisible();
     await expect(page.locator('#keyAltLink')).toHaveAttribute(
       'href',
-      'https://api.worldmonitor.app/oauth/authorize?nonce=test-nonce-e2e',
+      'https://api.penoptes.space/oauth/authorize?nonce=test-nonce-e2e',
     );
   });
 
@@ -1390,7 +1390,7 @@ test.describe('MCP Grant Consent — single consent screen', () => {
     await stubClerkModule(page);
     await stubMintSuccess(page);
     const requestedRedirects = await interceptGrantRedirect(page);
-    const offerUrl = 'https://www.worldmonitor.app/mcp-upgrade?nonce=test-nonce-e2e&utm_source=mcp&utm_medium=oauth&utm_campaign=mcp-paid-funnel&utm_content=mcp-grant';
+    const offerUrl = 'https://app.penoptes.space/mcp-upgrade?nonce=test-nonce-e2e&utm_source=mcp&utm_medium=oauth&utm_campaign=mcp-paid-funnel&utm_content=mcp-grant';
     await page.route('**/api/internal/mcp-grant-context*', async (route) => {
       await route.fulfill({
         status: 200,

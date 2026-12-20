@@ -172,10 +172,10 @@ export class CollectorDeliveryError extends Error {
 /**
  * Identity for the network-layer rejection handed back to the TRACKER.
  *
- * The tracker is third-party code served from abacus.worldmonitor.app and does
+ * The tracker is third-party code served from abacus.penoptes.space and does
  * not handle its own rejection, so a failed beacon surfaced as an unhandled
  * `TypeError: Failed to fetch` — no host in the message, no caller in the stack,
- * and therefore indistinguishable in Sentry from a genuine api.worldmonitor.app
+ * and therefore indistinguishable in Sentry from a genuine api.penoptes.space
  * outage. Five rounds of chunk-name heuristics tried to tell them apart from the
  * stack instead (WORLDMONITOR-VC/VQ/Y4/Z6/ZG); each broke the next time Vite
  * re-partitioned the `window.fetch` trampolines into a different chunk, and the

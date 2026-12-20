@@ -66,7 +66,7 @@ export function contactNotificationHtml(f: {
     bodyHtml: `${emailHeading('New Enterprise Contact', `${escapeHtml(f.name)} from ${escapeHtml(f.organization)}`)}
       ${emailCard(emailFacts(rows), { label: 'Contact' })}
       ${emailCard(message, { label: 'Message' })}`,
-    footerNote: 'Sent from the worldmonitor.app enterprise contact form.',
+    footerNote: 'Sent from the penoptes.space enterprise contact form.',
   });
 }
 
@@ -84,7 +84,7 @@ async function sendNotificationEmail(
     console.error('[contact] RESEND_API_KEY not set — lead stored in Convex but notification NOT sent');
     return false;
   }
-  const notifyEmail = process.env.CONTACT_NOTIFY_EMAIL || 'elie@worldmonitor.app';
+  const notifyEmail = process.env.CONTACT_NOTIFY_EMAIL || 'elie@penoptes.space';
   const emailDomain = (email.split('@')[1] || '').toLowerCase();
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -96,9 +96,9 @@ async function sendNotificationEmail(
         'Authorization': `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: 'World Monitor <noreply@worldmonitor.app>',
+        from: 'Penoptes <noreply@penoptes.space>',
         to: [notifyEmail],
-        subject: `[WM Enterprise] ${sanitizeForSubject(name)} from ${sanitizeForSubject(organization)}`,
+        subject: `[Penoptes Enterprise] ${sanitizeForSubject(name)} from ${sanitizeForSubject(organization)}`,
         html: contactNotificationHtml({ name, email, emailDomain, organization, phone, message, ip, country }),
       }),
     });

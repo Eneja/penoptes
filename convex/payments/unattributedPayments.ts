@@ -5,7 +5,7 @@ import { ResendSendError, sendResendEmail } from "../lib/resendEmail";
 import type { Doc } from "../_generated/dataModel";
 import { EMAIL_AMBER, EMAIL_RED, emailCard, emailFactRow, emailFacts, emailFrame, emailHeading, emailNote, escapeEmailHtml } from "../../shared/email-frame";
 
-const ADMIN_EMAIL = "elie@worldmonitor.app";
+const ADMIN_EMAIL = "elie@penoptes.space";
 
 /**
  * Per-customer quiet period for *uncharged* events only.
@@ -208,7 +208,7 @@ export function unattributedPaymentEmail(record: UnattributedEmailFields, rowId:
           ${row("Product", record.dodoProductId)}
           ${row("Row", rowId)}`), { label: "Payment event", color })}
       ${emailNote(guidance)}`,
-    footerNote: "Sent to the World Monitor ops inbox.",
+    footerNote: "Sent to the Penoptes ops inbox.",
   });
   return { subject, html };
 }
@@ -268,7 +268,7 @@ export const notifyUnattributedPayment = internalAction({
     try {
       result = await sendResendEmail(ctx, {
         apiKey,
-        from: "World Monitor <noreply@worldmonitor.app>",
+        from: "Penoptes <noreply@penoptes.space>",
         to: ADMIN_EMAIL,
         subject,
         html,

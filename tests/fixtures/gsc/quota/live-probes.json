@@ -1,23 +1,23 @@
 {
-  "https://www.worldmonitor.app/": {
+  "https://app.penoptes.space/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://www.worldmonitor.app/compare/worldmonitor-vs-acled/": {
+  "https://app.penoptes.space/compare/worldmonitor-vs-acled/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://www.worldmonitor.app/countries/france/": {
+  "https://app.penoptes.space/countries/france/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://www.worldmonitor.app/pricing.md": {
+  "https://app.penoptes.space/pricing.md": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,

@@ -225,14 +225,14 @@ describe('brief-render — U11 source-link stamping', () => {
       'tracker pins source: magazine',
     );
     assert.ok(
-      html.includes('https://abacus.worldmonitor.app/script.js'),
+      html.includes('https://abacus.penoptes.space/script.js'),
       'umami loader script tag is emitted in the head',
     );
   });
 
   it('tells the umami loader to drop the query string', () => {
     const html = renderBriefMagazine(envelope(), { followedCountries: [] });
-    const loader = html.match(/<script[^>]*abacus\.worldmonitor\.app\/script\.js[^>]*>/)?.[0];
+    const loader = html.match(/<script[^>]*abacus\.penoptes\.space\/script\.js[^>]*>/)?.[0];
     assert.ok(loader, 'umami loader tag present');
     assert.match(
       loader,

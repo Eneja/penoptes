@@ -16,8 +16,8 @@ import { formatUsd } from "../payments/checkoutRecoveryEmailCopy";
 export const LIFECYCLE_STAGES = ["s0", "s1", "s2", "s3", "s4"] as const;
 export type LifecycleStage = (typeof LIFECYCLE_STAGES)[number];
 
-const APP_ORIGIN = "https://www.worldmonitor.app";
-const SUPPORT_EMAIL = "support@worldmonitor.app";
+const APP_ORIGIN = "https://app.penoptes.space";
+const SUPPORT_EMAIL = "support@penoptes.space";
 const UNSUBSCRIBE_MAILTO = `mailto:${SUPPORT_EMAIL}?subject=Unsubscribe%20from%20product%20emails`;
 
 export type LifecycleEmailInput =
@@ -98,14 +98,14 @@ function buildStageCopy(input: LifecycleEmailInput): StageCopy {
       const proUrl = lifecycleUrl("/pro", "s0");
       return {
         kicker: "Welcome",
-        subject: "Your WorldMonitor account is ready — set up your country watch",
+        subject: "Your Penoptes account is ready — set up your country watch",
         preheader: "Follow up to 3 countries free with critical alerts, or unlock full Pro intelligence and daily AI briefs.",
-        heading: "Your WorldMonitor account is live",
+        heading: "Your Penoptes account is live",
         intro: "Your free dashboard tracks live conflicts, markets, infrastructure, and country risk in one view.",
         cardLabel: "Free vs. Pro intelligence",
         facts: [
           ["Free account", "Live global map plus instant critical alerts for up to 3 followed countries"],
-          ["Pro plan", "Daily AI intelligence briefs, WM Analyst, Slack/Telegram/Discord/webhook alerts, and all Pro layers"],
+          ["Pro plan", "Daily AI intelligence briefs, Penoptes Analyst, Slack/Telegram/Discord/webhook alerts, and all Pro layers"],
         ],
         body: "Choose up to 3 countries to watch and turn on free critical alerts in Notification Settings.",
         buttonLabel: "Set up your country watch",
@@ -123,10 +123,10 @@ function buildStageCopy(input: LifecycleEmailInput): StageCopy {
       if (input.trialEligible === false) {
         return {
           kicker: "Country watch",
-          subject: "Pick up to 3 countries to watch on WorldMonitor",
+          subject: "Pick up to 3 countries to watch on Penoptes",
           preheader: "Get free critical alerts for the countries and flashpoints you follow.",
           heading: "Follow the countries you care about",
-          intro: "WorldMonitor can send free real-time alerts when a critical event hits a country you watch.",
+          intro: "Penoptes can send free real-time alerts when a critical event hits a country you watch.",
           cardLabel: "Free watched-country alerts",
           facts: [
             ["Coverage", "Up to 3 followed countries on your free account"],
@@ -141,7 +141,7 @@ function buildStageCopy(input: LifecycleEmailInput): StageCopy {
       const ctaUrl = lifecycleUrl("/dashboard", "s1", { action: "start-digest-trial" });
       return {
         kicker: "7-day Pro brief trial",
-        subject: "Still exploring WorldMonitor? Try the daily Pro brief free for 7 days",
+        subject: "Still exploring Penoptes? Try the daily Pro brief free for 7 days",
         preheader: "No card needed. Daily AI briefs synthesized across global events and your watched countries.",
         heading: "Try the daily Pro intelligence brief for 7 days",
         intro: "If you have not set up a daily watch yet, sample our morning Pro AI intelligence brief free for 7 days.",
@@ -238,10 +238,10 @@ function buildStageCopy(input: LifecycleEmailInput): StageCopy {
         subject: `${countLabel} new ${noun} in ${input.countryName} over the past 7 days`,
         preheader: safeHighlights[0] ?? `Recent activity recorded in ${input.countryName} on WorldMonitor.`,
         heading: `What changed in ${input.countryName}`,
-        intro: `WorldMonitor logged ${countLabel} ${noun} in ${input.countryName} over the past week while you were away.`,
+        intro: `Penoptes logged ${countLabel} ${noun} in ${input.countryName} over the past week while you were away.`,
         cardLabel: `Recent ${input.countryName} activity`,
         bullets: safeHighlights,
-        body: `Open the ${input.countryName} view on WorldMonitor to review the full timeline, map layers, and source links.`,
+        body: `Open the ${input.countryName} view on Penoptes to review the full timeline, map layers, and source links.`,
         buttonLabel: "Open the country page",
         ctaUrl,
         note: `You are seeing ${input.countryName} because it is on your followed-countries watchlist.`,
@@ -252,9 +252,9 @@ function buildStageCopy(input: LifecycleEmailInput): StageCopy {
 
 export function buildLifecycleEmail(input: LifecycleEmailInput): BuiltLifecycleEmail {
   const copy = buildStageCopy(input);
-  const reason = "You received this email because you created a WorldMonitor account.";
+  const reason = "You received this email because you created a Penoptes account.";
   const unsubscribeLabel = input.unsubscribeUrl
-    ? "Unsubscribe from WorldMonitor product emails"
+    ? "Unsubscribe from Penoptes product emails"
     : "Email support to unsubscribe from product emails";
   const unsubscribeHref = input.unsubscribeUrl ?? UNSUBSCRIBE_MAILTO;
 

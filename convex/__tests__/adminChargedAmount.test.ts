@@ -185,9 +185,9 @@ describe("admin new-subscription alert: the amount actually charged", () => {
 
     await deliver(t, "subscription.active", subscriptionData("sub_welcome", ANNUAL.dodoProductId!, "user_welcome", 35999));
     await runDueJobs(t);
-    expect(sends().filter((s) => s.subject.startsWith("Welcome to World Monitor"))).toHaveLength(1);
+    expect(sends().filter((s) => s.subject.startsWith("Welcome to Penoptes"))).toHaveLength(1);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
-    expect(sends().filter((s) => s.subject.startsWith("Welcome to World Monitor"))).toHaveLength(1);
+    expect(sends().filter((s) => s.subject.startsWith("Welcome to Penoptes"))).toHaveLength(1);
   });
 });
 

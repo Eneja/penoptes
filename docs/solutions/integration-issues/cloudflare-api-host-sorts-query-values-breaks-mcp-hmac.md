@@ -1,5 +1,5 @@
 ---
-title: Cloudflare on api.worldmonitor.app sorts query values, so a key-only canonical query broke the internal MCP signature
+title: Cloudflare on api.penoptes.space sorts query values, so a key-only canonical query broke the internal MCP signature
 date: 2026-11-07
 category: integration-issues
 module: mcp internal hmac
@@ -17,11 +17,11 @@ related_components:
 tags: [mcp, hmac, signature, cloudflare, query-string, canonicalization, repeated-params]
 ---
 
-# Cloudflare on api.worldmonitor.app sorts query values, so a key-only canonical query broke the internal MCP signature
+# Cloudflare on api.penoptes.space sorts query values, so a key-only canonical query broke the internal MCP signature
 
 ## Problem
 
-The MCP server signs each downstream Pro data fetch with an HMAC over a canonical form of the request (`server/_shared/mcp-internal-hmac.ts`). The downstream origin is `https://api.worldmonitor.app`. Cloudflare in front of that host sorts the query string, including the values of a repeated key, before the request reaches Vercel. The canonicaliser sorted entries by key only, with a stable sort, so it kept the caller's order of repeated values. The signer hashed `symbols=NVDA&symbols=AAPL`, the verifier hashed `symbols=AAPL&symbols=NVDA`, and the signature failed.
+The MCP server signs each downstream Pro data fetch with an HMAC over a canonical form of the request (`server/_shared/mcp-internal-hmac.ts`). The downstream origin is `https://api.penoptes.space`. Cloudflare in front of that host sorts the query string, including the values of a repeated key, before the request reaches Vercel. The canonicaliser sorted entries by key only, with a stable sort, so it kept the caller's order of repeated values. The signer hashed `symbols=NVDA&symbols=AAPL`, the verifier hashed `symbols=AAPL&symbols=NVDA`, and the signature failed.
 
 Any Pro MCP call with a repeated query parameter whose values were not already sorted failed for every user.
 
@@ -71,7 +71,7 @@ After deploy, a `get_stock_research` `history` call with five unsorted symbols (
 
 ## Prevention
 
-- Assume a proxy in front of `api.worldmonitor.app` may reorder repeated query values. Sort values in a signature, cache key or dedupe hash only for keys whose values form a set. If the order of a repeated key's values carries meaning, send it in a form a reorder cannot change, such as a single comma-joined value.
+- Assume a proxy in front of `api.penoptes.space` may reorder repeated query values. Sort values in a signature, cache key or dedupe hash only for keys whose values form a set. If the order of a repeated key's values carries meaning, send it in a form a reorder cannot change, such as a single comma-joined value.
 - When a signature check fails only for some argument shapes, compare `api.` with `www.` first. That splits edge rewrites from code drift in one probe.
 - Keep regression tests that deliver the request in a different order from the one that was signed.
 

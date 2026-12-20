@@ -28,7 +28,7 @@ export interface ChannelOAuthState {
 
 const COOKIE_MAX_AGE_SECONDS = 600; // matches the state TTL
 const BIND_VALUE_RE = /^[A-Za-z0-9_-]{43}$/;
-const DEFAULT_OPENER_ORIGIN = 'https://worldmonitor.app';
+const DEFAULT_OPENER_ORIGIN = 'https://penoptes.space';
 
 export function channelOAuthCookieName(provider: ChannelOAuthProvider): string {
   return `__Secure-wm_${provider}_oauth`;
@@ -51,7 +51,7 @@ function hashBindValue(provider: ChannelOAuthProvider, value: string): Promise<s
 
 function cookieDomainAttr(req: Request): string {
   const host = (req.headers.get('host') ?? new URL(req.url).host).toLowerCase().replace(/:\d+$/, '');
-  return host === 'worldmonitor.app' || host.endsWith('.worldmonitor.app') ? '; Domain=worldmonitor.app' : '';
+  return host === 'penoptes.space' || host.endsWith('.penoptes.space') ? '; Domain=penoptes.space' : '';
 }
 
 /** The trusted app origin that called `start`. */

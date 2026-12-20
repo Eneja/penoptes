@@ -2,7 +2,7 @@
  * News results for ChatGPT (see host-policy.ts).
  *
  * OpenAI's review rejected the app for summarizing or aggregating news from
- * third-party publishers. WorldMonitor reads headlines from RSS; summaries
+ * third-party publishers. Penoptes reads headlines from RSS; summaries
  * are an opt-in action, not the default. For ChatGPT the summary tools are
  * hidden (CHATGPT_HIDDEN_TOOLS) and this module reduces every news result to
  * pointers: title, publisher, link and time stay; article snippets, LLM

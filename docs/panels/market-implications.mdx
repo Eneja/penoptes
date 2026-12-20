@@ -6,7 +6,7 @@ description: "AI-generated long/short/hedge scenarios with direction, timeframe,
 The **AI Market Implications** panel (internal id `market-implications`) turns today's intelligence and market flow into structured trade scenarios. Each card has a direction (`LONG` / `SHORT` / `HEDGE`), a timeframe, and a transmission-path note explaining *why* the signal was generated.
 
 <Note>
-The cards are unscored narrative scenarios. No card is resolved against market prices, so the panel shows no confidence label, and the cards are not part of the [forecast accuracy scorecard](https://www.worldmonitor.app/accuracy/). The generator still emits a `confidence` field in the API payload; the panel does not display it.
+The cards are unscored narrative scenarios. No card is resolved against market prices, so the panel shows no confidence label, and the cards are not part of the [forecast accuracy scorecard](https://app.penoptes.space/accuracy/). The generator still emits a `confidence` field in the API payload; the panel does not display it.
 </Note>
 
 <Warning>
@@ -46,5 +46,5 @@ Bundled into the forecast cron, which runs approximately hourly. `api/health.js`
 
 ## API reference
 
-- [Intelligence service](https://github.com/koala73/worldmonitor/blob/main/docs/api/IntelligenceService.openapi.yaml) — backing RPCs for the LLM-backed intelligence family.
+- [Intelligence service](https://github.com/Eneja/penoptes/blob/main/docs/api/IntelligenceService.openapi.yaml) — backing RPCs for the LLM-backed intelligence family.
 - Related: [AI Forecasts](/panels/forecast) — same cron produces the forecast feed.

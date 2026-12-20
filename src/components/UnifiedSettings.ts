@@ -2707,7 +2707,7 @@ export class UnifiedSettings {
           return;
         }
         if (result.outcome === 'no-customer') {
-          showToast('Billing portal unavailable. Email support@worldmonitor.app for help.');
+          showToast('Billing portal unavailable. Email support@penoptes.space for help.');
         }
       });
       return;
@@ -2741,7 +2741,7 @@ export class UnifiedSettings {
             return;
           }
           if (result.outcome === 'no-customer') {
-            showToast('Billing portal unavailable. Email support@worldmonitor.app for help.');
+            showToast('Billing portal unavailable. Email support@penoptes.space for help.');
           }
         });
         return;
@@ -2758,7 +2758,7 @@ export class UnifiedSettings {
       return;
     }
     if (notice.ctaKind === 'contact_support') {
-      window.location.href = `mailto:support@worldmonitor.app?subject=${encodeURIComponent('WorldMonitor API plan limit upgrade')}`;
+      window.location.href = `mailto:support@penoptes.space?subject=${encodeURIComponent('Penoptes API plan limit upgrade')}`;
     }
   }
 
@@ -3106,7 +3106,7 @@ export class UnifiedSettings {
         <div class="panel-locked-state settings-access-gate">
           <div class="panel-locked-icon" aria-hidden="true">${lockIcon}</div>
           <h3>API and desktop keys</h3>
-          <p class="panel-locked-desc">Connect your own tools to World Monitor data, or activate Pro in the desktop app.</p>
+          <p class="panel-locked-desc">Connect your own tools to Penoptes data, or activate Pro in the desktop app.</p>
           <p class="panel-locked-desc">Sign in to see the keys available with your plan.</p>
           <button class="panel-locked-cta api-keys-gate-btn" data-dashboard-interaction="signin">Sign In</button>
         </div>`;
@@ -3133,7 +3133,7 @@ export class UnifiedSettings {
       <div class="api-keys-section">
         <div data-plan-limit-notices>${this.renderPlanLimitNotices()}</div>
         <div class="api-keys-header">
-          <p class="api-keys-desc">Create API keys to access WorldMonitor data programmatically. Keys are shown once on creation — store them securely.</p>
+          <p class="api-keys-desc">Create API keys to access Penoptes data programmatically. Keys are shown once on creation — store them securely.</p>
         </div>
         <div class="api-keys-create-form">
           <input type="text" class="api-keys-name-input" placeholder="Key name (e.g. my-app)" aria-label="API key name" maxlength="64" />
@@ -3371,14 +3371,14 @@ export class UnifiedSettings {
       return `
         <div class="panel-locked-state">
           <div class="panel-locked-icon">${upgradeIcon}</div>
-          <div class="panel-locked-desc">Put World Monitor panels on your own site with a scoped embed key.</div>
+          <div class="panel-locked-desc">Put Penoptes panels on your own site with a scoped embed key.</div>
         </div>`;
     }
 
     return `
       <div class="embed-keys-section">
         <div class="embed-keys-header">
-          <p class="embed-keys-desc">Embed keys authorise World Monitor panels on your site and nothing else, and each one is shown once at creation. Paste it into the <code>data-key</code> attribute of the <a class="embed-keys-docs-link" ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/docs/embed-live-map`)}" target="_blank" rel="noopener noreferrer">embed loader</a>.</p>
+          <p class="embed-keys-desc">Embed keys authorise Penoptes panels on your site and nothing else, and each one is shown once at creation. Paste it into the <code>data-key</code> attribute of the <a class="embed-keys-docs-link" ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/docs/embed-live-map`)}" target="_blank" rel="noopener noreferrer">embed loader</a>.</p>
         </div>
         <div class="embed-keys-note">
           <strong>These are meant to be public.</strong> An embed key sits in your page's HTML where anyone can read it — that is the point, and it is why it exists as its own credential. Never put an API key (<code>wm_…</code>) there instead: that one carries your whole REST allowance. New reads with a revoked key are denied within about a minute. Already rendered paid-only panels remain visible until reload. A live map already showing its paid tier holds a session grant for up to 30 more minutes, then drops to the free tier.
@@ -3604,7 +3604,7 @@ export class UnifiedSettings {
         <p class="mcp-agents-plan-note">
           ${signedIn
             ? 'Your free account includes source listings and a few cached datasets: up to 5 calls a day, in up to 3 sessions.'
-            : 'Your agent asks you to sign in with your World Monitor account. A free account includes a few cached datasets: up to 5 calls a day, in up to 3 sessions.'}
+            : 'Your agent asks you to sign in with your Penoptes account. A free account includes a few cached datasets: up to 5 calls a day, in up to 3 sessions.'}
           Pro unlocks every tool.
           <a ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/pro`)}" target="_blank" rel="noopener noreferrer">Compare plans</a>
         </p>`;
@@ -3612,8 +3612,8 @@ export class UnifiedSettings {
     return `
       <div class="mcp-clients-section">
         <div class="mcp-clients-header">
-          <h3 class="mcp-agents-title">Connect World Monitor to your AI agent</h3>
-          <p class="mcp-clients-desc">Pick your assistant and sign in with your World Monitor account. No API key to copy. Each agent gets its own credential you can revoke any time.</p>
+          <h3 class="mcp-agents-title">Connect Penoptes to your AI agent</h3>
+          <p class="mcp-clients-desc">Pick your assistant and sign in with your Penoptes account. No API key to copy. Each agent gets its own credential you can revoke any time.</p>
         </div>
         <div class="mcp-agents-url">
           <span class="mcp-agents-url-label">Server URL</span>

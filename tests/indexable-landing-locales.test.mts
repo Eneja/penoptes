@@ -22,7 +22,7 @@ describe('indexable landing locale registry', () => {
     const english = defaultLandingLocale();
     assert.equal(english.id, 'en');
     assert.equal(english.canonicalPath, '/');
-    assert.equal(english.canonicalUrl, 'https://www.worldmonitor.app/');
+    assert.equal(english.canonicalUrl, 'https://app.penoptes.space/');
     assert.deepEqual(
       nonDefaultLandingLocales().map((locale) => locale.id),
       ['es', 'pt', 'ru', 'fr', 'de', 'ar', 'id', 'ja'],
@@ -33,11 +33,11 @@ describe('indexable landing locale registry', () => {
     assert.equal(portuguese?.ogLocale, 'pt_BR');
     assert.equal(INDEXABLE_LANDING_LOCALES.find((locale) => locale.id === 'ar')?.dir, 'rtl');
     const indonesian = INDEXABLE_LANDING_LOCALES.find((locale) => locale.id === 'id');
-    assert.equal(indonesian?.canonicalUrl, 'https://www.worldmonitor.app/id/');
+    assert.equal(indonesian?.canonicalUrl, 'https://app.penoptes.space/id/');
     assert.equal(indonesian?.htmlLang, 'id');
     assert.equal(indonesian?.ogLocale, 'id_ID');
     const japanese = INDEXABLE_LANDING_LOCALES.find((locale) => locale.id === 'ja');
-    assert.equal(japanese?.canonicalUrl, 'https://www.worldmonitor.app/ja/');
+    assert.equal(japanese?.canonicalUrl, 'https://app.penoptes.space/ja/');
     assert.equal(japanese?.htmlLang, 'ja');
     assert.equal(japanese?.ogLocale, 'ja_JP');
   });
@@ -56,7 +56,7 @@ describe('indexable landing locale registry', () => {
   it('publishes a reciprocal cluster without query-string targets', () => {
     const cluster = landingHreflangCluster();
     assert.equal(cluster[0]?.hreflang, 'x-default');
-    assert.equal(cluster[0]?.href, 'https://www.worldmonitor.app/');
+    assert.equal(cluster[0]?.href, 'https://app.penoptes.space/');
     const codes = cluster.map((entry) => entry.hreflang);
     assert.deepEqual(codes, ['x-default', 'en', 'es', 'pt-BR', 'ru', 'fr', 'de', 'ar', 'id', 'ja']);
     assert.equal(new Set(codes).size, codes.length);
@@ -77,7 +77,7 @@ describe('indexable landing locale registry', () => {
       assert.equal(slash.destination, locale.canonicalPath);
       const host = vercelConfig.redirects.find((rule) => rule.source === `/${locale.pathSegment}/:match(.*)`);
       assert.ok(host, `variant hosts must send /${locale.pathSegment}/ to www`);
-      assert.equal(host.destination, `https://www.worldmonitor.app/${locale.pathSegment}/:match`);
+      assert.equal(host.destination, `https://app.penoptes.space/${locale.pathSegment}/:match`);
       assert.ok(
         (AGENT_NOT_FOUND_PASSTHROUGH_PREFIXES as readonly string[]).includes(`/${locale.pathSegment}`),
         `/${locale.pathSegment} must not 404 the prerendered landing`,
@@ -97,17 +97,17 @@ describe('indexable landing locale registry', () => {
       `<!doctype html><html lang="en"><head>
         <title>English title</title>
         <meta name="description" content="English description" />
-        <link rel="canonical" href="https://www.worldmonitor.app/" />
-        <link rel="alternate" hreflang="x-default" href="https://www.worldmonitor.app/" />
-        <link rel="alternate" hreflang="en" href="https://www.worldmonitor.app/" />
+        <link rel="canonical" href="https://app.penoptes.space/" />
+        <link rel="alternate" hreflang="x-default" href="https://app.penoptes.space/" />
+        <link rel="alternate" hreflang="en" href="https://app.penoptes.space/" />
         <meta property="og:title" content="English og" />
         <meta property="og:description" content="English og description" />
-        <meta property="og:url" content="https://www.worldmonitor.app/" />
+        <meta property="og:url" content="https://app.penoptes.space/" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:title" content="English og" />
         <meta name="twitter:description" content="English twitter" />
-        <script type="application/ld+json">{"@type":"WebSite","@id":"https://www.worldmonitor.app/#website","inLanguage":"en"}</script>
-        <script type="application/ld+json">{"@type":"WebPage","@id":"https://www.worldmonitor.app/#webpage","url":"https://www.worldmonitor.app/","name":"English og","description":"English description"}</script>
+        <script type="application/ld+json">{"@type":"WebSite","@id":"https://app.penoptes.space/#website","inLanguage":"en"}</script>
+        <script type="application/ld+json">{"@type":"WebPage","@id":"https://app.penoptes.space/#webpage","url":"https://app.penoptes.space/","name":"English og","description":"English description"}</script>
         <script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"English q","acceptedAnswer":{"@type":"Answer","text":"English a"}}]}</script>
         </head><body><div id="root"></div></body></html>`,
       spanish,
@@ -121,12 +121,12 @@ describe('indexable landing locale registry', () => {
     );
     assert.match(html, /<html lang="es"/);
     assert.match(html, /<title>Titulo ES<\/title>/);
-    assert.match(html, /rel="canonical" href="https:\/\/www.worldmonitor.app\/es\/"/);
-    assert.match(html, /hreflang="es" href="https:\/\/www.worldmonitor.app\/es\/"/);
-    assert.match(html, /hreflang="x-default" href="https:\/\/www.worldmonitor.app\/"/);
+    assert.match(html, /rel="canonical" href="https:\/\/app.penoptes.space\/es\/"/);
+    assert.match(html, /hreflang="es" href="https:\/\/app.penoptes.space\/es\/"/);
+    assert.match(html, /hreflang="x-default" href="https:\/\/app.penoptes.space\/"/);
     assert.match(html, /og:locale" content="es_ES"/);
     assert.match(html, /data-wm-prerender-lang="es"/);
-    assert.match(html, /"@id":"https:\/\/www.worldmonitor.app\/es\/#webpage"/);
+    assert.match(html, /"@id":"https:\/\/app.penoptes.space\/es\/#webpage"/);
     assert.match(html, /"inLanguage":"en"/);
     assert.match(html, /"name":"Pregunta"/);
   });
@@ -141,7 +141,7 @@ describe('indexable landing locale registry', () => {
         <meta property="og:title" content="English og" />
         <noscript><link rel="stylesheet" href="/pro/assets/index.css"></noscript>
         </head><body>
-        <noscript><div><h2>World Monitor — English fallback</h2><p>English copy</p></div></noscript>
+        <noscript><div><h2>Penoptes — English fallback</h2><p>English copy</p></div></noscript>
         <div id="root"></div></body></html>`,
       spanish,
       {
@@ -165,9 +165,9 @@ describe('indexable landing locale registry', () => {
       `<!doctype html><html lang="en"><head>
         <title>Template title</title>
         <meta name="description" content="Template description" />
-        <link rel="canonical" href="https://www.worldmonitor.app/" />
-        <link rel="alternate" hreflang="x-default" href="https://www.worldmonitor.app/" />
-        <link rel="alternate" hreflang="en" href="https://www.worldmonitor.app/" />
+        <link rel="canonical" href="https://app.penoptes.space/" />
+        <link rel="alternate" hreflang="x-default" href="https://app.penoptes.space/" />
+        <link rel="alternate" hreflang="en" href="https://app.penoptes.space/" />
         <meta property="og:description" content="Template og description" />
         <meta name="twitter:description" content="Template twitter description" />
         </head><body>
@@ -187,8 +187,8 @@ describe('indexable landing locale registry', () => {
     assert.match(html, /<meta property="og:description" content="Template og description" \/>/);
     assert.match(html, /<meta name="twitter:description" content="Template twitter description" \/>/);
     assert.match(html, /<noscript>/, 'English keeps its noscript fallback');
-    assert.match(html, /rel="canonical" href="https:\/\/www.worldmonitor.app\/"/);
-    assert.match(html, /hreflang="es" href="https:\/\/www.worldmonitor.app\/es\/"/);
+    assert.match(html, /rel="canonical" href="https:\/\/app.penoptes.space\/"/);
+    assert.match(html, /hreflang="es" href="https:\/\/app.penoptes.space\/es\/"/);
     assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1);
     assert.match(html, /data-wm-prerender-lang="en"/);
   });

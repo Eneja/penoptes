@@ -83,7 +83,7 @@ jobs:
           test -n "${MCP_REGISTRY_PRIVATE_KEY}"
           for attempt in 1 2 3; do
             ./mcp-publisher login http \
-              --domain worldmonitor.app \
+              --domain penoptes.space \
               --private-key "${MCP_REGISTRY_PRIVATE_KEY}" && exit 0
             echo "::warning::registry login attempt ${attempt}/3 failed"
             sleep $((attempt * 10))

@@ -24,7 +24,7 @@ const UPGRADE_PAGE = '/mcp-upgrade?nonce=test-nonce-upgrade&utm_content=refusal'
 const DODO_CHECKOUT_URL = 'https://checkout.dodopayments.com/session/cks_e2e_mcp';
 
 async function stubClerkModule(page: Page, opts: { signedOut?: boolean } = {}): Promise<void> {
-  const initialUser = opts.signedOut ? 'null' : "{ id: 'user-e2e', email: 'analyst@worldmonitor.app' }";
+  const initialUser = opts.signedOut ? 'null' : "{ id: 'user-e2e', email: 'analyst@penoptes.space' }";
   await page.route('**/services/clerk*', async (route) => {
     await route.fulfill({
       status: 200,
@@ -83,7 +83,7 @@ test.describe('/mcp-upgrade page', () => {
           proof: 'oauth_nonce',
           clientName: 'Claude Code',
           nonceLive: true,
-          nonceReturnUrl: 'https://worldmonitor.app/mcp-grant?nonce=test-nonce-upgrade',
+          nonceReturnUrl: 'https://penoptes.space/mcp-grant?nonce=test-nonce-upgrade',
           offer: {
             planKey: 'pro_monthly_mcp',
             displayName: 'Pro Monthly (MCP)',
@@ -126,7 +126,7 @@ test.describe('/mcp-upgrade page', () => {
     await expect(page.locator('#offerStandardPrice')).toHaveText('$39.99/mo');
     await expect(page.locator('#offerSavings')).toBeVisible();
     await expect(page.locator('#offerSavings')).toHaveText('Save 63%');
-    await expect(page.locator('#eligibleEmail')).toHaveText('analyst@worldmonitor.app');
+    await expect(page.locator('#eligibleEmail')).toHaveText('analyst@penoptes.space');
     await expect(page.locator('#checkoutBtn')).toContainText('$14.99/mo');
     await evidenceScreenshot(page, { path: join(EVIDENCE_DIR, 'mcp-upgrade-eligible-desktop.png'), fullPage: true });
 
@@ -173,7 +173,7 @@ test.describe('/mcp-upgrade page', () => {
     await expect(page).toHaveTitle('Upgrade MCP Access — WorldMonitor');
     await expect(page.locator('#signInView')).toBeVisible();
     await expect(page.locator('#signInTitle')).toHaveText('Sign in to view your MCP upgrade');
-    await expect(page.locator('#signInBtn')).toHaveText('Sign in with World Monitor');
+    await expect(page.locator('#signInBtn')).toHaveText('Sign in with Penoptes');
     await expect(page.locator('body')).not.toContainText('14.99');
     await expect(page.locator('body')).not.toContainText('39.99');
     await expect(page.locator('body')).not.toContainText('63%');
@@ -213,7 +213,7 @@ test.describe('/mcp-upgrade page', () => {
           tier: 1,
           nonceLive: true,
           clientName: 'Claude Code',
-          nonceReturnUrl: 'https://worldmonitor.app/mcp-grant?nonce=stored-nonce-e2e',
+          nonceReturnUrl: 'https://penoptes.space/mcp-grant?nonce=stored-nonce-e2e',
         }),
       });
     });
@@ -226,11 +226,11 @@ test.describe('/mcp-upgrade page', () => {
     await page.goto('/mcp-upgrade?checkout=success');
 
     await expect(page.locator('#activeView')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('#activeTitle')).toHaveText('WorldMonitor Pro is unlocked');
+    await expect(page.locator('#activeTitle')).toHaveText('Penoptes Pro is unlocked');
     await expect(page.locator('#finishConnectBtn')).toBeVisible();
     await expect(page.locator('#finishConnectBtn')).toHaveAttribute(
       'href',
-      'https://worldmonitor.app/mcp-grant?nonce=stored-nonce-e2e',
+      'https://penoptes.space/mcp-grant?nonce=stored-nonce-e2e',
     );
     expect(pollCalls).toBeGreaterThanOrEqual(2);
     await evidenceScreenshot(page, { path: join(EVIDENCE_DIR, 'mcp-upgrade-unlocked-desktop.png'), fullPage: true });
@@ -403,7 +403,7 @@ test.describe('/mcp-upgrade page', () => {
           contentType: 'application/json',
           body: JSON.stringify({
             status: 'payment_failed',
-            billingPortalUrl: 'https://www.worldmonitor.app/dashboard?billing=portal',
+            billingPortalUrl: 'https://app.penoptes.space/dashboard?billing=portal',
           }),
         });
         return;
@@ -429,7 +429,7 @@ test.describe('/mcp-upgrade page', () => {
     await expect(page.locator('#ineligibleTitle')).toHaveText('Update your payment method');
     await expect(page.locator('#ineligiblePrimaryLink')).toHaveAttribute(
       'href',
-      'https://www.worldmonitor.app/dashboard?billing=portal',
+      'https://app.penoptes.space/dashboard?billing=portal',
     );
     expect(pollCalls).toBe(1);
 
@@ -449,13 +449,13 @@ test.describe('/mcp-upgrade page', () => {
     await page.evaluate(() => {
       (window as unknown as { __stubSignInAs: (u: { id: string; email: string }) => void }).__stubSignInAs({
         id: 'user-switched',
-        email: 'switched@worldmonitor.app',
+        email: 'switched@penoptes.space',
       });
     });
 
     await expect(page.locator('#activeView')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('#activeTitle')).toHaveText('WorldMonitor Pro is unlocked');
-    await expect(page.locator('#activeEmail')).toHaveText('switched@worldmonitor.app');
+    await expect(page.locator('#activeTitle')).toHaveText('Penoptes Pro is unlocked');
+    await expect(page.locator('#activeEmail')).toHaveText('switched@penoptes.space');
     expect(pollCalls).toBe(2);
   });
 
@@ -497,7 +497,7 @@ test.describe('/mcp-upgrade page', () => {
     // No wm_mcp_upgrade_checkout_user set (a checkout opened in another tab or browser)
     await page.goto('/mcp-upgrade?checkout=success');
     await expect(page.locator('#activeView')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('#activeTitle')).toHaveText('WorldMonitor Pro is unlocked');
+    await expect(page.locator('#activeTitle')).toHaveText('Penoptes Pro is unlocked');
     expect(pollCalls).toBe(2);
 
     // Transient null session token while Clerk user is signed in must NOT trap on #signInView

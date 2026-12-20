@@ -21,7 +21,7 @@ const COMPLETE: BrowserSignInOutcome = { status: 'complete', createdSessionId: '
 function deps(overrides: Partial<BrowserSignInDeps> = {}) {
   const log: string[] = [];
   const base: BrowserSignInDeps = {
-    fapiHost: 'clerk.worldmonitor.app',
+    fapiHost: 'clerk.penoptes.space',
     start: async (fapiHost) => { log.push(`start:${fapiHost}`); },
     finish: async () => { log.push('finish'); return COMPLETE; },
     cancel: async () => { log.push('cancel'); },
@@ -44,7 +44,7 @@ describe('runDesktopBrowserSignIn', () => {
     assert.equal(await runDesktopBrowserSignIn(d), 'signed_in');
     assert.deepEqual(log, [
       'waiting',
-      'start:clerk.worldmonitor.app',
+      'start:clerk.penoptes.space',
       'dismiss',
       'finish',
       'reload',

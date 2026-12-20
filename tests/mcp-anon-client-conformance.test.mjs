@@ -55,9 +55,9 @@ describe('api/mcp.ts — anonymous strict-client conformance (#4937)', () => {
     // walk stays hermetic.
     globalThis.fetch = async (input) => {
       const roots = {
-        'https://www.worldmonitor.app/plugin/plugin.html': 'pluginRoot',
-        'https://www.worldmonitor.app/plugin/country.html': 'countryRoot',
-        'https://www.worldmonitor.app/plugin/market.html': 'marketRoot',
+        'https://app.penoptes.space/plugin/plugin.html': 'pluginRoot',
+        'https://app.penoptes.space/plugin/country.html': 'countryRoot',
+        'https://app.penoptes.space/plugin/market.html': 'marketRoot',
       };
       if (roots[String(input)]) {
         return new Response(`<!DOCTYPE html><html><head></head><body><main id="${roots[String(input)]}"></main></body></html>`, {

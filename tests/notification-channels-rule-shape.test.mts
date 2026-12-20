@@ -35,10 +35,10 @@ async function importFreshNotificationChannels() {
 }
 
 function makeRequest(body: Record<string, unknown>): Request {
-  return new Request('https://worldmonitor.app/api/notification-channels', {
+  return new Request('https://penoptes.space/api/notification-channels', {
     method: 'POST',
     headers: {
-      Origin: 'https://worldmonitor.app',
+      Origin: 'https://penoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },
@@ -106,7 +106,7 @@ describe('/api/notification-channels alert-rule shape bounds', () => {
       const payload = await res.json() as { error: string; message?: string };
       assert.equal(payload.error, code);
       assert.ok(payload.message, 'carries a human-readable message');
-      assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://worldmonitor.app');
+      assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space');
       assert.deepEqual(relayBodies, []);
     });
   }

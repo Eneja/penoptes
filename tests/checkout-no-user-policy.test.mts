@@ -8,7 +8,7 @@ describe('decideNoUserPathOutcome', () => {
     assert.equal(outcome.kind, 'redirect-pro');
     assert.equal(outcome.persist, false);
     if (outcome.kind === 'redirect-pro') {
-      assert.equal(outcome.redirectUrl, 'https://worldmonitor.app/pro');
+      assert.equal(outcome.redirectUrl, 'https://penoptes.space/pro');
     }
   });
 
@@ -32,7 +32,7 @@ describe('runNoUserPath effect sequencing', () => {
   }
 
   it('redirect path navigates and performs NO persistence at all', () => {
-    assert.deepEqual(record(true), ['navigate:https://worldmonitor.app/pro']);
+    assert.deepEqual(record(true), ['navigate:https://penoptes.space/pro']);
   });
 
   it('inline path persists intent AND attempt BEFORE opening sign-in', () => {

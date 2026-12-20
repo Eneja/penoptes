@@ -305,7 +305,7 @@ describe('UnifiedSettings corporate-domain Pro Business & team-seat nudge', () =
     mockSubscription = proSubscription(planKey);
     const html = await renderSettled();
     expect(html).toContain('data-corporate-upgrade-nudge="acme-intel.com"');
-    expect(html).toContain('Using World Monitor at acme-intel.com?');
+    expect(html).toContain('Using Penoptes at acme-intel.com?');
     expect(html).toContain('Pro is a personal license for one user.');
     expect(html).toContain(BUTTON);
     expect(html).toContain('class="upgrade-corporate-team-link"');
@@ -316,7 +316,7 @@ describe('UnifiedSettings corporate-domain Pro Business & team-seat nudge', () =
     'analyst@gmail.com',
     'analyst@proton.me',
     'analyst@outlook.com',
-    'staff@worldmonitor.app',
+    'staff@penoptes.space',
     'owner@example.com',
   ])('keeps the plain upgrade button without corporate callout for %s', async (email) => {
     session.user = { id: 'A', name: 'User', email, role: 'pro' };
@@ -376,7 +376,7 @@ describe('UnifiedSettings corporate-domain Pro Business & team-seat nudge', () =
     session.user = { id: 'A', name: 'Analyst', email: 'analyst@newcorp.io', role: 'pro' };
     for (const cb of authListeners) cb(session);
     expect(internal.overlay.querySelector('.upgrade-corporate-callout')?.getAttribute('data-corporate-upgrade-nudge')).toBe('newcorp.io');
-    expect(internal.overlay.querySelector('.upgrade-corporate-callout-title')?.textContent).toBe('Using World Monitor at newcorp.io?');
+    expect(internal.overlay.querySelector('.upgrade-corporate-callout-title')?.textContent).toBe('Using Penoptes at newcorp.io?');
 
     // Same user id 'A', switched to a personal Gmail address -> callout removed.
     session.user = { id: 'A', name: 'Analyst', email: 'analyst@gmail.com', role: 'pro' };

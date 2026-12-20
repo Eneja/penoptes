@@ -25,7 +25,7 @@
     "noiseTitle": "Wissen Sie es zuerst",
     "noiseDesc": "AIS-Anomalie → Brent-Spike → Ihr Slack in unter einer Minute. Signal, nicht Schlagzeilen.",
     "fasterTitle": "Fragen Sie alles",
-    "fasterDesc": "Chatten Sie mit denselben Live-Services, die Ihr Dashboard sieht. WM Analyst, immer aktiv.",
+    "fasterDesc": "Chatten Sie mit denselben Live-Services, die Ihr Dashboard sieht. Penoptes Analyst, immer aktiv.",
     "controlTitle": "Bauen Sie alles",
     "controlDesc": "Custom Widget Builder (HTML/CSS/JS + KI) plus MCP für Ihre eigenen KI-Workflows.",
     "deeperTitle": "Wachen Sie informiert auf",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Fragen Sie sie",
-    "askItDesc": "WM Analyst Chat. Live-Services in einfachem Englisch abfragbar.",
+    "askItDesc": "Penoptes Analyst Chat. Live-Services in einfachem Englisch abfragbar.",
     "subscribeIt": "Abonnieren Sie sie",
     "subscribeItDesc": "KI-Digest in Ihrem Takt: täglich, zweimal täglich oder wöchentlich. Slack, Teams, Discord, Telegram, E-Mail, Webhook.",
     "buildOnIt": "Bauen Sie darauf auf",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · E-Mail · Webhook · AES-256 verschlüsselt · Ruhezeiten"
   },
   "livePreview": {
-    "windowTitle": "worldmonitor.app — Live-Dashboard",
+    "windowTitle": "penoptes.space — Live-Dashboard",
     "openFullScreen": "Vollbild öffnen",
     "tryLiveDashboard": "Live-Dashboard testen",
-    "iframeTitle": "World Monitor — Live-Intelligence-Dashboard",
+    "iframeTitle": "Penoptes — Live-Intelligence-Dashboard",
     "description": "3D-WebGL-Globus · interaktive Kartenebenen · Echtzeit-Markt-, Makro-, geopolitische, Energie- und Infrastrukturdaten"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Erreichte Länder"
   },
   "audience": {
-    "title": "Für wen ist World Monitor entwickelt?",
+    "title": "Für wen ist Penoptes entwickelt?",
     "investorsTitle": "Investoren & Portfolio-Manager",
     "investorsDesc": "Verfolgen Sie globale Aktien, Analystenziele, Bewertungsmetriken und Makroindikatoren neben geopolitischen Risiko-Signalen.",
     "tradersTitle": "Energie- & Rohstoff-Trader",
@@ -107,7 +107,7 @@
   },
   "apiSection": {
     "apiTier": "API-STUFE",
-    "title": "Wie nutzen APIs und Agenten World Monitor?",
+    "title": "Wie nutzen APIs und Agenten Penoptes?",
     "subtitle": "Für Entwickler, Analysten und Teams, die auf World-Monitor-Daten aufbauen. Separat von Pro — nutzen Sie beides oder eines.",
     "restApi": "REST API über Service-Domains – offizielle SDKs für JavaScript, Python, Ruby, Go",
     "authenticated": "Pro Schlüssel authentifiziert, rate-limited pro Stufe",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "ENTERPRISE-STUFE",
-    "title": "Was ist in World Monitor Enterprise enthalten?",
+    "title": "Was ist in Penoptes Enterprise enthalten?",
     "subtitle": "Für Regierungen, Institutionen, Trading Desks und Organisationen, die die volle Plattform mit maximaler Sicherheit, KI-Agenten, TV-Apps und Datentiefe brauchen.",
     "security": "Sicherheit auf Behördenniveau, per Vertrag",
     "securityDesc": "Per Vertrag: Air-Gap-Bereitstellung, On-Premises-Docker, dedizierter Cloud-Tenant, SSO/MFA, vollständiger Audit-Trail und ein Weg zu SOC 2 Type II.",
     "aiAgents": "KI-Agenten & MCP",
-    "aiAgentsDesc": "Autonome Intelligence-Agenten mit Investor-Personas. Binden Sie World Monitor als Tool an Claude, GPT oder eigene LLMs via MCP an.",
+    "aiAgentsDesc": "Autonome Intelligence-Agenten mit Investor-Personas. Binden Sie Penoptes als Tool an Claude, GPT oder eigene LLMs via MCP an.",
     "dataLayers": "Erweiterte Datenebenen",
     "dataLayersDesc": "Zehntausende Infrastruktur-Assets weltweit kartiert. Satellitenbilder mit Änderungserkennung und SAR, per Vertrag.",
     "connectors": "Daten-Connectors",
@@ -157,10 +157,10 @@
     "submitContact": "Nachricht senden",
     "contactSending": "Sende...",
     "contactSent": "Nachricht gesendet. Wir melden uns.",
-    "contactFailed": "Senden fehlgeschlagen. Schreiben Sie an enterprise@worldmonitor.app"
+    "contactFailed": "Senden fehlgeschlagen. Schreiben Sie an enterprise@penoptes.space"
   },
   "pricingTable": {
-    "title": "Wie unterscheiden sich die World Monitor-Pläne?",
+    "title": "Wie unterscheiden sich die Penoptes-Pläne?",
     "feature": "Funktion",
     "rowPrice": "Preis",
     "rowLicense": "Lizenz",
@@ -192,8 +192,8 @@
     "noteBelow": "Die Kernplattform bleibt kostenlos. Bezahlpläne schalten Equity Research, Makroanalytik, KI-Briefings und organisatorische Nutzung frei."
   },
   "faq": {
-    "title": "Häufig gestellte Fragen zu World Monitor Pro",
-    "q1": "Ist World Monitor weiterhin kostenlos?",
+    "title": "Häufig gestellte Fragen zu Penoptes Pro",
+    "q1": "Ist Penoptes weiterhin kostenlos?",
     "a1": "Ja. Die Kernplattform bleibt kostenlos. Pro bietet Aktienforschung, Makro-Analysen und KI-Briefings. Pro Business fügt die kommerzielle Lizenz und Datenexport hinzu. Enterprise bietet Team-Deployments und TV-Apps.",
     "q2": "Warum für Pro bezahlen?",
     "a2": "Pro ist für Investoren, Analysten und Profis, die Aktien-Monitoring, geopolitische Analyse, Wirtschaftsanalytik und KI-gestützte tägliche Briefings wollen — alles in einem Konto.",
@@ -202,17 +202,17 @@
     "q4": "Kann ich mit Pro starten und später upgraden?",
     "a4": "Ja. Pro ist für persönliche Nutzung. Pro Business (49,99 €/Monat) fügt die kommerzielle Lizenz, Datenexport, 25 Dashboards und 250 MCP-Aufrufe/Tag hinzu. API-Pläne decken programmgesteuerten Zugriff ab, und Enterprise deckt benutzerdefinierte Deployments ab. Um von Pro zu Pro Business zu wechseln, wählen Sie angemeldet Pro Business: Ihr Abonnement wird umgestellt, Sie sehen den heutigen Betrag vor der Bestätigung, und der Abrechnungszeitraum beginnt an diesem Tag neu.",
     "q5": "Ist das nur für Konflikt-Monitoring?",
-    "a5": "Nein. World Monitor ist vor allem eine globale Intelligence-Plattform für Aktienmärkte, Makroökonomie, geopolitische Analyse, Energie, Infrastruktur und mehr. Konflikt-Tracking ist eine von vielen Fähigkeiten — nicht der Fokus.",
+    "a5": "Nein. Penoptes ist vor allem eine globale Intelligence-Plattform für Aktienmärkte, Makroökonomie, geopolitische Analyse, Energie, Infrastruktur und mehr. Konflikt-Tracking ist eine von vielen Fähigkeiten — nicht der Fokus.",
     "q6": "Warum bleibt die Kernplattform kostenlos?",
     "a6": "Weil öffentlicher Zugang wichtig ist. Bezahlpläne finanzieren tiefere Workflows für ernsthafte Nutzer und Organisationen.",
     "q7": "Kann ich weiterhin meine eigenen API-Schlüssel nutzen?",
-    "a7": "Ja. Eine selbst gehostete Kopie oder die Desktop-App läuft auf Ihren eigenen Schlüsseln ohne Plan von uns, einschließlich Ihrer eigenen AI: OpenRouter, ein lokales Ollama oder auf einer selbst gehosteten Kopie ein beliebiger OpenAI-kompatibler Endpunkt wie Ihre eigene OpenAI API. Auf worldmonitor.app bedeutet Pro, dass Sie sich nicht für separate Dienste registrieren müssen.",
+    "a7": "Ja. Eine selbst gehostete Kopie oder die Desktop-App läuft auf Ihren eigenen Schlüsseln ohne Plan von uns, einschließlich Ihrer eigenen AI: OpenRouter, ein lokales Ollama oder auf einer selbst gehosteten Kopie ein beliebiger OpenAI-kompatibler Endpunkt wie Ihre eigene OpenAI API. Auf penoptes.space bedeutet Pro, dass Sie sich nicht für separate Dienste registrieren müssen.",
     "q8": "Was ist MCP?",
-    "a8": "MCP ermöglicht es KI-Agenten – Claude, GPT, benutzerdefinierten LLMs – World Monitor als Werkzeug zu nutzen und registrierte Services abzufragen. In Pro enthalten. Enterprise fügt private MCP-Server und benutzerdefinierte Deployments hinzu.",
+    "a8": "MCP ermöglicht es KI-Agenten – Claude, GPT, benutzerdefinierten LLMs – Penoptes als Werkzeug zu nutzen und registrierte Services abzufragen. In Pro enthalten. Enterprise fügt private MCP-Server und benutzerdefinierte Deployments hinzu.",
     "q9": "Kann ich eigene Panels bauen?",
     "a9": "Ja. Pro beinhaltet den Custom Widget Builder — bauen Sie Panels aus HTML, CSS und JavaScript, mit KI-unterstützter Modifikation.",
-    "q10": "Kann ich Claude oder GPT an World Monitor anbinden?",
-    "a10": "Ja. MCP ist in Pro enthalten — verbinden Sie World Monitor mit Claude, GPT oder jedem MCP-kompatiblen LLM als Live-Tool.",
+    "q10": "Kann ich Claude oder GPT an Penoptes anbinden?",
+    "a10": "Ja. MCP ist in Pro enthalten — verbinden Sie Penoptes mit Claude, GPT oder jedem MCP-kompatiblen LLM als Live-Tool.",
     "q11": "Wie personalisiert ist der Digest?",
     "a11": "Wählen Sie Ihren Rhythmus – täglich, zweimal täglich oder wöchentlich. Wir bewerten jede überwachte Story gegen Ihre Warnregeln und Watchlist neu, deduplizieren über Quellen und senden bis zu 30 bewertete Elemente mit KI-Bewertung und zu beobachtenden Signalen in Ihren Kontext. Echtzeit-Warnungen sind auch für kritische Events verfügbar.",
     "q12": "Wie hoch ist die Refresh-Rate?",
@@ -220,11 +220,11 @@
     "q13": "Wohin gehen meine Daten?",
     "a13": "Benachrichtigungskanäle sind AES-256 verschlüsselt im Ruhezustand. Digests verlassen unsere Pipeline nie unredigiert.",
     "q14": "Ich bezahle bereits für ChatGPT oder Claude. Was bietet Pro zusätzlich?",
-    "a14": "Die Daten, die Ihr Modell nicht hat. Pro bietet Ihnen Live-Feeds, Schiffs- und Flugzeugverfolgung, Markt- und Konfliktdaten, korreliert und bewertet, sowie Benachrichtigungen und durchsuchbaren Verlauf. Verbinden Sie Ihr eigenes ChatGPT oder Claude über MCP, und es funktioniert mit diesen Daten. Bevorzugen Sie, alles auf Ihren eigenen Schlüsseln zu betreiben? Hosten Sie World Monitor kostenlos selbst."
+    "a14": "Die Daten, die Ihr Modell nicht hat. Pro bietet Ihnen Live-Feeds, Schiffs- und Flugzeugverfolgung, Markt- und Konfliktdaten, korreliert und bewertet, sowie Benachrichtigungen und durchsuchbaren Verlauf. Verbinden Sie Ihr eigenes ChatGPT oder Claude über MCP, und es funktioniert mit diesen Daten. Bevorzugen Sie, alles auf Ihren eigenen Schlüsseln zu betreiben? Hosten Sie Penoptes kostenlos selbst."
   },
   "finalCta": {
     "title": "Wie starte ich mit Pro oder spreche mit dem Vertrieb?",
-    "subtitle": "Nutzen Sie World Monitor weiter kostenlos oder upgraden Sie für Equity Research, Makroanalytik und KI-Briefings. Wenn Ihre Organisation Team-Zugang, TV-Apps oder API-Support braucht, sprechen Sie mit uns.",
+    "subtitle": "Nutzen Sie Penoptes weiter kostenlos oder upgraden Sie für Equity Research, Makroanalytik und KI-Briefings. Wenn Ihre Organisation Team-Zugang, TV-Apps oder API-Support braucht, sprechen Sie mit uns.",
     "talkToSales": "Vertrieb kontaktieren"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "Bald",
   "meta": {
-    "title": "World Monitor Pro | AI-Intelligenz & MCP",
-    "description": "World Monitor Pro fügt einen KI-Analysten, geplante Intelligence-Digests, benutzerdefinierte Widgets, Marktforschung und MCP-Zugriff auf Live-Daten zu Geopolitik und Finanzen hinzu.",
-    "ogTitle": "World Monitor Pro | Geopolitische KI",
-    "ogDescription": "Fragen Sie, abonnieren Sie, bauen Sie darauf auf. WM Analyst Chat – ein KI-Digest nach Ihrem Zeitplan (täglich, zweimal täglich oder wöchentlich), Custom-Widget-Builder und MCP für Claude/GPT – über Live-Services in einem Konto."
+    "title": "Penoptes Pro | AI-Intelligenz & MCP",
+    "description": "Penoptes Pro fügt einen KI-Analysten, geplante Intelligence-Digests, benutzerdefinierte Widgets, Marktforschung und MCP-Zugriff auf Live-Daten zu Geopolitik und Finanzen hinzu.",
+    "ogTitle": "Penoptes Pro | Geopolitische KI",
+    "ogDescription": "Fragen Sie, abonnieren Sie, bauen Sie darauf auf. Penoptes Analyst Chat – ein KI-Digest nach Ihrem Zeitplan (täglich, zweimal täglich oder wöchentlich), Custom-Widget-Builder und MCP für Claude/GPT – über Live-Services in einem Konto."
   },
   "pricing": {
     "suffixForever": "für immer",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/Jahr",
     "amountCustom": "Benutzerdefiniert",
     "opening": "Wird geöffnet…",
-    "headerTitle": "Wie viel kostet World Monitor?",
+    "headerTitle": "Wie viel kostet Penoptes?",
     "headerSubtitle": "Von Echtzeit-Überwachung bis zur vollständigen Intelligence-Infrastruktur. Wählen Sie die Stufe, die zu Ihrer Mission passt.",
     "billingMonthly": "Monatlich",
     "billingAnnual": "Jährlich",
@@ -270,12 +270,12 @@
         "description": "Vollständiges Intelligence-Dashboard",
         "features": [
           "Alles aus Free — Panels, Quellen und verfolgte Länder unbegrenzt",
-          "WM Analyst Chat + KI-Aktienanalyse und Backtesting",
+          "Penoptes Analyst Chat + KI-Aktienanalyse und Backtesting",
           "Kostenschock-Modellierung und Supply-Chain-Stresstests",
           "Intelligence-Speicher — historische Suche, Zeitstränge und ähnliche Ereignisse",
           "Physische Metalle-Divergenz, Mineralien-Konzentration und Staatsverschuldungsdaten",
           "Geplante KI-Zusammenfassung + Warnregeln-Engine",
-          "Live World Monitor-Daten in ChatGPT, Claude Desktop und anderen AI-Clients (MCP, 50 Aufrufe/Tag)",
+          "Live Penoptes-Daten in ChatGPT, Claude Desktop und anderen AI-Clients (MCP, 50 Aufrufe/Tag)",
           "Benutzerdefinierte Widgets und 10 Dashboards (vs. 3)",
           "Desktop-Schlüssel für die Desktop-App (2 Schlüssel)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Kontakt zum Vertrieb"
       },
       "apiBusiness": {
-        "description": "Starten Sie Ihr eigenes Produkt mit World Monitor-Daten",
+        "description": "Starten Sie Ihr eigenes Produkt mit Penoptes-Daten",
         "features": [
           "Alles aus API Starter",
           "R1–R3-Weitergaberechte für kundenorientierte Produkte",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Betreiben Sie es selbst, kostenlos",
-      "body": "World Monitor ist Open Source (AGPL-3.0). Hosten Sie das Dashboard kostenfrei selbst und verbinden Sie Ihre eigene AI: Ihre OpenAI API, OpenRouter, ein lokales Ollama oder einen beliebigen OpenAI-kompatiblen Endpunkt. Kein Konto und kein Plan erforderlich. Pro-Funktionen von unserer Cloud benötigen dennoch einen Pro Desktop-Schlüssel.",
+      "body": "Penoptes ist Open Source (AGPL-3.0). Hosten Sie das Dashboard kostenfrei selbst und verbinden Sie Ihre eigene AI: Ihre OpenAI API, OpenRouter, ein lokales Ollama oder einen beliebigen OpenAI-kompatiblen Endpunkt. Kein Konto und kein Plan erforderlich. Pro-Funktionen von unserer Cloud benötigen dennoch einen Pro Desktop-Schlüssel.",
       "link": "Anleitung zum Self-Hosting"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "World Monitor: Kostenloses geopolitisches Lagebild-Dashboard",
-      "description": "World Monitor: geopolitisches Lagebild-Dashboard in Echtzeit. Kostenlose Live-Karte: Konflikte, Schifffahrt, Flüge, Märkte und Cyber, mit API und MCP-Server.",
-      "ogTitle": "World Monitor: Kostenloses geopolitisches Lagebild-Dashboard",
-      "ogDescription": "World Monitor: geopolitisches Lagebild-Dashboard in Echtzeit. Kostenlose Live-Karte: Konflikte, Schifffahrt, Flüge, Märkte und Cyber, mit API und MCP-Server."
+      "title": "Penoptes: Kostenloses geopolitisches Lagebild-Dashboard",
+      "description": "Penoptes: geopolitisches Lagebild-Dashboard in Echtzeit. Kostenlose Live-Karte: Konflikte, Schifffahrt, Flüge, Märkte und Cyber, mit API und MCP-Server.",
+      "ogTitle": "Penoptes: Kostenloses geopolitisches Lagebild-Dashboard",
+      "ogDescription": "Penoptes: geopolitisches Lagebild-Dashboard in Echtzeit. Kostenlose Live-Karte: Konflikte, Schifffahrt, Flüge, Märkte und Cyber, mit API und MCP-Server."
     },
     "nav": {
       "useCases": "Anwendungsfälle",
@@ -419,23 +419,23 @@
       "ctaFree": "Kostenlos · Keine Anmeldung · Lädt in Sekunden",
       "trustUsers": "2M+ Nutzer",
       "trustOpenSource": "Open Source · AGPL-3.0",
-      "screenshotAlt": "World Monitor Live-Intelligenz-Dashboard — globale Karte mit Konflikt-, Schifffahrts- und Markt-Ebenen",
+      "screenshotAlt": "Penoptes Live-Intelligenz-Dashboard — globale Karte mit Konflikt-, Schifffahrts- und Markt-Ebenen",
       "plateNote": "Dashboard-Momentaufnahme — Live-Karte öffnen",
       "trustBuild": "Darauf aufbauen:",
-      "positioningLink": "World Monitor ist kein Open-Source-Palantir",
+      "positioningLink": "Penoptes ist kein Open-Source-Palantir",
       "asOf": "Stand: {{date}}",
-      "whatIsTitle": "Was ist World Monitor?",
-      "whatIsBody": "World Monitor ist ein kostenloses ($0), quelloffenes (AGPL-3.0) Dashboard, das von über 2 Millionen Menschen genutzt wird. Es streamt {{feeds}} Nachrichten- und OSINT-Feeds von {{providers}} zugeordneten Anbietern auf eine Live-Weltkarte mit {{mapLayers}} Kartenebenentypen, die Geopolitik, Märkte, Schifffahrt, Luftfahrt und Cyber abdeckt. Das System korreliert diese Daten, sodass zusammenhängende Ereignisse bereits vor den Schlagzeilen sichtbar werden. Jede Angabe ist belegt und jede Methode dokumentiert.",
+      "whatIsTitle": "Was ist Penoptes?",
+      "whatIsBody": "Penoptes ist ein kostenloses ($0), quelloffenes (AGPL-3.0) Dashboard, das von über 2 Millionen Menschen genutzt wird. Es streamt {{feeds}} Nachrichten- und OSINT-Feeds von {{providers}} zugeordneten Anbietern auf eine Live-Weltkarte mit {{mapLayers}} Kartenebenentypen, die Geopolitik, Märkte, Schifffahrt, Luftfahrt und Cyber abdeckt. Das System korreliert diese Daten, sodass zusammenhängende Ereignisse bereits vor den Schlagzeilen sichtbar werden. Jede Angabe ist belegt und jede Methode dokumentiert.",
       "whatIsBestFor": "Ideal für Analysten, Journalisten, Trader und Entwickler, die geopolitische Signale in Echtzeit brauchen.",
       "ctaPro": "Pro ab {{price}}/Monat"
     },
     "live": {
       "eyebrow": "Live jetzt",
       "title": "Welche Live-Daten zeigt diese Seite gerade an?",
-      "subtitle": "Vier der hundert-plus Signale, die World Monitor rund um die Uhr beobachtet.",
+      "subtitle": "Vier der hundert-plus Signale, die Penoptes rund um die Uhr beobachtet.",
       "liveBadge": "Live",
       "pulseBadge": "Veröffentlichter Pulse vom {{date}}",
-      "refreshNote": "Aktivieren Sie JavaScript zum Aktualisieren — der veröffentlichte World Monitor-Pulse bleibt auch ohne JavaScript verfügbar.",
+      "refreshNote": "Aktivieren Sie JavaScript zum Aktualisieren — der veröffentlichte Penoptes-Pulse bleibt auch ohne JavaScript verfügbar.",
       "cardHeadlines": "Top-Signale",
       "cardCii": "Instabilitätsindex",
       "ciiNote": "12 fusionierte Signale pro Land",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Korrelations-Engine",
-      "title": "Wie korreliert World Monitor Signale?",
+      "title": "Wie korreliert Penoptes Signale?",
       "sub": "Es kombiniert {{mapLayers}} Kartenebenentypen auf einer Oberfläche, sodass Geopolitik, Schifffahrt, Rohstoffe, Makro, Märkte, Wetter, Infrastruktur, Cyber, Nachrichten und Länderrisiken sich gegenseitig erklären können. Jeder kann die Feeds sammeln; wenn man sie zusammen auf einer Karte bewegen sieht, macht das den Unterschied.",
       "signalStack": "Signale fusioniert",
       "correlation": "Korrelation",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Unter der Haube",
-      "title": "Wie tiefgreifend ist das World Monitor-Datenmodell?",
-      "sub": "Jede Zahl im World Monitor-Datenmodell ist heute live im Dashboard — keine Roadmap.",
+      "title": "Wie tiefgreifend ist das Penoptes-Datenmodell?",
+      "sub": "Jede Zahl im Penoptes-Datenmodell ist heute live im Dashboard — keine Roadmap.",
       "s1l": "Kartenschicht-Typen",
       "s2l": "Nachrichten- und OSINT-Feeds",
       "s3l": "Attributierte Anbieter",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Für Builder & KI-Agenten",
-      "title": "Wie baue ich auf World Monitor aus meinem eigenen Stack auf?",
+      "title": "Wie baue ich auf Penoptes aus meinem eigenen Stack auf?",
       "sub": "Alles auf der Karte ist auch eine API. Verbinden Sie sie mit Claude über MCP mit {{mcpTools}} Live-Tools, rufen Sie die REST-Endpoints von überall auf, oder installieren Sie einen nativen Client für Python, Ruby, Go oder JavaScript – Ihr Code recherchiert mit Live-Daten statt mit Trainings-Erinnerungen. Ein kostenloses Konto erhält bis zu 5 gecachte MCP-Aufrufe pro Tag. Pro hebt das Limit an und schaltet Live-Daten-Tools frei, ab {{proMonthlyPrice}}$/Monat.",
       "b1": "{{mcpTools}} MCP-Tools – Risikoscores, Engpässe, Konflikte, Märkte, Lageberichte",
       "b2": "Dokumentierte REST API – eine OpenAPI-3.1-Spezifikation, ein Key",
@@ -600,44 +600,44 @@
       "freeF3": "Engpässe, Kabel, Kaskadenanalyse",
       "freeF4": "Breaking-Alert-Pipeline & Beobachtungslisten",
       "proTitle": "Pro-Plan",
-      "proDesc": "Handeln Sie nach Live-Signalen mit World Monitor Pro:",
-      "proF1": "WM Analyst – Chat über Live-Services mit Quellenangaben",
+      "proDesc": "Handeln Sie nach Live-Signalen mit Penoptes Pro:",
+      "proF1": "Penoptes Analyst – Chat über Live-Services mit Quellenangaben",
       "proF2": "Szenario-Engine & Route Explorer — Störungen vor ihrer Auswirkung analysieren",
       "proF3": "Persönliche KI-Zusammenfassung — täglich, zweimal täglich oder wöchentlich an Slack, Telegram oder E-Mail",
       "proF4": "MCP-Zugang für Claude, ChatGPT & KI-Clients (50 Live-Aufrufe/Tag) + 2 Desktop-Schlüssel",
       "proF5": "Custom-Widget-Builder für Ihre eigenen Panels",
       "cta": "Pläne & Preise ansehen",
       "note": "Ab 39,99 $/Monat · 3 Monate kostenlos bei jährlicher Abrechnung",
-      "disclaimer": "World Monitor dient ausschließlich Informationszwecken und stellt keine Finanz-, Anlage- oder Rechtsberatung und keine Beratung zu Sicherheitsfragen dar. Überprüfen Sie, was Sie sehen, und konsultieren Sie eine qualifizierte Fachperson, bevor Sie Entscheidungen treffen, bei denen ein Fehler zu Verlusten oder Schäden führen könnte."
+      "disclaimer": "Penoptes dient ausschließlich Informationszwecken und stellt keine Finanz-, Anlage- oder Rechtsberatung und keine Beratung zu Sicherheitsfragen dar. Überprüfen Sie, was Sie sehen, und konsultieren Sie eine qualifizierte Fachperson, bevor Sie Entscheidungen treffen, bei denen ein Fehler zu Verlusten oder Schäden führen könnte."
     },
     "faq": {
       "eyebrow": "Kein Haken",
-      "title": "Was sind häufige Fragen zu World Monitor?",
-      "q1": "Ist World Monitor wirklich kostenlos?",
-      "a1": "Ja. Die Live-Karte kostet $0 ohne Anmeldung und ohne Testphase: {{mapLayers}} Kartenebenen-Typen, alle außer Resilience, plus kuratierte Feeds, Länderberichte, Breaking-Alerts und Monitoring-Oberflächen. Pro bezahlt für die Feeds: Es ergänzt WM Analyst, die Szenario-Engine, Route Explorer, geplante Digests, MCP-Zugang mit höheren Limits für KI-Clients (ein kostenloses Konto erhält bis zu 5 gecachte Aufrufe pro Tag) und die Resilience-Kartenebene. Keine Werbung und kein Benutzerkonto bedeutet, dass es keine Nutzerdaten zum Verkauf gibt.",
+      "title": "Was sind häufige Fragen zu Penoptes?",
+      "q1": "Ist Penoptes wirklich kostenlos?",
+      "a1": "Ja. Die Live-Karte kostet $0 ohne Anmeldung und ohne Testphase: {{mapLayers}} Kartenebenen-Typen, alle außer Resilience, plus kuratierte Feeds, Länderberichte, Breaking-Alerts und Monitoring-Oberflächen. Pro bezahlt für die Feeds: Es ergänzt Penoptes Analyst, die Szenario-Engine, Route Explorer, geplante Digests, MCP-Zugang mit höheren Limits für KI-Clients (ein kostenloses Konto erhält bis zu 5 gecachte Aufrufe pro Tag) und die Resilience-Kartenebene. Keine Werbung und kein Benutzerkonto bedeutet, dass es keine Nutzerdaten zum Verkauf gibt.",
       "q2": "Was ist ein globales Intelligence-Dashboard?",
-      "a2": "Eine einzige Live-Ansicht, die Signale zusammenführt, die die meisten Tools separat halten: Konfliktereignisse, Schiffs- und Flugzeugverfolgung, Versandengpässe, Satelliten, Unterseekabel, Pipelines, Märkte und Cyber-Bedrohungen — auf einer Echtzeit-Weltkarte mit KI-Bewertung und Zusammenfassungen. World Monitor ist eine kostenlose Version davon.",
+      "a2": "Eine einzige Live-Ansicht, die Signale zusammenführt, die die meisten Tools separat halten: Konfliktereignisse, Schiffs- und Flugzeugverfolgung, Versandengpässe, Satelliten, Unterseekabel, Pipelines, Märkte und Cyber-Bedrohungen — auf einer Echtzeit-Weltkarte mit KI-Bewertung und Zusammenfassungen. Penoptes ist eine kostenlose Version davon.",
       "q3": "Woher stammen die Daten?",
       "a3": "Von {{providers}} geprüften Quellen. Darunter GDELT und UCDP für Konflikte, AISStream für live Schiffe, OpenSky für Luftfahrzeuge, NASA FIRMS für Brände, USGS für Erdbeben, IMF, BIS, FRED und Finnhub für Märkte und Makro – plus kuratierte Nachrichten-Feeds. Jedes Panel nennt seine Quellen und Zeitstempel inline.",
       "q4": "Kann ich Engpässe wie Hormuz oder Bab el-Mandeb in Echtzeit beobachten?",
       "a4": "Ja. {{chokepoints}} Engpässe, sowohl Meerengen als auch Kanäle, von Hormuz und Bab el-Mandeb bis zum Suezkanal, werden mit Live-AIS-Schiffszählungen, Woche-für-Woche-Transitveränderungen und Störungsbewertungen überwacht – und Dichteanomalien werden gegen die rollende Basis jedes Engpasses gekennzeichnet.",
       "q5": "Wie unterscheidet sich dies von einer Konfliktkarte wie Liveuamap?",
-      "a5": "Konflikte sind eine Kartenschicht. World Monitor verbindet Konflikte mit Schiffsverkehr, Militärflüge, Infrastruktur, Märkte und Cyber — dann bewertet KI die Konvergenz: Instabilitätsindizes, Hotspot-Eskalation, bestätigte Breaking-Meldungen und tägliche Lageberichte. Vergleichen Sie World Monitor mit Liveuamap und anderen Konfliktkarten: worldmonitor.app/compare/liveuamap-alternatives. Für weitere Überwachungsoptionen siehe worldmonitor.app/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Konflikte sind eine Kartenschicht. Penoptes verbindet Konflikte mit Schiffsverkehr, Militärflüge, Infrastruktur, Märkte und Cyber — dann bewertet KI die Konvergenz: Instabilitätsindizes, Hotspot-Eskalation, bestätigte Breaking-Meldungen und tägliche Lageberichte. Vergleichen Sie Penoptes mit Liveuamap und anderen Konfliktkarten: penoptes.space/compare/liveuamap-alternatives. Für weitere Überwachungsoptionen siehe penoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "Warum sollte ich einem Alert vertrauen?",
       "a6": "Weil ein Banner feste Kontrollpunkte durchlaufen muss. Es wird ausgelöst für Nachrichten, die als kritische oder hohe Bedrohung eingestuft sind, und für offizielle Zivilschutz-Sirenen. Eine Nachrichtenwarnung muss jünger als 15 Minuten sein, die gleiche Geschichte wird 30 Minuten lang zurückgehalten, und nach jeder Warnung folgt eine 60-Sekunden-Abkühlzeit, es sei denn, die neue ist schwerwiegender. Nur-Stichwort-Treffer von Outlets niedrigerer Stufen benötigen auch eine KI-Bestätigung. Sirenen umgehen die Alters- und Abkühlungs-Kontrollpunkte, da sie zeitkritisch sind.",
       "q7": "Können KI-Agenten wie Claude oder GPT es verwenden?",
-      "a7": "Ja. World Monitors MCP-Server stellt {{mcpTools}} Live-Tools bereit, sodass Claude, GPT oder jeder MCP-kompatible Agent Risikoscores, Engpass-Status, Konflikte, Märkte und Lageberichte abfragen kann – mit JMESPath-Projektion, damit Agenten genau das abrufen, was sie brauchen.",
+      "a7": "Ja. Penoptes' MCP-Server stellt {{mcpTools}} Live-Tools bereit, sodass Claude, GPT oder jeder MCP-kompatible Agent Risikoscores, Engpass-Status, Konflikte, Märkte und Lageberichte abfragen kann – mit JMESPath-Projektion, damit Agenten genau das abrufen, was sie brauchen.",
       "q8": "Benötige ich ein Konto?",
       "a8": "Nein. Das Dashboard funktioniert sofort ohne Anmeldung. Ein Konto ist nur wichtig, wenn Sie auf Pro upgraden oder Einstellungen geräteübergreifend synchronisieren möchten.",
       "q9": "Ist es Open Source?",
       "a9": "Ja – Open Source unter AGPL-3.0 auf GitHub: Code einsehen, selbst hosten oder darauf aufbauen. Pro und Pro Business enthalten Desktop-Schlüssel, sodass dein eigener Desktop-Build Pro Cloud-Daten laden kann; Docker-Instanzen laufen auf ihren eigenen Daten. Native Desktop-Apps für Windows, macOS und Linux sind ebenfalls verfügbar, plus eine Android TV-App für Wall Displays im Rahmen eines Enterprise-Vertrags.",
-      "q10": "Warum ist World Monitor nicht Palantir?",
-      "a10": "Palantir macht die eigenen Daten einer Institution innerhalb dieser Institution einsatzfähig. World Monitor startet von der anderen Seite: Es sammelt, normalisiert, korreliert und überwacht öffentliche Daten, veröffentlicht dann diese Intelligenzschicht über ein kostenloses Dashboard und Open-Source-Code. Andere Aufgabe, anderes Produkt.",
-      "q11": "Welche World Monitor-Lizenz brauche ich?",
-      "a11": "Wählen Sie danach aus, wer das Ergebnis nutzen wird. Die persönliche Lizenz von Pro gilt für eine Person, die World Monitor für eigene Recherchen und Entscheidungen nutzt. Pro Business erlaubt einem lizenzierten Benutzer die Nutzung für Firmen- oder Kundenarbeit, interne Tools und Berichte. API Starter deckt die API-Nutzung innerhalb einer Organisation ab, ohne Weitergabe an Kunden. API Business erlaubt dieser Organisation, World Monitor-Daten in Produkte und Dienste für ihre Kunden einzubetten. Enterprise deckt individuelle Plätze, White-Label und Deployments ab. Diese Abonnementlizenzen sind von den Quellcode-Lizenzen AGPL/MIT getrennt. Vollständige Bedingungen: worldmonitor.app/docs/terms.",
+      "q10": "Warum ist Penoptes nicht Palantir?",
+      "a10": "Palantir macht die eigenen Daten einer Institution innerhalb dieser Institution einsatzfähig. Penoptes startet von der anderen Seite: Es sammelt, normalisiert, korreliert und überwacht öffentliche Daten, veröffentlicht dann diese Intelligenzschicht über ein kostenloses Dashboard und Open-Source-Code. Andere Aufgabe, anderes Produkt.",
+      "q11": "Welche Penoptes-Lizenz brauche ich?",
+      "a11": "Wählen Sie danach aus, wer das Ergebnis nutzen wird. Die persönliche Lizenz von Pro gilt für eine Person, die Penoptes für eigene Recherchen und Entscheidungen nutzt. Pro Business erlaubt einem lizenzierten Benutzer die Nutzung für Firmen- oder Kundenarbeit, interne Tools und Berichte. API Starter deckt die API-Nutzung innerhalb einer Organisation ab, ohne Weitergabe an Kunden. API Business erlaubt dieser Organisation, Penoptes-Daten in Produkte und Dienste für ihre Kunden einzubetten. Enterprise deckt individuelle Plätze, White-Label und Deployments ab. Diese Abonnementlizenzen sind von den Quellcode-Lizenzen AGPL/MIT getrennt. Vollständige Bedingungen: penoptes.space/docs/terms.",
       "sub": "{{answers}} direkte Antworten zu Preis, Daten, Warnmeldungen und KI-Zugang. Kurzfassung: Das Dashboard kostet 0 $, benötigt kein Konto und der Code ist Open Source unter AGPL-3.0.",
       "q12": "Welche Software eignet sich am besten, um weltweite Krisen und Störungen in den Nachrichten zu verfolgen?",
-      "a12": "World Monitor ist eine kostenlose Open-Source-Option: Es streamt {{feeds}} Nachrichten- und OSINT-Feeds von {{providers}} namentlich genannten Anbietern auf eine einzige Live-Weltkarte mit {{mapLayers}} Arten von Kartenebenen und deckt Geopolitik, Märkte, Schifffahrt, Luftfahrt und Cyber ab. Es verknüpft sie, sodass zusammentreffende Störungen sichtbar werden, bevor sie in den Schlagzeilen stehen. Für einen Vergleich mit anderen Tools siehe worldmonitor.app/compare/best-geopolitical-risk-dashboards."
+      "a12": "Penoptes ist eine kostenlose Open-Source-Option: Es streamt {{feeds}} Nachrichten- und OSINT-Feeds von {{providers}} namentlich genannten Anbietern auf eine einzige Live-Weltkarte mit {{mapLayers}} Arten von Kartenebenen und deckt Geopolitik, Märkte, Schifffahrt, Luftfahrt und Cyber ab. Es verknüpft sie, sodass zusammentreffende Störungen sichtbar werden, bevor sie in den Schlagzeilen stehen. Für einen Vergleich mit anderen Tools siehe penoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Die Weltkarte wartet nicht auf Sie.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "In ihren Worten",
-      "title": "Was Menschen über World Monitor sagen",
-      "sub": "{{users}} Menschen in {{countries}} Ländern haben World Monitor genutzt. The Atlantic schrieb am 14. März 2026 darüber und El País zwei Tage später. Auch WIRED, The Economic Times, Arabian Business und L'Orient Today haben darüber berichtet. Das sagen die Presse und einige Nutzer.",
+      "title": "Was Menschen über Penoptes sagen",
+      "sub": "{{users}} Menschen in {{countries}} Ländern haben Penoptes genutzt. The Atlantic schrieb am 14. März 2026 darüber und El País zwei Tage später. Auch WIRED, The Economic Times, Arabian Business und L'Orient Today haben darüber berichtet. Das sagen die Presse und einige Nutzer.",
       "translatedJa": "Aus dem Japanischen übersetzt",
       "prev": "Vorherige Zitate",
       "next": "Weitere Zitate"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Versandlog",
-    "title": "Neuigkeiten in World Monitor",
+    "title": "Neuigkeiten in Penoptes",
     "subtitle": "Neue Funktionen der letzten 30 Tage — Fehlerbehebungen und technische Details nicht inbegriffen.",
     "proTag": "Pro",
-    "m1": "ChatGPT-App — World Monitor in ChatGPT mit Vollbild-Nachrichten- und Länderansichten sowie Claude-Seitenpanel-Ansichten und dem Antigravity-Plug-in",
+    "m1": "ChatGPT-App — Penoptes in ChatGPT mit Vollbild-Nachrichten- und Länderansichten sowie Claude-Seitenpanel-Ansichten und dem Antigravity-Plug-in",
     "m2": "Orbital Watch — wann bildgebende Satelliten einen beliebigen Punkt überfliegen, mit Archivbildern, Vorher-Nachher-Vergleich und Überflugspuren auf der Karte",
     "m3": "Live-AIS-Monitor für die Straße von Hormus und Bab el-Mandeb — Tankerdurchfahrten, Umgehungsströme über Fudschaira und eine Kartenebene für Schiff-zu-Schiff-Umladungen im Golf von Oman",
     "m4": "Schwebender KI-Analyst — immer neben der Karte, öffnet Panels, wechselt Ebenen und zoomt auf Länder mit direkter Rückgängig-Funktion sowie kostenloser Vorschau",

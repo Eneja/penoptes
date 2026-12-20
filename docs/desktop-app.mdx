@@ -1,13 +1,13 @@
 ---
 title: "Desktop Application"
-description: "Tauri desktop architecture for World Monitor — sidecar process management, secret storage, cloud fallback, and multi-platform build pipelines."
+description: "Tauri desktop architecture for Penoptes — sidecar process management, secret storage, cloud fallback, and multi-platform build pipelines."
 ---
 
 ## License
 
-The desktop app is built from the World Monitor source and **the binary is licensed to you under AGPL-3.0-only** — run it, study it, modify it, redistribute it under the AGPL's terms. Source: [github.com/koala73/worldmonitor](https://github.com/koala73/worldmonitor). Every packaged build ships `resources/notices/THIRD-PARTY-NOTICES.md`, generated at build time, with the verbatim notices for the npm packages and Rust crates it contains; the bundled Node.js runtime carries its own `LICENSE` alongside it.
+The desktop app is built from the Penoptes source and **the binary is licensed to you under AGPL-3.0-only** — run it, study it, modify it, redistribute it under the AGPL's terms. Source: [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes). Every packaged build ships `resources/notices/THIRD-PARTY-NOTICES.md`, generated at build time, with the verbatim notices for the npm packages and Rust crates it contains; the bundled Node.js runtime carries its own `LICENSE` alongside it.
 
-Running the app entirely against your own API keys and local sources needs no plan from us. The moment it fetches World Monitor data — cloud fallback, entitlement checks, or our API — that use is governed by the [End User License Agreement](/eula), which covers desktop and web as one license rather than two.
+Running the app entirely against your own API keys and local sources needs no plan from us. The moment it fetches Penoptes data — cloud fallback, entitlement checks, or our API — that use is governed by the [End User License Agreement](/eula), which covers desktop and web as one license rather than two.
 
 ## Overview
 
@@ -17,7 +17,7 @@ Running the app entirely against your own API keys and local sources needs no pl
 - **OS keychain integration** — API keys stored in the system credential manager (macOS Keychain, Windows Credential Manager, Linux Secret Service, or the kernel session keyring when no Secret Service is running), never in plaintext files
 
 - **Token-authenticated sidecar** — a unique session token prevents other local processes from accessing the sidecar on localhost. Generated per launch using randomized hashing
-- **Cloud fallback** — when a local API handler fails or is missing, requests transparently fall through to the cloud deployment (worldmonitor.app) with origin headers stripped
+- **Cloud fallback** — when a local API handler fails or is missing, requests transparently fall through to the cloud deployment (penoptes.space) with origin headers stripped
 - **Settings window** — dedicated configuration UI (Cmd+,) with three tabs: **LLMs** (Ollama endpoint, model selection, OpenRouter), **API Keys** (the supported data-source credential catalog with per-key validation), and **Debug & Logs** (traffic log, verbose mode, log files). Each tab runs an independent verification pipeline — saving in the LLMs tab doesn't block API Keys validation
 - **Automatic model discovery** — when you set an Ollama or LM Studio endpoint URL in the LLMs tab, the settings panel immediately queries it for available models (tries Ollama native `/api/tags` first, then OpenAI-compatible `/v1/models`) and populates a dropdown. Embedding models are filtered out. If discovery fails, a manual text input appears as fallback
 - **Cross-window secret sync** — the main dashboard and settings window run in separate webviews with independent JS contexts. Saving a secret in Settings writes to the OS keychain and broadcasts a `localStorage` change event. The main window listens for this event and hot-reloads all secrets without requiring an app restart
@@ -98,7 +98,7 @@ The Tauri desktop app wraps the dashboard in a native window (macOS, Windows, Li
                       │ fetch (on local failure)
                       ▼
 ┌─────────────────────────────────────────────────┐
-│         Cloud (worldmonitor.app)                │
+│         Cloud (penoptes.space)                │
 │  Transparent fallback when local handlers fail  │
 └─────────────────────────────────────────────────┘
 ```
@@ -118,7 +118,7 @@ At sidecar launch, the vault is read and parsed, and its values and the session 
 
 ### Desktop Runtime Configuration Schema
 
-World Monitor desktop uses a runtime configuration schema with per-feature toggles and secret-backed credentials.
+Penoptes desktop uses a runtime configuration schema with per-feature toggles and secret-backed credentials.
 
 ### Secret keys
 
@@ -177,7 +177,7 @@ If required secrets are missing/disabled:
 - NASA FIRMS: satellite fire detection returns empty state.
 - Wingbits: flight enrichment disabled, heuristic-only flight classification remains.
 - AIS / OpenSky relay: live tracking features are disabled cleanly.
-- No Pro sign-in and no World Monitor key: cloud requests use an anonymous session, so the desktop sees what a signed-out browser sees. Tier-gated and premium routes stay unavailable. A desktop key or API key removes this limit; see [Sign-in and desktop keys](#sign-in-and-desktop-keys).
+- No Pro sign-in and no Penoptes key: cloud requests use an anonymous session, so the desktop sees what a signed-out browser sees. Tier-gated and premium routes stay unavailable. A desktop key or API key removes this limit; see [Sign-in and desktop keys](#sign-in-and-desktop-keys).
 
 ## Sidecar
 
@@ -193,7 +193,7 @@ The `/api/service-status` health check endpoint is exempt from token validation 
 
 ### Dynamic Port Allocation
 
-The sidecar defaults to port 46123 but handles `EADDRINUSE` gracefully — if the port is occupied (another World Monitor instance, or any other process), the sidecar binds to port 0 and lets the OS assign an available ephemeral port. The sidecar reports the actual bound port as one line on its stdout pipe, which only the Rust host reads, and signs it with an HMAC keyed by the session token over a per-launch nonce and the port. The host waits up to 5 seconds for a line whose signature verifies and never falls back to the default port. It does not use a file in the logs directory, because any process of the same OS user could write a fake port there first and receive the token. The frontend discovers the port at runtime via the `get_local_api_port` IPC command, and `getApiBaseUrl()` in `runtime.ts` is the canonical accessor — hardcoding port 46123 in frontend code is prohibited. The CSP `connect-src` directive uses `http://127.0.0.1:*` to accommodate any port.
+The sidecar defaults to port 46123 but handles `EADDRINUSE` gracefully — if the port is occupied (another Penoptes instance, or any other process), the sidecar binds to port 0 and lets the OS assign an available ephemeral port. The sidecar reports the actual bound port as one line on its stdout pipe, which only the Rust host reads, and signs it with an HMAC keyed by the session token over a per-launch nonce and the port. The host waits up to 5 seconds for a line whose signature verifies and never falls back to the default port. It does not use a file in the logs directory, because any process of the same OS user could write a fake port there first and receive the token. The frontend discovers the port at runtime via the `get_local_api_port` IPC command, and `getApiBaseUrl()` in `runtime.ts` is the canonical accessor — hardcoding port 46123 in frontend code is prohibited. The CSP `connect-src` directive uses `http://127.0.0.1:*` to accommodate any port.
 
 ### Local RSS Proxy
 
@@ -235,11 +235,11 @@ With none of these, the app uses an anonymous session and the local sidecar. Doc
 
 ## Auto-Update
 
-The desktop app checks for new versions by polling `api.worldmonitor.app/api/version` — once at startup (after a 5-second delay) and then every 6 hours. When a newer version is detected (semver comparison), a non-intrusive update badge appears with a platform-specific download link (`/api/download?platform=…`); unsupported platforms fall back to the GitHub Release page.
+The desktop app checks for new versions by polling `api.penoptes.space/api/version` — once at startup (after a 5-second delay) and then every 6 hours. When a newer version is detected (semver comparison), a non-intrusive update badge appears with a platform-specific download link (`/api/download?platform=…`); unsupported platforms fall back to the GitHub Release page.
 
-Updating is notify-and-download: the app tells you a new version exists and links to its installer. It does not replace itself in place. The app does not include the Tauri updater plugin, so releases publish no `.sig` files and no `latest.json`. Each macOS release also carries a `.app.tar.gz` per architecture. That is the same app bundle the `.dmg` contains, signed the same way, packed as a plain archive for anyone who would rather extract it and move `World Monitor.app` to Applications. Nothing in the app reads it.
+Updating is notify-and-download: the app tells you a new version exists and links to its installer. It does not replace itself in place. The app does not include the Tauri updater plugin, so releases publish no `.sig` files and no `latest.json`. Each macOS release also carries a `.app.tar.gz` per architecture. That is the same app bundle the `.dmg` contains, signed the same way, packed as a plain archive for anyone who would rather extract it and move `Penoptes.app` to Applications. Nothing in the app reads it.
 
-Update prompts are dismissable per-version — dismissing v2.5.0 won't suppress v2.6.0 notifications. One World Monitor binary ships and every variant is selected in-app, so the updater resolves the download by OS and architecture alone (`/api/download?platform=…`) rather than by variant.
+Update prompts are dismissable per-version — dismissing v2.5.0 won't suppress v2.6.0 notifications. One Penoptes binary ships and every variant is selected in-app, so the updater resolves the download by OS and architecture alone (`/api/download?platform=…`) rather than by variant.
 
 Linux AppImages also carry AppImage update information pointing at the latest GitHub Release, so [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate), AppImageLauncher and similar tools can update them in place and download only the changed blocks. Each release publishes a `.zsync` file next to each AppImage for this.
 

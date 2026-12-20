@@ -26,7 +26,7 @@ import { ConvexHttpClient } from 'convex/browser';
 import { loadEnvFile } from './_env-file.mjs';
 
 const CLERK_API_BASE = 'https://api.clerk.com/v1';
-const USER_AGENT = 'worldmonitor-clerk-backfill/1.0 (+https://www.worldmonitor.app)';
+const USER_AGENT = 'worldmonitor-clerk-backfill/1.0 (+https://app.penoptes.space)';
 const DEFAULT_CLERK_PAGE_SIZE = 500;
 const DEFAULT_CONVEX_BATCH_SIZE = 150;
 const MAX_CONVEX_BATCH_SIZE = 200;

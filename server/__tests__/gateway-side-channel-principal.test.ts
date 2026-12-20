@@ -105,7 +105,7 @@ function makeGateway() {
 }
 
 function post(headers: Record<string, string> = {}): Request {
-  return new Request(`https://www.worldmonitor.app${RUN_PATH}`, {
+  return new Request(`https://app.penoptes.space${RUN_PATH}`, {
     method: "POST",
     headers: {
       Authorization: "Bearer pro",

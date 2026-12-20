@@ -20,7 +20,7 @@ import { rateLimitKeyForIp } from './client-ip';
 export const FEEDBACK_KINDS = ['bug', 'missing_capability', 'data_quality', 'security'] as const;
 export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
 
-export const FEEDBACK_ADVISORY_URL = 'https://github.com/koala73/worldmonitor/security/advisories/new';
+export const FEEDBACK_ADVISORY_URL = 'https://github.com/Eneja/penoptes/security/advisories/new';
 export const FEEDBACK_SECURITY_NOTICE =
   `Do not send exploit details through this channel. Use the private advisory form: ${FEEDBACK_ADVISORY_URL}`;
 

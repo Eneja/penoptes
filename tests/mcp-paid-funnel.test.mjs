@@ -25,7 +25,7 @@ import {
 import { readMcpAttributionFromSearch } from '../shared/mcp-attribution.ts';
 import { HMAC_SECRET, PRO_USER_ID, PRO_TOKEN_ID, makeProDeps } from './helpers/mcp-pro-deps.mjs';
 
-const RESOURCE_META_URL = 'https://worldmonitor.app/.well-known/oauth-protected-resource';
+const RESOURCE_META_URL = 'https://penoptes.space/.well-known/oauth-protected-resource';
 const CORS = { 'Access-Control-Allow-Origin': '*' };
 const FREE_ENT = {
   planKey: 'free',

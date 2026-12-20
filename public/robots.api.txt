@@ -1,4 +1,4 @@
-# api.worldmonitor.app robots (#6835). This host is an API origin, not a site.
+# api.penoptes.space robots (#6835). This host is an API origin, not a site.
 # Named AI groups restate the * rules — robots.txt groups do not inherit.
 # Longest-match Allow beats Disallow: / for the documented agent-discovery paths.
 

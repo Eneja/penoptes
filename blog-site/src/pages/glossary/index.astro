@@ -8,19 +8,19 @@ const byCategory = GLOSSARY_CATEGORIES.map((category) => ({
   terms: sorted.filter((t) => t.category === category),
 }));
 
-const pageUrl = 'https://www.worldmonitor.app/blog/glossary/';
+const pageUrl = 'https://app.penoptes.space/blog/glossary/';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   '@id': `${pageUrl}#webpage`,
   url: pageUrl,
-  name: 'World Monitor Global Intelligence Glossary',
+  name: 'Penoptes Global Intelligence Glossary',
   description:
-    'Definitions of the global-intelligence, OSINT, resilience-scoring, and maritime-chokepoint terms used across World Monitor.',
+    'Definitions of the global-intelligence, OSINT, resilience-scoring, and maritime-chokepoint terms used across Penoptes.',
   inLanguage: 'en-US',
-  isPartOf: { '@id': 'https://www.worldmonitor.app/#website' },
-  publisher: { '@id': 'https://www.worldmonitor.app/#organization' },
+  isPartOf: { '@id': 'https://app.penoptes.space/#website' },
+  publisher: { '@id': 'https://app.penoptes.space/#organization' },
   speakable: {
     '@type': 'SpeakableSpecification',
     cssSelector: ['h1', '.subtitle'],
@@ -28,9 +28,9 @@ const jsonLd = {
   breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
   mainEntity: {
     '@type': 'DefinedTermSet',
-    name: 'World Monitor Global Intelligence Glossary',
+    name: 'Penoptes Global Intelligence Glossary',
     description:
-      'Definitions of the global-intelligence, OSINT, resilience-scoring, and maritime-chokepoint terms used across World Monitor.',
+      'Definitions of the global-intelligence, OSINT, resilience-scoring, and maritime-chokepoint terms used across Penoptes.',
     url: pageUrl,
     inLanguage: 'en-US',
     hasDefinedTerm: sorted.map((t) => ({
@@ -38,7 +38,7 @@ const jsonLd = {
       name: t.term,
       ...(t.abbr ? { alternateName: t.abbr } : {}),
       description: t.short,
-      url: `https://www.worldmonitor.app/blog/glossary/${t.slug}/`,
+      url: `https://app.penoptes.space/blog/glossary/${t.slug}/`,
     })),
   },
 };
@@ -48,8 +48,8 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   '@id': `${pageUrl}#breadcrumb`,
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.worldmonitor.app/' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.worldmonitor.app/blog/' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://app.penoptes.space/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://app.penoptes.space/blog/' },
     { '@type': 'ListItem', position: 3, name: 'Glossary', item: pageUrl },
   ],
 };
@@ -57,8 +57,8 @@ const breadcrumbLd = {
 
 <Base
   title="Global Intelligence Glossary"
-  description="Plain-English definitions of global intelligence, OSINT, country risk, resilience, detection, and maritime chokepoints for World Monitor readers and analysts."
-  metaTitle="Global Intelligence & OSINT Glossary | World Monitor"
+  description="Plain-English definitions of global intelligence, OSINT, country risk, resilience, detection, and maritime chokepoints for Penoptes readers and analysts."
+  metaTitle="Global Intelligence & OSINT Glossary | Penoptes"
   keywords="OSINT glossary, country instability index, country resilience index, maritime chokepoint, geographic convergence, focal point detection"
   jsonLd={jsonLd}
   breadcrumbLd={breadcrumbLd}
@@ -71,7 +71,7 @@ const breadcrumbLd = {
     <h1>Intelligence<span class="green">.</span>Glossary</h1>
     <p class="subtitle">
       Plain-English definitions of the scoring indices, detection signals, maritime chokepoints,
-      and OSINT methodology terms used across World Monitor. Each entry links to the methodology
+      and OSINT methodology terms used across Penoptes. Each entry links to the methodology
       behind it.
     </p>
   </div>

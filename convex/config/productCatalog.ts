@@ -20,10 +20,10 @@
  * in PRODUCT_CATALOG; only deliberately public facts belong here.
  */
 export const PUBLIC_PRODUCT_METADATA = {
-  name: "World Monitor",
+  name: "Penoptes",
   lifecycle: "launched",
-  canonicalUrl: "https://www.worldmonitor.app/",
-  pricingUrl: "https://www.worldmonitor.app/pro#pricing",
+  canonicalUrl: "https://app.penoptes.space/",
+  pricingUrl: "https://app.penoptes.space/pro#pricing",
   primaryCtaLabel: "View Pro plans",
   currency: "USD",
   availability: "https://schema.org/InStock",
@@ -594,12 +594,12 @@ export const PRODUCT_CATALOG: Record<string, CatalogEntry> = {
     features: PRO_FEATURES,
     marketingFeatures: [
       "Everything in Free — panels, sources & followed countries uncapped",
-      "WM Analyst chat + AI stock analysis & backtesting",
+      "Penoptes Analyst chat + AI stock analysis & backtesting",
       "Cost-shock modelling & supply-chain stress tests",
       "Intel memory — historical search, timelines & similar events",
       "Physical metals divergence, minerals concentration & sovereign debt data",
       "Scheduled AI digest + alert rules engine",
-      "Live World Monitor data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)",
+      "Live Penoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)",
       "Custom widgets & 10 dashboards (vs 3)",
       "Desktop key for the desktop app (2 keys)",
     ],

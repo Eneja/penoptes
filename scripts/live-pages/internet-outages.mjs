@@ -95,8 +95,8 @@ export function internetOutagesRecord(payload, now = Date.now()) {
 }
 
 export function internetOutagesAnswer(record) {
-  if (!record) return 'World Monitor has no current internet outage reading.';
-  if (record.total === 0) return `As of ${formatStaticDateTime(record.asOf)}, World Monitor lists no ongoing or recent internet disruptions in the current Cloudflare Radar window.`;
+  if (!record) return 'Penoptes has no current internet outage reading.';
+  if (record.total === 0) return `As of ${formatStaticDateTime(record.asOf)}, Penoptes lists no ongoing or recent internet disruptions in the current Cloudflare Radar window.`;
   const latest = record.outages[0];
   const disruptions = record.total === 1 ? '1 internet disruption' : `${record.total} internet disruptions`;
   const countries = record.countries === 1 ? '1 country' : `${record.countries} countries`;
@@ -108,15 +108,15 @@ export function internetOutagesAnswer(record) {
       const endedSentence = record.latestEndedAt
         ? ` The latest confirmed disruption ended on ${formatStaticDate(record.latestEndedAt)}.`
         : '';
-      return `As of ${formatStaticDateTime(record.asOf)}, World Monitor lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}.${endedSentence} It was ${endedSummary}`;
+      return `As of ${formatStaticDateTime(record.asOf)}, Penoptes lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}.${endedSentence} It was ${endedSummary}`;
     }
     if (record.latestEndedAt) {
-      return `As of ${formatStaticDateTime(record.asOf)}, World Monitor lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}. The latest confirmed disruption ended on ${formatStaticDate(record.latestEndedAt)}: ${endedSummary}`;
+      return `As of ${formatStaticDateTime(record.asOf)}, Penoptes lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}. The latest confirmed disruption ended on ${formatStaticDate(record.latestEndedAt)}: ${endedSummary}`;
     }
-    return `As of ${formatStaticDateTime(record.asOf)}, World Monitor lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}. The most recent was ${endedSummary}`;
+    return `As of ${formatStaticDateTime(record.asOf)}, Penoptes lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}. The most recent was ${endedSummary}`;
   }
   const status = record.total === 1 ? 'still ongoing' : `${record.ongoing} of them ongoing`;
-  return `As of ${formatStaticDateTime(record.asOf)}, World Monitor lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}. ${record.total === 1 ? 'It was' : 'The most recent is'} a ${latest.severity.toLowerCase()} disruption in ${latest.country}${latest.cause ? ` (${latest.cause.toLowerCase()})` : ''}, detected ${formatStaticDateTime(latest.detectedAt)}.`;
+  return `As of ${formatStaticDateTime(record.asOf)}, Penoptes lists ${disruptions} in ${countries} reported by Cloudflare Radar since ${formatStaticDateTime(record.oldest)}, ${status}. ${record.total === 1 ? 'It was' : 'The most recent is'} a ${latest.severity.toLowerCase()} disruption in ${latest.country}${latest.cause ? ` (${latest.cause.toLowerCase()})` : ''}, detected ${formatStaticDateTime(latest.detectedAt)}.`;
 }
 
 /** The metrics and the most recent rows; `rows` caps the table for a page that shows a digest of the list. */
@@ -144,14 +144,14 @@ ${rows}
 
 // Radar lists network disruptions, so a zero here says nothing about a platform
 // outage. Service Status covers cloud, developer and AI services (Azure, not
-// Meta) and sits on the Tech Monitor dashboard.
-const SERVICE_STATUS_NOTE = '        <p class="tool-note">This page counts country and network disruptions only. For cloud, developer and AI services such as Azure, AWS or OpenAI, see the <a href="https://tech.worldmonitor.app/dashboard">Service Status panel on Tech Monitor</a>.</p>';
+// Meta) and sits on the Penoptes Tech dashboard.
+const SERVICE_STATUS_NOTE = '        <p class="tool-note">This page counts country and network disruptions only. For cloud, developer and AI services such as Azure, AWS or OpenAI, see the <a href="https://tech.penoptes.space/dashboard">Service Status panel on Penoptes Tech</a>.</p>';
 
 export const internetOutagesPage = Object.freeze({
   slug: 'internet-outages',
   path: '/tools/internet-outages/',
   statusPath: '/api/infrastructure/v1/list-internet-outages?public=1',
-  title: 'Live Internet Outages Worldwide Today | World Monitor',
+  title: 'Live Internet Outages Worldwide Today | Penoptes',
   h1: 'Internet outages around the world',
   question: 'Where is the internet down right now?',
   description: 'Is the internet down worldwide? Live internet disruptions by country from Cloudflare Radar: how wide each outage is, its cause, and whether it is still ongoing.',
@@ -178,7 +178,7 @@ export const internetOutagesPage = Object.freeze({
     const countriesPhrase = `${countriesCount} ${countriesCount === 1 ? 'Country' : 'Countries'}`;
     const candidates = [
       `Live Internet Outages: ${record.ongoing} Ongoing (${countriesPhrase})`,
-      `Live Internet Outages: ${record.ongoing} Active | World Monitor`,
+      `Live Internet Outages: ${record.ongoing} Active | Penoptes`,
     ];
     const title = (candidates.find((t) => t.length <= 60) ?? candidates.at(-1)).slice(0, 60);
     const latest = record.latestOngoing ?? record.outages.find((o) => o.ongoing);

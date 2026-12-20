@@ -23,10 +23,10 @@ function overrideGlobal(name, value) {
 
 function installBrowserEnv() {
   const location = {
-    hostname: 'worldmonitor.app',
+    hostname: 'penoptes.space',
     protocol: 'https:',
-    host: 'worldmonitor.app',
-    origin: 'https://worldmonitor.app',
+    host: 'penoptes.space',
+    origin: 'https://penoptes.space',
   };
   const navigator = { userAgent: 'node-test', onLine: true };
   const restoreWindow = overrideGlobal('window', { location, navigator });

@@ -12,7 +12,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SITE_URL = 'https://www.worldmonitor.app';
+const SITE_URL = 'https://app.penoptes.space';
 const BLOG_DIR = new URL('./src/content/blog/', import.meta.url);
 const GUIDES_DIR = new URL('./src/content/guides/', import.meta.url);
 const GLOSSARY_DATA = new URL('./src/data/glossary.ts', import.meta.url);

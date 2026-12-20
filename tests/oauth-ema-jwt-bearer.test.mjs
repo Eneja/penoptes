@@ -27,7 +27,7 @@ const CLAUDE_CLIENT = 'https://claude.ai/oauth/mcp-oauth-client-metadata';
 const CLAUDE_DOC = FIXTURE.documents[CLAUDE_CLIENT];
 const ISSUER = 'https://identity.anthropic.com/issuers/test123';
 const JWKS_URI = `${ISSUER}/.well-known/jwks.json`;
-const AS = 'https://api.worldmonitor.app';
+const AS = 'https://api.penoptes.space';
 const NOW_MS = Date.UTC(2026, 11, 1, 12, 0, 0);
 const NOW = Math.floor(NOW_MS / 1000);
 const ACCOUNT_ID = 'acct_ema_1';
@@ -155,7 +155,7 @@ function makeDeps(overrides = {}) {
   return { deps, redis, fetch, convex };
 }
 
-function makeReq(params, { host = 'api.worldmonitor.app' } = {}) {
+function makeReq(params, { host = 'api.penoptes.space' } = {}) {
   return new Request(`https://${host}/oauth/token`, {
     method: 'POST',
     body: new URLSearchParams({ grant_type: JWT_BEARER_GRANT, client_id: CLAUDE_CLIENT, ...params }).toString(),
@@ -206,7 +206,7 @@ describe('jwt-bearer grant: success', () => {
   });
 
   it('accepts a published resource and a single-element aud array', async () => {
-    for (const resource of ['https://api.worldmonitor.app/mcp', 'https://worldmonitor.app/mcp/', 'https://worldmonitor.app/mcp/claude', 'https://api.worldmonitor.app']) {
+    for (const resource of ['https://api.penoptes.space/mcp', 'https://penoptes.space/mcp/', 'https://penoptes.space/mcp/claude', 'https://api.penoptes.space']) {
       const { res, body } = await call({ assertion: await sign(baseClaims({ aud: [AS] })), resource });
       assert.equal(res.status, 200, `${resource}: ${JSON.stringify(body)}`);
     }
@@ -301,13 +301,13 @@ describe('jwt-bearer grant: refusals', () => {
   });
 
   it('refuses the wrong audience', async () => {
-    for (const aud of ['https://worldmonitor.app', `${AS}/`, [AS, 'https://other.example'], 'https://evil.example']) {
+    for (const aud of ['https://penoptes.space', `${AS}/`, [AS, 'https://other.example'], 'https://evil.example']) {
       await expectGrantError({ assertion: await sign(baseClaims({ aud })) }, makeDeps());
     }
   });
 
   it('checks aud against the host the request reached', async () => {
-    const { res } = await call({ assertion: await sign() }, makeDeps(), { host: 'worldmonitor.app' });
+    const { res } = await call({ assertion: await sign() }, makeDeps(), { host: 'penoptes.space' });
     assert.equal(res.status, 400);
   });
 
@@ -381,7 +381,7 @@ describe('jwt-bearer grant: refusals', () => {
   });
 
   it('refuses an unpublished resource with invalid_target after the assertion checks', async () => {
-    for (const resource of ['https://evil.example/mcp', 'https://api.worldmonitor.app/other', 'http://api.worldmonitor.app/mcp', 'https://api.worldmonitor.app/mcp?x=1']) {
+    for (const resource of ['https://evil.example/mcp', 'https://api.penoptes.space/other', 'http://api.penoptes.space/mcp', 'https://api.penoptes.space/mcp?x=1']) {
       const ctx = makeDeps();
       await expectGrantError({ assertion: await sign(), resource }, ctx, 'invalid_target');
       assert.equal(ctx.convex.exchange.length, 0, resource);

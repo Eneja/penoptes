@@ -1,5 +1,5 @@
 // `worldmonitor web`: open the original web dashboard. When this CLI runs from
-// a WorldMonitor repository checkout, it starts that checkout's Vite dev server
+// a Penoptes repository checkout, it starts that checkout's Vite dev server
 // and opens it; otherwise it opens the hosted dashboard in the default browser.
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openExternal } from './video.mjs';
 
-export const HOSTED_DASHBOARD_URL = 'https://www.worldmonitor.app/dashboard';
+export const HOSTED_DASHBOARD_URL = 'https://app.penoptes.space/dashboard';
 
 function isWorldMonitorRoot(dir) {
   try {
@@ -51,7 +51,7 @@ export async function runWeb({ options = {}, stdout = (s) => process.stdout.writ
     stderr(`Invalid port: ${port}\n`);
     return 2;
   }
-  stdout(`WorldMonitor checkout found at ${root}\nStarting the web dashboard: npm run dev -- --port ${port}\n`);
+  stdout(`Penoptes checkout found at ${root}\nStarting the web dashboard: npm run dev -- --port ${port}\n`);
   // Node refuses to spawn .cmd files without a shell on Windows (CVE-2024-27980),
   // so npm.cmd runs through one there; every argument is a fixed literal or the
   // digits-only port checked above.

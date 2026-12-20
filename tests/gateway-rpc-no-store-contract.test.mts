@@ -36,9 +36,9 @@ function setGatewayAuthEnv() {
 function request(pathAndQuery: string): Request {
   setGatewayAuthEnv();
   const separator = pathAndQuery.includes('?') ? '&' : '?';
-  return new Request('https://worldmonitor.app' + pathAndQuery + separator + '_debug=1', {
+  return new Request('https://penoptes.space' + pathAndQuery + separator + '_debug=1', {
     headers: {
-      Origin: 'https://worldmonitor.app',
+      Origin: 'https://penoptes.space',
       'X-WorldMonitor-Key': TEST_KEY,
     },
   });
@@ -79,7 +79,7 @@ describe('gateway RPC no-store contract', () => {
     const body = JSON.stringify({ _debug: '1', jmespath: 'value' });
     headers.set('Content-Type', 'application/json');
     headers.set('Content-Length', String(new TextEncoder().encode(body).length));
-    const res = await handler(new Request('https://worldmonitor.app' + path, {
+    const res = await handler(new Request('https://penoptes.space' + path, {
       method: 'POST',
       headers,
       body,
@@ -204,7 +204,7 @@ describe('gateway RPC no-store contract', () => {
     const originalNow = Date.now;
     Date.now = () => Date.parse('2026-11-10T06:18:00Z');
     try {
-      const req = new Request('https://worldmonitor.app/api/economic/v1/get-energy-prices');
+      const req = new Request('https://penoptes.space/api/economic/v1/get-energy-prices');
       const context = { request: req, pathParams: {}, headers: {} };
       const prices = [{ ...brent, priceBasis: 'spot', priceSource: 'EIA', frequency: 'weekly', stale: false }];
       assert.deepEqual(await getEnergyPrices(context, { commodities: ['brent'] }), { prices });

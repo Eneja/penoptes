@@ -24,7 +24,7 @@ const relayHandler = createRelayHandler({
 });
 
 const LOCAL_SIDECAR_ORIGIN = /^http:\/\/127\.0\.0\.1:\d{1,5}$/;
-const CANONICAL_PRODUCT_ORIGIN = 'https://worldmonitor.app';
+const CANONICAL_PRODUCT_ORIGIN = 'https://penoptes.space';
 
 function isAuthenticatedSidecarHop(origin) {
   return (process.env.LOCAL_API_MODE || '').includes('sidecar')

@@ -205,7 +205,7 @@ function req(path: string, key: string, method: 'GET' | 'POST' = 'GET'): Request
     headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify({ url: 'https://example.com/story', title: 'Story' });
   }
-  return new Request(`https://www.worldmonitor.app${path}`, init);
+  return new Request(`https://app.penoptes.space${path}`, init);
 }
 
 const ctx = { waitUntil: () => {} };
@@ -736,7 +736,7 @@ describe('KTD7 hardening: duplicate slashes cannot escape the API-only prefix', 
   it('a desktop key on //api/v2/... is denied at the gateway', async () => {
     setEntitlement('pro_owner', entitlement('pro_monthly'));
     const key = mintKey({ userId: 'pro_owner', name: 'laptop', keyKind: 'desktop' });
-    const res = await handler(new Request('https://www.worldmonitor.app//api/v2/shipping/route-intelligence', {
+    const res = await handler(new Request('https://app.penoptes.space//api/v2/shipping/route-intelligence', {
       method: 'POST',
       headers: { 'X-Api-Key': key, 'Content-Type': 'application/json' },
       body: '{}',

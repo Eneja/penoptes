@@ -23,7 +23,7 @@
 // make there, which must keep answering.
 //
 // This script does what a strict anonymous MCP client does, against LIVE
-// production, once on the canonical product origin (`https://worldmonitor.app`):
+// production, once on the canonical product origin (`https://penoptes.space`):
 //   0. the connect-time challenge — an unauthenticated initialize on /mcp must
 //      answer 401 with a WWW-Authenticate challenge naming the /mcp
 //      protected-resource document, and echo the JSON-RPC id so an SDK
@@ -109,9 +109,9 @@ import {
 } from './mcp-smoke-http.mjs';
 import { runMcpProxyProbe } from './mcp-proxy-live-smoke.mjs';
 
-const CANONICAL_ORIGIN = 'https://worldmonitor.app';
+const CANONICAL_ORIGIN = 'https://penoptes.space';
 const CANONICAL_MCP = `${CANONICAL_ORIGIN}/mcp`;
-const CANONICAL_LINK_RE = /<https:\/\/worldmonitor\.app\/mcp>;\s*rel="canonical"/i;
+const CANONICAL_LINK_RE = /<https:\/\/penoptes\.space\/mcp>;\s*rel="canonical"/i;
 const DEFAULT_ALIAS_LABELS = ['tech', 'finance', 'commodity', 'happy', 'energy'];
 // Served aliases keep the transport (shared/mcp-host-policy.ts). The smoke
 // checks their connect-time challenge names the alias's own OAuth document.
@@ -123,7 +123,7 @@ function csvList(raw) {
 
 function toOrigin(entry) {
   if (/^https?:\/\//i.test(entry)) return entry.replace(/\/+$/, '');
-  return `https://${entry}.worldmonitor.app`;
+  return `https://${entry}.penoptes.space`;
 }
 
 const hostsOverride = Object.hasOwn(process.env, 'MCP_SMOKE_HOSTS');
@@ -171,7 +171,7 @@ const DEFAULT_RUN_BUDGET_MS = 600_000;
 // handshake is served on the machine-discovery alias (same handler).
 const TRANSPORT_PATH = '/mcp';
 const ANON_DISCOVERY_PATH = '/.well-known/mcp';
-const USER_AGENT = 'WorldMonitor-MCP-Smoke/1.0 (+https://worldmonitor.app; github-actions)';
+const USER_AGENT = 'WorldMonitor-MCP-Smoke/1.0 (+https://penoptes.space; github-actions)';
 // Fan-out caps: keep the walk inside the shared anon 60/min/IP bucket as the
 // catalogs grow. 6 covers today's full prompt registry and concrete resource
 // list; growth beyond a cap trims coverage (logged), never correctness.
@@ -566,7 +566,7 @@ async function walkHost(host) {
   checks += 1;
   const skill = meta.agent_auth?.skill;
   // Production hosts all name the apex copy; a local fixture names its own.
-  const skillOrigin = /^https:\/\/(?:[a-z0-9-]+\.)?worldmonitor\.app$/i.test(host) ? CANONICAL_ORIGIN : host;
+  const skillOrigin = /^https:\/\/(?:[a-z0-9-]+\.)?penoptes\.space$/i.test(host) ? CANONICAL_ORIGIN : host;
   if (skill !== `${skillOrigin}/auth.md`) {
     fail(host, 'agent_auth skill', `expected ${skillOrigin}/auth.md, got ${safeUrlLabel(skill)}`);
   } else {
@@ -617,8 +617,8 @@ async function probeDiscovery(host) {
   // product name inside <title>, not the full title, so SEO copy edits to
   // public/mcp-setup.html (#10697) do not fail the live run.
   const representations = [
-    { label: 'browser', accept: 'text/html,*/*', type: /text\/html/i, name: 'HTML setup page', body: /<title>[^<]*World Monitor MCP[^<]*<\/title>/i },
-    { label: 'crawler', accept: '*/*', type: /text\/markdown/i, name: 'markdown guide', body: /World Monitor MCP Server/ },
+    { label: 'browser', accept: 'text/html,*/*', type: /text\/html/i, name: 'HTML setup page', body: /<title>[^<]*Penoptes MCP[^<]*<\/title>/i },
+    { label: 'crawler', accept: '*/*', type: /text\/markdown/i, name: 'markdown guide', body: /Penoptes MCP Server/ },
   ];
   for (const rep of representations) {
     const getCheck = `GET /mcp (${rep.label})`;

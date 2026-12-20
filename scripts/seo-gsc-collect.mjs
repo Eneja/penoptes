@@ -107,7 +107,7 @@ const MAX_TOP_QUERIES = 20;
 const MAX_NON_BRAND_QUERIES = 500;
 const MAX_QUERY_PAGE_QUERIES = 500;
 const MAX_PAGES_PER_QUERY = 10;
-const QUERY_PAGE_HOST = 'www.worldmonitor.app';
+const QUERY_PAGE_HOST = 'app.penoptes.space';
 const MAX_LOW_CLICK_QUERIES_IN_SUMMARY = 30;
 const LOW_CLICK_CTR = 0.05;
 /**
@@ -129,7 +129,7 @@ const PAGE_FAMILY_SCHEMA_VERSION = 2;
 const WINDOW_DAYS = Object.freeze({ '28d': 28, '90d': 90 });
 
 /**
- * Queries that name World Monitor itself, including the misspellings and the
+ * Queries that name Penoptes itself, including the misspellings and the
  * Japanese name that reach the top of the query report. Everything else is
  * non-brand: the searches the corpus pages exist to win. "war monitor" and
  * "monitor the situation" are generic and stay non-brand.
@@ -187,8 +187,8 @@ const QUERY_PAGE_VIEW = 'queryNonBrandPage';
  * the top queries: in every snapshot from 2026-09-25 to 2026-11-03 none of
  * the 25 reached the top 20.
  *
- * Probed live on 2026-11-09: `equals` ignores case ("World Monitor" and
- * "WORLD MONITOR" both return the row keyed "world monitor") but not spacing
+ * Probed live on 2026-11-09: `equals` ignores case ("Penoptes" and
+ * "PENOPTES" both return the row keyed "penoptes") but not spacing
  * (a leading or doubled space returns nothing). The expression is therefore
  * the reviewed text trimmed, with inner whitespace collapsed, and lowercased
  * to the form Google stores.
@@ -1947,7 +1947,7 @@ function repositoryRevision() {
  * we saw, the snapshot says so and refuses to treat the sampled share as the
  * population share.
  */
-const WATCHED_HOST = 'www.worldmonitor.app';
+const WATCHED_HOST = 'app.penoptes.space';
 const WATCHED_PATH_PATTERN = /^\/[a-z0-9\-/]*$/;
 
 /** Validate the committed watch list: a few site paths, each with a label. */
@@ -2734,7 +2734,7 @@ function renderSearchTotals(performance, { previousSnapshot = null } = {}) {
     .filter((row) => row.impressions > 0 && row.clicks / row.impressions < LOW_CLICK_CTR)
     .slice(0, MAX_LOW_CLICK_QUERIES_IN_SUMMARY);
   for (const row of lowClick) {
-    const page = row.page === null ? 'n/a' : markdownCell(row.page.replace('https://www.worldmonitor.app', '') || '/');
+    const page = row.page === null ? 'n/a' : markdownCell(row.page.replace('https://app.penoptes.space', '') || '/');
     const desktop = row.desktopShare === null ? 'n/a' : `${Math.round(row.desktopShare * 100)}%`;
     lines.push(`| ${queryCell(row.query)} | ${page} | ${row.impressions} | ${row.clicks} | ${percent(row.clicks / row.impressions)} | ${row.position === null ? 'n/a' : row.position.toFixed(1)} | ${desktop} | ${row.likelyAutomated ? 'yes' : 'no'} |`);
   }
@@ -3264,9 +3264,9 @@ const DEFAULT_QUERY_SET = 'docs/research/seo-ai-visibility/query-set.json';
 const WATCH_LIST = 'docs/research/seo-ai-visibility/watched-pages.json';
 
 const LIVE_SITEMAPS = Object.freeze([
-  'https://www.worldmonitor.app/sitemap-main.xml',
-  'https://www.worldmonitor.app/blog/sitemap-index.xml',
-  'https://www.worldmonitor.app/docs/sitemap.xml',
+  'https://app.penoptes.space/sitemap-main.xml',
+  'https://app.penoptes.space/blog/sitemap-index.xml',
+  'https://app.penoptes.space/docs/sitemap.xml',
 ]);
 
 function findPreviousGscSnapshot(outDir, date) {

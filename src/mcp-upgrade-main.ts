@@ -30,7 +30,7 @@ import { createCheckoutConsentElement } from '@/utils/legal-links';
 
 const NONCE_STORAGE_KEY = 'wm_mcp_upgrade_nonce';
 const CHECKOUT_USER_STORAGE_KEY = 'wm_mcp_upgrade_checkout_user';
-const APEX_MCP_GRANT_PREFIX = 'https://worldmonitor.app/mcp-grant?nonce=';
+const APEX_MCP_GRANT_PREFIX = 'https://penoptes.space/mcp-grant?nonce=';
 const POLL_INTERVAL_MS = 2_000;
 const POLL_DEADLINE_MS = 30_000;
 const SIGN_IN_CANCELLED_MESSAGE = 'Sign-in was cancelled. Sign in to continue.';
@@ -209,7 +209,7 @@ function isSafeGrantReturnUrl(value: unknown): value is string {
   if (typeof value !== 'string' || !value.startsWith(APEX_MCP_GRANT_PREFIX)) return false;
   try {
     const parsed = new URL(value);
-    return parsed.origin === 'https://worldmonitor.app' && parsed.pathname === '/mcp-grant';
+    return parsed.origin === 'https://penoptes.space' && parsed.pathname === '/mcp-grant';
   } catch {
     return false;
   }
@@ -304,8 +304,8 @@ function showSignInView(message: string | null): void {
   setText(
     'signInSubtitle',
     isCheckoutReturn
-      ? 'Sign in with the World Monitor account you used for checkout to verify your Pro activation.'
-      : 'Sign in with the World Monitor account connected to your MCP client to view your eligible Pro plan options and activate instant access.',
+      ? 'Sign in with the Penoptes account you used for checkout to verify your Pro activation.'
+      : 'Sign in with the Penoptes account connected to your MCP client to view your eligible Pro plan options and activate instant access.',
   );
   showOnly('signInView');
   const msgEl = $('signInMessage');
@@ -398,9 +398,9 @@ function renderActiveView(
   setText(
     'activeTitle',
     opts.fromCheckoutReturn
-      ? 'WorldMonitor Pro is unlocked'
+      ? 'Penoptes Pro is unlocked'
       : opts.unattributedCheckoutReturn
-        ? 'WorldMonitor Pro is active'
+        ? 'Penoptes Pro is active'
         : 'Your account already has paid access',
   );
   setText(
@@ -469,22 +469,22 @@ function applyContextVerdict(
         'Update your payment method',
         'Paid access on this account is paused after a failed renewal payment. Update your payment method in the billing portal to restore access; a new checkout is blocked until then.',
         { label: 'Open Billing Portal', href: payload.billingPortalUrl },
-        { label: 'Open WorldMonitor Dashboard', href: 'https://www.worldmonitor.app/dashboard' },
+        { label: 'Open Penoptes Dashboard', href: 'https://app.penoptes.space/dashboard' },
       );
       return;
     case 'ineligible_chatgpt':
       renderIneligibleView(
         'Manage your account on WorldMonitor',
         'This upgrade link is not available for ChatGPT connections.',
-        { label: 'Open WorldMonitor Dashboard', href: 'https://www.worldmonitor.app/dashboard' },
+        { label: 'Open Penoptes Dashboard', href: 'https://app.penoptes.space/dashboard' },
       );
       return;
     case 'ineligible_no_mcp_connection':
       renderIneligibleView(
         'Connect an MCP client first',
         'This upgrade route is only available for accounts connected through a supported MCP client (such as Claude, Codex, or Cursor). Connect your MCP client first, or view public plans on our pricing page.',
-        { label: 'Connect an MCP client', href: 'https://www.worldmonitor.app/docs/mcp-quickstart' },
-        { label: 'View public plans', href: 'https://www.worldmonitor.app/pro' },
+        { label: 'Connect an MCP client', href: 'https://app.penoptes.space/docs/mcp-quickstart' },
+        { label: 'View public plans', href: 'https://app.penoptes.space/pro' },
       );
       return;
     case 'ineligible_billing_state':
@@ -492,7 +492,7 @@ function applyContextVerdict(
         'Manage your existing plan',
         'This account cannot start a new MCP checkout in its current billing state. Manage your subscription from the billing portal.',
         { label: 'Open Billing Portal', href: payload.billingPortalUrl },
-        { label: 'Open WorldMonitor Dashboard', href: 'https://www.worldmonitor.app/dashboard' },
+        { label: 'Open Penoptes Dashboard', href: 'https://app.penoptes.space/dashboard' },
       );
       return;
     case 'billing_verification':
@@ -605,13 +605,13 @@ async function loadUpgradeContext(generation: number, opts: { fresh?: boolean } 
           'Could not verify your sign-in session right now. Try again or switch accounts.',
         );
       } else {
-        showSignInView('Sign in with your World Monitor account to continue.');
+        showSignInView('Sign in with your Penoptes account to continue.');
       }
       return;
     }
     const res = fetched.response;
     if (res.status === 401) {
-      await recoverExpiredSession('Sign in with your World Monitor account to continue.');
+      await recoverExpiredSession('Sign in with your Penoptes account to continue.');
       return;
     }
     if (res.status === 429) {
@@ -628,7 +628,7 @@ async function loadUpgradeContext(generation: number, opts: { fresh?: boolean } 
     applyContextVerdict(payload, { fromCheckoutReturn: false, hadStoredNonce });
   } catch {
     if (isStale()) return;
-    showErrorView('Connection error', 'Could not reach WorldMonitor right now. Check your connection and try again.');
+    showErrorView('Connection error', 'Could not reach Penoptes right now. Check your connection and try again.');
   }
 }
 
@@ -761,7 +761,7 @@ async function startCheckout(): Promise<void> {
       if (code === 'PAYMENT_FAILED') {
         const portal = typeof data.billingPortalUrl === 'string'
           ? data.billingPortalUrl
-          : 'https://www.worldmonitor.app/dashboard?billing=portal';
+          : 'https://app.penoptes.space/dashboard?billing=portal';
         showCheckoutAlert('Paid access is paused after a failed renewal payment.', portal);
       } else if (code === 'ACTIVE_SUBSCRIPTION_EXISTS') {
         const hasPortal = data.hasBillingPortal !== false;
@@ -769,7 +769,7 @@ async function startCheckout(): Promise<void> {
           hasPortal
             ? 'This account already has active paid access. Manage or change your plan in the billing portal.'
             : 'This account already has active paid access without a self-serve billing portal subscription. Contact support or your team administrator to change plans.',
-          hasPortal ? 'https://www.worldmonitor.app/dashboard?billing=portal' : undefined,
+          hasPortal ? 'https://app.penoptes.space/dashboard?billing=portal' : undefined,
         );
       } else if (code === 'PAYMENT_IN_PROGRESS') {
         showCheckoutAlert('A payment is already in progress for this account. Finish it in your browser or try again after 15 minutes.');
@@ -858,7 +858,7 @@ async function handleSwitchAccount(): Promise<void> {
 async function boot(): Promise<void> {
   captureIncomingNonce();
   $('checkoutConsentSlot').replaceChildren(
-    createCheckoutConsentElement('https://www.worldmonitor.app'),
+    createCheckoutConsentElement('https://app.penoptes.space'),
   );
 
   $('signInBtn').addEventListener('click', () => { promptSignIn(); });

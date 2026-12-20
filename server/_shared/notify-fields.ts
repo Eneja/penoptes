@@ -3,12 +3,12 @@
  * and `link` on notification events (issue #8397, Sept 2026 pentest).
  *
  * `payload.title`, `payload.source` and `payload.link` reach every delivery
- * channel: the email subject/body (`WorldMonitor Alert: <title>`,
+ * channel: the email subject/body (`Penoptes Alert: <title>`,
  * `Source: <source>`, bare `<link>`), the chat text for Telegram/Slack/
  * Discord (`formatMessage`), and the web-push click URL. PR #8384 closed only
  * the web-push click path; a hostile event still produced a real email from
- * alerts@worldmonitor.app with a forged subject, a forged
- * `Source: WorldMonitor Security` line, and an off-origin link verbatim.
+ * alerts@penoptes.space with a forged subject, a forged
+ * `Source: Penoptes Security` line, and an off-origin link verbatim.
  *
  * Two entry points consume this module:
  *   - `api/notify.ts` validates user-submitted payloads BEFORE queueing, so
@@ -35,7 +35,7 @@
  *     Deliverable off-origin https article links are KEPT for text sinks —
  *     they are the point of an rss_alert, and legitimate RSS publishers span
  *     a long tail outside any allowlist — but always rendered with their
- *     destination host disclosed inline, so WorldMonitor branding can never
+ *     destination host disclosed inline, so Penoptes branding can never
  *     mask the target. The web-push click target has no room for that inline
  *     disclosure, so caller-submitted events collapse to first-party there.
  *
@@ -46,13 +46,13 @@
 export const NOTIFY_TITLE_MAX_LENGTH = 200;
 export const NOTIFY_SOURCE_MAX_LENGTH = 120;
 export const NOTIFY_DESCRIPTION_MAX_LENGTH = 400;
-export const NOTIFY_DASHBOARD_URL = 'https://worldmonitor.app/';
+export const NOTIFY_DASHBOARD_URL = 'https://penoptes.space/';
 export const NOTIFY_COMMUNITY_TITLE_PREFIX = 'Community alert: ';
 
 /**
  * First-party identity markers a `source` value must not impersonate. An
  * attacker-chosen source arriving from the platform's genuine sending
- * identity (alerts@worldmonitor.app) is the phishing primitive on its own —
+ * identity (alerts@penoptes.space) is the phishing primitive on its own —
  * the link is the payload, not the lure — so matching is deliberately broad:
  * case-insensitive substring on a confusable-folded, compacted value.
  */
@@ -205,7 +205,7 @@ export function sanitizeNotificationTitle(value: unknown): string {
 }
 
 /**
- * Mark caller-submitted titles as community content, not WorldMonitor copy,
+ * Mark caller-submitted titles as community content, not Penoptes copy,
  * and redact clickable URL tokens so free text cannot carry a click target.
  *
  * The prefix is added AFTER truncation, not before: prefixing first spent 17
@@ -300,7 +300,7 @@ export function classifyNotificationLink(value: unknown): SanitizedNotificationL
 /** True for the dashboard apex and its owned variant subdomains. */
 export function isFirstPartyNotificationHost(host: string): boolean {
   const normalized = host.toLowerCase();
-  return normalized === 'worldmonitor.app' || normalized.endsWith('.worldmonitor.app');
+  return normalized === 'penoptes.space' || normalized.endsWith('.penoptes.space');
 }
 
 /**
@@ -335,7 +335,7 @@ export function sanitizeNotificationLinkUrl(value: unknown): string {
 /**
  * Render a link for text channels (email body, Telegram/Slack/Discord).
  * Deliverable article links keep their URL with the destination host
- * disclosed inline (`<url> (source: <host>)`), so WorldMonitor branding can
+ * disclosed inline (`<url> (source: <host>)`), so Penoptes branding can
  * never mask the target. Non-deliverable links collapse to the dashboard.
  * Absent links render nothing.
  *
@@ -344,7 +344,7 @@ export function sanitizeNotificationLinkUrl(value: unknown): string {
  */
 /**
  * Referrer tag for an outbound article link in an alert, so a publisher can
- * attribute the visit to WorldMonitor: utm_source=worldmonitor,
+ * attribute the visit to Penoptes: utm_source=worldmonitor,
  * utm_medium=alert, utm_campaign=<channel>. Same rule as the brief's
  * buildTrackedSourceUrl (server/_shared/brief-render.js): a parameter the link
  * already carries is kept as the publisher set it.

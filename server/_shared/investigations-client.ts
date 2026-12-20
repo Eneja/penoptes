@@ -392,7 +392,7 @@ export async function callConvexInvestigationAction(
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${relaySecret}`,
-        'User-Agent': 'WorldMonitor-API/1.0 (+https://www.worldmonitor.app)',
+        'User-Agent': 'WorldMonitor-API/1.0 (+https://app.penoptes.space)',
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(CONVEX_TIMEOUT_MS),
@@ -461,7 +461,7 @@ export async function queryConvexInvestigations(
       headers: {
         'Content-Type': 'application/json',
         'x-convex-shared-secret': sharedSecret,
-        'User-Agent': 'WorldMonitor-API/1.0 (+https://www.worldmonitor.app)',
+        'User-Agent': 'WorldMonitor-API/1.0 (+https://app.penoptes.space)',
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(CONVEX_TIMEOUT_MS),

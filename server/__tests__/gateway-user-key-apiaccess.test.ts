@@ -160,7 +160,7 @@ function keyReq(
 ) {
   const headers = new Headers(extraHeaders);
   headers.set("X-Api-Key", key);
-  return new Request(`https://www.worldmonitor.app${path}`, { method, headers });
+  return new Request(`https://app.penoptes.space${path}`, { method, headers });
 }
 
 const ctx = { waitUntil: () => {} };
@@ -382,7 +382,7 @@ describe("#4611 — expired wm_ key rejected on all route classes", () => {
     expect(res.headers.get("Retry-After")).toBeNull();
     const body = await res.json();
     expect(body).toMatchObject({ code: "payment_failed" });
-    expect(body.error).toContain("https://www.worldmonitor.app/dashboard?billing=portal");
+    expect(body.error).toContain("https://app.penoptes.space/dashboard?billing=portal");
   });
 
   test("a free owner's wm_ key keeps the plain subscription-required denial", async () => {
@@ -407,7 +407,7 @@ describe("#4611 — expired wm_ key rejected on all route classes", () => {
       billingStatus: "renewal_verification_failed",
       retryAfterSeconds: 23,
     };
-    const req = new Request(`https://www.worldmonitor.app${PREMIUM_PATH}`, {
+    const req = new Request(`https://app.penoptes.space${PREMIUM_PATH}`, {
       method: "POST",
       headers: { Authorization: "Bearer valid-legacy-session" },
     });

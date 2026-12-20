@@ -10,7 +10,7 @@
  * Pure: file reading, HTTP and writes belong to scripts/internal-links.mjs.
  */
 
-export const SITE_ORIGIN = 'https://www.worldmonitor.app';
+export const SITE_ORIGIN = 'https://app.penoptes.space';
 export const JEV_MODEL = 'jev-1.13.0';
 export const JEV_ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
 // Observed rate on the scan that prompted this tool: 5.44M input tokens billed $0.2285.
@@ -44,7 +44,7 @@ const STOP = new Set((
   + 'have has had having more most less least very much many few some any all each every other another such than too also just only '
   + 'about into over under again once here there when where why how what which who whom whose so up out off down own same both '
   + 'new best top guide complete vs versus using use used get make made way ways need needs like one two three '
-  + 'world monitor worldmonitor docs doc page api reference list'
+  + 'penoptes worldmonitor docs doc page api reference list'
 ).split(' '));
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}\-+.#]*[\p{L}\p{N}+#]|[\p{L}\p{N}]/gu;
 
@@ -167,7 +167,7 @@ export function canonicalHref(href, sourceKind) {
   if (h.startsWith('#') || /^(mailto|tel):/i.test(h)) return null;
   if (/^https?:\/\//i.test(h)) {
     const u = new URL(h);
-    if (!/(^|\.)worldmonitor\.app$/i.test(u.hostname)) return null;
+    if (!/(^|\.)penoptes\.space$/i.test(u.hostname)) return null;
     h = u.pathname;
   } else {
     h = h.split(/[?#]/)[0];

@@ -1,31 +1,31 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "app.worldmonitor/mcp",
-  "title": "WorldMonitor",
+  "title": "Penoptes",
   "description": "Real-time global intelligence on conflict, markets, energy, trade, shipping and cyber.",
   "kind": "product",
-  "icon": "https://worldmonitor.app/.well-known/mcp/hotlink-ok/icon-512.png",
+  "icon": "https://penoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
   "version": "1.64.0",
-  "url": "https://worldmonitor.app/mcp",
-  "serverUrl": "https://worldmonitor.app/mcp",
+  "url": "https://penoptes.space/mcp",
+  "serverUrl": "https://penoptes.space/mcp",
   "serverInfo": {
     "name": "worldmonitor",
-    "title": "WorldMonitor",
+    "title": "Penoptes",
     "version": "1.64.0",
-    "description": "WorldMonitor's live global-intelligence stack as an MCP server, with per-outlet source ratings and a publicly scored forecast record, serving real-time data and AI-generated briefs in these domains: markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy.",
-    "vendor": "WorldMonitor",
-    "homepage": "https://www.worldmonitor.app",
-    "websiteUrl": "https://www.worldmonitor.app",
+    "description": "Penoptes's live global-intelligence stack as an MCP server, with per-outlet source ratings and a publicly scored forecast record, serving real-time data and AI-generated briefs in these domains: markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy.",
+    "vendor": "Penoptes",
+    "homepage": "https://app.penoptes.space",
+    "websiteUrl": "https://app.penoptes.space",
     "icons": [
       {
-        "src": "https://worldmonitor.app/.well-known/mcp/hotlink-ok/icon-512.png",
+        "src": "https://penoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
         "mimeType": "image/png",
         "sizes": [
           "512x512"
         ]
       },
       {
-        "src": "https://worldmonitor.app/.well-known/mcp/hotlink-ok/icon-1024.png",
+        "src": "https://penoptes.space/.well-known/mcp/hotlink-ok/icon-1024.png",
         "mimeType": "image/png",
         "sizes": [
           "1024x1024"
@@ -36,12 +36,12 @@
   "protocolVersion": "2025-11-25",
   "transport": {
     "type": "streamableHttp",
-    "endpoint": "https://worldmonitor.app/mcp"
+    "endpoint": "https://penoptes.space/mcp"
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://worldmonitor.app/mcp"
+      "url": "https://penoptes.space/mcp"
     }
   ],
   "capabilities": {
@@ -660,7 +660,7 @@
     },
     {
       "name": "classify_event",
-      "description": "Classify one supplied headline or excerpt into category, level, severity and confidence without fetching news. Classification is null if the result fails enum validation. The WorldMonitor classifier uses temperature 0 and caches each title for 24 hours.",
+      "description": "Classify one supplied headline or excerpt into category, level, severity and confidence without fetching news. Classification is null if the result fails enum validation. The Penoptes classifier uses temperature 0 and caches each title for 24 hours.",
       "_meta": {
         "worldmonitor/access": "subscription",
         "worldmonitor/category": "meta"
@@ -826,7 +826,7 @@
     },
     {
       "name": "report_issue",
-      "description": "Store a quota-free private report for WorldMonitor maintainers and return reportId and status. No reply is sent. Reports must exclude secrets and personal data. Vulnerability details belong only at https://github.com/koala73/worldmonitor/security/advisories/new",
+      "description": "Store a quota-free private report for Penoptes maintainers and return reportId and status. No reply is sent. Reports must exclude secrets and personal data. Vulnerability details belong only at https://github.com/Eneja/penoptes/security/advisories/new",
       "_meta": {
         "worldmonitor/access": "free",
         "worldmonitor/category": "meta"
@@ -904,9 +904,9 @@
   "authentication": {
     "type": "oauth2",
     "authorization_servers": [
-      "https://worldmonitor.app"
+      "https://penoptes.space"
     ],
-    "resource": "https://worldmonitor.app/mcp",
+    "resource": "https://penoptes.space/mcp",
     "scopes": [
       "mcp",
       "mcp:write"
@@ -924,12 +924,12 @@
     ]
   },
   "documentation": {
-    "guide": "https://www.worldmonitor.app/docs/mcp-overview",
-    "toolReference": "https://www.worldmonitor.app/docs/mcp-tools-reference",
-    "apiReference": "https://www.worldmonitor.app/docs/api-reference",
-    "support": "https://www.worldmonitor.app/docs/support",
-    "pricing": "https://www.worldmonitor.app/pricing.md",
-    "productCatalog": "https://www.worldmonitor.app/api/product-catalog"
+    "guide": "https://app.penoptes.space/docs/mcp-overview",
+    "toolReference": "https://app.penoptes.space/docs/mcp-tools-reference",
+    "apiReference": "https://app.penoptes.space/docs/api-reference",
+    "support": "https://app.penoptes.space/docs/support",
+    "pricing": "https://app.penoptes.space/pricing.md",
+    "productCatalog": "https://app.penoptes.space/api/product-catalog"
   },
   "rateLimits": {
     "perMinute": 60,

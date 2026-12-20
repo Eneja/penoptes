@@ -1,7 +1,7 @@
 ---
 title: "Build a Supply-Chain Early-Warning System in an Afternoon"
-description: "Score your trade lanes for chokepoint exposure, subscribe to disruption webhooks, and pipe alerts to Slack with this World Monitor API tutorial."
-metaTitle: "Supply Chain Risk API: Chokepoint Alerts | World Monitor"
+description: "Score your trade lanes for chokepoint exposure, subscribe to disruption webhooks, and pipe alerts to Slack with this Penoptes API tutorial."
+metaTitle: "Supply Chain Risk API: Chokepoint Alerts | Penoptes"
 keywords: "supply chain risk API, chokepoint monitoring API, shipping disruption alerts, maritime risk API, trade route risk scoring, supply chain early warning system"
 audience: "Supply chain engineers, logistics developers, procurement analysts, platform teams, risk managers"
 heroImage: "/blog/images/blog/build-supply-chain-early-warning-system-api.jpg"
@@ -11,9 +11,9 @@ modifiedDate: "2026-09-10"
 
 When the Strait of Hormuz shut down this spring, companies found out in one of two ways. Some read about it in the news and started calling freight forwarders. Others had already received a webhook hours earlier, when the disruption score crossed their alert threshold, and were quoting Cape of Good Hope routings before their competitors knew there was a problem.
 
-The second group did not have a $50,000-a-year risk platform. The capability they used, [live chokepoint tracking](/blog/posts/tracking-global-trade-routes-chokepoints-freight-costs/) with programmatic alerts, is part of World Monitor's API. This post builds that early-warning system end to end: score your lanes, subscribe to alerts, verify deliveries, and route them to Slack.
+The second group did not have a $50,000-a-year risk platform. The capability they used, [live chokepoint tracking](/blog/posts/tracking-global-trade-routes-chokepoints-freight-costs/) with programmatic alerts, is part of Penoptes's API. This post builds that early-warning system end to end: score your lanes, subscribe to alerts, verify deliveries, and route them to Slack.
 
-You need an API key (`X-WorldMonitor-Key`, issued with [Pro or API plans](https://www.worldmonitor.app/pro)) and about an afternoon.
+You need an API key (`X-WorldMonitor-Key`, issued with [Pro or API plans](https://app.penoptes.space/pro)) and about an afternoon.
 
 ## The Architecture
 
@@ -30,7 +30,7 @@ A small receiver service glues them together and posts to Slack.
 For each lane you ship, ask the route-intelligence endpoint what it crosses and how disrupted that is right now:
 
 ```bash
-curl -s 'https://api.worldmonitor.app/api/v2/shipping/route-intelligence?fromIso2=AE&toIso2=NL&cargoType=tanker&hs2=27' \
+curl -s 'https://api.penoptes.space/api/v2/shipping/route-intelligence?fromIso2=AE&toIso2=NL&cargoType=tanker&hs2=27' \
   -H 'X-WorldMonitor-Key: wm_YOUR_KEY'
 ```
 
@@ -57,18 +57,18 @@ The response tells you everything a routing decision needs:
 }
 ```
 
-Read it like this: this tanker lane is 100% exposed to both [Hormuz](https://www.worldmonitor.app/chokepoints/strait-of-hormuz/) and [Suez](https://www.worldmonitor.app/chokepoints/suez-canal/), the current disruption score on the primary chokepoint is 68/100, and the documented bypass adds 12 transit days at a 1.35× cost multiplier. `cargoType` matters because bypass options are filtered to corridors suitable for your cargo (`container`, `tanker`, `bulk`, or `roro`), and `hs2` lets you scope by commodity chapter.
+Read it like this: this tanker lane is 100% exposed to both [Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/) and [Suez](https://app.penoptes.space/chokepoints/suez-canal/), the current disruption score on the primary chokepoint is 68/100, and the documented bypass adds 12 transit days at a 1.35× cost multiplier. `cargoType` matters because bypass options are filtered to corridors suitable for your cargo (`container`, `tanker`, `bulk`, or `roro`), and `hs2` lets you scope by commodity chapter.
 
-The [Cape of Good Hope](https://www.worldmonitor.app/chokepoints/cape-of-good-hope/) alternative avoids Suez and Bab el-Mandeb. A vessel leaving the Persian Gulf still has to clear Hormuz.
+The [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/) alternative avoids Suez and Bab el-Mandeb. A vessel leaving the Persian Gulf still has to clear Hormuz.
 
 Run this once for every lane in your network and you have an exposure matrix: which chokepoints, at what percentage, with what fallback. Most teams discover that 70% of their volume funnels through a small set of waterways.
 
 ## Step 2: Subscribe to Disruption Webhooks
 
-Polling is for prototypes. Register a webhook for the chokepoints your matrix surfaced. The example also includes [Bab el-Mandeb](https://www.worldmonitor.app/chokepoints/bab-el-mandeb/), the southern entrance to the Red Sea:
+Polling is for prototypes. Register a webhook for the chokepoints your matrix surfaced. The example also includes [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/), the southern entrance to the Red Sea:
 
 ```bash
-curl -s -X POST 'https://api.worldmonitor.app/api/v2/shipping/webhooks' \
+curl -s -X POST 'https://api.penoptes.space/api/v2/shipping/webhooks' \
   -H 'X-WorldMonitor-Key: wm_YOUR_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -146,10 +146,10 @@ The `lanesExposedTo()` lookup is your exposure matrix from Step 1. That is what 
 
 ## Step 4: Add Country Context
 
-Chokepoints are not the only failure mode. A supplier country sliding into instability disrupts production before anything reaches a port. Pull structural resilience for your origin countries. For the route example, inspect the [United Arab Emirates](https://www.worldmonitor.app/countries/united-arab-emirates/) and [Netherlands](https://www.worldmonitor.app/countries/netherlands/) profiles. The request below uses [Egypt](https://www.worldmonitor.app/countries/egypt/), the Suez transit country:
+Chokepoints are not the only failure mode. A supplier country sliding into instability disrupts production before anything reaches a port. Pull structural resilience for your origin countries. For the route example, inspect the [United Arab Emirates](https://app.penoptes.space/countries/united-arab-emirates/) and [Netherlands](https://app.penoptes.space/countries/netherlands/) profiles. The request below uses [Egypt](https://app.penoptes.space/countries/egypt/), the Suez transit country:
 
 ```bash
-curl -s 'https://api.worldmonitor.app/api/resilience/v1/get-resilience-score?countryCode=EG' \
+curl -s 'https://api.penoptes.space/api/resilience/v1/get-resilience-score?countryCode=EG' \
   -H 'X-WorldMonitor-Key: wm_YOUR_KEY'
 ```
 
@@ -164,17 +164,17 @@ A simple weekly job that flags any origin country whose resilience dropped more 
 - **Country-level early warning** on supplier fragility, refreshed every six hours
 - A Slack channel that occasionally says something genuinely important
 
-Total code: one webhook receiver and two cron jobs. If you want to stress-test the design, the [scenario engine](https://www.worldmonitor.app/docs/scenario-engine) simulates events like a [Taiwan Strait](https://www.worldmonitor.app/chokepoints/taiwan-strait/) closure or a Panama drought against live trade data. AI agents can run the same checks conversationally through the [MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/).
+Total code: one webhook receiver and two cron jobs. If you want to stress-test the design, the [scenario engine](https://app.penoptes.space/docs/scenario-engine) simulates events like a [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/) closure or a Panama drought against live trade data. AI agents can run the same checks conversationally through the [MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/).
 
 ## Primary Trade Sources
 
-Validate trade signals against primary datasets such as the [WTO API portal](https://apiportal.wto.org/) and [UN Comtrade](https://comtradeplus.un.org/). World Monitor adds normalization and cross-domain context; the originating institution remains the authority for its underlying series.
+Validate trade signals against primary datasets such as the [WTO API portal](https://apiportal.wto.org/) and [UN Comtrade](https://comtradeplus.un.org/). Penoptes adds normalization and cross-domain context; the originating institution remains the authority for its underlying series.
 
 ## Frequently Asked Questions
 
 **Which chokepoints can I monitor?**
 
-Every strategic waterway in World Monitor's canonical registry, including the Strait of Hormuz, Suez Canal, Bab el-Mandeb, Strait of Malacca, [Panama Canal](https://www.worldmonitor.app/chokepoints/panama-canal/), [Taiwan Strait](https://www.worldmonitor.app/crises/taiwan-strait-tensions/), Bosporus, [Kerch Strait](https://www.worldmonitor.app/chokepoints/kerch-strait/), and the Cape of Good Hope bypass corridor.
+Every strategic waterway in Penoptes's canonical registry, including the Strait of Hormuz, Suez Canal, Bab el-Mandeb, Strait of Malacca, [Panama Canal](https://app.penoptes.space/chokepoints/panama-canal/), [Taiwan Strait](https://app.penoptes.space/crises/taiwan-strait-tensions/), Bosporus, [Kerch Strait](https://app.penoptes.space/chokepoints/kerch-strait/), and the Cape of Good Hope bypass corridor.
 
 **How fresh is the disruption data?**
 
@@ -186,4 +186,4 @@ For webhooks, yes. Any HTTPS endpoint works, while private and loopback addresse
 
 ---
 
-**Get an API key at [worldmonitor.app/pro](https://www.worldmonitor.app/pro), pull the full OpenAPI spec from [worldmonitor.app/openapi.yaml](https://www.worldmonitor.app/openapi.yaml), and ship the early-warning system your freight forwarder thinks you bought from someone expensive.**
+**Get an API key at [penoptes.space/pro](https://app.penoptes.space/pro), pull the full OpenAPI spec from [penoptes.space/openapi.yaml](https://app.penoptes.space/openapi.yaml), and ship the early-warning system your freight forwarder thinks you bought from someone expensive.**

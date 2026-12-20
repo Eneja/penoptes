@@ -35,7 +35,7 @@ describe('variant panel config resolution', () => {
     assert.equal(giving.priority, 1);
   });
 
-  it('configures the Energy Atlas Energy Complex panel under the name its header renders', () => {
+  it('configures the Penoptes Energy Energy Complex panel under the name its header renders', () => {
     const en = JSON.parse(src('src/locales/en.json'));
     const translate = (key: string): string => key.split('.').reduce((node, part) => node?.[part], en) ?? key;
     const configured = getEffectivePanelConfig('energy-complex', 'energy').name;

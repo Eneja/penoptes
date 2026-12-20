@@ -12,11 +12,11 @@ afterEach(() => {
 
 it('omits credentials for public OREF reads through the real API router', async () => {
   vi.resetModules();
-  vi.stubEnv('VITE_WS_API_URL', 'https://api.worldmonitor.app');
+  vi.stubEnv('VITE_WS_API_URL', 'https://api.penoptes.space');
   vi.stubGlobal('location', {
-    hostname: 'www.worldmonitor.app', host: 'www.worldmonitor.app',
-    protocol: 'https:', origin: 'https://www.worldmonitor.app',
-    href: 'https://www.worldmonitor.app/dashboard',
+    hostname: 'app.penoptes.space', host: 'app.penoptes.space',
+    protocol: 'https:', origin: 'https://app.penoptes.space',
+    href: 'https://app.penoptes.space/dashboard',
   });
   const requests: Array<{ url: string; credentials?: RequestCredentials }> = [];
   window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -33,7 +33,7 @@ it('omits credentials for public OREF reads through the real API router', async 
   expect((await fetchOrefAlerts()).configured).toBe(true);
   expect((await fetchOrefHistory()).configured).toBe(true);
   expect(requests).toEqual([
-    { url: 'https://api.worldmonitor.app/api/oref-alerts', credentials: 'omit' },
-    { url: 'https://api.worldmonitor.app/api/oref-alerts?endpoint=history', credentials: 'omit' },
+    { url: 'https://api.penoptes.space/api/oref-alerts', credentials: 'omit' },
+    { url: 'https://api.penoptes.space/api/oref-alerts?endpoint=history', credentials: 'omit' },
   ]);
 });

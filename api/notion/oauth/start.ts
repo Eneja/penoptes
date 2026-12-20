@@ -59,7 +59,7 @@ export default async function handler(req: Request, ctx?: { waitUntil: (p: Promi
   if (!proAccess.allowed) {
     const { billingDenial } = proAccess;
     if (billingDenial) return billingDenial;
-    return new Response(JSON.stringify({ error: 'pro_required', message: 'Notion notifications are available on the Pro plan.', upgradeUrl: 'https://worldmonitor.app/pro' }), { status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+    return new Response(JSON.stringify({ error: 'pro_required', message: 'Notion notifications are available on the Pro plan.', upgradeUrl: 'https://penoptes.space/pro' }), { status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
   }
 
   const rateLimitResponse = await checkRateLimit(req, corsHeaders, {

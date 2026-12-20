@@ -25,7 +25,7 @@
     "noiseTitle": "가장 먼저 알기",
     "noiseDesc": "AIS 이상 → Brent 급등 → 1분 이내 당신의 Slack. 시그널, 헤드라인이 아닙니다.",
     "fasterTitle": "무엇이든 질문",
-    "fasterDesc": "대시보드가 보는 것과 같은 라이브 서비스를 채팅으로 조회하세요. WM Analyst, 항상 온라인.",
+    "fasterDesc": "대시보드가 보는 것과 같은 라이브 서비스를 채팅으로 조회하세요. Penoptes Analyst, 항상 온라인.",
     "controlTitle": "무엇이든 구축",
     "controlDesc": "자체 AI 워크플로를 위한 커스텀 위젯 빌더 (HTML/CSS/JS + AI)와 MCP.",
     "deeperTitle": "정보를 가진 채 깨어나기",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "질문",
-    "askItDesc": "WM Analyst 채팅. 라이브 서비스를 일반 영어로 조회 가능.",
+    "askItDesc": "Penoptes Analyst 채팅. 라이브 서비스를 일반 영어로 조회 가능.",
     "subscribeIt": "구독",
     "subscribeItDesc": "AI 다이제스트를 원하는 주기로: 매일, 하루 두 번 또는 매주. Slack, Teams, Discord, Telegram, 이메일, 웹훅.",
     "buildOnIt": "그 위에 쌓기",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · 이메일 · 웹훅 · AES-256 암호화 · 무음 시간"
   },
   "livePreview": {
-    "windowTitle": "worldmonitor.app — 라이브 대시보드",
+    "windowTitle": "penoptes.space — 라이브 대시보드",
     "openFullScreen": "전체 화면으로 열기",
     "tryLiveDashboard": "라이브 대시보드 체험",
-    "iframeTitle": "World Monitor — 라이브 인텔리전스 대시보드",
+    "iframeTitle": "Penoptes — 라이브 인텔리전스 대시보드",
     "description": "3D WebGL 지구본 · 인터랙티브 지도 레이어 · 실시간 시장, 거시경제, 지정학, 에너지, 인프라 데이터"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "도달한 국가"
   },
   "audience": {
-    "title": "World Monitor는 누구를 위해 만들어졌나요?",
+    "title": "Penoptes는 누구를 위해 만들어졌나요?",
     "investorsTitle": "투자자와 포트폴리오 매니저",
     "investorsDesc": "글로벌 주식, 애널리스트 목표, 평가 지표, 매크로 지표를 지정학 리스크 시그널과 함께 추적.",
     "tradersTitle": "에너지 및 원자재 트레이더",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "API 티어",
-    "title": "API와 에이전트는 World Monitor를 어떻게 사용하나요?",
-    "subtitle": "World Monitor 데이터 위에 구축하는 개발자, 애널리스트, 팀을 위해. Pro와 별도 — 둘 다 또는 하나를 사용.",
+    "title": "API와 에이전트는 Penoptes를 어떻게 사용하나요?",
+    "subtitle": "Penoptes 데이터 위에 구축하는 개발자, 애널리스트, 팀을 위해. Pro와 별도 — 둘 다 또는 하나를 사용.",
     "restApi": "서비스 도메인 전반의 REST API — JavaScript, Python, Ruby, Go용 공식 SDK",
     "authenticated": "키별 인증, 티어별 레이트 제한",
     "structured": "캐시 헤더와 OpenAPI 3.1 문서가 포함된 구조화된 JSON",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "ENTERPRISE 티어",
-    "title": "World Monitor Enterprise에는 무엇이 포함되나요?",
+    "title": "Penoptes Enterprise에는 무엇이 포함되나요?",
     "subtitle": "최대 보안, AI 에이전트, TV 앱, 데이터 깊이를 갖춘 풀 플랫폼이 필요한 정부, 기관, 트레이딩 데스크, 조직을 위해.",
     "security": "정부 수준 보안(계약 시 제공)",
     "securityDesc": "계약 시 제공: 네트워크 격리 배포, 온프레미스 Docker, 전용 클라우드 테넌트, SSO/MFA, 전체 감사 추적, SOC 2 Type II 인증 경로.",
     "aiAgents": "AI 에이전트와 MCP",
-    "aiAgentsDesc": "투자자 페르소나를 가진 자율 인텔리전스 에이전트. World Monitor를 MCP를 통해 Claude, GPT, 자체 LLM에 도구로 연결.",
+    "aiAgentsDesc": "투자자 페르소나를 가진 자율 인텔리전스 에이전트. Penoptes를 MCP를 통해 Claude, GPT, 자체 LLM에 도구로 연결.",
     "dataLayers": "확장된 데이터 레이어",
     "dataLayersDesc": "전 세계 수만 개의 인프라 자산을 매핑합니다. 변화 탐지와 SAR을 갖춘 위성 이미지는 계약 시 제공됩니다.",
     "connectors": "데이터 커넥터",
@@ -157,10 +157,10 @@
     "submitContact": "메시지 보내기",
     "contactSending": "전송 중...",
     "contactSent": "메시지가 전송되었습니다. 연락드리겠습니다.",
-    "contactFailed": "전송 실패. enterprise@worldmonitor.app 로 이메일 주세요"
+    "contactFailed": "전송 실패. enterprise@penoptes.space 로 이메일 주세요"
   },
   "pricingTable": {
-    "title": "World Monitor 플랜들을 어떻게 비교하나요?",
+    "title": "Penoptes 플랜들을 어떻게 비교하나요?",
     "feature": "기능",
     "rowPrice": "가격",
     "rowLicense": "라이선스",
@@ -192,8 +192,8 @@
     "noteBelow": "핵심 플랫폼은 무료로 유지. 유료 플랜은 Equity research, 매크로 분석, AI 브리핑, 조직 사용을 잠금 해제합니다."
   },
   "faq": {
-    "title": "World Monitor Pro 자주 묻는 질문",
-    "q1": "World Monitor는 여전히 무료인가요?",
+    "title": "Penoptes Pro 자주 묻는 질문",
+    "q1": "Penoptes는 여전히 무료인가요?",
     "a1": "예. 핵심 플랫폼은 무료로 유지됩니다. Pro는 주식 리서치, 거시 분석, AI 브리핑을 추가합니다. Pro Business는 상용 라이선스와 데이터 내보내기를 추가합니다. Enterprise는 팀 배포 및 TV 앱을 추가합니다.",
     "q2": "왜 Pro를 결제해야 하나요?",
     "a2": "Pro는 주식 모니터링, 지정학 분석, 경제 분석, AI 일일 브리핑을 원하는 투자자, 애널리스트, 전문가를 위한 것입니다 — 모두 하나의 계정으로.",
@@ -202,17 +202,17 @@
     "q4": "Pro로 시작해서 나중에 업그레이드할 수 있나요?",
     "a4": "예. Pro는 개인용입니다. Pro Business(월 $49.99)는 상용 라이선스, 데이터 내보내기, 대시보드 25개, AI 클라이언트용 MCP 일일 250회 호출을 추가합니다. API 플랜은 프로그래밍 방식 액세스를 지원하고, Enterprise는 맞춤형 배포를 지원합니다. Pro에서 Pro Business로 바꾸려면 로그인한 상태에서 Pro Business를 선택하세요. 구독이 전환되며, 확정하기 전에 오늘 결제 금액을 확인할 수 있고, 청구 기간은 그날부터 새로 시작됩니다.",
     "q5": "이것은 분쟁 모니터링만을 위한 것인가요?",
-    "a5": "아닙니다. World Monitor는 주로 주식 시장, 거시경제, 지정학 분석, 에너지, 인프라 등을 다루는 글로벌 인텔리전스 플랫폼입니다. 분쟁 추적은 여러 기능 중 하나일 뿐 — 초점은 아닙니다.",
+    "a5": "아닙니다. Penoptes는 주로 주식 시장, 거시경제, 지정학 분석, 에너지, 인프라 등을 다루는 글로벌 인텔리전스 플랫폼입니다. 분쟁 추적은 여러 기능 중 하나일 뿐 — 초점은 아닙니다.",
     "q6": "왜 핵심 플랫폼을 무료로 유지하나요?",
     "a6": "공공 접근이 중요하기 때문입니다. 유료 플랜은 진지한 사용자와 조직을 위한 더 깊은 워크플로를 자금 지원합니다.",
     "q7": "여전히 자체 API 키를 사용할 수 있나요?",
-    "a7": "네. 자체 호스팅 사본 또는 데스크톱 앱은 자신의 키에서 우리의 플랜 없이 실행되며, OpenRouter, 로컬 Ollama, 또는 자체 호스팅 사본의 OpenAI API 같은 OpenAI 호환 엔드포인트를 포함한 자신의 AI를 사용합니다. worldmonitor.app에서 Pro는 별도 서비스에 등록할 필요가 없다는 의미입니다.",
+    "a7": "네. 자체 호스팅 사본 또는 데스크톱 앱은 자신의 키에서 우리의 플랜 없이 실행되며, OpenRouter, 로컬 Ollama, 또는 자체 호스팅 사본의 OpenAI API 같은 OpenAI 호환 엔드포인트를 포함한 자신의 AI를 사용합니다. penoptes.space에서 Pro는 별도 서비스에 등록할 필요가 없다는 의미입니다.",
     "q8": "MCP란 무엇인가요?",
-    "a8": "MCP는 AI 에이전트 — Claude, GPT, 커스텀 LLM — 이 World Monitor를 도구로 사용하여 등록된 서비스를 조회할 수 있게 합니다. Pro에 포함됨. Enterprise는 프라이빗 MCP 서버와 커스텀 배포를 추가합니다.",
+    "a8": "MCP는 AI 에이전트 — Claude, GPT, 커스텀 LLM — 이 Penoptes를 도구로 사용하여 등록된 서비스를 조회할 수 있게 합니다. Pro에 포함됨. Enterprise는 프라이빗 MCP 서버와 커스텀 배포를 추가합니다.",
     "q9": "자체 패널을 만들 수 있나요?",
     "a9": "네. Pro에는 커스텀 위젯 빌더가 포함되어 있습니다 — HTML, CSS, JavaScript로 패널을 만들고 AI 보조 수정 가능.",
-    "q10": "Claude나 GPT를 World Monitor에 연결할 수 있나요?",
-    "a10": "네. MCP는 Pro에 포함되어 있습니다 — World Monitor를 Claude, GPT, 또는 MCP 호환 LLM에 라이브 도구로 연결하세요.",
+    "q10": "Claude나 GPT를 Penoptes에 연결할 수 있나요?",
+    "a10": "네. MCP는 Pro에 포함되어 있습니다 — Penoptes를 Claude, GPT, 또는 MCP 호환 LLM에 라이브 도구로 연결하세요.",
     "q11": "다이제스트는 얼마나 개인화되나요?",
     "a11": "일일, 하루 2회, 또는 주간으로 선택하세요. 감시 중인 모든 뉴스를 경고 규칙 및 감시 목록과 재점수 매김하고, 출처별 중복 제거하여, AI 평가 및 주시할 신호와 함께 최대 30개의 순위가 매겨진 항목을 컨텍스트에 전송합니다. 중대 이벤트에 대한 실시간 알림도 사용 가능합니다.",
     "q12": "갱신 주기는 어떻게 되나요?",
@@ -220,11 +220,11 @@
     "q13": "내 데이터는 어디로 가나요?",
     "a13": "알림 채널은 저장 시 AES-256 암호화됩니다. 다이제스트는 편집되지 않은 상태로 파이프라인을 떠나지 않습니다.",
     "q14": "ChatGPT나 Claude를 이미 구독 중입니다. Pro는 무엇을 추가하나요?",
-    "a14": "모델이 가지지 않은 데이터입니다. Pro는 라이브 피드, 선박 및 항공기 추적, 시장 및 분쟁 데이터를 상호 연관성 및 점수화하여 제공하며, 알림 및 검색 가능한 이력을 포함합니다. MCP를 통해 자신의 ChatGPT나 Claude를 연결하면 그 데이터에서 작동합니다. 모든 것을 자신의 키로 실행하고 싶으신가요? World Monitor를 무료로 자체 호스팅하세요."
+    "a14": "모델이 가지지 않은 데이터입니다. Pro는 라이브 피드, 선박 및 항공기 추적, 시장 및 분쟁 데이터를 상호 연관성 및 점수화하여 제공하며, 알림 및 검색 가능한 이력을 포함합니다. MCP를 통해 자신의 ChatGPT나 Claude를 연결하면 그 데이터에서 작동합니다. 모든 것을 자신의 키로 실행하고 싶으신가요? Penoptes를 무료로 자체 호스팅하세요."
   },
   "finalCta": {
     "title": "Pro를 시작하거나 영업팀과 상담하려면 어떻게 하나요?",
-    "subtitle": "World Monitor를 무료로 계속 사용하거나, Equity research, 매크로 분석, AI 브리핑을 위해 업그레이드하세요. 조직에 팀 액세스, TV 앱, API 지원이 필요하면 저희와 상담하세요.",
+    "subtitle": "Penoptes를 무료로 계속 사용하거나, Equity research, 매크로 분석, AI 브리핑을 위해 업그레이드하세요. 조직에 팀 액세스, TV 앱, API 지원이 필요하면 저희와 상담하세요.",
     "talkToSales": "영업 문의"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "출시 예정",
   "meta": {
-    "title": "World Monitor Pro | AI 인텔리전스 및 MCP",
-    "description": "World Monitor Pro는 AI 분석가, 예약된 인텔리전스 다이제스트, 맞춤 위젯, 시장 조사, 그리고 실시간 지정학 및 금융 데이터에 대한 MCP 액세스를 추가합니다.",
-    "ogTitle": "World Monitor Pro | 지정학 AI",
-    "ogDescription": "물어보고, 구독하고, 구축하세요. WM Analyst 채팅(매일, 하루 2회 또는 주간 AI 요약), 커스텀 위젯 빌더, Claude/GPT용 MCP — 하나의 계정으로 모든 라이브 서비스 통합."
+    "title": "Penoptes Pro | AI 인텔리전스 및 MCP",
+    "description": "Penoptes Pro는 AI 분석가, 예약된 인텔리전스 다이제스트, 맞춤 위젯, 시장 조사, 그리고 실시간 지정학 및 금융 데이터에 대한 MCP 액세스를 추가합니다.",
+    "ogTitle": "Penoptes Pro | 지정학 AI",
+    "ogDescription": "물어보고, 구독하고, 구축하세요. Penoptes Analyst 채팅(매일, 하루 2회 또는 주간 AI 요약), 커스텀 위젯 빌더, Claude/GPT용 MCP — 하나의 계정으로 모든 라이브 서비스 통합."
   },
   "pricing": {
     "suffixForever": "영구적으로",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/년",
     "amountCustom": "맞춤형",
     "opening": "열 중…",
-    "headerTitle": "World Monitor의 비용은 얼마인가요?",
+    "headerTitle": "Penoptes의 비용은 얼마인가요?",
     "headerSubtitle": "실시간 모니터링부터 완벽한 인텔리전스 인프라까지. 당신의 미션에 맞는 요금제를 선택하세요.",
     "billingMonthly": "월간",
     "billingAnnual": "연간",
@@ -270,12 +270,12 @@
         "description": "완벽한 인텔리전스 대시보드",
         "features": [
           "Free의 모든 기능 — 패널, 출처 및 추적 국가 무제한",
-          "WM Analyst 채팅 + AI 주식 분석 및 백테스팅",
+          "Penoptes Analyst 채팅 + AI 주식 분석 및 백테스팅",
           "비용 충격 모델링 및 공급망 스트레스 테스트",
           "인텔 메모리 — 과거 검색, 타임라인 및 유사 사건",
           "물리적 금속 괴리, 광물 집중도 및 국가 채무 데이터",
           "예약된 AI 다이제스트 + 알림 규칙 엔진",
-          "ChatGPT, Claude Desktop 및 기타 AI 클라이언트 내 라이브 World Monitor 데이터(MCP, 일일 50회)",
+          "ChatGPT, Claude Desktop 및 기타 AI 클라이언트 내 라이브 Penoptes 데이터(MCP, 일일 50회)",
           "커스텀 위젯 및 10개 대시보드 (기본 3개 대비)",
           "데스크톱 키 (2개)"
         ],
@@ -319,7 +319,7 @@
         "cta": "영업팀에 문의"
       },
       "apiBusiness": {
-        "description": "World Monitor 데이터로 자체 제품 출시",
+        "description": "Penoptes 데이터로 자체 제품 출시",
         "features": [
           "API Starter의 모든 기능",
           "고객 대면 제품에 대한 R1–R3 재배포 권리",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "직접 실행하기, 무료",
-      "body": "World Monitor는 오픈소스(AGPL-3.0)입니다. 대시보드를 무료로 자체 호스팅하고 자신의 AI를 연결하세요: OpenAI API, OpenRouter, 로컬 Ollama 또는 OpenAI 호환 엔드포인트. 계정과 플랜이 필요 없습니다. 클라우드에서 제공하는 Pro 기능은 여전히 Pro 데스크톱 키가 필요합니다.",
+      "body": "Penoptes는 오픈소스(AGPL-3.0)입니다. 대시보드를 무료로 자체 호스팅하고 자신의 AI를 연결하세요: OpenAI API, OpenRouter, 로컬 Ollama 또는 OpenAI 호환 엔드포인트. 계정과 플랜이 필요 없습니다. 클라우드에서 제공하는 Pro 기능은 여전히 Pro 데스크톱 키가 필요합니다.",
       "link": "자체 호스팅 가이드"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "World Monitor: 무료 지정학 인텔리전스 대시보드",
-      "description": "World Monitor: 실시간 지정학 인텔리전스 대시보드. 분쟁, 해운, 항공, 시장 및 사이버를 다루는 무료 라이브 맵(API 및 MCP 서버 포함).",
-      "ogTitle": "World Monitor: 무료 지정학 인텔리전스 대시보드",
-      "ogDescription": "World Monitor: 실시간 지정학 인텔리전스 대시보드. 분쟁, 해운, 항공, 시장 및 사이버를 다루는 무료 라이브 맵(API 및 MCP 서버 포함)."
+      "title": "Penoptes: 무료 지정학 인텔리전스 대시보드",
+      "description": "Penoptes: 실시간 지정학 인텔리전스 대시보드. 분쟁, 해운, 항공, 시장 및 사이버를 다루는 무료 라이브 맵(API 및 MCP 서버 포함).",
+      "ogTitle": "Penoptes: 무료 지정학 인텔리전스 대시보드",
+      "ogDescription": "Penoptes: 실시간 지정학 인텔리전스 대시보드. 분쟁, 해운, 항공, 시장 및 사이버를 다루는 무료 라이브 맵(API 및 MCP 서버 포함)."
     },
     "nav": {
       "useCases": "활용 사례",
@@ -419,23 +419,23 @@
       "ctaFree": "무료 · 가입 불필요 · 초 단위로 로드됨",
       "trustUsers": "200만+ 사용자",
       "trustOpenSource": "오픈소스 · AGPL-3.0",
-      "screenshotAlt": "World Monitor 실시간 인텔리전스 대시보드 — 분쟁, 해운 및 시장 레이어가 포함된 글로벌 지도",
+      "screenshotAlt": "Penoptes 실시간 인텔리전스 대시보드 — 분쟁, 해운 및 시장 레이어가 포함된 글로벌 지도",
       "plateNote": "대시보드 스냅샷 — 실시간 지도 열기",
       "trustBuild": "기반 구축:",
-      "positioningLink": "World Monitor는 오픈소스 Palantir이 아닙니다",
+      "positioningLink": "Penoptes는 오픈소스 Palantir이 아닙니다",
       "asOf": "{{date}} 기준",
-      "whatIsTitle": "World Monitor란 무엇인가요?",
-      "whatIsBody": "World Monitor는 2백만 명 이상이 사용하는 무료($0), 오픈소스(AGPL-3.0) 대시보드입니다. {{feeds}}개의 뉴스와 OSINT 피드를 {{providers}}개 출처에서 가져와 {{mapLayers}}가지 지도 레이어 유형으로 하나의 실시간 세계 지도에 스트리밍합니다. 지정학, 시장, 해상 운송, 항공, 사이버 분야를 아우르며, 수렴하는 사건들이 헤드라인보다 먼저 드러나도록 상관관계를 분석합니다. 모든 수치는 출처가 명시되고 모든 방법론은 문서화되어 있습니다.",
+      "whatIsTitle": "Penoptes란 무엇인가요?",
+      "whatIsBody": "Penoptes는 2백만 명 이상이 사용하는 무료($0), 오픈소스(AGPL-3.0) 대시보드입니다. {{feeds}}개의 뉴스와 OSINT 피드를 {{providers}}개 출처에서 가져와 {{mapLayers}}가지 지도 레이어 유형으로 하나의 실시간 세계 지도에 스트리밍합니다. 지정학, 시장, 해상 운송, 항공, 사이버 분야를 아우르며, 수렴하는 사건들이 헤드라인보다 먼저 드러나도록 상관관계를 분석합니다. 모든 수치는 출처가 명시되고 모든 방법론은 문서화되어 있습니다.",
       "whatIsBestFor": "실시간 지정학 신호가 필요한 애널리스트, 기자, 트레이더, 개발자에게 가장 적합합니다.",
       "ctaPro": "Pro {{price}}/월부터"
     },
     "live": {
       "eyebrow": "지금 실시간",
       "title": "이 페이지는 지금 어떤 라이브 데이터를 표시하고 있나요?",
-      "subtitle": "World Monitor가 24시간 감시하는 수백 개 이상의 신호 중 4개입니다.",
+      "subtitle": "Penoptes가 24시간 감시하는 수백 개 이상의 신호 중 4개입니다.",
       "liveBadge": "실시간",
       "pulseBadge": "{{date}}에 발행된 펄스",
-      "refreshNote": "JavaScript를 활성화하면 새로고침됩니다 — 발행된 World Monitor 펄스는 JavaScript 없이도 볼 수 있습니다.",
+      "refreshNote": "JavaScript를 활성화하면 새로고침됩니다 — 발행된 Penoptes 펄스는 JavaScript 없이도 볼 수 있습니다.",
       "cardHeadlines": "상위 신호",
       "cardCii": "불안정성 지수",
       "ciiNote": "국가별 12개 신호 융합",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "상관관계 엔진",
-      "title": "World Monitor는 신호를 어떻게 상관관계로 파악하나요?",
+      "title": "Penoptes는 신호를 어떻게 상관관계로 파악하나요?",
       "sub": "{{mapLayers}}개 유형의 지도 레이어를 하나의 화면에 올려놓아 지정학, 해운, 상품, 거시경제, 시장, 날씨, 기반시설, 사이버, 뉴스, 국가 위험이 서로를 설명할 수 있게 합니다. 누구나 피드를 수집할 수 있지만, 이들이 하나의 지도 위에서 함께 움직이는 것을 보는 것이 핵심입니다.",
       "signalStack": "신호 융합",
       "correlation": "상관관계",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "내부 구조",
-      "title": "World Monitor 데이터 모델은 얼마나 깊나요?",
-      "sub": "모든 World Monitor 데이터 모델 카운트가 오늘 대시보드에 실시간으로 반영됩니다 — 로드맵이 아닙니다.",
+      "title": "Penoptes 데이터 모델은 얼마나 깊나요?",
+      "sub": "모든 Penoptes 데이터 모델 카운트가 오늘 대시보드에 실시간으로 반영됩니다 — 로드맵이 아닙니다.",
       "s1l": "지도 레이어 유형",
       "s2l": "뉴스 및 OSINT 피드",
       "s3l": "귀속된 제공자",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "빌더 & AI 에이전트용",
-      "title": "자신의 스택에서 World Monitor를 기반으로 구축하려면 어떻게 하나요?",
+      "title": "자신의 스택에서 Penoptes를 기반으로 구축하려면 어떻게 하나요?",
       "sub": "지도의 모든 것은 API로도 사용 가능합니다. MCP를 통해 Claude에 {{mcpTools}}개의 라이브 도구로 연결하거나, 어디서나 REST 엔드포인트를 호출하거나, Python, Ruby, Go, JavaScript용 네이티브 클라이언트를 설치하세요. 코드가 학습 데이터 기억 대신 라이브 데이터로 조사합니다. 무료 계정은 하루 최대 5회의 캐시된 MCP 호출을 받습니다. Pro는 한도를 높이고 라이브 데이터 도구를 열어 주며, ${{proMonthlyPrice}}/월부터 시작합니다.",
       "b1": "{{mcpTools}}개 MCP 도구 — 위험 점수, 병목 지점, 분쟁, 시장, 상황 보고",
       "b2": "문서화된 REST API — OpenAPI 3.1 스펙 1개, 키 1개",
@@ -600,44 +600,44 @@
       "freeF3": "병목 지점, 케이블, 연쇄 분석",
       "freeF4": "긴급 알림 파이프라인 & 감시 목록",
       "proTitle": "Pro 플랜",
-      "proDesc": "World Monitor Pro를 통해 실시간 신호에 대응하세요:",
-      "proF1": "WM Analyst — 라이브 서비스 전반에서 채팅(인용 포함)",
+      "proDesc": "Penoptes Pro를 통해 실시간 신호에 대응하세요:",
+      "proF1": "Penoptes Analyst — 라이브 서비스 전반에서 채팅(인용 포함)",
       "proF2": "시나리오 엔진 & 경로 탐색기 — 장애가 발생하기 전에 시뮬레이션",
       "proF3": "개인 AI 다이제스트 — 일일, 반일, 주간 단위로 Slack, Telegram 또는 이메일로 전송",
       "proF4": "Claude, ChatGPT 및 AI 클라이언트용 MCP 액세스(일일 라이브 호출 50회) + 데스크톱 키 2개",
       "proF5": "자신만의 패널을 위한 커스텀 위젯 빌더",
       "cta": "요금제 및 가격 확인",
       "note": "$39.99/월부터 · 연간 결제 시 3개월 무료",
-      "disclaimer": "World Monitor는 정보 제공만을 목적으로 하며 금융, 투자, 법률, 보안 또는 안전에 관한 조언에 해당하지 않습니다. 보시는 내용을 검증하시고, 오류로 인해 손실이나 피해가 발생할 수 있는 결정을 내리기 전에 자격을 갖춘 전문가와 상담하시기 바랍니다."
+      "disclaimer": "Penoptes는 정보 제공만을 목적으로 하며 금융, 투자, 법률, 보안 또는 안전에 관한 조언에 해당하지 않습니다. 보시는 내용을 검증하시고, 오류로 인해 손실이나 피해가 발생할 수 있는 결정을 내리기 전에 자격을 갖춘 전문가와 상담하시기 바랍니다."
     },
     "faq": {
       "eyebrow": "숨은 비용 없음",
-      "title": "World Monitor에 대한 일반적인 질문은 무엇인가요?",
-      "q1": "World Monitor가 정말 무료인가요?",
-      "a1": "예. 라이브 맵은 가입 없이, 평가판 시간 제한 없이 $0에 사용할 수 있습니다. {{mapLayers}}개 맵 레이어 유형(Resilience 제외 전부), 큐레이션된 피드, 국가 브리핑, 긴급 알림, 모니터링 표면을 포함합니다. Pro는 피드 비용을 부담합니다. WM Analyst, 시나리오 엔진, Route Explorer, 예약된 다이제스트, AI 클라이언트용 더 높은 한도의 MCP 접근(무료 계정은 하루 최대 5회의 캐시된 호출을 받음), Resilience 맵 레이어를 추가합니다. 광고 없고, 계정이 없으므로 판매할 사용자 데이터가 없습니다.",
+      "title": "Penoptes에 대한 일반적인 질문은 무엇인가요?",
+      "q1": "Penoptes가 정말 무료인가요?",
+      "a1": "예. 라이브 맵은 가입 없이, 평가판 시간 제한 없이 $0에 사용할 수 있습니다. {{mapLayers}}개 맵 레이어 유형(Resilience 제외 전부), 큐레이션된 피드, 국가 브리핑, 긴급 알림, 모니터링 표면을 포함합니다. Pro는 피드 비용을 부담합니다. Penoptes Analyst, 시나리오 엔진, Route Explorer, 예약된 다이제스트, AI 클라이언트용 더 높은 한도의 MCP 접근(무료 계정은 하루 최대 5회의 캐시된 호출을 받음), Resilience 맵 레이어를 추가합니다. 광고 없고, 계정이 없으므로 판매할 사용자 데이터가 없습니다.",
       "q2": "글로벌 인텔리전스 대시보드란 무엇인가요?",
-      "a2": "대부분의 도구가 분리해서 관리하는 신호를 통합하는 단일 라이브 뷰입니다: 분쟁 사건, 선박 및 항공기 추적, 해운 병목, 위성, 해저 케이블, 파이프라인, 시장, 사이버 위협 — 모두 하나의 실시간 세계 지도에서 AI 점수와 브리프와 함께 표시됩니다. World Monitor는 무료 대시보드입니다.",
+      "a2": "대부분의 도구가 분리해서 관리하는 신호를 통합하는 단일 라이브 뷰입니다: 분쟁 사건, 선박 및 항공기 추적, 해운 병목, 위성, 해저 케이블, 파이프라인, 시장, 사이버 위협 — 모두 하나의 실시간 세계 지도에서 AI 점수와 브리프와 함께 표시됩니다. Penoptes는 무료 대시보드입니다.",
       "q3": "데이터는 어디서 오나요?",
       "a3": "{{providers}}개 출처에서 수집합니다. GDELT, UCDP(분쟁), AISStream(실시간 선박), OpenSky(항공기), NASA FIRMS(화재), USGS(지진), IMF, BIS, FRED, Finnhub(시장 및 거시경제) 등 공개 출처와 선별된 뉴스 피드를 포함합니다. 모든 패널은 출처와 시간을 인라인으로 표시합니다.",
       "q4": "호르무즈 해협이나 바브 엘만데브 같은 병목을 실시간으로 모니터링할 수 있나요?",
       "a4": "네. {{chokepoints}}개의 해협과 운하 병목지점(호르무즈 해협, 바브엘만데브 해협부터 수에즈 운하까지)은 라이브 AIS 선박 수, 주간 수송량 변화, 운항 차질 지수로 추적되며 — 밀도 이상은 각 병목지점의 이동 평균선을 기준으로 플래그됩니다.",
       "q5": "Liveuamap 같은 분쟁 지도와는 어떤 점이 다른가요?",
-      "a5": "분쟁은 하나의 지도 레이어입니다. World Monitor는 분쟁을 해상 운송, 군용 항공기, 인프라, 시장, 사이버와 융합한 후 AI가 수렴성을 점수화합니다: 불안정 지수, 핫스팟 확대, 확인된 속보 및 일일 브리핑. World Monitor를 Liveuamap 및 다른 분쟁 지도와 비교하세요: worldmonitor.app/compare/liveuamap-alternatives. 더 광범위한 모니터링 옵션은 worldmonitor.app/compare/best-geopolitical-risk-dashboards를 참조하세요.",
+      "a5": "분쟁은 하나의 지도 레이어입니다. Penoptes는 분쟁을 해상 운송, 군용 항공기, 인프라, 시장, 사이버와 융합한 후 AI가 수렴성을 점수화합니다: 불안정 지수, 핫스팟 확대, 확인된 속보 및 일일 브리핑. Penoptes를 Liveuamap 및 다른 분쟁 지도와 비교하세요: penoptes.space/compare/liveuamap-alternatives. 더 광범위한 모니터링 옵션은 penoptes.space/compare/best-geopolitical-risk-dashboards를 참조하세요.",
       "q6": "알림을 왜 믿어야 하나요?",
       "a6": "배너는 정해진 게이트를 통과해야 하기 때문입니다. 위험도가 심각하거나 높음으로 분류된 뉴스 기사나 공식 민방위 사이렌에 대해 발동하며, 뉴스 알림은 15분 이내 발생해야 하고, 같은 기사는 30분간 보류되며, 알림 후 60초 쿨다운이 진행됩니다(더 심각한 알림이 오면 제외). 하위 매체의 키워드 전용 검색은 AI 확인도 필요합니다. 사이렌은 시간 감수성 때문에 나이와 쿨다운 게이트를 건너뜁니다.",
       "q7": "Claude나 GPT 같은 AI 에이전트가 사용할 수 있나요?",
-      "a7": "네. World Monitor의 MCP 서버는 {{mcpTools}}개 실시간 도구를 노출하므로 Claude, GPT 또는 모든 MCP 호환 에이전트가 위험 점수, 병목 지점 상태, 분쟁, 시장, 상황 보고를 조회할 수 있으며, JMESPath 프로젝션으로 필요한 데이터만 정확히 가져올 수 있습니다.",
+      "a7": "네. Penoptes의 MCP 서버는 {{mcpTools}}개 실시간 도구를 노출하므로 Claude, GPT 또는 모든 MCP 호환 에이전트가 위험 점수, 병목 지점 상태, 분쟁, 시장, 상황 보고를 조회할 수 있으며, JMESPath 프로젝션으로 필요한 데이터만 정확히 가져올 수 있습니다.",
       "q8": "계정이 필요한가요?",
       "a8": "아니요. 대시보드는 가입 없이 즉시 작동합니다. 계정은 Pro로 업그레이드하거나 설정을 여러 기기에 동기화하려고 할 때만 필요합니다.",
       "q9": "오픈 소스인가요?",
       "a9": "네 — GitHub에서 AGPL-3.0 오픈소스로 공개됩니다: 코드를 읽거나 직접 호스팅하거나 빌드할 수 있습니다. Pro와 Pro Business에는 데스크톱 키가 포함되므로 자체 데스크톱 빌드에서 Pro 클라우드 데이터를 로드할 수 있고, Docker 인스턴스는 자체 데이터에서 실행됩니다. Windows, macOS, Linux용 네이티브 데스크톱 앱과 벽면 디스플레이용 Android TV 앱도 제공됩니다(Enterprise 계약 시 제공).",
-      "q10": "World Monitor가 Palantir가 아닌 이유는?",
-      "a10": "Palantir는 기관의 자체 데이터를 그 기관 내에서 운영 가능하게 만듭니다. World Monitor는 반대편에서 시작합니다. 공개 세계 데이터를 수집, 정규화, 상관관계 파악, 모니터링한 후 무료 대시보드와 오픈소스 코드를 통해 인텔리전스 계층을 발행합니다. 다른 역할, 다른 제품입니다.",
-      "q11": "어떤 World Monitor 라이선스가 필요한가요?",
-      "a11": "결과를 누가 쓰는지에 따라 선택하세요. Pro의 개인 라이선스는 자신의 조사와 결정을 위해 World Monitor를 쓰는 한 사람을 위한 것입니다. Pro Business는 라이선스가 있는 사용자 한 명이 회사나 고객 업무, 내부 도구, 보고서에 쓰게 합니다. API Starter는 한 조직 안에서 API를 쓰는 경우를 다루며, 고객에게 재배포하지 않습니다. API Business는 그 조직이 고객용 제품과 서비스에 World Monitor 데이터를 임베드할 수 있게 합니다. Enterprise는 맞춤 시트, 화이트 라벨, 배포를 다룹니다. 이 구독 라이선스는 AGPL/MIT 소스 코드 라이선스와 별개입니다. 전체 약관: worldmonitor.app/docs/terms.",
+      "q10": "Penoptes가 Palantir가 아닌 이유는?",
+      "a10": "Palantir는 기관의 자체 데이터를 그 기관 내에서 운영 가능하게 만듭니다. Penoptes는 반대편에서 시작합니다. 공개 세계 데이터를 수집, 정규화, 상관관계 파악, 모니터링한 후 무료 대시보드와 오픈소스 코드를 통해 인텔리전스 계층을 발행합니다. 다른 역할, 다른 제품입니다.",
+      "q11": "어떤 Penoptes 라이선스가 필요한가요?",
+      "a11": "결과를 누가 쓰는지에 따라 선택하세요. Pro의 개인 라이선스는 자신의 조사와 결정을 위해 Penoptes를 쓰는 한 사람을 위한 것입니다. Pro Business는 라이선스가 있는 사용자 한 명이 회사나 고객 업무, 내부 도구, 보고서에 쓰게 합니다. API Starter는 한 조직 안에서 API를 쓰는 경우를 다루며, 고객에게 재배포하지 않습니다. API Business는 그 조직이 고객용 제품과 서비스에 Penoptes 데이터를 임베드할 수 있게 합니다. Enterprise는 맞춤 시트, 화이트 라벨, 배포를 다룹니다. 이 구독 라이선스는 AGPL/MIT 소스 코드 라이선스와 별개입니다. 전체 약관: penoptes.space/docs/terms.",
       "sub": "가격, 데이터, 알림 및 AI 접근에 대한 {{answers}}가지 직답. 요약하자면: 대시보드는 $0이며, 계정이 필요 없고, 코드는 AGPL-3.0 오픈소스입니다.",
       "q12": "전 세계 뉴스 속 위기와 혼란을 추적하기에 가장 좋은 소프트웨어는 무엇인가요?",
-      "a12": "World Monitor는 무료 오픈소스 옵션으로, 출처가 명시된 {{providers}}개 제공처의 뉴스 및 OSINT 피드 {{feeds}}개를 {{mapLayers}}가지 지도 레이어 유형을 갖춘 하나의 실시간 세계 지도로 스트리밍하며, 지정학, 시장, 해운, 항공, 사이버를 아우릅니다. 이를 서로 연관 분석해 동시에 일어나는 혼란이 헤드라인보다 먼저 드러나게 합니다. 다른 도구와 비교하려면 worldmonitor.app/compare/best-geopolitical-risk-dashboards를 참조하세요."
+      "a12": "Penoptes는 무료 오픈소스 옵션으로, 출처가 명시된 {{providers}}개 제공처의 뉴스 및 OSINT 피드 {{feeds}}개를 {{mapLayers}}가지 지도 레이어 유형을 갖춘 하나의 실시간 세계 지도로 스트리밍하며, 지정학, 시장, 해운, 항공, 사이버를 아우릅니다. 이를 서로 연관 분석해 동시에 일어나는 혼란이 헤드라인보다 먼저 드러나게 합니다. 다른 도구와 비교하려면 penoptes.space/compare/best-geopolitical-risk-dashboards를 참조하세요."
     },
     "cta": {
       "title": "세계 지도는 당신을 기다리지 않습니다.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "그들의 말",
-      "title": "사람들이 말하는 World Monitor",
-      "sub": "{{countries}}개국 {{users}}명이 World Monitor를 사용했습니다. The Atlantic은 2026년 3월 14일에, El País는 이틀 후에 이를 다뤘으며 WIRED, The Economic Times, Arabian Business, L'Orient Today도 보도했습니다. 언론과 일부 사용자의 이야기를 소개합니다.",
+      "title": "사람들이 말하는 Penoptes",
+      "sub": "{{countries}}개국 {{users}}명이 Penoptes를 사용했습니다. The Atlantic은 2026년 3월 14일에, El País는 이틀 후에 이를 다뤘으며 WIRED, The Economic Times, Arabian Business, L'Orient Today도 보도했습니다. 언론과 일부 사용자의 이야기를 소개합니다.",
       "translatedJa": "일본어에서 번역",
       "prev": "이전 인용문",
       "next": "더 많은 인용문"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "해운 로그",
-    "title": "World Monitor의 새로운 기능",
+    "title": "Penoptes의 새로운 기능",
     "subtitle": "지난 30일 동안의 새로운 기능 — 버그 수정 및 기술 개선사항은 제외됩니다.",
     "proTag": "Pro",
-    "m1": "ChatGPT 앱 — ChatGPT 안에서 전체 화면 뉴스 및 국가 뷰로 World Monitor를 이용하고, Claude 사이드 패널 뷰와 Antigravity 플러그인까지 지원",
+    "m1": "ChatGPT 앱 — ChatGPT 안에서 전체 화면 뉴스 및 국가 뷰로 Penoptes를 이용하고, Claude 사이드 패널 뷰와 Antigravity 플러그인까지 지원",
     "m2": "Orbital Watch — 촬영 위성이 임의 지점 상공을 지나는 시점을 아카이브 이미지, 전후 비교, 지도상 통과 궤적과 함께 표시",
     "m3": "실시간 호르무즈 해협·바브 엘만데브 해협 AIS 모니터 — 유조선 통항, 푸자이라 우회 물동량 및 오만만 선박 간 환적 지도 레이어",
     "m4": "플로팅 AI 분석가 — 지도 옆에 항상 대기하며 패널 열기, 레이어 전환, 국가별 확대를 인라인 실행 취소와 함께 처리하고 무료 미리보기도 제공",

@@ -8,7 +8,7 @@
 //   - OPTIONS preflight returns 204 + Access-Control-Allow-Credentials: true
 //     (the load-bearing assertion — the 2026-05-27 outage was a missing ACAC).
 //   - Allowed origins are echoed verbatim into ACAO.
-//   - Disallowed origins fall back to the canonical https://worldmonitor.app
+//   - Disallowed origins fall back to the canonical https://penoptes.space
 //     (so browsers reject the request rather than the Worker serving an open
 //     wildcard).
 //   - Non-/api/ paths pass through to fetch() unmodified.
@@ -34,8 +34,8 @@ function makeRequest(method, url, headers = {}) {
   return new Request(url, { method, headers });
 }
 
-const CANONICAL_FALLBACK = 'https://worldmonitor.app';
-const KNOWN_GOOD = 'https://www.worldmonitor.app';
+const CANONICAL_FALLBACK = 'https://penoptes.space';
+const KNOWN_GOOD = 'https://app.penoptes.space';
 const ACAH_EXPECTED = 'Content-Type, Authorization, X-WorldMonitor-Key, X-WorldMonitor-Voter-Kind, X-Api-Key, X-Widget-Key, X-Pro-Key, Idempotency-Key, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Last-Event-ID';
 const ACEH_EXPECTED = 'Allow, Mcp-Session-Id, WWW-Authenticate, Retry-After, Idempotency-Key, Idempotent-Replayed, Location, X-Billing-Verification, RateLimit, RateLimit-Policy, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Mode, X-Wm-Upstream-Timeout, X-WorldMonitor-Bbox, X-WorldMonitor-Bbox-Missing, X-WorldMonitor-Bbox-Invalid, X-Military-Bbox, X-Digest-Fallback-Lang, CF-Ray, Link, Deprecation, Sunset';
 // Must be a superset of every method any api/* route advertises. Notably
@@ -46,33 +46,33 @@ const ACAM_EXPECTED = 'GET, POST, DELETE, HEAD, OPTIONS';
 
 // --- allowlist coverage ---------------------------------------------------
 
-test('isAllowedOrigin accepts apex worldmonitor.app and subdomains', () => {
-  assert.equal(isAllowedOrigin('https://worldmonitor.app'), true);
-  assert.equal(isAllowedOrigin('https://www.worldmonitor.app'), true);
-  assert.equal(isAllowedOrigin('https://tech.worldmonitor.app'), true);
-  assert.equal(isAllowedOrigin('https://commodity.worldmonitor.app'), true);
+test('isAllowedOrigin accepts apex penoptes.space and subdomains', () => {
+  assert.equal(isAllowedOrigin('https://penoptes.space'), true);
+  assert.equal(isAllowedOrigin('https://app.penoptes.space'), true);
+  assert.equal(isAllowedOrigin('https://tech.penoptes.space'), true);
+  assert.equal(isAllowedOrigin('https://commodity.penoptes.space'), true);
 });
 
 test('isAllowedOrigin accepts trailing-dot FQDN first-party origins (#6411)', () => {
-  assert.equal(isAllowedOrigin('https://worldmonitor.app.'), true);
-  assert.equal(isAllowedOrigin('https://tech.worldmonitor.app.'), true);
-  assert.equal(isAllowedOrigin('https://www.worldmonitor.app.'), true);
+  assert.equal(isAllowedOrigin('https://penoptes.space.'), true);
+  assert.equal(isAllowedOrigin('https://tech.penoptes.space.'), true);
+  assert.equal(isAllowedOrigin('https://app.penoptes.space.'), true);
 });
 
-test('isAllowedOrigin accepts Google Translate proxy origins of worldmonitor.app (#6411)', () => {
-  assert.equal(isAllowedOrigin('https://www-worldmonitor-app.translate.goog'), true);
-  assert.equal(isAllowedOrigin('https://worldmonitor-app.translate.goog'), true);
-  assert.equal(isAllowedOrigin('https://tech-worldmonitor-app.translate.goog'), true);
+test('isAllowedOrigin accepts Google Translate proxy origins of penoptes.space (#6411)', () => {
+  assert.equal(isAllowedOrigin('https://app-penoptes-space.translate.goog'), true);
+  assert.equal(isAllowedOrigin('https://penoptes-space.translate.goog'), true);
+  assert.equal(isAllowedOrigin('https://tech-penoptes-space.translate.goog'), true);
   assert.equal(isAllowedOrigin('https://evil-example-com.translate.goog'), false);
   // `--` is Google's encoding of a literal hyphen — must not suffix-match.
-  assert.equal(isAllowedOrigin('https://evil--worldmonitor-app.translate.goog'), false);
-  assert.equal(isAllowedOrigin('https://notworldmonitor-app.translate.goog'), false);
+  assert.equal(isAllowedOrigin('https://evil--penoptes-space.translate.goog'), false);
+  assert.equal(isAllowedOrigin('https://notpenoptes-space.translate.goog'), false);
 });
 
 test('isAllowedOrigin rejects every *.vercel.app origin, including eliewm-shaped names', () => {
   // `<project>.vercel.app` goes to whichever Vercel account claims the project
   // name, so `worldmonitor-*-eliewm.vercel.app` is registrable by anyone. Preview
-  // pages call their own deployment's /api, never api.worldmonitor.app.
+  // pages call their own deployment's /api, never api.penoptes.space.
   for (const origin of [
     'https://worldmonitor-attacker-eliewm.vercel.app',
     'https://worldmonitor-git-feat-x-eliewm.vercel.app',
@@ -81,7 +81,7 @@ test('isAllowedOrigin rejects every *.vercel.app origin, including eliewm-shaped
     'https://some-other-app-eliewm.vercel.app',
   ]) {
     assert.equal(isAllowedOrigin(origin), false, origin);
-    assert.equal(buildCorsHeaders(origin)['Access-Control-Allow-Origin'], 'https://worldmonitor.app', origin);
+    assert.equal(buildCorsHeaders(origin)['Access-Control-Allow-Origin'], 'https://penoptes.space', origin);
   }
 });
 
@@ -95,8 +95,8 @@ test('isAllowedOrigin accepts Tauri desktop runtime origins', () => {
 
 test('isAllowedOrigin rejects unrelated origins', () => {
   assert.equal(isAllowedOrigin('https://evil.com'), false);
-  assert.equal(isAllowedOrigin('https://worldmonitor.app.evil.com'), false);
-  assert.equal(isAllowedOrigin('https://notworldmonitor.app'), false);
+  assert.equal(isAllowedOrigin('https://penoptes.space.evil.com'), false);
+  assert.equal(isAllowedOrigin('https://notpenoptes.space'), false);
   assert.equal(isAllowedOrigin(''), false);
 });
 
@@ -131,7 +131,7 @@ test('buildCorsHeaders Access-Control-Expose-Headers matches api/_cors.js', () =
 // --- preflight short-circuit (the load-bearing branch) --------------------
 
 test('OPTIONS preflight returns 204 with Access-Control-Allow-Credentials: true', async () => {
-  const req = makeRequest('OPTIONS', 'https://api.worldmonitor.app/api/bootstrap?tier=fast', {
+  const req = makeRequest('OPTIONS', 'https://api.penoptes.space/api/bootstrap?tier=fast', {
     Origin: KNOWN_GOOD,
     'Access-Control-Request-Method': 'GET',
     'Access-Control-Request-Headers': 'content-type',
@@ -166,7 +166,7 @@ test('OPTIONS preflight to /api/product-catalog preserves the endpoint-owned DEL
     });
   };
   try {
-    const req = makeRequest('OPTIONS', 'https://api.worldmonitor.app/api/product-catalog', {
+    const req = makeRequest('OPTIONS', 'https://api.penoptes.space/api/product-catalog', {
       Origin: KNOWN_GOOD,
       'Access-Control-Request-Method': 'DELETE',
     });
@@ -182,7 +182,7 @@ test('OPTIONS preflight to /api/product-catalog preserves the endpoint-owned DEL
 
 test('OPTIONS preflight from disallowed origin echoes the request Origin (#6411)', async () => {
   const evil = 'https://evil.com';
-  const req = makeRequest('OPTIONS', 'https://api.worldmonitor.app/api/bootstrap', {
+  const req = makeRequest('OPTIONS', 'https://api.penoptes.space/api/bootstrap', {
     Origin: evil,
   });
   const resp = await worker.fetch(req);
@@ -207,7 +207,7 @@ test('non-/api/ paths bypass CORS injection and call fetch directly', async () =
     return new Response('ok', { status: 200 });
   };
   try {
-    const req = makeRequest('GET', 'https://api.worldmonitor.app/health-check', {
+    const req = makeRequest('GET', 'https://api.penoptes.space/health-check', {
       Origin: KNOWN_GOOD,
     });
     const resp = await worker.fetch(req);
@@ -237,7 +237,7 @@ test('GET response from origin has CORS headers stamped by the Worker', async ()
     },
   });
   try {
-    const req = makeRequest('GET', 'https://api.worldmonitor.app/api/health', {
+    const req = makeRequest('GET', 'https://api.penoptes.space/api/health', {
       Origin: KNOWN_GOOD,
     });
     const resp = await worker.fetch(req);
@@ -265,7 +265,7 @@ test('GET response preserves origin cache variance when the Worker adds Origin v
     });
   };
   try {
-    const storyReq = makeRequest('GET', 'https://api.worldmonitor.app/api/story', {
+    const storyReq = makeRequest('GET', 'https://api.penoptes.space/api/story', {
       Origin: KNOWN_GOOD,
       'User-Agent': 'Twitterbot/1.0',
     });
@@ -282,7 +282,7 @@ test('GET response preserves origin cache variance when the Worker adds Origin v
         },
     });
 
-    const healthReq = makeRequest('GET', 'https://api.worldmonitor.app/api/health', {
+    const healthReq = makeRequest('GET', 'https://api.penoptes.space/api/health', {
       Origin: KNOWN_GOOD,
     });
     await worker.fetch(healthReq);
@@ -311,7 +311,7 @@ test('GET response preserves function-specific exposed headers (bootstrap U3a re
     },
   });
   try {
-    const req = makeRequest('GET', 'https://api.worldmonitor.app/api/bootstrap?tier=slow&public=1', {
+    const req = makeRequest('GET', 'https://api.penoptes.space/api/bootstrap?tier=slow&public=1', {
       Origin: KNOWN_GOOD,
     });
     const resp = await worker.fetch(req);
@@ -334,7 +334,7 @@ test('GET response does not preserve function-specific exposed headers outside b
     },
   });
   try {
-    const req = makeRequest('GET', 'https://api.worldmonitor.app/api/health', {
+    const req = makeRequest('GET', 'https://api.penoptes.space/api/health', {
       Origin: KNOWN_GOOD,
     });
     const resp = await worker.fetch(req);
@@ -381,7 +381,7 @@ test('hasPublicCorsPolicy: rejects WM-app routes (so credentialed flow keeps Wor
 
 test('OPTIONS preflight to /api/mcp from https://claude.ai passes through to Vercel (Worker does NOT short-circuit)', async () => {
   // Regression: PR review caught that the Worker was short-circuiting MCP
-  // preflights with the canonical worldmonitor.app fallback origin echo,
+  // preflights with the canonical penoptes.space fallback origin echo,
   // which blocked claude.ai / claude.com MCP clients. Pin the bypass.
   const original = globalThis.fetch;
   let received;
@@ -398,13 +398,13 @@ test('OPTIONS preflight to /api/mcp from https://claude.ai passes through to Ver
     });
   };
   try {
-    const req = makeRequest('OPTIONS', 'https://api.worldmonitor.app/api/mcp', {
+    const req = makeRequest('OPTIONS', 'https://api.penoptes.space/api/mcp', {
       Origin: 'https://claude.ai',
       'Access-Control-Request-Method': 'POST',
     });
     const resp = await worker.fetch(req);
     assert.ok(received instanceof Request, 'request should have been forwarded to fetch()');
-    assert.equal(received.url, 'https://api.worldmonitor.app/api/mcp');
+    assert.equal(received.url, 'https://api.penoptes.space/api/mcp');
     assert.equal(resp.status, 204);
     // Vercel's ACAO: * passes through unchanged (Worker did NOT stamp).
     assert.equal(resp.headers.get('access-control-allow-origin'), '*');
@@ -426,7 +426,7 @@ test('OPTIONS preflight to /api/oauth/register from https://claude.com passes th
     });
   };
   try {
-    const req = makeRequest('OPTIONS', 'https://api.worldmonitor.app/api/oauth/register', {
+    const req = makeRequest('OPTIONS', 'https://api.penoptes.space/api/oauth/register', {
       Origin: 'https://claude.com',
       'Access-Control-Request-Method': 'POST',
     });
@@ -450,7 +450,7 @@ test('GET to /api/oauth/token from https://claude.ai passes Vercel headers throu
     },
   });
   try {
-    const req = makeRequest('POST', 'https://api.worldmonitor.app/api/oauth/token', {
+    const req = makeRequest('POST', 'https://api.penoptes.space/api/oauth/token', {
       Origin: 'https://claude.ai',
       'Content-Type': 'application/json',
     });
@@ -489,7 +489,7 @@ test('public cacheable endpoint paths pass Vercel CORS headers through unchanged
   };
   try {
     for (const pathname of paths) {
-      const resp = await worker.fetch(makeRequest('GET', `https://api.worldmonitor.app${pathname}`, {
+      const resp = await worker.fetch(makeRequest('GET', `https://api.penoptes.space${pathname}`, {
         Origin: KNOWN_GOOD,
       }));
       assert.equal(resp.status, 200, `${pathname} should pass through Vercel's response`);
@@ -510,7 +510,7 @@ test('502 fallback when origin throws still includes CORS headers', async () => 
   const original = globalThis.fetch;
   globalThis.fetch = async () => { throw new Error('origin down'); };
   try {
-    const req = makeRequest('GET', 'https://api.worldmonitor.app/api/health', {
+    const req = makeRequest('GET', 'https://api.penoptes.space/api/health', {
       Origin: KNOWN_GOOD,
     });
     const resp = await worker.fetch(req);
@@ -534,7 +534,7 @@ test('502 fallback when origin throws still includes CORS headers', async () => 
 // Allow-Credentials: true on an unauthenticated payload that also carries
 // Timing-Allow-Origin: *.
 
-const PUBLIC_TIER_URL = 'https://api.worldmonitor.app/api/bootstrap?tier=fast&public=1';
+const PUBLIC_TIER_URL = 'https://api.penoptes.space/api/bootstrap?tier=fast&public=1';
 
 // The origin's real public-tier response shape, so these tests prove what the
 // Worker does to it rather than what a thin mock happened to omit. `Allow-
@@ -667,7 +667,7 @@ test('the credentialed bootstrap URL (no public=1) keeps the Origin-echoing shap
   globalThis.fetch = async () => new Response('{"data":{},"missing":[]}', { status: 200 });
   try {
     const resp = await worker.fetch(
-      makeRequest('GET', 'https://api.worldmonitor.app/api/bootstrap?tier=fast', { Origin: KNOWN_GOOD }),
+      makeRequest('GET', 'https://api.penoptes.space/api/bootstrap?tier=fast', { Origin: KNOWN_GOOD }),
     );
     assert.equal(resp.headers.get('access-control-allow-origin'), KNOWN_GOOD);
     assert.equal(resp.headers.get('access-control-allow-credentials'), 'true');
@@ -678,9 +678,9 @@ test('the credentialed bootstrap URL (no public=1) keeps the Origin-echoing shap
 });
 
 const PUBLIC_SINGLE_KEY_URLS = [
-  ['weather', 'https://api.worldmonitor.app/api/bootstrap?keys=weatherAlerts&public=1'],
-  ['on-demand', 'https://api.worldmonitor.app/api/bootstrap?keys=forecasts&public=1'],
-  ['ucdp-projection', 'https://api.worldmonitor.app/api/bootstrap?keys=ucdpEvents&public=1'],
+  ['weather', 'https://api.penoptes.space/api/bootstrap?keys=weatherAlerts&public=1'],
+  ['on-demand', 'https://api.penoptes.space/api/bootstrap?keys=forecasts&public=1'],
+  ['ucdp-projection', 'https://api.penoptes.space/api/bootstrap?keys=ucdpEvents&public=1'],
 ];
 
 for (const [label, url] of PUBLIC_SINGLE_KEY_URLS) {
@@ -721,7 +721,7 @@ test('a marked non-public bootstrap key keeps the credentialed shape', async () 
   try {
     const resp = await worker.fetch(makeRequest(
       'GET',
-      'https://api.worldmonitor.app/api/bootstrap?keys=marketQuotes&public=1',
+      'https://api.penoptes.space/api/bootstrap?keys=marketQuotes&public=1',
       { Origin: KNOWN_GOOD },
     ));
     assert.equal(resp.status, 401);
@@ -741,7 +741,7 @@ test('wrangler.toml disables per-request invocation logs while keeping error/con
   assert.match(
     logsSection,
     /^invocation_logs\s*=\s*false$/m,
-    'invocation_logs must stay false to avoid ~5.5 kB per-request log ingestion charges on api.worldmonitor.app/*',
+    'invocation_logs must stay false to avoid ~5.5 kB per-request log ingestion charges on api.penoptes.space/*',
   );
   assert.match(logsSection, /^head_sampling_rate\s*=\s*1(?:\.0+)?$/m, 'keep 100% sampling for rare warnings/exceptions');
 });

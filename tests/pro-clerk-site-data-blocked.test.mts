@@ -170,7 +170,7 @@ it('passes the v6 UI constructor and the /pro sign-out destination to clerk.load
   const [opts] = globalThis.__proClerkSiteDataHarness.loadOptions;
   assert.equal(typeof opts.clerkUICtor, 'function', 'v6 needs the @clerk/ui constructor to render any modal');
   // v6 removed UserButton.afterSignOutUrl; the destination now lives on load().
-  assert.equal(opts.afterSignOutUrl, 'https://www.worldmonitor.app/pro');
+  assert.equal(opts.afterSignOutUrl, 'https://app.penoptes.space/pro');
 });
 
 it('rejects with the script URL when a Clerk UMD script is blocked, then retries cleanly', async () => {

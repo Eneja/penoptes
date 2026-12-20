@@ -44,7 +44,7 @@ vi.mock('@/services/billing', async (importOriginal) => ({
 
 const { PanelGateReason, resolveGateAction } = await import('@/services/panel-gating');
 
-const PRO_ORIGIN = 'https://worldmonitor.app';
+const PRO_ORIGIN = 'https://penoptes.space';
 
 let openSpy: MockInstance<typeof window.open>;
 let reloadSpy: MockInstance<() => void>;
@@ -110,7 +110,7 @@ describe('resolveGateAction — FREE_TIER', () => {
   it('opens the pricing section on an absolute origin without a panel key', async () => {
     act(PanelGateReason.FREE_TIER)();
 
-    // Absolute, because the desktop webview has no worldmonitor.app origin —
+    // Absolute, because the desktop webview has no penoptes.space origin —
     // a relative href there resolves against tauri://localhost.
     await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith(`${PRO_ORIGIN}/pro#pricing`, '_blank'));
     expect(openAuthModal).not.toHaveBeenCalled();

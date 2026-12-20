@@ -184,7 +184,7 @@ describe('redactFeedbackText', () => {
   });
 
   it('leaves ordinary text, identifiers, and harmless URLs alone', () => {
-    const text = 'get_market_data returned [] in wm_api_usage for https://www.worldmonitor.app/docs?page=2 at 10:00';
+    const text = 'get_market_data returned [] in wm_api_usage for https://app.penoptes.space/docs?page=2 at 10:00';
     assert.deepEqual(redactFeedbackText(text), { text, redacted: false });
   });
 });

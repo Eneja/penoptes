@@ -156,7 +156,7 @@ describe('chokepoint page content (#7461)', () => {
     for (const [id, content] of Object.entries(CHOKEPOINT_CONTENT)) {
       if (typeof content.metaTitle === 'string') {
         assert.ok(content.metaTitle.length <= 60, `${id} metaTitle must be at most 60 characters`);
-        assert.ok(content.metaTitle.endsWith(' | World Monitor'), `${id} metaTitle must end with the site name`);
+        assert.ok(content.metaTitle.endsWith(' | Penoptes'), `${id} metaTitle must end with the site name`);
         assert.equal(titles.has(content.metaTitle), false, `${id} metaTitle must be unique`);
         titles.add(content.metaTitle);
       }

@@ -13,13 +13,13 @@
  * — because the rejection originates inside native `fetch` and the async
  * boundary drops the calling frame. The application caller is never present, so
  * no stack-shape rule can ever tell an analytics-beacon blip apart from an
- * `api.worldmonitor.app` outage. Six rounds of Vite-chunk-name heuristics tried
+ * `api.penoptes.space` outage. Six rounds of Vite-chunk-name heuristics tried
  * and each broke on the next repartition (#6746).
  *
  * `sentry-init.ts` already routes the HOST-SUFFIXED form correctly:
- * `Failed to fetch (abacus.worldmonitor.app)` is suppressed by
+ * `Failed to fetch (abacus.penoptes.space)` is suppressed by
  * `THIRD_PARTY_FETCH_HOST_ALLOWLIST` while `Failed to fetch
- * (api.worldmonitor.app)` surfaces. Chrome and Edge emit that suffix only
+ * (api.penoptes.space)` surfaces. Chrome and Edge emit that suffix only
  * opportunistically. This module stops depending on the browser for it.
  *
  * ## Why it installs FIRST, not last
@@ -37,7 +37,7 @@
  *     collector gate lazily from three call sites and the DebugBear script
  *     installs whenever its CDN responds.
  *  3. The host is more accurate. `installWebApiRedirect` rewrites `/api/...` to
- *     `https://api.worldmonitor.app/...`; annotating below that names the host
+ *     `https://api.penoptes.space/...`; annotating below that names the host
  *     actually contacted.
  *
  * `tests/fetch-attribution-install-order.test.mts` fails if that ordering is
@@ -66,7 +66,7 @@
  * parenthetical means BOTH the bare and the annotated form are dropped before
  * `beforeSend` runs. Annotating `Load failed` therefore changes no verdict
  * today — it is done for consistency, and so the value is already right if that
- * entry is ever narrowed. WorldMonitor is consequently blind to Safari-side
+ * entry is ever narrowed. Penoptes is consequently blind to Safari-side
  * origin failures; that is pre-existing and out of scope here (#6746 KTD5).
  */
 const FETCH_FAILURE_MESSAGE =

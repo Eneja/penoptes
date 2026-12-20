@@ -22,7 +22,7 @@ const KNOWN_PRODUCT = 'pdt_0Nbtt71uObulf7fGXhQup';
 describe('shared checkout attribution contract', () => {
   it('preserves standalone panel attribution without inventing a mission preview', async () => {
     const attribution = await import('../shared/checkout-attribution.ts');
-    const url = new URL(attribution.buildAttributedProUrl('https://worldmonitor.app/pro#pricing', {
+    const url = new URL(attribution.buildAttributedProUrl('https://penoptes.space/pro#pricing', {
       panelKey: 'market-implications',
     }));
     assert.equal(url.searchParams.get('wm_checkout_panel'), 'market-implications');
@@ -32,13 +32,13 @@ describe('shared checkout attribution contract', () => {
       { panelKey: 'bad&panel=value' },
       { missionId: 'supply-chain-risk', panelKey: 'cii' },
     ]) {
-      assert.equal(attribution.buildAttributedProUrl('https://worldmonitor.app/pro#pricing', input),
-        'https://worldmonitor.app/pro#pricing');
+      assert.equal(attribution.buildAttributedProUrl('https://penoptes.space/pro#pricing', input),
+        'https://penoptes.space/pro#pricing');
     }
   });
   it('round-trips only registered preview mission and panel pairs', async () => {
     const attribution = await import('../shared/checkout-attribution.ts');
-    const url = attribution.buildAttributedProUrl('https://worldmonitor.app/pro', {
+    const url = attribution.buildAttributedProUrl('https://penoptes.space/pro', {
       missionId: 'supply-chain-risk',
       panelKey: 'supply-chain',
     });

@@ -2,7 +2,7 @@
  * `_meta.ui.domain` is host-defined. ChatGPT's app submission wants the site
  * origin there. Claude reads the field as its own sandbox host
  * (`<hash>.claudemcpcontent.com`) and refuses to render a view whose value
- * does not match, so with the site origin every World Monitor view failed in
+ * does not match, so with the site origin every Penoptes view failed in
  * Claude with "There was a problem displaying content". Only ChatGPT gets the
  * field; every other host gets views without it.
  *
@@ -39,7 +39,7 @@ async function rpc(method, params, { userAgent, signedIn = true } = {}) {
   const headers = { Accept: 'application/json', ...(userAgent ? { 'User-Agent': userAgent } : {}) };
   const req = signedIn
     ? proReq('POST', body, headers)
-    : new Request('https://worldmonitor.app/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
+    : new Request('https://penoptes.space/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
   const response = await mcpHandler(req, makeProDeps().deps);
   assert.equal(response.status, 200, `${method} status`);
   return (await response.json()).result;
@@ -57,9 +57,9 @@ describe('view domain per host', () => {
       const list = await rpc('resources/list', {}, { userAgent: CHATGPT_UA, signedIn });
       const domains = viewDomains(list.resources);
       assert.ok(domains.length >= 12);
-      assert.deepEqual([...new Set(domains)], ['https://www.worldmonitor.app']);
+      assert.deepEqual([...new Set(domains)], ['https://app.penoptes.space']);
       const read = await rpc('resources/read', { uri: SHELL_VIEW.uri }, { userAgent: CHATGPT_UA, signedIn });
-      assert.equal(read.contents[0]._meta.ui.domain, 'https://www.worldmonitor.app');
+      assert.equal(read.contents[0]._meta.ui.domain, 'https://app.penoptes.space');
     });
 
     for (const userAgent of [CLAUDE_UA, 'claude-code/2.1.0 (cli)', undefined]) {
@@ -92,9 +92,9 @@ describe('view domain per host', () => {
             const list = await rpc('resources/list', meta(clientName), { userAgent, signedIn });
             const domains = viewDomains(list.resources);
             assert.ok(domains.length >= 12);
-            assert.deepEqual([...new Set(domains)], ['https://www.worldmonitor.app']);
+            assert.deepEqual([...new Set(domains)], ['https://app.penoptes.space']);
             const read = await rpc('resources/read', { uri: SHELL_VIEW.uri, ...meta(clientName) }, { userAgent, signedIn });
-            assert.equal(read.contents[0]._meta.ui.domain, 'https://www.worldmonitor.app');
+            assert.equal(read.contents[0]._meta.ui.domain, 'https://app.penoptes.space');
           });
         }
       }
@@ -133,9 +133,9 @@ describe('view domain per host', () => {
         const list = await sessionRpc('resources/list', {}, sessionId);
         const domains = viewDomains(list.resources);
         assert.ok(domains.length >= 12);
-        assert.deepEqual([...new Set(domains)], ['https://www.worldmonitor.app']);
+        assert.deepEqual([...new Set(domains)], ['https://app.penoptes.space']);
         const read = await sessionRpc('resources/read', { uri: SHELL_VIEW.uri }, sessionId);
-        assert.equal(read.contents[0]._meta.ui.domain, 'https://www.worldmonitor.app');
+        assert.equal(read.contents[0]._meta.ui.domain, 'https://app.penoptes.space');
       });
     }
 
@@ -175,9 +175,9 @@ describe('view domain per host', () => {
         const list = await modernRpc('resources/list', {}, clientName);
         const domains = viewDomains(list.resources);
         assert.ok(domains.length >= 12);
-        assert.deepEqual([...new Set(domains)], ['https://www.worldmonitor.app']);
+        assert.deepEqual([...new Set(domains)], ['https://app.penoptes.space']);
         const read = await modernRpc('resources/read', { uri: SHELL_VIEW.uri }, clientName);
-        assert.equal(read.contents[0]._meta.ui.domain, 'https://www.worldmonitor.app');
+        assert.equal(read.contents[0]._meta.ui.domain, 'https://app.penoptes.space');
       });
     }
 
@@ -202,16 +202,16 @@ describe('view domain per host', () => {
       const label = typeof clientInfo === 'object' ? `${clientInfo.name} at ${clientInfo.websiteUrl}` : clientInfo;
       it(`${label} on the 2026-07-28 protocol gets the site origin on every view`, async () => {
         const list = await modernRpc('resources/list', {}, clientInfo);
-        assert.deepEqual([...new Set(viewDomains(list.resources))], ['https://www.worldmonitor.app']);
+        assert.deepEqual([...new Set(viewDomains(list.resources))], ['https://app.penoptes.space']);
         const read = await modernRpc('resources/read', { uri: SHELL_VIEW.uri }, clientInfo);
-        assert.equal(read.contents[0]._meta.ui.domain, 'https://www.worldmonitor.app');
+        assert.equal(read.contents[0]._meta.ui.domain, 'https://app.penoptes.space');
       });
     }
 
     it('a session started by an unlisted Manufact-family name keeps the domain', async () => {
       const sessionId = await initialize('mcp-use-ts');
       const list = await sessionRpc('resources/list', {}, sessionId);
-      assert.deepEqual([...new Set(viewDomains(list.resources))], ['https://www.worldmonitor.app']);
+      assert.deepEqual([...new Set(viewDomains(list.resources))], ['https://app.penoptes.space']);
     });
 
     const NOT_MANUFACT = [
@@ -247,6 +247,6 @@ describe('view domain per host', () => {
 
   it('does not mutate the shared registry metadata', async () => {
     await rpc('resources/list', {}, { userAgent: CLAUDE_UA });
-    assert.equal(SHELL_VIEW._meta.ui.domain, 'https://www.worldmonitor.app');
+    assert.equal(SHELL_VIEW._meta.ui.domain, 'https://app.penoptes.space');
   });
 });

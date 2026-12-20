@@ -1,7 +1,7 @@
 ---
 title: "What Are the World's Most Critical Maritime Chokepoints and How Do Disruptions Affect Trade?"
-description: "An evidence-backed guide to the world's critical maritime chokepoints, how strait and canal disruptions ripple through global trade, energy, and inflation, and how World Monitor tracks live transit scores."
-metaTitle: "Critical Maritime Chokepoints & Global Trade Disruptions | World Monitor"
+description: "An evidence-backed guide to the world's critical maritime chokepoints, how strait and canal disruptions ripple through global trade, energy, and inflation, and how Penoptes tracks live transit scores."
+metaTitle: "Critical Maritime Chokepoints & Global Trade Disruptions | Penoptes"
 keywords: "maritime chokepoint, critical maritime chokepoints, shipping chokepoints trade disruption, Strait of Hormuz, Strait of Malacca, Suez Canal, Bab el-Mandeb, Panama Canal, supply chain risk"
 audience: "Supply chain and logistics managers, maritime analysts, commodity traders, energy analysts, international relations researchers"
 heroImage: "/blog/images/blog/what-is-a-maritime-chokepoint.jpg"
@@ -35,27 +35,27 @@ When a major strait or canal is restricted — even without a 100% physical clos
 
 ## The monitored-waterway registry
 
-To track these physical bottlenecks continuously alongside conflict, aviation, and market data, World Monitor maintains a canonical monitored-waterway registry:
+To track these physical bottlenecks continuously alongside conflict, aviation, and market data, Penoptes maintains a canonical monitored-waterway registry:
 
 | Canonical id | Public live tracker | EIA flow baseline? |
 | --- | --- | --- |
-| `hormuz_strait` | [Strait of Hormuz](https://www.worldmonitor.app/chokepoints/strait-of-hormuz/) | Yes |
-| `malacca_strait` | [Strait of Malacca](https://www.worldmonitor.app/chokepoints/strait-of-malacca/) | Yes |
-| `suez` | [Suez Canal / SUMED](https://www.worldmonitor.app/chokepoints/suez-canal/) | Yes |
-| `bab_el_mandeb` | [Bab el-Mandeb](https://www.worldmonitor.app/chokepoints/bab-el-mandeb/) | Yes |
-| `panama` | [Panama Canal](https://www.worldmonitor.app/chokepoints/panama-canal/) | Yes |
-| `taiwan_strait` | [Taiwan Strait](https://www.worldmonitor.app/chokepoints/taiwan-strait/) | Transit count only |
-| `cape_of_good_hope` | [Cape of Good Hope](https://www.worldmonitor.app/chokepoints/cape-of-good-hope/) | Transit count only |
-| `gibraltar` | [Strait of Gibraltar](https://www.worldmonitor.app/chokepoints/strait-of-gibraltar/) | Transit count only |
-| `bosphorus` | [Bosporus Strait](https://www.worldmonitor.app/chokepoints/bosporus-strait/) | Yes |
-| `korea_strait` | [Korea Strait](https://www.worldmonitor.app/chokepoints/korea-strait/) | Transit count only |
-| `dover_strait` | [Dover Strait](https://www.worldmonitor.app/chokepoints/dover-strait/) | Yes |
-| `kerch_strait` | [Kerch Strait](https://www.worldmonitor.app/chokepoints/kerch-strait/) | Transit count only |
-| `lombok_strait` | [Lombok Strait](https://www.worldmonitor.app/chokepoints/lombok-strait/) | Transit count only |
+| `hormuz_strait` | [Strait of Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/) | Yes |
+| `malacca_strait` | [Strait of Malacca](https://app.penoptes.space/chokepoints/strait-of-malacca/) | Yes |
+| `suez` | [Suez Canal / SUMED](https://app.penoptes.space/chokepoints/suez-canal/) | Yes |
+| `bab_el_mandeb` | [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/) | Yes |
+| `panama` | [Panama Canal](https://app.penoptes.space/chokepoints/panama-canal/) | Yes |
+| `taiwan_strait` | [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/) | Transit count only |
+| `cape_of_good_hope` | [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/) | Transit count only |
+| `gibraltar` | [Strait of Gibraltar](https://app.penoptes.space/chokepoints/strait-of-gibraltar/) | Transit count only |
+| `bosphorus` | [Bosporus Strait](https://app.penoptes.space/chokepoints/bosporus-strait/) | Yes |
+| `korea_strait` | [Korea Strait](https://app.penoptes.space/chokepoints/korea-strait/) | Transit count only |
+| `dover_strait` | [Dover Strait](https://app.penoptes.space/chokepoints/dover-strait/) | Yes |
+| `kerch_strait` | [Kerch Strait](https://app.penoptes.space/chokepoints/kerch-strait/) | Transit count only |
+| `lombok_strait` | [Lombok Strait](https://app.penoptes.space/chokepoints/lombok-strait/) | Transit count only |
 
 All 13 receive live status, threat classification, navigational warning context, AIS-disruption matching, a 0–100 disruption score, and war-risk tier. Seven carry live oil/gas flow estimates backed by EIA baseline IDs; the other six publish transit counts without fabricating an energy-flow estimate so missing data is never confused with zero traffic.
 
-## How WorldMonitor scores chokepoint status
+## How Penoptes scores chokepoint status
 
 The public status badge is a traffic-light score: green, yellow, or red. It is not a literal closure label.
 
@@ -91,7 +91,7 @@ The five most systemically important global trade and energy chokepoints are the
 
 Disruptions force ships onto longer bypasses such as the Cape of Good Hope (+10–14+ days), tightening global vessel capacity and driving up spot freight rates, war-risk insurance, bunker fuel costs, energy prices, and downstream manufacturing delays and consumer inflation.
 
-**Is a red chokepoint badge on World Monitor always a full closure?**
+**Is a red chokepoint badge on Penoptes always a full closure?**
 
 No. Red (score 50–100) indicates high combined disruption pressure across threat weight, navigational warnings, AIS disruption, and transit anomalies — not necessarily a literal zero-traffic blockade.
 

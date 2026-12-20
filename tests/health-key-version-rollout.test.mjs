@@ -100,7 +100,7 @@ async function readCheck(mockOptions, { now = NOW, vercelEnv = 'production' } = 
   console.log = () => {};
   try {
     const mock = installMock(mockOptions);
-    const response = await handleHealth(new Request('https://api.worldmonitor.app/api/health', {
+    const response = await handleHealth(new Request('https://api.penoptes.space/api/health', {
       headers: { 'x-worldmonitor-key': 'key-version-rollout-test-key' },
     }), undefined, { now });
     const body = await response.json();

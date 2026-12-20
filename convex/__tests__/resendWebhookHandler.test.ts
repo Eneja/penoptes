@@ -456,13 +456,13 @@ describe("Resend webhook engagement capture for brief and alert emails (#11506)"
       created_at: "2023-11-14T22:13:20.000Z",
       data: {
         email_id: "e_click",
-        from: "WorldMonitor Brief <brief@worldmonitor.app>",
+        from: "Penoptes Brief <brief@penoptes.space>",
         to: ["reader@example.com"],
         subject: "Your brief",
         tags,
         click: {
           ipAddress: "203.0.113.7",
-          link: "https://www.worldmonitor.app/brief/abc",
+          link: "https://app.penoptes.space/brief/abc",
           timestamp: "2023-11-14T22:13:20.000Z",
           userAgent: "Mozilla/5.0",
         },

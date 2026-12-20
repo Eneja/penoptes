@@ -10,12 +10,12 @@ const INSTALL_CHIPS = [
   { cmd: 'npm i worldmonitor', href: 'https://www.npmjs.com/package/worldmonitor' },
   { cmd: 'pip install worldmonitor-sdk', href: 'https://pypi.org/project/worldmonitor-sdk/' },
   { cmd: 'gem install worldmonitor', href: 'https://rubygems.org/gems/worldmonitor' },
-  { cmd: 'go get github.com/koala73/worldmonitor/sdk/go', href: 'https://pkg.go.dev/github.com/koala73/worldmonitor/sdk/go' },
+  { cmd: 'go get github.com/Eneja/penoptes/sdk/go', href: 'https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go' },
 ] as const;
 
 const AGENT_RESOURCES = [
   { key: 'briefing', href: '/llms.txt', display: '/llms.txt', eventTarget: 'welcome-agent-briefing' },
-  { key: 'mcp', href: 'https://worldmonitor.app/mcp', display: 'worldmonitor.app/mcp', eventTarget: 'welcome-agent-mcp' },
+  { key: 'mcp', href: 'https://penoptes.space/mcp', display: 'penoptes.space/mcp', eventTarget: 'welcome-agent-mcp' },
   // Destination is the API reference, not the bare api host: that host's root
   // is a 308 to the www homepage, so it was a redirect hop to a page that is
   // not the API (#8603). `display` tracks the destination, as it does for

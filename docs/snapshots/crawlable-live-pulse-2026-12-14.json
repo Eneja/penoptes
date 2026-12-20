@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "capturedAt": "2026-12-14",
   "capturedAtMs": 1797223895715,
-  "apiBase": "https://www.worldmonitor.app",
+  "apiBase": "https://app.penoptes.space",
   "resilienceSnapshotPath": "docs/snapshots/resilience-ranking-2026-12-01.json",
   "countries": {
     "AD": {
@@ -165,9 +165,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Strait of Hormuz",
-              "factText": "Strait of Hormuz is a shipping chokepoint World Monitor tracks for United Arab Emirates.",
+              "factText": "Strait of Hormuz is a shipping chokepoint Penoptes tracks for United Arab Emirates.",
               "asOf": "2026-12-14T04:53:11.408Z",
-              "url": "https://www.worldmonitor.app/chokepoints/strait-of-hormuz/"
+              "url": "https://app.penoptes.space/chokepoints/strait-of-hormuz/"
             }
           ]
         },
@@ -333,7 +333,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Afghanistan is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Afghanistan is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -591,7 +591,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Albania is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Albania is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -687,7 +687,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Armenia is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Armenia is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -743,7 +743,7 @@
           }
         ],
         "brief": {
-          "text": "SITUATION NOW\nAngola's ruling party has named the interior minister as its candidate for the presidential election. [1]\n\nKEY RISKS\nThe most severe government travel advisory World Monitor tracks for Angola is Exercise Increased Caution as of Dec 14, 2026. [E1]",
+          "text": "SITUATION NOW\nAngola's ruling party has named the interior minister as its candidate for the presidential election. [1]\n\nKEY RISKS\nThe most severe government travel advisory Penoptes tracks for Angola is Exercise Increased Caution as of Dec 14, 2026. [E1]",
           "generatedAt": "2026-12-14T04:53:25.628Z",
           "sources": [
             {
@@ -783,7 +783,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Angola is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Angola is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -1171,7 +1171,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Azerbaijan is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Azerbaijan is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -1407,7 +1407,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Bangladesh is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Bangladesh is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -1600,7 +1600,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Burkina Faso is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Burkina Faso is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -1822,7 +1822,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Bahrain is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Bahrain is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -2003,7 +2003,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Burundi is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Burundi is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -2483,7 +2483,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Bahamas is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Bahamas is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -3035,7 +3035,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Congo - Kinshasa is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Congo - Kinshasa is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -3147,7 +3147,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Central African Republic is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Central African Republic is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -3371,7 +3371,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Côte d’Ivoire is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Côte d’Ivoire is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -3960,7 +3960,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Cuba is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Cuba is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -4350,7 +4350,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Germany is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Germany is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -5288,7 +5288,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Eritrea is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Eritrea is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -6182,7 +6182,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Grenada is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Grenada is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -6353,7 +6353,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Ghana is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Ghana is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -6767,7 +6767,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Guatemala is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Guatemala is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -6994,7 +6994,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Hong Kong is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Hong Kong is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -7101,7 +7101,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Honduras is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Honduras is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -7252,7 +7252,7 @@
           }
         ],
         "brief": {
-          "text": "SITUATION NOW\nThousands have been evacuated from a community near Haiti’s capital as forces battle local gangs. [1]\nEl Salvador’s Bukele is taking his war on gangs to Haiti, where the rules are different. [2]\n\nWHAT THIS MEANS FOR HAITI\nThe most severe government travel advisory World Monitor tracks for Haiti is Do Not Travel as of Dec 14, 2026, reflecting the dangerous conditions that forces and gangs are creating. [1][E1]\n\nWATCH ITEMS\nWhether Bangladesh will send 317 soldiers and police officers to Haiti as prepared. [4]\nWhether El Salvador’s Bukele can adapt his war on gangs to Haiti’s different rules. [2]",
+          "text": "SITUATION NOW\nThousands have been evacuated from a community near Haiti’s capital as forces battle local gangs. [1]\nEl Salvador’s Bukele is taking his war on gangs to Haiti, where the rules are different. [2]\n\nWHAT THIS MEANS FOR HAITI\nThe most severe government travel advisory Penoptes tracks for Haiti is Do Not Travel as of Dec 14, 2026, reflecting the dangerous conditions that forces and gangs are creating. [1][E1]\n\nWATCH ITEMS\nWhether Bangladesh will send 317 soldiers and police officers to Haiti as prepared. [4]\nWhether El Salvador’s Bukele can adapt his war on gangs to Haiti’s different rules. [2]",
           "generatedAt": "2026-12-14T04:56:04.364Z",
           "sources": [
             {
@@ -7292,7 +7292,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Haiti is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Haiti is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -7552,18 +7552,18 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Strait of Malacca",
-              "factText": "Strait of Malacca is a shipping chokepoint World Monitor tracks for Indonesia.",
+              "factText": "Strait of Malacca is a shipping chokepoint Penoptes tracks for Indonesia.",
               "asOf": "2026-12-14T04:56:06.984Z",
-              "url": "https://www.worldmonitor.app/chokepoints/strait-of-malacca/"
+              "url": "https://app.penoptes.space/chokepoints/strait-of-malacca/"
             },
             {
               "id": "E5",
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Lombok Strait",
-              "factText": "Lombok Strait is a shipping chokepoint World Monitor tracks for Indonesia.",
+              "factText": "Lombok Strait is a shipping chokepoint Penoptes tracks for Indonesia.",
               "asOf": "2026-12-14T04:56:06.984Z",
-              "url": "https://www.worldmonitor.app/chokepoints/lombok-strait/"
+              "url": "https://app.penoptes.space/chokepoints/lombok-strait/"
             }
           ]
         },
@@ -8060,7 +8060,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Iraq is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Iraq is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -8227,7 +8227,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Iran is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Iran is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -8235,9 +8235,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Strait of Hormuz",
-              "factText": "Strait of Hormuz is a shipping chokepoint World Monitor tracks for Iran.",
+              "factText": "Strait of Hormuz is a shipping chokepoint Penoptes tracks for Iran.",
               "asOf": "2026-12-14T04:56:23.311Z",
-              "url": "https://www.worldmonitor.app/chokepoints/strait-of-hormuz/"
+              "url": "https://app.penoptes.space/chokepoints/strait-of-hormuz/"
             },
             {
               "id": "E6",
@@ -8427,7 +8427,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Normal Precautions",
-              "factText": "The most severe government travel advisory World Monitor tracks for Iceland is Exercise Normal Precautions, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Iceland is Exercise Normal Precautions, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -8523,7 +8523,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Italy is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Italy is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -8628,7 +8628,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Jamaica is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Jamaica is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -8724,7 +8724,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Jordan is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Jordan is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -8909,7 +8909,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Kenya is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Kenya is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -9229,7 +9229,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Normal Precautions",
-              "factText": "The most severe government travel advisory World Monitor tracks for St. Kitts & Nevis is Exercise Normal Precautions, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for St. Kitts & Nevis is Exercise Normal Precautions, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -9333,7 +9333,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for North Korea is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for North Korea is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -9486,7 +9486,7 @@
           }
         ],
         "brief": {
-          "text": "SITUATION NOW\nKuwait's air defences have repelled drone attacks. [4]\n\nWHAT THIS MEANS FOR KUWAIT\nCENTCOM's confirmation that primary shipping lanes in the Strait of Hormuz are clear of sea mines is significant for Kuwait because the Strait is a shipping chokepoint World Monitor tracks for Kuwait. [2][E4]\n\nKEY RISKS\nKuwait is linked to 23 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E2]\nThe most severe government travel advisory World Monitor tracks for Kuwait is Reconsider Travel, as of Dec 14, 2026. [E1]\n\nOUTLOOK\nA Polymarket market related to Kuwait, \"Will Kuwait recognize Israel by December 31, 2027?\", priced Yes at 18% on Dec 14, 2026; it closes Jan 1, 2028. [E5]\n\nWATCH ITEMS\nWhether Iran's IRGC will follow through on its claim of targeting a US drone communication centre in Kuwait. [1]",
+          "text": "SITUATION NOW\nKuwait's air defences have repelled drone attacks. [4]\n\nWHAT THIS MEANS FOR KUWAIT\nCENTCOM's confirmation that primary shipping lanes in the Strait of Hormuz are clear of sea mines is significant for Kuwait because the Strait is a shipping chokepoint Penoptes tracks for Kuwait. [2][E4]\n\nKEY RISKS\nKuwait is linked to 23 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E2]\nThe most severe government travel advisory Penoptes tracks for Kuwait is Reconsider Travel, as of Dec 14, 2026. [E1]\n\nOUTLOOK\nA Polymarket market related to Kuwait, \"Will Kuwait recognize Israel by December 31, 2027?\", priced Yes at 18% on Dec 14, 2026; it closes Jan 1, 2028. [E5]\n\nWATCH ITEMS\nWhether Iran's IRGC will follow through on its claim of targeting a US drone communication centre in Kuwait. [1]",
           "generatedAt": "2026-12-14T04:56:56.666Z",
           "sources": [
             {
@@ -9526,7 +9526,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Kuwait is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Kuwait is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -9542,9 +9542,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Strait of Hormuz",
-              "factText": "Strait of Hormuz is a shipping chokepoint World Monitor tracks for Kuwait.",
+              "factText": "Strait of Hormuz is a shipping chokepoint Penoptes tracks for Kuwait.",
               "asOf": "2026-12-14T04:56:54.560Z",
-              "url": "https://www.worldmonitor.app/chokepoints/strait-of-hormuz/"
+              "url": "https://app.penoptes.space/chokepoints/strait-of-hormuz/"
             },
             {
               "id": "E5",
@@ -10117,7 +10117,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Sri Lanka is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Sri Lanka is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -10574,7 +10574,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Libya is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Libya is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -11481,7 +11481,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Myanmar is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Myanmar is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -12120,7 +12120,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Malawi is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Malawi is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -12632,7 +12632,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Niger is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Niger is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -13218,7 +13218,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Nepal is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Nepal is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -13314,7 +13314,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Normal Precautions",
-              "factText": "The most severe government travel advisory World Monitor tracks for New Zealand is Exercise Normal Precautions, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for New Zealand is Exercise Normal Precautions, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -13410,7 +13410,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Oman is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Oman is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -13418,9 +13418,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Strait of Hormuz",
-              "factText": "Strait of Hormuz is a shipping chokepoint World Monitor tracks for Oman.",
+              "factText": "Strait of Hormuz is a shipping chokepoint Penoptes tracks for Oman.",
               "asOf": "2026-12-14T04:58:21.587Z",
-              "url": "https://www.worldmonitor.app/chokepoints/strait-of-hormuz/"
+              "url": "https://app.penoptes.space/chokepoints/strait-of-hormuz/"
             }
           ]
         },
@@ -13912,7 +13912,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Pakistan is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Pakistan is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -14256,7 +14256,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Normal Precautions",
-              "factText": "The most severe government travel advisory World Monitor tracks for Palau is Exercise Normal Precautions, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Palau is Exercise Normal Precautions, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -14399,7 +14399,7 @@
           }
         ],
         "brief": {
-          "text": "SITUATION NOW\nQatar’s $3bn fund can propel homegrown AI ventures, according to an expert. [2]\n\nKEY RISKS\nThe Strait of Hormuz is a shipping chokepoint World Monitor tracks for Qatar, posing a risk to its energy exports. [E5]\n\nOUTLOOK\nA Polymarket market related to Qatar, \"Will Iran target Qatar by December 31, 2026?\", priced Yes at 7% on Dec 14, 2026; it closes Jan 1, 2027. [E6]\nA Kalshi market related to Qatar, \"Will Israel and Qatar normalize relations before Jan 20, 2029?\", priced Yes at 7% on Dec 14, 2026; it closes Jan 20, 2029. [E7]",
+          "text": "SITUATION NOW\nQatar’s $3bn fund can propel homegrown AI ventures, according to an expert. [2]\n\nKEY RISKS\nThe Strait of Hormuz is a shipping chokepoint Penoptes tracks for Qatar, posing a risk to its energy exports. [E5]\n\nOUTLOOK\nA Polymarket market related to Qatar, \"Will Iran target Qatar by December 31, 2026?\", priced Yes at 7% on Dec 14, 2026; it closes Jan 1, 2027. [E6]\nA Kalshi market related to Qatar, \"Will Israel and Qatar normalize relations before Jan 20, 2029?\", priced Yes at 7% on Dec 14, 2026; it closes Jan 20, 2029. [E7]",
           "generatedAt": "2026-12-14T04:58:45.989Z",
           "sources": [
             {
@@ -14439,9 +14439,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Strait of Hormuz",
-              "factText": "Strait of Hormuz is a shipping chokepoint World Monitor tracks for Qatar.",
+              "factText": "Strait of Hormuz is a shipping chokepoint Penoptes tracks for Qatar.",
               "asOf": "2026-12-14T04:58:44.519Z",
-              "url": "https://www.worldmonitor.app/chokepoints/strait-of-hormuz/"
+              "url": "https://app.penoptes.space/chokepoints/strait-of-hormuz/"
             },
             {
               "id": "E6",
@@ -14693,7 +14693,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Serbia is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Serbia is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -14798,7 +14798,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Russia is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Russia is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -14806,9 +14806,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Kerch Strait",
-              "factText": "Kerch Strait is a shipping chokepoint World Monitor tracks for Russia.",
+              "factText": "Kerch Strait is a shipping chokepoint Penoptes tracks for Russia.",
               "asOf": "2026-12-14T04:58:50.224Z",
-              "url": "https://www.worldmonitor.app/chokepoints/kerch-strait/"
+              "url": "https://app.penoptes.space/chokepoints/kerch-strait/"
             },
             {
               "id": "E6",
@@ -15079,7 +15079,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Saudi Arabia is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Saudi Arabia is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -15266,7 +15266,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Solomon Islands is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Solomon Islands is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -15451,7 +15451,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Sudan is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Sudan is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -15655,7 +15655,7 @@
           }
         ],
         "brief": {
-          "text": "SITUATION NOW\nCMFC and Singapore's Greta Minerals have signed a deal for Nigeria's first lithium refinery. [2][5]\n\nWHAT THIS MEANS FOR SINGAPORE\nThe lithium refinery deal could help Singapore diversify its energy-related investments, as the Strait of Malacca is a shipping chokepoint World Monitor tracks for Singapore. [2][5][E4]\n\nKEY RISKS\nSingapore is linked to 142 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E2]\n\nWATCH ITEMS\nWhether Singapore students will claim the 12 months of free Google AI Plus by the 31 December deadline. [3]",
+          "text": "SITUATION NOW\nCMFC and Singapore's Greta Minerals have signed a deal for Nigeria's first lithium refinery. [2][5]\n\nWHAT THIS MEANS FOR SINGAPORE\nThe lithium refinery deal could help Singapore diversify its energy-related investments, as the Strait of Malacca is a shipping chokepoint Penoptes tracks for Singapore. [2][5][E4]\n\nKEY RISKS\nSingapore is linked to 142 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E2]\n\nWATCH ITEMS\nWhether Singapore students will claim the 12 months of free Google AI Plus by the 31 December deadline. [3]",
           "generatedAt": "2026-12-14T04:59:08.627Z",
           "sources": [
             {
@@ -15703,9 +15703,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Strait of Malacca",
-              "factText": "Strait of Malacca is a shipping chokepoint World Monitor tracks for Singapore.",
+              "factText": "Strait of Malacca is a shipping chokepoint Penoptes tracks for Singapore.",
               "asOf": "2026-12-14T04:59:07.415Z",
-              "url": "https://www.worldmonitor.app/chokepoints/strait-of-malacca/"
+              "url": "https://app.penoptes.space/chokepoints/strait-of-malacca/"
             }
           ]
         },
@@ -16134,7 +16134,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Somalia is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Somalia is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -16398,7 +16398,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for South Sudan is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for South Sudan is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -16614,7 +16614,7 @@
           }
         ],
         "brief": {
-          "text": "SITUATION NOW\nEl Salvador’s Bukele is taking his war on gangs to Haiti, where the rules are different. [1]\n\nWHAT THIS MEANS FOR EL SALVADOR\nThe most severe government travel advisory World Monitor tracks for El Salvador is Exercise Increased Caution, as of Dec 14, 2026. [1][E1]\n\nKEY RISKS\nEl Salvador is linked to 12 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E2]",
+          "text": "SITUATION NOW\nEl Salvador’s Bukele is taking his war on gangs to Haiti, where the rules are different. [1]\n\nWHAT THIS MEANS FOR EL SALVADOR\nThe most severe government travel advisory Penoptes tracks for El Salvador is Exercise Increased Caution, as of Dec 14, 2026. [1][E1]\n\nKEY RISKS\nEl Salvador is linked to 12 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E2]",
           "generatedAt": "2026-12-14T04:59:30.623Z",
           "sources": [
             {
@@ -16656,7 +16656,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for El Salvador is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for El Salvador is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -16760,7 +16760,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Syria is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Syria is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -16947,7 +16947,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Eswatini is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Eswatini is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -17136,7 +17136,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Thailand is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Thailand is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -17238,7 +17238,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Tajikistan is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Tajikistan is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -17312,7 +17312,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Timor-Leste is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Timor-Leste is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -17778,7 +17778,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Reconsider Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Trinidad & Tobago is Reconsider Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Trinidad & Tobago is Reconsider Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -17938,9 +17938,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Taiwan Strait",
-              "factText": "Taiwan Strait is a shipping chokepoint World Monitor tracks for Taiwan.",
+              "factText": "Taiwan Strait is a shipping chokepoint Penoptes tracks for Taiwan.",
               "asOf": "2026-12-14T04:59:56.888Z",
-              "url": "https://www.worldmonitor.app/chokepoints/taiwan-strait/"
+              "url": "https://app.penoptes.space/chokepoints/taiwan-strait/"
             },
             {
               "id": "E5",
@@ -18124,7 +18124,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Increased Caution",
-              "factText": "The most severe government travel advisory World Monitor tracks for Tanzania is Exercise Increased Caution, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Tanzania is Exercise Increased Caution, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             },
             {
@@ -18228,9 +18228,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Kerch Strait",
-              "factText": "Kerch Strait is a shipping chokepoint World Monitor tracks for Ukraine.",
+              "factText": "Kerch Strait is a shipping chokepoint Penoptes tracks for Ukraine.",
               "asOf": "2026-12-14T05:00:01.827Z",
-              "url": "https://www.worldmonitor.app/chokepoints/kerch-strait/"
+              "url": "https://app.penoptes.space/chokepoints/kerch-strait/"
             }
           ]
         },
@@ -18396,7 +18396,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Do Not Travel",
-              "factText": "The most severe government travel advisory World Monitor tracks for Uganda is Do Not Travel, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Uganda is Do Not Travel, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -19176,7 +19176,7 @@
               "kind": "advisory",
               "label": "Travel advisory",
               "value": "Exercise Normal Precautions",
-              "factText": "The most severe government travel advisory World Monitor tracks for Samoa is Exercise Normal Precautions, as of Dec 14, 2026.",
+              "factText": "The most severe government travel advisory Penoptes tracks for Samoa is Exercise Normal Precautions, as of Dec 14, 2026.",
               "asOf": "2026-12-14T04:03:00.063Z"
             }
           ]
@@ -19232,7 +19232,7 @@
           }
         ],
         "brief": {
-          "text": "SITUATION NOW\nFour Houthi ballistic missiles targeted Yemen's Marib city. [1]\nYemen’s army said it killed 271 Houthi fighters in 1,057 strikes. [2]\n\nKEY RISKS\nYemen is linked to 163 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E3]\nBab el-Mandeb is a shipping chokepoint World Monitor tracks for Yemen, posing a risk to maritime traffic amid the conflict. [E5]\n\nOUTLOOK\nA Polymarket market related to Yemen, \"Pakistan military action against Yemen by December 31, 2026?\", priced Yes at 9% on Dec 14, 2026; it closes Dec 31, 2026. [E6]\nA Polymarket market related to Yemen, \"Syrian troops enter Yemen by December 31, 2026?\", priced Yes at 15% on Dec 14, 2026; it closes Jan 1, 2027. [E7]\n\nWATCH ITEMS\nWhether the Houthis and Riyad will continue their tit-for-tat strikes as described in the headline. [4]\nWhether the US x Yemen ceasefire continues through December 31 as indicated by the Polymarket market. [E8]",
+          "text": "SITUATION NOW\nFour Houthi ballistic missiles targeted Yemen's Marib city. [1]\nYemen’s army said it killed 271 Houthi fighters in 1,057 strikes. [2]\n\nKEY RISKS\nYemen is linked to 163 US OFAC and Canada SEMA sanctions designations, as of Dec 14, 2026. [E3]\nBab el-Mandeb is a shipping chokepoint Penoptes tracks for Yemen, posing a risk to maritime traffic amid the conflict. [E5]\n\nOUTLOOK\nA Polymarket market related to Yemen, \"Pakistan military action against Yemen by December 31, 2026?\", priced Yes at 9% on Dec 14, 2026; it closes Dec 31, 2026. [E6]\nA Polymarket market related to Yemen, \"Syrian troops enter Yemen by December 31, 2026?\", priced Yes at 15% on Dec 14, 2026; it closes Jan 1, 2027. [E7]\n\nWATCH ITEMS\nWhether the Houthis and Riyad will continue their tit-for-tat strikes as described in the headline. [4]\nWhether the US x Yemen ceasefire continues through December 31 as indicated by the Polymarket market. [E8]",
           "generatedAt": "2026-12-14T05:00:29.962Z",
           "sources": [
             {
@@ -19280,9 +19280,9 @@
               "kind": "chokepoint",
               "label": "Chokepoint tracker",
               "value": "Bab el-Mandeb",
-              "factText": "Bab el-Mandeb is a shipping chokepoint World Monitor tracks for Yemen.",
+              "factText": "Bab el-Mandeb is a shipping chokepoint Penoptes tracks for Yemen.",
               "asOf": "2026-12-14T05:00:26.539Z",
-              "url": "https://www.worldmonitor.app/chokepoints/bab-el-mandeb/"
+              "url": "https://app.penoptes.space/chokepoints/bab-el-mandeb/"
             },
             {
               "id": "E6",

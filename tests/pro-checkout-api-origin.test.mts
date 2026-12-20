@@ -15,15 +15,15 @@ const PRO_YEARLY_PRODUCT_ID = (tiers as Array<{ name?: string; annualProductId?:
   .find((t) => t.name === 'Pro')!.annualProductId!;
 
 describe('shared/checkout-api-origin', () => {
-  it('routes /pro same-origin and enables cross-host failover on production WorldMonitor subdomains', () => {
+  it('routes /pro same-origin and enables cross-host failover on production Penoptes subdomains', () => {
     for (const origin of [
-      'https://www.worldmonitor.app',
-      'https://app.worldmonitor.app',
-      'https://tech.worldmonitor.app',
-      'https://finance.worldmonitor.app',
-      'https://commodity.worldmonitor.app',
-      'https://happy.worldmonitor.app',
-      'https://energy.worldmonitor.app',
+      'https://app.penoptes.space',
+      'https://app.penoptes.space',
+      'https://tech.penoptes.space',
+      'https://finance.penoptes.space',
+      'https://commodity.penoptes.space',
+      'https://happy.penoptes.space',
+      'https://energy.penoptes.space',
     ]) {
       const apiBase = resolveProApiBase(`${origin}/pro#pricing`);
       assert.equal(apiBase, `${origin}/api`);
@@ -46,25 +46,25 @@ describe('shared/checkout-api-origin', () => {
     assert.equal(resolveDashboardCheckoutFallbackUrl(false, `${previewOrigin}/dashboard`), undefined);
   });
 
-  it('never routes POSTs same-origin on bare apex worldmonitor.app (301 redirect)', () => {
-    assert.equal(resolveProApiBase('https://worldmonitor.app/pro'), CANONICAL_API_BASE);
-    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://worldmonitor.app/'), undefined);
+  it('never routes POSTs same-origin on bare apex penoptes.space (301 redirect)', () => {
+    assert.equal(resolveProApiBase('https://penoptes.space/pro'), CANONICAL_API_BASE);
+    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://penoptes.space/'), undefined);
   });
 
-  it('returns undefined fallback when primary is already api.worldmonitor.app', () => {
-    const apiBase = resolveProApiBase('https://api.worldmonitor.app/pro');
+  it('returns undefined fallback when primary is already api.penoptes.space', () => {
+    const apiBase = resolveProApiBase('https://api.penoptes.space/pro');
     assert.equal(apiBase, CANONICAL_API_BASE);
     assert.equal(resolveProCheckoutFallbackUrl(apiBase), undefined);
-    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://api.worldmonitor.app/'), undefined);
+    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://api.penoptes.space/'), undefined);
   });
 
   it('falls back to canonical API base on local dev, non-HTTPS, custom ports, and untrusted hosts', () => {
     for (const href of [
       'http://localhost:5173/pro',
-      'http://www.worldmonitor.app/pro',
-      'https://www.worldmonitor.app:8443/pro',
-      'https://evil-worldmonitor.app/pro',
-      'https://worldmonitor.app.evil.com/pro',
+      'http://app.penoptes.space/pro',
+      'https://app.penoptes.space:8443/pro',
+      'https://evil-penoptes.space/pro',
+      'https://penoptes.space.evil.com/pro',
       'https://sub.preview.vercel.app/pro',
       'not-a-valid-url',
       '',
@@ -76,30 +76,30 @@ describe('shared/checkout-api-origin', () => {
 
   it('disables dashboard same-origin fallback in desktop runtime', () => {
     assert.equal(
-      resolveDashboardCheckoutFallbackUrl(true, 'https://www.worldmonitor.app/dashboard'),
+      resolveDashboardCheckoutFallbackUrl(true, 'https://app.penoptes.space/dashboard'),
       undefined,
     );
   });
 
   it('resolves dashboard same-origin fallback for arbitrary API paths like /user-api-keys', () => {
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://www.worldmonitor.app/'),
-      'https://www.worldmonitor.app/api/user-api-keys',
+      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://app.penoptes.space/'),
+      'https://app.penoptes.space/api/user-api-keys',
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('user-api-keys', false, 'https://finance.worldmonitor.app/'),
-      'https://finance.worldmonitor.app/api/user-api-keys',
+      resolveDashboardApiFallbackUrl('user-api-keys', false, 'https://finance.penoptes.space/'),
+      'https://finance.penoptes.space/api/user-api-keys',
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', true, 'https://www.worldmonitor.app/'),
+      resolveDashboardApiFallbackUrl('/user-api-keys', true, 'https://app.penoptes.space/'),
       undefined,
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://api.worldmonitor.app/'),
+      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://api.penoptes.space/'),
       undefined,
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://worldmonitor.app/'),
+      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://penoptes.space/'),
       undefined,
     );
   });
@@ -157,7 +157,7 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
   }) {
     mock.method(console, 'error', () => {});
     mock.timers.enable({ apis: ['setTimeout'] });
-    const href = options.href ?? 'https://www.worldmonitor.app/pro#pricing';
+    const href = options.href ?? 'https://app.penoptes.space/pro#pricing';
     browser = new Window({ url: href });
     const navigations: string[] = [];
     const requests: Array<{ url: string; init: RequestInit }> = [];
@@ -203,20 +203,20 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     return { checkout, navigations, requests, messages, exceptions, analyticsEvents };
   }
 
-  it('sends create-checkout same-origin on https://www.worldmonitor.app/pro', async () => {
+  it('sends create-checkout same-origin on https://app.penoptes.space/pro', async () => {
     const f = await setupProCheckout({
       onFetch: async () => Response.json({ checkout_url: 'https://checkout.dodopayments.com/same-origin' }),
     });
     assert.equal(await f.checkout.startCheckout('synthetic-product'), true);
     assert.equal(f.requests.length, 1);
-    assert.equal(f.requests[0]!.url, 'https://www.worldmonitor.app/api/create-checkout');
+    assert.equal(f.requests[0]!.url, 'https://app.penoptes.space/api/create-checkout');
     assert.deepEqual(f.navigations, ['https://checkout.dodopayments.com/same-origin']);
   });
 
-  it('fails over from www.worldmonitor.app to api.worldmonitor.app on 403 with the same Idempotency-Key', async () => {
+  it('fails over from app.penoptes.space to api.penoptes.space on 403 with the same Idempotency-Key', async () => {
     const f = await setupProCheckout({
       onFetch: async (url) => {
-        if (url === 'https://www.worldmonitor.app/api/create-checkout') {
+        if (url === 'https://app.penoptes.space/api/create-checkout') {
           return new Response('<html>blocked</html>', { status: 403 });
         }
         return Response.json({ checkout_url: 'https://checkout.dodopayments.com/fallback-ok' });
@@ -226,8 +226,8 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     assert.deepEqual(
       f.requests.map((r) => r.url),
       [
-        'https://www.worldmonitor.app/api/create-checkout',
-        'https://api.worldmonitor.app/api/create-checkout',
+        'https://app.penoptes.space/api/create-checkout',
+        'https://api.penoptes.space/api/create-checkout',
       ],
     );
     const key0 = (f.requests[0]!.init.headers as Record<string, string>)['Idempotency-Key'];
@@ -263,7 +263,7 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     assert.equal(opts.extra.cfRay, '9abc123-SIN');
     assert.equal(opts.extra.server, 'cloudflare');
     assert.equal(opts.extra.vercelId, 'sin1::edge-1');
-    assert.equal(opts.extra.responseHost, 'api.worldmonitor.app');
+    assert.equal(opts.extra.responseHost, 'api.penoptes.space');
     assert.match(String(opts.extra.bodySnippet), /Access denied/);
     assert.doesNotMatch(String(opts.extra.bodySnippet), /secret_tok_123/);
     const unavail = f.analyticsEvents.filter((e) => e.event === 'checkout-unavailable');
@@ -311,10 +311,10 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
   it('routes follow-up plan-change quote to the fallback host that answered 409 ACTIVE_SUBSCRIPTION_EXISTS', async () => {
     const f = await setupProCheckout({
       onFetch: async (url) => {
-        if (url === 'https://www.worldmonitor.app/api/create-checkout') {
+        if (url === 'https://app.penoptes.space/api/create-checkout') {
           return new Response('<html>blocked</html>', { status: 403 });
         }
-        if (url === 'https://api.worldmonitor.app/api/create-checkout') {
+        if (url === 'https://api.penoptes.space/api/create-checkout') {
           const resp = Response.json(
             {
               error: 'ACTIVE_SUBSCRIPTION_EXISTS',
@@ -335,9 +335,9 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     assert.deepEqual(
       f.requests.map((r) => r.url),
       [
-        'https://www.worldmonitor.app/api/create-checkout',
-        'https://api.worldmonitor.app/api/create-checkout',
-        'https://api.worldmonitor.app/api/pro-annual-switch',
+        'https://app.penoptes.space/api/create-checkout',
+        'https://api.penoptes.space/api/create-checkout',
+        'https://api.penoptes.space/api/pro-annual-switch',
       ],
     );
   });

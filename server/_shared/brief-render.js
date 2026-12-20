@@ -1,4 +1,4 @@
-// Deterministic renderer for the WorldMonitor Brief magazine.
+// Deterministic renderer for the Penoptes Brief magazine.
 //
 // Pure function: (BriefEnvelope) -> HTML string. No I/O, no LLM calls,
 // no network, no time-dependent output. The composer writes the
@@ -484,7 +484,7 @@ function logoRef({ size, color }) {
   const styleAttr = color ? ` style="color: ${color};"` : '';
   return (
     `<svg class="wm-logo" width="${size}" height="${size}" viewBox="0 0 64 64" ` +
-    `aria-label="WorldMonitor"${styleAttr}>` +
+    `aria-label="Penoptes"${styleAttr}>` +
     '<use href="#wm-logo-core"/>' +
     '</svg>'
   );
@@ -532,7 +532,7 @@ function digestRunningHead(dateShort, label, lang = 'en') {
     '<div class="running-head">' +
     '<span class="mono left">' +
     logoRef({ size: 22 }) +
-    ` · WorldMonitor Brief · ${ltrRun(escapeHtml(dateShort), lang)} ·` +
+    ` · Penoptes Brief · ${ltrRun(escapeHtml(dateShort), lang)} ·` +
     '</span>' +
     `<span class="mono">${escapeHtml(label)}</span>` +
     '</div>'
@@ -564,7 +564,7 @@ function renderCover({ dateLong, issue, storyCount, pageIndex, totalPages, greet
     '<div class="meta-top">' +
     '<span class="brand">' +
     logoRef({ size: 48 }) +
-    '<span class="mono">WorldMonitor</span>' +
+    '<span class="mono">Penoptes</span>' +
     '</span>' +
     `<span class="mono">${escapeHtml(briefT(lang, 'mag.issue', { issue: ltrText(issue, lang) }))}</span>` +
     '</div>' +
@@ -799,7 +799,7 @@ function renderStoryPage({ story, rank, palette, pageIndex, totalPages, issueDat
     '</div>' +
     '<div class="logo-chrome">' +
     logoRef({ size: 28 }) +
-    '<span class="mono">WorldMonitor Brief</span>' +
+    '<span class="mono">Penoptes Brief</span>' +
     '</div>' +
     pageNumber(pageIndex, totalPages, lang) +
     '</section>'
@@ -817,8 +817,8 @@ function renderStoryPage({ story, rank, palette, pageIndex, totalPages, issueDat
  */
 function renderBackCover({ tz, pageIndex, totalPages, publicMode, refCode, lang = 'en' }) {
   const ctaHref = publicMode
-    ? `https://worldmonitor.app/pro${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`
-    : 'https://worldmonitor.app';
+    ? `https://penoptes.space/pro${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`
+    : 'https://penoptes.space';
   const kicker = publicMode
     ? 'You\u2019re reading a shared brief'
     : escapeHtml(briefT(lang, 'mag.backKicker'));
@@ -827,9 +827,9 @@ function renderBackCover({ tz, pageIndex, totalPages, publicMode, refCode, lang 
     : `${escapeHtml(briefT(lang, 'mag.backHeadline1'))}<br/>${escapeHtml(briefT(lang, 'mag.backHeadline2'))}`;
   const metaLeft = publicMode
     ? `<a href="${escapeHtml(ctaHref)}" class="mono back-cta" target="_blank" rel="noopener">Subscribe \u2192</a>`
-    : '<span class="mono">worldmonitor.app</span>';
+    : '<span class="mono">penoptes.space</span>';
   const metaRight = publicMode
-    ? '<span class="mono">worldmonitor.app</span>'
+    ? '<span class="mono">penoptes.space</span>'
     : `<span class="mono">${escapeHtml(briefT(lang, 'mag.nextBrief', { tz: ltrText(tz, lang) }))}</span>`;
   return (
     '<section class="page cover back">' +
@@ -853,7 +853,7 @@ function renderBackCover({ tz, pageIndex, totalPages, publicMode, refCode, lang 
 
 const STYLE_BLOCK = `<style>
   :root {
-    /* WorldMonitor brand palette — aligned with /pro landing + dashboard.
+    /* Penoptes brand palette — aligned with /pro landing + dashboard.
        Previous sienna rust (#8b3a1f) was the only off-brand color in the
        product; swapped to WM mint at two strengths so the accent harmonises
        on both light and dark pages. Paper unified to a single crisp white
@@ -1354,8 +1354,8 @@ const SHARE_SCRIPT = `<script>
     if (btn.dataset.state === 'sharing') return;
     btn.dataset.state = 'sharing';
     try {
-      var shareTitle = 'WorldMonitor Brief';
-      var shareText = 'My WorldMonitor Brief for today:';
+      var shareTitle = 'Penoptes Brief';
+      var shareText = 'My Penoptes Brief for today:';
       if (navigator.share) {
         try {
           await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
@@ -1388,7 +1388,7 @@ const SHARE_SCRIPT = `<script>
 </script>`;
 
 // Umami analytics loader, mirroring the production snippet in
-// index.html. Hosted magazine pages are served from worldmonitor.app
+// index.html. Hosted magazine pages are served from penoptes.space
 // (the auth'd route) and the public-share hash mirror — both within
 // `data-domains`. The `async` script never blocks rendering; if it's
 // blocked by an extension, BRIEF_THREAD_OPEN_SCRIPT silently no-ops.
@@ -1398,7 +1398,7 @@ const SHARE_SCRIPT = `<script>
 // auth'd route the query carries the sole reader credential (`?t=`, see
 // api/brief/[userId]/[issueDate].ts). Without the attribute the tracker
 // stores that credential with every pageview.
-const UMAMI_LOADER = '<script async src="https://abacus.worldmonitor.app/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-exclude-search="true" data-domains="worldmonitor.app,tech.worldmonitor.app,finance.worldmonitor.app,commodity.worldmonitor.app,happy.worldmonitor.app"></script>';
+const UMAMI_LOADER = '<script async src="https://abacus.penoptes.space/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-exclude-search="true" data-domains="penoptes.space,tech.penoptes.space,finance.penoptes.space,commodity.penoptes.space,happy.penoptes.space"></script>';
 
 /**
  * U11 telemetry: emit a `brief-thread-open` event whenever a story
@@ -1571,7 +1571,7 @@ function scriptString(str) {
 function localizedShareScript(lang) {
   if (lang === 'en') return SHARE_SCRIPT;
   return SHARE_SCRIPT
-    .replace("'My WorldMonitor Brief for today:'", () => scriptString(briefT(lang, 'mag.shareText')))
+    .replace("'My Penoptes Brief for today:'", () => scriptString(briefT(lang, 'mag.shareText')))
     .replace("'Copy the link below:'", () => scriptString(briefT(lang, 'mag.shareCopyPrompt')));
 }
 
@@ -1607,7 +1607,7 @@ function redactForPublic(data) {
     },
     stories: data.stories.map((s) => ({
       ...s,
-      whyMatters: 'Subscribe to WorldMonitor Brief to see the full editorial on this story.',
+      whyMatters: 'Subscribe to Penoptes Brief to see the full editorial on this story.',
     })),
   };
 }
@@ -1803,15 +1803,15 @@ export function renderBriefMagazine(envelope, options = {}) {
     }),
   );
 
-  const title = `WorldMonitor Brief · ${escapeHtml(dateLong)}`;
+  const title = `Penoptes Brief · ${escapeHtml(dateLong)}`;
 
   // In public view: the per-hash mirror is noindexed via the HTTP
   // header AND a meta tag, and we prepend a subscribe strip pointing
   // at /pro (with optional referral attribution).
-  const publicStripHref = `https://worldmonitor.app/pro${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`;
+  const publicStripHref = `https://penoptes.space/pro${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`;
   const publicStripHtml = publicMode
     ? '<div class="wm-public-strip">'
-      + '<span>WorldMonitor Brief \u00b7 shared issue</span>'
+      + '<span>Penoptes Brief \u00b7 shared issue</span>'
       // Match renderBackCover's pattern: escapeHtml on the full href
       // even though encodeURIComponent already handles HTML-special
       // chars inside refCode — consistency for anyone auditing XSS

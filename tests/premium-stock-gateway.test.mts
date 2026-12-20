@@ -129,42 +129,42 @@ describe('premium gateway API key enforcement', () => {
     process.env.WORLDMONITOR_VALID_KEYS = 'real-key-123';
 
     // Trusted browser origin without credentials — 401 (no API key, no bearer token)
-    const browserNoKey = await handler(new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
-      headers: { Origin: 'https://worldmonitor.app' },
+    const browserNoKey = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
+      headers: { Origin: 'https://penoptes.space' },
     }));
     assert.equal(browserNoKey.status, 401);
     assert.deepEqual(await browserNoKey.json(), { error: 'API key required' });
 
-    const resilienceScoreNoKey = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-score?countryCode=US', {
-      headers: { Origin: 'https://worldmonitor.app' },
+    const resilienceScoreNoKey = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
+      headers: { Origin: 'https://penoptes.space' },
     }));
     assert.equal(resilienceScoreNoKey.status, 401);
 
-    const resilienceRankingNoKey = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-ranking', {
-      headers: { Origin: 'https://worldmonitor.app' },
+    const resilienceRankingNoKey = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-ranking', {
+      headers: { Origin: 'https://penoptes.space' },
     }));
     assert.equal(resilienceRankingNoKey.status, 401);
 
     // Trusted browser origin with valid API key — 200 (API-key holders bypass entitlement check)
-    const browserWithKey = await handler(new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
+    const browserWithKey = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         'X-WorldMonitor-Key': 'real-key-123',
       },
     }));
     assert.equal(browserWithKey.status, 200);
 
-    const resilienceScoreWithKey = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-score?countryCode=US', {
+    const resilienceScoreWithKey = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         'X-WorldMonitor-Key': 'real-key-123',
       },
     }));
     assert.equal(resilienceScoreWithKey.status, 200);
 
-    const resilienceRankingWithKey = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-ranking', {
+    const resilienceRankingWithKey = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-ranking', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         'X-WorldMonitor-Key': 'real-key-123',
       },
     }));
@@ -178,13 +178,13 @@ describe('premium gateway API key enforcement', () => {
 
     // Public endpoints — anonymous browsers authenticate via the wms_ session token
     // (issue #3541; previously this was a trusted-origin bypass).
-    const publicAllowed = await handler(new Request('https://worldmonitor.app/api/market/v1/list-market-quotes?symbols=AAPL', {
-      headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': SESSION_TOKEN },
+    const publicAllowed = await handler(new Request('https://penoptes.space/api/market/v1/list-market-quotes?symbols=AAPL', {
+      headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': SESSION_TOKEN },
     }));
     assert.equal(publicAllowed.status, 200);
 
-    const insiderTransactionsDenied = await handler(new Request('https://worldmonitor.app/api/market/v1/get-insider-transactions?symbol=AAPL', {
-      headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': SESSION_TOKEN },
+    const insiderTransactionsDenied = await handler(new Request('https://penoptes.space/api/market/v1/get-insider-transactions?symbol=AAPL', {
+      headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': SESSION_TOKEN },
     }));
     assert.equal(insiderTransactionsDenied.status, 401);
   });
@@ -197,10 +197,10 @@ describe('premium gateway API key enforcement', () => {
     })));
     for (const { method, path } of ISSUE_4609_GATED_ROUTES) {
       for (const [label, headers] of [
-        ['anonymous wms_ session', { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': SESSION_TOKEN }],
-        ['no credentials', { Origin: 'https://worldmonitor.app' }],
+        ['anonymous wms_ session', { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': SESSION_TOKEN }],
+        ['no credentials', { Origin: 'https://penoptes.space' }],
       ] as const) {
-        const res = await handler(new Request(`https://worldmonitor.app${path}`, { method, headers }));
+        const res = await handler(new Request(`https://penoptes.space${path}`, { method, headers }));
         assert.equal(res.status, 401, `${method} ${path} with ${label} should be refused`);
       }
     }
@@ -254,10 +254,10 @@ describe('premium gateway API key enforcement', () => {
 
     try {
       for (const { method, path } of ISSUE_4609_GATED_ROUTES) {
-        const res = await handler(new Request(`https://worldmonitor.app${path}`, {
+        const res = await handler(new Request(`https://penoptes.space${path}`, {
           method,
           headers: {
-            Origin: 'https://worldmonitor.app',
+            Origin: 'https://penoptes.space',
             'X-Api-Key': FREE_USER_KEY,
           },
         }));
@@ -324,10 +324,10 @@ describe('premium gateway API key enforcement', () => {
 
     try {
       for (const { method, path } of ISSUE_4609_GATED_ROUTES) {
-        const res = await handler(new Request(`https://worldmonitor.app${path}`, {
+        const res = await handler(new Request(`https://penoptes.space${path}`, {
           method,
           headers: {
-            Origin: 'https://worldmonitor.app',
+            Origin: 'https://penoptes.space',
             'X-Api-Key': PRO_USER_KEY,
           },
         }));
@@ -362,8 +362,8 @@ describe('premium gateway API key enforcement', () => {
     ]);
 
     for (const path of ['/api/market/v1/analyze-stock?symbol=AAPL', '/api/resilience/v1/get-resilience-score?countryCode=US']) {
-      const res = await handler(new Request(`https://worldmonitor.app${path}`, {
-        headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': SESSION_TOKEN },
+      const res = await handler(new Request(`https://penoptes.space${path}`, {
+        headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': SESSION_TOKEN },
       }));
       assert.notEqual(res.status, 200, `wms_ MUST NOT unlock ${path} (got ${res.status})`);
     }
@@ -383,8 +383,8 @@ describe('premium gateway API key enforcement', () => {
     })));
 
     for (const path of freedPaths) {
-      const res = await handler(new Request(`https://worldmonitor.app${path}`, {
-        headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': SESSION_TOKEN },
+      const res = await handler(new Request(`https://penoptes.space${path}`, {
+        headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': SESSION_TOKEN },
       }));
       assert.equal(res.status, 200, `wms_ session must reach ${path} (got ${res.status})`);
     }
@@ -401,9 +401,9 @@ describe('premium gateway API key enforcement', () => {
       },
     ]);
 
-    const res = await handler(new Request('https://worldmonitor.app/api/market/v1/list-market-quotes?symbols=AAPL', {
+    const res = await handler(new Request('https://penoptes.space/api/market/v1/list-market-quotes?symbols=AAPL', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         'X-WorldMonitor-Key': SESSION_TOKEN,
         'x-user-id': 'attacker-controlled-user',
       },
@@ -474,9 +474,9 @@ describe('premium gateway API key enforcement', () => {
 
     try {
       const res = await handler(
-        new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
+        new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
           headers: {
-            Origin: 'https://worldmonitor.app',
+            Origin: 'https://penoptes.space',
             'X-WorldMonitor-Key': OWNER_PRO_USER_KEY,
             'x-user-id': 'victim-user',
           },
@@ -540,10 +540,10 @@ describe('POST-to-GET compatibility hardening', () => {
   }
 
   function compatPost(body: string, headers: Record<string, string> = {}) {
-    return new Request('https://worldmonitor.app/api/market/v1/list-market-quotes', {
+    return new Request('https://penoptes.space/api/market/v1/list-market-quotes', {
       method: 'POST',
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         'X-WorldMonitor-Key': SESSION_TOKEN,
         'Content-Type': 'application/json',
         ...headers,
@@ -712,10 +712,10 @@ describe('POST-to-GET compatibility hardening', () => {
     const { handler, seenUrl } = makePublicMarketHandler();
     const body = JSON.stringify({ filter: { nested: true } });
 
-    const res = await handler(new Request('https://worldmonitor.app/api/market/v1/does-not-exist', {
+    const res = await handler(new Request('https://penoptes.space/api/market/v1/does-not-exist', {
       method: 'POST',
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         'X-WorldMonitor-Key': SESSION_TOKEN,
         'Content-Type': 'application/json',
         'Content-Length': String(Buffer.byteLength(body)),
@@ -854,7 +854,7 @@ describe('premium gateway bearer token auth', () => {
     process.env.CONVEX_SITE_URL = 'https://bearer-batch.convex.site';
     process.env.CONVEX_SERVER_SHARED_SECRET = 'test-secret';
     const path = '/api/market/v1/list-market-quotes';
-    const origin = 'https://worldmonitor.app';
+    const origin = 'https://penoptes.space';
     const redis = createRedisFetch({});
     let chargedPrincipal = false;
     __resetRateLimitForTest();
@@ -907,9 +907,9 @@ describe('premium gateway bearer token auth', () => {
     // Clerk role='pro' remains a supported Pro signal for complimentary,
     // tester, and legacy grants that do not have a Convex entitlement row.
     const token = await signToken({ sub: 'user_pro', plan: 'pro' });
-    const res = await handler(new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
+    const res = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
@@ -959,9 +959,9 @@ describe('premium gateway bearer token auth', () => {
     }) as typeof fetch;
 
     try {
-      const res = await handler(new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
+      const res = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
         headers: {
-          Origin: 'https://worldmonitor.app',
+          Origin: 'https://penoptes.space',
           Authorization: `Bearer ${token}`,
           'X-Api-Key': FREE_USER_KEY,
         },
@@ -1018,9 +1018,9 @@ describe('premium gateway bearer token auth', () => {
     }) as typeof fetch;
 
     try {
-      const res = await handler(new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
+      const res = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
         headers: {
-          Origin: 'https://worldmonitor.app',
+          Origin: 'https://penoptes.space',
           Authorization: `Bearer ${token}`,
         },
       }));
@@ -1075,10 +1075,10 @@ describe('premium gateway bearer token auth', () => {
 
     try {
       for (const path of premiumLlmPaths) {
-        const res = await gateway(new Request(`https://worldmonitor.app${path}`, {
+        const res = await gateway(new Request(`https://penoptes.space${path}`, {
           method: 'POST',
           headers: {
-            Origin: 'https://worldmonitor.app',
+            Origin: 'https://penoptes.space',
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
           },
@@ -1106,9 +1106,9 @@ describe('premium gateway bearer token auth', () => {
     delete process.env.CONVEX_SITE_URL;
     delete process.env.CONVEX_SERVER_SHARED_SECRET;
     try {
-      const res = await handler(new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
+      const res = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
         headers: {
-          Origin: 'https://worldmonitor.app',
+          Origin: 'https://penoptes.space',
           Authorization: `Bearer ${token}`,
         },
       }));
@@ -1127,9 +1127,9 @@ describe('premium gateway bearer token auth', () => {
 
   it('rejects invalid/expired bearer token on premium endpoint → 401', async () => {
     const token = await signToken({ sub: 'user_bad', plan: 'pro' }, { key: wrongPrivateKey });
-    const res = await handler(new Request('https://worldmonitor.app/api/market/v1/analyze-stock?symbol=AAPL', {
+    const res = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
@@ -1138,15 +1138,15 @@ describe('premium gateway bearer token auth', () => {
   });
 
   it('public routes accept the anonymous browser session token', async () => {
-    const res = await handler(new Request('https://worldmonitor.app/api/market/v1/list-market-quotes?symbols=AAPL', {
-      headers: { Origin: 'https://worldmonitor.app', 'X-WorldMonitor-Key': SESSION_TOKEN },
+    const res = await handler(new Request('https://penoptes.space/api/market/v1/list-market-quotes?symbols=AAPL', {
+      headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': SESSION_TOKEN },
     }));
     assert.equal(res.status, 200);
   });
 
   it('public routes WITHOUT a session token are rejected (#3541 — header-only trust is gone)', async () => {
-    const res = await handler(new Request('https://worldmonitor.app/api/market/v1/list-market-quotes?symbols=AAPL', {
-      headers: { Origin: 'https://worldmonitor.app' },
+    const res = await handler(new Request('https://penoptes.space/api/market/v1/list-market-quotes?symbols=AAPL', {
+      headers: { Origin: 'https://penoptes.space' },
     }));
     assert.equal(res.status, 401);
   });
@@ -1154,17 +1154,17 @@ describe('premium gateway bearer token auth', () => {
   it('rejects free bearer token on resilience premium endpoints → 403', async () => {
     const token = await signToken({ sub: 'user_free', plan: 'free' });
 
-    const scoreRes = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-score?countryCode=US', {
+    const scoreRes = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
     assert.equal(scoreRes.status, 403);
 
-    const rankingRes = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-ranking', {
+    const rankingRes = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-ranking', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
@@ -1174,17 +1174,17 @@ describe('premium gateway bearer token auth', () => {
   it('rejects invalid bearer token on resilience premium endpoints → 401', async () => {
     const token = await signToken({ sub: 'user_bad', plan: 'pro' }, { key: wrongPrivateKey });
 
-    const scoreRes = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-score?countryCode=US', {
+    const scoreRes = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
     assert.equal(scoreRes.status, 401);
 
-    const rankingRes = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-ranking', {
+    const rankingRes = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-ranking', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
@@ -1194,17 +1194,17 @@ describe('premium gateway bearer token auth', () => {
   it('accepts valid Pro bearer token on resilience premium endpoints → 200', async () => {
     const token = await signToken({ sub: 'user_pro', plan: 'pro' });
 
-    const scoreRes = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-score?countryCode=US', {
+    const scoreRes = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
     assert.equal(scoreRes.status, 200);
 
-    const rankingRes = await handler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-ranking', {
+    const rankingRes = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-ranking', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
       },
     }));
@@ -1223,9 +1223,9 @@ describe('premium gateway bearer token auth', () => {
       },
     ]);
 
-    const res = await headerEchoHandler(new Request('https://worldmonitor.app/api/resilience/v1/get-resilience-score?countryCode=US', {
+    const res = await headerEchoHandler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
         'x-user-id': 'attacker-controlled-user',
       },
@@ -1261,10 +1261,10 @@ describe('premium gateway bearer token auth', () => {
     ]);
 
     const payload = { situation: 'test', evidence: ['a', 'b', 'c'], count: 42 };
-    const res = await echoHandler(new Request('https://worldmonitor.app/api/intelligence/v1/list-market-implications', {
+    const res = await echoHandler(new Request('https://penoptes.space/api/intelligence/v1/list-market-implications', {
       method: 'POST',
       headers: {
-        Origin: 'https://worldmonitor.app',
+        Origin: 'https://penoptes.space',
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
         'x-user-id': 'attacker-controlled-user',

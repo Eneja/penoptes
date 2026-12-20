@@ -18,7 +18,7 @@ it('adds a static page when a domain exceeds 60 providers, without losing provid
 });
 
 it('recovers a provider bookmark moved by pagination without fetching for a current card', async () => {
-  const window = new Window({ url: 'https://www.worldmonitor.app/sources/news/#provider-example' });
+  const window = new Window({ url: 'https://app.penoptes.space/sources/news/#provider-example' });
   window.document.write('<p id="source-results"></p>');
   let fetches = 0;
   window.fetch = async () => {
@@ -59,7 +59,7 @@ it('noindexes sources pagination beyond page 1, keeping page 1 indexable', () =>
   for (const sourcePage of pages) {
     renderSourcesIndex({
       sourceStats: stats, sourceCatalog: sourcePage.providers,
-      baseUrl: 'https://www.worldmonitor.app', lastmod: '2026-12-17',
+      baseUrl: 'https://app.penoptes.space', lastmod: '2026-12-17',
       helpers, sourcePage, siblingPages: pages,
     });
   }

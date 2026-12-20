@@ -1,5 +1,5 @@
 # =============================================================================
-# World Monitor — Docker / Podman Compose
+# Penoptes — Docker / Podman Compose
 # =============================================================================
 # Self-contained stack: app + Redis + AIS relay.
 #
@@ -27,7 +27,7 @@ services:
         VITE_LIVE_MEDIA_PANELS_ENABLED: "${VITE_LIVE_MEDIA_PANELS_ENABLED:-true}"
         VITE_COUNTRY_OVERRIDES_URL: "${VITE_COUNTRY_OVERRIDES_URL:-}"
         VITE_PMTILES_URL: "${VITE_PMTILES_URL:-}"
-    image: ghcr.io/koala73/worldmonitor-selfhosted:${WM_IMAGE_TAG:-main}
+    image: ghcr.io/eneja/penoptes-selfhosted:${WM_IMAGE_TAG:-main}
     container_name: worldmonitor
     ports:
       - "${WM_PORT:-3000}:8080"
@@ -47,7 +47,7 @@ services:
       WORLDMONITOR_RELAY_KEY: "${WORLDMONITOR_RELAY_KEY:-}"
       # Desktop-key relay. A browser user who enters their own paid desktop key
       # in Settings gets Pro panels: this server forwards their Pro requests to
-      # the World Monitor cloud with that key, metered on their account's
+      # the Penoptes cloud with that key, metered on their account's
       # desktop allocation. Nothing leaves the install until a user enters a
       # key. Set to "off" to disable the relay and the Settings entry.
       WORLDMONITOR_SELFHOST_RELAY: "${WORLDMONITOR_SELFHOST_RELAY:-}"
@@ -94,7 +94,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.relay
-    image: ghcr.io/koala73/worldmonitor-ais-relay:${WM_IMAGE_TAG:-main}
+    image: ghcr.io/eneja/penoptes-ais-relay:${WM_IMAGE_TAG:-main}
     container_name: worldmonitor-ais-relay
     environment:
       RELAY_SHARED_SECRET: "${RELAY_SHARED_SECRET:?RELAY_SHARED_SECRET required — generate with: openssl rand -hex 32}"
@@ -129,7 +129,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.seeders
-    image: ghcr.io/koala73/worldmonitor-seeders:${WM_IMAGE_TAG:-main}
+    image: ghcr.io/eneja/penoptes-seeders:${WM_IMAGE_TAG:-main}
     container_name: worldmonitor-seeders
     init: true
     profiles: ["seeders"]
@@ -186,7 +186,7 @@ services:
     build:
       context: docker
       dockerfile: Dockerfile.redis-rest
-    image: ghcr.io/koala73/worldmonitor-redis-rest:${WM_IMAGE_TAG:-main}
+    image: ghcr.io/eneja/penoptes-redis-rest:${WM_IMAGE_TAG:-main}
     container_name: worldmonitor-redis-rest
     # The proxy buffers each accepted request body in full (SRH_MAX_BODY_BYTES,
     # 16MB default), so concurrent large publishes multiply. Measured: 64

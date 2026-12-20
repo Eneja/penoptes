@@ -65,7 +65,7 @@ const READY_BODY = {
   dateLong: '6 November 2026',
   greeting: 'Good morning.',
   threadCount: 4,
-  magazineUrl: 'https://www.worldmonitor.app/brief/test',
+  magazineUrl: 'https://app.penoptes.space/brief/test',
 };
 
 const unauthorized = (): Response => new Response(JSON.stringify({ error: 'UNAUTHENTICATED' }), {

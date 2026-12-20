@@ -49,7 +49,7 @@ export async function runAgentReadiness(mode, { env = process.env, fetchImpl } =
   const read = (phase) => cloudflareRequest(`/zones/${zoneId}/rulesets/phases/${phase}/entrypoint`, { token, fetchImpl });
   const firewall = await read(FIREWALL_PHASE);
   const changes = planAgentReadiness(firewall);
-  if (mode !== '--apply' || changes.length === 0) return { zone: 'worldmonitor.app', ready: changes.length === 0, changes };
+  if (mode !== '--apply' || changes.length === 0) return { zone: 'penoptes.space', ready: changes.length === 0, changes };
 
   for (const change of changes) {
     const current = await read(change.phase);
@@ -63,7 +63,7 @@ export async function runAgentReadiness(mode, { env = process.env, fetchImpl } =
   }
   const remaining = planAgentReadiness(await read(FIREWALL_PHASE));
   if (remaining.length) throw new Error('Cloudflare verification failed after apply');
-  return { zone: 'worldmonitor.app', ready: true, applied: changes.map((change) => change.description) };
+  return { zone: 'penoptes.space', ready: true, applied: changes.map((change) => change.description) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

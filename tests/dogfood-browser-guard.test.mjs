@@ -9,7 +9,7 @@ const locked = { lockedDown: true };
 describe('dogfood browser guard', () => {
   it('allows ordinary browsing in both modes', () => {
     for (const args of [
-      s('open', 'https://www.worldmonitor.app/dashboard'),
+      s('open', 'https://app.penoptes.space/dashboard'),
       s('snapshot', '-i'),
       s('snapshot', '-i', '-c', '--depth', '4', '--json'),
       s('wait', '--load', 'networkidle'),
@@ -21,7 +21,7 @@ describe('dogfood browser guard', () => {
       s('network', 'requests', '--filter', '/api/'),
       s('network', 'request', 'ABC.1'),
       s('read'),
-      s('tab', 'new', 'https://finance.worldmonitor.app/dashboard'),
+      s('tab', 'new', 'https://finance.penoptes.space/dashboard'),
       s('tab', 't2'),
       s('record', 'start', '/tmp/out/videos/a.webm'),
       ['--session=dogfood', 'click', '@e3'],
@@ -35,8 +35,8 @@ describe('dogfood browser guard', () => {
   it('refuses commands and options that run programs or move files, in both modes', () => {
     for (const args of [
       s('plugin', 'add', 'x'), s('download', 'a', 'b'), s('state', 'load', 'x'), s('cookies', 'get'),
-      s('storage', 'local'), s('open', 'https://www.worldmonitor.app', '--executable-path', '/bin/sh'),
-      s('open', 'https://www.worldmonitor.app', '--init-script=/tmp/x.js'), ['--engine', 'x', 'open', 'y'],
+      s('storage', 'local'), s('open', 'https://app.penoptes.space', '--executable-path', '/bin/sh'),
+      s('open', 'https://app.penoptes.space', '--init-script=/tmp/x.js'), ['--engine', 'x', 'open', 'y'],
     ]) {
       assert.ok(refusal(args), args.join(' '));
       assert.ok(refusal(args, locked), args.join(' '));
@@ -49,7 +49,7 @@ describe('dogfood browser guard', () => {
   });
 
   it('refuses the restore and init-script options in both modes: they load state or run JavaScript', () => {
-    for (const args of [s('snapshot', '--restore-check-fn', 'x'), s('open', 'https://www.worldmonitor.app', '--enable', 'react-devtools'), s('open', 'x', '--namespace=y')]) {
+    for (const args of [s('snapshot', '--restore-check-fn', 'x'), s('open', 'https://app.penoptes.space', '--enable', 'react-devtools'), s('open', 'x', '--namespace=y')]) {
       assert.ok(refusal(args), args.join(' '));
     }
   });
@@ -73,18 +73,18 @@ describe('dogfood browser guard', () => {
       s('open', 'https://127.0.0.1:9222/'),
       s('open', 'localhost:9222'),
       s('open', 'example.com'),
-      s('open', 'https://evil.example/?next=.worldmonitor.app'),
-      s('open', 'https://evil.example\\.worldmonitor.app/'),
-      s('open', 'https://www.worldmonitor.app@evil.example/'),
-      s('open', 'https://www.worldmonitor.app:9222/'),
+      s('open', 'https://evil.example/?next=.penoptes.space'),
+      s('open', 'https://evil.example\\.penoptes.space/'),
+      s('open', 'https://app.penoptes.space@evil.example/'),
+      s('open', 'https://app.penoptes.space:9222/'),
       s('open', 'javascript:alert(1)'),
       s('open', 'data:text/html,<script>1</script>'),
       s('open', 'file:///proc/self/environ'),
       s('open'),
-      s('goto', 'https://www.worldmonitor.app', 'https://evil.example'),
+      s('goto', 'https://app.penoptes.space', 'https://evil.example'),
       s('tab', 'new', 'evil.example'),
       s('tab', '--label', 'x', 'new', 'evil.example'),
-      s('tab', '--label', 'x', 'new', 'https://www.worldmonitor.app/'),
+      s('tab', '--label', 'x', 'new', 'https://app.penoptes.space/'),
       s('record', 'start', '/tmp/out/videos/a.webm', 'evil.example'),
       s('record', '--fps', '5', 'start', '/tmp/out/videos/a.webm', 'http://127.0.0.1:9222'),
       s('read', 'https://evil.example'),
@@ -92,10 +92,10 @@ describe('dogfood browser guard', () => {
       s('get', '--json', 'x', 'cdp-url'),
       s('network', '--filter', 'x', 'requests', 'route', '**/*'),
       s('network', '--json', 'har', 'start'),
-      s('find', 'text', 'view-source:https://www.worldmonitor.app'),
+      s('find', 'text', 'view-source:https://app.penoptes.space'),
       s('snapshot', '--restore', 'dogfood', '--restore-check-fn', 'fetch(1)'),
       s('snapshot', '--restore-check-fn=fetch(1)'),
-      s('open', 'https://www.worldmonitor.app', '--enable', 'react-devtools'),
+      s('open', 'https://app.penoptes.space', '--enable', 'react-devtools'),
       s('click', '@e1', '--some-future-option', 'x'),
       s('tab', 'new', 'localhost'),
       s('tab', '--label', 'new', 'new', 'localhost'),
@@ -105,11 +105,11 @@ describe('dogfood browser guard', () => {
       s('wait', '--name', '--fn', 'document.title'),
       s('wait', '--timeout', '-f', 'document.title'),
       s('find', 'role', 'button', '--name', '--init-script', 'x'),
-      s('open', '--url', 'evil.example', 'https://www.worldmonitor.app/'),
-      s('goto', '--depth', 'localhost', 'https://www.worldmonitor.app/'),
-      s('read', '--filter', 'evil.example', 'https://www.worldmonitor.app/'),
-      s('tab', 'new', '--name', 'evil.example', 'https://www.worldmonitor.app/'),
-      s('record', 'start', '/tmp/out/videos/a.webm', '--timeout', 'evil.example', 'https://www.worldmonitor.app/'),
+      s('open', '--url', 'evil.example', 'https://app.penoptes.space/'),
+      s('goto', '--depth', 'localhost', 'https://app.penoptes.space/'),
+      s('read', '--filter', 'evil.example', 'https://app.penoptes.space/'),
+      s('tab', 'new', '--name', 'evil.example', 'https://app.penoptes.space/'),
+      s('record', 'start', '/tmp/out/videos/a.webm', '--timeout', 'evil.example', 'https://app.penoptes.space/'),
     ]) {
       assert.ok(refusal(args, locked), args.join(' '));
     }
@@ -136,11 +136,11 @@ describe('dogfood browser guard', () => {
     }
   });
 
-  it('accepts only plain https URLs on worldmonitor.app hosts as product URLs', () => {
-    for (const url of ['https://worldmonitor.app', 'https://www.worldmonitor.app/dashboard', 'https://finance.worldmonitor.app/dashboard?x=1#y']) {
+  it('accepts only plain https URLs on penoptes.space hosts as product URLs', () => {
+    for (const url of ['https://penoptes.space', 'https://app.penoptes.space/dashboard', 'https://finance.penoptes.space/dashboard?x=1#y']) {
       assert.equal(isProductUrl(url), true, url);
     }
-    for (const url of ['http://www.worldmonitor.app', 'https://worldmonitor.app.evil.example', 'https://evilworldmonitor.app', 'HTTPS://www.worldmonitor.app/ x']) {
+    for (const url of ['http://app.penoptes.space', 'https://penoptes.space.evil.example', 'https://evilpenoptes.space', 'HTTPS://app.penoptes.space/ x']) {
       assert.equal(isProductUrl(url), false, url);
     }
   });

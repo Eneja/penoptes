@@ -317,9 +317,9 @@ function htmlVariantPlugin(activeMeta: VariantMeta, activeVariant: string, isDes
         .replace(/<meta name="twitter:url" content=".*?" \/>/, `<meta name="twitter:url" content="${activeMeta.url}" />`)
         .replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${activeMeta.title}" />`)
         .replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${activeMeta.description}" />`)
-        .replace(/"name": "World Monitor"/, `"name": "${activeMeta.siteName}"`)
-        .replace(/"alternateName": "WorldMonitor"/, `"alternateName": "${activeMeta.siteName.replace(' ', '')}"`)
-        .replace(/"url": "https:\/\/worldmonitor\.app\/"/, `"url": "${activeMeta.url}"`)
+        .replace(/"name": "Penoptes"/, `"name": "${activeMeta.siteName}"`)
+        .replace(/"alternateName": "Penoptes"/, `"alternateName": "${activeMeta.siteName.replace(' ', '')}"`)
+        .replace(/"url": "https:\/\/penoptes\.space\/"/, `"url": "${activeMeta.url}"`)
         .replace(/"description": "Real-time global intelligence dashboard with live news, markets, military tracking, infrastructure monitoring, and geopolitical data."/, `"description": "${activeMeta.description}"`)
         .replace(/"featureList": \[[\s\S]*?\]/, `"featureList": ${JSON.stringify(activeMeta.features, null, 8).replace(/\n/g, '\n      ')}`);
 
@@ -448,7 +448,7 @@ function chunkSizeWarningPolicyPlugin(): Plugin {
 
 // Emit dashboard-<variant>.html siblings of dashboard.html for the variant
 // subdomains (#4996). The web deployment serves the 'full' build to every
-// host, so tech/finance/commodity/happy/energy.worldmonitor.app/dashboard
+// host, so tech/finance/commodity/happy/energy.penoptes.space/dashboard
 // shipped full-brand meta and a cross-host canonical pointing at www —
 // crawlers saw five duplicate pages that all declared themselves NOT to be
 // the sitemap URL they were fetched from. vercel.json host-based rewrites
@@ -1274,14 +1274,14 @@ export default defineConfig(({ mode, command }) => {
               sizes: '1440x900',
               type: 'image/webp',
               form_factor: 'wide',
-              label: 'World Monitor desktop dashboard with conflict zones, intelligence hotspots, and live news',
+              label: 'Penoptes desktop dashboard with conflict zones, intelligence hotspots, and live news',
             },
             {
               src: '/pwa/dashboard-narrow.webp',
               sizes: '390x844',
               type: 'image/webp',
               form_factor: 'narrow',
-              label: 'World Monitor mobile map with conflict zones and intelligence hotspots',
+              label: 'Penoptes mobile map with conflict zones and intelligence hotspots',
             },
           ],
           shortcuts: [
@@ -1680,7 +1680,7 @@ export default defineConfig(({ mode, command }) => {
       proxy: closeExternalProxyRules(isOfflineE2E, {
         // Widget agent — forward to Railway relay for SSE streaming
         '/widget-agent': {
-          target: 'https://proxy.worldmonitor.app',
+          target: 'https://proxy.penoptes.space',
           changeOrigin: true,
         },
         // Yahoo Finance API

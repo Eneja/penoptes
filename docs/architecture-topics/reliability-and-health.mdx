@@ -1,10 +1,10 @@
 ---
 title: "Reliability, Health and Freshness"
 sidebarTitle: "Reliability & health"
-description: "Error tracking, circuit breakers, graceful degradation, system health indicators, data freshness levels and service status monitoring in World Monitor."
+description: "Error tracking, circuit breakers, graceful degradation, system health indicators, data freshness levels and service status monitoring in Penoptes."
 ---
 
-Part of the [Architecture and Design Philosophy](/architecture) guide, which indexes every topic. For deployment topology, directory layout and CI/CD, see [`ARCHITECTURE.md`](https://github.com/koala73/worldmonitor/blob/main/ARCHITECTURE.md).
+Part of the [Architecture and Design Philosophy](/architecture) guide, which indexes every topic. For deployment topology, directory layout and CI/CD, see [`ARCHITECTURE.md`](https://github.com/Eneja/penoptes/blob/main/ARCHITECTURE.md).
 
 ---
 
@@ -16,7 +16,7 @@ The Sentry SDK initialization includes a `beforeSend` hook and `ignoreErrors` li
 
 ### Error Tracking & Production Hardening
 
-Sentry captures unhandled exceptions and promise rejections in production, with environment-aware routing (production on `worldmonitor.app`, preview on `*.vercel.app`, disabled on localhost and Tauri desktop).
+Sentry captures unhandled exceptions and promise rejections in production, with environment-aware routing (production on `penoptes.space`, preview on `*.vercel.app`, disabled on localhost and Tauri desktop).
 
 The configuration includes 30+ `ignoreErrors` patterns that suppress noise from:
 
@@ -223,7 +223,7 @@ This prevents false "all clear" signals when the system actually lacks data to m
 
 ## Service Status Monitoring
 
-The Service Status panel tracks the operational health of external services that WorldMonitor users may depend on.
+The Service Status panel tracks the operational health of external services that Penoptes users may depend on.
 
 ### Monitored Services
 

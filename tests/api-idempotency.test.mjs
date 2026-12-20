@@ -13,11 +13,11 @@ function restoreEnv() {
 }
 
 function makeRequest(body = JSON.stringify({ action: 'write' })) {
-  return new Request('https://worldmonitor.app/api/test-write', {
+  return new Request('https://penoptes.space/api/test-write', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Origin: 'https://worldmonitor.app',
+      Origin: 'https://penoptes.space',
     },
     body,
   });
@@ -112,7 +112,7 @@ describe('api standalone Idempotency-Key helper', () => {
         const calls = installRedisPipelineMock(() => [{ result: 'OK' }, { result: null }]);
         const mod = await importFreshIdempotencyModule();
 
-        const request = new Request('https://worldmonitor.app/api/test-write', {
+        const request = new Request('https://penoptes.space/api/test-write', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

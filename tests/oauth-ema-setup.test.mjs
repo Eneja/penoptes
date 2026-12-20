@@ -84,13 +84,13 @@ function setupCode(redis, code = 'code-1', overrides = {}) {
     redirect_uri: CLAUDE_REDIRECT,
     code_challenge: CHALLENGE,
     scope: 'ema_issuer:manage',
-    iss: 'https://api.worldmonitor.app',
+    iss: 'https://api.penoptes.space',
     ...overrides,
   }));
 }
 
 function exchangeCode(redis, code = 'code-1') {
-  return tokenHandler(new Request('https://api.worldmonitor.app/oauth/token', {
+  return tokenHandler(new Request('https://api.penoptes.space/oauth/token', {
     method: 'POST',
     body: new URLSearchParams({
       grant_type: 'authorization_code',
@@ -104,7 +104,7 @@ function exchangeCode(redis, code = 'code-1') {
 }
 
 function putIssuer(token, body, method = 'PUT') {
-  return new Request('https://api.worldmonitor.app/oauth/ema/trusted-issuer', {
+  return new Request('https://api.penoptes.space/oauth/ema/trusted-issuer', {
     method,
     headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), 'Content-Type': 'application/json' },
     ...(method === 'PUT' ? { body: typeof body === 'string' ? body : JSON.stringify(body) } : {}),
@@ -145,7 +145,7 @@ describe('ema_setup code exchange', () => {
     assert.equal(body.token_type, 'Bearer');
     assert.equal(body.expires_in, 300);
     assert.equal(body.scope, 'ema_issuer:manage');
-    assert.equal(body.ema_setup_endpoint, 'https://api.worldmonitor.app/oauth/ema/trusted-issuer');
+    assert.equal(body.ema_setup_endpoint, 'https://api.penoptes.space/oauth/ema/trusted-issuer');
     assert.equal(body.refresh_token, undefined);
 
     const keys = [...redis.store.keys()];
@@ -160,9 +160,9 @@ describe('ema_setup code exchange', () => {
 
   it('builds the setup endpoint from the issuer the code was minted under', async () => {
     const redis = makeRedis();
-    setupCode(redis, 'code-apex', { iss: 'https://worldmonitor.app' });
+    setupCode(redis, 'code-apex', { iss: 'https://penoptes.space' });
     const body = await (await exchangeCode(redis, 'code-apex')).json();
-    assert.equal(body.ema_setup_endpoint, 'https://worldmonitor.app/oauth/ema/trusted-issuer');
+    assert.equal(body.ema_setup_endpoint, 'https://penoptes.space/oauth/ema/trusted-issuer');
   });
 });
 

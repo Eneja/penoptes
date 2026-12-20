@@ -1,7 +1,7 @@
 // MCP Apps (extension `io.modelcontextprotocol/ui`, spec 2026-01-26) — the
 // interactive app shell for the `get_news_intelligence` tool: a compact news
 // radar rendering AI-classified top stories (headline, category, alert flag,
-// country, source provenance) from WorldMonitor's intelligence layer. Built on the shared
+// country, source provenance) from Penoptes's intelligence layer. Built on the shared
 // shell foundation.
 //
 // Tool result shape (cache tool — content[0].text JSON, freshness envelope).
@@ -35,7 +35,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title">News Intelligence</div>
-    <div class="badge">WorldMonitor Intelligence</div>
+    <div class="badge">Penoptes Intelligence</div>
   </div>
   <div class="empty" id="empty">Waiting for news intelligence…</div>
   <div id="card" style="display:none">

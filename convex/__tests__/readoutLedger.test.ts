@@ -41,7 +41,7 @@ function sampleDigestData(date = "2026-12-08"): DigestRenderedData {
 
 function samplePayload(date = "2026-12-08"): StoredEmailPayload {
   return {
-    to: "elie@worldmonitor.app",
+    to: "elie@penoptes.space",
     subject: `[WM] Daily readout ${date}: 4 running`,
     html: "<html><body>digest</body></html>",
     text: "digest\n",

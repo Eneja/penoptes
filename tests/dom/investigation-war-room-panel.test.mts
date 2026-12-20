@@ -382,7 +382,7 @@ describe('War Room free-tier cap exemption, URL state, and transient overlay sna
     expect(parsed.investigation).toBe('inv-suez-01');
     expect(parseMapUrlState('?investigation=../bad', emptyLayers).investigation).toBeUndefined();
 
-    const withInv = buildMapUrl('https://finance.worldmonitor.app/dashboard', {
+    const withInv = buildMapUrl('https://finance.penoptes.space/dashboard', {
       view: 'mena',
       zoom: 4,
       timeRange: '24h',
@@ -391,7 +391,7 @@ describe('War Room free-tier cap exemption, URL state, and transient overlay sna
     });
     expect(new URL(withInv).searchParams.get('investigation')).toBe('inv-suez-01');
 
-    const withoutInv = buildMapUrl('https://finance.worldmonitor.app/dashboard', {
+    const withoutInv = buildMapUrl('https://finance.penoptes.space/dashboard', {
       view: 'mena',
       zoom: 4,
       timeRange: '24h',

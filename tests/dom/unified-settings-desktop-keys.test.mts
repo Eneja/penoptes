@@ -261,7 +261,7 @@ describe('Settings -> API Keys: which section each plan sees', () => {
     expect(text).toContain('On a shared install, each person enters their own key');
     expect(text).toContain('An API plan is for calling the API directly');
     expect(text).not.toContain('Shared or public deployments need an API plan');
-    expect(text).not.toContain('Create API keys to access WorldMonitor data programmatically');
+    expect(text).not.toContain('Create API keys to access Penoptes data programmatically');
     expect(createButton()?.textContent).toContain('Create desktop key');
     expect(count()?.textContent).toContain('0 of 2');
   });
@@ -292,7 +292,7 @@ describe('Settings -> API Keys: which section each plan sees', () => {
     await keysLoaded();
 
     const text = panel().textContent ?? '';
-    expect(text).toContain('Create API keys to access WorldMonitor data programmatically');
+    expect(text).toContain('Create API keys to access Penoptes data programmatically');
     expect(createButton()?.textContent).toBe('Create Key');
     expect(count()).toBeNull();
     expect(text).not.toContain('Desktop keys');

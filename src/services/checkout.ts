@@ -149,7 +149,7 @@ export {
  * but wait.
  */
 /**
- * Send the user to a worldmonitor.app surface the way the runtime expects:
+ * Send the user to a penoptes.space surface the way the runtime expects:
  * the OS browser on desktop, a top-window navigation on web. Every exit from
  * this file that used to `window.location.assign` a web URL goes through
  * here, so the desktop rule cannot be fixed on one path and missed on its

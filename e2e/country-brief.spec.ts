@@ -256,7 +256,7 @@ test('country shortcut keeps the dashboard canonical and shares a working dashbo
   await expect(countryName).toBeVisible();
   await page.getByRole('navigation', { name: 'Country topics' }).getByRole('button', { name: 'Economy & trade', exact: true }).click();
   await expectMarkets(page);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.worldmonitor.app/dashboard');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://app.penoptes.space/dashboard');
   await page.locator('#country-deep-dive-panel .cdp-share-btn').click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(new URL('/dashboard?c=UA', page.url()).href);
   const sharedUrl = await page.evaluate(() => navigator.clipboard.readText());
@@ -271,7 +271,7 @@ test('country shortcut keeps the dashboard canonical and shares a working dashbo
   await expect(countryName).toHaveText('Ukraine');
   await expect(countryName).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/dashboard');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.worldmonitor.app/dashboard');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://app.penoptes.space/dashboard');
 });
 
 test('country brief renders exact RPC records and preserves the country after reload', async ({ page, countryBrief }, testInfo) => {
@@ -589,7 +589,7 @@ test('country report export keeps safe links and removes unsafe or malformed URL
   const saved = exported.locator('.export-url-fixture');
   await expect(saved.locator('a[href]')).toHaveCount(3);
   await expect(saved.locator('a:not([href])')).toHaveText(['Unsafe scheme', 'Data scheme', 'Malformed URL']);
-  await expect(saved.getByText('Relative source', { exact: true })).toHaveAttribute('href', 'https://worldmonitor.app/sources');
+  await expect(saved.getByText('Relative source', { exact: true })).toHaveAttribute('href', 'https://penoptes.space/sources');
   await expect(exported.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', "default-src 'none'; style-src 'unsafe-inline'; img-src data: https:; base-uri 'none'; form-action 'none'");
   await saved.scrollIntoViewIfNeeded();
   await evidenceScreenshot(exported, { path: testInfo.outputPath('export-url-policy-downloaded.png') });

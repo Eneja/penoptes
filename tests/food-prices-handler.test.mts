@@ -146,7 +146,7 @@ test('RPC uses the real Redis batch reader and preserves unavailable source slot
       op === 'MGET' ? { result: keys.map(lookup) } : { result: lookup(keys[0]!) }
     ))));
   };
-  const request = new Request('https://www.worldmonitor.app/api/economic/v1/get-food-prices');
+  const request = new Request('https://app.penoptes.space/api/economic/v1/get-food-prices');
   const result = await getFoodPrices({ request } as never, {});
   assert.equal(calls, 1);
   assert.equal(readKeys.includes('economic:food-prices:tcb:v1'), false, 'parked tcb key must not be read (#12290)');
@@ -162,7 +162,7 @@ test('RPC uses the real Redis batch reader and preserves unavailable source slot
 test('missing Redis returns a non-cacheable unavailable result rather than invented prices', async () => {
   delete process.env.UPSTASH_REDIS_REST_URL;
   delete process.env.UPSTASH_REDIS_REST_TOKEN;
-  const request = new Request('https://www.worldmonitor.app/api/economic/v1/get-food-prices');
+  const request = new Request('https://app.penoptes.space/api/economic/v1/get-food-prices');
   const result = await getFoodPrices({ request } as never, {});
   assert.equal(result.unavailable, true);
   assert.ok(result.sources.every(source => source.status === 'unavailable' && source.prices.length === 0));

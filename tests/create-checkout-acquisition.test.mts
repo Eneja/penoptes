@@ -24,10 +24,10 @@ async function relayedBody(acquisition: unknown, extra: Record<string, unknown> 
     checkRateLimit: async () => null,
     fetch: relayFetch,
   });
-  await mod.default(new Request('https://worldmonitor.app/api/create-checkout', {
+  await mod.default(new Request('https://penoptes.space/api/create-checkout', {
     method: 'POST',
     headers: {
-      Origin: 'https://worldmonitor.app',
+      Origin: 'https://penoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },

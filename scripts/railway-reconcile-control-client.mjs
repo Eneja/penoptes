@@ -3,7 +3,7 @@ import { createHash, createHmac, randomUUID } from 'node:crypto';
 export const CONTROL_PROTOCOL_VERSION = 1;
 export const CONTROL_CLIENT_USER_AGENT = 'worldmonitor-railway-reconcile-control/1';
 const CONTROL_HOST_LABEL = 'railway-reconcile-control';
-const FIRST_PARTY_ROOT_HOST = 'worldmonitor.app';
+const FIRST_PARTY_ROOT_HOST = 'penoptes.space';
 export const CONTROL_ORIGIN = `https://${CONTROL_HOST_LABEL}.${FIRST_PARTY_ROOT_HOST}`;
 
 const DEFAULT_TIMEOUT_MS = 5_000;

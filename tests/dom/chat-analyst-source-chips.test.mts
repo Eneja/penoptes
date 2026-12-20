@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 /**
- * WM Analyst's source chips and imagery credit (#12020, #12021): readable
+ * Penoptes Analyst's source chips and imagery credit (#12020, #12021): readable
  * names, one line with a "+N" button for the rest, and the imagery credit
  * shown under the answer instead of written into it.
  */

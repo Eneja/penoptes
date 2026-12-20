@@ -47,7 +47,7 @@ describe('desktop checkout handoff contract', () => {
 describe('withDesktopCheckoutHandoff', () => {
   it('stamps a bare /pro URL with the signed-in desktop account', async () => {
     signIn('user_a');
-    const url = new URL(await withDesktopCheckoutHandoff('https://worldmonitor.app/pro'));
+    const url = new URL(await withDesktopCheckoutHandoff('https://penoptes.space/pro'));
     assert.equal(url.searchParams.get('wm_checkout_handoff'), 'desktop');
     assert.equal(url.searchParams.get('wm_checkout_account'), digestOf('user_a'));
     assert.doesNotMatch(url.href, /user_a/);
@@ -55,14 +55,14 @@ describe('withDesktopCheckoutHandoff', () => {
 
   it('keeps the pricing anchor, query and www host', async () => {
     signIn('user_a');
-    const url = new URL(await withDesktopCheckoutHandoff('https://www.worldmonitor.app/pro?wm_reactivate_plan=pro_annual#pricing'));
+    const url = new URL(await withDesktopCheckoutHandoff('https://app.penoptes.space/pro?wm_reactivate_plan=pro_annual#pricing'));
     assert.equal(url.hash, '#pricing');
     assert.equal(url.searchParams.get('wm_reactivate_plan'), 'pro_annual');
     assert.equal(url.searchParams.get('wm_checkout_account'), digestOf('user_a'));
   });
 
   it('marks a signed-out app as a handoff with no account', async () => {
-    const url = new URL(await withDesktopCheckoutHandoff('https://worldmonitor.app/pro#pricing'));
+    const url = new URL(await withDesktopCheckoutHandoff('https://penoptes.space/pro#pricing'));
     assert.equal(url.searchParams.get('wm_checkout_handoff'), 'desktop');
     assert.equal(url.searchParams.has('wm_checkout_account'), false);
   });
@@ -70,10 +70,10 @@ describe('withDesktopCheckoutHandoff', () => {
   it('leaves other pages, other hosts and an existing handoff alone', async () => {
     signIn('user_a');
     for (const raw of [
-      'https://worldmonitor.app/dashboard',
-      'https://worldmonitor.app/pro/terms',
+      'https://penoptes.space/dashboard',
+      'https://penoptes.space/pro/terms',
       'https://example.com/pro',
-      'https://worldmonitor.app/pro?wm_checkout_handoff=desktop',
+      'https://penoptes.space/pro?wm_checkout_handoff=desktop',
     ]) {
       assert.equal(await withDesktopCheckoutHandoff(raw), raw);
     }

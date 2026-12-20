@@ -1413,7 +1413,7 @@ export default defineSchema({
     alertsEmailOptOut: v.optional(v.boolean()),
     blackFridayLastDayWave: v.optional(v.string()),
     blackFridayLastDayWaveAssignedAt: v.optional(v.number()),
-    // About-you answers (what the account uses WorldMonitor for, personal or
+    // About-you answers (what the account uses Penoptes for, personal or
     // work, who pays, role, and an optional free-text alternative). Option ids
     // come from shared/audience-profile.ts; `convex/audienceProfile.ts` is the
     // only writer. Lives on this row so account deletion erases it with the

@@ -1,12 +1,12 @@
 ---
 title: "API Versioning and Deprecation"
-description: "WorldMonitor REST compatibility guarantees, deprecation notices, and sunset signals for agents and long-lived integrations."
+description: "Penoptes REST compatibility guarantees, deprecation notices, and sunset signals for agents and long-lived integrations."
 ---
 
-WorldMonitor versions public REST APIs in the URL:
+Penoptes versions public REST APIs in the URL:
 
 ```
-https://api.worldmonitor.app/api/<domain>/v<major>/<operation>
+https://api.penoptes.space/api/<domain>/v<major>/<operation>
 ```
 
 For example, `/api/market/v1/list-market-quotes` is a version 1 operation.
@@ -20,14 +20,14 @@ standard `/api/<domain>/v1/` prefix.
 
 ## Compatibility within a major version
 
-Within a published major version, WorldMonitor may add optional request fields,
+Within a published major version, Penoptes may add optional request fields,
 response fields, operations, and enum values. Existing fields keep their
 meaning and type. We do not remove or rename operations or fields, make an
 optional field required, or otherwise introduce an intentionally breaking
 change without publishing a new major-version path.
 
 Clients should ignore response fields and enum values they do not recognize.
-The bundled [OpenAPI specification](https://www.worldmonitor.app/openapi.yaml)
+The bundled [OpenAPI specification](https://app.penoptes.space/openapi.yaml)
 is the source of truth for the currently published contract.
 
 ## Protobuf compatibility check
@@ -45,7 +45,7 @@ check instead of allowing a vacuous pass.
 
 ## Deprecation timeline
 
-When WorldMonitor replaces or retires a public REST version or operation:
+When Penoptes replaces or retires a public REST version or operation:
 
 1. We publish the replacement and migration guidance in the API documentation
    and [changelog](/changelog).
@@ -66,15 +66,15 @@ practical.
 
 [RFC 9745](https://www.rfc-editor.org/rfc/rfc9745.html) allows a `Link` with
 `rel="deprecation"` without a `Deprecation` header, so agents can find this
-policy before any surface is retired. Current WorldMonitor API and homepage
+policy before any surface is retired. Current Penoptes API and homepage
 responses may include:
 
 ```http
-Link: <https://www.worldmonitor.app/api-versioning.md>; rel="deprecation"; type="text/markdown"
+Link: <https://app.penoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
 ```
 
 That header is **not** a deprecation notice. It points at the static
-[markdown policy](https://www.worldmonitor.app/api-versioning.md) (this HTML
+[markdown policy](https://app.penoptes.space/api-versioning.md) (this HTML
 page is the human twin).
 
 ### Signals on a deprecated operation or version
@@ -84,7 +84,7 @@ Responses from a deprecated operation or version also include:
 ```http
 Deprecation: @1782864000
 Sunset: Thu, 31 Dec 2026 23:59:59 GMT
-Link: <https://www.worldmonitor.app/api-versioning.md>; rel="deprecation"; type="text/markdown"
+Link: <https://app.penoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
 ```
 
 - [`Deprecation`](https://www.rfc-editor.org/rfc/rfc9745.html) is the date the

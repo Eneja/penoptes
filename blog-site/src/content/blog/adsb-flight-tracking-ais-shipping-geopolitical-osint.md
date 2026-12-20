@@ -1,7 +1,7 @@
 ---
 title: "How Flight Tracking (ADS-B) and Ship AIS Data Reveal Geopolitical Activity"
 description: "How open-source ADS-B aircraft transponders and maritime AIS vessel tracking expose military build-ups, ISR patrols, dark-fleet sanctions evasion, diplomatic visits, and GPS jamming."
-metaTitle: "How ADS-B Flight Tracking & Ship AIS Reveal Geopolitical Activity | World Monitor"
+metaTitle: "How ADS-B Flight Tracking & Ship AIS Reveal Geopolitical Activity | Penoptes"
 keywords: "ADS-B flight tracking OSINT, ship AIS geopolitical activity, dark fleet sanctions evasion, military flight tracking OSINT, GPS jamming ADS-B AIS, maritime AIS spoofing"
 audience: "OSINT analysts and researchers, journalists, defense and energy analysts, supply chain managers"
 heroImage: "/blog/images/blog/aviation-intelligence-airports-airspace-flight-prices.jpg"
@@ -58,7 +58,7 @@ Because both ADS-B and AIS derive reported coordinates from Global Navigation Sa
 
 ## Correlating live flights and shipping on one map
 
-Rather than switching between separate aviation, maritime, and conflict websites, you can overlay live military and civil flights, maritime AIS and monitored chokepoints, GPS jamming indicators, active conflicts, and attributed news simultaneously on [World Monitor's free dashboard](https://www.worldmonitor.app/dashboard), then apply the structured multi-feed cross-checks in our [OSINT signal correlation guide](/blog/posts/osint-multi-feed-signal-correlation-early-warning/).
+Rather than switching between separate aviation, maritime, and conflict websites, you can overlay live military and civil flights, maritime AIS and monitored chokepoints, GPS jamming indicators, active conflicts, and attributed news simultaneously on [Penoptes's free dashboard](https://app.penoptes.space/dashboard), then apply the structured multi-feed cross-checks in our [OSINT signal correlation guide](/blog/posts/osint-multi-feed-signal-correlation-early-warning/).
 
 ## Frequently Asked Questions
 

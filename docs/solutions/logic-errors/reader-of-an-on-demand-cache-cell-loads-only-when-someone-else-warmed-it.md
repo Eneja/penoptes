@@ -6,7 +6,7 @@ module: chat-analyst
 problem_type: logic_error
 component: assistant
 symptoms:
-  - "A WM Analyst dataset block built from a news digest key renders in every test and fixture run, then reports its headlines as not loaded on most live questions"
+  - "A Penoptes Analyst dataset block built from a news digest key renders in every test and fixture run, then reports its headlines as not loaded on most live questions"
   - "A block built from the live instability score row loads for ten minutes after someone opens the dashboard and is empty otherwise"
 root_cause: wrong_api
 resolution_type: code_fix
@@ -19,7 +19,7 @@ tags: [analyst, redis, ttl, on-demand-cache, last-good, eval-harness]
 
 ## Problem
 
-Issue #12114 gave the WM Analyst data router a good-news block and a hotspot
+Issue #12114 gave the Penoptes Analyst data router a good-news block and a hotspot
 escalation block. Each read one Redis key. Both keys are cache cells that an
 RPC handler writes when a user asks for the data, with a short life:
 

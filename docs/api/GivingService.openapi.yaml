@@ -6,7 +6,7 @@ security:
     - WorldMonitorKey: []
     - ApiKeyHeader: []
 servers:
-    - url: https://api.worldmonitor.app
+    - url: https://api.penoptes.space
 paths:
     /api/giving/v1/get-giving-summary:
         get:
@@ -44,7 +44,7 @@ paths:
                 - name: jmespath
                   in: query
                   description: |-
-                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://www.worldmonitor.app/docs/mcp-jmespath.
+                    Optional JMESPath expression applied server-side to project or reduce the JSON response before it is returned (mirrors the MCP jmespath argument). Invalid expressions, expressions larger than 1024 UTF-8 bytes, or projections that exceed the 256 KB output cap return HTTP 400 with a {_jmespath_error, original_keys} envelope. Grammar and worked examples: https://app.penoptes.space/docs/mcp-jmespath.
                   required: false
                   example: "keys(@)"
                   schema:
@@ -261,9 +261,9 @@ paths:
                                           "reportedUnit": "USD"
                                           "reportedValue": 2000000000
                                           "sourceLocator": "Issue #5504, unsupported crypto estimate"
-                                          "sourceName": "WorldMonitor issue #5504"
+                                          "sourceName": "Penoptes issue #5504"
                                           "sourcePublishedAt": ""
-                                          "sourceUrl": "https://github.com/koala73/worldmonitor/issues/5504"
+                                          "sourceUrl": "https://github.com/Eneja/penoptes/issues/5504"
                                           "status": "unverified"
                                           "subject": "Legacy crypto-giving annual volume"
                                           "valueQualifier": "approximately"
@@ -281,9 +281,9 @@ paths:
                                           "reportedUnit": "wallets"
                                           "reportedValue": 150
                                           "sourceLocator": "Issue #5504, unsupported wallet and receiver metrics"
-                                          "sourceName": "WorldMonitor issue #5504"
+                                          "sourceName": "Penoptes issue #5504"
                                           "sourcePublishedAt": ""
-                                          "sourceUrl": "https://github.com/koala73/worldmonitor/issues/5504"
+                                          "sourceUrl": "https://github.com/Eneja/penoptes/issues/5504"
                                           "status": "unverified"
                                           "subject": "Legacy crypto wallet and receiver coverage"
                                           "valueQualifier": "unverified"
@@ -300,9 +300,9 @@ paths:
                                           "reportedUnit": "index points"
                                           "reportedValue": 34
                                           "sourceLocator": "Issue #5504, unsupported CAF value"
-                                          "sourceName": "WorldMonitor issue #5504"
+                                          "sourceName": "Penoptes issue #5504"
                                           "sourcePublishedAt": ""
-                                          "sourceUrl": "https://github.com/koala73/worldmonitor/issues/5504"
+                                          "sourceUrl": "https://github.com/Eneja/penoptes/issues/5504"
                                           "status": "unverified"
                                           "subject": "Legacy CAF World Giving Index context"
                                           "valueQualifier": "unverified"
@@ -321,9 +321,9 @@ paths:
                                           "reportedUnit": "distribution total"
                                           "reportedValue": 1
                                           "sourceLocator": "Issue #5504, unsupported category values and trending semantics"
-                                          "sourceName": "WorldMonitor issue #5504"
+                                          "sourceName": "Penoptes issue #5504"
                                           "sourcePublishedAt": ""
-                                          "sourceUrl": "https://github.com/koala73/worldmonitor/issues/5504"
+                                          "sourceUrl": "https://github.com/Eneja/penoptes/issues/5504"
                                           "status": "unverified"
                                           "subject": "Legacy giving category shares"
                                           "valueQualifier": "unverified"
@@ -345,9 +345,9 @@ paths:
                                           "reportedUnit": "compatibility sentinel"
                                           "reportedValue": 0
                                           "sourceLocator": "Issue #5504, collector audit"
-                                          "sourceName": "WorldMonitor issue #5504"
+                                          "sourceName": "Penoptes issue #5504"
                                           "sourcePublishedAt": ""
-                                          "sourceUrl": "https://github.com/koala73/worldmonitor/issues/5504"
+                                          "sourceUrl": "https://github.com/Eneja/penoptes/issues/5504"
                                           "status": "not_collected"
                                           "subject": "Live platform and category activity collection"
                                           "valueQualifier": "not_measured"
@@ -366,9 +366,9 @@ paths:
                                           "reportedUnit": "compatibility sentinel"
                                           "reportedValue": 0
                                           "sourceLocator": "Issue #5504, index and trend audit"
-                                          "sourceName": "WorldMonitor issue #5504"
+                                          "sourceName": "Penoptes issue #5504"
                                           "sourcePublishedAt": ""
-                                          "sourceUrl": "https://github.com/koala73/worldmonitor/issues/5504"
+                                          "sourceUrl": "https://github.com/Eneja/penoptes/issues/5504"
                                           "status": "not_applicable"
                                           "subject": "Activity index and directional trend"
                                           "valueQualifier": "not_measured"
@@ -465,12 +465,12 @@ components:
             type: apiKey
             in: header
             name: X-WorldMonitor-Key
-            description: User-issued WorldMonitor API key.
+            description: User-issued Penoptes API key.
         ApiKeyHeader:
             type: apiKey
             in: header
             name: X-Api-Key
-            description: Alias header for the WorldMonitor API key (X-WorldMonitor-Key).
+            description: Alias header for the Penoptes API key (X-WorldMonitor-Key).
     schemas:
         JmespathProjectionError:
             description: Returned when a REST jmespath projection is invalid or exceeds the expression/output byte limits.

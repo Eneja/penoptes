@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.worldmonitor.app/data/v1/chokepoints/schema.json",
-  "title": "WorldMonitor chokepoint status snapshot",
+  "$id": "https://app.penoptes.space/data/v1/chokepoints/schema.json",
+  "title": "Penoptes chokepoint status snapshot",
   "type": "object",
   "required": [
     "schema_version",
@@ -75,7 +75,7 @@
     },
     "attribution": {
       "type": "string",
-      "const": "WorldMonitor (https://www.worldmonitor.app). Scores and statuses are computed by WorldMonitor from IMF PortWatch, NGA Maritime Safety Information, and AIS data via aisstream.io.",
+      "const": "Penoptes (https://app.penoptes.space). Scores and statuses are computed by Penoptes from IMF PortWatch, NGA Maritime Safety Information, and AIS data via aisstream.io.",
       "description": "The attribution line to reproduce when you redistribute."
     },
     "chokepoints": {
@@ -111,7 +111,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "description": "Stable WorldMonitor chokepoint identifier."
+            "description": "Stable Penoptes chokepoint identifier."
           },
           "name": {
             "type": "string",
@@ -138,7 +138,7 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 100,
-            "description": "WorldMonitor composite disruption score, 0 (none) to 100 (severe)."
+            "description": "Penoptes composite disruption score, 0 (none) to 100 (severe)."
           },
           "war_risk_tier": {
             "type": "string",

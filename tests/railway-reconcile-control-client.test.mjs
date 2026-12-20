@@ -99,10 +99,10 @@ describe('canonicalJson', () => {
 describe('RailwayReconcileControlClient', () => {
   it('requires one credential role, an HTTPS origin, and no URL credentials or path', () => {
     for (const baseUrl of [
-      'http://railway-reconcile-control.worldmonitor.app',
-      'https://user:pass@railway-reconcile-control.worldmonitor.app',
-      'https://railway-reconcile-control.worldmonitor.app/v1',
-      'https://railway-reconcile-control.worldmonitor.app?x=1',
+      'http://railway-reconcile-control.penoptes.space',
+      'https://user:pass@railway-reconcile-control.penoptes.space',
+      'https://railway-reconcile-control.penoptes.space/v1',
+      'https://railway-reconcile-control.penoptes.space?x=1',
       'https://railway-control.example',
     ]) {
       assert.throws(() => makeClient({ baseUrl }), /control.*URL|HTTPS|origin/i, baseUrl);

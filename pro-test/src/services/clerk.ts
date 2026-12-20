@@ -267,7 +267,7 @@ async function loadClerk(timeoutMs = CLERK_SCRIPT_LOAD_TIMEOUT_MS): Promise<Load
   try {
     await instance.load({
       clerkUICtor: getClerkUICtor(),
-      afterSignOutUrl: 'https://www.worldmonitor.app/pro',
+      afterSignOutUrl: 'https://app.penoptes.space/pro',
       // Signed-out checkout opens sign-up (#10842). English only, like the rest
       // of the modal; sign-in keeps Clerk's defaults apart from its code card.
       localization: {

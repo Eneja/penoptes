@@ -7,7 +7,7 @@ problem_type: logic_error
 component: authentication
 severity: high
 symptoms:
-  - "Glama marks the World Monitor connector unhealthy with \"Missing credentials: No OAuth access token\""
+  - "Glama marks the Penoptes connector unhealthy with \"Missing credentials: No OAuth access token\""
   - "Glama Test History shows failures of 3-7 ms right after a run of healthy checks"
   - "A connector loses its sign-in shortly after the same account authorizes another client"
 root_cause: logic_error
@@ -24,13 +24,13 @@ Each account holds at most five active MCP OAuth grants (`MAX_TOKENS_PER_USER` i
 
 ## Symptoms
 
-- On 2026-11-07, Glama emailed that World Monitor was unhealthy: "Missing credentials: No OAuth access token". It had sent the identical email on 2026-10-21.
+- On 2026-11-07, Glama emailed that Penoptes was unhealthy: "Missing credentials: No OAuth access token". It had sent the identical email on 2026-10-21.
 - Glama's Test History showed hourly successes up to 11:40 (+04:00), then failures at 12:41 and 13:42 that took 3 ms and 7 ms. Failures that fast suggest Glama did not reach our server. `wm_api_usage` confirmed it: there was no request from Glama's checker after 07:40:41 UTC. It had no usable token on its own side.
 
 ## What Didn't Work
 
 - **Blaming the connect-time challenge.** An anonymous `initialize` gets a 401 challenge, and that rule has been unchanged since at least 2026-10-01 (`api/mcp/handler.ts`, `challengeAnonymous`). It explains why Glama needs a token, not why the token disappeared.
-- **Blaming that day's MCP deploy.** #10293 changed only the `api.worldmonitor.app` alias. Glama checks `https://worldmonitor.app/mcp`.
+- **Blaming that day's MCP deploy.** #10293 changed only the `api.penoptes.space` alias. Glama checks `https://penoptes.space/mcp`.
 - **Looking for a refresh failure in logs.** The token endpoint emits usage rows only for rate limits (`emitOAuthTokenUsage` in `api/oauth/token.ts`), and Vercel runtime logs carry no line for a successful refresh or an `invalid_grant`. Neither source can show a refresh being rejected.
 
 ## Solution
@@ -80,5 +80,5 @@ Reconnects make this worse. claude.ai and other hosts may register a new client 
 ## Related Issues
 
 - PR #10297: the fix.
-- PR #10293: served MCP on `api.worldmonitor.app` again. It is unrelated to this failure, but it is why the owner's Claude connector reconnected that morning.
+- PR #10293: served MCP on `api.penoptes.space` again. It is unrelated to this failure, but it is why the owner's Claude connector reconnected that morning.
 - `docs/solutions/integration-issues/cimd-live-fetch-must-not-burn-one-shot-oauth-codes.md`: another way an OAuth step on the same flow loses a credential.

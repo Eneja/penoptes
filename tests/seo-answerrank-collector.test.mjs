@@ -342,7 +342,7 @@ describe('renderMarkdown', () => {
     const after = snapshotOf(writeRun({ variants: VARIANTS }), '2026-11-17');
     const markdown = renderMarkdown(after, compareSnapshots(before, after), [otherSeries, before]);
     assert.match(markdown, /named in 14 of 360 model answers \(3\.9%\)/);
-    assert.match(markdown, /cited worldmonitor\.app 14 of 216 times \(6\.5%\); 213 of those 216 actually searched/);
+    assert.match(markdown, /cited penoptes\.space 14 of 216 times \(6\.5%\); 213 of those 216 actually searched/);
     assert.match(markdown, /\| gpt \+web \| 72 \| 1 \(1\.4%\) \| 0 \| 71 of 72 \| 2 of 72 \|/);
     assert.match(markdown, /Compared with 2026-11-10: \*\*no measurable change\*\*/);
     assert.match(markdown, /\| 2026-11-10 \|/);

@@ -1,6 +1,6 @@
-# WorldMonitor — Agent Authentication (auth.md)
+# Penoptes — Agent Authentication (auth.md)
 
-Use API keys or OAuth 2.1 to authenticate with the WorldMonitor API and MCP server.
+Use API keys or OAuth 2.1 to authenticate with the Penoptes API and MCP server.
 This walkthrough follows the WorkOS **auth.md** spec: <https://workos.com/auth-md>,
 in its pre-v0.2 `register_uri`/`claim_uri` form.
 
@@ -20,7 +20,7 @@ Discover the authentication requirements:
 
    ```
    401 Unauthorized
-   WWW-Authenticate: Bearer resource_metadata="https://worldmonitor.app/.well-known/oauth-protected-resource/mcp"
+   WWW-Authenticate: Bearer resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource/mcp"
    ```
 
 2. `GET` the document that header names (RFC 9728) → the `resource` id and
@@ -29,18 +29,18 @@ Discover the authentication requirements:
    plus the `agent_auth` block that points back here:
 
    ```json
-   { "issuer": "https://worldmonitor.app",
+   { "issuer": "https://penoptes.space",
      "agent_auth": {
-       "skill": "https://worldmonitor.app/auth.md",
-       "register_uri": "https://worldmonitor.app/oauth/register",
-       "claim_uri": "https://worldmonitor.app/oauth/authorize",
+       "skill": "https://penoptes.space/auth.md",
+       "register_uri": "https://penoptes.space/oauth/register",
+       "claim_uri": "https://penoptes.space/oauth/authorize",
        "identity_types_supported": ["anonymous"],
        "anonymous": { "credential_types_supported": ["access_token"],
-                      "claim_uri": "https://worldmonitor.app/oauth/authorize" } } }
+                      "claim_uri": "https://penoptes.space/oauth/authorize" } } }
    ```
 
    Metadata is per-host: `issuer` and endpoints match the origin you fetched
-   (`worldmonitor.app` or `api.worldmonitor.app`).
+   (`penoptes.space` or `api.penoptes.space`).
 
 ## Pick a method
 
@@ -68,10 +68,10 @@ POST /oauth/register  {"client_name":"My Agent","redirect_uris":["https://claude
 ```
 
 `redirect_uris` are allowlisted (hosted callbacks, loopback on any port). Or use
-a [listed](https://www.worldmonitor.app/docs/mcp-overview#client-id-metadata-documents)
+a [listed](https://app.penoptes.space/docs/mcp-overview#client-id-metadata-documents)
 metadata document URL as `client_id`. No secret; PKCE `S256`.
 **API keys:** self-issue or revoke them in the dashboard's API Keys settings at
-<https://www.worldmonitor.app/pro>.
+<https://app.penoptes.space/pro>.
 
 ## Claim
 
@@ -99,7 +99,7 @@ POST /mcp   Authorization: Bearer <access_token>   (or)   X-WorldMonitor-Key: <a
 ```
 
 The same credentials authorize the REST API. Catalog:
-<https://worldmonitor.app/.well-known/api-catalog>.
+<https://penoptes.space/.well-known/api-catalog>.
 
 ## Errors
 
@@ -116,7 +116,7 @@ The same credentials authorize the REST API. Catalog:
 - **Expiry** — access tokens last 1 hour, refresh tokens 30 days after their
   last refresh; let them lapse to de-authorize an agent.
 - **User revoke** — a signed-in user revokes an agent from the dashboard's API
-  Keys or Connected MCP Clients settings; start at <https://www.worldmonitor.app/pro>.
+  Keys or Connected MCP Clients settings; start at <https://app.penoptes.space/pro>.
   The token is then rejected with `401`
   / `invalid_grant`.
 - **Refresh rotation** — refresh tokens rotate on every use with token-family

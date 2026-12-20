@@ -13,7 +13,7 @@ import {
   landingHreflangCluster,
 } from '../shared/indexable-landing-locales.ts';
 
-export const SITE_ORIGIN = 'https://www.worldmonitor.app';
+export const SITE_ORIGIN = 'https://app.penoptes.space';
 
 /**
  * Local URL-set filename. The root /sitemap.xml is the index; crawlers and
@@ -112,7 +112,7 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
     'pro-test/src/locales',
     'src/config/products.ts',
   ]),
-  // No /mcp entry: https://worldmonitor.app/mcp is the bare-apex Streamable
+  // No /mcp entry: https://penoptes.space/mcp is the bare-apex Streamable
   // HTTP transport endpoint (Cache-Control: no-store), not a www content page.
   // Human/search discovery belongs on /agent/ and /docs/mcp-overview; agents
   // discover /mcp via /.well-known/mcp/server-card.json, Link headers, and
@@ -124,23 +124,23 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
     'public/trust/index.html',
     'public/trust/trust.js',
   ]),
-  route('https://tech.worldmonitor.app/dashboard', 'dashboard-variant', [
+  route('https://tech.penoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://finance.worldmonitor.app/dashboard', 'dashboard-variant', [
+  route('https://finance.penoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://commodity.worldmonitor.app/dashboard', 'dashboard-variant', [
+  route('https://commodity.penoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://happy.worldmonitor.app/dashboard', 'dashboard-variant', [
+  route('https://happy.penoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://energy.worldmonitor.app/dashboard', 'dashboard-variant', [
+  route('https://energy.penoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),

@@ -587,7 +587,7 @@ describe("pass emails", () => {
   });
 
   test("the reminder links to the pricing page", () => {
-    expect(passExpiryReminderEmail(end).html).toContain("https://www.worldmonitor.app/pro#pricing");
+    expect(passExpiryReminderEmail(end).html).toContain("https://app.penoptes.space/pro#pricing");
   });
 
   test("the Chinese date uses the UTC day", () => {

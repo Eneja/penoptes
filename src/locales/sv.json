@@ -328,7 +328,7 @@
         "configured": "Skrivbordsinställningar konfigurerade",
         "needsKeys": "Konfigurera API-nycklar för att låsa upp funktioner",
         "some": "Vissa funktioner behöver API-nycklar",
-        "pro": "World Monitor Pro är aktivt"
+        "pro": "Penoptes Pro är aktivt"
       },
       "summary": {
         "desktop": "Skrivbordsläge",
@@ -358,9 +358,9 @@
         "OLLAMA_API_URL": "t.ex. http://127.0.0.1:11434 (Ollama) eller http://127.0.0.1:1234/v1 (LM Studio) — OpenAI-kompatibel slutpunkt.",
         "OLLAMA_MODEL": "t.ex. llama3.1:8b — modelltagg för sammanfattningar."
       },
-      "proCloud": "Funktioner utan lokal API-nyckel använder World Monitor cloud-data.",
-      "skipSetupPro": "Hoppa över installationen: logga in med World Monitor Pro för att använda cloud-data istället för dina egna API-nycklar.",
-      "getPro": "Skaffa World Monitor Pro"
+      "proCloud": "Funktioner utan lokal API-nyckel använder Penoptes cloud-data.",
+      "skipSetupPro": "Hoppa över installationen: logga in med Penoptes Pro för att använda cloud-data istället för dina egna API-nycklar.",
+      "getPro": "Skaffa Penoptes Pro"
     },
     "countryBrief": {
       "infra": {
@@ -407,7 +407,7 @@
       "logCleared": "Loggen rensad.",
       "worldMonitor": {
         "apiKey": {
-          "description": "För versioner utan inloggning. Pro: skapa en under Settings → API Keys på webben; API-plannycklar fungerar också. För eget bruk; delade eller offentliga distributioner kräver en API-plan. Hjälp: worldmonitor.app/docs/api-keys",
+          "description": "För versioner utan inloggning. Pro: skapa en under Settings → API Keys på webben; API-plannycklar fungerar också. För eget bruk; delade eller offentliga distributioner kräver en API-plan. Hjälp: penoptes.space/docs/api-keys",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
           "title": "Skrivbordsnyckel"
         },
@@ -420,7 +420,7 @@
           "description": "Pro fungerar här när du loggar in från huvudfönstret. Ingen nyckel behövs."
         }
       },
-      "shellTitle": "World Monitor-inställningar",
+      "shellTitle": "Penoptes-inställningar",
       "shellSearchPlaceholder": "Sök inställningar...",
       "shellCancel": "Avbryt",
       "shellSaveClose": "Spara & Stäng",
@@ -907,7 +907,7 @@
       "info": "INFO"
     },
     "pizzint": {
-      "indexSource": "Index: World Monitor",
+      "indexSource": "Index: Penoptes",
       "venueSource": "platsdata:",
       "statusNormal": "NORMALT",
       "statusNoData": "INGA DATA",
@@ -1251,7 +1251,7 @@
       "staleReport": "Inaktuell rapport",
       "reported": "Antal",
       "period": "Period",
-      "movementNote": "Varje rad behåller sin källa, sitt rapportdatum och sitt mått. Bestånd, ankomster och gränskontrollhändelser är olika mått. Källor kan överlappa; summera inte deras antal. WorldMonitor tar fram denna vy från de länkade källorna; det innebär inget stöd från leverantörerna.",
+      "movementNote": "Varje rad behåller sin källa, sitt rapportdatum och sitt mått. Bestånd, ankomster och gränskontrollhändelser är olika mått. Källor kan överlappa; summera inte deras antal. Penoptes tar fram denna vy från de länkade källorna; det innebär inget stöd från leverantörerna.",
       "recent": "Nyligen",
       "last30Days": "Senaste 30 dagarna",
       "newThisWeek": "Nytt denna vecka",
@@ -1935,7 +1935,7 @@
       "tripDays": "Resedagar"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>WM Analytiker</strong> AI-analytiker med livekontext inom geopolitiska, marknads-, militära och ekonomiska domäner. Drivs av Claude med realtidsdata injicerade från aktiva WorldMonitor-flöden."
+      "infoTooltip": "<strong>Penoptes Analytiker</strong> AI-analytiker med livekontext inom geopolitiska, marknads-, militära och ekonomiska domäner. Drivs av Claude med realtidsdata injicerade från aktiva WorldMonitor-flöden."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures-positionering</strong> Veckovisa nettopositoner för kommersiella handlare, stora spekulanter och små handlare över råvaru- och finansfutures. Källan är Commodity Futures Trading Commission Commitments of Traders-rapport, publicerad på fredagar."
@@ -2328,7 +2328,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Dagliga AI-briefer via mejl eller Slack",
-      "tagline": "plus WM Analyst, varningsregler och MCP för Claude",
+      "tagline": "plus Penoptes Analyst, varningsregler och MCP för Claude",
       "cta": "Uppgradera till Pro →",
       "dismiss": "Stäng",
       "promoBadge": "Förlängd Black Friday",
@@ -2415,7 +2415,7 @@
           }
         },
         "about": {
-          "heading": "En sista sak: vad ska du använda World Monitor till?",
+          "heading": "En sista sak: vad ska du använda Penoptes till?",
           "body": "Tre snabba svar hjälper oss att bygga rätt verktyg för dig. Hoppa över de du vill.",
           "confirmCta": "Spara mina svar",
           "confirming": "Sparar…",
@@ -2832,7 +2832,7 @@
       "global": "FAO:s globala månadsindex"
     },
     "aboutYou": {
-      "title": "Hjälp oss bygga World Monitor för dig",
+      "title": "Hjälp oss bygga Penoptes för dig",
       "ariaLabel": "Om dig",
       "progress": "{{current}} av {{total}}",
       "skip": "Hoppa över",
@@ -2844,7 +2844,7 @@
       "thanks": "Tack. Det hjälper oss att bestämma vad vi ska bygga härnäst.",
       "questions": {
         "primaryUse": {
-          "label": "Vad använder du huvudsakligen World Monitor till?",
+          "label": "Vad använder du huvudsakligen Penoptes till?",
           "options": {
             "news": "Nyheter och världshändelser",
             "markets": "Marknader och handel",
@@ -2886,13 +2886,13 @@
           }
         },
         "alternative": {
-          "label": "Vad skulle du använda om World Monitor inte fanns?",
+          "label": "Vad skulle du använda om Penoptes inte fanns?",
           "placeholder": "Valfritt"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Gillar du World Monitor?",
+      "title": "Gillar du Penoptes?",
       "body": "En stjärna på GitHub hjälper andra att hitta den.",
       "star": "Stjärnmärk på GitHub",
       "dismiss": "Dölj och fråga inte igen"
@@ -3233,7 +3233,7 @@
         "copied": "Kopierad.",
         "copyFailed": "Kopiering misslyckades. Markera texten för att kopiera den."
       },
-      "firstSeenNote": "Detta är det tidigaste tillgängliga indikatordatumet från feeds eller World Monitor observationer; det kan skilja sig från det angivna källdatumet."
+      "firstSeenNote": "Detta är det tidigaste tillgängliga indikatordatumet från feeds eller Penoptes observationer; det kan skilja sig från det angivna källdatumet."
     },
     "nuclear": {
       "types": {
@@ -4797,9 +4797,9 @@
     "followGlobalFontScale": "Använd global",
     "selfHostKey": {
       "heading": "Skrivbordsnyckel",
-      "description": "Lås upp Pro på denna dashboard med din egen skrivbordsnyckel. Skapa en på worldmonitor.app under Inställningar → API-nycklar → Skapa skrivbordsnyckel.",
-      "relay": "Nyckeln går till denna installations server, som vidarebefordrar dina Pro-förfrågningar till World Monitor. Användningen räknas mot ditt kontos skrivbordsnyckelgräns, precis som i skrivbordsappen.",
-      "trust": "Om någon annan kör denna installation skapar du en separat skrivbordsnyckel för den. Du kan återkalla den på worldmonitor.app när som helst.",
+      "description": "Lås upp Pro på denna dashboard med din egen skrivbordsnyckel. Skapa en på penoptes.space under Inställningar → API-nycklar → Skapa skrivbordsnyckel.",
+      "relay": "Nyckeln går till denna installations server, som vidarebefordrar dina Pro-förfrågningar till Penoptes. Användningen räknas mot ditt kontos skrivbordsnyckelgräns, precis som i skrivbordsappen.",
+      "trust": "Om någon annan kör denna installation skapar du en separat skrivbordsnyckel för den. Du kan återkalla den på penoptes.space när som helst.",
       "inputLabel": "Skrivbordsnyckel",
       "placeholder": "wm_…",
       "save": "Spara nyckel",
@@ -4814,7 +4814,7 @@
       "insecure": "Den här sidan använder inte HTTPS, så din nyckel kommer att skickas okrypterad över nätverket.",
       "insecureConfirm": "Den här sidan använder inte HTTPS, så din nyckel kommer att skickas okrypterad över nätverket. Skicka den endast på ett nätverk du litar på.",
       "insecureConfirmButton": "Skicka nyckel",
-      "staleNote": "Den senaste kontrollen kunde inte nå World Monitor.",
+      "staleNote": "Den senaste kontrollen kunde inte nå Penoptes.",
       "disabled": "Operatören av denna installation har inaktiverat skrivbordsnycklar.",
       "state": {
         "none": "Ingen nyckel",
@@ -4831,9 +4831,9 @@
         "active": "Pro är upplåst i denna webbläsare.",
         "invalid": "Denna nyckel är inte giltig eller har återkallats.",
         "not_desktop_key": "Detta är en API-nyckel. Använd en skrivbordsnyckel istället.",
-        "over_cap": "Kontot har fler skrivbordsnycklar än vad planen tillåter. Återkalla en på worldmonitor.app.",
+        "over_cap": "Kontot har fler skrivbordsnycklar än vad planen tillåter. Återkalla en på penoptes.space.",
         "lapsed": "Kontots Pro-plan är inte aktiv.",
-        "unavailable": "Kunde inte nå World Monitor för att verifiera denna nyckel. Försök igen senare."
+        "unavailable": "Kunde inte nå Penoptes för att verifiera denna nyckel. Försök igen senare."
       }
     },
     "productAnalytics": "Produktanalys",
@@ -4846,10 +4846,10 @@
     "imageryEvidenceHere": "Bildbevis här"
   },
   "shell": {
-    "documentTitle": "World Monitor — Realtidsinstrumentpanel för global underrättelse",
+    "documentTitle": "Penoptes — Realtidsinstrumentpanel för global underrättelse",
     "metaDescription": "Realtidsplattform för global underrättelseanalys. Presenterad i WIRED. Används av 2M+ människor i 190 länder. Konflikter, marknader, militär och öppen källkodsunderrättelser i en vy.",
     "offlineTitle": "Du är offline",
-    "offlineMessage": "World Monitor kräver en internetanslutning för realtidsunderrättelsedata.",
+    "offlineMessage": "Penoptes kräver en internetanslutning för realtidsunderrättelsedata.",
     "offlineRetry": "Försök igen"
   },
   "widgets": {
@@ -4921,7 +4921,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Kräver en World Monitor-licensnyckel",
+    "lockedDesc": "Kräver en Penoptes-licensnyckel",
     "signInToUnlock": "Logga in för att låsa upp premiumfunktioner",
     "signIn": "Logga in för att låsa upp",
     "upgradeDesc": "Uppgradera till Pro för fullständig åtkomst till premiumanalytik",
@@ -5228,7 +5228,7 @@
       "canadaRoads": {
         "category": "Transport",
         "purpose": "Visar officiella väghändelser, varningar, tillstånd, avstängningar, vägarbeten och faror i de kanadensiska jurisdiktioner som stöds.",
-        "source": "Provinsflödena Ontario 511, Alberta 511 och Manitoba 511, City of Toronto Road Restrictions och DriveBC Open511, inmatade via WorldMonitor.",
+        "source": "Provinsflödena Ontario 511, Alberta 511 och Manitoba 511, City of Toronto Road Restrictions och DriveBC Open511, inmatade via Penoptes.",
         "freshness": "Ontario 511, Alberta 511 och Manitoba 511 matas in var 15:e minut och bevakas mot en aktualitetsbudget på 45 minuter. Begränsningar i Toronto matas in var 2:e timme. DriveBC Open511 matas in var 30:e minut.",
         "confidence": "Auktoritativt för de provinsiella och kommunala utgivare som stöds, med förbehåll för källans publiceringstid och den karterade geometrin.",
         "limitations": {
@@ -5343,7 +5343,7 @@
       "cyberIncidents": {
         "category": "Cyber",
         "purpose": "Markerar varje land där en organisation rapporterats attackerad under de senaste 7 dagarna: dataläckor, ransomware, DDoS-attacker och intrång. En markör representerar offret, aldrig angriparen.",
-        "source": "Rubriker i World Monitors nyhetssammanfattning som klassats som cyber. En språkmodell identifierar offret, dess land och attacktypen, och varje markör länkar till rubrikerna den kommer från.",
+        "source": "Rubriker i Penoptes' nyhetssammanfattning som klassats som cyber. En språkmodell identifierar offret, dess land och attacktypen, och varje markör länkar till rubrikerna den kommer från.",
         "freshness": "Extraheras var 30:e minut ur den aktuella nyhetssammanfattningen. En incident ligger kvar i 7 dagar efter den senaste rapporten.",
         "confidence": "Bra för att se vilka organisationer och länder som är i nyheterna som offer. En rapport behålls bara när det namngivna offret förekommer i rubriken eller dess sammanfattning.",
         "limitations": {
@@ -5410,9 +5410,9 @@
     "title": "Installera app",
     "share": "Tryck på Dela i Safari (fyrkanten med en uppåtpil). Du kan behöva öppna menyn Mer först.",
     "add": "Välj Lägg till på hemskärmen.",
-    "confirm": "Tryck på Lägg till och öppna World Monitor från hemskärmen.",
+    "confirm": "Tryck på Lägg till och öppna Penoptes från hemskärmen.",
     "close": "Stäng",
-    "alertsHint": "Installera World Monitor på hemskärmen för att få aviseringar på denna iPhone eller iPad.",
+    "alertsHint": "Installera Penoptes på hemskärmen för att få aviseringar på denna iPhone eller iPad.",
     "how": "Så installerar du"
   },
   "teamDashboards": {
@@ -5666,7 +5666,7 @@
       "placeholder": "Plats eller 25.11, 55.14",
       "submit": "Sök",
       "locate": "Min plats",
-      "hint": "Skrivna koordinater och din plats skickas aldrig till WorldMonitor. Skrivna ortnamn skickas till WorldMonitor och OpenStreetMap Nominatim.",
+      "hint": "Skrivna koordinater och din plats skickas aldrig till Penoptes. Skrivna ortnamn skickas till Penoptes och OpenStreetMap Nominatim.",
       "results": "Platser",
       "searching": "Söker…",
       "tooShort": "Ange minst två tecken, eller koordinater som 25.11, 55.14.",
@@ -5860,7 +5860,7 @@
     "privacy": {
       "line": "Din punkt skickas endast till bildarkiven.",
       "more": "Detaljer",
-      "body": "Passager beräknas på denna enhet. För att hitta bilder skickar din webbläsare punkten direkt till Earth Search, Planetary Computer, NASA GIBS och EUMETSAT; WorldMonitor tar inte emot den. På en övervakad plats tillfrågas WorldMonitor om platsens dagliga register via platsens ID, inte din punkt. Ett inskrivet ortnamn skickas till WorldMonitor och OpenStreetMap Nominatim för att hittas. Delade länkar behåller två decimaler (0,01°)."
+      "body": "Passager beräknas på denna enhet. För att hitta bilder skickar din webbläsare punkten direkt till Earth Search, Planetary Computer, NASA GIBS och EUMETSAT; Penoptes tar inte emot den. På en övervakad plats tillfrågas Penoptes om platsens dagliga register via platsens ID, inte din punkt. Ett inskrivet ortnamn skickas till Penoptes och OpenStreetMap Nominatim för att hittas. Delade länkar behåller två decimaler (0,01°)."
     },
     "sources": {
       "heading": "Källor ({{count}})",
@@ -5994,7 +5994,7 @@
       "map": "Leverantör, tema och globus",
       "ai": "Modeller, minne och ramverk",
       "video": "Kvalitet och autoplay",
-      "apiKeys": "Nycklar för World Monitor API",
+      "apiKeys": "Nycklar för Penoptes API",
       "embeds": "Widgets för din egen webbplats",
       "aiAgents": "Anslutna MCP-klienter",
       "about": "Webbplatslinks, villkor och sekretess"
@@ -6031,16 +6031,16 @@
         "desc": "Vi kunde inte verifiera din aktuella plan. Försök igen eller visa planer i en ny flik."
       },
       "free": {
-        "heading": "WorldMonitor Gratis",
+        "heading": "Penoptes Gratis",
         "desc": "Din aktuella plan är Gratis. Uppgradera för alla paneler, AI-analys och prioriterad datauppdatering."
       },
       "portal": {
         "openFailed": "Kunde inte öppna faktureringsportalen. Tillåt popup-fönster och försök igen.",
-        "unavailable": "Faktureringsportalen är inte tillgänglig. Mejla support@worldmonitor.app för hjälp."
+        "unavailable": "Faktureringsportalen är inte tillgänglig. Mejla support@penoptes.space för hjälp."
       },
       "deletion": {
         "heading": "Radera konto",
-        "desc": "Radera detta World Monitor-konto permanent. Prenumerationer avslutas omedelbart utan återbetalning av återstående förbetald tid. API-nycklar, embed-nycklar och MCP-tokens slutar fungera. Faktureringsposter som krävs för bokföring, tvister och lagliga förfrågningar sparas tillsammans med de kundkontaktuppgifter de innehåller; de kopplas inte längre till ditt inloggningskonto, men webhook-loggar från betalningsleverantören som skrevs före raderingen behåller de identifierare de levererades med. Inställningar för instrumentpanelen och skrivbordsappens hemligheter i nyckelringen på den här enheten raderas inte på distans.",
+        "desc": "Radera detta Penoptes-konto permanent. Prenumerationer avslutas omedelbart utan återbetalning av återstående förbetald tid. API-nycklar, embed-nycklar och MCP-tokens slutar fungera. Faktureringsposter som krävs för bokföring, tvister och lagliga förfrågningar sparas tillsammans med de kundkontaktuppgifter de innehåller; de kopplas inte längre till ditt inloggningskonto, men webhook-loggar från betalningsleverantören som skrevs före raderingen behåller de identifierare de levererades med. Inställningar för instrumentpanelen och skrivbordsappens hemligheter i nyckelringen på den här enheten raderas inte på distans.",
         "dialogTitle": "Radera det här kontot?",
         "dialogCopy": "Detta kan inte ångras. Prenumerationer avslutas, nycklar slutar fungera omedelbart och faktureringsposter sparas för bokföring, tvister och lagliga förfrågningar – inklusive de kontaktuppgifter de innehåller. Logga ut på andra enheter och rensa sedan den här enhetens webbplatsdata – det ligger utanför serverns räckvidd.",
         "phraseLabel": "Skriv {{phrase}} för att bekräfta",
@@ -6121,7 +6121,7 @@
           "statusOff": "Av",
           "turnOn": "Slå på",
           "turnOff": "Slå av",
-          "description": "Med Enterprise Managed Auth kan medlemmar i din Claude-organisation ansluta World Monitor i Claude utan separat inloggning. Endast Claude-utfärdade inloggningar; medlemmar får skrivskyddad åtkomst.",
+          "description": "Med Enterprise Managed Auth kan medlemmar i din Claude-organisation ansluta Penoptes i Claude utan separat inloggning. Endast Claude-utfärdade inloggningar; medlemmar får skrivskyddad åtkomst.",
           "setupGuide": "Konfigurationsguide",
           "tenantId": "Klientorganisations-ID",
           "copy": "Kopiera",
@@ -6168,10 +6168,10 @@
         "cancelScheduledBody": "Ditt Pro Monthly-abonnemang är uppsagt och upphör vid slutet av den här perioden. Återuppta det först i faktureringsportalen och byt sedan till Pro Yearly.",
         "openPortal": "Öppna faktureringsportalen",
         "failedTitle": "Bytet är inte bekräftat",
-        "failedBody": "Vi kunde inte bekräfta bytet. Kontrollera din plan i faktureringsportalen innan du försöker igen, eller mejla support@worldmonitor.app.",
+        "failedBody": "Vi kunde inte bekräfta bytet. Kontrollera din plan i faktureringsportalen innan du försöker igen, eller mejla support@penoptes.space.",
         "accountChangedTitle": "Kontot har bytts",
         "accountChangedBody": "Du bytte konto efter den här prisuppgiften. Starta bytet igen från det konto som du vill flytta till Pro Yearly.",
-        "unavailable": "Vi kan inte räkna ut priset för bytet just nu. Försök igen om några minuter, eller mejla support@worldmonitor.app.",
+        "unavailable": "Vi kan inte räkna ut priset för bytet just nu. Försök igen om några minuter, eller mejla support@penoptes.space.",
         "declinedTitle": "Betalningen nekades",
         "declinedBody": "Din betalning nekades och din plan har inte ändrats. Uppdatera din betalningsmetod i faktureringsportalen och försök sedan igen."
       },

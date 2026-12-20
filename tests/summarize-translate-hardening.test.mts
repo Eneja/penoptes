@@ -84,7 +84,7 @@ afterEach(() => {
 
 let seq = 0;
 function anonymousContext(headers: Record<string, string> = {}) {
-  const request = new Request('https://api.worldmonitor.app/api/news/v1/summarize-article', {
+  const request = new Request('https://api.penoptes.space/api/news/v1/summarize-article', {
     method: 'POST',
     headers: { 'x-real-ip': '203.0.113.7', ...headers },
   });

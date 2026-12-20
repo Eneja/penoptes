@@ -6,7 +6,7 @@
     "suffixPerYear": "/kila mwaka",
     "amountCustom": "Kadhaa",
     "opening": "Inafungua…",
-    "headerTitle": "World Monitor inagharimu kiasi gani?",
+    "headerTitle": "Penoptes inagharimu kiasi gani?",
     "headerSubtitle": "Kutoka kwa ufuatiliaji halisi wa wakati hadi mahitaji kamili ya ujumbe. Chagua kiwango kinachofaa jukumu lako.",
     "billingMonthly": "Kila Mwezi",
     "billingAnnual": "Kila Mwaka",
@@ -38,12 +38,12 @@
         "description": "Dashibodi kamili ya ujumbe",
         "features": [
           "Kila kitu katika Bure — paneli, vyanzo & nchi zilizosomwa bila kikomo",
-          "Mazungumzo ya WM Analyst + uchambuzi wa stoku wa AI & ubadilisho wa nyuma",
+          "Mazungumzo ya Penoptes Analyst + uchambuzi wa stoku wa AI & ubadilisho wa nyuma",
           "Kuunda mfano wa mshtuko wa gharama & majaribio ya matatizo ya mlangalanga wa ugavi",
           "Akili ya juu — utafutaji wa kihistoria, mstari wa wakati & matukio yanayofanana",
           "Tofauti ya metali ya kimwili, mkusanyo wa madini & data ya deni la serikali",
           "Muhtasari wa AI uliopangiliwa + kinjini cha sheria ya neno la onyo",
-          "Data ya World Monitor hai ndani ya ChatGPT, Claude Desktop na wateja wengine wa AI (MCP, maombi 50/siku)",
+          "Data ya Penoptes hai ndani ya ChatGPT, Claude Desktop na wateja wengine wa AI (MCP, maombi 50/siku)",
           "Vidget maalum & mdashboard 10 (dhidi ya 3)",
           "Funguo ya programu ya desktop (funguo 2)"
         ],
@@ -85,7 +85,7 @@
         ]
       },
       "apiBusiness": {
-        "description": "Zindua bidhaa yako mwenyewe kwenye data ya World Monitor",
+        "description": "Zindua bidhaa yako mwenyewe kwenye data ya Penoptes",
         "features": [
           "Kila kitu katika API Starter",
           "Haki za kusambaza tena R1–R3 kwa bidhaa zinazokabiliwa na wateja",
@@ -142,7 +142,7 @@
     },
     "selfHost": {
       "title": "Endesha mwenyewe, bila malipo",
-      "body": "World Monitor ni chanzo huru (AGPL-3.0). Jengeza dashboard mwenyewe bila gharama na unganisha AI yako mwenyewe: OpenAI API yako, OpenRouter, Ollama mahali au endpoint yoyote inayolingana na OpenAI. Hakuna akaunti na hakuna mpango unaohitajika. Vipengele vya Pro vinavyotolewa kutoka wingu letu bado vinahitaji ufunguo wa Pro wa desktop.",
+      "body": "Penoptes ni chanzo huru (AGPL-3.0). Jengeza dashboard mwenyewe bila gharama na unganisha AI yako mwenyewe: OpenAI API yako, OpenRouter, Ollama mahali au endpoint yoyote inayolingana na OpenAI. Hakuna akaunti na hakuna mpango unaohitajika. Vipengele vya Pro vinavyotolewa kutoka wingu letu bado vinahitaji ufunguo wa Pro wa desktop.",
       "link": "Mwongozo wa jengeza mwenyewe"
     },
     "wechatPass": {
@@ -151,10 +151,10 @@
     }
   },
   "meta": {
-    "title": "World Monitor Pro | Uchambuzi AI & MCP",
-    "description": "World Monitor Pro inaongeza mchambuzi AI, muhtasari wa habari iliyopangwa, vidget maalum, utafiti wa soko, na ufahamu wa MCP kwa data halisi ya kisiasa-dunia na fedha.",
-    "ogTitle": "World Monitor Pro | AI ya Kisiasa-Dunia",
-    "ogDescription": "Uliza, jibu limike, kujenga juu yake. WM Analyst chat, muhtasari wa AI kwenye ratiba yako (kila siku, mara mbili kwa siku, au kila wiki), zana ya kujenga widget ya kaada, na MCP kwa Claude/GPT — katika huduma za moja kwa moja ndani ya akaunti moja."
+    "title": "Penoptes Pro | Uchambuzi AI & MCP",
+    "description": "Penoptes Pro inaongeza mchambuzi AI, muhtasari wa habari iliyopangwa, vidget maalum, utafiti wa soko, na ufahamu wa MCP kwa data halisi ya kisiasa-dunia na fedha.",
+    "ogTitle": "Penoptes Pro | AI ya Kisiasa-Dunia",
+    "ogDescription": "Uliza, jibu limike, kujenga juu yake. Penoptes Analyst chat, muhtasari wa AI kwenye ratiba yako (kila siku, mara mbili kwa siku, au kila wiki), zana ya kujenga widget ya kaada, na MCP kwa Claude/GPT — katika huduma za moja kwa moja ndani ya akaunti moja."
   },
   "nav": {
     "free": "Bure",
@@ -182,7 +182,7 @@
     "noiseTitle": "Jua kwanza",
     "noiseDesc": "AIS utata → Brent picha → Slack yako ndani ya dakika chini ya moja. Ishara, si manukuu.",
     "fasterTitle": "Uliza chochote",
-    "fasterDesc": "Zoea huduma sawa za moja kwa moja ambazo dashibodi yako inaona. WM Analyst, kila wakati imewashwa.",
+    "fasterDesc": "Zoea huduma sawa za moja kwa moja ambazo dashibodi yako inaona. Penoptes Analyst, kila wakati imewashwa.",
     "controlTitle": "Jenga chochote",
     "controlDesc": "Jeneza la widget la kawaida (HTML/CSS/JS + AI) pamoja na MCP kwa mitiririko yako ya AI.",
     "deeperTitle": "Amka umejua",
@@ -190,7 +190,7 @@
   },
   "pillars": {
     "askIt": "Uliza",
-    "askItDesc": "Mazungumzo ya WM Analyst. Huduma za moja kwa moja zinaweza kuulizwa katika Kiingereza safi.",
+    "askItDesc": "Mazungumzo ya Penoptes Analyst. Huduma za moja kwa moja zinaweza kuulizwa katika Kiingereza safi.",
     "subscribeIt": "Jisajili kwake",
     "subscribeItDesc": "Muhtasari wa AI kulingana na ratiba yako — kila siku, mara mbili kwa siku, au kila wiki. Slack, Teams, Discord, Telegram, Barua pepe, webhook.",
     "buildOnIt": "Jenga juu yake",
@@ -204,10 +204,10 @@
     "channels": "Slack · Teams · Discord · Telegram · Barua pepe · Webhook · AES-256 iliyofungwa · Saa nyingine"
   },
   "livePreview": {
-    "windowTitle": "worldmonitor.app — Dashibodi ya Moja kwa Moja",
+    "windowTitle": "penoptes.space — Dashibodi ya Moja kwa Moja",
     "openFullScreen": "Fungua skrini nzima",
     "tryLiveDashboard": "Jaribu Dashibodi ya Moja kwa Moja",
-    "iframeTitle": "World Monitor — Dashibodi ya Ujumbe wa Siri Moja kwa Moja",
+    "iframeTitle": "Penoptes — Dashibodi ya Ujumbe wa Siri Moja kwa Moja",
     "description": "Globo ya 3D WebGL · tabaka la ramani ya kuingiliana · data ya soko ya moja kwa moja, macro, geopolitical, nishati, na miundombinu"
   },
   "socialProof": {
@@ -216,7 +216,7 @@
     "countriesReached": "Nchi zilizofikiwa"
   },
   "audience": {
-    "title": "World Monitor imejengwa kwa nani?",
+    "title": "Penoptes imejengwa kwa nani?",
     "investorsTitle": "Wawekezaji & wasimamizi wa kwingingi",
     "investorsDesc": "Fuatilia sehemu za ulimwengu, shabaha za mtahlili, viashiria vya uthamini, na viashiria vya makro pamoja na ishara za hatari za kisiasa.",
     "tradersTitle": "Wafanya biashara wa nishati na bidhaa",
@@ -264,8 +264,8 @@
   },
   "apiSection": {
     "apiTier": "NGAZI YA API",
-    "title": "API na wakili wanatumia World Monitor vipi?",
-    "subtitle": "Kwa waendelezaji, wachambuzi, na timu zinazojengwa kwenye data ya World Monitor. Tofauti na Pro — tumia zote au moja yoyote.",
+    "title": "API na wakili wanatumia Penoptes vipi?",
+    "subtitle": "Kwa waendelezaji, wachambuzi, na timu zinazojengwa kwenye data ya Penoptes. Tofauti na Pro — tumia zote au moja yoyote.",
     "restApi": "REST API katika vikoa vya huduma — SDKs rasmi kwa JavaScript, Python, Ruby, Go",
     "authenticated": "Inathibitishwa kwa ufunguo, kiwango cha mabadiliko kwa ngazi",
     "structured": "JSON iliyosanifiwa na kichwa cha muda unaokaa na hati za OpenAPI 3.1",
@@ -280,12 +280,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "NGAZI YA BIASHARA",
-    "title": "World Monitor Enterprise inajumuisha nini?",
+    "title": "Penoptes Enterprise inajumuisha nini?",
     "subtitle": "Kwa serikali, taasisi, meza za biashara, na taasisi zinazoihitaji jukwaa kamili na usalama wa juu zaidi, wakaili wa AI, programu za TV, na kina cha data.",
     "security": "Usalama wa kiwango cha serikali, kwa mkataba",
     "securityDesc": "Kwa mkataba: usambazaji uliotengwa na mtandao, Docker ya ndani, tenant maalum ya wingu, SSO/MFA, kumbukumbu kamili za ukaguzi na njia kuelekea SOC 2 Type II.",
     "aiAgents": "Wakaili wa AI & MCP",
-    "aiAgentsDesc": "Wakaili wa akili na kujitegemea na wasifu wa wamumuzi. Unganisha World Monitor kama zana kwa Claude, GPT, au LLM za kawaida kupitia MCP.",
+    "aiAgentsDesc": "Wakaili wa akili na kujitegemea na wasifu wa wamumuzi. Unganisha Penoptes kama zana kwa Claude, GPT, au LLM za kawaida kupitia MCP.",
     "dataLayers": "Safu za Data iliyopanuliwa",
     "dataLayersDesc": "Makumi ya maelfu ya rasilimali za miundombinu zimewekwa kwenye ramani duniani. Picha za setilaiti zenye kugundua mabadiliko na SAR, kwa mkataba.",
     "connectors": "Waunganisha wa Data",
@@ -314,10 +314,10 @@
     "submitContact": "Tuma Ujumbe",
     "contactSending": "Inatuma...",
     "contactSent": "Ujumbe umeitwa. Tutakupigia simu.",
-    "contactFailed": "Kutofaulu kutuma. Tafadhali tuma barua pepe kwa enterprise@worldmonitor.app"
+    "contactFailed": "Kutofaulu kutuma. Tafadhali tuma barua pepe kwa enterprise@penoptes.space"
   },
   "pricingTable": {
-    "title": "Mipango ya World Monitor inalinganishwa vipi?",
+    "title": "Mipango ya Penoptes inalinganishwa vipi?",
     "feature": "Kipengele",
     "rowPrice": "Bei",
     "rowLicense": "Leseni",
@@ -349,8 +349,8 @@
     "noteBelow": "Jukwaa la msingi linabaki libre. Mipango ya kulipwa inafungua utafiti wa hisa, uchambuzi wa uchumi mkuu, na arifa za AI, na matumizi ya shirikishi."
   },
   "faq": {
-    "title": "Maswali yanayoulizwa sana kuhusu World Monitor Pro",
-    "q1": "Je, World Monitor bado ni libre?",
+    "title": "Maswali yanayoulizwa sana kuhusu Penoptes Pro",
+    "q1": "Je, Penoptes bado ni libre?",
     "a1": "Ndiyo. Jukwaa la msingi linabaki libre. Pro inaongeza utafiti wa hisa, uchambuzi wa uchumi mkuu, na arifa za AI. Pro Business inaongeza leseni ya kibiashara na kuhamisha data. Enterprise inaongeza upangaji wa timu na programu za TV.",
     "q2": "Kwa nini kulipa kwa Pro?",
     "a2": "Pro ni kwa wakinzani, wachambuzi, na wataalamu wanaopendelea kufuatilia hisa, uchambuzi wa kijamii-simu, uchambuzi wa uchumi, na arifa za kila siku zinazochezwa na AI — yote ndani ya akaunti moja.",
@@ -359,17 +359,17 @@
     "q4": "Je, niweza kuanza na Pro na kuboreshwa baadaye?",
     "a4": "Ndiyo. Pro ni kwa matumizi ya kibinafsi. Pro Business ($49.99/mo) inaongeza leseni ya kibiashara, kuhamisha data, dashibodi 25, na MCP 250 simu/siku. Mipango ya API inakamatia ufikaji wa programu, na Enterprise inakamatia upangaji wa kawaida. Ili kuhamia kutoka Pro kwenda Pro Business, chagua Pro Business ukiwa umeingia: usajili wako unabadilika, unaona malipo ya leo kabla ya kuthibitisha, na kipindi cha malipo kinaanza upya siku hiyo.",
     "q5": "Je, hii ni kwa kufuatilia mgogoro tu?",
-    "a5": "Hapana. World Monitor ni hasa jukwaa la kijamii-simu tunalosambaza hadithi, soko la hisa, uchumi mkuu, uchambuzi wa kijamii-simu, nishati, miundombinu, na zaidi. Kufuatilia mgogoro ni mojawapo ya uwezo wengi — sio msomeko.",
+    "a5": "Hapana. Penoptes ni hasa jukwaa la kijamii-simu tunalosambaza hadithi, soko la hisa, uchumi mkuu, uchambuzi wa kijamii-simu, nishati, miundombinu, na zaidi. Kufuatilia mgogoro ni mojawapo ya uwezo wengi — sio msomeko.",
     "q6": "Kwa nini kuweka jukwaa la msingi libre?",
     "a6": "Kwa sababu ufikaji wa umma una umuhimu. Mipango ya kulipwa inakamatia mzigo wenye kina kwa watumiaji na shirikishi wenye nia.",
     "q7": "Je, niweza bado kutumia funguo zako za API?",
-    "a7": "Ndiyo. Nakala iliyojengezwa au programu ya desktop inaendesha kwa funguo zako mwenyewe bila mpango kutoka kwetu, ikiwa ni pamoja na AI yako: OpenRouter, Ollama mahali, au kwenye nakala iliyojengezwa endpoint yoyote inayolingana na OpenAI kama vile API yako ya OpenAI. Kwenye worldmonitor.app, Pro ina maana huhitaji kujiandikisha kwa huduma tofauti.",
+    "a7": "Ndiyo. Nakala iliyojengezwa au programu ya desktop inaendesha kwa funguo zako mwenyewe bila mpango kutoka kwetu, ikiwa ni pamoja na AI yako: OpenRouter, Ollama mahali, au kwenye nakala iliyojengezwa endpoint yoyote inayolingana na OpenAI kama vile API yako ya OpenAI. Kwenye penoptes.space, Pro ina maana huhitaji kujiandikisha kwa huduma tofauti.",
     "q8": "MCP ni nini?",
-    "a8": "MCP huruhusu maafikiano ya AI — Claude, GPT, LLM za kaada — kutumia World Monitor kama zana, na kuuliza huduma zilizosajiliwa. Imejumuishwa katika Pro. Enterprise inaongeza seva za MCP za kibinafsi na utengenezaji wa kaada.",
+    "a8": "MCP huruhusu maafikiano ya AI — Claude, GPT, LLM za kaada — kutumia Penoptes kama zana, na kuuliza huduma zilizosajiliwa. Imejumuishwa katika Pro. Enterprise inaongeza seva za MCP za kibinafsi na utengenezaji wa kaada.",
     "q9": "Je, niweza kujenga paneli zangu?",
     "a9": "Ndiyo. Pro inajumuisha Custom Widget Builder — jenga paneli kutokana na HTML, CSS, na JavaScript, na marekebisho yanayobuniwa na AI.",
-    "q10": "Je, niweza kuunganisha Claude au GPT na World Monitor?",
-    "a10": "Ndiyo. MCP inajumuishwa katika Pro — meng'enya World Monitor katika Claude, GPT, au LLM yoyote inayolingana na MCP kama chombo moja kwa moja.",
+    "q10": "Je, niweza kuunganisha Claude au GPT na Penoptes?",
+    "a10": "Ndiyo. MCP inajumuishwa katika Pro — meng'enya Penoptes katika Claude, GPT, au LLM yoyote inayolingana na MCP kama chombo moja kwa moja.",
     "q11": "Je, hazina inajifanya jinsi gani?",
     "a11": "Chagua matangatanga yako — kila siku, mara mbili kwa siku, au kila wiki. Tunapima upya kila hadithi iliyofuatiliwa dhidi ya sheria yako za onyo na orodha ya ufuatiliaji, kuduliwa katika vyanzo, na kutuma hadi vipengee 50 vilivyoainishwa na Tathmini ya AI na Ishara za ufuatiliaji zilizoandikwa katika muktadha wako. Onyo za moja kwa moja pia zinapatikana kwa matukio muhimu.",
     "q12": "Kasi ya kuonyesha upya ni nini?",
@@ -377,11 +377,11 @@
     "q13": "Data yangu inaenda wapi?",
     "a13": "Mitandao ya arifa inakamatia AES-256 iliyobanwa wakati wa kupumzika. Hazina hazijapita kwenye mzigo wetu bila kukataliwa.",
     "q14": "Nimelipa tayari kwa ChatGPT au Claude. Pro inaongeza nini?",
-    "a14": "Data ambayo muundo wako hauna. Pro inakupa mtiririko hai, kufuatilia meli na ndege, data ya soko na migogoro, iliyohusishwa na kupewa alama, pamoja na arifa na historia inayoweza kutafutwa. Unganisha ChatGPT au Claude yako mwenyewe kwa MCP na itafanya kazi kwa data hiyo. Unapendelea kuendesha kila kitu kwa funguo zako mwenyewe? Jengeza World Monitor bila malipo."
+    "a14": "Data ambayo muundo wako hauna. Pro inakupa mtiririko hai, kufuatilia meli na ndege, data ya soko na migogoro, iliyohusishwa na kupewa alama, pamoja na arifa na historia inayoweza kutafutwa. Unganisha ChatGPT au Claude yako mwenyewe kwa MCP na itafanya kazi kwa data hiyo. Unapendelea kuendesha kila kitu kwa funguo zako mwenyewe? Jengeza Penoptes bila malipo."
   },
   "finalCta": {
     "title": "Ninaanzia vipi na Pro au kuzungumza na mauzo?",
-    "subtitle": "Endelea kutumia World Monitor bila malipo, au boreshwa kwa utafiti wa hisa, uchambuzi wa uchumi mkuu, na arifa za AI. Ikiwa shirikishi lako linahitaji ufikaji wa timu, programu za TV, au msaada wa API, salimiana nasi.",
+    "subtitle": "Endelea kutumia Penoptes bila malipo, au boreshwa kwa utafiti wa hisa, uchambuzi wa uchumi mkuu, na arifa za AI. Ikiwa shirikishi lako linahitaji ufikaji wa timu, programu za TV, au msaada wa API, salimiana nasi.",
     "talkToSales": "Salimiana na Mauzo"
   },
   "footer": {
@@ -392,10 +392,10 @@
   "soonBadge": "Karibu",
   "welcome": {
     "meta": {
-      "title": "World Monitor: Dashibodi ya bure ya ujasusi wa kijiopolitiki",
-      "description": "World Monitor: dashibodi ya ujasusi wa kijiopolitiki kwa wakati halisi. Ramani hai ya bure ya migogoro, meli, ndege, masoko na mtandao, na API na seva ya MCP.",
-      "ogTitle": "World Monitor: Dashibodi ya bure ya ujasusi wa kijiopolitiki",
-      "ogDescription": "World Monitor: dashibodi ya ujasusi wa kijiopolitiki kwa wakati halisi. Ramani hai ya bure ya migogoro, meli, ndege, masoko na mtandao, na API na seva ya MCP."
+      "title": "Penoptes: Dashibodi ya bure ya ujasusi wa kijiopolitiki",
+      "description": "Penoptes: dashibodi ya ujasusi wa kijiopolitiki kwa wakati halisi. Ramani hai ya bure ya migogoro, meli, ndege, masoko na mtandao, na API na seva ya MCP.",
+      "ogTitle": "Penoptes: Dashibodi ya bure ya ujasusi wa kijiopolitiki",
+      "ogDescription": "Penoptes: dashibodi ya ujasusi wa kijiopolitiki kwa wakati halisi. Ramani hai ya bure ya migogoro, meli, ndege, masoko na mtandao, na API na seva ya MCP."
     },
     "nav": {
       "useCases": "Matumizi",
@@ -419,23 +419,23 @@
       "ctaFree": "Bure · Hapana usajili · Hupakiki kwa sekunde",
       "trustUsers": "2M+ watumiaji",
       "trustOpenSource": "Chanzo Wazi · AGPL-3.0",
-      "screenshotAlt": "World Monitor dashibodi ya akili za moja kwa moja — ramani ya kimataifa yenye safu ya mgogoro, mitambo ya baharini na soko",
+      "screenshotAlt": "Penoptes dashibodi ya akili za moja kwa moja — ramani ya kimataifa yenye safu ya mgogoro, mitambo ya baharini na soko",
       "plateNote": "Picha ya dashibodi — fungua ramani ya moja kwa moja",
       "trustBuild": "Tengeneza juu yake:",
-      "positioningLink": "World Monitor si Palantir ya chanzo wazi",
+      "positioningLink": "Penoptes si Palantir ya chanzo wazi",
       "asOf": "Kufikia {{date}}",
-      "whatIsTitle": "World Monitor ni nini?",
-      "whatIsBody": "World Monitor ni dashibodi ya bure ($0), yenye chanzo wazi (AGPL-3.0) inayotumiwa na watu 2M+. Inatiririsha {{feeds}} milisho ya habari na OSINT kutoka kwa watoa huduma {{providers}} waliotajwa kwenye ramani moja hai ya dunia yenye aina {{mapLayers}} za tabaka za ramani, ikishughulikia jiopolitiki, masoko, usafirishaji wa baharini, usafiri wa anga na mtandao. Inazilinganisha ili matukio yanayokutana yajitokeze kabla ya vichwa vya habari. Kila takwimu ina chanzo na kila mbinu imeandikwa.",
+      "whatIsTitle": "Penoptes ni nini?",
+      "whatIsBody": "Penoptes ni dashibodi ya bure ($0), yenye chanzo wazi (AGPL-3.0) inayotumiwa na watu 2M+. Inatiririsha {{feeds}} milisho ya habari na OSINT kutoka kwa watoa huduma {{providers}} waliotajwa kwenye ramani moja hai ya dunia yenye aina {{mapLayers}} za tabaka za ramani, ikishughulikia jiopolitiki, masoko, usafirishaji wa baharini, usafiri wa anga na mtandao. Inazilinganisha ili matukio yanayokutana yajitokeze kabla ya vichwa vya habari. Kila takwimu ina chanzo na kila mbinu imeandikwa.",
       "whatIsBestFor": "Bora kwa wachambuzi, wanahabari, wafanyabiashara wa masoko na wasanidi programu wanaohitaji ishara za kijiografia na kisiasa za moja kwa moja.",
       "ctaPro": "Pro kutoka {{price}}/mwezi"
     },
     "live": {
       "eyebrow": "Moja kwa moja sasa sasa",
       "title": "Ni data gani halisi inayoonyeshwa kwenye ukurasa huu sasa?",
-      "subtitle": "Nne kati ya ishara zaidi ya mia — World Monitor inayofuatilia saa kote.",
+      "subtitle": "Nne kati ya ishara zaidi ya mia — Penoptes inayofuatilia saa kote.",
       "liveBadge": "Moja kwa moja",
       "pulseBadge": "Pulse iliyochapishwa {{date}}",
-      "refreshNote": "Wezesha JavaScript ili kusasisha — Pulse iliyochapishwa ya World Monitor inabaki kupatikana bila hiyo.",
+      "refreshNote": "Wezesha JavaScript ili kusasisha — Pulse iliyochapishwa ya Penoptes inabaki kupatikana bila hiyo.",
       "cardHeadlines": "Ishara za juu",
       "cardCii": "Faharasa ya ukosefu wa uthabiti",
       "ciiNote": "Ishara 12 zilizounganishwa kwa kila nchi",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Injini ya uunganisho",
-      "title": "World Monitor inahusisha mawingu vipi?",
+      "title": "Penoptes inahusisha mawingu vipi?",
       "sub": "Inaweka {{mapLayers}} aina za tabaka la ramani kwenye uso mmoja ili geopolitiki, usambazaji wa baharini, bidhaa, macro, soko, hali ya anga, miundombinu, usalama wa mtandao, habari na hatari ya nchi iweze kueleza kila mmoja. Mtu yeyote anaweza kukusanya chanzo; kuona jinsi wanavyosogea pamoja kwenye ramani moja ndio tofauti.",
       "signalStack": "Ishara zilizounganishwa",
       "correlation": "Mahusiano",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Chini ya kaputi",
-      "title": "Kina ki World Monitor data model kiaje?",
-      "sub": "Kila hesabu ya muundo wa data ya World Monitor ni moja kwa moja kwenye dashboard leo — sio mpango wa baadaye.",
+      "title": "Kina ki Penoptes data model kiaje?",
+      "sub": "Kila hesabu ya muundo wa data ya Penoptes ni moja kwa moja kwenye dashboard leo — sio mpango wa baadaye.",
       "s1l": "Aina za tabaka la ramani",
       "s2l": "Habari & maliasili ya OSINT",
       "s3l": "Watoa huduma wenye jina",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Kwa wajenzi & wakalishi wa AI",
-      "title": "Ninajenga vipi kwenye World Monitor kutoka kwenye stack yangu?",
+      "title": "Ninajenga vipi kwenye Penoptes kutoka kwenye stack yangu?",
       "sub": "Kila kitu kwenye ramani pia ni API. Iunganishe na Claude kupitia MCP pamoja na {{mcpTools}} zana za moja kwa moja, ita endpoints za REST kutoka mahali popote, au sakinisha mteja asili wa Python, Ruby, Go, au JavaScript — msimbo wako unatafiti kwa data ya moja kwa moja badala ya kumbukumbu za data ya mafunzo. Akaunti ya bure inapata hadi simu 5 za MCP zilizohifadhiwa kwa siku. Pro inaongeza kikomo na kufungua zana za data ya moja kwa moja, kuanzia ${{proMonthlyPrice}}/mwezi.",
       "b1": "{{mcpTools}} zana za MCP — alama za hatari, njia zenye kizuizi, migogoro, soko, muhtasari",
       "b2": "REST API iliyoandaliwa — kielezo kimoja cha OpenAPI 3.1, ufunguo mmoja",
@@ -600,44 +600,44 @@
       "freeF3": "Vituo vikuu, nyuzinyuzi, uchambuzi wa mlipuko",
       "freeF4": "Bomba la arifa linalokataa & orodha za ufuatiliaji",
       "proTitle": "Mpango wa Pro",
-      "proDesc": "Chukua hatua kulingana na ishara za moja kwa moja ukitumia World Monitor Pro:",
-      "proF1": "WM Analyst — mazungumzo katika huduma za moja kwa moja, na nukuu",
+      "proDesc": "Chukua hatua kulingana na ishara za moja kwa moja ukitumia Penoptes Pro:",
+      "proF1": "Penoptes Analyst — mazungumzo katika huduma za moja kwa moja, na nukuu",
       "proF2": "Injini ya hali na Route Explorer — peleka migogoro kabla yasikie",
       "proF3": "Muhtasari wa AI binafsi — kila siku, mara mbili kwa siku au kila wiki, kwenye Slack, Telegram au barua pepe",
       "proF4": "Ufikiaji wa MCP kwa Claude, ChatGPT na wateja wa AI (miito 50 ya moja kwa moja/siku) + funguo 2 za kompyuta",
       "proF5": "Mjenzi wa widget unaobadilika kwa paneli zako",
       "cta": "Angalia mipango & bei",
       "note": "Kutoka $39.99/mwezi · miezi 3 bure inapolipwa kila mwaka",
-      "disclaimer": "World Monitor ni kwa madhumuni ya kutoa taarifa pekee na si ushauri wa kifedha, uwekezaji, kisheria au usalama. Thibitisha kile unachokiona, na uombe ushauri kwa mtaalamu mwenye sifa zinazofaa kabla ya kufanya maamuzi ambayo kosa linaweza kusababisha hasara au madhara."
+      "disclaimer": "Penoptes ni kwa madhumuni ya kutoa taarifa pekee na si ushauri wa kifedha, uwekezaji, kisheria au usalama. Thibitisha kile unachokiona, na uombe ushauri kwa mtaalamu mwenye sifa zinazofaa kabla ya kufanya maamuzi ambayo kosa linaweza kusababisha hasara au madhara."
     },
     "faq": {
       "eyebrow": "Hakuna utamu",
-      "title": "Maswali yapi ya kawaida kuhusu World Monitor?",
-      "q1": "Je, World Monitor ni halisi bure?",
-      "a1": "Ndiyo. Ramani ya moja kwa moja inagharimu $0 bila kujisajili na bila kikomo cha muda wa majaribio: aina {{mapLayers}} za safu za ramani, zote isipokuwa Resilience, pamoja na milisho iliyochaguliwa, muhtasari wa nchi, arifa za dharura na nyuso za ufuatiliaji. Pro hulipia milisho: inaongeza WM Analyst, injini ya hali, Route Explorer, muhtasari ulioratibiwa, ufikiaji wa MCP wenye vikomo vya juu kwa wateja wa AI (akaunti ya bure inapata hadi simu 5 zilizohifadhiwa kwa siku) na safu ya ramani ya Resilience. Hakuna matangazo, na kutokuwa na akaunti kunamaanisha hakuna data ya watumiaji ya kuuza.",
+      "title": "Maswali yapi ya kawaida kuhusu Penoptes?",
+      "q1": "Je, Penoptes ni halisi bure?",
+      "a1": "Ndiyo. Ramani ya moja kwa moja inagharimu $0 bila kujisajili na bila kikomo cha muda wa majaribio: aina {{mapLayers}} za safu za ramani, zote isipokuwa Resilience, pamoja na milisho iliyochaguliwa, muhtasari wa nchi, arifa za dharura na nyuso za ufuatiliaji. Pro hulipia milisho: inaongeza Penoptes Analyst, injini ya hali, Route Explorer, muhtasari ulioratibiwa, ufikiaji wa MCP wenye vikomo vya juu kwa wateja wa AI (akaunti ya bure inapata hadi simu 5 zilizohifadhiwa kwa siku) na safu ya ramani ya Resilience. Hakuna matangazo, na kutokuwa na akaunti kunamaanisha hakuna data ya watumiaji ya kuuza.",
       "q2": "KDashboard ya ujumbe wa ulimwengu ni nini?",
-      "a2": "Muonekano mmoja hai unaounganisha ishara ambazo zana nyingi huziweka tofauti: matukio ya migogoro, ufuatiliaji wa meli na ndege, vituo vya utoaji, satelaiti, nyuzinyuzi chini ya bahari, bomba la kuweka, soko na hatari za kiberaneti — kwenye ramani moja ya ulimwengu halisi, na alama ya AI na briefing juu. World Monitor ni moja bure.",
+      "a2": "Muonekano mmoja hai unaounganisha ishara ambazo zana nyingi huziweka tofauti: matukio ya migogoro, ufuatiliaji wa meli na ndege, vituo vya utoaji, satelaiti, nyuzinyuzi chini ya bahari, bomba la kuweka, soko na hatari za kiberaneti — kwenye ramani moja ya ulimwengu halisi, na alama ya AI na briefing juu. Penoptes ni moja bure.",
       "q3": "Data inatoka wapi?",
       "a3": "Kutoka kwa {{providers}} watoa huduma wenye jina maalum. Kati yao ni GDELT na UCDP kwa migogoro, AISStream kwa chombo hai, OpenSky kwa ndege, NASA FIRMS kwa moto, USGS kwa tetemeko, IMF, BIS, FRED na Finnhub kwa soko na macro — pamoja na mitindo ya habari iliyochaguliwa. Kila paneli hutaja vyanzo vyake na wakati wake mwenyewe.",
       "q4": "Je, naweza kuandamana vituo vikuu kama Hormuz au Bab el-Mandeb wakati halisi?",
       "a4": "Ndiyo. {{chokepoints}} vituo vya kubana njia za meli, vikiwemo mlango bahari na mifereji, kutoka Hormuz na Bab el-Mandeb hadi Suez, vinafuatiliwa kwa hesabu hai za meli za AIS, mabadiliko ya upitaji wiki kwa wiki na alama za usumbufu — na hitilafu za msongamano zinaripotiwa dhidi ya kipimo cha msingi kinachosonga cha kila kituo.",
       "q5": "Hii ni tofauti gani na ramani ya migogoro kama Liveuamap?",
-      "a5": "Mgogoro ni safu moja ya ramani. World Monitor inaunganisha migogoro na usambazaji wa baharini, ndege za kijeshi, miundombinu, soko na cyber — kisha AI inascore muunganisho: fahirisi za ukosefu wa uthabiti, kupanda kwa haraka kwa pointi moto, onyo za kuvunjika zinazothibitishwa na ripoti fupi za kila siku. Linganisha World Monitor na Liveuamap na ramani nyingine za mgogoro: worldmonitor.app/compare/liveuamap-alternatives. Kwa chaguo zaidi za ufuatiliaji, tazama worldmonitor.app/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Mgogoro ni safu moja ya ramani. Penoptes inaunganisha migogoro na usambazaji wa baharini, ndege za kijeshi, miundombinu, soko na cyber — kisha AI inascore muunganisho: fahirisi za ukosefu wa uthabiti, kupanda kwa haraka kwa pointi moto, onyo za kuvunjika zinazothibitishwa na ripoti fupi za kila siku. Linganisha Penoptes na Liveuamap na ramani nyingine za mgogoro: penoptes.space/compare/liveuamap-alternatives. Kwa chaguo zaidi za ufuatiliaji, tazama penoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "Kwa nini ninapaswa kuamini arifa?",
       "a6": "Kwa sababu bendera lazima ichague milango iliyowekwa. Inapiga kwa hadithi zinatarafiwa kuwa hatari muhimu au ya kiwango cha juu, na kwa siren za haraka za ulinzi wa raia. Onyo la hadithi lazima liwe chini ya dakika 15 za zamani, hadithi sawa inabakisha kwa dakika 30, na kupumzika kwa sekunde 60 kunafuata onyo lolote isipokuwa mpya ni kali zaidi. Mechi ya neno tu kutoka vyanzo vya kiwango cha chini pia zinahitaji uthibitisho wa AI. Siren zinaruka milango ya umri na kupumzika kwa sababu zinakuwa muhimu kwa wakati.",
       "q7": "Je, mawakili wa AI kama Claude au GPT yanaweza kuutumia?",
-      "a7": "Ndiyo. Seva ya MCP ya World Monitor inatoa zana hai {{mcpTools}}, kwa hiyo Claude, GPT au wakala yeyote anayeoana na MCP anaweza kuuliza alama za hatari, hali ya vituo vya kubana njia za meli, migogoro, masoko na muhtasari — kwa uchujaji (projection) wa JMESPath ili mawakala wapate hasa kile wanachohitaji.",
+      "a7": "Ndiyo. Seva ya MCP ya Penoptes inatoa zana hai {{mcpTools}}, kwa hiyo Claude, GPT au wakala yeyote anayeoana na MCP anaweza kuuliza alama za hatari, hali ya vituo vya kubana njia za meli, migogoro, masoko na muhtasari — kwa uchujaji (projection) wa JMESPath ili mawakala wapate hasa kile wanachohitaji.",
       "q8": "Je, nahitaji akaunti?",
       "a8": "Hapana. Dasibodi inafanya kazi haraka bila kuweka akaunti. Akaunti ni muhimu tu wakati wa kuongeza kwa Pro au wakati unataka mipango kusambazwa katika vifaa.",
       "q9": "Je, ni chanzo wazi?",
       "a9": "Ndiyo — programu huru chini ya leseni ya AGPL-3.0 kwenye GitHub: soma kod, jifanyie mwenyewe, au jenga juu yake. Pro na Pro Business zinajumuisha funguo za desktop, kwa hivyo ujenzi wako mwenyewe wa desktop unaweza kupakia data ya Pro ya mabingu; nakala za Docker zinaendeshwa kwenye data yake mwenyewe. Programu za desktop asilia kwa Windows, macOS na Linux zinapatikana pia, pamoja na programu ya Android TV kwa madispleni ya kuta kwa mkataba wa Enterprise.",
-      "q10": "Kwa nini World Monitor si Palantir?",
-      "a10": "Palantir inafanya data ya taasisi operative ndani ya taasisi hiyo. World Monitor inaanza kutoka upande mwingine: inakusanya, kurekezesha, kuhusiana, na kufuatilia data ya dunia nyingi, kisha kuchapisha tabaka hilo la akili kupitia dasibodi ya bure na nambari wazi. Kazi tofauti, bidhaa tofauti.",
-      "q11": "Ni leseni gani ya World Monitor ninayohitaji?",
-      "a11": "Chagua kulingana na nani atakayetumia matokeo. Leseni ya Personal ya Pro ni kwa mtu mmoja anayetumia World Monitor kwa utafiti na maamuzi yao. Pro Business inaruhusu mtumiaji mmoja aliyepewa leseni kuutumia kwa kazi ya kampuni au mteja, zana za ndani, na ripoti. API Starter inakamatia matumizi ya API ndani ya taasisi moja, bila kusambaza mteja. API Business inaruhusu taasisi hiyo kuingeza data ya World Monitor katika bidhaa na huduma kwa wateja wake. Enterprise inakamatia viti vya kaida, kuweka lebo, na usambazaji. Leseni hizi za usomaji wa sukari ni tofauti na leseni za nambari ya AGPL/MIT. Masharti kamili: worldmonitor.app/docs/terms.",
+      "q10": "Kwa nini Penoptes si Palantir?",
+      "a10": "Palantir inafanya data ya taasisi operative ndani ya taasisi hiyo. Penoptes inaanza kutoka upande mwingine: inakusanya, kurekezesha, kuhusiana, na kufuatilia data ya dunia nyingi, kisha kuchapisha tabaka hilo la akili kupitia dasibodi ya bure na nambari wazi. Kazi tofauti, bidhaa tofauti.",
+      "q11": "Ni leseni gani ya Penoptes ninayohitaji?",
+      "a11": "Chagua kulingana na nani atakayetumia matokeo. Leseni ya Personal ya Pro ni kwa mtu mmoja anayetumia Penoptes kwa utafiti na maamuzi yao. Pro Business inaruhusu mtumiaji mmoja aliyepewa leseni kuutumia kwa kazi ya kampuni au mteja, zana za ndani, na ripoti. API Starter inakamatia matumizi ya API ndani ya taasisi moja, bila kusambaza mteja. API Business inaruhusu taasisi hiyo kuingeza data ya Penoptes katika bidhaa na huduma kwa wateja wake. Enterprise inakamatia viti vya kaida, kuweka lebo, na usambazaji. Leseni hizi za usomaji wa sukari ni tofauti na leseni za nambari ya AGPL/MIT. Masharti kamili: penoptes.space/docs/terms.",
       "sub": "{{answers}} majibu ya moja kwa moja kuhusu bei, data, arifa na upatikanaji wa AI. Muhtasari: dashboard hiyo inagharimu $0, haihitaji akaunti, na msimbo ni open source chini ya AGPL-3.0.",
       "q12": "Ni programu gani bora zaidi ya kufuatilia migogoro na misukosuko ya dunia inayoripotiwa kwenye habari?",
-      "a12": "World Monitor ni chaguo la bure na la chanzo huria: hutiririsha milisho {{feeds}} ya habari na OSINT kutoka kwa watoa huduma {{providers}} waliotajwa kwa majina kwenye ramani moja ya dunia ya moja kwa moja yenye aina {{mapLayers}} za tabaka za ramani, ikijumuisha siasa za kijiografia, masoko, usafirishaji wa majini, usafiri wa anga na usalama wa mtandao. Huiunganisha ili misukosuko inayotokea kwa pamoja ionekane kabla ya kuingia kwenye vichwa vya habari. Ili kuilinganisha na zana nyingine, angalia worldmonitor.app/compare/best-geopolitical-risk-dashboards."
+      "a12": "Penoptes ni chaguo la bure na la chanzo huria: hutiririsha milisho {{feeds}} ya habari na OSINT kutoka kwa watoa huduma {{providers}} waliotajwa kwa majina kwenye ramani moja ya dunia ya moja kwa moja yenye aina {{mapLayers}} za tabaka za ramani, ikijumuisha siasa za kijiografia, masoko, usafirishaji wa majini, usafiri wa anga na usalama wa mtandao. Huiunganisha ili misukosuko inayotokea kwa pamoja ionekane kabla ya kuingia kwenye vichwa vya habari. Ili kuilinganisha na zana nyingine, angalia penoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Ramani ya dunia haikusubiri.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Kwa maneno yao",
-      "title": "Watu wanasema nini kuhusu World Monitor",
-      "sub": "Watu {{users}} katika nchi {{countries}} wametumia World Monitor. The Atlantic iliandika kuihusu tarehe 14 Machi 2026 na El País siku mbili baadaye, na WIRED, The Economic Times, Arabian Business na L'Orient Today pia zimeripoti kuihusu. Haya ndiyo yaliyosemwa na vyombo vya habari na baadhi ya watumiaji.",
+      "title": "Watu wanasema nini kuhusu Penoptes",
+      "sub": "Watu {{users}} katika nchi {{countries}} wametumia Penoptes. The Atlantic iliandika kuihusu tarehe 14 Machi 2026 na El País siku mbili baadaye, na WIRED, The Economic Times, Arabian Business na L'Orient Today pia zimeripoti kuihusu. Haya ndiyo yaliyosemwa na vyombo vya habari na baadhi ya watumiaji.",
       "translatedJa": "Imetafsiriwa kutoka Kijapani",
       "prev": "Nukuu zilizotangulia",
       "next": "Nukuu zaidi"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Nchi ya kuokolea",
-    "title": "Habari mpya katika World Monitor",
+    "title": "Habari mpya katika Penoptes",
     "subtitle": "Sifa mpya kutoka siku 30 zilizopita — marekebisho na mabomba hayajajumuishwa.",
     "proTag": "Pro",
-    "m1": "Programu ya ChatGPT — World Monitor ndani ya ChatGPT yenye mionekano ya skrini nzima ya habari na nchi, pamoja na mionekano ya paneli ya pembeni katika Claude na programu-jalizi ya Antigravity",
+    "m1": "Programu ya ChatGPT — Penoptes ndani ya ChatGPT yenye mionekano ya skrini nzima ya habari na nchi, pamoja na mionekano ya paneli ya pembeni katika Claude na programu-jalizi ya Antigravity",
     "m2": "Orbital Watch — satelaiti za kupiga picha zinapopita juu ya eneo lolote, pamoja na picha za kumbukumbu, ulinganisho wa kabla na baada, na njia za mapito kwenye ramani",
     "m3": "Ufuatiliaji wa moja kwa moja wa AIS katika Mlango-bahari wa Hormuz na Bab el-Mandeb — mapito ya meli za mafuta, mtiririko wa njia mbadala kupitia Fujairah, na safu ya ramani ya uhamishaji wa mizigo kutoka meli moja kwenda nyingine katika Ghuba ya Oman",
     "m4": "Mchambuzi wa AI anayeelea — yuko kando ya ramani wakati wote, hufungua paneli, hubadilisha safu na hukuza ramani kuelekea nchi akiwa na chaguo la kutengua papo hapo, pamoja na onyesho la awali la bure",

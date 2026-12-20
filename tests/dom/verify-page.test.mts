@@ -447,7 +447,7 @@ describe('physical verification client and glass-box renderer (#11764)', () => {
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const isSearch = (input: unknown) => String(input).startsWith(`${CLAIM_HEADLINES_URL}?`);
-const claimOf = (input: unknown) => new URL(String(input), 'https://www.worldmonitor.app').searchParams.get('claim') ?? '';
+const claimOf = (input: unknown) => new URL(String(input), 'https://app.penoptes.space').searchParams.get('claim') ?? '';
 
 // Claim searches get the fake server's answer, fact-check lookups get FACT_CHECKS,
 // and physical corroboration lookups get PHYSICAL_FIXTURE.

@@ -57,7 +57,7 @@ describe('a2a: agent card contract', () => {
     assert.equal(card.protocolVersion, '0.3.0');
     assert.ok(card.name && typeof card.name === 'string');
     assert.ok(card.description && card.description.length > 50, 'description must be substantive');
-    assert.equal(card.url, 'https://www.worldmonitor.app/a2a');
+    assert.equal(card.url, 'https://app.penoptes.space/a2a');
     assert.equal(card.preferredTransport, 'JSONRPC');
     assert.ok(card.version && typeof card.version === 'string');
     assert.ok(Array.isArray(card.defaultInputModes) && card.defaultInputModes.length > 0);
@@ -67,7 +67,7 @@ describe('a2a: agent card contract', () => {
   it('advertises the deployed JSON-RPC service in supportedInterfaces', () => {
     assert.ok(Array.isArray(card.supportedInterfaces) && card.supportedInterfaces.length > 0);
     assert.deepEqual(card.supportedInterfaces, [{
-      url: 'https://www.worldmonitor.app/a2a',
+      url: 'https://app.penoptes.space/a2a',
       protocolBinding: 'JSONRPC',
       protocolVersion: '0.3',
     }]);
@@ -126,7 +126,7 @@ describe('a2a: JSON-RPC endpoint', () => {
 
   function post(body) {
     return handler(
-      new Request('https://worldmonitor.app/a2a', {
+      new Request('https://penoptes.space/a2a', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-real-ip': '203.0.113.42' },
         body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -277,10 +277,10 @@ describe('a2a: JSON-RPC endpoint', () => {
   });
 
   it('GET → 405 with Allow header; OPTIONS → 204 with CORS', async () => {
-    const get = await handler(new Request('https://worldmonitor.app/a2a', { method: 'GET' }));
+    const get = await handler(new Request('https://penoptes.space/a2a', { method: 'GET' }));
     assert.equal(get.status, 405);
     assert.equal(get.headers.get('Allow'), 'POST, OPTIONS');
-    const options = await handler(new Request('https://worldmonitor.app/a2a', { method: 'OPTIONS' }));
+    const options = await handler(new Request('https://penoptes.space/a2a', { method: 'OPTIONS' }));
     assert.equal(options.status, 204);
     assert.equal(options.headers.get('Access-Control-Allow-Origin'), '*');
   });

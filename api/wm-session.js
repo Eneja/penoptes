@@ -89,11 +89,11 @@ async function hadValidSessionCookie(req) {
 
 function shouldUseSharedCookieDomain(req) {
   const host = (req.headers.get('host') || new URL(req.url).hostname).toLowerCase();
-  return host === 'worldmonitor.app' || host.endsWith('.worldmonitor.app');
+  return host === 'penoptes.space' || host.endsWith('.penoptes.space');
 }
 
 function cookieDomainAttribute(req) {
-  return shouldUseSharedCookieDomain(req) ? '; Domain=.worldmonitor.app' : '';
+  return shouldUseSharedCookieDomain(req) ? '; Domain=.penoptes.space' : '';
 }
 
 function sessionCookie(req, name, value) {
@@ -102,7 +102,7 @@ function sessionCookie(req, name, value) {
 
 /**
  * Host-only Max-Age=0 tombstone for the same name/path. An older api-host
- * wm-session (no Domain) would otherwise shadow the new Domain=.worldmonitor.app
+ * wm-session (no Domain) would otherwise shadow the new Domain=.penoptes.space
  * cookie: browsers send both, and first-match readers keep the stale host-only
  * value. Only emit this on shared-domain production hosts.
  */
@@ -111,7 +111,7 @@ function hostOnlySessionTombstone() {
 }
 
 function clearReadableCookie(name) {
-  return `${name}=; Domain=.worldmonitor.app; Path=/; Max-Age=0; Secure; SameSite=Lax`;
+  return `${name}=; Domain=.penoptes.space; Path=/; Max-Age=0; Secure; SameSite=Lax`;
 }
 
 function normalizeLegacyKey(value) {

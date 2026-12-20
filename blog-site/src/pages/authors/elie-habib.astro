@@ -7,9 +7,9 @@ const posts = (await getCollection('blog'))
   .filter((post) => (post.data.author || DEFAULT_AUTHOR) === DEFAULT_AUTHOR)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const profileUrl = 'https://www.worldmonitor.app/blog/authors/elie-habib/';
+const profileUrl = 'https://app.penoptes.space/blog/authors/elie-habib/';
 const personId = `${profileUrl}#person`;
-const description = 'Founder of World Monitor and former Anghami CEO, Elie Habib writes about open-source intelligence, OSINT, markets, AI, and building useful public data tools.';
+const description = 'Founder of Penoptes and former Anghami CEO, Elie Habib writes about open-source intelligence, OSINT, markets, AI, and building useful public data tools.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -18,7 +18,7 @@ const jsonLd = {
       '@type': 'ProfilePage',
       '@id': `${profileUrl}#profile`,
       url: profileUrl,
-      name: 'Elie Habib — World Monitor',
+      name: 'Elie Habib — Penoptes',
       description,
       mainEntity: { '@id': personId },
       speakable: {
@@ -32,9 +32,9 @@ const jsonLd = {
       name: 'Elie Habib',
       url: profileUrl,
       image: 'https://unavatar.io/github/koala73',
-      jobTitle: 'Founder of World Monitor',
+      jobTitle: 'Founder of Penoptes',
       worksFor: {
-        '@id': 'https://www.worldmonitor.app/#organization',
+        '@id': 'https://app.penoptes.space/#organization',
       },
       sameAs: [
         'https://x.com/eliehabib',
@@ -58,14 +58,14 @@ const jsonLd = {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'World Monitor',
-          item: 'https://www.worldmonitor.app/',
+          name: 'Penoptes',
+          item: 'https://app.penoptes.space/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Blog',
-          item: 'https://www.worldmonitor.app/blog/',
+          item: 'https://app.penoptes.space/blog/',
         },
         {
           '@type': 'ListItem',
@@ -82,7 +82,7 @@ const jsonLd = {
 <Base
   title="Elie Habib"
   description={description}
-  metaTitle="Elie Habib, Founder of World Monitor"
+  metaTitle="Elie Habib, Founder of Penoptes"
   canonicalUrl={profileUrl}
   ogType="profile"
   jsonLd={jsonLd}
@@ -101,20 +101,20 @@ const jsonLd = {
       <div>
         <p class="author-page-label">Author</p>
         <h1>Elie Habib</h1>
-        <p class="author-page-role">Founder of World Monitor</p>
+        <p class="author-page-role">Founder of Penoptes</p>
       </div>
     </header>
 
     <div class="prose author-page-bio">
       <p>
-        Elie Habib is the founder of World Monitor, an open-source platform for real-time global
+        Elie Habib is the founder of Penoptes, an open-source platform for real-time global
         intelligence. He previously co-founded and led Anghami (NASDAQ: ANGH). His work focuses on
         making geopolitical, market, infrastructure, and
         public-source intelligence accessible to analysts, journalists, developers, and the public.
       </p>
       <p>
         Follow Elie on <a href="https://x.com/eliehabib" rel="me noopener noreferrer">X</a> or
-        inspect the project on <a href="https://github.com/koala73/worldmonitor" rel="noopener noreferrer">GitHub</a>.
+        inspect the project on <a href="https://github.com/Eneja/penoptes" rel="noopener noreferrer">GitHub</a>.
       </p>
     </div>
 

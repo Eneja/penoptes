@@ -1,6 +1,6 @@
 ---
 title: "Health Endpoints"
-description: "Two health endpoints World Monitor exposes for monitoring data pipeline integrity — Edge Runtime handlers querying Upstash Redis for system state."
+description: "Two health endpoints Penoptes exposes for monitoring data pipeline integrity — Edge Runtime handlers querying Upstash Redis for system state."
 ---
 
 ## `/api/health`
@@ -122,7 +122,7 @@ The seeder validates every page before it replaces the snapshot. A verified empt
 
 The consumer-prices-core service exposes `GET /wm/consumer-prices/v1/coverage?market=ae` (the service API key is required). Its response includes attempted, completed, failed, and validator-rejected page counts for the market and each active retailer. `status` is `healthy`, `partial`, or `degraded`; a partial result remains publishable, while a rejected observation is never admitted merely to improve the coverage count. The publisher writes the same snapshot to `consumer-prices:coverage:<market>` and includes its aggregate completion ratio in `seed-meta`, so `/api/health` can distinguish a fresh partial run from a stopped producer.
 
-This operational contract complements, rather than replaces, the source-quality work in [#5445](https://github.com/koala73/worldmonitor/issues/5445) and [#5811](https://github.com/koala73/worldmonitor/issues/5811).
+This operational contract complements, rather than replaces, the source-quality work in [#5445](https://github.com/Eneja/penoptes/issues/5445) and [#5811](https://github.com/Eneja/penoptes/issues/5811).
 
 ### Cross-wording matcher
 
@@ -607,7 +607,7 @@ is `COVERAGE_DEGRADED`, unconditionally. The window is kept in source as the
 audit record of what was granted and until when — it is deliberately *not*
 reopened, because the producer has since published the block and re-granting the
 softening would undo exactly the bound
-[#6111](https://github.com/koala73/worldmonitor/issues/6111) asked for.
+[#6111](https://github.com/Eneja/penoptes/issues/6111) asked for.
 
 In steady state, therefore, **`contentFreshnessPendingUntil` is not emitted at
 all.** It appears only while some key's window is open, which today means only
@@ -640,7 +640,7 @@ single producer cadence from which to derive a safe deadline. This path never
 softens a meta-bearing content-freshness failure. A scheduled content schema
 must use `contentFreshnessActivation` and its reviewed window instead. This
 closes the clean-absent activation gap in
-[#6111](https://github.com/koala73/worldmonitor/issues/6111).
+[#6111](https://github.com/Eneja/penoptes/issues/6111).
 
 Any check whose verdict rested on an unreadable marker carries
 `activationUnknown: true`, on both endpoints and in every status. Without it the
@@ -820,14 +820,14 @@ run within one week; confirm the probe count, summary, and any incident issue.
 
 ```bash
 # Full health check (requires an operator API key)
-curl -s https://api.worldmonitor.app/api/health \
+curl -s https://api.penoptes.space/api/health \
   -H "X-WorldMonitor-Key: $WORLDMONITOR_API_KEY" | jq .
 
 # Compact (problems only)
-curl -s "https://api.worldmonitor.app/api/health?compact=1" | jq .
+curl -s "https://api.penoptes.space/api/health?compact=1" | jq .
 
 # UptimeRobot / monitoring: check HTTP status code
-curl -o /dev/null -s -w "%{http_code}" "https://api.worldmonitor.app/api/health?compact=1"
+curl -o /dev/null -s -w "%{http_code}" "https://api.penoptes.space/api/health?compact=1"
 # Returns 503 for REDIS_DOWN or REFRESH_PENDING; 200 for evaluated health
 # state — the verdict (HEALTHY/WARNING/DEGRADED/UNHEALTHY) is in the body's `status`.
 ```
@@ -950,8 +950,8 @@ A `stale` or `error` here alongside an `ok` collector means canonical data is fi
 ### Example Request
 
 ```bash
-curl -s https://api.worldmonitor.app/api/seed-health \
-  -H "Origin: https://worldmonitor.app" | jq .
+curl -s https://api.penoptes.space/api/seed-health \
+  -H "Origin: https://penoptes.space" | jq .
 ```
 
 ## Integration with Monitoring Tools
@@ -966,7 +966,7 @@ Use `/api/health?compact=1` as the public monitor URL. The HTTP status code dist
 
 An HTTP-status-only monitor catches unavailable verdicts, including refresh contention, but **not** degraded/unhealthy availability. For those, add a keyword monitor.
 
-Point the keyword monitor at `https://api.worldmonitor.app/api/health?compact=1` and alert when the compact token `"status":"HEALTHY"` (no space after the colon) is **absent** from the response body. Compact mode serializes with no indentation, so this exact token is stable regardless of formatting.
+Point the keyword monitor at `https://api.penoptes.space/api/health?compact=1` and alert when the compact token `"status":"HEALTHY"` (no space after the colon) is **absent** from the response body. Compact mode serializes with no indentation, so this exact token is stable regardless of formatting.
 
 This keyword monitor measures availability. A `HEALTHY` response can still carry contained warnings. A strict data-quality monitor must also alert when `summary.warn` is greater than zero and inspect `problems` for the affected sources.
 
@@ -978,7 +978,7 @@ Parse the JSON response to build granular alerts:
 
 ```bash
 # Alert on any critical keys
-STATUS=$(curl -s "https://api.worldmonitor.app/api/health?compact=1")
+STATUS=$(curl -s "https://api.penoptes.space/api/health?compact=1")
 CRIT=$(echo "$STATUS" | jq '.summary.crit')
 if [ "$CRIT" -gt 0 ]; then
   echo "CRITICAL: $CRIT data keys empty"
@@ -1045,7 +1045,7 @@ RPC parity. Do not retry denied access or substitute credentials to obtain it.
 Retain the original incident deadline separately when new source content advances
 the derived content boundary. A passing checkpoint is not ongoing monitoring.
 
-Wildfire acceptance targets the primary-retry repair in [PR #7701](https://github.com/koala73/worldmonitor/pull/7701). Its producer emits `trying primary retry`. An older producer's `trying secondary` message does not prove that repair. Use #7701's merge commit as the required revision after it merges.
+Wildfire acceptance targets the primary-retry repair in [PR #7701](https://github.com/Eneja/penoptes/pull/7701). Its producer emits `trying primary retry`. An older producer's `trying secondary` message does not prove that repair. Use #7701's merge commit as the required revision after it merges.
 
 Each observation checks the active image, commit ancestry, and configured cron. Source success must advance after both the baseline and the first observation that verifies that image. Deployment changes reset the run sequence. A source failure or a missed member observation also breaks consecutive proof. Polls with the same success time do not add runs.
 

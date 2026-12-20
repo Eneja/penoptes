@@ -38,7 +38,7 @@ function setUrl(href: string): void {
 
 before(() => {
   _loc = { href: '', origin: '', pathname: '', search: '', hash: '' };
-  setUrl('https://www.worldmonitor.app/dashboard');
+  setUrl('https://app.penoptes.space/dashboard');
   Object.defineProperty(globalThis, 'sessionStorage', {
     configurable: true,
     get: () => _sessionStorage,
@@ -75,7 +75,7 @@ const {
 
 const GRANT = 'pn7c2d3kwfykbagx4nv62t3pnd8gtaps';
 const TOKEN = 'v1.1793953325257.01e51e85f422fd9f';
-const INVITE_URL = `https://www.worldmonitor.app/dashboard?accept-business-invite=${GRANT}&token=${TOKEN}`;
+const INVITE_URL = `https://app.penoptes.space/dashboard?accept-business-invite=${GRANT}&token=${TOKEN}`;
 
 /** What setupUrlStateSync writes once the map is up. */
 function runMapUrlSync(): void {
@@ -92,12 +92,12 @@ function runMapUrlSync(): void {
 beforeEach(() => {
   _sessionStorage = new MemoryStorage();
   resetBusinessInviteMemoryForTests();
-  setUrl('https://www.worldmonitor.app/dashboard');
+  setUrl('https://app.penoptes.space/dashboard');
 });
 
 describe('Enterprise invite links', () => {
   const MEMBER = 'k17enterprisememberrow0000000001';
-  const ENTERPRISE_URL = `https://www.worldmonitor.app/dashboard?accept-enterprise-invite=${MEMBER}&token=${TOKEN}`;
+  const ENTERPRISE_URL = `https://app.penoptes.space/dashboard?accept-enterprise-invite=${MEMBER}&token=${TOKEN}`;
 
   it('captures the link as an Enterprise invite and strips its params', () => {
     setUrl(`${ENTERPRISE_URL}&country=UA`);
@@ -175,16 +175,16 @@ describe('captureBusinessInviteFromUrl', () => {
   it('a newer invite link replaces a stored one', () => {
     setUrl(INVITE_URL);
     captureBusinessInviteFromUrl();
-    setUrl('https://www.worldmonitor.app/dashboard?accept-business-invite=newgrant&token=newtoken');
+    setUrl('https://app.penoptes.space/dashboard?accept-business-invite=newgrant&token=newtoken');
     captureBusinessInviteFromUrl();
     assert.deepEqual(loadPendingBusinessInvite(), { grantId: 'newgrant', token: 'newtoken' });
   });
 
   it('ignores a link carrying only one of the two params, and does not strip a lone token', () => {
-    setUrl('https://www.worldmonitor.app/dashboard?accept-business-invite=abc');
+    setUrl('https://app.penoptes.space/dashboard?accept-business-invite=abc');
     assert.equal(captureBusinessInviteFromUrl(), null);
     assert.equal(loadPendingBusinessInvite(), null);
-    setUrl('https://www.worldmonitor.app/dashboard?token=unrelated');
+    setUrl('https://app.penoptes.space/dashboard?token=unrelated');
     assert.equal(captureBusinessInviteFromUrl(), null);
     assert.equal(new URLSearchParams(_loc.search).get('token'), 'unrelated');
   });
@@ -216,7 +216,7 @@ describe('clearPendingBusinessInvite', () => {
   it('leaves a newer invite captured while the older accept was in flight', () => {
     setUrl(INVITE_URL);
     const older = captureBusinessInviteFromUrl()!;
-    setUrl('https://www.worldmonitor.app/dashboard?accept-business-invite=newgrant&token=newtoken');
+    setUrl('https://app.penoptes.space/dashboard?accept-business-invite=newgrant&token=newtoken');
     captureBusinessInviteFromUrl();
     clearPendingBusinessInvite(older);
     assert.deepEqual(loadPendingBusinessInvite(), { grantId: 'newgrant', token: 'newtoken' });

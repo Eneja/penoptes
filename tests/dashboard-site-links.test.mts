@@ -34,7 +34,7 @@ describe('dashboard site links (#10461)', () => {
     for (const { href } of DASHBOARD_EXTERNAL_SITE_LINKS) {
       assert.ok(html.includes(`href="${href}"`), `missing ${href}`);
     }
-    assert.match(html, /aria-label="World Monitor site"/);
+    assert.match(html, /aria-label="Penoptes site"/);
     assert.match(html, /class="dashboard-site-links-row"/);
   });
 
@@ -42,7 +42,7 @@ describe('dashboard site links (#10461)', () => {
     assert.equal(resolveDashboardSiteOrigin({ isDesktopApp: false, hostname: 'localhost' }), '');
     assert.equal(resolveDashboardSiteOrigin({ isDesktopApp: false, hostname: 'dash.example.com' }), '');
     assert.equal(
-      resolveDashboardSiteOrigin({ isDesktopApp: false, hostname: 'www.worldmonitor.app' }),
+      resolveDashboardSiteOrigin({ isDesktopApp: false, hostname: 'app.penoptes.space' }),
       DASHBOARD_SITE_ORIGIN,
     );
     assert.equal(

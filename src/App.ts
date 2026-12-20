@@ -1021,7 +1021,7 @@ export class App {
       const panel = this.state.panels['oil-inventories'] as OilInventoriesPanel | undefined;
       if (panel) primeTask('oil-inventories', () => panel.fetchData());
     }
-    // Energy Atlas panels — each self-fetches via bootstrap cache + RPC fallback
+    // Penoptes Energy panels — each self-fetches via bootstrap cache + RPC fallback
     // (scripts/seed-pipelines-{gas,oil}.mjs, seed-storage-facilities.mjs,
     // seed-fuel-shortages.mjs, seed-energy-disruptions.mjs). Without these
     // primeTask wires the panels sit at showLoading() forever because
@@ -2659,7 +2659,7 @@ export class App {
     captureBusinessInviteFromUrl();
 
     // Self-hosted installs: ask the sidecar for the desktop-key verdict. Never
-    // awaited; a no-op on worldmonitor.app and in the desktop app.
+    // awaited; a no-op on penoptes.space and in the desktop app.
     startSelfHostKeyService();
 
     window.addEventListener(I18N_RESOURCES_LOADED_EVENT, this.handleI18nResourcesLoaded);
@@ -2901,7 +2901,7 @@ export class App {
     // Pro-loader fan-out runs on EITHER Clerk auth changes OR Convex
     // entitlement changes — Pro can come from either signal (Clerk
     // user.role === 'pro' OR Convex tier >= 1 via Dodo). User-reported
-    // on commodity.worldmonitor.app: Trade Policy panel stuck at "Loading…"
+    // on commodity.penoptes.space: Trade Policy panel stuck at "Loading…"
     // for a Pro Monthly subscriber because the original listener only
     // watched subscribeAuthState (Clerk-only); Convex Free→Pro transitions
     // never re-fired loadTradePolicy. Same root cause as PR #3409 layer-unlock.

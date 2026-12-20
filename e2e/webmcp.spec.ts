@@ -55,12 +55,12 @@ const HOMEPAGE_TOOL_NAMES = [
   'update_theme_preference',
 ];
 const PRODUCTION_DASHBOARDS = [
-  { origin: 'https://www.worldmonitor.app', variant: 'full' },
-  { origin: 'https://tech.worldmonitor.app', variant: 'tech' },
-  { origin: 'https://finance.worldmonitor.app', variant: 'finance' },
-  { origin: 'https://commodity.worldmonitor.app', variant: 'commodity' },
-  { origin: 'https://happy.worldmonitor.app', variant: 'happy' },
-  { origin: 'https://energy.worldmonitor.app', variant: 'energy' },
+  { origin: 'https://app.penoptes.space', variant: 'full' },
+  { origin: 'https://tech.penoptes.space', variant: 'tech' },
+  { origin: 'https://finance.penoptes.space', variant: 'finance' },
+  { origin: 'https://commodity.penoptes.space', variant: 'commodity' },
+  { origin: 'https://happy.penoptes.space', variant: 'happy' },
+  { origin: 'https://energy.penoptes.space', variant: 'energy' },
 ] as const;
 
 test.beforeEach(async ({ page }) => {
@@ -2264,12 +2264,12 @@ test.describe('top-level WebMCP dashboard contract', () => {
         });
       }
 
-      const homepageResponse = await page.goto('https://www.worldmonitor.app/', {
+      const homepageResponse = await page.goto('https://app.penoptes.space/', {
         waitUntil: 'domcontentloaded',
       });
       expect(homepageResponse).not.toBeNull();
       expect(homepageResponse!.status()).toBe(200);
-      expect(homepageResponse!.url()).toBe('https://www.worldmonitor.app/');
+      expect(homepageResponse!.url()).toBe('https://app.penoptes.space/');
       const homepageHeaders = homepageResponse!.headers();
       expect(homepageHeaders['origin-agent-cluster']).toBe('?1');
       expect(homepageHeaders['origin-trial']).toBeTruthy();
@@ -2283,17 +2283,17 @@ test.describe('top-level WebMCP dashboard contract', () => {
         (await document.modelContext!.getTools()).map((tool) => tool.name).sort()
       ));
 
-      await page.goto('https://www.worldmonitor.app/dashboard', { waitUntil: 'domcontentloaded' });
+      await page.goto('https://app.penoptes.space/dashboard', { waitUntil: 'domcontentloaded' });
       await expect.poll(async () => page.evaluate(async () => (
         (await document.modelContext?.getTools())?.map((tool) => tool.name).sort() ?? []
       )), { timeout: 60_000 }).toEqual(DASHBOARD_TOOL_NAMES);
       const embedResponsePromise = page.waitForResponse((response) => (
-        response.url() === 'https://tech.worldmonitor.app/embed'
+        response.url() === 'https://tech.penoptes.space/embed'
       ));
       await page.evaluate(() => {
         const iframe = document.createElement('iframe');
         iframe.id = 'webmcp-cross-origin-denial';
-        iframe.src = 'https://tech.worldmonitor.app/embed';
+        iframe.src = 'https://tech.penoptes.space/embed';
         document.body.appendChild(iframe);
       });
       const embedResponse = await embedResponsePromise;
@@ -2306,7 +2306,7 @@ test.describe('top-level WebMCP dashboard contract', () => {
       }, {
         message: 'cross-origin embed frame attachment',
         timeout: 30_000,
-      }).toBe('https://tech.worldmonitor.app/embed');
+      }).toBe('https://tech.penoptes.space/embed');
       const iframe = await page.locator('#webmcp-cross-origin-denial').elementHandle();
       const embedFrame = await iframe?.contentFrame();
       expect(embedFrame).toBeTruthy();
@@ -2334,7 +2334,7 @@ test.describe('top-level WebMCP dashboard contract', () => {
         try {
           await provider.registerTool({
             name: 'wmProductionEmbedDeniedProbe',
-            description: 'Must never register inside the public World Monitor embed.',
+            description: 'Must never register inside the public Penoptes embed.',
             inputSchema: { type: 'object', properties: {}, additionalProperties: false },
             execute: () => 'unexpected-success',
           });
@@ -2343,7 +2343,7 @@ test.describe('top-level WebMCP dashboard contract', () => {
         }
         const tools = await provider.getTools().catch(() => []);
         const crossOriginTools = await provider.getTools({
-          fromOrigins: ['https://www.worldmonitor.app'],
+          fromOrigins: ['https://app.penoptes.space'],
         }).catch(() => []);
         return {
           childCrossOriginToolNames: crossOriginTools.map((tool) => tool.name).sort(),
@@ -2365,7 +2365,7 @@ test.describe('top-level WebMCP dashboard contract', () => {
         (await document.modelContext!.getTools({ fromOrigins: [origin] }))
           .map((tool) => tool.name)
           .sort()
-      ), 'https://tech.worldmonitor.app');
+      ), 'https://tech.penoptes.space');
       expect(crossOriginTools).toEqual(parentTools);
       expect(crossOriginTools).not.toContain('wmProductionEmbedDeniedProbe');
 
@@ -2373,7 +2373,7 @@ test.describe('top-level WebMCP dashboard contract', () => {
         deployedSha,
         dashboards,
         homepage: {
-          origin: 'https://www.worldmonitor.app',
+          origin: 'https://app.penoptes.space',
           status: homepageResponse!.status(),
           url: homepageResponse!.url(),
           headers: {
@@ -2384,7 +2384,7 @@ test.describe('top-level WebMCP dashboard contract', () => {
           toolNames: homepageToolNames,
         },
         crossOriginEmbed: {
-          origin: 'https://tech.worldmonitor.app',
+          origin: 'https://tech.penoptes.space',
           path: '/embed',
           originAgentCluster: embedResponse.headers()['origin-agent-cluster'] ?? null,
           originTrialPresent: Boolean(embedResponse.headers()['origin-trial']),

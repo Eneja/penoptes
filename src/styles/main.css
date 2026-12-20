@@ -17163,7 +17163,7 @@ button.popup-link {
     display: none !important;
   }
 
-  /* Mobile: show "World Monitor" instead of "MONITOR" */
+  /* Mobile: show "Penoptes" instead of "MONITOR" */
   .logo {
     display: none;
   }
@@ -27287,7 +27287,7 @@ body.map-width-resizing {
   opacity: 0.7;
 }
 
-/* ── WM Analyst Chat Panel ──────────────────────────────────────── */
+/* ── Penoptes Analyst Chat Panel ──────────────────────────────────────── */
 .chat-analyst-wrapper {
   display: flex;
   flex-direction: column;
@@ -27893,7 +27893,7 @@ body.map-width-resizing {
   cursor: default;
 }
 
-/* WM Analyst — Locked / Free Preview */
+/* Penoptes Analyst — Locked / Free Preview */
 .panel-locked-state.chat-analyst-locked {
   align-items: stretch;
   justify-content: flex-start;
@@ -32823,7 +32823,7 @@ a.media-perspective-headline:hover { color: var(--accent); text-decoration: unde
 }
 
 /* ==========================================================================
-   WM Analyst — Persistent Floating HUD & In-Place Window (#11508)
+   Penoptes Analyst — Persistent Floating HUD & In-Place Window (#11508)
    ========================================================================== */
 
 .analyst-hud-dock {

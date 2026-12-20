@@ -1,5 +1,5 @@
 {
-  "name": "world-monitor",
+  "name": "penoptes",
   "private": true,
   "version": "2.11.11",
   "license": "AGPL-3.0-only",
@@ -396,5 +396,6 @@
     "metro": "0.83.8",
     "stream-json": "$stream-json",
     "katex": "0.18.2"
-  }
+  },
+  "homepage": "https://github.com/Eneja/penoptes"
 }

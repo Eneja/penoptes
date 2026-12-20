@@ -71,7 +71,7 @@ function mockUpstream(body, { contentType = 'text/event-stream', status = 200 } 
 }
 
 function post(body, headers = {}) {
-  return new Request('https://www.worldmonitor.app/api/docs-mcp', {
+  return new Request('https://app.penoptes.space/api/docs-mcp', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -442,7 +442,7 @@ describe('docs-mcp handler', () => {
         headers: upstreamHeaders,
       });
     const res = await handler(
-      new Request('https://www.worldmonitor.app/api/docs-mcp', { method: 'GET', headers: { accept: 'application/json' } }),
+      new Request('https://app.penoptes.space/api/docs-mcp', { method: 'GET', headers: { accept: 'application/json' } }),
     );
     assert.equal(res.status, 405, 'the upstream status is preserved');
     assert.equal(res.headers.get('cache-control'), 'no-store');
@@ -463,7 +463,7 @@ describe('docs-mcp handler', () => {
         headers: { 'content-type': 'application/json', 'set-cookie': 'upstream=value; Path=/' },
       });
     const res = await handler(
-      new Request('https://www.worldmonitor.app/api/docs-mcp', {
+      new Request('https://app.penoptes.space/api/docs-mcp', {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: '{"jsonrpc":"2.0","method":"tools/list","id":1}',
@@ -475,7 +475,7 @@ describe('docs-mcp handler', () => {
 
   it('answers OPTIONS preflight locally with permissive CORS', async () => {
     const res = await handler(
-      new Request('https://www.worldmonitor.app/api/docs-mcp', { method: 'OPTIONS' }),
+      new Request('https://app.penoptes.space/api/docs-mcp', { method: 'OPTIONS' }),
     );
     assert.equal(res.status, 204);
     assert.equal(res.headers.get('access-control-allow-origin'), '*');
@@ -505,7 +505,7 @@ describe('docs-mcp browser navigation', () => {
   };
 
   function get(accept) {
-    return new Request('https://www.worldmonitor.app/api/docs-mcp', {
+    return new Request('https://app.penoptes.space/api/docs-mcp', {
       method: 'GET',
       headers: { accept, 'x-real-ip': '203.0.113.42' },
     });
@@ -513,7 +513,7 @@ describe('docs-mcp browser navigation', () => {
 
   for (const [browser, accept] of Object.entries(BROWSER_ACCEPTS)) {
     it(`redirects a ${browser} page load to the MCP quickstart instead of serving the endpoint JSON`, async () => {
-      const calls = mockUpstream('{"server":{"name":"World Monitor"}}', { contentType: 'application/json' });
+      const calls = mockUpstream('{"server":{"name":"Penoptes"}}', { contentType: 'application/json' });
       const res = await handler(get(accept));
       assert.equal(res.status, 302);
       assert.equal(res.headers.get('location'), '/docs/mcp-quickstart');

@@ -39,7 +39,7 @@ import { checkRateLimit } from '../_rate-limit.js';
 import { getReferralCodeForUser, buildShareUrl } from '../../server/_shared/referral-code';
 
 const PUBLIC_BASE =
-  process.env.WORLDMONITOR_PUBLIC_BASE_URL ?? 'https://worldmonitor.app';
+  process.env.WORLDMONITOR_PUBLIC_BASE_URL ?? 'https://penoptes.space';
 
 /**
  * Bind the Clerk-derived share code to the userId in Convex so that

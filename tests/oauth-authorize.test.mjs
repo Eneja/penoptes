@@ -51,7 +51,7 @@ describe('consentPage — ChatGPT sign-in carries no plan offer', () => {
     const html = await renderHtml(CHATGPT, NONCE);
     assert.match(html, /<p class="cta-note">A free account works\.<\/p>/);
     assert.doesNotMatch(html, /\bPro\b/);
-    assert.doesNotMatch(html, /worldmonitor\.app\/pro/);
+    assert.doesNotMatch(html, /penoptes\.space\/pro/);
     assert.match(html, /<a id="tk" role="button" tabindex="0">Use API key instead<\/a>/);
   });
 
@@ -59,14 +59,14 @@ describe('consentPage — ChatGPT sign-in carries no plan offer', () => {
     const html = await renderHtml(CHATGPT, NONCE);
     const href = html.match(/<a id="pc"[^>]*href="([^"]+)"/)[1].replaceAll('&amp;', '&');
     const u = new URL(href);
-    assert.equal(u.origin + u.pathname, 'https://worldmonitor.app/mcp-grant');
+    assert.equal(u.origin + u.pathname, 'https://penoptes.space/mcp-grant');
     assert.deepEqual([...u.searchParams.entries()], [['nonce', NONCE], ['surface', 'chatgpt']]);
   });
 
   it('keeps the Pro note and links for other clients', async () => {
     const html = await renderHtml(BASE_PARAMS, NONCE);
     assert.match(html, /Pro raises the daily allowance/);
-    assert.match(html, /worldmonitor\.app\/pro/);
+    assert.match(html, /penoptes\.space\/pro/);
   });
 });
 
@@ -74,7 +74,7 @@ describe('consentPage — Pro CTA structure (U4)', () => {
   it('renders the brand-green Pro CTA as a top-level <a> with the apex grant URL', async () => {
     const html = await renderHtml(BASE_PARAMS, NONCE);
     // CTA element exists with stable id and class for U3+settings UI to depend on.
-    assert.match(html, /<a id="pc" class="pro-cta"[^>]*>Sign in to World Monitor<\/a>/);
+    assert.match(html, /<a id="pc" class="pro-cta"[^>]*>Sign in to Penoptes<\/a>/);
     // The free-account note sits under the CTA in its own readable style
     // (#8a8a8a on the #111 card is about 5.5:1), not the dim .hint (#333).
     assert.match(html, /<\/a>\n<p class="cta-note">A free account works\. Pro raises the daily allowance\.<\/p>/);
@@ -84,18 +84,18 @@ describe('consentPage — Pro CTA structure (U4)', () => {
     assert.match(html, /\.pro-cta\{[^}]*background:#2d8a6e/);
   });
 
-  it('Pro CTA href is exactly https://worldmonitor.app/mcp-grant?nonce=<n> — no www, no return_to, no extra params', async () => {
+  it('Pro CTA href is exactly https://penoptes.space/mcp-grant?nonce=<n> — no www, no return_to, no extra params', async () => {
     const html = await renderHtml(BASE_PARAMS, NONCE);
     const m = html.match(/<a id="pc"[^>]*href="([^"]+)"/);
     assert.ok(m, 'pro-cta anchor with href must exist');
     const href = m[1];
     // Exact wire format (the apex page reads oauth:nonce:<nonce> itself; we
     // do NOT forward client_id / redirect_uri / state via URL — U3 contract).
-    assert.equal(href, `https://worldmonitor.app/mcp-grant?nonce=${NONCE}`);
+    assert.equal(href, `https://penoptes.space/mcp-grant?nonce=${NONCE}`);
     // Defense-in-depth structural assertions in case the regex above ever
     // matches an unrelated <a id="pc">.
     const u = new URL(href);
-    assert.equal(u.origin, 'https://worldmonitor.app');
+    assert.equal(u.origin, 'https://penoptes.space');
     assert.equal(u.pathname, '/mcp-grant');
     assert.equal(u.searchParams.get('nonce'), NONCE);
     assert.equal([...u.searchParams.keys()].length, 1, 'no extra query params allowed');
@@ -109,7 +109,7 @@ describe('consentPage — Pro CTA structure (U4)', () => {
     const html = await renderHtml(BASE_PARAMS, weirdNonce);
     const m = html.match(/<a id="pc"[^>]*href="([^"]+)"/);
     assert.ok(m);
-    assert.equal(m[1], 'https://worldmonitor.app/mcp-grant?nonce=a%20b%26c%3Dd');
+    assert.equal(m[1], 'https://penoptes.space/mcp-grant?nonce=a%20b%26c%3Dd');
   });
 
   it('renders the "Use API key instead" disclosure link below the Pro CTA', async () => {
@@ -125,7 +125,7 @@ describe('consentPage — Pro CTA structure (U4)', () => {
     assert.match(html, /<input type="password" id="api_key"/);
     // Existing POST action target must be preserved (nothing about the
     // legacy submit path is changed by U4).
-    assert.match(html, /method="POST" action="https:\/\/api\.worldmonitor\.app\/oauth\/authorize"/);
+    assert.match(html, /method="POST" action="https:\/\/api\.penoptes\.space\/oauth\/authorize"/);
   });
 
   it('inline script wires the disclosure click handler + #api-key fragment + errorMsg auto-show', async () => {
@@ -184,7 +184,7 @@ describe('consentPage — XSS defense for client metadata (U4)', () => {
     // The Pro CTA href is built from the nonce only (NOT from client_name
     // or redirect_uri) — so a malicious client_name CANNOT influence it.
     const m = html.match(/<a id="pc"[^>]*href="([^"]+)"/);
-    assert.equal(m[1], `https://worldmonitor.app/mcp-grant?nonce=${NONCE}`);
+    assert.equal(m[1], `https://penoptes.space/mcp-grant?nonce=${NONCE}`);
   });
 
   it('rejects (via URL constructor) a redirect_uri that fails to parse — production handler allowlists URIs upstream, so consentPage assumes parseable input', async () => {
@@ -201,9 +201,9 @@ describe('consentPage — XSS defense for client metadata (U4)', () => {
   it('"Unknown Client" fallback (handler line ~217) still renders the Pro CTA correctly', async () => {
     const html = await renderHtml({ ...BASE_PARAMS, client_name: 'Unknown Client' }, NONCE);
     assert.match(html, /<div class="client-name">Unknown Client wants access<\/div>/);
-    assert.match(html, /<a id="pc" class="pro-cta"[^>]*>Sign in to World Monitor<\/a>/);
+    assert.match(html, /<a id="pc" class="pro-cta"[^>]*>Sign in to Penoptes<\/a>/);
     const m = html.match(/<a id="pc"[^>]*href="([^"]+)"/);
-    assert.equal(m[1], `https://worldmonitor.app/mcp-grant?nonce=${NONCE}`);
+    assert.equal(m[1], `https://penoptes.space/mcp-grant?nonce=${NONCE}`);
   });
 });
 
@@ -242,7 +242,7 @@ describe('consentPage — preserved invariants (regression guard for U6+)', () =
 
   it('legacy "Get an API key" footer link is preserved', async () => {
     const html = await renderHtml(BASE_PARAMS, NONCE);
-    assert.match(html, /href="https:\/\/www\.worldmonitor\.app\/pro"/);
+    assert.match(html, /href="https:\/\/app\.penoptes\.space\/pro"/);
   });
 
   it('PAGE_HEADERS contract preserved: text/html + DENY + no-store + Pragma', async () => {
@@ -337,12 +337,12 @@ describe('handler — registered redirect_uri removed from the allowlist', () =>
 
   it('GET renders Redirect URI Mismatch and stores no nonce', async () => {
     installRedis();
-    const url = new URL('https://api.worldmonitor.app/oauth/authorize');
+    const url = new URL('https://api.penoptes.space/oauth/authorize');
     url.search = new URLSearchParams({
       client_id: CLIENT_ID, redirect_uri: REMOVED_URI, response_type: 'code',
       code_challenge: 'a'.repeat(43), code_challenge_method: 'S256', state: 's',
     }).toString();
-    const res = await authorizeHandler(new Request(url, { headers: { host: 'api.worldmonitor.app' } }));
+    const res = await authorizeHandler(new Request(url, { headers: { host: 'api.penoptes.space' } }));
     assert.match(await res.text(), /Redirect URI Mismatch/);
     assert.deepEqual(writes.filter((k) => k.startsWith('oauth:')), []);
   });
@@ -354,10 +354,10 @@ describe('handler — registered redirect_uri removed from the allowlist', () =>
       client_id: CLIENT_ID, redirect_uri: REMOVED_URI, code_challenge: 'a'.repeat(43), state: '',
       created_at: Date.now(), bind_hash: await hashOAuthBindValue(bindValue),
     }));
-    const res = await authorizeHandler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+    const res = await authorizeHandler(new Request('https://api.penoptes.space/oauth/authorize', {
       method: 'POST',
       headers: {
-        host: 'api.worldmonitor.app', origin: 'https://api.worldmonitor.app',
+        host: 'api.penoptes.space', origin: 'https://api.penoptes.space',
         'Content-Type': 'application/x-www-form-urlencoded', cookie: `${OAUTH_BIND_COOKIE}=${bindValue}`,
       },
       body: new URLSearchParams({ api_key: ENTERPRISE_KEY, _nonce: 'stale' }).toString(),
@@ -430,9 +430,9 @@ describe('handler — Enterprise Managed Auth setup scope', () => {
     };
   }
 
-  // api.worldmonitor.app redirects to the grant page; a preview host, where the
+  // api.penoptes.space redirects to the grant page; a preview host, where the
   // grant page cannot read the binding cookie, still renders the consent page.
-  function authorizeGet(params, host = 'api.worldmonitor.app') {
+  function authorizeGet(params, host = 'api.penoptes.space') {
     const url = new URL(`https://${host}/oauth/authorize`);
     url.search = new URLSearchParams({
       client_id: CLAUDE_CLIENT, redirect_uri: CLAUDE_REDIRECT, response_type: 'code',
@@ -452,7 +452,7 @@ describe('handler — Enterprise Managed Auth setup scope', () => {
     const res = await authorizeGet({ scope: 'ema_issuer:manage' });
     assert.equal(res.status, 302);
     const nonce = storedNonce();
-    assert.equal(res.headers.get('Location'), `https://worldmonitor.app/mcp-grant?nonce=${nonce.key.slice('oauth:nonce:'.length)}`);
+    assert.equal(res.headers.get('Location'), `https://penoptes.space/mcp-grant?nonce=${nonce.key.slice('oauth:nonce:'.length)}`);
     assert.equal(nonce.data.requested_scope, 'ema_issuer:manage');
   });
 
@@ -462,7 +462,7 @@ describe('handler — Enterprise Managed Auth setup scope', () => {
     const html = await res.text();
     assert.equal(res.status, 200, html.slice(0, 200));
     assert.match(html, /wants to set up Enterprise Managed Auth/);
-    assert.match(html, /Only an admin of your World Monitor Enterprise account can approve\./);
+    assert.match(html, /Only an admin of your Penoptes Enterprise account can approve\./);
     assert.doesNotMatch(html, /Use API key instead/);
     assert.doesNotMatch(html, /<form id="cf"/);
     assert.equal(storedNonce().data.requested_scope, 'ema_issuer:manage');
@@ -495,10 +495,10 @@ describe('handler — Enterprise Managed Auth setup scope', () => {
       client_id: CLAUDE_CLIENT, redirect_uri: CLAUDE_REDIRECT, code_challenge: 'a'.repeat(43), state: '',
       requested_scope: 'ema_issuer:manage', created_at: Date.now(), bind_hash: await hashOAuthBindValue(bindValue),
     }));
-    const res = await authorizeHandler(new Request('https://api.worldmonitor.app/oauth/authorize', {
+    const res = await authorizeHandler(new Request('https://api.penoptes.space/oauth/authorize', {
       method: 'POST',
       headers: {
-        host: 'api.worldmonitor.app', origin: 'https://api.worldmonitor.app',
+        host: 'api.penoptes.space', origin: 'https://api.penoptes.space',
         'Content-Type': 'application/x-www-form-urlencoded', cookie: `${OAUTH_BIND_COOKIE}=${bindValue}`,
       },
       body: new URLSearchParams({ api_key: ENTERPRISE_KEY, _nonce: 'ema' }).toString(),

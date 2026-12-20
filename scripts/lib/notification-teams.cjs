@@ -109,7 +109,7 @@ function buildTeamsAlertPayload(alert) {
   const body = [
     {
       type: 'TextBlock',
-      text: 'WorldMonitor alert',
+      text: 'Penoptes alert',
       size: 'Small',
       weight: 'Bolder',
       color,
@@ -209,7 +209,7 @@ function digestStoryBlock(story) {
  *     stories?: (n: number) => string; more?: (n: number) => string } }} digest
  */
 const ENGLISH_DIGEST_LABELS = {
-  openBrief: 'Open your WorldMonitor Brief',
+  openBrief: 'Open your Penoptes Brief',
   openDashboard: 'Open dashboard',
   execSummary: 'Executive summary',
   stories: (n) => `${n} ${n === 1 ? 'story' : 'stories'}`,

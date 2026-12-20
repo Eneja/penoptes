@@ -168,7 +168,7 @@ describe('search-link ledger', () => {
       [ledger({ [source]: [] }), /1-5 links/],
       [ledger({ [source]: [row('/crises/red-sea-security/')] }), /decided by crisisSlugs/],
       [ledger({ [source]: [row('/blog/posts/a/?utm_source=x')] }), /not a bare path/],
-      [ledger({ [source]: [row('https://www.worldmonitor.app/blog/posts/a/')] }), /not a bare path/],
+      [ledger({ [source]: [row('https://app.penoptes.space/blog/posts/a/')] }), /not a bare path/],
       [ledger({ [source]: [row('/blog/posts/a/', ' ')] }), /needs an anchor/],
       [ledger({ [source]: [row('/blog/posts/a/', 'one two three four five six seven eight nine ten eleven')] }), /needs an anchor/],
       [ledger({ '/crises/red-sea-security/': [row('/blog/posts/a/')] }), /not a chokepoints page/],
@@ -186,7 +186,7 @@ describe('search-link placement', () => {
   const rows = (...hrefs) => hrefs.map((href) => ({ href, anchor: `Anchor ${href}` }));
 
   it('renders the Related block at the end of main with only links the page lacks', () => {
-    const main = '<p><a href="/blog/posts/a/#intro">A</a> <a href="https://www.worldmonitor.app/blog/posts/b/?ref=x">B</a></p>';
+    const main = '<p><a href="/blog/posts/a/#intro">A</a> <a href="https://app.penoptes.space/blog/posts/b/?ref=x">B</a></p>';
     const block = placeSearchLinks(main, '/countries/yemen/', rows('/blog/posts/a/', '/blog/posts/b/', '/countries/yemen/', '/blog/posts/c/'), escapeHtml);
     assert.equal(block, `      <section data-search-links>
       <h2>Related</h2>
@@ -276,7 +276,7 @@ describe('search-links CLI', () => {
       mkdirSync(dirname(join(root, path)), { recursive: true });
       writeFileSync(join(root, path), contents);
     };
-    const row = (key, url, impressions, position) => ({ key, secondKey: `https://www.worldmonitor.app${url}`, clicks: 0, impressions, position });
+    const row = (key, url, impressions, position) => ({ key, secondKey: `https://app.penoptes.space${url}`, clicks: 0, impressions, position });
     const queryPages = buildQueryPages({
       window: { label: '90d' },
       page: {

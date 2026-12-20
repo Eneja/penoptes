@@ -11,7 +11,7 @@ export function glossaryHead(
 ): { title: string; description: string } {
   const description = term.metaDescription ?? term.short;
   return {
-    title: term.metaTitle ?? `${term.abbr ?? term.term} Definition | World Monitor`,
+    title: term.metaTitle ?? `${term.abbr ?? term.term} Definition | Penoptes`,
     description: description.length <= 160
       ? description
       : `${description.slice(0, 157).replace(/\s+\S*$/, '')}...`,

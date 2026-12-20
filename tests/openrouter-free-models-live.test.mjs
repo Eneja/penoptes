@@ -126,8 +126,8 @@ async function requestCompletion(model) {
       ...HEADERS,
       Authorization: `Bearer ${API_KEY}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://worldmonitor.app',
-      'X-Title': 'World Monitor',
+      'HTTP-Referer': 'https://penoptes.space',
+      'X-Title': 'Penoptes',
     },
     body: JSON.stringify({
       model,

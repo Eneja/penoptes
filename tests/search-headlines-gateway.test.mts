@@ -36,8 +36,8 @@ const handler = createDomainGateway([FREE_PATH, ARCHIVE_PATH].map((path) => ({
 })));
 
 function call(path: string, headers: Record<string, string> = {}): Promise<Response> {
-  return handler(new Request(`https://worldmonitor.app${path}?query=hormuz&variant=full&lang=en`, {
-    headers: { Origin: 'https://worldmonitor.app', ...headers },
+  return handler(new Request(`https://penoptes.space${path}?query=hormuz&variant=full&lang=en`, {
+    headers: { Origin: 'https://penoptes.space', ...headers },
   }));
 }
 

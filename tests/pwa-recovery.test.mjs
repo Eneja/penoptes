@@ -50,7 +50,7 @@ function createNavigationHarness({ fetchImpl, offlineResponse = { offline: true 
       addEventListener(type, listener) {
         listeners.set(type, listener);
       },
-      location: { origin: 'https://www.worldmonitor.app' },
+      location: { origin: 'https://app.penoptes.space' },
     },
     setTimeout(callback, delay) {
       const id = ++nextTimerId;
@@ -84,7 +84,7 @@ describe('PWA navigation recovery', () => {
 
     const response = await harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://www.worldmonitor.app/briefs',
+      url: 'https://app.penoptes.space/briefs',
     });
 
     assert.equal(response, networkResponse);
@@ -106,7 +106,7 @@ describe('PWA navigation recovery', () => {
 
     const responsePromise = harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://www.worldmonitor.app/dashboard',
+      url: 'https://app.penoptes.space/dashboard',
     });
     for (const { callback } of [...harness.timers.values()]) callback();
     resolveFetch(networkResponse);
@@ -124,7 +124,7 @@ describe('PWA navigation recovery', () => {
 
     const response = await harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://www.worldmonitor.app/briefs',
+      url: 'https://app.penoptes.space/briefs',
     });
 
     assert.equal(response, offlineResponse);
@@ -136,7 +136,7 @@ describe('PWA navigation recovery', () => {
 
     assert.equal(harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://www.worldmonitor.app/api/health',
+      url: 'https://app.penoptes.space/api/health',
     }), undefined);
     assert.equal(harness.dispatchFetch({
       mode: 'navigate',

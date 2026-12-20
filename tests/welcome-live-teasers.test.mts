@@ -41,7 +41,7 @@ type Overrides = { chokepoints?: Record<string, unknown>; digest?: Record<string
 // symbols it serves and names the rest as NOT_FOUND.
 function productionLikeFetch(overrides: Overrides = {}) {
   return async (input: RequestInfo | URL): Promise<Response> => {
-    const url = new URL(String(input), 'https://www.worldmonitor.app');
+    const url = new URL(String(input), 'https://app.penoptes.space');
     const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
     switch (url.pathname) {
       case '/api/wm-session':

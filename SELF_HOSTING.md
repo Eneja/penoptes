@@ -1,6 +1,6 @@
-# 🌍 Self-Hosting World Monitor
+# 🌍 Self-Hosting Penoptes
 
-Run the full World Monitor stack locally with Docker/Podman.
+Run the full Penoptes stack locally with Docker/Podman.
 
 ## 📋 Prerequisites
 
@@ -13,14 +13,14 @@ Run the full World Monitor stack locally with Docker/Podman.
 Prefer a single command? This does steps 1–4 below (clone, `npm ci`, secrets, start, seed) and is safe to re-run. The `npm ci` and seed steps need Node.js 22.19 or newer on the host; without it the installer starts the stack and skips seeding:
 
 ```bash
-curl -fsSL https://www.worldmonitor.app/install.sh | bash
+curl -fsSL https://app.penoptes.space/install.sh | bash
 ```
 
-Options: `--dir`, `--port`, `--no-seed`, `--build`, `--no-build`. The installer pulls the published images and builds from source only if the pull fails (or with `--build`). Pass them after `bash -s --`, for example `curl -fsSL https://www.worldmonitor.app/install.sh | bash -s -- --port 8080`. Run `scripts/install.sh --help` in a checkout for details. Or follow the manual steps:
+Options: `--dir`, `--port`, `--no-seed`, `--build`, `--no-build`. The installer pulls the published images and builds from source only if the pull fails (or with `--build`). Pass them after `bash -s --`, for example `curl -fsSL https://app.penoptes.space/install.sh | bash -s -- --port 8080`. Run `scripts/install.sh --help` in a checkout for details. Or follow the manual steps:
 
 ```bash
 # 1. Clone and enter the repo
-git clone https://github.com/koala73/worldmonitor.git
+git clone https://github.com/Eneja/penoptes.git
 cd worldmonitor
 npm ci
 
@@ -69,10 +69,10 @@ Native administration routes under `/api/local-` return `403` in Docker mode, in
 - Direct-LLM spend on that route is capped at 50 calls per UTC day per client IP. nginx stamps `X-Real-IP` from `$remote_addr`, so a caller cannot rotate the header to reset the cap. Rotating the session token also does not reset spend.
 - Every other premium route still requires an API key, a Clerk entitlement, or a relayed desktop key. Cloud deployments do not set `LOCAL_API_MODE=docker` and keep key plus entitlement enforcement on this route too.
 
-If another reverse proxy sits in front of the World Monitor container, set
+If another reverse proxy sits in front of the Penoptes container, set
 `WM_TRUSTED_PROXY_CIDRS` to that proxy's IP address or network. Separate multiple
 values with commas, for example `WM_TRUSTED_PROXY_CIDRS=172.20.0.0/16,2001:db8::/32`.
-World Monitor then uses `X-Forwarded-For` only when it comes through those trusted
+Penoptes then uses `X-Forwarded-For` only when it comes through those trusted
 peers, and nginx resolves the original client address recursively. Invalid values
 stop the container at startup. Leave this variable unset for direct connections;
 never trust a network that can contain untrusted clients, because those clients
@@ -82,18 +82,18 @@ could then supply a false forwarded address and evade the per-IP quota.
 
 ## Pro panels with a desktop key
 
-A self-hosted install has no World Monitor accounts, so signing in with a worldmonitor.app account does not unlock anything. A subscriber unlocks Pro panels with a [desktop key](https://www.worldmonitor.app/docs/api-keys#desktop-keys) instead: a `wm_` key created at [worldmonitor.app](https://www.worldmonitor.app) under **Settings → API Keys** with **Create desktop key**. Pro includes 2 desktop keys and Pro Business includes 3.
+A self-hosted install has no Penoptes accounts, so signing in with a penoptes.space account does not unlock anything. A subscriber unlocks Pro panels with a [desktop key](https://app.penoptes.space/docs/api-keys#desktop-keys) instead: a `wm_` key created at [penoptes.space](https://app.penoptes.space) under **Settings → API Keys** with **Create desktop key**. Pro includes 2 desktop keys and Pro Business includes 3.
 
 Sign-in stays off on the stock image. It needs the frontend built with `VITE_CLERK_PUBLISHABLE_KEY`; the `Dockerfile` takes no build argument for it and `.dockerignore` excludes `.env*`, so the browser console logs `[clerk] VITE_CLERK_PUBLISHABLE_KEY not set, auth disabled`, and adding the key to `.env` does not change that. A custom build with the key would also need a Convex deployment and its billing webhooks before entitlements work; this guide covers neither. Premium **API** routes and the MCP server need no desktop key: they answer operator keys from `WORLDMONITOR_VALID_KEYS` (see [Using the MCP server](#-using-the-mcp-server)).
 
-- Each browser user enters their own key in the dashboard's Settings. The API sidecar checks it with `https://api.worldmonitor.app/api/desktop-key/status` and stores it in an HttpOnly `wm-desktop-key` cookie scoped to `/api/` for 30 days. Status checks do not extend that; after 30 days the user enters the key again.
-- Pro panels unlock in that browser only after World Monitor confirms the key. Only desktop keys work; an API Starter or API Business key is reported as not a desktop key.
-- The sidecar forwards that browser's Pro requests (the paths in `shared/selfhost-relay-paths.js`) to World Monitor with the user's key. Usage counts against the key owner's desktop allocation: 7,500 requests per UTC day and 120 per minute, shared with their desktop app. All other requests are served by your install as before.
-- A key World Monitor reports as revoked, lapsed or over its limit stops being forwarded; those requests are served by your install. The key stays saved in the browser until the user removes it or saves another, so a subscription renewed within those 30 days unlocks again without re-entry.
+- Each browser user enters their own key in the dashboard's Settings. The API sidecar checks it with `https://api.penoptes.space/api/desktop-key/status` and stores it in an HttpOnly `wm-desktop-key` cookie scoped to `/api/` for 30 days. Status checks do not extend that; after 30 days the user enters the key again.
+- Pro panels unlock in that browser only after Penoptes confirms the key. Only desktop keys work; an API Starter or API Business key is reported as not a desktop key.
+- The sidecar forwards that browser's Pro requests (the paths in `shared/selfhost-relay-paths.js`) to Penoptes with the user's key. Usage counts against the key owner's desktop allocation: 7,500 requests per UTC day and 120 per minute, shared with their desktop app. All other requests are served by your install as before.
+- A key Penoptes reports as revoked, lapsed or over its limit stops being forwarded; those requests are served by your install. The key stays saved in the browser until the user removes it or saves another, so a subscription renewed within those 30 days unlocks again without re-entry.
 - Only this install's own pages can use the key: requests from another site, another subdomain of your domain, or another port on the same host are never forwarded. Anything served from the dashboard's own origin (same scheme, host and port) is trusted and can use the key, so do not serve other apps under a path on that origin. Over plain HTTP the sidecar checks this with the request's `Referer` against the `X-Forwarded-Host` the bundled nginx sets. If you put your own proxy in front of the sidecar instead, pass the browser's `Host` as `X-Forwarded-Host`, or forwarding stops on HTTP. HTTPS needs nothing extra.
 - Requests from a browser with no key are never forwarded, and that browser stays on the free dashboard. `/api/v2/`, MCP server (`/api/mcp`) and OAuth requests are never forwarded, and operator keys (`WORLDMONITOR_API_KEY`, `WORLDMONITOR_VALID_KEYS`) are never sent with forwarded requests.
-- On a shared install each user enters their own key. There is no operator key that unlocks Pro for every visitor. An API plan is for calling the World Monitor API directly; it does not unlock a shared dashboard.
-- Your server sees each user's key when it forwards requests. Users should create a separate desktop key for any install they do not run themselves, and revoke it at worldmonitor.app when they stop using or trusting that install.
+- On a shared install each user enters their own key. There is no operator key that unlocks Pro for every visitor. An API plan is for calling the Penoptes API directly; it does not unlock a shared dashboard.
+- Your server sees each user's key when it forwards requests. Users should create a separate desktop key for any install they do not run themselves, and revoke it at penoptes.space when they stop using or trusting that install.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -281,7 +281,7 @@ cron runs with a minimal `PATH`. If `node` lives elsewhere, for example under nv
 
 ### Seeding from a container
 
-Instead of the host cron, the `seeders` profile runs the same `./scripts/run-seeders.sh` in a container on the stack network, so the host needs neither Node.js nor `npm ci`. It pulls `ghcr.io/koala73/worldmonitor-seeders`, which holds `scripts/` with its dependencies installed:
+Instead of the host cron, the `seeders` profile runs the same `./scripts/run-seeders.sh` in a container on the stack network, so the host needs neither Node.js nor `npm ci`. It pulls `ghcr.io/eneja/penoptes-seeders`, which holds `scripts/` with its dependencies installed:
 
 ```bash
 docker compose --profile seeders up -d
@@ -458,9 +458,9 @@ curl -s -X POST "$UPSTASH_REDIS_REST_URL/pipeline" \
 ## Privacy switches
 
 By default the dashboard loads some resources from other origins in the
-visitor's browser: the Umami analytics script from `abacus.worldmonitor.app`,
+visitor's browser: the Umami analytics script from `abacus.penoptes.space`,
 YouTube and HLS news streams in the Live News and Live Webcams panels, and
-country boundary overrides from `maps.worldmonitor.app`. An install on a Tor
+country boundary overrides from `maps.penoptes.space`. An install on a Tor
 onion address or an isolated network can turn these off. They are Vite build
 settings, so they apply only to an image you build yourself; the published
 images keep the defaults.
@@ -469,7 +469,7 @@ images keep the defaults.
 |---|---|---|
 | `VITE_ANALYTICS_ENABLED` | `true` | `false` never loads the Umami script, and the build removes its tag from the static pages (`/pro`, `/agent` and the generated pages under `public/`). |
 | `VITE_LIVE_MEDIA_PANELS_ENABLED` | `true` | `false` ships Live News and Live Webcams turned off. A visitor can still turn them on in Settings, and a browser that already saved its panel layout keeps it. |
-| `VITE_COUNTRY_OVERRIDES_URL` | `https://maps.worldmonitor.app/country-boundary-overrides.geojson` | `/data/country-boundary-overrides.geojson` serves the copy bundled in the image from your own origin. |
+| `VITE_COUNTRY_OVERRIDES_URL` | `https://maps.penoptes.space/country-boundary-overrides.geojson` | `/data/country-boundary-overrides.geojson` serves the copy bundled in the image from your own origin. |
 | `VITE_PMTILES_URL` | unset (OpenFreeMap tiles) | URL of your own PMTiles basemap. |
 
 Put them in `.env` and build: `docker compose up -d --build`. Compose passes
@@ -496,7 +496,7 @@ does not run that script, so a default self-hosted install serves none.
 
 ## 🔨 Building from Source
 
-`docker compose pull` (above) fetches the three published images: `ghcr.io/koala73/worldmonitor-selfhosted`, `worldmonitor-ais-relay` and `worldmonitor-redis-rest`, plus `worldmonitor-seeders` under `--profile seeders`. The `main` tag, the default, is rebuilt from `main` on every Docker-related merge and daily, so it matches the `docker-compose.yml` in a fresh clone. Release builds are tagged with their version (no leading `v`) and `latest`; pin one by putting `WM_IMAGE_TAG=<version>` in `.env`, and use the `docker-compose.yml` from the same release. Build from source only if you are modifying the app or need a platform the images do not cover (they are linux/amd64 and linux/arm64).
+`docker compose pull` (above) fetches the three published images: `ghcr.io/eneja/penoptes-selfhosted`, `worldmonitor-ais-relay` and `worldmonitor-redis-rest`, plus `worldmonitor-seeders` under `--profile seeders`. The `main` tag, the default, is rebuilt from `main` on every Docker-related merge and daily, so it matches the `docker-compose.yml` in a fresh clone. Release builds are tagged with their version (no leading `v`) and `latest`; pin one by putting `WM_IMAGE_TAG=<version>` in `.env`, and use the `docker-compose.yml` from the same release. Build from source only if you are modifying the app or need a platform the images do not cover (they are linux/amd64 and linux/arm64).
 
 ```bash
 # Frontend only (for development)
@@ -548,17 +548,17 @@ Docker:
 docker compose --profile '*' down -v
 # 2. Remove the images the stack pulled or built (a local build carries the same
 #    names; replace main with your WM_IMAGE_TAG if you pinned one)
-docker image rm ghcr.io/koala73/worldmonitor-selfhosted:main ghcr.io/koala73/worldmonitor-ais-relay:main ghcr.io/koala73/worldmonitor-redis-rest:main docker.io/redis:7-alpine
+docker image rm ghcr.io/eneja/penoptes-selfhosted:main ghcr.io/eneja/penoptes-ais-relay:main ghcr.io/eneja/penoptes-redis-rest:main docker.io/redis:7-alpine
 # and, if you used the seeders profile:
-docker image rm ghcr.io/koala73/worldmonitor-seeders:main
+docker image rm ghcr.io/eneja/penoptes-seeders:main
 ```
 
 Podman:
 
 ```bash
 uvx podman-compose --profile seeders down -v
-podman image rm ghcr.io/koala73/worldmonitor-selfhosted:main ghcr.io/koala73/worldmonitor-ais-relay:main ghcr.io/koala73/worldmonitor-redis-rest:main docker.io/redis:7-alpine
-podman image rm ghcr.io/koala73/worldmonitor-seeders:main  # if you used the seeders profile
+podman image rm ghcr.io/eneja/penoptes-selfhosted:main ghcr.io/eneja/penoptes-ais-relay:main ghcr.io/eneja/penoptes-redis-rest:main docker.io/redis:7-alpine
+podman image rm ghcr.io/eneja/penoptes-seeders:main  # if you used the seeders profile
 ```
 
 Then remove the clone, which also removes `.env` and `docker-compose.override.yml`:
@@ -655,7 +655,7 @@ that name; on Linux add `- "host.docker.internal:host-gateway"` under
 This section matters only if you publish the bundled documentation; the Docker
 stack does not serve `/docs`.
 
-The bundled documentation identifies `https://www.worldmonitor.app/docs` as its
+The bundled documentation identifies `https://app.penoptes.space/docs` as its
 original location. `docs/docs.json` sets this canonical base for Mintlify, and
 `src/config/docs-locale-seo.ts` uses `DOCS_PUBLIC_ORIGIN` to produce an absolute,
 page-specific canonical and language links.
@@ -668,7 +668,7 @@ exports and proxies that bypass this middleware must set their own indexing
 headers; they retain the canonical metadata only if they preserve it.
 
 The Docker images' nginx configurations send `X-Robots-Tag: noindex, follow` on
-every route. Their pages keep `https://www.worldmonitor.app` canonicals, so a
+every route. Their pages keep `https://app.penoptes.space` canonicals, so a
 self-hosted copy stays out of search results instead of competing with the
 official pages. Visitors and the dashboard are unaffected.
 
@@ -698,7 +698,7 @@ or remove it, and older deployed copies will not receive changes to this repo.
 | 📈 **Predictions** says "Predictions temporarily unavailable" | This panel shows Polymarket and Kalshi contracts from `seed-prediction-markets.mjs`, not the output of `seed-forecasts.mjs`. Run `./scripts/run-seeders.sh` and check its `seed-prediction-markets` line. Forecasts appear in a separate panel, **AI Forecasts**, which is off by default; turn it on in Settings → Panels. If the seeder cannot reach Polymarket at all, it publishes Kalshi contracts only, unless Redis already holds Polymarket contracts, which it keeps. |
 | 🔑 Seeders say "Missing UPSTASH_REDIS_REST_URL" | The variables are not set in your shell. Run the seeders through `./scripts/run-seeders.sh`, which sets them, or follow [Manual seeder invocation](#-manual-seeder-invocation). If the stack is down, seeders fail with connection errors instead. |
 | 📦 `npm ci` fails in Docker build | Lockfile mismatch — regenerate with `docker run --rm -v $(pwd):/app -w /app node:24-alpine npm install --package-lock-only` |
-| 🧵 X, Telegram or RSS proxy requests return 502 with `Hostname resolves to a private/reserved IP address` | The image predates the relay allowlist fix ([#10006](https://github.com/koala73/worldmonitor/pull/10006)). Update and rebuild: `git pull && docker compose up -d --build`. |
+| 🧵 X, Telegram or RSS proxy requests return 502 with `Hostname resolves to a private/reserved IP address` | The image predates the relay allowlist fix ([#10006](https://github.com/Eneja/penoptes/pull/10006)). Update and rebuild: `git pull && docker compose up -d --build`. |
 | 🧵 X or Telegram panels stay empty | The relay needs its own credentials; see [Keys Compose does not pass through](#keys-compose-does-not-pass-through). |
 | 🚢 No vessel data | Set `AISSTREAM_API_KEY` in `.env` and run `docker compose up -d`; Compose passes it to the relay. |
 | 🔥 No wildfire data | Set `NASA_FIRMS_API_KEY` in `.env` and re-run the seeders. |

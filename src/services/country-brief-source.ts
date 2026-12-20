@@ -11,7 +11,7 @@ import { hasPremiumAccess } from '@/services/panel-gating';
 import { HS2_SHORT_LABELS, SEEDED_HS2_CODES } from '../../shared/hs2-sectors';
 
 function createCountryBriefSource(fetcher: typeof fetch & { clear?: () => void; settleMandatoryReads?: (signal?: AbortSignal) => Promise<void>; selectAdmission?: (token: string) => void }, mode: 'website' | 'host') {
-  const base = mode === 'host' ? 'https://www.worldmonitor.app' : getRpcBaseUrl();
+  const base = mode === 'host' ? 'https://app.penoptes.space' : getRpcBaseUrl();
   const options = { fetch: fetcher };
   const intelligence = new IntelligenceServiceClient(base, mode === 'website' ? { fetch: fetchWebsiteCountrySignals } : options);
   const supply = new SupplyChainServiceClient(base, options);

@@ -12,7 +12,7 @@ import { describe, it, beforeEach, afterEach } from 'node:test';
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 const SUB = 'wh_0123456789abcdef01234567';
-const URL_FOR = (id) => `https://worldmonitor.app/api/v2/shipping/webhooks/${id}`;
+const URL_FOR = (id) => `https://penoptes.space/api/v2/shipping/webhooks/${id}`;
 
 async function sha256Hex(text) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
