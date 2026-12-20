@@ -1,0 +1,85 @@
+# Penoptes build plan
+
+Goal: a private, rebranded copy of World Monitor (AGPL-3.0) called **Penoptes**, on the same kind of cloud setup as the original (Vercel, Upstash, Convex, Clerk, Railway). It includes all Pro features, the themed editions (Tech, Finance, Commodity, Happy, Energy), alerts and digests, and the MCP server. Access is invite-only, managed by a superadmin who issues and revokes account access codes and bare guest keys. No payments. No upstream syncing.
+
+## Decisions
+| Topic | Decision |
+|---|---|
+| Audience | Private; superadmin issues and revokes access |
+| Access | Account access codes (full features) **and** bare guest keys (Pro panels and AI in one browser) |
+| Visitors without access | Blocked entirely (private site) |
+| Sign-up | Invite-only (Clerk restricted mode) |
+| Hosting | Vercel + Upstash Redis + Convex + Clerk + Railway |
+| Railway | Merged into 3 services |
+| AI | OpenRouter |
+| Rename depth | Everything users see, plus domains, app IDs and Docker images; internal identifiers kept |
+| Logo | Neutral text placeholder ("P") for now |
+| Domain | Placeholder `penoptes.example` until purchased |
+| Upstream sync | No |
+
+## Phase 0: Preparation
+- Node 24, `npm ci`, baseline build and tests.
+- `penoptes` branch.
+- Prune upstream-only CI (releases, desktop, SDK publishing); keep CI and the Convex deploy.
+- About 10 GB more free disk space needed.
+
+## Phase 1: Rebrand
+- Central brand config: name, short name, domain, support email. Used by `index.html` meta, the installable-app manifest, `src/config/variant-meta.ts`, the SEO configs and edition names.
+- Replace "World Monitor" in all 29 `src/locales/*.json` files.
+- Domain placeholder covering `api.`, `tech.`, `finance.`, `commodity.`, `happy.`, `energy.`, plus every hard-coded origin: CORS (`api/_cors.js`, `server/cors.ts`), CSP (`vercel.json`, `docker/nginx*`), `src/services/runtime.ts`, `src/config/web-origin.ts`, `convex/payments/returnUrlOrigin.ts`, and `api/widget-agent.ts` (proxy URL becomes a setting).
+- Remove links to the original's servers: Umami analytics, the self-host key relay to `api.worldmonitor.app`, desktop download links, install script, X handle, Sentry and DebugBear, docs links.
+- Replace the trademarked logos and icons (`public/favico`, `public/favicon.ico`) with neutral placeholders.
+- Short README rewrite with "Based on World Monitor (AGPL-3.0)" and a link to the public source code.
+- Not renamed: `X-WorldMonitor-*` headers, `WORLDMONITOR_*` / `WM_*` settings variables, cookies, storage keys, Redis keys, the `wm_` key prefix.
+- Update the tests that check user-visible text.
+
+## Phase 2: Remove payments
+- Hide pricing, Upgrade buttons, checkout, the `/pro` page and the billing portal. "Upgrade" prompts become "Enter access code".
+- Leave the Dodo Payments code unused and unconfigured.
+
+## Phase 3: Access system
+- `SUPERADMIN_USER_IDS` (Clerk user IDs) gives a permanent Enterprise plan and admin rights.
+- Convex `accessCodes` table (hashed): label, plan, expiry, maximum uses, redemptions.
+  - Redeeming calls `grantComplimentaryEntitlement`.
+  - Revoking calls `revokeComplimentaryEntitlement` for everyone who redeemed the code.
+- Convex `guestKeys` table (`pnx_…`, hashed): label, plan, expiry, last-used time.
+  - Checked server-side through a Redis cache of about 60 seconds.
+  - Gives only its plan's limits, never the operator bypass.
+- `/admin` page (superadmin only): invite emails (Clerk invitations), create codes and keys (shown once), list them, see redemptions, revoke a code, a key or a user's Pro.
+- Private gate in `middleware.ts`, with the same rules on API routes. Allowed through: signed-in users with access, browsers with a valid guest key, and the sign-in pages and webhooks.
+- Emergency master key via `WORLDMONITOR_VALID_KEYS`.
+- Tests: code redemption, revocation, key expiry, the private gate, admin-only access.
+
+## Phase 4: Cloud setup
+| Service | Role | Likely cost |
+|---|---|---|
+| Vercel | Website and API (likely the Pro plan) | about $20/month |
+| Upstash Redis | Data cache | about $0–20/month |
+| Convex | Accounts data, entitlements, alerts, codes | Free tier probably enough |
+| Clerk | Sign-in and invitations | Free up to 10k users |
+| Railway | 3 merged services (below) | about $15–40/month |
+| OpenRouter | AI | Pay per use |
+
+Railway services:
+- `penoptes-relay`: AIS ship tracking, X and Telegram feeds, widget-builder AI.
+- `penoptes-seeders`: every seeder on a schedule in one container.
+- `penoptes-workers`: one container (supervisord) for notification relay, digests, Scenario, simulation and deep-forecast workers, company monitoring, shipping and incident webhooks.
+
+Dropped: Cloudflare Workers, Umami, the verification desk. First deployment goes to `*.vercel.app`.
+
+## Phase 5: Data, AI and alert keys
+Add keys as they come in. A missing key just leaves its panel empty.
+
+## Phase 6: Verification
+- Test as superadmin, as a code holder, as a guest-key holder, and as a stranger (who must be blocked).
+- Confirm Pro panels load, AI chat works, a test alert arrives, a digest sends, and MCP answers with a key.
+- Check `/api/health` for data coverage.
+
+## Phase 7: Domain
+DNS for the domain and edition subdomains, update the domain setting, verify the domain for email in Resend, update the OAuth redirect URLs.
+
+## What's needed from you (Phase 4 onward)
+- **Required:** Vercel (`vercel login`), Upstash, Convex, Clerk, Railway, OpenRouter.
+- **Alerts:** Resend, a Telegram bot (@BotFather), optional Slack, Discord and Notion apps. Web-push keys are generated locally.
+- **Free data keys:** FRED, EIA, NASA FIRMS, AISStream, Finnhub, Alpha Vantage, ACLED, Cloudflare Radar, UCDP, OpenSky.
+- **Optional paid:** X API, Telegram MTProto, AviationStack.
