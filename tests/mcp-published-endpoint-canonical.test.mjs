@@ -107,7 +107,7 @@ describe('wrong-MCP-URL matcher', () => {
   it('flags alias hosts in any case, with a port or a trailing dot, as the server normalizes them', () => {
     for (const url of [
       'https://WWW.penoptes.space/mcp',
-      'https://www.WorldMonitor.App/mcp',
+      'https://www.Penoptes.Space/mcp',
       'https://app.penoptes.space:443/mcp',
       'https://api.penoptes.space./mcp',
       'HTTPS://Energy.penoptes.space:8443/api/mcp',
@@ -118,7 +118,7 @@ describe('wrong-MCP-URL matcher', () => {
 
   it('flags a non-canonical spelling of the apex endpoint itself', () => {
     for (const url of [
-      'https://WorldMonitor.app/mcp',
+      'https://Penoptes.Space/mcp',
       'https://penoptes.space:443/mcp',
       'https://penoptes.space./mcp',
       'https://penoptes.space:443/api/mcp',
@@ -180,7 +180,7 @@ describe('published MCP URLs are the canonical endpoint (#9722)', () => {
   // must carry the canonical endpoint itself, not merely avoid a wrong one.
   it('connector setup surfaces carry the canonical endpoint', () => {
     const plugin = JSON.parse(readFileSync(join(ROOT, 'claude-plugin/.mcp.json'), 'utf8'));
-    assert.equal(plugin.mcpServers.worldmonitor.url, MCP_CANONICAL_ENDPOINT);
+    assert.equal(plugin.mcpServers.penoptes.url, MCP_CANONICAL_ENDPOINT);
 
     const registry = JSON.parse(readFileSync(join(ROOT, 'server.json'), 'utf8'));
     assert.ok(registry.remotes?.length, 'server.json lists its remotes');

@@ -16,6 +16,7 @@ const FORMAT_METHODS = new Set(['toLocaleString', 'toLocaleDateString', 'toLocal
 // Calls that fix a language on purpose, by file. Dashboard text uses getLocale().
 const FIXED_LOCALE_CALLS: Record<string, number> = {
   // English-only output.
+  'src/admin-main.ts': 1, // English-only superadmin page
   'src/app/country-intel.ts': 1, // model context
   'src/components/CountryBriefOutput.ts': 4, // country export
   'src/components/CountryDeepDivePanel.ts': 3, // untranslated sentences

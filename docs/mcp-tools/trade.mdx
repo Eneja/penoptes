@@ -22,7 +22,7 @@ WTO merchandise trade flows for one reporting country versus the World, over a c
 **Response distinctions:** `unavailableReason` is the closed `TradeFlowUnavailableReason` enum from the RPC. `TRADE_FLOW_UNAVAILABLE_REASON_NOT_COVERED` is a contract answer — the combination is simply outside seeded coverage, a retry cannot help. Every other non-UNSPECIFIED reason names a fault (`seed_missing`, `coverage_unknown`, `cache_unavailable`), with `upstreamUnavailable: true`.
 
 - **API endpoint:** `GET /api/trade/v1/get-trade-flows`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC proxy over the canonical trade-flows route (the handler owns window slicing and miss classification).
 - **Freshness budget:** up to **7 h** before `stale` (6 h seeder cadence plus one hour of grace).
 
@@ -64,7 +64,7 @@ Series run from about 1990 to 2023 for most reporters. US preferences are report
 **Coverage:** every answer except an upstream outage carries a `coverage` object, added by the MCP server. An outage (`upstreamUnavailable: true`) answers nothing, so it carries none. `dataset` names the dataset consulted; check `unavailableReason` before trusting the rates. It is `WTO_MFN` with no partner other than World and no product group, else `WITS_TRAINS`. `rateBasis` is `SCHEDULE`, `includesUnilateralDuties` is `false`, and `excludedDutyTypes` lists `SECTION_301`, `SECTION_232`, `IEEPA`, `ANTI_DUMPING` and `COUNTERVAILING`. `latestYear` is `coverageEndYear`, else the newest datapoint year, and is absent when no year answered. When the reporter is the United States, `seeAlso` names `get_us_import_duty` and says why.
 
 - **API endpoint:** `GET /api/trade/v1/get-tariff-trends`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC proxy over the canonical route. Partner and product-group series are read from WITS on a cache miss and cached for 7 days.
 
 <CodeGroup>
@@ -102,7 +102,7 @@ Schedule rates only: Section 301, 232, anti-dumping and other unilateral duties 
 **Coverage:** every answer except an upstream outage carries a `coverage` object, added by the MCP server. An outage (`upstreamUnavailable: true`) answers nothing, so it carries none. `dataset` names the dataset consulted; check `unavailableReason` before trusting the rates. It is always `WITS_TRAINS`. `rateBasis` is `SCHEDULE`, `includesUnilateralDuties` is `false`, and `excludedDutyTypes` lists `SECTION_301`, `SECTION_232`, `IEEPA`, `ANTI_DUMPING` and `COUNTERVAILING`. `latestYear` is the year that answered, and is absent on a `NOT_COVERED` answer. When the reporter is the United States, `seeAlso` names `get_us_import_duty` and says why.
 
 - **API endpoint:** `GET /api/trade/v1/get-bilateral-tariff`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC proxy over the canonical route, which reads WITS on a cache miss. A cold read can take several seconds.
 
 <CodeGroup>
@@ -141,7 +141,7 @@ Current US duty on one product from one country: live HTS rates plus any Section
 **Coverage:** every answer except an upstream outage carries a `coverage` object, added by the MCP server. An outage (`upstreamUnavailable: true`) answers nothing, so it carries none. `dataset` names the dataset consulted; check `unavailableReason` before trusting the rates. It is `USITC_HTS` and `rateBasis` is `CURRENT_DUTY`. `includesUnilateralDuties` is `true` only when `additionalDutiesLoaded` is `true`, and `excludedDutyTypes` then lists `IEEPA`, `ANTI_DUMPING` and `COUNTERVAILING`. Otherwise the answer is base rates only: `includesUnilateralDuties` is `false` and `excludedDutyTypes` also lists `SECTION_301` and `SECTION_232`. `asOf` is the HTS release that answered.
 
 - **API endpoint:** `GET /api/trade/v1/get-us-import-duty`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC proxy over the canonical route: a live HTS line read joined with the seeded chapter 99 catalog (`trade:us-hts:catalog:v1`).
 
 <CodeGroup>
@@ -170,7 +170,7 @@ Consumer-prices intelligence for the United Arab Emirates, the only seeded count
 | `country_code` | string | **yes** | Country to read. Only the United Arab Emirates has data (`AE`, `ARE` or its name in any dashboard locale); any other recognized country returns an `error` field instead of data. |
 
 - **API endpoints:** `GET /api/consumer-prices/v1/get-consumer-price-freshness`, `GET /api/consumer-prices/v1/get-consumer-price-overview`, `GET /api/consumer-prices/v1/list-consumer-price-categories`, `GET /api/consumer-prices/v1/list-consumer-price-movers`, `GET /api/consumer-prices/v1/list-retailer-price-spreads`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC tool that reads Upstash directly (sub-second) — requires an input parameter to select the slice. Despite the cache-speed reads, it is an `_execute` tool, which is why its access class is `subscription` and it takes no `summary` argument.
 - **Freshness budget:** up to **25 h** per slice (24 h cron + 1 h grace) before `stale: true` is flagged.
 
@@ -201,7 +201,7 @@ USDA PSD cereal stocks-to-use by marketing year. Ask for a country plus optional
 | `commodity` | string | no | `wheat`, `corn`, `rice`, `soybeans`, `barley`, or `palmOil` (note the camelCase). Empty = all six. |
 
 - **API endpoints:** `GET /api/resilience/v1/get-food-stocks`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC proxy — the MCP layer resolves the country to ISO-2; the handler owns WORLD vs ISO-2 and commodity filtering.
 - **Freshness budget:** oldest world marketing year present (WASDE monthly cycle; 60-day fetch-age / 120-day content-age).
 
@@ -252,7 +252,7 @@ Search active global public-procurement opportunities through the canonical Pro-
 | `cursor` | string | Opaque `nextCursor` from the preceding result; keep the same filters and sort while paging. |
 
 - **API endpoint:** `GET /api/economic/v1/list-global-tenders`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** bounded canonical-route proxy — Pro entitlement remains enforced by the downstream route; no bootstrap or direct-cache exposure.
 - **Output budget:** 10 compact records by default, at most 25. The result retains `nextCursor`, `total`, `appliedFilters`, `countryCoverage`, `availability`, snapshot time, and per-source health summaries. An empty `nextCursor` means there are no further pages.
 

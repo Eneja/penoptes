@@ -196,7 +196,7 @@
     "foodStocksHelp": "USDA生产、供应和分配商品库存与用量比，按营销年度计算，并附带全球比率作为参考。FAOSTAT食物平衡表在生产、供应和分配数据不完整时提供生产和国内供应数据。",
     "loadingFoodStocks": "正在加载粮食库存…",
     "foodStocksUnavailable": "粮食库存不可用。",
-    "foodStocksProLocked": "升级至 PRO 查看农产品库存消费比",
+    "foodStocksProLocked": "输入访问码查看农产品库存消费比",
     "foodStocksCommodity": "农产品",
     "foodStocksMarketingYear": "销售年度",
     "foodStocksRatio": "库存消费比",
@@ -214,7 +214,7 @@
       "help": "来自联合国《世界人口前景》、联合国教科文组织统计研究所和世界银行《世界发展指标》及国际劳工组织数据库的年龄结构、教育储备和产业劳动力能力。",
       "loading": "正在加载人口与劳动力数据…",
       "unavailable": "人口与劳动力数据不可用。",
-      "proLocked": "升级至 PRO 查看人口与劳动力数据",
+      "proLocked": "输入访问码查看人口与劳动力数据",
       "notAvailable": "暂无数据",
       "ageStructure": "年龄结构",
       "education": "教育培养",
@@ -297,13 +297,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "升级至PRO以查看武器供应商依赖关系和军事能力"
+      "proLocked": "输入访问码以查看武器供应商依赖关系和军事能力"
     },
     "intelMemory": {
       "title": "历史情报库",
       "help": "180天重要事件档案库，涵盖冲突、军事、能源、动荡、网络、海事、自然灾害和航空，支持按需语义先例匹配。",
       "loading": "正在加载历史情报库…",
-      "proLocked": "升级至PRO以获得180天历史情报库和先例搜索",
+      "proLocked": "输入访问码以获得180天历史情报库和先例搜索",
       "unavailable": "历史情报库暂时不可用。",
       "retry": "重试",
       "empty": "在180天时间窗口内，没有与该国家和领域匹配的归档情报事件。",
@@ -831,8 +831,8 @@
       "shellSearchPlaceholder": "搜索设置...",
       "shellCancel": "取消",
       "shellSaveClose": "保存并关闭",
-      "freePanelLimit": "免费计划：最多 {{max}} 个面板。升级至 PRO 获得无限面板。",
-      "freeSourceLimit": "免费计划：最多 {{max}} 个信息源。升级至 PRO 获得无限信息源。"
+      "freePanelLimit": "免费计划：最多 {{max}} 个面板。输入访问码获得无限面板。",
+      "freeSourceLimit": "免费计划：最多 {{max}} 个信息源。输入访问码获得无限信息源。"
     },
     "countryBrief": {
       "infra": {
@@ -983,7 +983,7 @@
       "stageUnavailable": "该阶段暂无公开数据",
       "withheldNote": "W 表示数据隐去",
       "productionCaption": "各国在实际产量中的份额。地图矿藏图层显示资源分布，此表显示由谁开采或冶炼。",
-      "productionProLocked": "升级至PRO版本以获取按阶段分类的采矿和炼油厂国家份额及集中度（生产商集中度指数）。",
+      "productionProLocked": "输入访问码以获取按阶段分类的采矿和炼油厂国家份额及集中度（生产商集中度指数）。",
       "navigationWarningsUnavailable": "无法获取航行警告。{{total}}/{{total}} 处有 AIS 和通行数据，0 处数据完整。缺少警告可能导致评分降低。",
       "partialTransitCoverage": "过境数据不可用：{{names}}",
       "oilPipelinesUnavailable": "石油管道数据不可用",
@@ -2459,7 +2459,7 @@
       "stateOk": "当前",
       "stateStale": "输入已过期",
       "stateInsufficient": "数据不足",
-      "proLocked": "升级至PRO以查看商品脆弱性评分"
+      "proLocked": "输入访问码以查看商品脆弱性评分"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>霍尔木兹贸易追踪</strong> WTO DataLab 关于霍尔木兹海峡的日货运指数：离开波斯湾的原油、液化天然气和化肥，以及抵达的农产品。按体积计，2025年1–3月平均值 = 100，仅包括 AIS 可见船舶。图表为日度数据；状态来自WTO评论。",
@@ -2729,25 +2729,25 @@
       "badge": "PRO",
       "headline": "每日AI情报摘要，通过邮件或Slack接收",
       "tagline": "另含Penoptes Analyst、告警规则和适用于Claude的MCP",
-      "cta": "升级到Pro →",
+      "cta": "输入访问码 →",
       "dismiss": "关闭",
-      "promoBadge": "黑色星期五延长",
-      "promoHeadline": "Pro 首年立省 {{savings}}%",
-      "promoTagline": "每月{{perMonth}}，而非{{monthly}}，按年计费。随时取消。优惠截止于{{date}}。",
-      "promoHeadlineYearlyOnly": "Pro 年度版首年立省 {{percent}}%",
-      "promoTaglineYearlyOnly": "随时取消。优惠截止 {{date}}。",
-      "promoCta": "获取优惠"
+      "promoBadge": "访问",
+      "promoHeadline": "使用访问码获得完整访问权限",
+      "promoTagline": "输入超级管理员签发的访问码。",
+      "promoHeadlineYearlyOnly": "使用访问码获得完整访问权限",
+      "promoTaglineYearlyOnly": "输入超级管理员签发的访问码。",
+      "promoCta": "输入访问码"
     },
     "billingState": {
-      "onHoldDesc": "支付失败。请更新您的支付方式以恢复高级访问权限。",
-      "onHoldBannerMessage": "支付失败。请更新您的支付方式以保持订阅有效。",
-      "updatePayment": "更新支付方式",
-      "renewalPendingDesc": "我们正在核实您的订阅续订。确认后将自动恢复高级访问权限。",
+      "onHoldDesc": "您的访问权限已暂停。输入访问码以恢复访问权限。",
+      "onHoldBannerMessage": "您的访问权限已暂停。输入访问码以恢复访问权限。",
+      "updatePayment": "输入访问码",
+      "renewalPendingDesc": "我们正在检查您的访问权限。确认后，访问权限将自动恢复。",
       "refreshStatus": "刷新状态",
-      "renewalFailedDesc": "我们无法核实您的订阅续订。请管理账单，如问题持续请联系支持。",
-      "manageBilling": "管理账单",
-      "lapsedDesc": "您的 Pro 订阅已结束。重新订阅以恢复高级访问权限。",
-      "resubscribe": "重新订阅",
+      "renewalFailedDesc": "我们无法验证您的访问权限。请输入访问码；如果问题仍然存在，请联系支持团队。",
+      "manageBilling": "输入访问码",
+      "lapsedDesc": "您的 Penoptes 访问权限已结束。输入访问码以重新获得访问权限。",
+      "resubscribe": "输入访问码",
       "billingEmailBouncedMessage": "发送至 {{email}} 的账单邮件被退回。请更新您的账单邮箱，以便收到收据和付款提醒。",
       "fixBillingEmail": "修正账单邮箱",
       "billingEmailLabel": "新的账单邮箱",
@@ -2758,13 +2758,13 @@
       "billingEmailUpdateFailed": "无法更新您的账单邮箱。请重试，如果仍然失败，请联系支持团队。"
     },
     "checkoutFailureBanner": {
-      "message": "支付无法完成。未进行任何扣款。",
+      "message": "无法更新访问权限。",
       "retry": "重试",
       "retrying": "重试中…",
       "dismiss": "关闭"
     },
     "checkoutPendingBanner": {
-      "message": "我们无法确认您的付款。如果您已批准付款，您的套餐将自动开始。如果没有，请重试。"
+      "message": "我们无法确认您的访问权限。请刷新页面再次检查。"
     },
     "proActivation": {
       "badge": "PRO",
@@ -3084,8 +3084,8 @@
     },
     "exportGate": {
       "signedOutDesc": "登录以将仪表板数据导出为 CSV、JSON 或 PDF。",
-      "upgradeDesc": "数据导出（CSV、JSON、PDF）包含在 Pro Business 中。",
-      "upgradeCta": "升级到 Pro Business",
+      "upgradeDesc": "数据导出（CSV、JSON、PDF）需要访问码。",
+      "upgradeCta": "输入访问码",
       "lockedAriaLabel": "导出数据 — 已锁定。{{reason}}",
       "unlockedAnnouncement": "数据导出已解锁。",
       "preparingPdf": "正在准备 PDF…",
@@ -3094,7 +3094,7 @@
     "tabCap": {
       "signedOutDesc": "未登录的工作区限制为 {{cap}} 个仪表板标签页。登录以添加更多。",
       "upgradeDesc": "您已达到 {{cap}} 个仪表板标签页的上限。",
-      "upgradeCta": "升级获取更多",
+      "upgradeCta": "输入访问码",
       "lockedAriaLabel": "添加标签页 — 已锁定。{{reason}}",
       "unlockedAnnouncement": "仪表板标签页限制已解除。"
     },
@@ -3480,7 +3480,7 @@
       "countryMethodLabels": "报道框架标注：{{method}}。",
       "countryMethodNoLabels": "报道框架标注：暂无。",
       "howBuilt": "此视图的构建方式",
-      "upgrade": "升级到 Pro",
+      "upgrade": "输入访问码",
       "gateDescription": "按国家查看报道是 Pro 功能。查看各国媒体如何报道任意国家，以及哪些地方没有报道。",
       "noOutletFromRegion": "此期间没有来自{{region}}的媒体报道{{country}}。",
       "intlOrganisations": "国际组织",
@@ -4817,7 +4817,7 @@
   },
   "shell": {
     "documentTitle": "Penoptes — 实时全球情报仪表板",
-    "metaDescription": "使用 Penoptes 实时仪表盘浏览全球态势，结合交互式地图与数据面板查看新闻、地缘政治、军事、金融、能源和基础设施信息。按所选产品视图探索相关图层、地区与事件，比较数据来源、观测时间和可用信号，跟踪变化并打开详情核查背景，为日常监测与研究提供可追溯的信息入口，同时关注来源覆盖及更新状态。",
+    "metaDescription": "使用 Penoptes 实时仪表盘浏览全球态势，结合交互式地图与数据面板查看新闻、地缘政治、军事、金融、能源和基础设施信息。按所选产品视图探索相关图层、地区与事件，比较数据来源、观测时间和可用信号，跟踪变化并打开详情核查背景，为日常监测与研究提供可追溯的信息入口，同时关注来源覆盖及更新状态与数据变化。",
     "offlineTitle": "您已离线",
     "offlineMessage": "Penoptes 需要互联网连接来获取实时情报数据。",
     "offlineRetry": "重试"
@@ -4869,8 +4869,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO 小组件代理不可用。请检查服务器上的 PRO_WIDGET_KEY。",
     "preflightInvalidProKey": "PRO 密钥被拒绝。请更新 wm-pro-key 并重新加载。",
-    "preflightProSubscriptionRequired": "需要 Pro 订阅。如果您刚升级，请刷新页面；否则请联系支持。",
-    "preflightProRequired": "需要 Pro 订阅才能使用小部件生成器。升级以解锁。",
+    "preflightProSubscriptionRequired": "需要访问权限。如果您刚输入了访问码，请刷新页面；否则请联系支持。",
+    "preflightProRequired": "使用小部件生成器需要访问权限。输入访问码以解锁。",
     "examples": {
       "oilGold": "显示今天的原油价格与黄金价格对比",
       "cryptoMovers": "为过去 24 小时内涨跌幅最大的加密货币创建小部件",
@@ -4894,8 +4894,8 @@
     "lockedDesc": "需要 Penoptes 许可证密钥",
     "signInToUnlock": "登录以解锁高级功能",
     "signIn": "登录以解锁",
-    "upgradeDesc": "升级到 Pro 以获得完整的高级分析访问权限",
-    "upgradeToPro": "升级到 Pro",
+    "upgradeDesc": "输入访问码以获得完整的高级分析访问权限",
+    "upgradeToPro": "输入访问码",
     "features": {
       "orefSirens1": "实时以色列导弹和火箭警报",
       "orefSirens2": "警报区域地图及威胁分类",
@@ -4910,7 +4910,7 @@
     "createAccount": "创建账户",
     "freeReason": "免费：保存布局和提醒",
     "settings": "设置",
-    "planBilling": "套餐与计费",
+    "planBilling": "访问",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5424,8 +5424,8 @@
     "notFilteredGlobal": "全球数据：未按国家筛选",
     "notFilteredYet": "尚未按国家筛选",
     "gateSignedOutDesc": "登录以将仪表板标签页的聚焦设置在您覆盖的国家。",
-    "gateUpgradeDesc": "将标签页聚焦在所选国家需要 Pro Business、API Business 或 Enterprise 套餐。",
-    "gateUpgradeCta": "升级",
+    "gateUpgradeDesc": "将标签页聚焦到所选国家/地区需要访问码。",
+    "gateUpgradeCta": "输入访问码",
     "tabButton": "聚焦",
     "tabButtonTitle": "将此标签页聚焦在所选国家",
     "tabButtonTitleActive": "编辑此标签页的聚焦",
@@ -5534,7 +5534,7 @@
     "errOutsideWindow": "{{name}}：日期必须在行程窗口内。",
     "errInvalid": "无法从此行程生成初稿：",
     "errAuth": "重新登录以生成初稿。",
-    "errUpgrade": "行程评估包含在 Pro Business、API Business 和 Enterprise 计划中。",
+    "errUpgrade": "行程评估需要访问码。",
     "errBusy": "请求过于频繁。请在一分钟后重试。",
     "errUnavailable": "初稿背后的数据暂时不可用。请在一分钟后重试。",
     "errGeneric": "初稿生成失败。请重试。",
@@ -5961,34 +5961,34 @@
       "empty": "没有匹配的设置"
     },
     "account": {
-      "intro": "查看您当前的套餐，管理支付方式、发票或取消订阅。",
+      "intro": "查看您当前的访问权限并输入访问码。",
       "planFree": "免费版",
       "planPremium": "高级版",
       "external": {
         "heading": "高级版访问权限",
-        "desc": "此访问权限不通过您的 Penoptes 账户计费。此处无法使用支付方式或查看发票。"
+        "desc": "此访问权限来自访问码或访客密钥。"
       },
       "checking": {
-        "heading": "正在检查您的套餐…",
+        "heading": "正在检查您的访问权限…",
         "desc": "通常只需片刻。"
       },
       "status": {
         "cancelScheduled": "已计划取消 -- 访问权限保留至 {{date}}",
         "renews": "续订时间：{{date}}",
-        "onHold": "已暂停 -- 请更新支付方式",
+        "onHold": "您的访问权限已暂停。输入访问码以恢复访问权限",
         "cancelled": "已取消 -- 访问权限保留至 {{date}}",
         "expired": "已过期",
-        "unknown": "请查看\"管理计费\"了解您的当前套餐详情。",
-        "ownerManaged": "计费由您的套餐所有者管理。"
+        "unknown": "请在“访问”中查看当前访问权限的详情。",
+        "ownerManaged": "访问权限由您的账户所有者管理。"
       },
-      "upgradeToBusiness": "升级至 Business",
+      "upgradeToBusiness": "输入访问码",
       "unavailable": {
         "heading": "套餐状态不可用",
         "desc": "我们无法验证您的当前套餐。请重试或在新标签页中查看套餐。"
       },
       "free": {
         "heading": "Penoptes 免费版",
-        "desc": "您当前的套餐是免费版。升级以获取全部面板、AI 分析和优先级数据刷新。"
+        "desc": "您当前的套餐是免费版。输入访问码以获取全部面板、AI 分析和优先级数据刷新。"
       },
       "portal": {
         "openFailed": "无法打开计费门户。请允许弹出窗口并重试。",
@@ -5996,9 +5996,9 @@
       },
       "deletion": {
         "heading": "删除账户",
-        "desc": "永久删除此 Penoptes 账户。订阅立即取消，剩余预付时长不予退款。API 密钥、嵌入密钥和 MCP 令牌将停止工作。会计、纠纷处理和依法请求所需的计费记录将连同其中的客户联系方式一并保留；这些记录将不再关联您的登录账户，但支付服务商在删除前写入的 webhook 日志仍保留投递时附带的标识符。此设备上的仪表板偏好设置和桌面密钥链（系统凭据存储）中的机密信息不会被远程清除。",
+        "desc": "永久删除此 Penoptes 账户。访问权限立即终止。API 密钥、嵌入密钥和 MCP 令牌将停止工作。会计、纠纷处理和依法请求所需的计费记录将连同其中的客户联系方式一并保留；这些记录将不再关联您的登录账户，但支付服务商在删除前写入的 webhook 日志仍保留投递时附带的标识符。此设备上的仪表板偏好设置和桌面密钥链（系统凭据存储）中的机密信息不会被远程清除。",
         "dialogTitle": "删除此账户?",
-        "dialogCopy": "此操作无法撤销。订阅将取消，密钥立即停止工作，计费记录将为会计、纠纷处理和依法请求而保留——包括其中的联系方式。之后请在其他设备上登出，并清除此设备的网站数据——服务器无法代为执行这些操作。",
+        "dialogCopy": "此操作无法撤销。访问权限将终止，密钥立即停止工作，计费记录将为会计、纠纷处理和依法请求而保留——包括其中的联系方式。之后请在其他设备上登出，并清除此设备的网站数据——服务器无法代为执行这些操作。",
         "phraseLabel": "输入 {{phrase}} 以确认",
         "deleted": "账户已删除。请在其他设备上登出，之后清除此设备的网站数据。",
         "failed": "账户删除失败。请重试。"

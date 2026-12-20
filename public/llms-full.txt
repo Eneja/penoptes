@@ -38,7 +38,6 @@ The project is built with TypeScript, Vite, MapLibre GL JS, deck.gl, D3.js, and 
 - [Optional](#corpus-optional)
 - [Generated corpus](#corpus-generated-corpus)
 - [Source provider directory](#corpus-source-provider-directory)
-- [Comparisons](#corpus-comparisons)
 - [Glossary](#corpus-glossary)
 - [Monitored chokepoints](#corpus-monitored-chokepoints)
 - [Forecast accuracy](#corpus-forecast-accuracy)
@@ -121,14 +120,14 @@ Reach for Penoptes when a task needs live, correlated, machine-readable global-i
 
 **How an agent should call it:**
 
-- **MCP server (recommended):** `https://penoptes.space/mcp` — Streamable HTTP; issue `tools/list` for the live inventory. Auth: OAuth2 (`scope=mcp`) or an API key header `X-WorldMonitor-Key: wm_<40-hex>`. Server card: https://penoptes.space/.well-known/mcp/server-card.json · Registry entries: `app.worldmonitor/mcp` in the official MCP registry (registry.modelcontextprotocol.io) · https://smithery.ai/servers/worldmonitor/wm-mcp · https://mcp.so/server/world-monitor · ChatGPT plugin directory: https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba
+- **MCP server (recommended):** `https://penoptes.space/mcp` — Streamable HTTP; issue `tools/list` for the live inventory. Auth: OAuth2 (`scope=mcp`) or an API key header `X-WorldMonitor-Key: wm_<40-hex>`. Server card: https://penoptes.space/.well-known/mcp/server-card.json · MCP setup: https://app.penoptes.space/mcp-setup
 - **REST API.** Base `https://api.penoptes.space`. API key required. Send the `X-WorldMonitor-Key` header. Use `https://app.penoptes.space/sandbox/index.json` for key-free examples. The OpenAPI spec is at https://app.penoptes.space/openapi.yaml.
 - **CLI:** `npx worldmonitor tools` lists every tool (public, no key); `npm install -g worldmonitor` installs the `worldmonitor` command; `brew install worldmonitor` installs it with Homebrew (https://formulae.brew.sh/formula/worldmonitor). A zero-dependency, MCP-first client for the tools and REST API above — `worldmonitor call get_sources` needs no key; pass `--api-key` for every other data tool. https://www.npmjs.com/package/worldmonitor
-- **Agent Skills:** discovery manifest at https://penoptes.space/.well-known/agent-skills/index.json · install via `npx skills add koala73/worldmonitor` (https://skills.sh/koala73/worldmonitor)
+- **Agent Skills:** discovery manifest at https://penoptes.space/.well-known/agent-skills/index.json · install via `npx skills add Eneja/penoptes` (https://skills.sh/Eneja/penoptes)
 - **Agent Plugin metadata.** https://app.penoptes.space/plugin.json describes the Agent Plugins 1.0.0 repository package.
-- **Keys, plans & limits:** https://app.penoptes.space/pricing.md (markdown) · live JSON catalog `GET https://app.penoptes.space/api/product-catalog` (public, no key) · auth matrix https://app.penoptes.space/docs/usage-auth · rate limits https://app.penoptes.space/docs/usage-rate-limits.md · issue a key at https://app.penoptes.space/pro
-- **Accounts & sign-up:** free dashboard needs NO account; Pro/API accounts are created in a browser (Clerk sign-up at https://app.penoptes.space/pro). Guide: https://app.penoptes.space/docs/accounts.md
-- **Support & contact:** https://app.penoptes.space/support.md — support@penoptes.space (general) · enterprise@penoptes.space (sales) · status https://status.penoptes.space · issues https://github.com/Eneja/penoptes/issues
+- **Access:** https://app.penoptes.space/access · live JSON catalog `GET https://app.penoptes.space/api/product-catalog` (public, no key) · auth matrix https://app.penoptes.space/docs/usage-auth · rate limits https://app.penoptes.space/docs/usage-rate-limits.md · issue a key at https://app.penoptes.space/access
+- **Accounts & sign-up:** Penoptes is private and invite-only. Sign-up uses Clerk invitations, and an account access code or guest key is entered at https://app.penoptes.space/access. Guide: https://app.penoptes.space/docs/accounts.md
+- **Support & contact:** https://app.penoptes.space/support.md — support@penoptes.space (general) · legal@penoptes.space (legal) · status https://status.penoptes.space · issues https://github.com/Eneja/penoptes/issues
 - **User-Agent policy:** always send a descriptive `User-Agent` (e.g. `mytool/1.0 (+https://yoursite.example)`). Default HTTP-library UAs (`curl/*`, `python-requests/*`, empty/short strings) may be challenged with 403 by the edge firewall — a 403 does NOT mean the endpoint is missing; retry with a real UA before concluding anything.
 
 <a id="corpus-live-instances"></a>
@@ -212,7 +211,7 @@ Reach for Penoptes when a task needs live, correlated, machine-readable global-i
 <a id="corpus-what-is-penoptes"></a>
 ### What is Penoptes?
 
-Penoptes is a free real-time global intelligence dashboard that correlates geopolitics, markets, commodities, shipping, aviation, infrastructure, cyber threats, weather and live news on one map. It costs $0 with no signup, is open source under AGPL-3.0, and is used by 2M+ people. It is designed for people who need to see when separate signals converge before they become a consensus headline.
+Penoptes is a private, invite-only real-time global intelligence dashboard that correlates geopolitics, markets, commodities, shipping, aviation, infrastructure, cyber threats, weather and live news on one map. It is open source under AGPL-3.0 and based on World Monitor. Access requires an account access code or a guest key issued by a superadmin. It is designed for people who need to see when separate signals converge before they become a consensus headline.
 
 <a id="corpus-what-is-the-country-instability-index"></a>
 ### What is the Country Instability Index?
@@ -460,33 +459,7 @@ Penoptes publishes 1396 named providers across 27 source catalog pages. Each lin
 - [China Coverage](https://app.penoptes.space/sources/china/): 14 providers.
 - [Tech Ecosystem](https://app.penoptes.space/sources/technology/): 33 providers.
 
-<a id="corpus-comparisons"></a>
-## Comparisons
 
-A comparison hub plus 21 pages. Each comparison matrix starts with 11 common columns (Product, Price, Update latency, Domains covered, Signup required, REST API, MCP server, Open source, Source count & licensing, Historical archive, Best for). The shortlist adds 3 columns (Pricing model, Free tier or trial, Seats / team plan).
-
-- [Compare Penoptes](https://app.penoptes.space/compare/): Compare Penoptes with Liveuamap, ACLED, GDELT, Dataminr, Recorded Future, and more: one master matrix, honest concessions, and FAQs.
-- [8 Best Liveuamap Alternatives (2026)](https://app.penoptes.space/compare/liveuamap-alternatives/): Eleven-column matrix comparing Penoptes with Liveuamap, Deep State Map, ACLED, ConflictZone.io, ISW, UNOSAT and ICG CrisisWatch on price, latency, API access and licensing, with the cells each competitor wins.
-- [Best Geopolitical Risk Intelligence Platforms in 2026: The Buyer's Shortlist](https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/): The 2026 buyer's shortlist of eight geopolitical risk intelligence platforms, from self-serve Penoptes to sales-led Dataminr, Recorded Future, Seerist and Crisis24, with cited prices and where each one wins.
-- [Penoptes vs Liveuamap](https://app.penoptes.space/compare/worldmonitor-vs-liveuamap/): Head-to-head on published numbers: Penoptes API Starter at $99.99/mo for 1,000 requests/day against Liveuamap Pro at $150/mo for 200, plus the domains only one side tracks.
-- [Penoptes vs ACLED](https://app.penoptes.space/compare/worldmonitor-vs-acled/): Penoptes and ACLED (myACLED) compared on access tiers, latency, API availability and licensing, and why Penoptes complements ACLED's coded-event research rather than replacing it.
-- [Penoptes vs GDELT](https://app.penoptes.space/compare/worldmonitor-vs-gdelt/): Curated indices versus the GDELT firehose: Penoptes, the GDELT Project, GDELT Cloud, war-dashboard-data and world-intel-mcp compared on latency, archive depth, API and MCP access, and where raw GDELT still wins.
-- [Penoptes vs Dataminr](https://app.penoptes.space/compare/worldmonitor-vs-dataminr/): Published prices against enterprise-negotiated licensing: Penoptes and Dataminr compared on alert latency, data domains, API access and price transparency, with the cells Dataminr wins.
-- [Penoptes vs Recorded Future](https://app.penoptes.space/compare/worldmonitor-vs-recorded-future/): Penoptes, Recorded Future, Flare and MISP compared on price transparency, public access, domains covered and open source, and when an enterprise threat-intelligence platform is the right call.
-- [Penoptes vs Deep State Map](https://app.penoptes.space/compare/worldmonitor-vs-deepstatemap/): Global multi-domain coverage against a single-theatre map: Penoptes and Deep State Map compared on scope, update method, API access and archive, and why Deep State Map wins on Ukraine frontline detail.
-- [Penoptes vs OSIRIS](https://app.penoptes.space/compare/worldmonitor-vs-osiris/): OSIRIS wins cameras and keyless MCP. Penoptes wins live AIS and alerts.
-- [MCP Servers for Geopolitical Data](https://app.penoptes.space/compare/mcp-servers-for-geopolitical-data/): Hosted versus self-hosted MCP access to geopolitical data: Penoptes against world-intel-mcp, Satellite MCP, OSINT MCP, community GDELT MCP and IMF PortWatch MCP on entitlements, quotas, OAuth and hosting burden.
-- [Chokepoint Monitoring Tools](https://app.penoptes.space/compare/chokepoint-monitoring-tools/): Chokepoint monitoring tools compared: Penoptes against IMF PortWatch, MarineTraffic, Kpler, Lloyd's List Intelligence, Windward and straits.live on transit counts, fused context, price and API access.
-- [Free Geopolitical Risk Dashboards](https://app.penoptes.space/compare/free-geopolitical-risk-dashboards/): Which geopolitical risk dashboards are free without signup: Penoptes against OrreryX, the-world-now.com, Sentinel, ConflictZone.io, BlackRock, Deep State Map and ICG CrisisWatch on gating, latency and domains.
-- [Travel Risk Intelligence vs Assistance](https://app.penoptes.space/compare/travel-risk-intelligence-vs-assistance/): Travel risk intelligence versus assistance: Penoptes as the always-on awareness layer next to Crisis24, International SOS, Riskline, Everbridge, Samdesk and Factal, which win on response and duty-of-care delivery.
-- [3 Best ACLED Alternatives (2026)](https://app.penoptes.space/compare/acled-alternatives/): ACLED alternatives for live monitoring, alerts, and published API pricing.
-- [4 Best Crisis24 Alternatives (2026)](https://app.penoptes.space/compare/crisis24-alternatives/): Crisis24 alternatives for country monitoring and alerts without an assistance retainer.
-- [4 Best Dataminr Alternatives (2026)](https://app.penoptes.space/compare/dataminr-alternatives/): Dataminr alternatives compared on published pricing, verification, alerts, and API.
-- [3 Best Factal Alternatives (2026)](https://app.penoptes.space/compare/factal-alternatives/): Factal alternatives compared on published pricing, alert routing, and API.
-- [5 Best GDELT Alternatives (2026)](https://app.penoptes.space/compare/gdelt-alternatives/): GDELT alternatives compared on story deduplication, source links, and API access.
-- [4 Best Recorded Future Alternatives (2026)](https://app.penoptes.space/compare/recorded-future-alternatives/): Recorded Future alternatives for self-serve geopolitical monitoring, alerts, and MCP.
-- [Penoptes vs Crisis24](https://app.penoptes.space/compare/worldmonitor-vs-crisis24/): Crisis24 wins traveler assistance; Penoptes wins self-serve country alerts and API.
-- [Penoptes vs Factal](https://app.penoptes.space/compare/worldmonitor-vs-factal/): Factal wins 24/7 journalist verification; Penoptes wins published pricing and MCP.
 
 <a id="corpus-glossary"></a>
 ## Glossary
@@ -757,7 +730,7 @@ The audit's findings and fixes are tracked at https://github.com/Eneja/penoptes/
 <a id="corpus-chokepoint-methodology"></a>
 ## Chokepoint methodology
 
-_Methodology maintained by [Elie Habib](https://app.penoptes.space/blog/authors/elie-habib/), founder of Penoptes. Published revisions are recorded in the [corrections log](/docs/corrections)._
+_Methodology based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Published revisions are recorded in the [corrections log](/docs/corrections)._
 
 <a id="corpus-start-here"></a>
 ## Start here
@@ -1271,7 +1244,7 @@ Preserve units and dates. Do not compare a weekly total directly with a daily ob
 <a id="corpus-monitoring-versus-planning-a-response"></a>
 ## Monitoring versus planning a response
 
-Public monitoring and paid planning tools are separate. Route Explorer and Scenario Engine have their own access requirements; check [current plans](/docs/pricing). A hypothetical closure model should not be shown as today's observed closure.
+Monitoring and planning tools are available to accounts with an access code. Route Explorer and Scenario Engine have their own access requirements; see [access](/access). A hypothetical closure model should not be shown as today's observed closure.
 
 For planning, continue with the [supply-chain stress-test workflow](/blog/posts/stress-test-supply-chain-scenario-engine-worldmonitor/). It explains why relative exposure scores are not monetary losses. For basic terminology, use [What is a maritime chokepoint?](/blog/posts/what-is-a-maritime-chokepoint/).
 
@@ -1294,9 +1267,9 @@ No. Coverage, transmission and provider availability affect the display. Look fo
 
 The dashboard provides available benchmarks with their own publication periods. Use carrier or broker quotes for a specific shipment, route and date.
 
-**Is every monitoring and planning action free?**
+**Who can use the monitoring and planning actions?**
 
-The public dashboard provides monitoring context. Planning, integration and export capabilities have separate plan requirements.
+Penoptes is private and invite-only. Monitoring, planning, integration and export capabilities are available to invited users with an access code.
 
 Choose one [waterway](/chokepoints/suez-canal/) and record its evidence dates before drawing a conclusion.
 
@@ -1495,7 +1468,7 @@ No. Price moves are confirmation, not diagnosis. Pair them with route, supply, p
 <a id="corpus-country-resilience-index-methodology"></a>
 ## Country Resilience Index methodology
 
-_Methodology maintained by [Elie Habib](https://app.penoptes.space/blog/authors/elie-habib/), founder of Penoptes. Published revisions are recorded in the [corrections log](/docs/corrections)._
+_Methodology based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Published revisions are recorded in the [corrections log](/docs/corrections)._
 
 <a id="corpus-start-here-country-resilience-index-methodology"></a>
 ## Start here (Country Resilience Index methodology)
@@ -1605,7 +1578,7 @@ CRI is surfaced across three places in the product, all driven from the same cur
 - **Country Deep-Dive** — inside the per-country drill-down panel, CRI appears alongside CII (Country Instability Index) as a structural complement to the short-horizon stress signal. CII and CRI are intentionally **not interchangeable**: CII answers "how much stress is on this country right now?"; CRI answers "how well-positioned is this country to absorb and recover from shocks?"
 - **Map choropleth** — the resilience score drives a country-level choropleth layer on the main map. Toggle it from the map's layer panel or via Cmd+K.
 
-All three dashboard surfaces are free to view. Direct score and ranking API calls require the normal Pro/API auth path, while the runtime manifest is public at `/api/resilience/v1/get-runtime-manifest`; see [Resilience service](https://github.com/Eneja/penoptes/blob/main/docs/api/ResilienceService.openapi.yaml) for the HTTP contract.
+All three dashboard surfaces are available to invited users with access. Direct score and ranking API calls require the normal Pro/API auth path, while the runtime manifest is public at `/api/resilience/v1/get-runtime-manifest`; see [Resilience service](https://github.com/Eneja/penoptes/blob/main/docs/api/ResilienceService.openapi.yaml) for the HTTP contract.
 
 The Pro-only `/api/resilience/v1/get-resilience-indicators` method explains one country across the complete 72-row registry. It reports the exact normalized component scores and runtime weights used by the active scorer, then reconciles post-policy effective contributions to each published dimension score. Rows also distinguish observed, imputed, missing, fallback, source-failure, inactive, retired, and not-applicable states. The existing `get-resilience-score` response remains unchanged. Raw source values are selective and fail closed under the [indicator redistribution audit](./resilience-indicator-licensing.mdx); restricted rows still return Penoptes's normalized score, contribution, source attribution, and source year when known.
 

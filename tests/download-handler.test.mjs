@@ -3,7 +3,7 @@ import test from 'node:test';
 import handler from '../api/download.js';
 
 const RELEASES_PAGE = 'https://github.com/Eneja/penoptes/releases/latest';
-const WORLD_APPIMAGE = 'https://downloads.example/World.Monitor_2.5.7_amd64.AppImage';
+const WORLD_APPIMAGE = 'https://downloads.example/Penoptes_2.5.7_amd64.AppImage';
 
 function makeGitHubReleaseResponse(assets) {
   return new Response(JSON.stringify({ assets }), {
@@ -15,7 +15,7 @@ function makeGitHubReleaseResponse(assets) {
 function worldMonitorAssets() {
   return [
     {
-      name: 'World.Monitor_2.5.7_amd64.AppImage',
+      name: 'Penoptes_2.5.7_amd64.AppImage',
       browser_download_url: WORLD_APPIMAGE,
     },
   ];
@@ -31,7 +31,7 @@ async function download(query, assets) {
   }
 }
 
-test('matches the desktop binary for dotted World.Monitor AppImage asset names', async () => {
+test('matches the desktop binary for dotted Penoptes AppImage asset names', async () => {
   const response = await download('platform=linux-appimage&variant=full');
   assert.equal(response.status, 302);
   assert.equal(response.headers.get('location'), WORLD_APPIMAGE);

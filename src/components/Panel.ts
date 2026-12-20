@@ -1406,11 +1406,11 @@ export class Panel {
 
     // The CTA opens the /pro plan picker, which shows the Terms above every
     // plan button (#6976), so no assent line is needed here.
-    const ctaBtn = h('button', { type: 'button', className: 'panel-locked-cta' }, 'Upgrade to Pro');
+    const ctaBtn = h('button', { type: 'button', className: 'panel-locked-cta' }, 'Enter access code');
     ctaBtn.dataset.dashboardInteraction = 'upgrade';
     ctaBtn.addEventListener('click', () => {
       import('@/services/upgrade-flow').then((m) => m.openUpgradePlans()).catch(() => {
-        window.open('https://penoptes.space/pro', '_blank', 'noopener,noreferrer');
+        window.open('https://app.penoptes.space/access', '_blank', 'noopener,noreferrer');
       });
     });
     lockedChildren.push(ctaBtn);

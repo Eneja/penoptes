@@ -133,56 +133,19 @@ const proseRegexFor = (cents) => {
   return new RegExp(`\\$?${intWithOptionalCommas}${frac ? `\\.${frac}` : '(?![.\\d])'}`);
 };
 
-// api-commerce.mdx is included because its example /api/product-catalog
-// response embeds real prices — it shipped $20/$180 Pro for months before
-// anyone noticed (caught twice: the 2026-07-05 docs audit and the #4946
-// review). Every doc here must carry every current price.
-const DOCS = ['public/pricing.md', 'docs/pricing.mdx', 'docs/api-commerce.mdx'];
+// Penoptes is invite-only and has no paid plans. The access documents must
+// explain access codes and guest keys and must not publish prices.
+const DOCS = ['public/pricing.md', 'docs/pricing.mdx', 'docs/zh/pricing.mdx', 'docs/api-commerce.mdx', 'docs/zh/api-commerce.mdx'];
 
 for (const doc of DOCS) {
   const content = read(doc);
-  for (const planKey of PLAN_KEYS) {
-    const cents = priceCentsFor(planKey);
-    test(`${doc} carries the current ${planKey} price ($${usdText(cents)})`, () => {
-      assert.match(
-        content,
-        proseRegexFor(cents),
-        `${doc} must contain $${usdText(cents)} for ${planKey} — productCatalog.ts changed and this doc did not`
-      );
-    });
-  }
+  test(`${doc} describes invite-only access without prices`, () => {
+    assert.match(content, /access code|访问码/, `${doc} must explain access codes`);
+    assert.match(content, /https:\/\/app\.penoptes\.space\/access/, `${doc} must link the access page`);
+    assert.doesNotMatch(content, /\$\s?\d/, `${doc} must not publish prices`);
+    assert.doesNotMatch(content, /dodopayments\.com\/.*checkout|Subscribe/, `${doc} must not offer checkout`);
+  });
 }
-
-// pricing.md's Machine-Readable Summary is what agents actually parse — a
-// stale number there passes a doc-wide contains() check as long as the prose
-// was updated, so compare the JSON numerically, field by field.
-test('pricing.md machine-readable JSON block matches productCatalog.ts numerically', () => {
-  const pricingMd = read('public/pricing.md');
-  const jsonBlock = pricingMd.match(/```json\n([\s\S]*?)```/);
-  assert.ok(jsonBlock, 'pricing.md must contain a ```json machine-readable summary block');
-  const summary = JSON.parse(jsonBlock[1]);
-  const planByName = Object.fromEntries(summary.plans.map((p) => [p.name, p]));
-
-  const EXPECT = [
-    ['Pro', 'price_usd_monthly', 'pro_monthly'],
-    ['Pro', 'price_usd_yearly', 'pro_annual'],
-    ['Pro Business', 'price_usd_monthly', 'pro_business_monthly'],
-    ['Pro Business', 'price_usd_yearly', 'pro_business_annual'],
-    ['API', 'price_usd_monthly', 'api_starter'],
-    ['API', 'price_usd_yearly', 'api_starter_annual'],
-    ['API Business', 'price_usd_monthly', 'api_business'],
-    ['API Business', 'price_usd_yearly', 'api_business_annual'],
-  ];
-  for (const [plan, field, planKey] of EXPECT) {
-    assert.ok(planByName[plan], `JSON summary must have a "${plan}" plan`);
-    assert.equal(
-      planByName[plan][field],
-      priceCentsFor(planKey) / 100,
-      `JSON summary ${plan}.${field} is stale vs productCatalog.ts ${planKey}`
-    );
-  }
-  assert.equal(planByName.Free?.price_usd_monthly, 0, 'Free plan must stay $0 in the JSON summary');
-});
 
 const PRICE_EXPECT = [
   ['Free', 'free'],
@@ -205,43 +168,11 @@ const FEATURE_OFFERS = [
 const EXPECTED_OFFER_NAMES = PRICE_EXPECT.map(([offerName]) => offerName).sort();
 
 const assertJsonLdOffersMatchCatalog = (sourceOffers, deployedOffers) => {
-  assert.deepEqual(
-    deployedOffers,
-    sourceOffers,
-    'public/pro/index.html JSON-LD offers are stale — rebuild the /pro bundle'
-  );
-
-  const offerNames = sourceOffers.map((offer) => offer.name);
-  assert.equal(
-    new Set(offerNames).size,
-    offerNames.length,
-    'JSON-LD offer names must be unique'
-  );
-  assert.deepEqual(
-    [...offerNames].sort(),
-    EXPECTED_OFFER_NAMES,
-    'JSON-LD must contain exactly the catalog-backed public offers'
-  );
-
-  const offerByName = Object.fromEntries(sourceOffers.map((offer) => [offer.name, offer]));
-  for (const [offerName, planKey] of PRICE_EXPECT) {
-    assert.equal(
-      Number(offerByName[offerName].price),
-      priceCentsFor(planKey) / 100,
-      `JSON-LD ${offerName} price is stale vs productCatalog.ts ${planKey}`
-    );
-  }
-
-  for (const [planKey, offerName] of FEATURE_OFFERS) {
-    const catalogDescription = [
-      ...marketingFeaturesFor(planKey),
-      ...highlightFeaturesFor(planKey),
-    ].join(', ');
-    assert.equal(
-      offerByName[offerName].description,
-      catalogDescription,
-      `JSON-LD ${offerName} description must exactly match catalog marketing and highlight features`
-    );
+  assert.deepEqual(deployedOffers, sourceOffers, 'built /pro JSON-LD offers differ from the source');
+  assert.deepEqual(sourceOffers.map((offer) => offer.name), ['Access'], 'JSON-LD must contain only the access offer');
+  for (const offer of sourceOffers) {
+    assert.equal(offer.price, undefined, 'the access offer must not publish a price');
+    assert.equal(offer.url, 'https://app.penoptes.space/access');
   }
 };
 
@@ -338,24 +269,23 @@ test('/pro JSON-LD guard rejects unexpected and duplicate offers', () => {
   });
   assert.throws(
     () => assertJsonLdOffersMatchCatalog(unexpectedOffers, structuredClone(unexpectedOffers)),
-    /exactly the catalog-backed public offers/
+    /only the access offer/
   );
 
   const duplicateOffers = structuredClone(offers);
   duplicateOffers.push(structuredClone(duplicateOffers[0]));
   assert.throws(
     () => assertJsonLdOffersMatchCatalog(duplicateOffers, structuredClone(duplicateOffers)),
-    /offer names must be unique/
+    /only the access offer/
   );
 });
 
-test('/pro JSON-LD guard rejects a removed catalog feature left in a description', () => {
-  const staleOffers = jsonLdOffersFor('pro-test/index.html');
-  const staleFreeOffer = staleOffers.find((offer) => offer.name === 'Free');
-  staleFreeOffer.description += ', Retired catalog feature';
+test('/pro JSON-LD guard rejects an offer that publishes a price', () => {
+  const pricedOffers = structuredClone(jsonLdOffersFor('pro-test/index.html'));
+  pricedOffers[0].price = '39.99';
   assert.throws(
-    () => assertJsonLdOffersMatchCatalog(staleOffers, structuredClone(staleOffers)),
-    /description must exactly match catalog marketing and highlight features/
+    () => assertJsonLdOffersMatchCatalog(pricedOffers, structuredClone(pricedOffers)),
+    /must not publish a price/
   );
 });
 

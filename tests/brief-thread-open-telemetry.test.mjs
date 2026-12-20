@@ -225,13 +225,22 @@ describe('brief-render — U11 source-link stamping', () => {
       'tracker pins source: magazine',
     );
     assert.ok(
-      html.includes('https://abacus.penoptes.space/script.js'),
-      'umami loader script tag is emitted in the head',
+      !html.includes('https://abacus.penoptes.space/script.js'),
+      'umami loader script tag stays out of the head unless brief analytics is enabled',
     );
   });
 
-  it('tells the umami loader to drop the query string', () => {
-    const html = renderBriefMagazine(envelope(), { followedCountries: [] });
+  it('tells the umami loader to drop the query string', async () => {
+    const previous = process.env.BRIEF_ANALYTICS_ENABLED;
+    process.env.BRIEF_ANALYTICS_ENABLED = 'true';
+    let html;
+    try {
+      const mod = await import(`../server/_shared/brief-render.js?analytics=${Date.now()}`);
+      html = mod.renderBriefMagazine(envelope(), { followedCountries: [] });
+    } finally {
+      if (previous === undefined) delete process.env.BRIEF_ANALYTICS_ENABLED;
+      else process.env.BRIEF_ANALYTICS_ENABLED = previous;
+    }
     const loader = html.match(/<script[^>]*abacus\.penoptes\.space\/script\.js[^>]*>/)?.[0];
     assert.ok(loader, 'umami loader tag present');
     assert.match(

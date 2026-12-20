@@ -1824,7 +1824,7 @@ export class PanelLayoutManager implements AppModule {
       hostname: window.location.hostname,
     });
     const referenceLinksHtml = dashboardReferenceAnchorsHtml(referenceOrigin);
-    const pricingHref = `${referenceOrigin}/pro#pricing`;
+    const pricingHref = `${referenceOrigin}/access`;
     const externalSiteLinksHtml = DASHBOARD_EXTERNAL_SITE_LINKS.map(({ label, href }) => (
       `<a href="${href}" target="_blank" rel="noopener">${label}</a>`
     )).join('');
@@ -1995,7 +1995,7 @@ export class PanelLayoutManager implements AppModule {
         <div class="mobile-menu-divider"></div>
         <div class="mobile-menu-footer-links">
           ${referenceLinksHtml}
-          <a href="${pricingHref}" target="_blank" rel="noopener">Pricing</a>
+          <a href="${pricingHref}" target="_blank" rel="noopener">Enter access code</a>
           ${externalSiteLinksHtml}
         </div>
         <div class="mobile-menu-version">v${__APP_VERSION__}</div>
@@ -3659,7 +3659,7 @@ export class PanelLayoutManager implements AppModule {
       return this.ctx.unifiedSettings.open('account');
     }
     if (typeof window !== 'undefined') {
-      window.open('https://app.penoptes.space/pro#pricing', '_blank', 'noopener,noreferrer');
+      window.open('https://app.penoptes.space/access', '_blank', 'noopener,noreferrer');
       return true;
     }
     return false;

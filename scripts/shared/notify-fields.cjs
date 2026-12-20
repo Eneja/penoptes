@@ -21,7 +21,7 @@ const NOTIFY_DESCRIPTION_MAX_LENGTH = 400;
 const NOTIFY_DASHBOARD_URL = 'https://penoptes.space/';
 const NOTIFY_COMMUNITY_TITLE_PREFIX = 'Community alert: ';
 
-const FIRST_PARTY_SOURCE_MARKERS = ['worldmonitor', 'wmsecurity'];
+const FIRST_PARTY_SOURCE_MARKERS = ['penoptes', 'worldmonitor', 'wmsecurity'];
 
 const NOTIFY_NEUTRAL_SOURCE = 'Community alert';
 

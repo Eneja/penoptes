@@ -4631,10 +4631,10 @@ http.route({
     if (!body || typeof body.keyHash !== "string" || !/^[a-f0-9]{64}$/.test(body.keyHash)) {
       return Response.json({ error: "INVALID_KEY_HASH" }, { status: 400 });
     }
-    const result = await ctx.runQuery(anyApi.access.validateGuestKeyByHash, { keyHash: body.keyHash });
+    const result = await ctx.runQuery(anyApi.access!.validateGuestKeyByHash as any, { keyHash: body.keyHash });
     if (result && (result.lastUsedAt === null || result.lastUsedAt < Date.now() - 5 * 60_000)) {
       try {
-        await ctx.scheduler.runAfter(0, anyApi.access.touchGuestKey, { keyId: result.id });
+        await ctx.scheduler.runAfter(0, anyApi.access!.touchGuestKey as any, { keyId: result.id });
       } catch {
         // Last-used time is informational.
       }
@@ -4654,7 +4654,7 @@ http.route({
     if (!body || typeof body.keyId !== "string" || body.keyId.length > 64) {
       return Response.json({ error: "INVALID_KEY_ID" }, { status: 400 });
     }
-    const result = await ctx.runQuery(anyApi.access.guestKeyById, { keyId: body.keyId });
+    const result = await ctx.runQuery(anyApi.access!.guestKeyById as any, { keyId: body.keyId });
     return Response.json(result ? { valid: true, ...result } : { valid: false });
   }),
 });
@@ -4676,14 +4676,14 @@ http.route({
     try {
       switch (body.op) {
         case "status":
-          return Response.json(await ctx.runQuery(anyApi.access.myAccess, { userId: userId || undefined }));
+          return Response.json(await ctx.runQuery(anyApi.access!.myAccess as any, { userId: userId || undefined }));
         case "redeem":
           if (!userId) return Response.json({ error: "AUTH_REQUIRED" }, { status: 401 });
-          return Response.json(await ctx.runMutation(anyApi.access.redeemAccessCode, { code: str("code"), userId }));
+          return Response.json(await ctx.runMutation(anyApi.access!.redeemAccessCode as any, { code: str("code"), userId }));
         case "list":
-          return Response.json(await ctx.runQuery(anyApi.access.adminListAccess, { callerId: userId }));
+          return Response.json(await ctx.runQuery(anyApi.access!.adminListAccess as any, { callerId: userId }));
         case "create-code":
-          return Response.json(await ctx.runMutation(anyApi.access.adminCreateAccessCode, {
+          return Response.json(await ctx.runMutation(anyApi.access!.adminCreateAccessCode as any, {
             callerId: userId,
             label: str("label"),
             planKey: str("planKey") || "enterprise",
@@ -4691,20 +4691,20 @@ http.route({
             maxUses: typeof body.maxUses === "number" ? body.maxUses : 1,
           }));
         case "create-key":
-          return Response.json(await ctx.runMutation(anyApi.access.adminCreateGuestKey, {
+          return Response.json(await ctx.runMutation(anyApi.access!.adminCreateGuestKey as any, {
             callerId: userId,
             label: str("label"),
             planKey: str("planKey") || "enterprise",
             expiresAt,
           }));
         case "revoke-code":
-          return Response.json(await ctx.runMutation(anyApi.access.adminRevokeAccessCode, { callerId: userId, codeId: str("id") }));
+          return Response.json(await ctx.runMutation(anyApi.access!.adminRevokeAccessCode as any, { callerId: userId, codeId: str("id") }));
         case "revoke-key":
-          return Response.json(await ctx.runMutation(anyApi.access.adminRevokeGuestKey, { callerId: userId, keyId: str("id") }));
+          return Response.json(await ctx.runMutation(anyApi.access!.adminRevokeGuestKey as any, { callerId: userId, keyId: str("id") }));
         case "revoke-user":
-          return Response.json(await ctx.runMutation(anyApi.access.adminRevokeUserAccess, { callerId: userId, userId: str("targetUserId") }));
+          return Response.json(await ctx.runMutation(anyApi.access!.adminRevokeUserAccess as any, { callerId: userId, userId: str("targetUserId") }));
         case "invite":
-          return Response.json(await ctx.runAction(anyApi.access.adminInvite, { callerId: userId, email: str("email") }));
+          return Response.json(await ctx.runAction(anyApi.access!.adminInvite as any, { callerId: userId, email: str("email") }));
         default:
           return Response.json({ error: "UNKNOWN_OPERATION" }, { status: 400 });
       }
@@ -4728,7 +4728,7 @@ http.route({
     if (!body || typeof body.userId !== "string" || !body.userId || body.userId.length > 256) {
       return Response.json({ error: "MISSING_USER_ID" }, { status: 400 });
     }
-    const result = await ctx.runQuery(anyApi.access.userHasAccess, { userId: body.userId });
+    const result = await ctx.runQuery(anyApi.access!.userHasAccess as any, { userId: body.userId });
     return Response.json(result);
   }),
 });

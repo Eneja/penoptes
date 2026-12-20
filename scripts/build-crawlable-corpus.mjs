@@ -2649,7 +2649,6 @@ function pageDocument({
     <meta name="twitter:description" content="${escapeHtml(description)}">
     <meta name="twitter:image" content="${escapeHtml(absoluteUrl(baseUrl, ogImage))}">
     <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
-    <meta name="twitter:site" content="@worldmonitorai">
     ${ld.map((entry) => `<script type="application/ld+json">${escapeJsonScript(entry)}</script>`).join('\n    ')}
     <style>
       :root { color-scheme: dark; --bg: #050807; --panel: #0c1210; --text: #eef8f0; --muted: #a8b8ad; --line: #1b2b22; --accent: #4ade80; }

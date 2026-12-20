@@ -105,7 +105,7 @@ export class CountryHistory {
     }
     if (this.days >= data.allowedDays && data.allowedDays < 365) {
       const upsell = this.element('a', t(data.allowedDays <= 7 ? 'countryHistory.unlock90' : 'countryHistory.unlock365'), 'panel-locked-cta');
-      upsell.href = '/pro#pricing';
+      upsell.href = '/access';
       const trackUpsell = (): void => trackCountryHistoryUpsellClick(data.allowedDays);
       upsell.addEventListener('click', trackUpsell);
       // Middle-click opens a new tab and fires auxclick, not click.

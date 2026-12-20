@@ -17,8 +17,8 @@ export function dashboardSiteLinksHtml(origin: string): string {
     `<a class="dashboard-site-links-item" href="${escapeHtml(`${base}${path}`)}"`
     + ` target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
   )).join('');
-  const pricing = `<a class="dashboard-site-links-item" href="${escapeHtml(`${base}/pro#pricing`)}"`
-    + ` target="_blank" rel="noopener noreferrer">Pricing</a>`;
+  const pricing = `<a class="dashboard-site-links-item" href="${escapeHtml(`${base}/access`)}"`
+    + ` target="_blank" rel="noopener noreferrer">Enter access code</a>`;
   const external = DASHBOARD_EXTERNAL_SITE_LINKS.map(({ label, href }) => (
     `<a class="dashboard-site-links-item" href="${escapeHtml(href)}"`
     + ` target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`

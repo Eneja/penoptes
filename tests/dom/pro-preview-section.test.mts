@@ -204,7 +204,7 @@ describe('gating branches', () => {
     expect(el.textContent).toContain('Pro unlocks intel memory.');
     // The CTA opens the /pro plan picker, which carries the Terms itself.
     expect(el.querySelector('.checkout-consent-marker')).toBeNull();
-    expect(el.querySelector('.pro-preview__cta')?.textContent).toBe('Upgrade to Pro');
+    expect(el.querySelector('.pro-preview__cta')?.textContent).toBe('Enter access code');
     // Below-fold renders never count; the first intersection counts once.
     expect(analytics.trackProPreviewViewed).not.toHaveBeenCalled();
     const details = el.querySelector('details')!;
@@ -285,7 +285,7 @@ describe('dismissal (R8)', () => {
     expect(reopen).not.toBeNull();
     reopen.click();
     expect(el.classList.contains('pro-preview--dismissed')).toBe(false);
-    expect(el.querySelector('.pro-preview__cta')?.textContent).toBe('Upgrade to Pro');
+    expect(el.querySelector('.pro-preview__cta')?.textContent).toBe('Enter access code');
   });
 
   it('keeps dismiss and reopen decisions when storage writes fail', () => {

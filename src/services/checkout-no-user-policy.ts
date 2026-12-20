@@ -22,13 +22,12 @@
  * checkout.ts dependency tree (Clerk, Dodo SDK, Convex).
  */
 
-import { WEB_APP_ORIGIN } from '@/config/web-origin';
 
 export type NoUserPathOutcome =
   | { kind: 'redirect-pro'; persist: false; redirectUrl: string }
   | { kind: 'inline-signin'; persist: true };
 
-const PRO_URL = `${WEB_APP_ORIGIN}/pro`;
+const PRO_URL = 'https://app.penoptes.space/access';
 
 export function decideNoUserPathOutcome(fallbackToPricingPage: boolean): NoUserPathOutcome {
   if (fallbackToPricingPage) {

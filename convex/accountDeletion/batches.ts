@@ -73,6 +73,7 @@ export const PERSONAL_DELETE_TABLES = [
   "lifecycleEmails",
   "followedBeats",
   "dunningEmailPayloads",
+  "accessCodeRedemptions",
 ] as const;
 
 export type PersonalDeleteTable = (typeof PERSONAL_DELETE_TABLES)[number];
@@ -279,6 +280,10 @@ export function personalRowsQuery(
         .query("dunningEmailPayloads")
         .withIndex("by_userId", (q) => q.eq("userId", userId))
         ;
+    case "accessCodeRedemptions":
+      return ctx.db
+        .query("accessCodeRedemptions")
+        .withIndex("by_userId", (q) => q.eq("userId", userId));
     default: {
       const exhaustive: never = table;
       throw new Error(`Unhandled personal table: ${exhaustive}`);

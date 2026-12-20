@@ -217,78 +217,24 @@ async function renderSettled(): Promise<string> {
   return internal.renderUpgradeSection();
 }
 
-const BUTTON = '<button type="button" class="upgrade-to-pro-business-btn">Upgrade to Pro Business</button>';
-
 describe('UnifiedSettings Pro -> Pro Business upgrade', () => {
   afterEach(() => { startProBusinessUpgrade.mockClear(); showToast.mockClear(); });
 
-  it.each(['pro_monthly', 'pro_monthly_mcp', 'pro_annual'])('offers the upgrade to an active %s owner', async (planKey) => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription(planKey);
-    expect(await renderSettled()).toContain(BUTTON);
-  });
+  it.each(['pro_monthly', 'pro_monthly_mcp', 'pro_annual', 'pro_business_monthly', 'api_starter', 'enterprise'])(
+    'offers no Pro Business upgrade to %s because Penoptes has no payments',
+    async (planKey) => {
+      subscriptionLoaded = true;
+      mockSubscription = proSubscription(planKey);
+      const html = await renderSettled();
+      expect(html).not.toContain('upgrade-to-pro-business-btn');
+      expect(html).not.toContain('Upgrade to Pro Business');
+    },
+  );
 
-  // The Pro Yearly offer line sits above its own button; the upgrade comes
-  // after that pair so the offer never reads as a Pro Business price.
-
-  it.each([
-    ['pro_business_monthly', 'active'],
-    ['pro_business_annual', 'active'],
-    ['api_starter', 'active'],
-    ['api_business_monthly', 'active'],
-    ['enterprise', 'active'],
-    ['pro_monthly', 'on_hold'],
-    ['pro_annual', 'cancelled'],
-  ] as const)('does not offer the upgrade to %s (%s)', async (planKey, status) => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription(planKey, status);
-    expect(await renderSettled()).not.toContain('upgrade-to-pro-business-btn');
-  });
-
-  it('does not offer the upgrade to a Business invitee with no own subscription', async () => {
+  it('offers no Pro Business upgrade to a Business invitee with no own subscription', async () => {
     subscriptionLoaded = true;
     mockSubscription = null;
     expect(await renderSettled()).not.toContain('upgrade-to-pro-business-btn');
-  });
-
-  it('opens the upgrade flow for the held plan on click', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_annual');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.upgrade-to-pro-business-btn')!.click();
-    await vi.waitFor(() => expect(startProBusinessUpgrade).toHaveBeenCalledTimes(1));
-    expect(startProBusinessUpgrade.mock.calls[0]?.[0]).toBe('pro_annual');
-    expect(showToast).not.toHaveBeenCalled();
-  });
-
-  it('says the upgrade is unavailable when no quote comes back', async () => {
-    startProBusinessUpgrade.mockImplementationOnce(async (_planKey, fallback) => { fallback(); });
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.upgrade-to-pro-business-btn')!.click();
-    await vi.waitFor(() => expect(showToast).toHaveBeenCalledTimes(1));
-    expect(showToast.mock.calls[0]?.[0]).toMatch(/^We could not price the upgrade right now\./);
-  });
-
-  it('returns focus to the upgrade button when the dialog is dismissed', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.upgrade-to-pro-business-btn')!.click();
-    await vi.waitFor(() => expect(startProBusinessUpgrade).toHaveBeenCalledTimes(1));
-    const onDismiss = startProBusinessUpgrade.mock.calls[0]?.[2];
-    const original = internal.overlay.querySelector<HTMLButtonElement>('.upgrade-to-pro-business-btn');
-    (document.activeElement as HTMLElement | null)?.blur();
-    internal.replaceUpgradeSection();
-    onDismiss!();
-    const button = internal.overlay.querySelector<HTMLButtonElement>('.upgrade-to-pro-business-btn');
-    expect(button).not.toBeNull();
-    expect(button).not.toBe(original);
-    expect(document.activeElement).toBe(button);
   });
 });
 
@@ -299,113 +245,31 @@ describe('UnifiedSettings corporate-domain Pro Business & team-seat nudge', () =
     openExternalUrl.mockClear();
   });
 
-  it.each(['pro_monthly', 'pro_monthly_mcp', 'pro_annual'])('renders the corporate callout for active %s on a corporate domain', async (planKey) => {
-    session.user = { id: 'A', name: 'Analyst', email: 'analyst@acme-intel.com', role: 'pro' };
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription(planKey);
-    const html = await renderSettled();
-    expect(html).toContain('data-corporate-upgrade-nudge="acme-intel.com"');
-    expect(html).toContain('Using Penoptes at acme-intel.com?');
-    expect(html).toContain('Pro is a personal license for one user.');
-    expect(html).toContain(BUTTON);
-    expect(html).toContain('class="upgrade-corporate-team-link"');
-    expect(html).toContain('/pro#pricing');
-  });
+  it.each(['analyst@acme-intel.com', 'analyst@gmail.com', 'analyst@acme"<img>.com'])(
+    'shows no corporate upgrade callout for %s',
+    async (email) => {
+      session.user = { id: 'A', name: 'Analyst', email, role: 'pro' };
+      subscriptionLoaded = true;
+      mockSubscription = proSubscription('pro_monthly');
+      const html = await renderSettled();
+      expect(html).not.toContain('upgrade-corporate-callout');
+      expect(html).not.toContain('data-corporate-upgrade-nudge');
+      expect(html).not.toContain('<img>');
+      expect(html).not.toContain('/pro#pricing');
+    },
+  );
 
-  it.each([
-    'analyst@gmail.com',
-    'analyst@proton.me',
-    'analyst@outlook.com',
-    'staff@penoptes.space',
-    'owner@example.com',
-  ])('keeps the plain upgrade button without corporate callout for %s', async (email) => {
-    session.user = { id: 'A', name: 'User', email, role: 'pro' };
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    const html = await renderSettled();
-    expect(html).toContain(BUTTON);
-    expect(html).not.toContain('upgrade-corporate-callout');
-  });
-
-  it('opens the in-place Pro Business upgrade flow when clicking the button inside the corporate callout', async () => {
+  it('keeps the corporate upgrade callout hidden when the same signed-in user changes email', () => {
     session.user = { id: 'A', name: 'Analyst', email: 'analyst@acme-intel.com', role: 'pro' };
     subscriptionLoaded = true;
     mockSubscription = proSubscription('pro_monthly');
     settings.open('account');
     const internal = settings as unknown as SettingsInternals;
-    const calloutBtn = internal.overlay.querySelector<HTMLButtonElement>('.upgrade-corporate-callout .upgrade-to-pro-business-btn');
-    expect(calloutBtn).not.toBeNull();
-    calloutBtn!.click();
-    await vi.waitFor(() => expect(startProBusinessUpgrade).toHaveBeenCalledTimes(1));
-    expect(startProBusinessUpgrade.mock.calls[0]?.[0]).toBe('pro_monthly');
-  });
-
-  it('hands the team-seats link to openExternalUrl on desktop', async () => {
-    settings.destroy();
-    settings = new UnifiedSettings({ ...config(), isDesktopApp: true });
-    session.user = { id: 'A', name: 'Analyst', email: 'analyst@acme-intel.com', role: 'pro' };
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    const link = internal.overlay.querySelector<HTMLAnchorElement>('.upgrade-corporate-team-link');
-    expect(link).not.toBeNull();
-    link!.click();
-    await vi.waitFor(() => expect(openExternalUrl).toHaveBeenCalledTimes(1));
-    expect(openExternalUrl.mock.calls[0]?.[0]).toMatch(/\/pro#pricing$/);
-  });
-
-  it('escapes HTML-significant characters in the corporate domain', async () => {
-    session.user = { id: 'A', name: 'Analyst', email: 'analyst@acme"<img>.com', role: 'pro' };
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    const html = await renderSettled();
-    expect(html).not.toContain('<img>');
-    expect(html).toContain('&lt;img&gt;');
-  });
-
-  it('redraws the corporate upgrade callout when the same signed-in user changes email while Account is open', () => {
-    session.user = { id: 'A', name: 'Analyst', email: 'analyst@acme-intel.com', role: 'pro' };
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    expect(internal.overlay.querySelector('.upgrade-corporate-callout')?.getAttribute('data-corporate-upgrade-nudge')).toBe('acme-intel.com');
-
-    // Same user id 'A', updated primary email to a different corporate domain.
     session.user = { id: 'A', name: 'Analyst', email: 'analyst@newcorp.io', role: 'pro' };
-    for (const cb of authListeners) cb(session);
-    expect(internal.overlay.querySelector('.upgrade-corporate-callout')?.getAttribute('data-corporate-upgrade-nudge')).toBe('newcorp.io');
-    expect(internal.overlay.querySelector('.upgrade-corporate-callout-title')?.textContent).toBe('Using Penoptes at newcorp.io?');
-
-    // Same user id 'A', switched to a personal Gmail address -> callout removed.
-    session.user = { id: 'A', name: 'Analyst', email: 'analyst@gmail.com', role: 'pro' };
     for (const cb of authListeners) cb(session);
     expect(internal.overlay.querySelector('.upgrade-corporate-callout')).toBeNull();
-    expect(internal.overlay.querySelector('.upgrade-to-pro-business-btn')).not.toBeNull();
-  });
-
-  it('preserves keyboard focus across same-user auth emissions (unchanged and changed email)', () => {
-    session.user = { id: 'A', name: 'Analyst', email: 'analyst@acme-intel.com', role: 'pro' };
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    const billingBtn = internal.overlay.querySelector<HTMLButtonElement>('.manage-billing-btn')!;
-    billingBtn.focus();
-    expect(document.activeElement).toBe(billingBtn);
-
-    // Unchanged email auth emission skips DOM replacement and keeps exact focused node.
-    for (const cb of authListeners) cb(session);
-    expect(internal.overlay.querySelector<HTMLButtonElement>('.manage-billing-btn')).toBe(billingBtn);
-    expect(document.activeElement).toBe(billingBtn);
-
-    // Changed email auth emission replaces the section and restores focus to Manage Billing.
-    session.user = { id: 'A', name: 'Analyst', email: 'analyst@newcorp.io', role: 'pro' };
-    for (const cb of authListeners) cb(session);
-    const updatedBtn = internal.overlay.querySelector<HTMLButtonElement>('.manage-billing-btn')!;
-    expect(updatedBtn).not.toBe(billingBtn);
-    expect(document.activeElement).toBe(updatedBtn);
-    expect(internal.overlay.querySelector('.upgrade-corporate-callout')?.getAttribute('data-corporate-upgrade-nudge')).toBe('newcorp.io');
+    expect(internal.overlay.querySelector('.upgrade-to-pro-business-btn')).toBeNull();
+    expect(internal.overlay.querySelector('.manage-billing-btn')).toBeNull();
+    expect(startProBusinessUpgrade).not.toHaveBeenCalled();
   });
 });

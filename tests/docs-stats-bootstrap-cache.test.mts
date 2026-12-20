@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * The /api/bootstrap cache-header contract gate (#5794).
  *
@@ -23,7 +24,7 @@ import {
   DOC_VALIDATORS,
 } from '../scripts/docs-stats.mjs';
 
-const ROOT = new URL('../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 
 const REAL_CACHE = parseBootstrapCacheContract();

@@ -50,7 +50,7 @@ export const MISSION_PREVIEW_REGISTRY: Partial<Record<MissionPresetId, MissionPr
     panelKey: 'supply-chain',
     previewId: 'supply-chain-depth',
     title: 'Cost scenarios',
-    unlockCopy: 'Pro unlocks chokepoint stress modelling and country-level cost-shock scenarios.',
+    unlockCopy: 'An access code unlocks chokepoint stress modelling and country-level cost-shock scenarios.',
     renderSample: () =>
       sample(
         sampleRow('Hormuz chokepoint index', '72 · elevated', 'down'),
@@ -62,7 +62,7 @@ export const MISSION_PREVIEW_REGISTRY: Partial<Record<MissionPresetId, MissionPr
     panelKey: 'pipeline-status',
     previewId: 'energy-supply-depth',
     title: 'Supply risks',
-    unlockCopy: 'Pro unlocks supply-chain stress reads behind pipeline and grid status.',
+    unlockCopy: 'An access code unlocks supply-chain stress reads behind pipeline and grid status.',
     renderSample: () =>
       sample(
         sampleRow('TurkStream utilization', '81% · 7d trend', 'up'),

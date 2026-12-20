@@ -202,7 +202,7 @@
     "foodStocksHelp": "Produkce, nabídka a distribuce komodit USDA (poměr zásob k užití) podle tržního roku se světovým podílem pro kontext. Potravinové bilance FAOSTAT poskytují produkci a domácí nabídku, kdy produkce, nabídka a distribuce nemají úplný bilanci země.",
     "loadingFoodStocks": "Načítání zásob potravin…",
     "foodStocksUnavailable": "Nejsou k dispozici data o zásobách potravin",
-    "foodStocksProLocked": "Přejděte na PRO pro poměry zásob ke spotřebě",
+    "foodStocksProLocked": "Zadejte přístupový kód pro poměry zásob ke spotřebě",
     "foodStocksCommodity": "Komodita",
     "foodStocksMarketingYear": "Obchodní rok",
     "foodStocksRatio": "Zásoby/spotřeba",
@@ -220,7 +220,7 @@
       "help": "Věková struktura, vzdělávací pipeline a kapacita průmyslové pracovní síly z UN World Population Prospects, UNESCO Institute for Statistics a World Bank World Development Indicators a ILOSTAT.",
       "loading": "Načítání demografie a pracovní síly…",
       "unavailable": "Nejsou k dispozici demografická data",
-      "proLocked": "Přejděte na PRO pro demografii a pracovní sílu",
+      "proLocked": "Zadejte přístupový kód pro demografii a pracovní sílu",
       "notAvailable": "Žádná data",
       "ageStructure": "Věková struktura",
       "education": "Vzdělávací dráha",
@@ -303,13 +303,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Upgradujte na PRO pro závislosti dodavatelů zbraní a vojenskou kapacitu"
+      "proLocked": "Zadejte přístupový kód pro závislosti dodavatelů zbraní a vojenskou kapacitu"
     },
     "intelMemory": {
       "title": "Historická paměť zpravodajských informací",
       "help": "180denní archiv významných událostí: konfliktů, vojenských operací, energetických incidentů, občanských nepokojů, kybernetických hrozeb, námořních incidentů, přírodních katastrof a leteckých incidentů, se sémantickým vyhledáváním historických paralel na vyžádání.",
       "loading": "Načítám historickou paměť zpravodajských informací…",
-      "proLocked": "Upgradujte na PRO pro 180denní historickou paměť zpravodajských informací a vyhledávání precedentů",
+      "proLocked": "Zadejte přístupový kód pro 180denní historickou paměť zpravodajských informací a vyhledávání precedentů",
       "unavailable": "Historická paměť zpravodajských informací je dočasně nedostupná.",
       "retry": "Zkusit znovu",
       "empty": "V 180denním období nejsou pro tuto zemi a doménu žádné archivované zpravodajské události.",
@@ -840,8 +840,8 @@
       "shellSearchPlaceholder": "Hledání v nastavení...",
       "shellCancel": "Zrušit",
       "shellSaveClose": "Uložit a zavřít",
-      "freePanelLimit": "Bezplatný plán: max {{max}} panelů. Upgradujte na PRO pro neomezené množství.",
-      "freeSourceLimit": "Bezplatný plán: max {{max}} zdrojů. Upgradujte na PRO pro neomezené množství."
+      "freePanelLimit": "Bezplatný plán: max {{max}} panelů. Zadejte přístupový kód pro neomezené množství.",
+      "freeSourceLimit": "Bezplatný plán: max {{max}} zdrojů. Zadejte přístupový kód pro neomezené množství."
     },
     "countryBrief": {
       "infra": {
@@ -983,7 +983,7 @@
       "stageUnavailable": "Pro tuto fázi není zveřejněn údaj",
       "withheldNote": "W nezveřejněno",
       "productionCaption": "Podíl každé země na skutečné produkci. Vrstva ložisek na mapě ukazuje, kde se surovina nachází; tato tabulka ukazuje, kdo ji těží nebo rafinuje.",
-      "productionProLocked": "Upgrade na PRO pro podíly zemí dolů a rafinerií s koncentrací (index koncentrace producenta) podle stupně.",
+      "productionProLocked": "Zadejte přístupový kód pro podíly zemí dolů a rafinerií s koncentrací (index koncentrace producenta) podle stupně.",
       "navigationWarningsUnavailable": "Navigační výstrahy nejsou dostupné. AIS a údaje o průjezdech pro {{total}}/{{total}}, úplné pokrytí pro 0. Chybějící výstrahy mohou snížit skóre.",
       "partialTransitCoverage": "{{names}} - údaje o tranzitu nejsou dostupné",
       "oilPipelinesUnavailable": "Data o ropovodech nejsou dostupná",
@@ -2513,7 +2513,7 @@
       "stateOk": "Aktuální",
       "stateStale": "Zastaralý vstup",
       "stateInsufficient": "Nedostatečná data",
-      "proLocked": "Upgradujte na PRO pro skórování zranitelnosti komodit"
+      "proLocked": "Zadejte přístupový kód pro skórování zranitelnosti komodit"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Sledování obchodu v Hormuzu</strong> denní indexy zásilek WTO DataLab pro Hormuzský průliv: surová ropa, LNG a hnojiva vyvážená z Perského zálivu, zemědělské produkty přicházející. Dle objemu, průměr za leden–březen 2025 = 100, pouze AIS-viditelné lodě. Grafy jsou denní; stav je z komentářů WTO.",
@@ -2786,25 +2786,25 @@
       "badge": "PRO",
       "headline": "Denní AI briefingy e-mailem nebo Slackem",
       "tagline": "plus Penoptes Analyst, pravidla upozornění a MCP pro Claude",
-      "cta": "Upgradovat na Pro →",
+      "cta": "Zadejte přístupový kód →",
       "dismiss": "Zavřít",
-      "promoBadge": "Prodloužený Black Friday",
-      "promoHeadline": "{{savings}}% sleva na Pro na první rok",
-      "promoTagline": "{{perMonth}} měsíčně místo {{monthly}}, fakturováno ročně. Zrušit lze kdykoliv. Končí {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% sleva na Pro Yearly na první rok",
-      "promoTaglineYearlyOnly": "Zrušit lze kdykoli. Skončí {{date}}.",
-      "promoCta": "Získat nabídku"
+      "promoBadge": "PŘÍSTUP",
+      "promoHeadline": "Plný přístup s přístupovým kódem",
+      "promoTagline": "Zadejte přístupový kód vydaný superadministrátorem.",
+      "promoHeadlineYearlyOnly": "Plný přístup s přístupovým kódem",
+      "promoTaglineYearlyOnly": "Zadejte přístupový kód vydaný superadministrátorem.",
+      "promoCta": "Zadejte přístupový kód"
     },
     "billingState": {
-      "onHoldDesc": "Platba se nezdařila. Aktualizujte svou platební metodu pro obnovení prémiového přístupu.",
-      "onHoldBannerMessage": "Platba se nezdařila. Aktualizujte svou platební metodu, aby vaše předplatné zůstalo aktivní.",
-      "updatePayment": "Aktualizovat platbu",
-      "renewalPendingDesc": "Ověřujeme obnovení vašeho předplatného. Prémiový přístup bude po potvrzení automaticky obnoven.",
+      "onHoldDesc": "Váš přístup je pozastaven. Zadejte přístupový kód pro jeho obnovení.",
+      "onHoldBannerMessage": "Váš přístup je pozastaven. Zadejte přístupový kód pro jeho obnovení.",
+      "updatePayment": "Zadejte přístupový kód",
+      "renewalPendingDesc": "Ověřujeme váš přístup. Po potvrzení se přístup automaticky obnoví.",
       "refreshStatus": "Obnovit stav",
-      "renewalFailedDesc": "Nepodařilo se nám ověřit obnovení vašeho předplatného. Spravujte fakturaci nebo kontaktujte podporu, pokud problém přetrvává.",
-      "manageBilling": "Spravovat fakturaci",
-      "lapsedDesc": "Vaše předplatné Pro skončilo. Předplaťte si znovu pro obnovení prémiového přístupu.",
-      "resubscribe": "Znovu předplatit",
+      "renewalFailedDesc": "Nepodařilo se ověřit váš přístup. Zadejte přístupový kód nebo kontaktujte podporu, pokud problém přetrvává.",
+      "manageBilling": "Zadejte přístupový kód",
+      "lapsedDesc": "Váš přístup k Penoptes skončil. Zadejte přístupový kód pro obnovení přístupu.",
+      "resubscribe": "Zadejte přístupový kód",
       "billingEmailBouncedMessage": "Fakturační e-maily na adresu {{email}} se vracejí. Aktualizujte fakturační e-mail, abyste dostávali účtenky a upozornění na platby.",
       "fixBillingEmail": "Opravit fakturační e-mail",
       "billingEmailLabel": "Nový fakturační e-mail",
@@ -2815,13 +2815,13 @@
       "billingEmailUpdateFailed": "Fakturační e-mail se nepodařilo aktualizovat. Zkuste to znovu, nebo kontaktujte podporu, pokud problém přetrvává."
     },
     "checkoutFailureBanner": {
-      "message": "Platbu se nepodařilo dokončit. Nebyl proveden žádný poplatek.",
+      "message": "Přístup se nepodařilo aktualizovat.",
       "retry": "Zkusit znovu",
       "retrying": "Opakování…",
       "dismiss": "Zavřít"
     },
     "checkoutPendingBanner": {
-      "message": "Vaši platbu se nepodařilo potvrdit. Pokud jste ji schválili, tarif se spustí automaticky. Pokud ne, zkuste to znovu."
+      "message": "Nepodařilo se potvrdit váš přístup. Obnovte stránku a zkuste to znovu."
     },
     "proActivation": {
       "badge": "PRO",
@@ -3168,8 +3168,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Přihlaste se pro export dat řídicího panelu jako CSV, JSON nebo PDF.",
-      "upgradeDesc": "Export dat (CSV, JSON, PDF) je součástí Pro Business.",
-      "upgradeCta": "Přejít na Pro Business",
+      "upgradeDesc": "Export dat (CSV, JSON, PDF) vyžaduje přístupový kód.",
+      "upgradeCta": "Zadejte přístupový kód",
       "lockedAriaLabel": "Exportovat data — zamčeno. {{reason}}",
       "unlockedAnnouncement": "Export dat odemčen.",
       "preparingPdf": "Příprava PDF…",
@@ -3178,7 +3178,7 @@
     "tabCap": {
       "signedOutDesc": "Nepřihlášená pracovní prostředí jsou omezena na {{cap}} karet. Přihlaste se pro přidání dalších.",
       "upgradeDesc": "Dosáhli jste limitu {{cap}} karet řídicího panelu.",
-      "upgradeCta": "Upgradovat pro více",
+      "upgradeCta": "Zadejte přístupový kód",
       "lockedAriaLabel": "Přidat kartu — zamčeno. {{reason}}",
       "unlockedAnnouncement": "Limit karet řídicího panelu zrušen."
     },
@@ -3530,7 +3530,7 @@
       "loadingStories": "Načítání zpravodajství z kanálů…",
       "noStories": "Žádná zpráva zatím nemá pokrytí od 3 nebo více médií.",
       "storyMethodCluster": "Každá zpráva seskupuje titulky z jednoho zpravodajského klastru. Zobrazí se jen zprávy, o kterých informovala 3 nebo více různých médií.",
-      "storyMethodGroups": "Skupiny médií pocházejí z ověřeného seznamu zdrojů WorldMonitoru: nejprve napojení na stát, pak typ média.",
+      "storyMethodGroups": "Skupiny médií pocházejí z ověřeného seznamu zdrojů Penoptesu: nejprve napojení na stát, pak typ média.",
       "storyMethodNoCoverage": "„Bez pokrytí“ uvádí skupiny, které informovaly o jiných aktuálních zprávách, ale ne o této.",
       "storyMethodWording": "„Odlišná formulace“ označuje titulek s několika slovy, která žádné jiné médium u stejné zprávy nepoužilo. Porovnávají se jen titulky v hlavním jazyce zprávy.",
       "coveredBy": "Informovali",
@@ -3567,7 +3567,7 @@
       "countryMethodLabels": "Označení vyznění: {{method}}.",
       "countryMethodNoLabels": "Označení vyznění: zatím žádné.",
       "howBuilt": "Jak tento pohled vzniká",
-      "upgrade": "Přejít na Pro",
+      "upgrade": "Zadejte přístupový kód",
       "gateDescription": "Zpravodajství podle zemí je součástí Pro. Podívejte se, jak média z každé země informovala o libovolné zemi a odkud pokrytí chybělo.",
       "noOutletFromRegion": "Žádné médium z oblasti {{region}} v tomto období neinformovalo o zemi {{country}}.",
       "intlOrganisations": "Mezinárodní organizace",
@@ -4959,8 +4959,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Agent PRO widgetu není dostupný. Zkontrolujte PRO_WIDGET_KEY na serveru.",
     "preflightInvalidProKey": "Klíč PRO odmítnut. Aktualizujte wm-pro-key a načtěte znovu.",
-    "preflightProSubscriptionRequired": "Vyžaduje se předplatné Pro. Pokud jste se právě upgradovali, obnovte stránku; jinak se obraťte na podporu.",
-    "preflightProRequired": "Pro předplatné je vyžadováno k používání Widget Builderu. Upgradujte pro odemknutí.",
+    "preflightProSubscriptionRequired": "Je vyžadován přístup. Pokud jste právě zadali přístupový kód, obnovte stránku; jinak se obraťte na podporu.",
+    "preflightProRequired": "Widget Builder vyžaduje přístup. Zadejte přístupový kód a odemkněte jej.",
     "examples": {
       "oilGold": "Zobrazit dnešní cenu surové ropy versus zlata",
       "cryptoMovers": "Vytvořit widget pro top krytpoměny za posledních 24 hodin",
@@ -4984,8 +4984,8 @@
     "lockedDesc": "Vyžaduje licenční klíč Penoptes",
     "signInToUnlock": "Přihlaste se a odemkněte prémiové funkce",
     "signIn": "Přihlášení pro odemčení",
-    "upgradeDesc": "Upgradujte na Pro a získejte plný přístup k prémiové analýze",
-    "upgradeToPro": "Upgradovat na Pro",
+    "upgradeDesc": "Zadejte přístupový kód a získejte plný přístup k prémiové analýze",
+    "upgradeToPro": "Zadejte přístupový kód",
     "features": {
       "orefSirens1": "Výstrahy na rakety a střely v Izraeli v reálném čase",
       "orefSirens2": "Mapování zón sirén s klasifikací hrozby",
@@ -5000,7 +5000,7 @@
     "createAccount": "Vytvořit účet",
     "freeReason": "Zdarma: uložte rozvržení a upozornění",
     "settings": "Nastavení",
-    "planBilling": "Plán a fakturace",
+    "planBilling": "Přístup",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5514,8 +5514,8 @@
     "notFilteredGlobal": "Globální data: nefiltrována podle zemí",
     "notFilteredYet": "Dosud nefiltrováno podle zemí",
     "gateSignedOutDesc": "Přihlaste se, abyste mohli zaměřit kartu dashboardu na země, které pokrýváte.",
-    "gateUpgradeDesc": "Zaměření karty na vybrané země je k dispozici s Pro Business, API Business a Enterprise.",
-    "gateUpgradeCta": "Upgradovat",
+    "gateUpgradeDesc": "Zaměření karty na vybrané země vyžaduje přístupový kód.",
+    "gateUpgradeCta": "Zadejte přístupový kód",
     "tabButton": "Zaměření",
     "tabButtonTitle": "Zaměřte tuto kartu na vybrané země",
     "tabButtonTitleActive": "Upravte zaměření na této kartě",
@@ -5642,7 +5642,7 @@
     "errOutsideWindow": "{{name}}: data musí být v rozmezí okna cesty.",
     "errInvalid": "Návrh nemohl být z této cesty vytvořen:",
     "errAuth": "Přihlaste se znovu, abyste vytvořili návrh.",
-    "errUpgrade": "Posouzení cesty je součástí plánů Pro Business, API Business a Enterprise.",
+    "errUpgrade": "Posouzení cesty vyžaduje přístupový kód.",
     "errBusy": "Příliš mnoho požadavků. Zkuste to za minutu.",
     "errUnavailable": "Data pro návrh jsou nyní nedostupná. Zkuste to za minutu.",
     "errGeneric": "Návrh nemohl být vytvořen. Zkuste to znovu.",
@@ -5738,7 +5738,7 @@
       "placeholder": "Místo nebo 25.11, 55.14",
       "submit": "Hledat",
       "locate": "Moje poloha",
-      "hint": "Zadané souřadnice a vaše poloha se nikdy neodesílají do WorldMonitoru. Zadané názvy míst se odesílají do WorldMonitoru a OpenStreetMap Nominatim.",
+      "hint": "Zadané souřadnice a vaše poloha se nikdy neodesílají do Penoptesu. Zadané názvy míst se odesílají do Penoptesu a OpenStreetMap Nominatim.",
       "results": "Místa",
       "searching": "Hledání…",
       "tooShort": "Zadejte nejméně dva znaky nebo souřadnice jako 25.11, 55.14.",
@@ -6093,34 +6093,34 @@
       "empty": "Žádné nastavení neodpovídá"
     },
     "account": {
-      "intro": "Podívejte se na svůj aktuální plán a spravujte údaje o platbě, faktury nebo zrušení.",
+      "intro": "Prohlédněte si svůj aktuální přístup a zadejte přístupový kód.",
       "planFree": "Zdarma",
       "planPremium": "Premium",
       "external": {
         "heading": "Přístup Premium",
-        "desc": "Tento přístup se neúčtuje prostřednictvím vašeho účtu Penoptes. Platební metoda ani faktury zde nejsou k dispozici."
+        "desc": "Tento přístup pochází z přístupového kódu nebo klíče hosta."
       },
       "checking": {
-        "heading": "Ověřování vašeho plánu…",
+        "heading": "Ověřování přístupu…",
         "desc": "Obvykle to trvá jen chvíli."
       },
       "status": {
         "cancelScheduled": "Zrušení naplánováno -- přístup do {{date}}",
         "renews": "Obnovuje se: {{date}}",
-        "onHold": "Pozastaveno -- aktualizujte prosím platební metodu",
+        "onHold": "Váš přístup je pozastaven. Zadejte přístupový kód pro jeho obnovení",
         "cancelled": "Zrušeno -- přístup do {{date}}",
         "expired": "Vypršelo",
-        "unknown": "Podrobnosti o aktuálním plánu najdete v části Spravovat fakturaci.",
-        "ownerManaged": "Fakturaci spravuje vlastník vašeho plánu."
+        "unknown": "Podrobnosti o aktuálním přístupu najdete v části Přístup.",
+        "ownerManaged": "Přístup spravuje vlastník vašeho účtu."
       },
-      "upgradeToBusiness": "Přejít na Business",
+      "upgradeToBusiness": "Zadejte přístupový kód",
       "unavailable": {
         "heading": "Stav plánu není dostupný",
         "desc": "Nepodařilo se nám ověřit váš aktuální plán. Zkuste znovu nebo si zobrazte plány na nové kartě."
       },
       "free": {
         "heading": "Penoptes Zdarma",
-        "desc": "Váš aktuální plán je Zdarma. Přejděte na vyšší plán a získejte všechny panely, analýzu AI a prioritní aktualizaci dat."
+        "desc": "Váš aktuální plán je Zdarma. Zadejte přístupový kód a získejte všechny panely, analýzu AI a prioritní aktualizaci dat."
       },
       "portal": {
         "openFailed": "Nepodařilo se otevřít portál fakturace. Povolte vyskakovací okna a zkuste to znovu.",
@@ -6128,9 +6128,9 @@
       },
       "deletion": {
         "heading": "Smazat účet",
-        "desc": "Trvale smaže tento účet Penoptes. Předplatné se okamžitě zruší bez vrácení peněz za zbývající předplacené období. Klíče API, klíče pro vkládání a tokeny MCP přestanou fungovat. Fakturační záznamy potřebné pro účetnictví, spory a zákonné požadavky se uchovávají spolu s kontaktními údaji zákazníka, které obsahují; přestanou však uvádět váš přihlašovací účet, ačkoli protokoly webhooků poskytovatele plateb zapsané před smazáním si ponechají identifikátory, se kterými byly doručeny. Předvolby dashboardu a tajné údaje desktopové aplikace v systémové klíčence (Keychain) na tomto zařízení se na dálku nevymažou.",
+        "desc": "Trvale smaže tento účet Penoptes. Přístup okamžitě skončí. Klíče API, klíče pro vkládání a tokeny MCP přestanou fungovat. Fakturační záznamy potřebné pro účetnictví, spory a zákonné požadavky se uchovávají spolu s kontaktními údaji zákazníka, které obsahují; přestanou však uvádět váš přihlašovací účet, ačkoli protokoly webhooků poskytovatele plateb zapsané před smazáním si ponechají identifikátory, se kterými byly doručeny. Předvolby dashboardu a tajné údaje desktopové aplikace v systémové klíčence (Keychain) na tomto zařízení se na dálku nevymažou.",
         "dialogTitle": "Smazat tento účet?",
-        "dialogCopy": "Tuto akci nelze vrátit zpět. Předplatné se zruší, klíče okamžitě přestanou fungovat a fakturační záznamy se uchovají pro účetnictví, spory a zákonné požadavky — včetně kontaktních údajů, které obsahují. Poté se odhlaste na ostatních zařízeních a vymažte data webu na tomto zařízení — k nim server nemá přístup.",
+        "dialogCopy": "Tuto akci nelze vrátit zpět. Přístup skončí, klíče okamžitě přestanou fungovat a fakturační záznamy se uchovají pro účetnictví, spory a zákonné požadavky — včetně kontaktních údajů, které obsahují. Poté se odhlaste na ostatních zařízeních a vymažte data webu na tomto zařízení — k nim server nemá přístup.",
         "phraseLabel": "Zadejte {{phrase}} pro potvrzení",
         "deleted": "Účet smazán. Odhlaste se na ostatních zařízeních a vymažte data webu na tomto zařízení.",
         "failed": "Smazání účtu se nezdařilo. Zkuste znovu."

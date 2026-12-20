@@ -203,10 +203,12 @@ describe('public product facts generation contract', () => {
 
     assert.equal(stableFacts.capabilities, undefined);
     assert.equal(readJson('shared/product-catalog.generated.json').facts.capabilities, undefined);
+    // Penoptes publishes one access entry without a price in place of paid plans.
     assert.deepEqual(
-      Object.fromEntries(Object.entries(publicFacts).filter(([key]) => key !== 'capabilities')),
-      stableFacts,
+      Object.fromEntries(Object.entries(publicFacts).filter(([key]) => key !== 'capabilities' && key !== 'plans')),
+      Object.fromEntries(Object.entries(stableFacts).filter(([key]) => key !== 'plans')),
     );
+    assert.deepEqual(publicFacts.plans.map((plan) => [plan.planKey, plan.price]), [['access', null]]);
     assert.deepEqual(publicFacts.capabilities, relayInventory.capabilities);
     assert.deepEqual(publicFacts.capabilities, {
       mcpTools: stats.mcpToolCount,
@@ -221,8 +223,8 @@ describe('public product facts generation contract', () => {
       localeCodes: stats.localeCodes,
     });
     assert.equal(stableFacts.product.lifecycle, 'launched');
-    assert.equal(stableFacts.product.pricingUrl, 'https://app.penoptes.space/pro#pricing');
-    assert.equal(stableFacts.product.primaryCtaLabel, 'View Pro plans');
+    assert.equal(stableFacts.product.pricingUrl, 'https://app.penoptes.space/access');
+    assert.equal(stableFacts.product.primaryCtaLabel, 'Enter access code');
     assert.equal(stableFacts.currency, 'USD');
     const serverCardNames = readJson('public/.well-known/mcp/server-card.json')
       .tools
@@ -383,19 +385,9 @@ describe('public product facts generation contract', () => {
 
     for (const path of ['docs/pricing.mdx', 'docs/zh/pricing.mdx', 'public/pricing.md']) {
       const source = read(path);
-      for (const price of [proMonthly, proAnnual, apiMonthly, apiAnnual, businessMonthly]) {
-        assert.match(source, new RegExp(`\\$${price.replace('.', '\\.')}[^\\d]`), `${path}: $${price}`);
-      }
+      assert.match(source, /access code|访问码/, `${path}: access code`);
+      assert.doesNotMatch(source, /\$\s?\d/, `${path}: must not publish prices`);
     }
-
-    const summaryPlans = Object.fromEntries(
-      machineReadablePricing().plans.map((plan) => [plan.name, plan]),
-    );
-    assert.equal(summaryPlans.Pro.price_usd_monthly, plans.pro_monthly.price);
-    assert.equal(summaryPlans.Pro.price_usd_yearly, plans.pro_annual.price);
-    assert.equal(summaryPlans.API.price_usd_monthly, plans.api_starter.price);
-    assert.equal(summaryPlans.API.price_usd_yearly, plans.api_starter_annual.price);
-    assert.equal(summaryPlans['API Business'].price_usd_monthly, plans.api_business.price);
   });
 
   it('publishes valid, available, canonical offers in source and built HTML', () => {
@@ -410,23 +402,13 @@ describe('public product facts generation contract', () => {
       'public/pro/welcome.html',
     ])) {
       const application = applicationJsonLd(path);
-      assert.ok(Array.isArray(application.offers) && application.offers.length >= 3);
+      void plansByName;
+      assert.ok(Array.isArray(application.offers) && application.offers.length === 1);
       for (const offer of application.offers) {
-        const expected = plansByName.get(offer.name);
-        assert.ok(expected, `${path}: ${offer.name} must map to a generated public plan`);
-        assert.equal(offer.priceCurrency, 'USD', `${path}: ${offer.name} currency`);
+        assert.equal(offer.name, 'Access', `${path}: access offer`);
+        assert.equal(offer.price, undefined, `${path}: the access offer publishes no price`);
         assert.equal(offer.availability, 'https://schema.org/InStock', `${path}: ${offer.name} availability`);
-        assert.equal(offer.url, pricingUrl, `${path}: ${offer.name} canonical pricing URL`);
-        assert.equal(Number(offer.price), expected.price, `${path}: ${offer.name} price`);
-        if (Number(offer.price) > 0) {
-          assert.equal(
-            offer.priceSpecification?.billingDuration,
-            expected.billingDuration,
-            `${path}: ${offer.name} billing duration`,
-          );
-          assert.equal(offer.priceSpecification.priceCurrency, offer.priceCurrency);
-          assert.equal(Number(offer.priceSpecification.price), Number(offer.price));
-        }
+        assert.equal(offer.url, pricingUrl, `${path}: ${offer.name} canonical access URL`);
       }
     }
   });

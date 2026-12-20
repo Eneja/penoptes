@@ -57,7 +57,7 @@ const (
 	// when a call needs authentication.
 	MCPAuthErrorCode = -32001
 
-	authHint = "hint: this call needs a key - pass an API key to New or set WORLDMONITOR_API_KEY (get one at https://penoptes.space/pro)"
+	authHint = "hint: this call needs a key - pass an API key to New or set WORLDMONITOR_API_KEY (get one at https://app.penoptes.space/access)"
 
 	defaultTimeout = 30 * time.Second
 )

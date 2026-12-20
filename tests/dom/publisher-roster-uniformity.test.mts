@@ -130,7 +130,7 @@ const EXPECTED: RosterView = {
     { name: UNDECLARED, chip: 'T?', chipTitle: 'Tier not declared: not yet reviewed', feeds: `Feeds seen: ${UNDECLARED} (T?)`, risk: '?' },
   ],
   legend: 'Tiers rank sources; they do not judge this claim. How tiers are assigned',
-  href: 'https://penoptes.space/docs/data-sources#source-credibility-%26-feed-tiering',
+  href: 'https://app.penoptes.space/docs/data-sources#source-credibility-%26-feed-tiering',
 };
 
 describe('publisher roster renders identically on every surface (#6419 step 3)', () => {

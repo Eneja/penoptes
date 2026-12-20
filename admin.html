@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Admin — Penoptes</title>
+    <style>
+      *{box-sizing:border-box;margin:0;padding:0}
+      :root{--bg:#0a0a0a;--card:#111;--line:#242424;--text:#e8e8e8;--muted:#8a8a8a;--accent:#2d8a6e;--bad:#ef4444;--ok:#4ade80}
+      body{font-family:ui-monospace,'SF Mono','Cascadia Code','JetBrains Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh;padding:2rem 1.25rem}
+      .wrap{max-width:1100px;margin:0 auto}
+      header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+      .brand{color:var(--accent);font-weight:700;letter-spacing:.18em}
+      h1{font-size:1.15rem}
+      h2{font-size:.95rem;margin-bottom:.75rem}
+      p{font-size:.82rem;color:var(--muted);line-height:1.6}
+      .card{background:var(--card);border:1px solid var(--line);padding:1.25rem;margin-bottom:1.25rem}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+      .grid .card{margin-bottom:0}
+      label{display:block;font-size:.74rem;color:var(--muted);margin:.7rem 0 .3rem}
+      input,select{width:100%;padding:.6rem;background:#0b0b0b;border:1px solid var(--line);color:var(--text);font:inherit;font-size:.85rem}
+      button{padding:.55rem .9rem;background:var(--accent);color:#fff;border:none;font:inherit;font-size:.82rem;cursor:pointer;margin-top:.8rem}
+      button.small{margin:0;padding:.3rem .6rem;font-size:.75rem;background:none;border:1px solid var(--line);color:var(--text)}
+      button.danger{border-color:#5b1d1d;color:#fca5a5}
+      button:disabled{opacity:.5;cursor:default}
+      a{color:var(--accent)}
+      table{width:100%;border-collapse:collapse;font-size:.78rem}
+      th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+      th{color:var(--muted);font-weight:500}
+      .scroll{overflow-x:auto}
+      .secret{margin-top:.8rem;padding:.75rem;border:1px dashed var(--accent);word-break:break-all;font-size:.9rem}
+      .msg{font-size:.8rem;margin-top:.6rem;min-height:1em}
+      .msg.error{color:var(--bad)}
+      .msg.ok{color:var(--ok)}
+      .muted{color:var(--muted)}
+      .revoked{opacity:.5}
+      [hidden]{display:none!important}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div><div class="brand">PENOPTES</div><h1>Access administration</h1></div>
+        <nav><a href="/dashboard">Dashboard</a> · <a href="/access">Access page</a></nav>
+      </header>
+
+      <div id="loading" class="card"><p>Loading…</p></div>
+      <div id="denied" class="card" hidden>
+        <h2>Superadmin access required</h2>
+        <p>This page is available only to the superadmin accounts listed in SUPERADMIN_USER_IDS.</p>
+        <p><a href="/access">Go to the access page</a></p>
+      </div>
+
+      <div id="panel" hidden>
+        <div class="grid">
+          <section class="card">
+            <h2>Invite by email</h2>
+            <p>Sends a Clerk invitation. Sign-up stays limited to invited email addresses.</p>
+            <form id="inviteForm">
+              <label for="inviteEmail">Email address</label>
+              <input id="inviteEmail" type="email" required />
+              <button type="submit">Send invitation</button>
+            </form>
+            <p class="msg" id="inviteMsg" role="status"></p>
+          </section>
+
+          <section class="card">
+            <h2>Create an access code</h2>
+            <p>A signed-in user redeems the code to get the selected access level.</p>
+            <form id="codeForm">
+              <label for="codeLabel">Label</label>
+              <input id="codeLabel" required maxlength="120" placeholder="Who is this for?" />
+              <label for="codePlan">Access level</label>
+              <select id="codePlan"></select>
+              <label for="codeUses">Maximum uses</label>
+              <input id="codeUses" type="number" min="1" max="10000" value="1" />
+              <label for="codeExpiry">Expires (optional)</label>
+              <input id="codeExpiry" type="date" />
+              <button type="submit">Create access code</button>
+            </form>
+            <div class="secret" id="codeSecret" hidden></div>
+          </section>
+
+          <section class="card">
+            <h2>Create a guest key</h2>
+            <p>A guest key unlocks Pro panels and AI features in one browser, without an account.</p>
+            <form id="keyForm">
+              <label for="keyLabel">Label</label>
+              <input id="keyLabel" required maxlength="120" placeholder="Who is this for?" />
+              <label for="keyPlan">Access level</label>
+              <select id="keyPlan"></select>
+              <label for="keyExpiry">Expires (optional)</label>
+              <input id="keyExpiry" type="date" />
+              <button type="submit">Create guest key</button>
+            </form>
+            <div class="secret" id="keySecret" hidden></div>
+          </section>
+        </div>
+
+        <section class="card" style="margin-top:1.25rem">
+          <h2>Revoke a user's access</h2>
+          <p>Removes the access that access codes granted to this Clerk user ID.</p>
+          <form id="userForm">
+            <label for="targetUser">Clerk user ID</label>
+            <input id="targetUser" required placeholder="user_…" />
+            <button type="submit">Revoke user access</button>
+          </form>
+          <p class="msg" id="userMsg" role="status"></p>
+        </section>
+
+        <section class="card">
+          <h2>Access codes</h2>
+          <div class="scroll"><table>
+            <thead><tr><th>Label</th><th>Code</th><th>Level</th><th>Uses</th><th>Expires</th><th>Redeemed by</th><th>Status</th><th></th></tr></thead>
+            <tbody id="codeRows"></tbody>
+          </table></div>
+        </section>
+
+        <section class="card">
+          <h2>Guest keys</h2>
+          <div class="scroll"><table>
+            <thead><tr><th>Label</th><th>Key</th><th>Level</th><th>Expires</th><th>Last used</th><th>Status</th><th></th></tr></thead>
+            <tbody id="keyRows"></tbody>
+          </table></div>
+        </section>
+        <p class="msg" id="listMsg" role="status"></p>
+      </div>
+    </div>
+    <script type="module" src="/src/admin-main.ts" nonce="wm-static-bootstrap"></script>
+  </body>
+</html>

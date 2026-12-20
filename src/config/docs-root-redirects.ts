@@ -1,10 +1,7 @@
 import docsConfigJson from '../../docs/docs.json';
 import { stripTrailingSlashes } from '../../shared/strip-trailing-slashes.js';
-import { WEB_APP_ORIGIN } from './web-origin';
-
-const docsOrigin = new URL(WEB_APP_ORIGIN);
-docsOrigin.hostname = `www.${docsOrigin.hostname}`;
-const DOCS_ORIGIN = docsOrigin.origin;
+// Upstream documentation lived on www.; on Penoptes the app host serves it.
+const DOCS_ORIGIN = 'https://app.penoptes.space';
 
 type DocsConfigLike = {
   navigation?: unknown;

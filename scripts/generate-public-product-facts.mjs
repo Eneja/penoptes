@@ -354,10 +354,18 @@ function rewriteApplicationJsonLd(source, includedGroups) {
       }
       if (!['SoftwareApplication', 'WebApplication'].includes(block['@type'])) return whole;
 
-      const selectedPlans = plans.filter((plan) => (
-        plan.price != null && (!includedGroups || includedGroups.includes(plan.tierGroup))
-      ));
-      block.offers = selectedPlans.map(offerFor);
+      // Penoptes is invite-only and has no paid plans, so structured data
+      // describes access through an access code and publishes no prices.
+      void includedGroups;
+      void offerFor;
+      block.offers = [{
+        '@type': 'Offer',
+        name: 'Access',
+        availability: 'https://schema.org/InStock',
+        url: 'https://app.penoptes.space/access',
+        description: 'Penoptes is private and invite-only. An account access code or a guest key issued by a superadmin unlocks access.',
+      }];
+      block.isAccessibleForFree = false;
       const indented = JSON.stringify(block, null, 2)
         .split('\n')
         .map((line) => `    ${line}`)
@@ -582,8 +590,8 @@ function replacePreviousPrices(source) {
 const ORBITAL_WATCH_DOCS_START = '{/* orbital-watch-pricing:start */}';
 const ORBITAL_WATCH_DOCS_END = '{/* orbital-watch-pricing:end */}';
 const ORBITAL_WATCH_DOCS_COPY = {
-  'docs/pricing.mdx': `- **Orbital Watch** — on Free, satellite passes over any point (looked up in your browser; the point is not sent to Penoptes) and the latest image and date on watched sites. Pro and Pro Business add imaging-window alerts, plus satellite passes and watched-site imagery over MCP; API Starter, API Business and Enterprise also get them over the REST API.`,
-  'docs/zh/pricing.mdx': `- **Orbital Watch** — Free 可查询任意地点的卫星过境（在浏览器中完成，地点不会发送到 Penoptes），并查看监测站点的最新影像及日期。Pro 和 Pro Business 另含成像窗口提醒，并可通过 MCP 获取卫星过境和监测站点影像；API Starter、API Business 和 Enterprise 还可通过 REST API 获取。`,
+  'docs/pricing.mdx': `- **Orbital Watch** — satellite passes over any point (looked up in your browser; the point is not sent to Penoptes), the latest image and date on watched sites, imaging-window alerts, and satellite passes and watched-site imagery over MCP and the REST API are available with an access code.`,
+  'docs/zh/pricing.mdx': `- **Orbital Watch** — 使用访问码可查询任意地点的卫星过境（在浏览器中完成，地点不会发送到 Penoptes），查看监测站点的最新影像及日期，接收成像窗口提醒，并通过 MCP 和 REST API 获取卫星过境和监测站点影像。`,
 };
 
 /** The Orbital Watch plan bullet between the doc's markers, empty until launch (#10768). */
@@ -626,7 +634,7 @@ for (const path of RESTATED_FACT_PHRASES.keys()) {
  * derived check instead of drifting back to "every data tool needs a paid plan".
  * tests/agent-files-free-tier.test.mjs reads this constant from source.
  */
-const FREE_TIER_SENTENCE = "`get_sources` needs no account. A free Penoptes account can call the cached-data tools (marked `free-account` in the server card) within a daily allowance; the remaining tools need a paid plan. Sign in with OAuth — no API key needed.";
+const FREE_TIER_SENTENCE = "Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access).";
 const FREE_TIER_FILES = [
   'public/agents.md',
   'public/developers.md',

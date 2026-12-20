@@ -10,7 +10,7 @@
  * - a service credential that the target route verifies itself.
  */
 
-import { validateBearerToken } from '../auth-session';
+import { validateBearerToken } from '../auth-session.js';
 
 export const GUEST_KEY_COOKIE = 'pnx-guest-key';
 export const GUEST_KEY_HEADER = 'X-Penoptes-Guest-Key';
@@ -205,7 +205,7 @@ export function clerkTokenFromRequest(request: Request): string {
   // Clerk suffixes the cookie with a publishable-key hash on some setups.
   const raw = request.headers.get('cookie') ?? '';
   const match = /(?:^|;\s*)__session_[A-Za-z0-9]+=([^;]+)/.exec(raw);
-  return match ? decodeURIComponent(match[1]) : '';
+  return match?.[1] ? decodeURIComponent(match[1]) : '';
 }
 
 export async function clerkUserIdFromRequest(request: Request): Promise<string | null> {

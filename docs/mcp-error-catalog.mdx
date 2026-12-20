@@ -109,7 +109,7 @@ Fires from the `api/mcp/auth.ts` emission sites, always paired with HTTP **401**
 2. **`Authorization: Bearer <token>` but `<token>` is invalid or expired** — the token didn't resolve to a context (revoked / TTL expired / never minted by `/api/oauth/token`).
 3. **`X-WorldMonitor-Key: <key>` but `<key>` isn't in the valid set** — the API key is wrong.
 4. **OAuth token resolves but the Pro MCP token row is missing or cross-bound** — the `mcpTokenId` no longer maps to the userId. Typically a revoke from Settings → Connected MCP clients.
-**Not** in this list, deliberately: a caller whose subscription is inactive. A confirmed free account (a configured no-row result or an internally consistent tier-0 row) is admitted onto the free-account allowance (see `-32029` and `-32002` below). A provider-confirmed lapse follows the same free-account path: the shared entitlement gate treats the ended coverage as a confirmed free state. An expired or disabled paid entitlement without that lapse returns terminal `-32002` at HTTP 403 because re-authenticating cannot fix it. An entitlement lookup that fails or cannot be verified returns a retryable `-32603` at HTTP 503 — it is an availability failure, not a verdict about the caller.
+**Not** in this list, deliberately: a caller whose subscription is inactive. A confirmed account without an access code (a configured no-row result or an internally consistent tier-0 row) is admitted onto the free-account allowance (see `-32029` and `-32002` below). A provider-confirmed lapse follows the same free-account path: the shared entitlement gate treats the ended coverage as a confirmed free state. An expired or disabled paid entitlement without that lapse returns terminal `-32002` at HTTP 403 because re-authenticating cannot fix it. An entitlement lookup that fails or cannot be verified returns a retryable `-32603` at HTTP 503 — it is an availability failure, not a verdict about the caller.
 
 Every `-32001` from these auth-resolution sites carries a machine-readable `data` payload: `reason` is always `no-account`, `nextStep` is short guidance that names the free paths first, and `upgradeUrl` is where to send the user. Branch on `error.data.reason`, not on the message text.
 
@@ -117,7 +117,7 @@ Case 1 adds `setupUrl`, the setup guide for every client (`https://app.penoptes.
 
 - **Codex** (`codex-mcp-client/…` or `openai-mcp/… (Codex)`): run `codex mcp login worldmonitor` in a terminal, then restart Codex. Codex does not open the sign-in window from the 401 by itself.
 - **Claude Code** (`claude-code/…`): run `/mcp`, select `worldmonitor` and choose Authenticate.
-- **Any other client, refused at `initialize` or the anonymous `GET` discovery probe**: connect via OAuth to sign in with a free account. It leaves out `get_sources`, because a client refused at the handshake has no session to call it from.
+- **Any other client, refused at `initialize` or the anonymous `GET` discovery probe**: connect via OAuth to sign in with a account without an access code. It leaves out `get_sources`, because a client refused at the handshake has no session to call it from.
 - **Any other client, refused at a gated `tools/call`**: the copy in the example below, which also names `get_sources`.
 
 The anonymous `GET` discovery probe on the transport (a plain `GET` with an `MCP-Protocol-Version` header and no credential) returns this same case-1 payload with `id: null`. (One defensive fail-closed guard in `api/mcp/handler.ts` emits a bare `-32001` / 401 whose `data` holds only `requestId` — it should be unreachable in practice, so treat a `-32001` without `data.reason` like case 1.)
@@ -130,11 +130,11 @@ Example wire payload (case 1):
   "id": 7,
   "error": {
     "code": -32001,
-    "message": "Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; a free account works) or send an API key in the X-WorldMonitor-Key header.",
+    "message": "Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) or send an API key in the X-WorldMonitor-Key header.",
     "data": {
       "reason": "no-account",
-      "nextStep": "Connect via OAuth (see the WWW-Authenticate header) to sign in with a free account, or call get_sources, which needs no credential. Subscribe to Pro at the upgrade URL for the full daily allowance.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "nextStep": "Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Penoptes account, or call get_sources, which needs no credential. Enter an access code at the access URL for full access.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
       "setupUrl": "https://app.penoptes.space/docs/mcp-quickstart"
     }
   }
@@ -165,8 +165,8 @@ The entitlement denials are HTTP **403**, `Cache-Control: no-store`, and **no** 
     "data": {
       "code": "subscription_lapsed",
       "reason": "lapsed-subscription",
-      "nextStep": "Resubscribe at the upgrade URL. The existing credential stays valid — re-authenticating will not restore access.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel"
+      "nextStep": "Enter an access code at the access URL. The existing credential stays valid — re-authenticating will not restore access.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel"
     }
   }
 }
@@ -187,11 +187,11 @@ Content-Type: application/json
   "id": 7,
   "error": {
     "code": -32002,
-    "message": "Payment failed; paid access is paused. Re-authenticating will not help.",
+    "message": "Access is paused. Re-authenticating will not help.",
     "data": {
       "reason": "payment-failed",
-      "nextStep": "Update the payment method at https://app.penoptes.space/dashboard?billing=portal. A new checkout is blocked until then.",
-      "upgradeUrl": "https://app.penoptes.space/dashboard?billing=portal"
+      "nextStep": "Update the payment method at https://app.penoptes.space/access. A new checkout is blocked until then.",
+      "upgradeUrl": "https://app.penoptes.space/access"
     }
   }
 }
@@ -207,20 +207,20 @@ On MCP `2025-11-25+` and `2026-07-28` `tools/call` requests, `upgrade-required`,
   "id": 7,
   "error": {
     "code": -32002,
-    "message": "This tool requires a Penoptes Pro subscription.",
+    "message": "This tool requires Penoptes access.",
     "data": {
       "reason": "upgrade-required",
-      "nextStep": "The free allowance covers cached-data tools only. Call one of those, or subscribe to Pro at the upgrade URL for the full tool set.",
-      "upgradeUrl": "https://app.penoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
+      "nextStep": "The current allowance covers cached-data tools only. Call one of those, or enter an access code at the access URL for the full tool set.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
       "recommendedPlan": "pro_monthly_mcp"
     }
   }
 }
 ```
 
-**Recommended plan.** `upgrade-required` from `api/mcp/dispatch.ts`, `allowance-exhausted` and `quota-exceeded` (both under `-32029` below) gain `recommendedPlan` when the caller holds a user-bound credential and a self-serve plan sits one step up. `recommendedPlan` maps free → `pro_monthly_mcp`, Pro → `pro_business_monthly` and API Starter → `api_business`. It names the plan; the user buys it in a browser. A free account opens `upgradeUrl`. Pro → Pro Business is a prorated in-place upgrade confirmed on the pricing page, and API Starter → API Business is a prorated change in the billing portal. No tool creates a checkout. Pro Business, API Business, Enterprise, operator keys and anonymous callers get no `recommendedPlan`. The `upgrade-required` from the auth pre-check carries `recommendedPlan` only for a Pro desktop `wm_` key refusal (`"api_starter"`).
+**Recommended plan.** `upgrade-required` from `api/mcp/dispatch.ts`, `allowance-exhausted` and `quota-exceeded` (both under `-32029` below) gain `recommendedPlan` when the caller holds a user-bound credential and a self-serve plan sits one step up. `recommendedPlan` maps free → `pro_monthly_mcp`, Pro → `pro_business_monthly` and API Starter → `api_business`. It names the plan; the user buys it in a browser. A account without an access code opens `upgradeUrl`. Pro → Pro Business is a prorated in-place upgrade confirmed on the pricing page, and API Starter → API Business is a prorated change in the billing portal. No tool creates a checkout. Pro Business, API Business, Enterprise, operator keys and anonymous callers get no `recommendedPlan`. The `upgrade-required` from the auth pre-check carries `recommendedPlan` only for a Pro desktop `wm_` key refusal (`"api_starter"`).
 
-**Free account on a `wm_` key.** Every Pro plan lacks API access, so buying Pro would leave a `wm_` key refused. A free account calling through a `wm_` key (in the `X-WorldMonitor-Key` header, or through OAuth with a dashboard key) gets no `recommendedPlan` on `upgrade-required` or `allowance-exhausted`. Its `nextStep` names API Starter (`api_starter`), and `upgradeUrl` is the pricing page with the `#api` anchor, which opens the API plans section. The `upgrade-required` message reads `This tool is not in the free allowance. With a wm_ API key it needs an API plan.` A travel-risk refusal keeps its message and names API Business in `nextStep`.
+**Account without an access code on a `wm_` key.** Every Pro plan lacks API access, so buying Pro would leave a `wm_` key refused. A account without an access code calling through a `wm_` key (in the `X-WorldMonitor-Key` header, or through OAuth with a dashboard key) gets no `recommendedPlan` on `upgrade-required` or `allowance-exhausted`. Its `nextStep` names API Starter (`api_starter`), and `upgradeUrl` is the pricing page with the `#api` anchor, which opens the API plans section. The `upgrade-required` message reads `This tool is not in the free allowance. With a wm_ API key it needs an API plan.` A travel-risk refusal keeps its message and names API Business in `nextStep`.
 
 **Claude Directory and ChatGPT.** The Claude Directory URL (`/mcp/claude`) and ChatGPT app connections omit `recommendedPlan` and `upgradeUrl`. The refusal describes account access and keeps the same reason, JSON-RPC code and HTTP status.
 
@@ -235,8 +235,8 @@ On MCP `2025-11-25+` and `2026-07-28` `tools/call` requests, `upgrade-required`,
     "message": "Travel risk assessment drafts are included in the Pro Business, API Business and Enterprise plans. The current plan does not include them.",
     "data": {
       "reason": "upgrade-required",
-      "nextStep": "Upgrade to Pro Business or API Business at the upgrade URL to use this tool. Every other tool the current plan includes still works.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness",
+      "nextStep": "Enter an access code at the access URL to use this tool. Every other tool the current plan includes still works.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness",
       "planFeature": "travelRiskAssessment",
       "recommendedPlan": "pro_business_monthly"
     }
@@ -329,8 +329,8 @@ Two further per-minute limiters surface the same code: pre-auth `wm_…`-key **v
     "message": "Daily MCP quota exceeded (50/day). Resets at next UTC midnight.",
     "data": {
       "reason": "quota-exceeded",
-      "nextStep": "Wait for the next UTC day, or upgrade at the upgrade URL for a higher daily limit.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "nextStep": "Wait for the next UTC day, or enter an access code at the access URL.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
       "limit": 50,
       "sharedWithRestApi": false,
       "recommendedPlan": "pro_business_monthly"
@@ -353,7 +353,7 @@ Two further per-minute limiters surface the same code: pre-auth `wm_…`-key **v
     "data": {
       "reason": "quota-exceeded",
       "nextStep": "This account's members share one daily budget across REST API requests and MCP calls, and it reached the safety limit set by the contract. Requests resume at the next UTC day. Contact the account's administrator if the account needs a higher limit.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
       "limit": 50000,
       "allowance": 10000,
       "sharedWithRestApi": true
@@ -375,15 +375,15 @@ A member's data calls (a data `tools/call` and a data-bearing `resources/read`) 
     "message": "Free-account MCP allowance exhausted for today.",
     "data": {
       "reason": "allowance-exhausted",
-      "nextStep": "Wait until the next UTC day for another free allowance window, or upgrade to Pro for a higher daily limit.",
-      "upgradeUrl": "https://app.penoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
+      "nextStep": "Wait until the next UTC day for another allowance window, or enter an access code at the access URL for full access.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
       "recommendedPlan": "pro_monthly_mcp"
     }
   }
 }
 ```
 
-`recommendedPlan` follows the recommended plan rules under `-32002` above. A paused account (`reason: "payment-failed"` above) gets no `recommendedPlan`. It gets `paymentFailed: true` instead, and its `nextStep` names the billing portal: `Paid access is paused after a failed payment. Update the payment method at https://app.penoptes.space/dashboard?billing=portal, or wait for the next UTC day.`
+`recommendedPlan` follows the recommended plan rules under `-32002` above. A paused account (`reason: "payment-failed"` above) gets no `recommendedPlan`. It gets `paymentFailed: true` instead, and its `nextStep` names the billing portal: `Paid access is paused after a failed payment. Update the payment method at https://app.penoptes.space/access, or wait for the next UTC day.`
 
 This is deliberately **not** `-32001` / 401. An exhausted quota is not an authentication failure, and answering it with the re-authenticate envelope sends RFC 9728-aware clients into a loop: OAuth succeeds, the retry 401s again, forever. Honour `Retry-After` or upgrade.
 

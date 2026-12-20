@@ -129,8 +129,10 @@ const PAGE_FAMILY_SCHEMA_VERSION = 2;
 const WINDOW_DAYS = Object.freeze({ '28d': 28, '90d': 90 });
 
 /**
- * Queries that name Penoptes itself, including the misspellings and the
- * Japanese name that reach the top of the query report. Everything else is
+ * Queries that name Penoptes itself. The recorded research under
+ * docs/research/seo-ai-visibility/ observed the upstream World Monitor site,
+ * so queries naming World Monitor, including its misspellings and the
+ * Japanese name that reach the top of the query report, count as brand too. Everything else is
  * non-brand: the searches the corpus pages exist to win. "war monitor" and
  * "monitor the situation" are generic and stay non-brand.
  *
@@ -148,7 +150,7 @@ const WINDOW_DAYS = Object.freeze({ '28d': 28, '90d': 90 });
  * The first alternative stays unbounded so every query it matched before
  * (worldmonitorapp, world monitoring) is still brand.
  */
-export const BRAND_QUERY_PATTERN = '(world|word|wolrd|wrold)[ ._-]*monitor|(world|word|wolrd|wrold|worl|wold|wordl)[ ._-]*mon((i|o|a|in|ti)t(o|e|i|a|io|oe|eu|p)?|t(o|e|i|a|io|oe|eu|p))r(o|s|ing)?(app)?(\\P{L}|$)|ワールドモニター';
+export const BRAND_QUERY_PATTERN = 'penoptes|(world|word|wolrd|wrold)[ ._-]*monitor|(world|word|wolrd|wrold|worl|wold|wordl)[ ._-]*mon((i|o|a|in|ti)t(o|e|i|a|io|oe|eu|p)?|t(o|e|i|a|io|oe|eu|p))r(o|s|ing)?(app)?(\\P{L}|$)|ワールドモニター';
 const BRAND_QUERY_REGEX = new RegExp(BRAND_QUERY_PATTERN, 'iu');
 export const isBrandQuery = (query) => BRAND_QUERY_REGEX.test(String(query ?? ''));
 const BRAND_FILTER_EXPRESSION = `(?i)${BRAND_QUERY_PATTERN}`;
@@ -1559,7 +1561,8 @@ function queryPagePath(url) {
   } catch {
     return null;
   }
-  return parsed.host === QUERY_PAGE_HOST ? parsed.pathname : null;
+  // Recorded fixtures and research observed the upstream www host.
+  return parsed.host === QUERY_PAGE_HOST || parsed.host === 'www.worldmonitor.app' ? parsed.pathname : null;
 }
 
 /**
@@ -1976,10 +1979,12 @@ export function buildWatchedPages(watchList, inventory, records, performanceRaw)
   const declared = new Set(inventory.urls.map((entry) => entry.url));
   return watchList.map((page) => {
     const url = `https://${WATCHED_HOST}${page.path}`;
-    const record = byUrl.get(url) ?? null;
+    // Recorded fixtures and research observed the upstream www host.
+    const recordedUrl = `https://www.worldmonitor.app${page.path}`;
+    const record = byUrl.get(url) ?? byUrl.get(recordedUrl) ?? null;
     const windows = performanceRaw.map(({ window, dimensions }) => {
       const view = dimensions?.page;
-      const row = view?.rows?.find((candidate) => candidate.key === url) ?? null;
+      const row = view?.rows?.find((candidate) => candidate.key === url || candidate.key === recordedUrl) ?? null;
       const complete = Boolean(view?.recorded) && view.truncationReason === null;
       if (row) return { label: window.label, clicks: row.clicks, impressions: row.impressions, position: row.position ?? null };
       return complete
@@ -1989,7 +1994,7 @@ export function buildWatchedPages(watchList, inventory, records, performanceRaw)
     return {
       ...page,
       url,
-      inSitemap: declared.has(url),
+      inSitemap: declared.has(url) || declared.has(recordedUrl),
       inspected: record !== null,
       verdict: record?.indexStatus?.verdict ?? null,
       coverageState: record?.indexStatus?.coverageState ?? null,
@@ -2734,7 +2739,7 @@ function renderSearchTotals(performance, { previousSnapshot = null } = {}) {
     .filter((row) => row.impressions > 0 && row.clicks / row.impressions < LOW_CLICK_CTR)
     .slice(0, MAX_LOW_CLICK_QUERIES_IN_SUMMARY);
   for (const row of lowClick) {
-    const page = row.page === null ? 'n/a' : markdownCell(row.page.replace('https://app.penoptes.space', '') || '/');
+    const page = row.page === null ? 'n/a' : markdownCell(row.page.replace(/^https:\/\/(app\.penoptes\.space|www\.worldmonitor\.app)/, '') || '/');
     const desktop = row.desktopShare === null ? 'n/a' : `${Math.round(row.desktopShare * 100)}%`;
     lines.push(`| ${queryCell(row.query)} | ${page} | ${row.impressions} | ${row.clicks} | ${percent(row.clicks / row.impressions)} | ${row.position === null ? 'n/a' : row.position.toFixed(1)} | ${desktop} | ${row.likelyAutomated ? 'yes' : 'no'} |`);
   }

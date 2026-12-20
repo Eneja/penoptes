@@ -112,7 +112,7 @@ export class CountryImpactTab {
 
   private renderData(data: GetRouteImpactResponse): void {
     const bannerHtml = !data.hs2InSeededUniverse
-      ? '<div class="re-impact__banner">Lane value for this HS code is not in WorldMonitor\'s strategic-products dataset. Top strategic products shown below.</div>'
+      ? '<div class="re-impact__banner">Lane value for this HS code is not in Penoptes\'s strategic-products dataset. Top strategic products shown below.</div>'
       : '';
 
     const laneHtml = data.hs2InSeededUniverse

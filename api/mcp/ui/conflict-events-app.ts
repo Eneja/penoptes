@@ -291,7 +291,7 @@ const RENDER = `
 `;
 
 export const CONFLICT_EVENTS_APP_HTML = buildAppHtml({
-  title: 'Conflict Events — WorldMonitor',
+  title: 'Conflict Events — Penoptes',
   appName: 'worldmonitor-conflict-events',
   styles: STYLES,
   body: BODY,

@@ -295,42 +295,6 @@ export function resolveProductHelpTopic(
   return PRODUCT_HELP_FOLLOWUP_RE.test(query) ? detectProductHelpTopic(prevUserTurn) : null;
 }
 
-function formatPlanPrice(plan: PublicProductPlan): string {
-  if (plan.price === null) return 'Custom pricing (by contract)';
-  if (plan.price === 0) return '$0';
-  const periodSuffix = plan.billingPeriod === 'annual'
-    ? '/year'
-    : plan.billingPeriod === 'monthly'
-      ? '/month'
-      : '';
-  return `$${plan.price.toFixed(2)}${periodSuffix}`;
-}
-
-const usd = (amount: number): string => `$${(Math.round(amount * 100) / 100).toFixed(2)}`;
-
-// Comparisons an answer derives from the catalog ("saves $119.89/year") are
-// computed here, so the model quotes them instead of doing the arithmetic and
-// the price check finds them in the trusted product facts.
-function planComparisonLines(plans: readonly PublicProductPlan[]): string[] {
-  const priced = plans.filter((plan): plan is PublicProductPlan & { price: number } =>
-    typeof plan.price === 'number' && plan.price > 0);
-  const lines: string[] = [];
-  for (const annual of priced.filter((plan) => plan.billingPeriod === 'annual')) {
-    const monthly = priced.find((plan) => plan.billingPeriod === 'monthly' && plan.tierGroup === annual.tierGroup);
-    if (!monthly) continue;
-    const yearOfMonthly = monthly.price * 12;
-    const saving = yearOfMonthly - annual.price;
-    lines.push(`- ${annual.name} ${usd(annual.price)}/year vs 12 x ${monthly.name} ${usd(yearOfMonthly)}/year: saves ${usd(saving)}/year (${Math.round((saving / yearOfMonthly) * 100)}%), about ${usd(annual.price / 12)}/month.`);
-  }
-  for (const period of ['monthly', 'annual'] as const) {
-    const suffix = period === 'monthly' ? '/month' : '/year';
-    const samePeriod = priced.filter((plan) => plan.billingPeriod === period).sort((a, b) => a.price - b.price);
-    const gaps = samePeriod.flatMap((lower, i) => samePeriod.slice(i + 1).map((higher) =>
-      `${higher.name} - ${lower.name} = ${usd(higher.price - lower.price)}${suffix}`));
-    if (gaps.length > 0) lines.push(`- Price differences (${period}): ${gaps.join('; ')}.`);
-  }
-  return lines;
-}
 
 /**
  * What the analyst reads for an answer, grouped by how often it refreshes.
@@ -425,33 +389,16 @@ export function buildProductHelpContext(
   facts: PublicProductFactsShape = PUBLIC_PRODUCT_FACTS as PublicProductFactsShape,
   currentPlanKey?: string,
 ): string {
+  void currentPlanKey;
   if (topic === 'billing') {
-    const currentPlan = facts.plans.find((plan) => plan.planKey === currentPlanKey && plan.price !== 0);
-    const planLines = facts.plans.map((plan) => {
-      const price = formatPlanPrice(plan);
-      const aiQuota = plan.dashboardAiCallsPerDay != null && plan.dashboardAiCallsPerDay > 0
-        ? `, ${plan.dashboardAiCallsPerDay} dashboard AI calls/day`
-        : '';
-      const summary = plan.description ? ` — ${plan.description}` : '';
-      return `- ${plan.name} (${plan.planKey}): ${price}${aiQuota}${summary}`;
-    });
-
     return [
-      'PENOPTES PLANS & UPGRADE GUIDE (canonical product catalog):',
-      ...planLines,
-      'Plan comparisons (computed from the catalog prices above):',
-      ...planComparisonLines(facts.plans),
-      ...(currentPlan
-        ? [`The signed-in user's current plan: ${currentPlan.name} (${currentPlan.planKey}). This access can come from their own subscription, an API Business team seat, or their organization's Enterprise agreement, and Settings -> Account shows which. The API Business owner manages team seats. Enterprise admins invite and remove teammates under Settings -> Account -> Enterprise Seats, within the agreement's seat limit. Start upgrade answers from this plan, and say when they already have access to the plan they ask about.`]
-        : []),
-      `Pricing & comparison page: ${facts.product.pricingUrl}`,
-      'In-app upgrade & billing paths:',
-      '- Open Settings -> Account to view your active plan, upgrade in place (Pro Monthly -> Pro Annual, Pro -> Pro Business, or switch to API Starter), or open the Billing Portal to manage payment methods, invoices, and subscription changes.',
-      '- API Business and Enterprise upgrades: compare plans or contact sales via the pricing page above.',
-      '- Penoptes Analyst can open Settings -> Account via a handoff button when you click it, and never modifies billing or subscriptions automatically.',
-      'API access: the REST API, official SDKs, and an API key come with API Starter, API Business, and Enterprise. Pro and Pro Business connect AI clients over MCP only, with no REST API key.',
-      'Seats: every self-serve plan except API Business is one named user, and shared logins are not allowed. Enterprise seats are set by the signed agreement. API Business includes five Pro licenses (the owner plus four invited teammates), managed on monthly API Business under Avatar -> Plan & billing -> Business Seats; API Business Annual seat changes go through support. More seats, SSO, or central administration need an Enterprise agreement via the pricing page.',
-      `Refunds: Dodo Payments is the merchant of record and handles payments and refunds. Fees are non-refundable except when Penoptes discontinues or materially and permanently degrades a feature that was part of the paid plan at purchase (Penoptes gives at least 30 days' notice, and you can choose a refund of the unused prepaid period), when you object to a material change to the Terms and cancel before it takes effect (Penoptes gives at least 30 days' notice; pro-rata refund of the remaining prepaid term), or where consumer-protection law requires it. Beta, preview, and experimental features are excluded and can change or be withdrawn without refund. Cancelling in the Billing Portal stops renewal, and access continues to the paid-through date. A signed Enterprise agreement controls over these rules for that customer. Terms: ${new URL(TERMS_PATH, facts.product.pricingUrl).href}`,
+      'PENOPTES ACCESS:',
+      '- Penoptes is private and invite-only. It has no paid plans, checkout, or billing portal.',
+      '- A superadmin issues account access codes, which unlock the full features for an invited account, including alerts, digests, and saved dashboards.',
+      '- A superadmin also issues guest keys, which unlock Pro panels and AI in one browser.',
+      `- Enter an access code or guest key at ${facts.product.pricingUrl}`,
+      '- If access has ended or a code was revoked, ask the superadmin for a new code.',
+      `- Terms: ${new URL(TERMS_PATH, facts.product.pricingUrl).href}`,
     ].join('\n');
   }
 

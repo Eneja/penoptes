@@ -13,7 +13,7 @@ description: "通过 MCP 为最多 6 个国家的行程起草一份注明来源�
 
 该工具包含在 **Pro Business**、**API Business** 和 **Enterprise** 套餐中。Enterprise 账户的成员同样可以使用。
 
-Pro、API Starter 和免费账户可以在 `tools/list` 中看到该工具，但调用会返回 JSON-RPC 错误 `-32002`（HTTP 403），并带有 `data.reason: "upgrade-required"` 和 `data.planFeature: "travelRiskAssessment"`。无论客户端通过 OAuth 登录还是发送 API 密钥，服务器都会对每个调用方检查套餐。拒绝发生在读取参数之前，也发生在计入任何额度之前，因此被拒绝的调用不产生费用。完整的拒绝结构及其指向的升级路径，请参阅 [MCP 错误目录](/zh/mcp-error-catalog)。
+Pro、API Starter 和没有访问码的账户可以在 `tools/list` 中看到该工具，但调用会返回 JSON-RPC 错误 `-32002`（HTTP 403），并带有 `data.reason: "upgrade-required"` 和 `data.planFeature: "travelRiskAssessment"`。无论客户端通过 OAuth 登录还是发送 API 密钥，服务器都会对每个调用方检查套餐。拒绝发生在读取参数之前，也发生在计入任何额度之前，因此被拒绝的调用不产生费用。完整的拒绝结构及其指向的升级路径，请参阅 [MCP 错误目录](/zh/mcp-error-catalog)。
 
 在拥有独立 MCP 额度的套餐（例如 Pro Business）中，每次调用计 1 次。在 MCP 与 HTTP API 共用同一额度的套餐（例如 API Business）中，每次调用计 2 次，与其他多来源工具相同。
 
@@ -89,4 +89,4 @@ Markdown 草稿共有 9 个编号部分。第 2 到第 7 部分按出行顺序�
 - [国家工具参考](/zh/mcp-tools/countries#prepare_travel_risk_assessment)
 - [MCP 错误目录](/zh/mcp-error-catalog)
 - [智能体技能](/zh/agent-skills)
-- [套餐与价格](https://app.penoptes.space/pro)
+- [套餐与价格](https://app.penoptes.space/access)

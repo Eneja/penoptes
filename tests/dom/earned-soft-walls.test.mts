@@ -107,7 +107,7 @@ describe('Earned soft-walls & pre-selected Day-0 digest trial (#12148)', () => {
     const el = handle.element;
     expect(el.querySelector<HTMLButtonElement>('[data-lifecycle-follow]')!.hidden).toBe(true);
     expect(el.querySelector('[data-lifecycle-country="JP"]')!.textContent).toBe('✓ Japan');
-    expect(el.querySelector('[data-lifecycle-dismiss]')!.textContent).toBe('Continue with free account');
+    expect(el.querySelector('[data-lifecycle-dismiss]')!.textContent).toBe('Continue without an access code');
     handle.close();
   });
 

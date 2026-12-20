@@ -42,7 +42,7 @@ across live layers, a plain LLM is cheaper and faster.
   package at https://github.com/Eneja/penoptes (not sibling HTTP files)
 - Auth walkthrough: https://app.penoptes.space/auth.md (anonymous discovery and
   get_sources need no credentials; get_sources is daily-quota-free with a
-  fail-closed 10/min/IP ceiling. `get_sources` needs no account. A free Penoptes account can call the cached-data tools (marked `free-account` in the server card) within a daily allowance; the remaining tools need a paid plan. Sign in with OAuth — no API key needed.
+  fail-closed 10/min/IP ceiling. Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access).
   Paid REST API keys use X-WorldMonitor-Key: wm_<40-hex>.)
 
 Full agent guide: https://app.penoptes.space/agents.md

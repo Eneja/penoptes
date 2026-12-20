@@ -299,8 +299,8 @@ export class ResilienceWidget {
   private renderLocked(gateReason: PanelGateReason): HTMLElement {
     const description = gateReason === PanelGateReason.ANONYMOUS
       ? 'Sign in to unlock premium resilience scores.'
-      : 'Upgrade to Pro to unlock resilience scores.';
-    const cta = gateReason === PanelGateReason.ANONYMOUS ? 'Sign In' : 'Upgrade to Pro';
+      : 'Enter an access code to unlock resilience scores.';
+    const cta = gateReason === PanelGateReason.ANONYMOUS ? 'Sign In' : 'Enter access code';
 
     const preview = this.renderScoreCard(LOCKED_PREVIEW, true);
     preview.classList.add('resilience-widget__preview');
@@ -318,7 +318,7 @@ export class ResilienceWidget {
         const crisisDesk = this.isCrisisDeskMissionActive();
         if (crisisDesk) trackProPreviewCta('crisis-desk', 'cii');
         void this.openUpgradeFlow(crisisDesk).catch(() => {
-          window.open('https://penoptes.space/pro', '_blank', 'noopener,noreferrer');
+          window.open('https://app.penoptes.space/access', '_blank', 'noopener,noreferrer');
         });
       },
     }, cta) as HTMLButtonElement;

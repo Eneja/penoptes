@@ -232,7 +232,7 @@ const EN: BlackFridayLocaleCopy = {
   switchSummary:
     "Switching moves your current subscription to Pro Yearly immediately. The charge is prorated: $144 less the unused part of this month. No new subscription is created.",
   greeting:
-    "Hi, it's Elie, founder of Penoptes. We shipped a lot this year, and most of it never made it into an email.",
+    "Hi, it's Elie, author of World Monitor. We shipped a lot this year, and most of it never made it into an email.",
   featuresTitle: "What's new",
   features: [
     {

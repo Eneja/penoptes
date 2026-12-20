@@ -3,7 +3,7 @@ export const USE_CASE_WORKFLOWS = [
   {
     slug: 'monitor-maritime-security',
     title: 'Monitor maritime security',
-    description: 'Monitor maritime security with Penoptes. Compare ship traffic, chokepoints, and conflict reports, then prepare a sourced watch note for your route review.',
+    description: 'Monitor maritime security with Penoptes. Compare ship traffic, chokepoints, and conflict reports, and then prepare a sourced watch note for your route review.',
     audience: 'Maritime analysts and shipping security teams reviewing a sea lane or port approach.',
     trigger: 'A reported attack, navigation warning, or unusual traffic pattern near a planned transit.',
     output: 'A route watch note with the affected segment, observed traffic, reported threats, source times, and questions for the vessel operator.',
@@ -25,7 +25,7 @@ export const USE_CASE_WORKFLOWS = [
   {
     slug: 'monitor-aviation-disruptions',
     title: 'Monitor aviation disruptions',
-    description: 'Monitor aviation disruptions with Penoptes. Review airport delays, airspace notices, and regional hazards to prepare a sourced travel operations briefing.',
+    description: 'Monitor aviation disruptions with Penoptes. Review airport delays, airspace notices, and regional hazards to prepare a sourced briefing for travel operations.',
     audience: 'Travel operations teams and aviation analysts reviewing airport or regional disruption.',
     trigger: 'A ground stop, airspace restriction, severe weather report, or disruption near a connection airport.',
     output: 'An airport watch brief that names affected airports, notice validity, observed delays, and items requiring airline confirmation.',
@@ -69,7 +69,7 @@ export const USE_CASE_WORKFLOWS = [
   {
     slug: 'monitor-natural-disasters',
     title: 'Monitor natural disasters',
-    description: 'Monitor natural disasters with Penoptes. Combine earthquake, disaster, fire, and weather reports to prepare a local business continuity monitoring note.',
+    description: 'Monitor natural disasters with Penoptes. Combine earthquake, disaster, fire, and weather reports to prepare a sourced local business continuity monitoring note.',
     audience: 'Business continuity analysts and operations teams monitoring facilities or regional dependencies.',
     trigger: 'An earthquake, flood, wildfire, cyclone, or weather alert near a location on the watch list.',
     output: 'A hazard watch note with source timestamps, potentially exposed locations, confirmed impacts, and local follow-up actions.',
@@ -91,7 +91,7 @@ export const USE_CASE_WORKFLOWS = [
   {
     slug: 'monitor-internet-outages',
     title: 'Monitor internet outages',
-    description: 'Monitor internet outages with Penoptes. Compare connectivity reports, undersea cables, and regional events to prepare a sourced service dependency review.',
+    description: 'Monitor internet outages with Penoptes. Compare connectivity reports, undersea cables, and regional events, to prepare a sourced service dependency review.',
     audience: 'Infrastructure analysts and continuity teams reviewing regional connectivity dependencies.',
     trigger: 'A reported internet disruption affecting a country or a region that hosts users, suppliers, or staff.',
     output: 'A connectivity incident note with the observed region, source time, possible dependencies, and provider confirmation status.',
@@ -113,7 +113,7 @@ export const USE_CASE_WORKFLOWS = [
   {
     slug: 'monitor-conflict-escalation',
     title: 'Monitor conflict escalation',
-    description: 'Monitor conflict escalation with Penoptes. Compare reported events, hotspot coverage, and military activity to prepare a sourced regional security brief.',
+    description: 'Monitor conflict escalation with Penoptes. Compare reported events, hotspot coverage, and military activity to prepare a sourced regional security briefing.',
     audience: 'Regional security analysts and researchers preparing an open-source conflict watch brief.',
     trigger: 'A new incident report, a change in reported conflict activity, or conflicting claims about regional escalation.',
     output: 'A regional brief with a dated baseline, corroborated changes, disputed claims, and indicators for the next review.',
@@ -135,7 +135,7 @@ export const USE_CASE_WORKFLOWS = [
   {
     slug: 'monitor-civil-unrest',
     title: 'Monitor civil unrest',
-    description: 'Monitor civil unrest with Penoptes. Compare protest reports, local news, and connectivity changes to prepare a sourced location-specific operations brief.',
+    description: 'Monitor civil unrest with Penoptes. Compare protest reports, local news, and connectivity changes to prepare a sourced, location-specific operations brief.',
     audience: 'Corporate security and local operations teams monitoring access to workplaces and public transport.',
     trigger: 'A protest report, announced gathering, or access disruption near a monitored workplace or route.',
     output: 'A location watch brief with event timing, reported access restrictions, local confirmation, and the next check.',
@@ -157,7 +157,7 @@ export const USE_CASE_WORKFLOWS = [
   {
     slug: 'monitor-humanitarian-access',
     title: 'Monitor humanitarian access',
-    description: 'Monitor humanitarian access with Penoptes. Compare conflict, disaster, and displacement context to prepare sourced questions for local coordination teams.',
+    description: 'Monitor humanitarian access with Penoptes. Compare conflict, disaster, and displacement context to prepare sourced questions for the local coordination teams.',
     audience: 'Humanitarian researchers and coordination teams preparing a regional access review.',
     trigger: 'A conflict event, disaster, or reported displacement affecting an area served by a programme.',
     output: 'An access review with affected areas, reported constraints, information gaps, and questions for local coordination.',

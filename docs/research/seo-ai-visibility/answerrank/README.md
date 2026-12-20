@@ -5,7 +5,7 @@ workflow (`seo-gsc-weekly.yml`) writes them, and they ship in the same review PR
 as the Search Console, Bing and Umami snapshots.
 
 Each run asks AI models the same 24 fixed questions and records how often the
-answers name or cite Penoptes. The original 13 questions (t01-t13) are in
+answers name or cite World Monitor. The original 13 questions (t01-t13) are in
 third-party wording copied from HN, Reddit and Search Console; t14-t18 add
 validated buyer-word prompts for MCP integration, Telegram alert pricing,
 multi-domain investor monitoring, transparent-pricing API alternatives, and
@@ -44,8 +44,8 @@ A snapshot is compared with the newest earlier snapshot that has the same
 `inputsDigest`, the same answerrank commit and the same answered variants, and
 is not partial. An incomparable week in between is skipped, so a drop that
 spans a partial week is still measured against the last good one. Two rates are tested with a
-two-proportion z-test: how often Penoptes is named (out of all answers)
-and how often penoptes.space is cited (out of web-search answers). A rate is
+two-proportion z-test: how often World Monitor is named (out of all answers)
+and how often worldmonitor.app is cited (out of web-search answers). A rate is
 called `improved` or `declined` only at |z| >= 1.96. Anything smaller is `no
 measurable change`. If either rate declined, the headline verdict is `declined`.
 

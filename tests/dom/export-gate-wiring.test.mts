@@ -84,7 +84,7 @@ vi.mock('@/services/billing', async (importOriginal) => ({
 
 const { EventHandlerManager } = await import('@/app/event-handlers');
 
-const PRO_ORIGIN = 'https://penoptes.space';
+const PRO_ORIGIN = 'https://app.penoptes.space';
 
 let container: HTMLElement;
 let manager: InstanceType<typeof EventHandlerManager>;
@@ -162,7 +162,7 @@ describe('setupExportPanel — CTA routing through resolveGateAction', () => {
     trigger().click();
     cta().click();
 
-    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith(`${PRO_ORIGIN}/pro#pricing`, '_blank'));
+    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith('http://localhost:3000/access', '_blank'));
     expect(authModalOpen).not.toHaveBeenCalled();
   });
 
@@ -181,7 +181,7 @@ describe('setupExportPanel — CTA routing through resolveGateAction', () => {
     cta().click();
 
     expect(openSpy).toHaveBeenCalledWith(
-      `${PRO_ORIGIN}/pro#pricing`,
+      'https://app.penoptes.space/access',
       '_blank',
     );
     expect(authModalOpen).not.toHaveBeenCalled();

@@ -259,9 +259,9 @@ describe('UnifiedSettings account card', () => {
 
     const page = document.querySelector<HTMLElement>('[data-settings-page="account"]')!;
     expect(page.hidden).toBe(false);
-    expect(page.querySelector('.billing-settings-intro h3')?.textContent).toBe('Plan & billing');
+    expect(page.querySelector('.billing-settings-intro h3')?.textContent).toBe('Access');
     expect(page.querySelector('.billing-settings-intro p')?.textContent)
-      .toBe('See your current plan and manage payment details, invoices, or cancellation.');
+      .toBe('See your current access and enter an access code.');
     expect(page.querySelector('[data-account-deletion]')).not.toBeNull();
   });
 });
@@ -281,11 +281,11 @@ describe('UnifiedSettings account page in French', () => {
     const text = (selector: string) => page.querySelector(selector)?.textContent?.trim();
     const renewsOn = new Date(mockSubscription!.currentPeriodEnd!).toLocaleDateString('fr');
 
-    expect(fr.auth.planBilling).not.toBe('Plan & billing');
+    expect(fr.auth.planBilling).not.toBe('Access');
     expect(text('.billing-settings-intro h3')).toBe(fr.auth.planBilling);
     expect(text('.billing-settings-intro p')).toBe(fr.settings.account.intro);
     expect(text('.upgrade-pro-status-line')).toBe(fr.settings.account.status.renews.replace('{{date}}', renewsOn));
-    expect(text('.manage-billing-btn')).toBe(fr.components.billingState.manageBilling);
+    expect(page.querySelector('.manage-billing-btn')).toBeNull();
     expect(text('[data-settings-signout]')).toBe(fr.settings.signOut);
     expect(text('.account-deletion-title')).toBe(fr.settings.account.deletion.heading);
     expect(text('.account-deletion-desc')).toBe(fr.settings.account.deletion.desc);
@@ -323,7 +323,7 @@ describe('UnifiedSettings opened before the full English catalogue loads', () =>
 
     expect(rawKeysIn(overlay)).toEqual([]);
     expect(overlay.querySelector('[data-settings-page="account"]')).toBe(page);
-    expect(page.querySelector('.billing-settings-intro h3')?.textContent?.trim()).toBe('Plan & billing');
+    expect(page.querySelector('.billing-settings-intro h3')?.textContent?.trim()).toBe('Access');
     expect(page.querySelector('.billing-settings-intro p')?.textContent?.trim()).toBe(en.settings.account.intro);
   });
 

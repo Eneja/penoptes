@@ -198,7 +198,7 @@
     "foodStocksHelp": "USDA-Produktion, -Versorgung und -Verteilung von Rohstoffbeständen im Verhältnis zur Nutzung nach Vermarktungsjahr, mit dem Weltverhältnis zum Vergleich. FAOSTAT Food Balances ergänzt Produktion und inländisches Angebot, wenn Production, Supply and Distribution keine vollständige Länderbilanz aufweist.",
     "loadingFoodStocks": "Lebensmittelbestände werden geladen…",
     "foodStocksUnavailable": "Lebensmittelbestände nicht verfügbar.",
-    "foodStocksProLocked": "Upgrade auf PRO für das Rohstoff-Bestands-Verbrauchs-Verhältnis",
+    "foodStocksProLocked": "Zugangscode eingeben für das Rohstoff-Bestands-Verbrauchs-Verhältnis",
     "foodStocksCommodity": "Rohstoff",
     "foodStocksMarketingYear": "Vermarktungsjahr",
     "foodStocksRatio": "Bestands-Verbrauchs-Verhältnis",
@@ -216,7 +216,7 @@
       "help": "Altersstruktur, Bildungs-Pipeline und industrielle Arbeitskraftkapazität aus den Quellen UN World Population Prospects, UNESCO Institute for Statistics und World Bank World Development Indicators sowie ILOSTAT.",
       "loading": "Lade Demografie- und Arbeitskraftdaten…",
       "unavailable": "Demografie- und Arbeitskraftdaten nicht verfügbar.",
-      "proLocked": "Upgrade auf PRO für Demografie- und Arbeitskraftdaten",
+      "proLocked": "Zugangscode eingeben für Demografie- und Arbeitskraftdaten",
       "notAvailable": "Nicht verfügbar",
       "ageStructure": "Altersstruktur",
       "education": "Bildungspipeline",
@@ -299,13 +299,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Upgraden Sie auf PRO für Waffenlieferanten-Abhängigkeiten und militärische Kapazität"
+      "proLocked": "Zugangscode eingeben für Waffenlieferanten-Abhängigkeiten und militärische Kapazität"
     },
     "intelMemory": {
       "title": "Historisches Geheimdienst-Gedächtnis",
       "help": "180-Tage-Archiv mit bemerkenswerten Konflikt-, Militär-, Energie-, Unruhe-, Cyber-, See-, Naturkatastrophen- und Luftfahrtereignissen, mit bedarfsgesteuerten semantischen Treffer-Vergleichen.",
       "loading": "Historisches Geheimdienst-Gedächtnis wird geladen…",
-      "proLocked": "Upgrade auf PRO für 180-Tage-Geheimdienst-Gedächtnis und Präzedenzsuche",
+      "proLocked": "Zugangscode eingeben für 180-Tage-Geheimdienst-Gedächtnis und Präzedenzsuche",
       "unavailable": "Historisches Geheimdienst-Gedächtnis ist vorübergehend nicht verfügbar.",
       "retry": "Erneut versuchen",
       "empty": "Keine archivierten Geheimdienst-Ereignisse entsprechen diesem Land und dieser Domäne im 180-Tage-Fenster.",
@@ -843,8 +843,8 @@
       "shellSearchPlaceholder": "Einstellungen durchsuchen…",
       "shellCancel": "Abbrechen",
       "shellSaveClose": "Speichern & Schließen",
-      "freePanelLimit": "Kostenlos: max. {{max}} Panels. Upgraden Sie auf PRO für unbegrenzte Panels.",
-      "freeSourceLimit": "Kostenlos: max. {{max}} Quellen. Upgraden Sie auf PRO für unbegrenzte Quellen."
+      "freePanelLimit": "Kostenlos: max. {{max}} Panels. Zugangscode eingeben für unbegrenzte Panels.",
+      "freeSourceLimit": "Kostenlos: max. {{max}} Quellen. Zugangscode eingeben für unbegrenzte Quellen."
     }
   },
   "components": {
@@ -975,7 +975,7 @@
       "stageUnavailable": "Keine veröffentlichten Zahlen für diese Stufe",
       "withheldNote": "W = einbehalten",
       "productionCaption": "Länderanteile der tatsächlichen Produktion. Die Karte zeigt in der Depositen-Ebene, wo sich Rohstoffe befinden; diese Tabelle zeigt, wer sie abbaut oder verarbeitet.",
-      "productionProLocked": "Upgrade auf PRO für Bergbau- und Raffinerie-Länderanteile mit Konzentration (Produzentenkonzentrationsindex) nach Stufe.",
+      "productionProLocked": "Zugangscode eingeben für Bergbau- und Raffinerie-Länderanteile mit Konzentration (Produzentenkonzentrationsindex) nach Stufe.",
       "navigationWarningsUnavailable": "Navigationswarnungen nicht verfügbar. AIS- und Durchfahrtsdaten für {{total}}/{{total}}, vollständige Daten für 0. Fehlende Warnungen können die Werte senken.",
       "partialTransitCoverage": "Transitdaten nicht verfügbar: {{names}}",
       "oilPipelinesUnavailable": "Ölpipeline-Daten nicht verfügbar",
@@ -2354,7 +2354,7 @@
       "tripDays": "Reisetage"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>WM-Analyst</strong> KI-Analyst mit Live-Kontext über geopolitische, Markt-, Militär- und Wirtschaftsbereiche. Betrieben durch Claude mit Echtzeitdaten aus aktiven WorldMonitor-Feeds."
+      "infoTooltip": "<strong>WM-Analyst</strong> KI-Analyst mit Live-Kontext über geopolitische, Markt-, Militär- und Wirtschaftsbereiche. Betrieben durch Claude mit Echtzeitdaten aus aktiven Penoptes-Feeds."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures-Positionierung</strong> Wöchentliche Nettopositionen für kommerzielle Händler, große Spekulanten und kleine Händler in Rohstoff- und Finanz-Futures. Quelle: Commitments of Traders-Report der Commodity Futures Trading Commission, veröffentlicht am Freitag."
@@ -2477,7 +2477,7 @@
       "stateOk": "Aktuell",
       "stateStale": "Veraltete Eingabe",
       "stateInsufficient": "Unzureichende Daten",
-      "proLocked": "Upgraden Sie auf PRO für Rohstoff-Anfälligkeitsbewertung"
+      "proLocked": "Zugangscode eingeben für Rohstoff-Anfälligkeitsbewertung"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz-Handels-Tracker</strong> – tägliche Versandindizes der WTO DataLab für die Straße von Hormuz: Rohöl, LNG und Düngemittel, das den Golf verlässt, sowie landwirtschaftliche Waren, die ankommen. Nach Volumen, Durchschnitt Januar–März 2025 = 100, nur AIS-sichtbare Schiffe. Charts sind täglich; Status basiert auf WTO-Kommentaren.",
@@ -2505,7 +2505,7 @@
       "infoTooltip": "<strong>Makro-Indikatoren</strong> US-, Euroraum- und China-Preise, Aktivitäts-, Politik- und Währungsindikatoren. China erfordert aktuelle Berichterstattung. Jede Kachel zeigt ihre Quelle und das Beobachtungsdatum."
     },
     "monitors": {
-      "infoTooltip": "<strong>Stichwort-Monitore</strong> Fügen Sie einen beliebigen Begriff hinzu, um Live-Nachrichtenerwähnungen über alle WorldMonitor-Quellen zu verfolgen. Ergebnisse werden in Echtzeit aktualisiert, wenn passende Artikel aufgenommen werden."
+      "infoTooltip": "<strong>Stichwort-Monitore</strong> Fügen Sie einen beliebigen Begriff hinzu, um Live-Nachrichtenerwähnungen über alle Penoptes-Quellen zu verfolgen. Ergebnisse werden in Echtzeit aktualisiert, wenn passende Artikel aufgenommen werden."
     },
     "renewable": {
       "infoTooltip": "<strong>Erneuerbare Energien</strong> Anteil der Stromerzeugung aus erneuerbaren Energien nach Region und Jahr sowie US-Installationskapazität für Solar-, Wind- und Kohleenergie (MW). Quellen: Weltbank (EG.ELC.RNEW.ZS) und US Energy Information Administration."
@@ -2748,25 +2748,25 @@
       "badge": "PRO",
       "headline": "Tägliche AI-Briefings per E-Mail oder Slack",
       "tagline": "plus Penoptes Analyst, Alert-Regeln und MCP für Claude",
-      "cta": "Upgrade auf Pro →",
+      "cta": "Zugangscode eingeben →",
       "dismiss": "Ausblenden",
-      "promoBadge": "Black Friday verlängert",
-      "promoHeadline": "{{savings}}% Rabatt auf Pro im ersten Jahr",
-      "promoTagline": "{{perMonth}} pro Monat statt {{monthly}}, jährliche Abrechnung. Jederzeit kündbar. Endet {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% Rabatt auf Pro Yearly im ersten Jahr",
-      "promoTaglineYearlyOnly": "Jederzeit kündbar. Endet {{date}}.",
-      "promoCta": "Angebot sichern"
+      "promoBadge": "ZUGANG",
+      "promoHeadline": "Voller Zugang mit einem Zugangscode",
+      "promoTagline": "Geben Sie einen Zugangscode ein, den ein Superadmin ausgestellt hat.",
+      "promoHeadlineYearlyOnly": "Voller Zugang mit einem Zugangscode",
+      "promoTaglineYearlyOnly": "Geben Sie einen Zugangscode ein, den ein Superadmin ausgestellt hat.",
+      "promoCta": "Zugangscode eingeben"
     },
     "billingState": {
-      "onHoldDesc": "Zahlung fehlgeschlagen. Aktualisieren Sie Ihre Zahlungsmethode, um den Premium-Zugriff wiederherzustellen.",
-      "onHoldBannerMessage": "Zahlung fehlgeschlagen. Aktualisieren Sie Ihre Zahlungsmethode, damit Ihr Abonnement aktiv bleibt.",
-      "updatePayment": "Zahlungsmethode aktualisieren",
-      "renewalPendingDesc": "Wir überprüfen die Verlängerung Ihres Abonnements. Der Premium-Zugriff wird nach Bestätigung automatisch wiederhergestellt.",
+      "onHoldDesc": "Ihr Zugang ist pausiert. Geben Sie einen Zugangscode ein, um den Zugang wiederherzustellen.",
+      "onHoldBannerMessage": "Ihr Zugang ist pausiert. Geben Sie einen Zugangscode ein, um den Zugang wiederherzustellen.",
+      "updatePayment": "Zugangscode eingeben",
+      "renewalPendingDesc": "Wir prüfen Ihren Zugang. Nach der Bestätigung wird der Zugang automatisch wiederhergestellt.",
       "refreshStatus": "Status aktualisieren",
-      "renewalFailedDesc": "Die Verlängerung Ihres Abonnements konnte nicht überprüft werden. Verwalten Sie Ihre Abrechnung oder kontaktieren Sie den Support, falls das Problem weiterhin besteht.",
-      "manageBilling": "Abrechnung verwalten",
-      "lapsedDesc": "Ihr Pro-Abonnement ist abgelaufen. Abonnieren Sie erneut, um den Premium-Zugriff wiederzuerlangen.",
-      "resubscribe": "Erneut abonnieren",
+      "renewalFailedDesc": "Wir konnten Ihren Zugang nicht bestätigen. Geben Sie einen Zugangscode ein oder wenden Sie sich an den Support, falls das Problem bestehen bleibt.",
+      "manageBilling": "Zugangscode eingeben",
+      "lapsedDesc": "Ihr Penoptes-Zugang ist beendet. Geben Sie einen Zugangscode ein, um wieder Zugang zu erhalten.",
+      "resubscribe": "Zugangscode eingeben",
       "billingEmailBouncedMessage": "Abrechnungs-E-Mails an {{email}} kommen als unzustellbar zurück. Aktualisieren Sie Ihre Rechnungs-E-Mail-Adresse, damit Sie Belege und Zahlungshinweise erhalten.",
       "fixBillingEmail": "Rechnungs-E-Mail korrigieren",
       "billingEmailLabel": "Neue Rechnungs-E-Mail-Adresse",
@@ -2777,13 +2777,13 @@
       "billingEmailUpdateFailed": "Ihre Rechnungs-E-Mail-Adresse konnte nicht aktualisiert werden. Versuchen Sie es erneut oder kontaktieren Sie den Support, falls es weiterhin fehlschlägt."
     },
     "checkoutFailureBanner": {
-      "message": "Zahlung konnte nicht abgeschlossen werden. Es wurde keine Gebühr eingezogen.",
+      "message": "Der Zugang konnte nicht aktualisiert werden.",
       "retry": "Erneut versuchen",
       "retrying": "Wird erneut versucht…",
       "dismiss": "Ausblenden"
     },
     "checkoutPendingBanner": {
-      "message": "Wir konnten Ihre Zahlung nicht bestätigen. Wenn Sie sie freigegeben haben, startet Ihr Tarif automatisch. Wenn nicht, versuchen Sie es erneut."
+      "message": "Wir konnten Ihren Zugang nicht bestätigen. Laden Sie die Seite neu, um es erneut zu prüfen."
     },
     "proActivation": {
       "badge": "PRO",
@@ -3112,8 +3112,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Melden Sie sich an, um Dashboard-Daten als CSV, JSON oder PDF zu exportieren.",
-      "upgradeDesc": "Datenexport (CSV, JSON, PDF) ist in Pro Business enthalten.",
-      "upgradeCta": "Auf Pro Business upgraden",
+      "upgradeDesc": "Der Datenexport (CSV, JSON, PDF) erfordert einen Zugangscode.",
+      "upgradeCta": "Zugangscode eingeben",
       "lockedAriaLabel": "Daten exportieren — gesperrt. {{reason}}",
       "unlockedAnnouncement": "Datenexport entsperrt.",
       "preparingPdf": "PDF wird vorbereitet…",
@@ -3122,7 +3122,7 @@
     "tabCap": {
       "signedOutDesc": "Abgemeldete Arbeitsbereiche sind auf {{cap}} Dashboard-Tabs beschränkt. Melden Sie sich an, um weitere hinzuzufügen.",
       "upgradeDesc": "Sie haben Ihr Limit von {{cap}} Dashboard-Tabs erreicht.",
-      "upgradeCta": "Für mehr upgraden",
+      "upgradeCta": "Zugangscode eingeben",
       "lockedAriaLabel": "Tab hinzufügen — gesperrt. {{reason}}",
       "unlockedAnnouncement": "Dashboard-Tab-Limit aufgehoben."
     },
@@ -3472,7 +3472,7 @@
       "loadingStories": "Berichterstattung aus den Newsfeeds wird geladen…",
       "noStories": "Noch keine Meldung wird von 3 oder mehr Medien berichtet.",
       "storyMethodCluster": "Jede Meldung fasst die Schlagzeilen eines Nachrichtenclusters zusammen. Es erscheinen nur Meldungen, über die 3 oder mehr verschiedene Medien berichtet haben.",
-      "storyMethodGroups": "Die Mediengruppen stammen aus WorldMonitors geprüfter Quellenliste: zuerst die Staatsnähe, dann der Medientyp.",
+      "storyMethodGroups": "Die Mediengruppen stammen aus Penoptes geprüfter Quellenliste: zuerst die Staatsnähe, dann der Medientyp.",
       "storyMethodNoCoverage": "„Keine Berichterstattung“ nennt Gruppen, die über andere aktuelle Meldungen berichtet haben, aber nicht über diese.",
       "storyMethodWording": "„Abweichende Wortwahl“ markiert eine Schlagzeile mit mehreren Wörtern, die kein anderes Medium für dieselbe Meldung verwendet hat. Verglichen werden nur Schlagzeilen in der Hauptsprache der Meldung.",
       "coveredBy": "Berichtet von",
@@ -3509,7 +3509,7 @@
       "countryMethodLabels": "Darstellungseinstufung: {{method}}.",
       "countryMethodNoLabels": "Darstellungseinstufung: noch keine.",
       "howBuilt": "So entsteht diese Ansicht",
-      "upgrade": "Auf Pro upgraden",
+      "upgrade": "Zugangscode eingeben",
       "gateDescription": "Die Länderberichterstattung ist Teil von Pro. Sehen Sie, wie Medien aus jedem Land über jedes Land berichtet haben und woher keine Berichterstattung kam.",
       "noOutletFromRegion": "Kein Medium aus {{region}} hat in diesem Zeitraum über {{country}} berichtet.",
       "intlOrganisations": "Internationale Organisationen",
@@ -4887,20 +4887,20 @@
     "phaseError": "Fehler",
     "previewCheckingHeading": "Widget-Generator wird verbunden",
     "previewReadyHeading": "Beschreiben Sie das gewünschte Widget",
-    "previewFetchingHeading": "WorldMonitor-Livedaten werden abgerufen",
+    "previewFetchingHeading": "Penoptes-Livedaten werden abgerufen",
     "previewComposingHeading": "Widget-Layout wird zusammengestellt",
     "previewErrorHeading": "Die Vorschau benötigt Aufmerksamkeit",
     "previewCheckingCopy": "Wir validieren Ihren Widget-Schlüssel und die Backend-Verfügbarkeit, bevor die Generierung aktiviert wird.",
     "previewReadyCopy": "Verwenden Sie ein Prompt-Beispiel oder beschreiben Sie die genaue Liveansicht, die Sie möchten. Die Vorschau wird hier aktualisiert, bevor Sie sie speichern.",
-    "previewFetchingCopy": "Der Agent ruft genehmigte WorldMonitor-Endpunkte auf und strukturiert den Datensatz für das Widget.",
+    "previewFetchingCopy": "Der Agent ruft genehmigte Penoptes-Endpunkte auf und strukturiert den Datensatz für das Widget.",
     "previewComposingCopy": "Die Vorschau wird mit den neuesten Live-Daten und dem Dashboard-Styling gerendert.",
     "previewErrorCopy": "Beheben Sie das Problem und versuchen Sie es erneut. Ihre vorhandenen Widgets sind nicht betroffen.",
     "createInteractive": "Interaktives Widget erstellen",
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO-Widget-Agent nicht verfügbar. Überprüfen Sie PRO_WIDGET_KEY auf dem Server.",
     "preflightInvalidProKey": "PRO-Schlüssel abgelehnt. Aktualisieren Sie wm-pro-key und laden Sie neu.",
-    "preflightProSubscriptionRequired": "Pro-Abonnement erforderlich. Falls Sie gerade ein Upgrade durchgeführt haben, aktualisieren Sie die Seite. Wenden Sie sich andernfalls an den Support.",
-    "preflightProRequired": "Pro-Abonnement erforderlich, um den Widget Builder zu verwenden. Upgrade zum Entsperren.",
+    "preflightProSubscriptionRequired": "Zugriff erforderlich. Falls Sie gerade einen Zugangscode eingegeben haben, aktualisieren Sie die Seite. Wenden Sie sich andernfalls an den Support.",
+    "preflightProRequired": "Der Widget Builder erfordert Zugriff. Geben Sie einen Zugangscode ein, um ihn freizuschalten.",
     "examples": {
       "oilGold": "Zeige mir den heutigen Rohölpreis im Vergleich zu Gold",
       "cryptoMovers": "Erstelle ein Widget für die Top-Krypto-Beweger der letzten 24 Stunden",
@@ -4924,8 +4924,8 @@
     "lockedDesc": "Erfordert einen Penoptes Lizenzschlüssel",
     "signInToUnlock": "Melden Sie sich an, um Premium-Funktionen freizuschalten",
     "signIn": "Anmelden zum Freischalten",
-    "upgradeDesc": "Upgrade auf Pro für vollständigen Zugriff auf Premium-Analysen",
-    "upgradeToPro": "Auf Pro upgraden",
+    "upgradeDesc": "Zugangscode eingeben für vollständigen Zugriff auf Premium-Analysen",
+    "upgradeToPro": "Zugangscode eingeben",
     "features": {
       "orefSirens1": "Echtzeitwarnungen bei Raketen- und Lenkflugkörperangriffen auf Israel",
       "orefSirens2": "Sirenenzonenkartierung mit Bedrohungsklassifizierung",
@@ -4940,7 +4940,7 @@
     "createAccount": "Konto erstellen",
     "freeReason": "Kostenlos: Layout & Alerts speichern",
     "settings": "Einstellungen",
-    "planBilling": "Plan & Abrechnung",
+    "planBilling": "Zugang",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5211,7 +5211,7 @@
       "weather": {
         "category": "Wetter",
         "purpose": "Zeigt aktive amtliche Unwetterwarnungen nationaler Wetterdienste, zusammengeführt in einem Feed weather:alerts:v1.",
-        "source": "National Weather Service der Vereinigten Staaten (NWS), Environment and Climate Change Canada (ECCC) und die CAP-Aggregation des WMO Severe Weather Information Centre (SWIC), geseedet über das WorldMonitor-Relay.",
+        "source": "National Weather Service der Vereinigten Staaten (NWS), Environment and Climate Change Canada (ECCC) und die CAP-Aggregation des WMO Severe Weather Information Centre (SWIC), geseedet über das Penoptes-Relay.",
         "freshness": "Warnungen von NWS, ECCC und SWIC werden vom Relay alle 15 Minuten geseedet und gegen ein Aktualitätsbudget von 45 Minuten überwacht.",
         "confidence": "Maßgeblich für Warnungen der beteiligten nationalen Dienste, abhängig vom Veröffentlichungszeitpunkt der Quelle. NWS und ECCC werden als Polygone gezeichnet; geokodierte SWIC-Warnungen erscheinen am Länderschwerpunkt des herausgebenden Dienstes mit einer ausdrücklichen Genauigkeitsmarkierung.",
         "limitations": {
@@ -5454,8 +5454,8 @@
     "notFilteredGlobal": "Globale Daten: nicht nach Land gefiltert",
     "notFilteredYet": "Nach Land noch nicht gefiltert",
     "gateSignedOutDesc": "Melden Sie sich an, um einen Dashboard-Tab auf die Länder zu fokussieren, die Sie überwachen.",
-    "gateUpgradeDesc": "Das Fokussieren eines Tabs auf ausgewählte Länder ist in Pro Business, API Business und Enterprise enthalten.",
-    "gateUpgradeCta": "Upgrade",
+    "gateUpgradeDesc": "Das Fokussieren eines Tabs auf ausgewählte Länder erfordert einen Zugangscode.",
+    "gateUpgradeCta": "Zugangscode eingeben",
     "tabButton": "Fokus",
     "tabButtonTitle": "Fokussieren Sie diesen Tab auf ausgewählte Länder",
     "tabButtonTitleActive": "Bearbeiten Sie den Fokus dieses Tabs",
@@ -5570,7 +5570,7 @@
     "errOutsideWindow": "{{name}}: Daten müssen im Reisezeitraum liegen.",
     "errInvalid": "Der Entwurf konnte nicht aus dieser Reise erstellt werden:",
     "errAuth": "Melden Sie sich erneut an, um den Entwurf zu erstellen.",
-    "errUpgrade": "Die Reisebewertung ist in den Plänen Pro Business, API Business und Enterprise enthalten.",
+    "errUpgrade": "Die Reisebewertung erfordert einen Zugangscode.",
     "errBusy": "Zu viele Anfragen. Versuchen Sie es in einer Minute erneut.",
     "errUnavailable": "Die Daten hinter dem Entwurf sind gerade nicht verfügbar. Versuchen Sie es in einer Minute erneut.",
     "errGeneric": "Der Entwurf konnte nicht erstellt werden. Versuchen Sie es erneut.",
@@ -6005,34 +6005,34 @@
       "empty": "Keine passenden Einstellungen"
     },
     "account": {
-      "intro": "Sehen Sie Ihren aktuellen Plan und verwalten Sie Zahlungsdetails, Rechnungen oder die Kündigung.",
+      "intro": "Sehen Sie Ihren aktuellen Zugang und geben Sie einen Zugangscode ein.",
       "planFree": "Kostenlos",
       "planPremium": "Premium",
       "external": {
         "heading": "Premium-Zugriff",
-        "desc": "Dieser Zugriff wird nicht über Ihr WorldMonitor-Konto abgerechnet. Hier sind keine Zahlungsmethode oder Rechnungen verfügbar."
+        "desc": "Dieser Zugang stammt von einem Zugangscode oder einem Gastschlüssel."
       },
       "checking": {
-        "heading": "Plan wird überprüft…",
+        "heading": "Zugang wird geprüft…",
         "desc": "Dies dauert normalerweise nur einen Moment."
       },
       "status": {
         "cancelScheduled": "Kündigung geplant – Zugriff bis {{date}}",
         "renews": "Verlängert sich am: {{date}}",
-        "onHold": "Ausgesetzt – bitte aktualisieren Sie die Zahlungsmethode",
+        "onHold": "Ihr Zugang ist pausiert. Geben Sie einen Zugangscode ein, um den Zugang wiederherzustellen",
         "cancelled": "Gekündigt – Zugriff bis {{date}}",
         "expired": "Abgelaufen",
-        "unknown": "Weitere Informationen zu Ihrem aktuellen Plan finden Sie unter „Abrechnung verwalten\".",
-        "ownerManaged": "Die Abrechnung wird von Ihrem Plan-Inhaber verwaltet."
+        "unknown": "Details zu Ihrem aktuellen Zugang finden Sie unter „Zugang“.",
+        "ownerManaged": "Der Zugang wird vom Inhaber Ihres Kontos verwaltet."
       },
-      "upgradeToBusiness": "Auf Business upgraden",
+      "upgradeToBusiness": "Zugangscode eingeben",
       "unavailable": {
         "heading": "Planstatus nicht verfügbar",
         "desc": "Wir konnten Ihren aktuellen Plan nicht überprüfen. Versuchen Sie es erneut oder öffnen Sie Pläne in einem neuen Tab."
       },
       "free": {
         "heading": "Penoptes Free",
-        "desc": "Ihr aktueller Plan ist Free. Upgraden Sie für alle Panels, KI-Analyse und bevorzugte Datenaktualisierung."
+        "desc": "Ihr aktueller Plan ist Free. Geben Sie einen Zugangscode ein für alle Panels, KI-Analyse und bevorzugte Datenaktualisierung."
       },
       "portal": {
         "openFailed": "Das Abrechnungsportal konnte nicht geöffnet werden. Bitte aktivieren Sie Pop-ups und versuchen Sie es erneut.",
@@ -6040,9 +6040,9 @@
       },
       "deletion": {
         "heading": "Konto löschen",
-        "desc": "Löschen Sie dieses Penoptes-Konto dauerhaft. Abos werden sofort gekündigt, ohne Rückerstattung der verbleibenden vorausbezahlten Laufzeit. API-Schlüssel, Embed-Schlüssel und MCP-Tokens funktionieren nicht mehr. Abrechnungsunterlagen, die für Buchhaltung, Streitfälle und gesetzlich zulässige Anfragen erforderlich sind, werden mit den darin enthaltenen Kundenkontaktdaten aufbewahrt; sie nennen Ihr Login-Konto nicht mehr, Webhook-Protokolle des Zahlungsanbieters, die vor der Löschung geschrieben wurden, behalten jedoch die Kennungen, mit denen sie zugestellt wurden. Dashboard-Einstellungen und Geheimnisse der Desktop-App im Schlüsselbund dieses Geräts werden nicht aus der Ferne gelöscht.",
+        "desc": "Löschen Sie dieses Penoptes-Konto dauerhaft. Der Zugang endet sofort. API-Schlüssel, Embed-Schlüssel und MCP-Tokens funktionieren nicht mehr. Abrechnungsunterlagen, die für Buchhaltung, Streitfälle und gesetzlich zulässige Anfragen erforderlich sind, werden mit den darin enthaltenen Kundenkontaktdaten aufbewahrt; sie nennen Ihr Login-Konto nicht mehr, Webhook-Protokolle des Zahlungsanbieters, die vor der Löschung geschrieben wurden, behalten jedoch die Kennungen, mit denen sie zugestellt wurden. Dashboard-Einstellungen und Geheimnisse der Desktop-App im Schlüsselbund dieses Geräts werden nicht aus der Ferne gelöscht.",
         "dialogTitle": "Dieses Konto löschen?",
-        "dialogCopy": "Dies kann nicht rückgängig gemacht werden. Abos werden gekündigt, Schlüssel funktionieren sofort nicht mehr, und Abrechnungsunterlagen werden für Buchhaltung, Streitigkeiten und gesetzliche Anfragen aufbewahrt – einschließlich der Kontaktdetails, die sie enthalten. Melden Sie sich auf anderen Geräten ab und löschen Sie danach die Website-Daten dieses Geräts – diese sind außerhalb der Reichweite des Servers.",
+        "dialogCopy": "Dies kann nicht rückgängig gemacht werden. Der Zugang endet, Schlüssel funktionieren sofort nicht mehr, und Abrechnungsunterlagen werden für Buchhaltung, Streitigkeiten und gesetzliche Anfragen aufbewahrt – einschließlich der Kontaktdetails, die sie enthalten. Melden Sie sich auf anderen Geräten ab und löschen Sie danach die Website-Daten dieses Geräts – diese sind außerhalb der Reichweite des Servers.",
         "phraseLabel": "Geben Sie {{phrase}} ein, um zu bestätigen",
         "deleted": "Konto gelöscht. Melden Sie sich auf anderen Geräten ab und löschen Sie die Website-Daten dieses Geräts.",
         "failed": "Kontolöschung fehlgeschlagen. Versuchen Sie es erneut."

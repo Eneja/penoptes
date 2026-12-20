@@ -134,8 +134,9 @@ describe('rootless Mintlify route canonicalization', () => {
   });
 
   it('matches future extensionless docs routes without intercepting static assets', () => {
-    const routeMatcher = middlewareConfig.matcher.find((matcher) => matcher.startsWith('/((?!'));
-    assert.ok(routeMatcher, 'expected a general extensionless-route middleware matcher');
+    // The private access gate checks every path, including files with extensions.
+    const routeMatcher = middlewareConfig.matcher.find((matcher) => matcher === '/(.*)');
+    assert.ok(routeMatcher, 'expected a middleware matcher that covers every path');
     const routeRegex = new RegExp(`^${routeMatcher}$`);
 
     for (const path of [
@@ -145,11 +146,10 @@ describe('rootless Mintlify route canonicalization', () => {
       '/future-section/future-page',
       '/methodology/chokepoints',
       '/panels/forecast',
+      '/assets/app.js',
+      '/docs/chunk.css',
     ]) {
-      assert.match(path, routeRegex, `middleware must inspect extensionless route ${path}`);
-    }
-    for (const path of ['/api/health', '/mcp', '/assets/app.js', '/docs/chunk.css']) {
-      assert.doesNotMatch(path, routeRegex, `general matcher must leave ${path} to its dedicated route`);
+      assert.match(path, routeRegex, `middleware must inspect ${path}`);
     }
     assert.ok(middlewareConfig.matcher.includes('/api/:path*'));
     assert.ok(middlewareConfig.matcher.includes('/mcp'));

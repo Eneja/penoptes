@@ -126,7 +126,7 @@ describe('REST gateway 401 challenge (#4840)', () => {
     assert.deepEqual(info.authorization_servers, []);
     assert.deepEqual(info.scopes_supported, []);
     assert.equal(info.api_key_header, 'X-WorldMonitor-Key');
-    assert.equal(info.api_key_registration_uri, 'https://app.penoptes.space/pro');
+    assert.equal(info.api_key_registration_uri, 'https://app.penoptes.space/access');
     assert.equal(info.resource_documentation, 'https://app.penoptes.space/docs/usage-auth#api-key-mode');
     const accepted = await g(new Request(url, { headers: { [info.api_key_header]: VALID_KEY } }));
     assert.equal(accepted.status, 200);

@@ -18,11 +18,11 @@ import {
 import { getCurrentClerkUser } from './clerk';
 import {
   assertAccountStillCurrent,
-  isAccountStillCurrent,
   settleAccountOperation,
 } from './account-operation';
-import { extractBillingErrorKind } from './_billing-error';
-import { openExternalUrl, prereserveExternalTab } from './external-navigation';
+import { prereserveExternalTab } from './external-navigation';
+import { accessPageUrl } from './access-page';
+import { isDesktopRuntime } from '@/config/desktop-runtime';
 import type { Id } from '../../convex/_generated/dataModel';
 
 export interface SubscriptionInfo {
@@ -378,8 +378,6 @@ export async function recordProActivationOutcome(
   );
 }
 
-const DODO_PORTAL_FALLBACK_URL = 'https://customer.dodopayments.com';
-
 /**
  * Open the Dodo Customer Portal in a new tab.
  *
@@ -418,115 +416,29 @@ export type OpenBillingPortalOutcome =
 export async function openBillingPortal(
   preopened?: Window | null,
 ): Promise<OpenBillingPortalOutcome> {
-  const reservedWin = preopened ?? null;
-  // Desktop routes the portal to the OS browser via `open_url` instead of
-  // navigating the WebView, which would replace the whole app with Dodo's
-  // portal and strand the user with no chrome to get back (#5911).
-  const navigate = async (url: string): Promise<OpenBillingPortalOutcome> => {
-    // Branch on the outcome rather than assuming success. `openExternalUrl`
-    // documents this as its contract: a swallowed failure that still claims
-    // "opened" is worse than no message, because the caller then tells the
-    // user to look at a window that does not exist.
-    //
-    // Never let a recoverable nav throw reject this promise: two CTA
-    // callers invoke `void openBillingPortal(...)` with no .catch, and a
-    // SecurityError on a reserved blank tab became WORLDMONITOR-11C.
-    try {
-      const navOutcome = await openExternalUrl(url, reservedWin);
-      return navOutcome === 'failed'
-        ? { outcome: 'open-failed', url }
-        : { outcome: 'opened', url };
-    } catch {
-      return { outcome: 'open-failed', url };
-    }
-  };
-
-  // NO_CUSTOMER means the user is entitled (comp grant, recently-restored
-  // sub, or sub state where Dodo already purged the customer row) but no
-  // Dodo customer record exists to open a portal session for. Navigating
-  // them to the generic Dodo portal (`customer.dodopayments.com`) is
-  // actively misleading — that portal won't recognise them. Close the
-  // pre-reserved tab and return a typed outcome so callers with an
-  // in-app toast surface (UnifiedSettings) can tell the user what
-  // happened. Callers that don't handle the outcome silently drop the
-  // pre-reserved tab — still better UX than landing in a stranger's
-  // portal. WORLDMONITOR-R5.
-  const closeReserved = (): void => {
-    if (!reservedWin) return;
-    try {
-      if (!reservedWin.closed) reservedWin.close();
-    } catch {
-      try {
-        reservedWin.close();
-      } catch {
-        // Chrome iOS can throw SecurityError on both `.closed` and `.close()`.
-      }
-    }
-  };
-
-  const userId = getCurrentClerkUser()?.id;
-  if (!userId) return await navigate(DODO_PORTAL_FALLBACK_URL);
-
-  try {
-    const client = await getConvexClient();
-    assertAccountStillCurrent(userId, 'opening the billing portal');
-    if (!client) {
-      return await navigate(DODO_PORTAL_FALLBACK_URL);
-    }
-
-    const api = await getConvexApi();
-    assertAccountStillCurrent(userId, 'opening the billing portal');
-    if (!api) {
-      return await navigate(DODO_PORTAL_FALLBACK_URL);
-    }
-
-    await requireCurrentConvexUser(userId, 'opening the billing portal');
-    const result = await settleAccountOperation(
-      userId,
-      'opening the billing portal',
-      () => client.action(api.payments.billing.getCustomerPortalUrl, {}),
-    );
-    assertAccountStillCurrent(userId, 'opening the billing portal');
-    const url = (result?.portal_url as string | undefined) ?? DODO_PORTAL_FALLBACK_URL;
-    // `return await` is load-bearing inside this try: `try { return p }` never
-    // routes p's rejection to the catch below, so without it a throw from the
-    // now-async navigate escapes openBillingPortal entirely — and two callers
-    // invoke it as bare `void openBillingPortal(...)` with no .catch.
-    return await navigate(url);
-  } catch (err) {
-    if (!isAccountStillCurrent(userId)) {
-      closeReserved();
-      return { outcome: 'account-changed' };
-    }
-    // Convex object-data ConvexError surfaces `err.data.kind` reliably on the
-    // wire; string-data and plain-Error throws arrive as
-    // `[Request ID: X] Server Error` with `err.data === undefined`. Read kind
-    // and split severity: NO_CUSTOMER is EXPECTED for entitled users who
-    // have no Dodo customer row, so it shouldn't drown real config/SDK bugs
-    // in error-level alerts. Anything else (DODO_API_KEY_MISSING, Dodo SDK
-    // throw, network failure, unknown shape) stays at the default `error`
-    // level. WORLDMONITOR-R5.
-    const kind = extractBillingErrorKind(err);
-    const isNoCustomer = kind === 'NO_CUSTOMER';
-    const level: 'warning' | 'error' = isNoCustomer ? 'warning' : 'error';
-    const log = level === 'warning' ? console.warn : console.error;
-    log('[billing] Failed to get customer portal URL:', err);
-    const portalErr = normalizeCaughtError('openBillingPortal', err);
-    const portalTags = {
-      component: 'dodo-billing',
-      action: 'openBillingPortal',
-      ...(kind ? { billing_error_kind: kind } : {}),
-    };
-    enqueueSentryCall((s) => s.captureException(portalErr, { tags: portalTags, level }));
-    if (isNoCustomer) {
-      closeReserved();
-      return { outcome: 'no-customer' };
-    }
-    // Same load-bearing `return await` as the try path: without it a throw
-    // from navigate rejects openBillingPortal, and two callers use bare
-    // `void openBillingPortal(...)` (WORLDMONITOR-11C).
-    return await navigate(DODO_PORTAL_FALLBACK_URL);
+  // Penoptes has no billing. Billing links open the access page.
+  const accessUrl = accessPageUrl();
+  if (isDesktopRuntime()) {
+    // The desktop WebView hands external pages to the OS browser.
+    const { openExternalUrl } = await import('./external-navigation');
+    const outcome = await openExternalUrl(accessUrl, preopened, { desktopPopupFallback: false });
+    return { outcome: outcome === 'failed' ? 'open-failed' : 'opened', url: accessUrl };
   }
+  if (preopened) {
+    try {
+      if (!preopened.closed) {
+        preopened.location.href = accessUrl;
+        return { outcome: 'opened', url: accessUrl };
+      }
+    } catch {
+      // A reserved tab can refuse navigation (SecurityError); use this window.
+      try { preopened.close(); } catch { /* already unusable */ }
+    }
+  }
+  if (typeof window !== 'undefined') {
+    window.location.assign(accessUrl);
+  }
+  return { outcome: 'opened', url: accessUrl };
 }
 
 // ---------------------------------------------------------------------------

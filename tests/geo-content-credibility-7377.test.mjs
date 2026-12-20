@@ -102,25 +102,31 @@ describe('issue #7377 GEO content credibility', () => {
     assert.doesNotMatch(aboutZh, /170 多个国家/);
     assert.match(about, new RegExp(COUNTRY_REACH_CLAIM.replace('+', '\\+')));
     assert.match(about, new RegExp(GITHUB_STARS_BADGE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    assert.match(llms, /2M\+ people/);
-    assert.match(llms, /190\+ countries/);
+    assert.match(llms, /based on World Monitor by Elie Habib/);
+    assert.doesNotMatch(llms, /2M\+ people/);
     assert.match(llms, /\[product identity document\]\(https:\/\/app\.penoptes\.space\/world-monitor\.md\)/);
-    assert.ok(read('public/world-monitor.md').includes(SILICON_CANALS_2M_URL));
+    assert.ok(read('docs/about.mdx').includes(SILICON_CANALS_2M_URL));
+    assert.ok(!read('public/world-monitor.md').includes(SILICON_CANALS_2M_URL));
   });
 
   it('(c) surfaces press URLs, About, and the Silicon Canals 2M citation', () => {
     const identity = read('public/world-monitor.md');
+    const about = read('docs/about.mdx');
     const hero = read('pro-test/src/welcome/Hero.tsx');
     const footer = read('pro-test/src/components/Footer.tsx');
     const pressNav = read('pro-test/src/components/PressNav.tsx');
     const pressModule = read('shared/press.ts');
 
-    assert.ok(identity.includes(WIRED_FEATURE_URL));
-    assert.ok(identity.includes(SILICON_CANALS_2M_URL));
+    // The Penoptes identity document credits World Monitor without carrying the
+    // upstream press list; the About page lists that coverage as World Monitor's.
+    assert.doesNotMatch(identity, /wired\.com|siliconcanals\.com/);
+    assert.ok(about.includes(WIRED_FEATURE_URL));
+    assert.ok(about.includes(SILICON_CANALS_2M_URL));
+    assert.match(about, /These articles cover World Monitor/);
     for (const link of PRESS_LINKS) {
       assert.ok(
-        identity.includes(`](${link.url})`),
-        `the identity document linked from llms.txt must include exact ${link.label} URL`,
+        about.includes(`](${link.url})`),
+        `the About page must include exact ${link.label} URL`,
       );
       assert.ok(pressModule.includes(link.url), `shared/press.ts must include ${link.label}`);
     }
@@ -144,14 +150,13 @@ describe('issue #7377 GEO content credibility', () => {
   });
 
   it('(c2) keeps the indexed press document and about pages carrying the same outlets', () => {
-    const index = read('public/llms.txt').match(/## Product identity and press references\n([\s\S]*?)(?=\n## |$)/)?.[1];
-    assert.ok(index, 'llms.txt must expose its press references');
+    const index = read('public/llms.txt').match(/## Product identity\n([\s\S]*?)(?=\n## |$)/)?.[1];
+    assert.ok(index, 'llms.txt must expose its product identity references');
     assert.match(index, /\]\(https:\/\/app\.penoptes\.space\/world-monitor\.md\)/);
     for (const match of index.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
       assert.equal(new URL(match[1]).hostname, 'app.penoptes.space', 'the discovery index uses first-party press documents');
     }
     const sections = {
-      'public/world-monitor.md': ['## Press mentions that name Penoptes', /^## /m],
       'docs/about.mdx': ['## In the press', /^## /m],
       'docs/zh/about.mdx': ['## 媒体报道', /^## /m],
       // #7869: round 7 found the WIRED feature absent from ai-search.md, one of
@@ -219,8 +224,8 @@ describe('issue #7377 GEO content credibility', () => {
     // learns Penoptes has "external reporting" and no more. The links here
     // stay first-party — (c2) above enforces that — so the outlets have to be
     // named in the prose instead.
-    const heading = '## Press mentions that name Penoptes';
-    const identity = read('public/world-monitor.md');
+    const heading = '## In the press';
+    const identity = read('docs/about.mdx');
     const afterHeading = identity.slice(identity.indexOf(heading) + heading.length);
     const nextHeading = afterHeading.search(/^## /m);
     const pressBody = nextHeading === -1 ? afterHeading : afterHeading.slice(0, nextHeading);
@@ -228,17 +233,12 @@ describe('issue #7377 GEO content credibility', () => {
     assert.equal(
       outlets.length,
       PRESS_LINKS.length,
-      'the identity document must list every press outlet as "Outlet — headline"',
+      'the About page must list every press outlet as "Outlet — headline"',
     );
 
-    const index = read('public/llms.txt').match(/## Product identity and press references\n([\s\S]*?)(?=\n## |$)/)?.[1];
-    assert.ok(index, 'llms.txt must expose its press references');
-    for (const outlet of outlets) {
-      assert.ok(
-        index.includes(outlet),
-        `llms.txt must name ${outlet}; an unnamed "external reporting" pointer grounds nothing`,
-      );
-    }
+    const index = read('public/llms.txt').match(/## Product identity\n([\s\S]*?)(?=\n## |$)/)?.[1];
+    assert.ok(index, 'llms.txt must expose its product identity references');
+    assert.doesNotMatch(index, /WIRED|Silicon Canals/, 'llms.txt must not present upstream press coverage as Penoptes coverage');
   });
 
   // (d) pinned a "by Someone.ceo" studio byline into the header/footer lockups.

@@ -28,7 +28,7 @@ describe('SEO crawl-directive hygiene (#7380)', () => {
     const robotsRe = new RegExp(
       `name="robots" content="${INDEXABLE_ROBOTS_CONTENT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`,
     );
-    assert.match(read('index.html'), robotsRe);
+    assert.match(read('index.html'), /name="robots" content="noindex, nofollow"/);
     assert.match(read('pro-test/welcome.html'), robotsRe);
     assert.match(read('pro-test/index.html'), robotsRe);
     assert.match(read('public/agent/index.html'), robotsRe);

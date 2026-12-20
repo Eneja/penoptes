@@ -119,7 +119,7 @@ describe('claim card on /verify', () => {
     const html = renderClaimCardHtml(checkClaim('Mars colony declares independence from Earth', search('Mars colony declares independence from Earth')), NOW);
     const host = document.createElement('div');
     host.innerHTML = html;
-    expect(host.querySelector('.vc-verdict-title')?.textContent).toBe('Not in WorldMonitor\'s current sources');
+    expect(host.querySelector('.vc-verdict-title')?.textContent).toBe('Not in Penoptes\'s current sources');
     expect(host.textContent).toContain('does not make it false');
     expect(host.textContent).not.toMatch(/\bfake\b|\bdebunked\b|\bis false\b|\bverified true\b/i);
     expect(host.querySelector('.hl-list')).toBeNull();

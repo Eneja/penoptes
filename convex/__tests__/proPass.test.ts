@@ -582,12 +582,13 @@ describe("pass emails", () => {
     const { subject, html } = passPurchaseEmail(end);
     expect(subject).toContain("3 January 2027");
     expect(subject).toContain("2027年1月3日");
-    expect(html).toContain("not be charged again");
-    expect(html).toContain("不会自动续费");
+    expect(html).toContain("does not renew");
+    expect(html).toContain("不会自动续期");
+    expect(html).not.toContain("buy another");
   });
 
-  test("the reminder links to the pricing page", () => {
-    expect(passExpiryReminderEmail(end).html).toContain("https://app.penoptes.space/pro#pricing");
+  test("the reminder links to the access page", () => {
+    expect(passExpiryReminderEmail(end).html).toContain("https://app.penoptes.space/access");
   });
 
   test("the Chinese date uses the UTC day", () => {

@@ -293,7 +293,7 @@ describe('Notification Settings beat picker', () => {
 
     beatChip(container, 'shipping').click();
     const status = q(container, '#usNotifBeatStatus');
-    await vi.waitFor(() => expect(status.textContent).toContain('Free plan includes 1 global beat'));
+    await vi.waitFor(() => expect(status.textContent).toContain('Without an access code, you can follow 1 global beat'));
     expect(beatChip(container, 'shipping').getAttribute('aria-pressed')).toBe('false');
     expect(beatChip(container, 'energy').getAttribute('aria-pressed')).toBe('true');
 

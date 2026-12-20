@@ -37,7 +37,7 @@ describe('agent homepage routing', () => {
             method, headers: { 'User-Agent': `${agent}/1.0`, Accept: 'text/html' },
           }));
           assert.ok(response);
-          assert.equal(response.headers.get('x-middleware-rewrite'), `https://${host}/pro/home.md`);
+          assert.equal(response.headers.get('x-middleware-rewrite'), `https://${host}/home.md`);
           assert.match(response.headers.get('content-type')!, /text\/markdown/);
           for (const header of ['Cache-Control', 'CDN-Cache-Control', 'Vercel-CDN-Cache-Control']) {
             assert.match(response.headers.get(header)!, /no-store/);
@@ -64,7 +64,7 @@ describe('agent homepage routing', () => {
             const headers: Record<string, string> = { 'User-Agent': ua };
             if (accept !== null) headers.Accept = accept;
             const response = await middleware(new Request('https://app.penoptes.space/', { method, headers }));
-            assert.equal(response?.headers.get('x-middleware-rewrite'), 'https://app.penoptes.space/pro/home.md', `${ua} ${accept}`);
+            assert.equal(response?.headers.get('x-middleware-rewrite'), 'https://app.penoptes.space/home.md', `${ua} ${accept}`);
             assert.match(response!.headers.get('content-type')!, /text\/markdown/);
             assert.equal(response!.headers.get('vary'), 'User-Agent, Accept');
             for (const header of ['Cache-Control', 'CDN-Cache-Control', 'Vercel-CDN-Cache-Control']) {
@@ -116,7 +116,7 @@ describe('agent homepage routing', () => {
 
   it('publishes clean homepage markdown with every rendered stat pair', { skip: shouldSkipProBuiltOutput() }, () => {
     const html = readFileSync(new URL('../public/pro/welcome.html', import.meta.url), 'utf8');
-    const markdown = readFileSync(new URL('../public/pro/home.md', import.meta.url), 'utf8');
+    const markdown = readFileSync(new URL('../public/home.md', import.meta.url), 'utf8');
     assert.equal([...markdown.matchAll(/^# /gm)].length, 1);
     assert.doesNotMatch(markdown, /&(?:#(?:x[0-9a-f]+|\d+)|[a-z]+);/i);
     assert.doesNotMatch(markdown, /[?&]utm_/i);
@@ -152,7 +152,7 @@ describe('agent homepage routing', () => {
         const response = await middleware(new Request('https://app.penoptes.space/', {
           method, headers: { 'User-Agent': 'Mozilla/5.0', Accept: accept },
         }));
-        assert.equal(response?.headers.get('x-middleware-rewrite'), 'https://app.penoptes.space/pro/home.md');
+        assert.equal(response?.headers.get('x-middleware-rewrite'), 'https://app.penoptes.space/home.md');
         assert.equal(response?.headers.get('vary'), 'User-Agent, Accept');
         assert.match(response?.headers.get('cache-control') ?? '', /no-store/);
       }

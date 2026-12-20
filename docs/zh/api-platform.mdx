@@ -25,7 +25,7 @@ description: "Penoptes 平台基础设施端点完整参考：涵盖引导启动
 
 ### `GET /api/version`
 
-返回 `koala73/worldmonitor` 的最新 **GitHub Release**。桌面应用使用此端点检测是否有更新的发布版本,并提示用户升级。它**不是**当前部署的 Vercel commit。
+返回 `Eneja/penoptes` 的最新 **GitHub Release**。桌面应用使用此端点检测是否有更新的发布版本,并提示用户升级。它**不是**当前部署的 Vercel commit。
 
 ```json
 {
@@ -147,7 +147,7 @@ Geo-IP 回显：根据调用方 IP 的 CDN 国家头返回 `{ "country": "<ISO2>
 
 ### `GET /api/user/mcp-quota`
 
-设置界面读取调用者的 MCP 每日配额，读取的正是 MCP 服务器执行限额所用的同一计数器。需要 Clerk 会话。返回 `{"used": 12, "limit": 250, "resetsAt": "<下一个 UTC 午夜>"}`；`limit: null` 表示不限量。免费账户调用者看到的是免费额度计量。后端故障软失败（`used: 0` / 套餐默认值）而不报错。`Cache-Control: no-store`。
+设置界面读取调用者的 MCP 每日配额，读取的正是 MCP 服务器执行限额所用的同一计数器。需要 Clerk 会话。返回 `{"used": 12, "limit": 250, "resetsAt": "<下一个 UTC 午夜>"}`；`limit: null` 表示不限量。没有访问码的账户调用者看到的是免费额度计量。后端故障软失败（`used: 0` / 套餐默认值）而不报错。`Cache-Control: no-store`。
 
 ### `POST /api/user/mcp-revoke`
 
@@ -173,7 +173,7 @@ Geo-IP 回显：根据调用方 IP 的 CDN 国家头返回 `{ "country": "<ISO2>
 
 ### `GET /api/download?platform=<id>&variant=<id>`
 
-重定向到 `koala73/worldmonitor` 最新 GitHub release 中匹配的资产。成功时返回 `302` 指向资产 URL,任何失败时(未知平台、无匹配、GitHub 错误)返回 `302` 指向 [releases/latest](https://github.com/Eneja/penoptes/releases/latest)。
+重定向到 `Eneja/penoptes` 最新 GitHub release 中匹配的资产。成功时返回 `302` 指向资产 URL,任何失败时(未知平台、无匹配、GitHub 错误)返回 `302` 指向 [releases/latest](https://github.com/Eneja/penoptes/releases/latest)。
 
 **`platform`**(必填,精确字符串):
 

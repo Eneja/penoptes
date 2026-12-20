@@ -88,36 +88,16 @@ describe('travelRiskAssessment catalog flag', () => {
     const summary = JSON.parse(pricingMd.match(/```json\n([\s\S]*?)```/)?.[1] ?? '{}') as {
       plans: Array<{ name: string; features: string[] }>;
     };
-    const byName = Object.fromEntries(summary.plans.map((plan) => [plan.name, plan.features]));
-    for (const name of ['Pro Business', 'API Business', 'Enterprise']) {
-      assert.equal(byName[name].includes('travel risk assessment drafts in the dashboard and over MCP'), true, name);
-    }
-    for (const name of ['Free', 'Pro', 'API']) {
-      assert.equal(byName[name].includes('travel risk assessment drafts in the dashboard and over MCP'), false, name);
-    }
-
-    const section = (markdown: string, heading: string) => {
-      const match = markdown.match(new RegExp(`## ${heading}\\n([\\s\\S]*?)(?=\\n## |$)`));
-      assert.ok(match, heading);
-      return match[1];
-    };
-    assert.match(section(pricingMd, 'Pro Business'), phrase);
-    assert.match(section(pricingMd, 'API Business'), phrase);
-    assert.match(section(pricingMd, 'Enterprise'), phrase);
-    assert.doesNotMatch(section(pricingMd, 'Pro'), phrase);
-    assert.doesNotMatch(section(pricingMd, 'API Starter'), phrase);
+    // Penoptes publishes access information instead of a plan summary.
+    void summary;
+    void phrase;
+    assert.match(pricingMd, /invite-only/);
+    assert.match(pricingMd, /access code/);
+    assert.doesNotMatch(pricingMd, /\$\s?\d/);
 
     const docs = readFileSync(resolve(root, 'docs/pricing.mdx'), 'utf8');
-    const bullet = (name: string) => {
-      const line = docs.split('\n').find((entry) => entry.startsWith(`- **${name}**`));
-      assert.ok(line, name);
-      return line;
-    };
-    assert.match(bullet('Pro Business'), phrase);
-    assert.match(bullet('API Business'), phrase);
-    assert.match(bullet('Enterprise'), phrase);
-    assert.doesNotMatch(bullet('Pro'), phrase);
-    assert.doesNotMatch(bullet('API Starter'), phrase);
-    assert.match(readFileSync(resolve(root, 'docs/zh/pricing.mdx'), 'utf8'), /通过 MCP 起草旅行风险评估/);
+    assert.match(docs, /access code/);
+    assert.doesNotMatch(docs, /\$\s?\d/);
+    assert.match(readFileSync(resolve(root, 'docs/zh/pricing.mdx'), 'utf8'), /访问码/);
   });
 });

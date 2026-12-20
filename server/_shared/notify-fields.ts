@@ -56,7 +56,7 @@ export const NOTIFY_COMMUNITY_TITLE_PREFIX = 'Community alert: ';
  * the link is the payload, not the lure — so matching is deliberately broad:
  * case-insensitive substring on a confusable-folded, compacted value.
  */
-const FIRST_PARTY_SOURCE_MARKERS = ['worldmonitor', 'wmsecurity'];
+const FIRST_PARTY_SOURCE_MARKERS = ['penoptes', 'worldmonitor', 'wmsecurity'];
 
 /** Neutral label substituted for an impersonating source. */
 export const NOTIFY_NEUTRAL_SOURCE = 'Community alert';

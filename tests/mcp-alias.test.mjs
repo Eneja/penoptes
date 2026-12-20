@@ -321,8 +321,8 @@ describe('MCP tool aliases', { concurrency: false }, () => {
     assert.equal(alias.status, 403);
     assert.equal(alias.body.error.code, -32002);
     assert.equal(alias.body.error.data.reason, 'upgrade-required');
-    assert.match(alias.body.error.message, /^This tool requires a Penoptes Pro subscription\./);
-    assert.match(alias.body.error.message, /\$14\.99\/mo/);
+    assert.match(alias.body.error.message, /^This tool requires Penoptes access\./);
+    assert.match(alias.body.error.message, /access code/);
     assert.equal(alias.body.result, undefined);
     assert.equal(JSON.stringify(alias.body).includes('datapoints'), false);
     assert.equal(alias.pipe.count, 0);

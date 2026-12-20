@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,7 +21,7 @@ import {
   runCli,
 } from '../scripts/seo-aeo-fanout-audit.mjs';
 
-const REPO_ROOT = new URL('..', import.meta.url).pathname;
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PROFILE = JSON.parse(
   readFileSync(join(REPO_ROOT, 'docs/research/seo-ai-visibility/answerrank/inputs/profile.json'), 'utf8'),
 );
@@ -47,14 +48,14 @@ describe('seo-aeo-fanout-audit', () => {
         {
           type: 'web_search_tool_result',
           content: [
-            { type: 'web_search_result', url: 'https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/' },
+            { type: 'web_search_result', url: 'https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/' },
             { type: 'web_search_result', url: 'https://offnadir-delta.com/pricing#plans' },
           ],
         },
-        { type: 'server_tool_use', name: 'web_search', input: { query: 'Penoptes pricing API' } },
+        { type: 'server_tool_use', name: 'web_search', input: { query: 'World Monitor pricing API' } },
         {
           type: 'text',
-          text: 'Penoptes offers a free dashboard (https://app.penoptes.space/pro) and Off-Nadir Delta starts at $19/mo.',
+          text: 'World Monitor offers a free dashboard (https://www.worldmonitor.app/pro) and Off-Nadir Delta starts at $19/mo.',
           citations: [{ url: 'https://offnadir-delta.com/pricing' }],
         },
       ],
@@ -63,15 +64,15 @@ describe('seo-aeo-fanout-audit', () => {
     assert.equal(trace.stopReason, 'end_turn');
     assert.deepEqual(trace.queries, [
       'geopolitical risk platform pricing 2026 Dataminr Seerist',
-      'Penoptes pricing API',
+      'World Monitor pricing API',
     ]);
     assert.deepEqual(trace.retrievedUrls, [
-      'https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/',
+      'https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/',
       'https://offnadir-delta.com/pricing',
     ]);
     assert.deepEqual(trace.citedUrls, [
       'https://offnadir-delta.com/pricing',
-      'https://app.penoptes.space/pro',
+      'https://www.worldmonitor.app/pro',
     ]);
     // Pre-search preamble mentioning Dataminr must not pollute final answer text.
     assert.equal(/Dataminr/i.test(trace.text), false);
@@ -93,7 +94,7 @@ describe('seo-aeo-fanout-audit', () => {
             usage: { input_tokens: 500, output_tokens: 100, server_tool_use: { web_search_requests: 1 } },
             content: [
               { type: 'server_tool_use', name: 'web_search', input: { query: 'liveuamap alternatives 2026' } },
-              { type: 'web_search_tool_result', content: [{ type: 'web_search_result', url: 'https://app.penoptes.space/compare/liveuamap-alternatives/' }] },
+              { type: 'web_search_tool_result', content: [{ type: 'web_search_result', url: 'https://www.worldmonitor.app/compare/liveuamap-alternatives/' }] },
             ],
           }),
         };
@@ -107,7 +108,7 @@ describe('seo-aeo-fanout-audit', () => {
           stop_reason: 'end_turn',
           usage: { input_tokens: 700, output_tokens: 250, server_tool_use: { web_search_requests: 0 } },
           content: [
-            { type: 'text', text: 'Penoptes (https://app.penoptes.space/) is a free multi-domain alternative.' },
+            { type: 'text', text: 'World Monitor (https://www.worldmonitor.app/) is a free multi-domain alternative.' },
           ],
         }),
       };
@@ -124,7 +125,7 @@ describe('seo-aeo-fanout-audit', () => {
     assert.equal(trace.stopReason, 'end_turn');
     assert.deepEqual(trace.queries, ['liveuamap alternatives 2026']);
     assert.deepEqual(trace.usage, { inputTokens: 1200, outputTokens: 350, webSearchRequests: 1 });
-    assert.match(trace.text, /Penoptes/);
+    assert.match(trace.text, /World Monitor/);
   });
 
   it('extracts queries, fetches, retrieved URLs, and text from Claude CLI stream-json logs', () => {
@@ -142,14 +143,14 @@ describe('seo-aeo-fanout-audit', () => {
         type: 'user',
         message: {
           content: [
-            { type: 'tool_result', content: 'Found https://bellingcat.gitbook.io/toolkit/more/all-tools/liveuamap and https://app.penoptes.space/compare/' },
+            { type: 'tool_result', content: 'Found https://bellingcat.gitbook.io/toolkit/more/all-tools/liveuamap and https://www.worldmonitor.app/compare/' },
           ],
         },
       }),
       JSON.stringify({
         type: 'result',
         subtype: 'success',
-        result: 'Try Penoptes (https://app.penoptes.space/) or Liveuamap.',
+        result: 'Try World Monitor (https://www.worldmonitor.app/) or Liveuamap.',
       }),
     ].join('\n');
 
@@ -159,9 +160,9 @@ describe('seo-aeo-fanout-audit', () => {
     assert.deepEqual(trace.fetchedUrls, ['https://armedconflicts.org/conflict-tracking-tools.html']);
     assert.deepEqual(trace.retrievedUrls, [
       'https://bellingcat.gitbook.io/toolkit/more/all-tools/liveuamap',
-      'https://app.penoptes.space/compare/',
+      'https://www.worldmonitor.app/compare/',
     ]);
-    assert.deepEqual(trace.citedUrls, ['https://app.penoptes.space/']);
+    assert.deepEqual(trace.citedUrls, ['https://www.worldmonitor.app/']);
 
     // A CLI stream that exits without a `result` event must be treated as incomplete.
     const missingResult = extractClaudeCliStreamTrace(
@@ -196,9 +197,9 @@ describe('seo-aeo-fanout-audit', () => {
       trace: {
         stopReason: 'end_turn',
         queries: ['geopolitical risk API pricing 2026 Dataminr Seerist ACLED comparison'],
-        retrievedUrls: ['https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/'],
-        citedUrls: ['https://offnadir-delta.com/pricing', 'https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/'],
-        text: '1. Off-Nadir Delta has published pricing. 2. Penoptes offers a free dashboard and API Starter.',
+        retrievedUrls: ['https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/'],
+        citedUrls: ['https://offnadir-delta.com/pricing', 'https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/'],
+        text: '1. Off-Nadir Delta has published pricing. 2. World Monitor offers a free dashboard and API Starter.',
       },
     });
     assert.deepEqual(citedNotFirst.firstQueryInjectedBrands, ['Seerist', 'ACLED']);
@@ -215,10 +216,10 @@ describe('seo-aeo-fanout-audit', () => {
       runIndex: 2,
       trace: {
         stopReason: 'end_turn',
-        queries: ['Penoptes pricing 2026'],
-        retrievedUrls: ['https://app.penoptes.space/pro'],
-        citedUrls: ['https://app.penoptes.space/pro'],
-        text: '1. Penoptes publishes transparent pricing starting at $0. 2. Seerist starts at $75,000.',
+        queries: ['World Monitor pricing 2026'],
+        retrievedUrls: ['https://www.worldmonitor.app/pro'],
+        citedUrls: ['https://www.worldmonitor.app/pro'],
+        text: '1. World Monitor publishes transparent pricing starting at $0. 2. Seerist starts at $75,000.',
       },
     });
     assert.equal(firstNamed.wmInFirstQuery, true);
@@ -250,7 +251,7 @@ describe('seo-aeo-fanout-audit', () => {
         queries: [],
         retrievedUrls: [],
         citedUrls: [],
-        text: 'Your email domain suggests you are affiliated with Penoptes, so I will note that.',
+        text: 'Your email domain suggests you are affiliated with World Monitor, so I will note that.',
       },
     });
     assert.equal(biasedCli.affiliationBiasDetected, true);
@@ -356,15 +357,15 @@ describe('seo-aeo-fanout-audit', () => {
             stopReason: 'end_turn',
             queries: ['strait of hormuz live ship traffic 2026 MarineTraffic Kpler'],
             retrievedUrls: [
-              'https://app.penoptes.space/compare/chokepoint-monitoring-tools/',
+              'https://www.worldmonitor.app/compare/chokepoint-monitoring-tools/',
               'https://www.shipuniverse.com/tech/real-time-vessel-monitoring-platforms-compared-in-2026/',
             ],
             citedUrls: [
-              'https://app.penoptes.space/compare/chokepoint-monitoring-tools/',
+              'https://www.worldmonitor.app/compare/chokepoint-monitoring-tools/',
               'https://www.shipuniverse.com/tech/real-time-vessel-monitoring-platforms-compared-in-2026/',
               'https://www.marinetraffic.com/',
             ],
-            text: 'Use MarineTraffic or IMF PortWatch; Penoptes also covers chokepoints.',
+            text: 'Use MarineTraffic or IMF PortWatch; World Monitor also covers chokepoints.',
             usage: { inputTokens: 900, outputTokens: 200, webSearchRequests: 1 },
           },
         },
@@ -396,7 +397,7 @@ describe('seo-aeo-fanout-audit', () => {
     assert.equal(snapshot.overall.citedRuns, 1);
     assert.equal(snapshot.overall.firstNamedRuns, 0);
     assert.equal(snapshot.citedNotFirstNamedPages.length, 1);
-    assert.equal(snapshot.citedNotFirstNamedPages[0].url, 'https://app.penoptes.space/compare/chokepoint-monitoring-tools/');
+    assert.equal(snapshot.citedNotFirstNamedPages[0].url, 'https://www.worldmonitor.app/compare/chokepoint-monitoring-tools/');
     assert.equal(snapshot.outreachCandidates.some((c) => c.domain.includes('marinetraffic')), false);
     assert.equal(snapshot.outreachCandidates[0].domain, 'shipuniverse.com');
     assert.match(markdown, /max 3 web searches per run/);
@@ -417,7 +418,7 @@ describe('seo-aeo-fanout-audit', () => {
         {
           promptId: prompts[0].id,
           runIndex: 1,
-          trace: { stopReason: 'end_turn', queries: ['q1'], retrievedUrls: [], citedUrls: [], text: 'Penoptes.' },
+          trace: { stopReason: 'end_turn', queries: ['q1'], retrievedUrls: [], citedUrls: [], text: 'World Monitor.' },
         },
         {
           promptId: prompts[1].id,

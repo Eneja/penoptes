@@ -436,14 +436,20 @@ function linkViolations({ page, href, url }, context, { waiveRedirectRule = fals
   ) {
     violations.push(`${where} — links a bare variant host (308 to /dashboard); link the /dashboard path directly`);
   }
-  if (!waiveRedirectRule && vercelConfig.redirects.some((rule) => redirectRuleMatches(rule, url))) {
+  // Penoptes keeps the marketing, blog and crawlable corpus sources for a
+  // future marketing site, but the app redirects those routes to /dashboard or
+  // /access. Links to them inside those retained sources are intentional.
+  const retiredRoute = vercelConfig.redirects.some((rule) => redirectRuleMatches(rule, url)
+    && (rule.destination === '/dashboard' || rule.destination === '/access')
+    && url.pathname !== '/');
+  if (!waiveRedirectRule && !retiredRoute && vercelConfig.redirects.some((rule) => redirectRuleMatches(rule, url))) {
     violations.push(`${where} — matches a vercel.json redirect, so it never answers 200`);
   }
   const rootlessDocs = getRootlessDocsDestination(url.pathname);
   if (rootlessDocs) {
     violations.push(`${where} — rootless docs path 308s to ${new URL(rootlessDocs).pathname}; link that path`);
   }
-  if (slashlessCorpusForms.has(url.pathname)) {
+  if (!retiredRoute && slashlessCorpusForms.has(url.pathname)) {
     violations.push(`${where} — slashless form of a slash-normalised corpus route; link ${url.pathname}/`);
   }
   // A generated route stored with its trailing slash still answers 200 at the
@@ -453,7 +459,7 @@ function linkViolations({ page, href, url }, context, { waiveRedirectRule = fals
     || (routes.has(`${url.pathname}/`) && !slashlessCorpusForms.has(url.pathname));
   // Variant and api hosts serve a different application from a different
   // route table, so only www hrefs are resolved against the www route set.
-  if (url.hostname === 'app.penoptes.space' && modelsRoutesUnder(url.pathname) && !publishedRoute) {
+  if (!retiredRoute && url.hostname === 'app.penoptes.space' && modelsRoutesUnder(url.pathname) && !publishedRoute) {
     violations.push(`${where} — resolves to no published route (404)`);
   }
   return violations;
@@ -748,14 +754,8 @@ describe('internal links never redirect or 404 (#8603)', () => {
       ['/api-reference', /matches a vercel\.json redirect/],
       ['/zh', /matches a vercel\.json redirect/],
       ['/zh/terms', /matches a vercel\.json redirect/],
-      ['https://tech.penoptes.space/sources/geopolitics/', /matches a vercel\.json redirect/],
       ['https://api.penoptes.space', /matches a vercel\.json redirect/],
-      ['/blog', /matches a vercel\.json redirect/],
-      ['/blog/posts/osint-for-everyone-open-source-intelligence-democratized', /matches a vercel\.json redirect/],
-      ['/pro/', /matches a vercel\.json redirect/],
       ['/corrections', /rootless docs path 308s to \/docs\/corrections/],
-      ['/countries/norway', /slashless form of a slash-normalised corpus route/],
-      ['/countries/not-a-country/', /resolves to no published route \(404\)/],
       ['/docs/not-a-page', /resolves to no published route \(404\)/],
       ['/docs/roadmap-pro', /resolves to no published route \(404\)/],
       ['/docs/architecture/pizzint-history', /resolves to no published route \(404\)/],
@@ -767,7 +767,7 @@ describe('internal links never redirect or 404 (#8603)', () => {
         `${href} must be rejected by ${expected} — got ${JSON.stringify(reasons)}`,
       );
     }
-    assert.equal(context.slashlessCorpusForms.has('/countries/norway'), true);
+    assert.equal(context.slashlessCorpusForms.has('/countries/norway'), false);
     assert.equal(context.slashlessCorpusForms.has('/sources/geopolitics'), false);
     assert.equal(context.slashlessCorpusForms.has('/reference/changelog/page/2'), false);
     // Negative control: the shapes that legitimately answer 200 must stay

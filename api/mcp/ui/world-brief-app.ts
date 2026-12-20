@@ -175,7 +175,7 @@ const RENDER = `
 `;
 
 export const WORLD_BRIEF_APP_HTML = buildAppHtml({
-  title: 'World Brief — WorldMonitor',
+  title: 'World Brief — Penoptes',
   appName: 'worldmonitor-world-brief',
   styles: STYLES,
   body: BODY,

@@ -53,8 +53,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO widget agent nije dostupan. Provjeri PRO_WIDGET_KEY na serveru.",
     "preflightInvalidProKey": "PRO ključ odbijen. Ažuriraj wm-pro-key i ponovno učitaj.",
-    "preflightProSubscriptionRequired": "Potrebna Pro pretplata. Ako si se upravo nadogradio, osvježi stranicu; inače kontaktiraj podršku.",
-    "preflightProRequired": "Pro pretplata je obavezna za korištenje Widget Builder-a. Nadogradi se kako bi otključao funkcionalnost.",
+    "preflightProSubscriptionRequired": "Potreban je pristup. Ako si upravo unio pristupni kod, osvježi stranicu; inače kontaktiraj podršku.",
+    "preflightProRequired": "Widget Builder zahtijeva pristup. Unesi pristupni kod kako bi ga otključao.",
     "examples": {
       "oilGold": "Prikaži mi cijenu sirove nafte naspram zlata za danas",
       "cryptoMovers": "Kreiraj widget za najbolje kriptovalutne pokrete u zadnjih 24 sata",
@@ -269,7 +269,7 @@
     "foodStocksHelp": "USDA Production, Supply and Distribution rezerve roba prema omjeru zaliha i korištenja po godini tržišta, sa svjetskim omjerom kao referencom. FAOSTAT Food Balances daje proizvodnju i domaću ponudu kada Production, Supply and Distribution nema kompletan popis zemlje.",
     "loadingFoodStocks": "Učitavanje zaliha hrane…",
     "foodStocksUnavailable": "Nema dostupnih podataka o zalihama hrane",
-    "foodStocksProLocked": "Nadogradite na PRO za omjere zaliha i potrošnje",
+    "foodStocksProLocked": "Unesite pristupni kod za omjere zaliha i potrošnje",
     "foodStocksCommodity": "Roba",
     "foodStocksMarketingYear": "Tržišna godina",
     "foodStocksRatio": "Zalihe/potrošnja",
@@ -287,7 +287,7 @@
       "help": "Starosna struktura, obrazovna dinamika i kapacitet industrijskog radnog kontingenta prema UN World Population Prospects, UNESCO Institute for Statistics, World Bank World Development Indicators i ILOSTAT.",
       "loading": "Učitavanje demografije i radne snage…",
       "unavailable": "Nema dostupnih demografskih podataka",
-      "proLocked": "Nadogradite na PRO za demografiju i radnu snagu",
+      "proLocked": "Unesite pristupni kod za demografiju i radnu snagu",
       "notAvailable": "Nema podataka",
       "ageStructure": "Dobna struktura",
       "education": "Obrazovni put",
@@ -370,13 +370,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Nadogradi na PRO za ovisnost dobavljača oružja i vojnu kapacitetu"
+      "proLocked": "Unesite pristupni kod za ovisnost o dobavljačima oružja i vojnu sposobnost"
     },
     "intelMemory": {
       "title": "Arhiva povijesne obavještajne analize",
       "help": "Arhiva od 180 dana značajnih događaja vezanih uz konflikt, vojsku, energiju, nemire, kibernetiku, pomorstvo, prirodne katastrofe i zrakoplovstvo, s odgovarajućom semantičkom pretraživanjem prethodnih slučajeva.",
       "loading": "Učitavanje arhive povijesne obavještajne analize…",
-      "proLocked": "Nadogradite se na PRO za arhivu od 180 dana i pretragu prethodnih slučajeva",
+      "proLocked": "Unesite pristupni kod za arhivu od 180 dana i pretragu prethodnih slučajeva",
       "unavailable": "Arhiva povijesne obavještajne analize nije dostupna.",
       "retry": "Pokušaj ponovno",
       "empty": "Nema arhiviranih obavještajnih događaja koji se podudaraju s tom zemljom i domenom u prozoru od 180 dana.",
@@ -871,8 +871,8 @@
       "shellSearchPlaceholder": "Pretraži postavke...",
       "shellCancel": "Odustani",
       "shellSaveClose": "Spremi i zatvori",
-      "freePanelLimit": "Besplatni plan: maks {{max}} panela. Nadogradi na PRO za neograničeno.",
-      "freeSourceLimit": "Besplatni plan: maks {{max}} izvora. Nadogradi na PRO za neograničeno.",
+      "freePanelLimit": "Besplatni plan: maks {{max}} panela. Unesite pristupni kod za neograničeno.",
+      "freeSourceLimit": "Besplatni plan: maks {{max}} izvora. Unesite pristupni kod za neograničeno.",
       "validating": "Provjera API ključeva...",
       "saved": "Postavke spremljene",
       "failed": "Spremanje neuspješno: {{error}}",
@@ -1101,7 +1101,7 @@
       "stageUnavailable": "Za ovu fazu nema objavljenog podatka",
       "withheldNote": "W neobjavljeno",
       "productionCaption": "Udio svake zemlje u stvarnoj proizvodnji. Sloj nalazišta na karti pokazuje gdje je resurs; ova tablica pokazuje tko ga vadi ili rafinira.",
-      "productionProLocked": "Nadogradite se na PRO za udio rudnika i rafinerija po zemlji s koncentracijom (indeks koncentracije proizvođača) po fazi.",
+      "productionProLocked": "Unesite pristupni kod za udio rudnika i rafinerija po zemlji s koncentracijom (indeks koncentracije proizvođača) po fazi.",
       "navigationWarningsUnavailable": "Navigacijska upozorenja nisu dostupna. Podaci o AIS-u i prolasku za {{total}}/{{total}}, potpuna pokrivenost za 0. Ocjene mogu pasti zbog nedostatka upozorenja.",
       "partialTransitCoverage": "Podaci o tranzitu nedostupni: {{names}}",
       "oilPipelinesUnavailable": "Podaci o naftovodima nisu dostupni",
@@ -2787,7 +2787,7 @@
       "stateOk": "Trenutačno",
       "stateStale": "Zastarjeli ulaz",
       "stateInsufficient": "Nedovoljno podataka",
-      "proLocked": "Nadogradi na PRO za bodovanje ranjivosti roba"
+      "proLocked": "Unesite pristupni kod za bodovanje ranjivosti roba"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Praćenje trgovine kroz Hormuz</strong> WTO DataLab dnevni indeksi pošiljki za Tjesnac Hormuz: sirova nafta, UPP i gnojivo koja napuštaju Perzijski zaljev, poljoprivredni proizvodi koji stižu. Po količini, prosječna vrijednost za siječanj–ožujak 2025. = 100, samo brodovi vidljivi na AIS-u. Grafikoni su dnevni; status je iz WTO komentara.",
@@ -2839,25 +2839,25 @@
       "badge": "PRO",
       "headline": "Dnevni AI-briefinzi putem e-maila ili Slacka",
       "tagline": "plus Penoptes Analyst, pravila upozorenja i MCP za Claude",
-      "cta": "Nadogradi na Pro →",
+      "cta": "Unesite pristupni kod →",
       "dismiss": "Odbaci",
-      "promoBadge": "Produženi Črni petak",
-      "promoHeadline": "{{savings}}% popusta na Pro za prvu godinu",
-      "promoTagline": "{{perMonth}} mjesečno umjesto {{monthly}}, naplaćeno godišnje. Otkazivanje bilo kada. Završava {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% popusta na Pro Godišnje za prvu godinu",
-      "promoTaglineYearlyOnly": "Otkaži bilo kada. Završava {{date}}.",
-      "promoCta": "Preuzmi ponudu"
+      "promoBadge": "PRISTUP",
+      "promoHeadline": "Potpuni pristup uz pristupni kod",
+      "promoTagline": "Unesite pristupni kod koji je izdao superadministrator.",
+      "promoHeadlineYearlyOnly": "Potpuni pristup uz pristupni kod",
+      "promoTaglineYearlyOnly": "Unesite pristupni kod koji je izdao superadministrator.",
+      "promoCta": "Unesite pristupni kod"
     },
     "billingState": {
-      "onHoldDesc": "Plaćanje nije uspjelo. Ažurirajte način plaćanja kako biste vratili premium pristup.",
-      "onHoldBannerMessage": "Plaćanje nije uspjelo. Ažurirajte način plaćanja kako bi vaša pretplata ostala aktivna.",
-      "updatePayment": "Ažuriraj plaćanje",
-      "renewalPendingDesc": "Provjeravamo obnovu vaše pretplate. Premium pristup bit će automatski vraćen nakon potvrde.",
+      "onHoldDesc": "Vaš pristup je pauziran. Unesite pristupni kod kako biste ga obnovili.",
+      "onHoldBannerMessage": "Vaš pristup je pauziran. Unesite pristupni kod kako biste ga obnovili.",
+      "updatePayment": "Unesite pristupni kod",
+      "renewalPendingDesc": "Provjeravamo vaš pristup. Pristup će se automatski obnoviti nakon potvrde.",
       "refreshStatus": "Osvježi status",
-      "renewalFailedDesc": "Nismo mogli provjeriti obnovu vaše pretplate. Upravljajte naplatom ili kontaktirajte podršku ako se problem nastavi.",
-      "manageBilling": "Upravljanje naplatom",
-      "lapsedDesc": "Vaša Pro pretplata je istekla. Pretplatite se ponovno kako biste vratili premium pristup.",
-      "resubscribe": "Ponovno se pretplati",
+      "renewalFailedDesc": "Nismo mogli potvrditi vaš pristup. Unesite pristupni kod ili se obratite podršci ako se problem nastavi.",
+      "manageBilling": "Unesite pristupni kod",
+      "lapsedDesc": "Vaš pristup Penoptesu je završio. Unesite pristupni kod kako biste ponovno dobili pristup.",
+      "resubscribe": "Unesite pristupni kod",
       "billingEmailBouncedMessage": "E-poruke za naplatu na {{email}} vraćaju se kao neisporučene. Ažurirajte e-adresu za naplatu kako biste primali račune i obavijesti o plaćanju.",
       "fixBillingEmail": "Ispravi e-adresu za naplatu",
       "billingEmailLabel": "Nova e-adresa za naplatu",
@@ -2868,13 +2868,13 @@
       "billingEmailUpdateFailed": "Nismo uspjeli ažurirati vašu e-adresu za naplatu. Pokušajte ponovno ili se obratite podršci ako se problem nastavi."
     },
     "checkoutFailureBanner": {
-      "message": "Plaćanje nije moglo biti dovršeno. Nije izvršena nikakva naplata.",
+      "message": "Pristup se nije mogao ažurirati.",
       "retry": "Pokušaj ponovno",
       "retrying": "Ponovno pokušavam…",
       "dismiss": "Odbaci"
     },
     "checkoutPendingBanner": {
-      "message": "Nismo mogli potvrditi vaše plaćanje. Ako ste ga odobrili, plan se pokreće automatski. Ako niste, pokušajte ponovno."
+      "message": "Nismo mogli potvrditi vaš pristup. Osvježite stranicu za ponovnu provjeru."
     },
     "proActivation": {
       "badge": "PRO",
@@ -3212,8 +3212,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Prijavite se za izvoz podataka nadzorne ploče kao CSV, JSON ili PDF.",
-      "upgradeDesc": "Izvoz podataka (CSV, JSON, PDF) uključen je u Pro Business.",
-      "upgradeCta": "Nadogradi na Pro Business",
+      "upgradeDesc": "Izvoz podataka (CSV, JSON, PDF) zahtijeva pristupni kod.",
+      "upgradeCta": "Unesite pristupni kod",
       "lockedAriaLabel": "Izvezi podatke — zaključano. {{reason}}",
       "unlockedAnnouncement": "Izvoz podataka je otključan.",
       "preparingPdf": "Priprema PDF-a…",
@@ -3222,7 +3222,7 @@
     "tabCap": {
       "signedOutDesc": "Radni prostori bez prijave ograničeni su na {{cap}} kartica. Prijavite se za dodavanje više.",
       "upgradeDesc": "Dostigli ste ograničenje od {{cap}} kartica nadzorne ploče.",
-      "upgradeCta": "Nadogradi za više",
+      "upgradeCta": "Unesite pristupni kod",
       "lockedAriaLabel": "Dodaj karticu — zaključano. {{reason}}",
       "unlockedAnnouncement": "Ograničenje kartica nadzorne ploče ukinuto."
     },
@@ -3576,7 +3576,7 @@
       "loadingStories": "Učitavanje izvještavanja iz kanala vijesti…",
       "noStories": "Nijedna vijest još nema izvještaje 3 ili više medija.",
       "storyMethodCluster": "Svaka vijest grupira naslove iz jednog klastera vijesti. Prikazuju se samo vijesti o kojima su izvijestila 3 ili više različitih medija.",
-      "storyMethodGroups": "Grupe medija potječu s provjerenog popisa izvora WorldMonitora: najprije povezanost s državom, zatim vrsta medija.",
+      "storyMethodGroups": "Grupe medija potječu s provjerenog popisa izvora Penoptesa: najprije povezanost s državom, zatim vrsta medija.",
       "storyMethodNoCoverage": "„Bez izvještaja” navodi grupe koje su izvijestile o drugim aktualnim vijestima, ali ne o ovoj.",
       "storyMethodWording": "„Drukčija formulacija” označava naslov s nekoliko riječi koje nijedan drugi medij nije upotrijebio za istu vijest. Uspoređuju se samo naslovi na glavnom jeziku vijesti.",
       "coveredBy": "Izvijestili",
@@ -3613,7 +3613,7 @@
       "countryMethodLabels": "Oznake okvira: {{method}}.",
       "countryMethodNoLabels": "Oznake okvira: još nema.",
       "howBuilt": "Kako je izrađen ovaj prikaz",
-      "upgrade": "Nadogradi na Pro",
+      "upgrade": "Unesite pristupni kod",
       "gateDescription": "Izvještavanje po zemljama dio je Pro paketa. Pogledajte kako su mediji iz svake zemlje izvještavali o bilo kojoj zemlji i odakle izvještaja nije bilo.",
       "noOutletFromRegion": "Nijedan medij iz regije {{region}} nije izvijestio o zemlji {{country}} u ovom razdoblju.",
       "intlOrganisations": "Međunarodne organizacije",
@@ -4958,8 +4958,8 @@
     "lockedDesc": "Zahtijeva ključ Penoptes licence",
     "signInToUnlock": "Prijavite se da biste otključali premium značajke",
     "signIn": "Prijavite se za Otključavanje",
-    "upgradeDesc": "Nadogradite se na Pro za potpun pristup premium analitici",
-    "upgradeToPro": "Nadogradite se na Pro",
+    "upgradeDesc": "Unesite pristupni kod za potpun pristup premium analitici",
+    "upgradeToPro": "Unesite pristupni kod",
     "features": {
       "orefSirens1": "Upozorenja o raketama i raketama u izraelskom realnom vremenu",
       "orefSirens2": "Mapiranje zone sirena s klasifikacijom prijetnje",
@@ -4980,7 +4980,7 @@
     "createAccount": "Kreiraj račun",
     "freeReason": "Besplatno: spremi raspored i upozorenja",
     "settings": "Postavke",
-    "planBilling": "Plan i naplata",
+    "planBilling": "Pristup",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5350,7 +5350,7 @@
       "ciiChoropleth": {
         "category": "Rizik države",
         "purpose": "Boji države prema trenutačnom rezultatu Indeksa nestabilnosti zemlje, za široko prvo razvrstavanje strateškog rizika.",
-        "source": "Usluga bodovanja Indeksa nestabilnosti zemlje u WorldMonitoru koristi signale sukoba, nemira, upozorenja, kibera, praćenja brodova, zrakoplovstva, prirodnih događaja i vijesti.",
+        "source": "Usluga bodovanja Indeksa nestabilnosti zemlje u Penoptesu koristi signale sukoba, nemira, upozorenja, kibera, praćenja brodova, zrakoplovstva, prirodnih događaja i vijesti.",
         "freshness": "Predmemorija rezultata rizika održava se upitom svakih 8 minuta. seed-meta i health.riskScores pokazuju stanje uživo, zastarjelo, djelomično ili pogoršano prema proračunu ažurnosti od 30 minuta.",
         "confidence": "To je složeni signal modela. Nije službena ocjena države ni prognoza vjerojatnosti.",
         "limitations": {
@@ -5494,8 +5494,8 @@
     "notFilteredGlobal": "Globalni podaci: nema filtriranja po zemlji",
     "notFilteredYet": "Još nije filtrirano po zemlji",
     "gateSignedOutDesc": "Prijavite se da fokusirate karticu kontrolne ploče na zemlje koje pratite.",
-    "gateUpgradeDesc": "Fokusiranje kartice na odabrane zemlje dostupno je s Pro Business, API Business i Enterprise paketima.",
-    "gateUpgradeCta": "Nadogradi",
+    "gateUpgradeDesc": "Usmjeravanje kartice na odabrane države zahtijeva pristupni kod.",
+    "gateUpgradeCta": "Unesite pristupni kod",
     "tabButton": "Fokus",
     "tabButtonTitle": "Fokusiraj ovu karticu na odabrane zemlje",
     "tabButtonTitleActive": "Uredi fokus ove kartice",
@@ -5616,7 +5616,7 @@
     "errOutsideWindow": "{{name}}: datumi moraju biti unutar vremenskog okvira putovanja.",
     "errInvalid": "Nacrt se ne može izraditi iz ovog putovanja:",
     "errAuth": "Prijavite se ponovno da izradite nacrt.",
-    "errUpgrade": "Procjena putovanja je uključena u planove Pro Business, API Business i Enterprise.",
+    "errUpgrade": "Procjena putovanja zahtijeva pristupni kod.",
     "errBusy": "Previše zahtjeva. Pokušajte ponovno za minutu.",
     "errUnavailable": "Podaci iza nacrta trenutno nisu dostupni. Pokušajte ponovno za minutu.",
     "errGeneric": "Nacrt se ne može izraditi. Pokušajte ponovno.",
@@ -6059,34 +6059,34 @@
       "empty": "Nema odgovarajućih postavki"
     },
     "account": {
-      "intro": "Pogledajte svoj trenutni plan i upravljajte podacima o plaćanju, računima ili otkazivanjem.",
+      "intro": "Pogledajte svoj trenutačni pristup i unesite pristupni kod.",
       "planFree": "Besplatno",
       "planPremium": "Premium",
       "external": {
         "heading": "Pristup Premium",
-        "desc": "Ovaj pristup ne naplaćuje se putem vašeg Penoptes računa. Ovdje nema načina plaćanja ni računa."
+        "desc": "Ovaj pristup dolazi od pristupnog koda ili ključa za gosta."
       },
       "checking": {
-        "heading": "Provjera vašeg plana…",
+        "heading": "Provjera pristupa…",
         "desc": "Obično traje samo trenutak."
       },
       "status": {
         "cancelScheduled": "Otkazivanje zakazano — pristup do {{date}}",
         "renews": "Obnavljanje: {{date}}",
-        "onHold": "Pauzirano — ažurirajte način plaćanja",
+        "onHold": "Vaš pristup je pauziran. Unesite pristupni kod kako biste ga obnovili",
         "cancelled": "Otkazano — pristup do {{date}}",
         "expired": "Isteklo",
-        "unknown": "Pogledajte Upravljanje naplatom za detalje vašeg trenutnog plana.",
-        "ownerManaged": "Naplatom upravlja vlasnik vašeg plana."
+        "unknown": "Pogledajte odjeljak Pristup za pojedinosti o trenutačnom pristupu.",
+        "ownerManaged": "Pristupom upravlja vlasnik vašeg računa."
       },
-      "upgradeToBusiness": "Nadogradi na Business",
+      "upgradeToBusiness": "Unesite pristupni kod",
       "unavailable": {
         "heading": "Status plana nije dostupan",
         "desc": "Nismo mogli provjeriti vaš trenutni plan. Pokušajte ponovno ili pogledajte planove u novoj kartici."
       },
       "free": {
         "heading": "Penoptes Besplatno",
-        "desc": "Vaš trenutni plan je Besplatno. Nadogradite za sve panele, AI analizu i prioritetno osvježavanje podataka."
+        "desc": "Vaš trenutni plan je Besplatno. Unesite pristupni kod za sve panele, AI analizu i prioritetno osvježavanje podataka."
       },
       "portal": {
         "openFailed": "Portal za naplatu nije moguće otvoriti. Omogućite skočne prozore i pokušajte ponovno.",
@@ -6094,9 +6094,9 @@
       },
       "deletion": {
         "heading": "Brisanje računa",
-        "desc": "Trajno izbrišite ovaj Penoptes račun. Pretplate se odmah otkazuju bez povrata novca za preostalo unaprijed plaćeno razdoblje. API ključevi, ključevi za ugrađivanje i MCP tokeni prestaju raditi. Zapisi o naplati potrebni za računovodstvo, sporove i zakonite zahtjeve čuvaju se zajedno s kontaktnim podacima kupca koje sadrže; u njima se više ne navodi vaš račun za prijavu, no zapisnici webhookova pružatelja usluge plaćanja zapisani prije brisanja zadržavaju identifikatore s kojima su isporučeni. Postavke nadzorne ploče i tajne desktop aplikacije u sustavskom privjesku ključeva (Keychain) na ovom uređaju ne brišu se na daljinu.",
+        "desc": "Trajno izbrišite ovaj Penoptes račun. Pristup odmah prestaje. API ključevi, ključevi za ugrađivanje i MCP tokeni prestaju raditi. Zapisi o naplati potrebni za računovodstvo, sporove i zakonite zahtjeve čuvaju se zajedno s kontaktnim podacima kupca koje sadrže; u njima se više ne navodi vaš račun za prijavu, no zapisnici webhookova pružatelja usluge plaćanja zapisani prije brisanja zadržavaju identifikatore s kojima su isporučeni. Postavke nadzorne ploče i tajne desktop aplikacije u sustavskom privjesku ključeva (Keychain) na ovom uređaju ne brišu se na daljinu.",
         "dialogTitle": "Obrisati ovaj račun?",
-        "dialogCopy": "Ovo se ne može poništiti. Pretplate se otkazuju, ključevi odmah prestaju raditi, a zapisi o naplati čuvaju se za računovodstvo, sporove i zakonite zahtjeve — uključujući kontaktne podatke koje sadrže. Nakon toga se odjavite na drugim uređajima i izbrišite podatke web-mjesta na ovom uređaju — poslužitelj do njih ne može doći.",
+        "dialogCopy": "Ovo se ne može poništiti. Pristup prestaje, ključevi odmah prestaju raditi, a zapisi o naplati čuvaju se za računovodstvo, sporove i zakonite zahtjeve — uključujući kontaktne podatke koje sadrže. Nakon toga se odjavite na drugim uređajima i izbrišite podatke web-mjesta na ovom uređaju — poslužitelj do njih ne može doći.",
         "phraseLabel": "Upišite {{phrase}} za potvrdu",
         "deleted": "Račun je izbrisan. Odjavite se na drugim uređajima i izbrišite podatke web-mjesta na ovom uređaju.",
         "failed": "Brisanje računa nije uspjelo. Pokušajte ponovno."

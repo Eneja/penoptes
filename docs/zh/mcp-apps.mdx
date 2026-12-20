@@ -115,7 +115,7 @@ ChatGPT 可以通过 `https://chatgpt.com/plugins/<plugin-id>/app/open_news_dash
 
 ## 冲突事件计量
 
-在 Pro 与 Pro Business 上，`get_conflict_events` 的首次打开扣一次冲突事件面板额度。国家、死亡人数和数量筛选及重复打开在五分钟内复用该分配。使用返回的 `panelRequest.token` 作为 `panel_request` 进行受限读取。显式刷新需设置 `refresh: true`，提供 UUID 格式的 `request_id`，并省略 `panel_request`；刷新扣一次新额度，同一 UUID 的重试复用该分配。API 和免费账户调用保留普通按工具计费，不接受这些付费控制。
+在 Pro 与 Pro Business 上，`get_conflict_events` 的首次打开扣一次冲突事件面板额度。国家、死亡人数和数量筛选及重复打开在五分钟内复用该分配。使用返回的 `panelRequest.token` 作为 `panel_request` 进行受限读取。显式刷新需设置 `refresh: true`，提供 UUID 格式的 `request_id`，并省略 `panel_request`；刷新扣一次新额度，同一 UUID 的重试复用该分配。API 和没有访问码的账户调用保留普通按工具计费，不接受这些付费控制。
 
 每份分配最多允许 64 次未缓存工具执行，未缓存执行与已确认缓存回放分别限制为每分钟 64 次。每次未缓存执行读取五个固定 Redis 键，启用伊朗事件时为六个；各键读取不会分别扣面板额度。相同筛选的成功原始结果在摘要或 JMESPath 呈现之前回放。授权凭据读取在使用量已确认时返回当前通知，使用量未知时省略数字通知。
 
@@ -123,7 +123,7 @@ ChatGPT 可以通过 `https://chatgpt.com/plugins/<plugin-id>/app/open_news_dash
 
 ## 自然灾害计量
 
-在 Pro 与 Pro Business 上，`get_natural_disasters` 首次打开扣一次自然灾害面板额度。重复打开及数据集、震级、活动状态和数量筛选在五分钟内复用该分配。使用返回的 `panelRequest.token` 作为 `panel_request` 进行受限读取。显式刷新需提供 `refresh: true` 和 UUID 格式的 `request_id`，且不携带读取凭据；同一 UUID 的重试复用刷新额度。API 与免费账户调用保留普通按工具计费及现有参数转换，不接受付费刷新控制。
+在 Pro 与 Pro Business 上，`get_natural_disasters` 首次打开扣一次自然灾害面板额度。重复打开及数据集、震级、活动状态和数量筛选在五分钟内复用该分配。使用返回的 `panelRequest.token` 作为 `panel_request` 进行受限读取。显式刷新需提供 `refresh: true` 和 UUID 格式的 `request_id`，且不携带读取凭据；同一 UUID 的重试复用刷新额度。API 与没有访问码的账户调用保留普通按工具计费及现有参数转换，不接受付费刷新控制。
 
 每次未缓存执行读取三个固定数据键及已存在的地震元数据键，作为 64 次读取预算中的一次工具执行。相同筛选的成功原始结果在摘要或 JMESPath 呈现之前回放，但不得超过最早可观察的来源时效或 EONET 保留期限。新筛选或不可用、格式错误、已知降级、时间未知的数据可在同一分配内重新读取。区域来源的阻止决策保持可读但不缓存，包括未发出请求的预检决策。该策略不证明所有提供方覆盖完整。已有新闻凭据仍仅允许其固定灾害数据集列表及数量 100、20 或 1，不能使用独立面板的震级或活动筛选。内部来源时间和复用期限不会添加公开元数据字段。授权读取返回已确认的当前使用量；计数未知时省略数字通知。
 
@@ -171,7 +171,7 @@ docs-stat 门禁从 `api/mcp/ui/registry.ts` 和工具注册表派生应用清�
 
 ### News Intelligence 面板额度
 
-在 Pro 和 Pro Business 中，`get_news_intelligence` 打开一次 News Intelligence 面板只消耗一个额度。重复打开、筛选、`summary` 和 JMESPath 视图在授权窗口内复用同一完整原始快照。返回的 `panelRequest.token` 作为 `panel_request` 仅授权此工具；新闻和国家面板凭据不能授权它。显式刷新需设置 `refresh: true`，提供 UUID `request_id`，并省略读取凭据。重试同一 UUID 复用该额度。已授权凭据读取会查询当前用量，不再分配额度；用量未知时不显示数字。API 和免费账户保持逐工具计费，并拒绝这些付费控制参数。
+在 Pro 和 Pro Business 中，`get_news_intelligence` 打开一次 News Intelligence 面板只消耗一个额度。重复打开、筛选、`summary` 和 JMESPath 视图在授权窗口内复用同一完整原始快照。返回的 `panelRequest.token` 作为 `panel_request` 仅授权此工具；新闻和国家面板凭据不能授权它。显式刷新需设置 `refresh: true`，提供 UUID `request_id`，并省略读取凭据。重试同一 UUID 复用该额度。已授权凭据读取会查询当前用量，不再分配额度；用量未知时不显示数字。API 和没有访问码的账户保持逐工具计费，并拒绝这些付费控制参数。
 
 复用仍使用现有四个数据 GET 和三个元数据 GET。有效期取 30/45/60 分钟元数据期限、共享的 60 分钟 Insights 生成期限、已评估的 GDELT 内容年龄期限及面板授权期限的最早值。公告发布时间会验证，但此读取图没有独立的公告新鲜度评估。缺失、降级、格式错误、过期、未来或未评估的来源可以重试。付费读取通过 `stale` 表示已证实的生成时间过期，通过 `freshnessUnknown` 表示未评估的时钟；原始来源值保持不变。跨源生产程序允许已观察的空信号列表；空 Insights 和公告引导列表不可复用。64 次读取上限计算未缓存的工具执行次数，不是单个 Redis GET 次数。这不证明所有提供方的完整覆盖。
 
@@ -179,7 +179,7 @@ docs-stat 门禁从 `api/mcp/ui/registry.ts` 和工具注册表派生应用清�
 
 在 Pro 和 Pro Business 中，`get_chokepoint_status` 打开一次签名的 `chokepoints` 面板只消耗一个额度。重复筛选、`summary` 和 JMESPath 视图共享该额度。实际请求的来源子集完整时复用未截断的原始数据；规范化数据集子集或咽喉筛选变化时，可在同一额度内重新获取来源。仅含未知名称的数据集选择器使用完整数据包。键控筛选未匹配时保留原映射，不能制造完整空覆盖。稀疏 AIS、不可用的今日计数和部分建模流量保持可见且可重试。
 
-返回的 `panelRequest.token` 作为 `panel_request` 仅授权此工具。显式 `refresh: true` 需要 UUID `request_id`，并省略读取凭据；同一 UUID 的重试复用该额度。已授权凭据读取会查询当前用量，不再分配额度；用量未知时不显示数字。API 和免费账户保持逐工具计费，并拒绝这些付费控制参数。
+返回的 `panelRequest.token` 作为 `panel_request` 仅授权此工具。显式 `refresh: true` 需要 UUID `request_id`，并省略读取凭据；同一 UUID 的重试复用该额度。已授权凭据读取会查询当前用量，不再分配额度；用量未知时不显示数字。API 和没有访问码的账户保持逐工具计费，并拒绝这些付费控制参数。
 
 每次未缓存执行仍使用六个数据 GET、六个元数据 GET 和一个激活 EXISTS 命令。64 次读取限制按工具执行计数，不按这 13 个 Redis 命令计数。复用在缓存查询后和保存前验证所选来源形状、可用性、发布时间以及 CN/HK 关键内容时效。部分、格式错误、未经评估或过期的原始数据不会作为完整数据缓存。基准参考年份和建模流量发布时间不能证明当前实测油流或底层历史的新鲜度。私有封装缓存仍为 512 KiB，工具输出仍为 128 KiB。此额度修改不增加网站详情、历史、警告或提供商读取。
 
@@ -187,7 +187,7 @@ docs-stat 门禁从 `api/mcp/ui/registry.ts` 和工具注册表派生应用清�
 
 在 Pro 和 Pro Business 中，`get_world_brief` 打开一次签名的 `world-brief` 面板只消耗一个额度。重复提问、兼容参数 `geo_context` 的变化和 JMESPath 视图共享该额度。RPC 忽略 `summary`，不会据此压缩简报。复用保留展示处理前的已接受原文、证据和引用顺序。复用期限取面板授权期限与 `generatedAt` 加 60 分钟的最早值，读取时重新计算内容年龄。这表示保留已接受的生成版本，不证明生产程序的最新尝试成功。
 
-返回的 `panelRequest.token` 作为 `panel_request` 仅授权此工具。显式 `refresh: true` 需要 UUID `request_id`，并省略读取凭据；同一 UUID 的重试复用该额度。已授权凭据读取查询当前用量，不再分配额度；用量未知时不显示数字。API 保持逐工具计费，免费账户保持现有订阅拒绝行为。
+返回的 `panelRequest.token` 作为 `panel_request` 仅授权此工具。显式 `refresh: true` 需要 UUID `request_id`，并省略读取凭据；同一 UUID 的重试复用该额度。已授权凭据读取查询当前用量，不再分配额度；用量未知时不显示数字。API 保持逐工具计费，没有访问码的账户保持现有订阅拒绝行为。
 
 有效内容生成后 60 分钟至不足三小时仍可返回，并标记 `stale: true`，但不会作为新鲜快照缓存复用。失败、缺失、格式错误或过期的原始数据可在同一额度内重试。64 次读取限制按未缓存工具执行计数。获取仍使用现有已认证 bootstrap 网关路径，不增加提供商调用或生产健康状态传输。私有封装缓存仍为 512 KiB，工具输出仍为 64 KiB。
 
@@ -195,7 +195,7 @@ docs-stat 门禁从 `api/mcp/ui/registry.ts` 和工具注册表派生应用清�
 
 在 Pro 和 Pro Business 中，`get_country_brief` 和 `get_country_risk` 与 `open_country_brief` 共享同一国家额度。国家别名解析为同一 ISO2 标识。重复读取和分析框架变化共享额度。已接受的原始结果按工具和实际分析分别复用，再处理 JMESPath 展示。首次直接风险读取不会复用完整面板中形状不同的风险章节。
 
-返回的 `panelRequest.token` 可作为 `panel_request`，授权读取该国家。显式 `refresh: true` 需要 UUID `request_id`，并省略读取凭据。新的刷新分配一次国家额度；同一 UUID 的重试复用该额度。刷新重新读取来源，但不会强制 AI 重新生成，也不会绕过后端六小时的简报缓存。API 和免费账户保持普通调用行为，并拒绝这些付费刷新参数。
+返回的 `panelRequest.token` 可作为 `panel_request`，授权读取该国家。显式 `refresh: true` 需要 UUID `request_id`，并省略读取凭据。新的刷新分配一次国家额度；同一 UUID 的重试复用该额度。刷新重新读取来源，但不会强制 AI 重新生成，也不会绕过后端六小时的简报缓存。API 和没有访问码的账户保持普通调用行为，并拒绝这些付费刷新参数。
 
 简报保留框架实际使用的前 2,000 个字符，仅精确的 `allow_stale: true` 选择保留的陈旧依据。不完整、保留或格式错误的依据可在同一额度内重试。风险复用保留真实的未跟踪和未知值；CII 时间戳不能证明旅行建议或制裁数据的新鲜度。64 次上限按未缓存工具执行计数，包括每种不同分析。已授权凭据读取查询当前每日计数器，不扣新额度；未知用量不显示数字通知。
 

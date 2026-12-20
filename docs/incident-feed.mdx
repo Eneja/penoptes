@@ -3,7 +3,7 @@ title: "Incident feed API"
 description: "Unified public safety incident API, incremental change sync, signed incident webhooks, developer map integration, and conflict, unrest, news, and history feeds."
 ---
 
-This page answers one question: how do I integrate real-time public safety incidents and global risk signals into an application or map? Penoptes exposes a unified public safety incident API alongside specialized conflict, unrest, news, and history feeds through REST, an MCP server, official SDKs, and HMAC-SHA256 signed webhooks. Plans are self-serve at [penoptes.space/pro](https://app.penoptes.space/pro).
+This page answers one question: how do I integrate real-time public safety incidents and global risk signals into an application or map? Penoptes exposes a unified public safety incident API alongside specialized conflict, unrest, news, and history feeds through REST, an MCP server, official SDKs, and HMAC-SHA256 signed webhooks. Plans are self-serve at [penoptes.space/pro](https://app.penoptes.space/access).
 
 > France is a pilot. The hosted producer runs at 10 and 40 minutes past each hour UTC. The dispatcher checks enabled subscriptions every five minutes. Neither schedule guarantees delivery time. Check coverage before relying on results.
 
@@ -222,7 +222,7 @@ To keep a longer record, poll the feeds and store the items yourself. De-duplica
 
 ## Webhooks for new items
 
-Alert rules push matching events to a webhook as they happen, or as daily, twice-daily or weekly digests. A rule filters by event type, severity (`all`, `high`, `critical`) and country. Each delivery is signed with HMAC-SHA256 in `X-WM-Signature`. You set up the webhook and rules in the dashboard's notification settings, signed in with a paid plan.
+Alert rules push matching events to a webhook as they happen, or as daily, twice-daily or weekly digests. A rule filters by event type, severity (`all`, `high`, `critical`) and country. Each delivery is signed with HMAC-SHA256 in `X-WM-Signature`. You set up the webhook and rules in the dashboard's notification settings, signed in with an access code.
 
 A real-time delivery carries `eventType`, `severity`, `timestamp` and a `payload` whose fields depend on the event type. Treat every payload field as optional. News alerts (`rss_alert`) carry `title`, `source`, `link`, `publishedAt`, `importanceScore` and `corroborationCount`. Conflict alerts (`conflict_escalation`) carry `title` and `source`, plus `countryCode` when the country resolved, and no `link`. Payloads carry no stable event id and no coordinates. The [notifications reference](/api-notifications#webhook-delivery-contract) has the envelope and a verification example.
 
@@ -267,7 +267,7 @@ npx worldmonitor call get_intel_timeline --args '{"domain":"conflict","country":
 | API Starter, API Business | A `wm_` key for REST and the SDKs, MCP calls from the same daily budget, alert webhooks, a commercial license (API Starter for your organization, API Business for your customers' products too) |
 | Pro, Pro Business | MCP server and SDK tool calls, history search and timelines, alert webhooks. No REST key. |
 
-These plans are self-serve with published prices on the [pricing page](https://app.penoptes.space/pro#pricing). Checkout runs in the browser; you do not need to talk to sales.
+These plans are self-serve with published prices on the [pricing page](https://app.penoptes.space/access). Checkout runs in the browser; you do not need to talk to sales.
 
 ## Before you build
 

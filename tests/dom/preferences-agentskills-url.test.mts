@@ -15,7 +15,7 @@ describe('AgentSkills import URL validation', () => {
       for (const url of ['https://notagentskills.io', 'https://agentskills.io.example.org', 'https://example.org/agentskills.io', 'not a URL']) {
         container.querySelector<HTMLInputElement>('input')!.value = url;
         container.querySelector('button')!.click();
-        expect(fetch).not.toHaveBeenCalled();
+        expect(fetch.mock.calls.filter(([url]) => String(url) !== '/api/access/status')).toHaveLength(0);
       }
       container.querySelector<HTMLInputElement>('input')!.value = 'https://www.agentskills.io/skills/test';
       container.querySelector('button')!.click();

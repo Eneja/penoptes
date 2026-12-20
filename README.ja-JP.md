@@ -2,221 +2,55 @@
 
 [English](README.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
 
-**リアルタイム・グローバルインテリジェンスダッシュボード** — AI によるニュース集約、地政学モニタリング、インフラ追跡を統合された状況認識インターフェースで提供します。
+> Penoptes は、Elie Habib による [World Monitor](https://github.com/koala73/worldmonitor) を基にした、招待制の非公開デプロイです。
+> Based on World Monitor (AGPL-3.0)。すべての変更を含む Penoptes のソースコードは
+> [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes) で同じライセンスのもと公開されています。
+> Penoptes は World Monitor と提携しておらず、その承認も受けていません。
 
-[![GitHub stars](https://img.shields.io/github/stars/koala73/worldmonitor?style=social)](https://github.com/Eneja/penoptes/stargazers)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Last commit](https://img.shields.io/github/last-commit/koala73/worldmonitor)](https://github.com/Eneja/penoptes/commits/main)
-[![Latest release](https://img.shields.io/github/v/release/koala73/worldmonitor?style=flat)](https://github.com/Eneja/penoptes/releases/latest)
-[![npm: worldmonitor](https://img.shields.io/npm/v/worldmonitor?logo=npm&label=npm)](https://www.npmjs.com/package/worldmonitor)
-[![skills.sh](https://skills.sh/b/koala73/worldmonitor)](https://skills.sh/koala73/worldmonitor)
 
-<p align="center">
-  <a href="https://app.penoptes.space"><img src="https://img.shields.io/badge/Web_App-penoptes.space-blue?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web App"></a>&nbsp;
-  <a href="https://tech.penoptes.space"><img src="https://img.shields.io/badge/Tech_Variant-tech.penoptes.space-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Tech Variant"></a>&nbsp;
-  <a href="https://finance.penoptes.space"><img src="https://img.shields.io/badge/Finance_Variant-finance.penoptes.space-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Finance Variant"></a>&nbsp;
-  <a href="https://commodity.penoptes.space"><img src="https://img.shields.io/badge/Commodity_Variant-commodity.penoptes.space-b45309?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Commodity Variant"></a>&nbsp;
-  <a href="https://happy.penoptes.space"><img src="https://img.shields.io/badge/Happy_Variant-happy.penoptes.space-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Happy Variant"></a>&nbsp;
-  <a href="https://energy.penoptes.space"><img src="https://img.shields.io/badge/Energy_Variant-energy.penoptes.space-eab308?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Energy Variant"></a>
-</p>
+Penoptes はリアルタイムのグローバルインテリジェンスダッシュボードです。ニュース、地政学、軍事活動、市場、気候、サイバー脅威、海上交通、航空の情報を 1 つのライブマップにまとめます。国家不安定指数は、Tier-1 の 31 か国について CII v14 のスコアを提供します。
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/worldmonitor"><img src="https://img.shields.io/npm/v/worldmonitor?style=for-the-badge&logo=npm&logoColor=white&label=npm%20i%20worldmonitor&color=CB3837" alt="npm i worldmonitor"></a>&nbsp;
-  <a href="https://www.npmjs.com/package/worldmonitor"><img src="https://img.shields.io/badge/CLI-npx%20worldmonitor-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npx worldmonitor"></a>&nbsp;
-  <a href="https://pypi.org/project/worldmonitor-sdk/"><img src="https://img.shields.io/pypi/v/worldmonitor-sdk?style=for-the-badge&logo=pypi&logoColor=white&label=pip%20install%20worldmonitor-sdk&color=3775A9" alt="pip install worldmonitor-sdk"></a>&nbsp;
-  <a href="https://rubygems.org/gems/worldmonitor"><img src="https://img.shields.io/gem/v/worldmonitor?style=for-the-badge&logo=rubygems&logoColor=white&label=gem%20install%20worldmonitor&color=E9573F" alt="gem install worldmonitor"></a>&nbsp;
-  <a href="https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go"><img src="https://img.shields.io/badge/go%20get-sdk%2Fgo-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="go get github.com/Eneja/penoptes/sdk/go"></a>
-</p>
+## アクセス
 
-<p align="center">
-  <a href="https://app.penoptes.space/api/download?platform=windows-exe"><img src="https://img.shields.io/badge/Download-Windows_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows"></a>&nbsp;
-  <a href="https://app.penoptes.space/api/download?platform=macos-arm64"><img src="https://img.shields.io/badge/Download-macOS_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS ARM"></a>&nbsp;
-  <a href="https://app.penoptes.space/api/download?platform=macos-x64"><img src="https://img.shields.io/badge/Download-macOS_Intel-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Intel"></a>&nbsp;
-  <a href="https://app.penoptes.space/api/download?platform=linux-appimage"><img src="https://img.shields.io/badge/Download-Linux_(.AppImage)-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux"></a>
-</p>
+[app.penoptes.space](https://app.penoptes.space) のホスト版は非公開で、招待制です。アクセス権のない訪問者は[アクセスページ](https://app.penoptes.space/access)に移動します。
 
-<p align="center">
-  <a href="https://app.penoptes.space/docs/documentation"><strong>ドキュメント</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Eneja/penoptes/releases/latest"><strong>リリース</strong></a> &nbsp;·&nbsp;
-  <a href="https://app.penoptes.space/docs/contributing"><strong>コントリビューション</strong></a>
-</p>
+- 招待されたアカウントは招待を通じてサインインし、アカウントアクセスコードを引き換えます。アカウントアクセスコードにより、アラート、ダイジェスト、保存済みダッシュボードを含むすべての機能が使えます。
+- ゲストキーを使うと、アカウントなしで 1 つのブラウザ内の Pro パネルと AI が使えます。
+- スーパー管理者が管理ページでアクセスコードとゲストキーを発行し、取り消します。
 
-![Penoptes Dashboard](docs/images/worldmonitor-7-mar-2026.jpg)
+Penoptes には有料プランも決済もありません。
 
----
+## デスクトップアプリ
 
-## 主な機能
+macOS、Windows、Linux 向けの Penoptes デスクトップアプリは、[Eneja/penoptes の GitHub リリース](https://github.com/Eneja/penoptes/releases/latest)で公開されます。
 
-- **厳選ニュースフィード** — 複数カテゴリにわたり、AI が要約してブリーフを生成
-- **デュアルマップエンジン** — 3D グローブ (globe.gl) と WebGL フラットマップ (deck.gl)、共有マップレイヤーカタログ
-- **クロスストリーム相関分析** — 軍事・経済・災害・エスカレーションのシグナル収束を検出
-- **国家不安定指数 (CII)** — Tier-1 レジストリを対象に、サーバー側で確定する CII v14 ストレススコアリング
-- **金融レーダー** — 証券取引所、コモディティ、暗号資産、7 シグナルのマーケットコンポジット
-- **ローカル AI** — Ollama ですべて実行可能、API キー不要
-- **単一コードベースからのサイトバリアント** (world、tech、finance、commodity、happy、energy)
-- **ネイティブデスクトップアプリ** (Tauri 2) — macOS、Windows、Linux 対応
-- **多言語対応** — 各言語のネイティブフィードと RTL サポート
+- [Windows (.exe)](https://app.penoptes.space/api/download?platform=windows-exe)
+- [macOS（Apple Silicon）](https://app.penoptes.space/api/download?platform=macos-arm64)
+- [macOS（Intel）](https://app.penoptes.space/api/download?platform=macos-x64)
+- [Linux (.AppImage)](https://app.penoptes.space/api/download?platform=linux-appimage)
 
-機能の全一覧、アーキテクチャ、データソース、アルゴリズムについては **[ドキュメント](https://app.penoptes.space/docs/documentation)** を参照してください。
+## ローカル開発
 
----
-
-## サポート状況
-
-すべてのサイトバリアントとデスクトップバイナリは単一のコードベースからビルドされ、同じリリースプロセスで配布されます。以下の表に、どの提供形態が安心して依存できるかを示すメンテナンス状況をまとめます。
-
-| 提供形態 | ステータス | 備考 |
-|---------|--------|-------|
-| `penoptes.space`、`tech.`、`finance.`、`commodity.`、`happy.`、`energy.` | 安定 | 本リポジトリからビルドされる公開デプロイ。積極的にメンテナンス中 |
-| デスクトップバイナリ (Windows / macOS Apple Silicon / macOS Intel / Linux AppImage) | 安定 | アプリ内でバリアントを切り替えられる単一の Tauri バイナリ。現在の CI リリース対象は `full` と `tech` |
-
-上記に対して報告された Issue は同一のバックログでトリアージされます。現在オープン中の作業は [Issue ボード](https://github.com/Eneja/penoptes/issues) を参照してください。
-
----
-
-## クイックスタート
+Node.js 24 が必要です。
 
 ```bash
 git clone https://github.com/Eneja/penoptes.git
-cd worldmonitor
+cd penoptes
 npm install
 npm run dev
 ```
 
-[localhost:3000](http://localhost:3000) を開きます (ポートは `.env.local` の `DEV_PORT` で変更可能)。このアプリは環境変数なしで動作します。
-
-一部の機能固有のデータソースには認証情報が必要な場合があります。全一覧は `.env.example` を参照してください。
-
-バリアント別の開発:
+Docker でスタック全体をセルフホストする場合：
 
 ```bash
-npm run dev:tech       # tech.penoptes.space
-npm run dev:finance    # finance.penoptes.space
-npm run dev:commodity  # commodity.penoptes.space
-npm run dev:happy      # happy.penoptes.space
-npm run dev:energy     # energy.penoptes.space
+curl -fsSL https://app.penoptes.space/install.sh | bash
 ```
 
-デプロイ方法 (Vercel、Docker、静的ホスティング) については **[セルフホスティングガイド](https://app.penoptes.space/docs/getting-started)** を参照してください。
-
----
-
-## 技術スタック
-
-| カテゴリ | 技術 |
-|----------|-------------|
-| **フロントエンド** | Vanilla TypeScript、Vite、globe.gl + Three.js、deck.gl + MapLibre GL |
-| **デスクトップ** | Tauri 2 (Rust) + Node.js サイドカー |
-| **AI/ML** | Ollama / OpenRouter、Transformers.js (ブラウザ側) |
-| **API コントラクト** | Protocol Buffers、sebuf HTTP アノテーション |
-| **デプロイ** | Vercel Edge Functions、Railway リレー、Tauri、PWA |
-| **キャッシュ** | Redis (Upstash)、3 層キャッシュ、CDN、Service Worker |
-
-スタックの詳細は **[アーキテクチャドキュメント](https://app.penoptes.space/docs/architecture)** を参照してください。
-
----
-
-## プログラマティックアクセス
-
-Penoptes はブラウザだけでなく、エージェントやスクリプトからの利用も想定して設計されています:
-
-- **MCP サーバー** — `https://penoptes.space/mcp` (Streamable HTTP)。`tools/list` は公開。`tools/call` は `X-WorldMonitor-Key` ヘッダーまたは OAuth で認証します。
-- **REST API** — ベース URL は `https://api.penoptes.space`。仕様は [OpenAPI spec](https://penoptes.space/openapi.yaml) を参照。
-- **CLI** — 公式 npm パッケージ [`worldmonitor`](https://www.npmjs.com/package/worldmonitor) (ソースは [`cli/`](cli/)):
-
-  ```sh
-  npx worldmonitor tools          # その場で実行 — すべての MCP ツールを一覧表示 (キー不要)
-  npm install -g worldmonitor     # または `worldmonitor` (エイリアス `wm`) コマンドをインストール
-  brew install worldmonitor       # または Homebrew でインストール
-  worldmonitor risk IR --api-key wm_xxx
-  ```
-
-- **SDK** — CLI と同等の機能を持つ、依存関係ゼロの公式クライアントライブラリ: Python [`worldmonitor-sdk`](https://pypi.org/project/worldmonitor-sdk/) (ソースは [`sdk/python/`](sdk/python/))、Ruby [`worldmonitor`](https://rubygems.org/gems/worldmonitor) ([`sdk/ruby/`](sdk/ruby/))、Go [`github.com/Eneja/penoptes/sdk/go`](https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go) ([`sdk/go/`](sdk/go/))。ガイド: [penoptes.space/docs/sdks](https://app.penoptes.space/docs/sdks)。
-
-エージェント向けディスカバリーファイル: [`llms.txt`](https://penoptes.space/llms.txt) · [agent-skills マニフェスト](https://penoptes.space/.well-known/agent-skills/index.json) · [api-catalog](https://penoptes.space/.well-known/api-catalog)。API キーは [penoptes.space/pro](https://app.penoptes.space/pro) から取得できます。
-
----
-
-## フライトデータ
-
-フライトデータは、最先端の ADS-B フライトデータソリューションである [Wingbits](https://wingbits.com?utm_source=worldmonitor&utm_medium=referral&utm_campaign=worldmonitor) のご厚意により提供されています。
-
----
-
-## サポート
-
-Penoptes の Web アプリと API は [Vercel](https://vercel.com?utm_source=worldmonitor&utm_medium=referral&utm_campaign=worldmonitor) 上で稼働しています。プロジェクトへの手厚いご支援に、Vercel に感謝いたします。
-
----
-
-## データソース
-
-Penoptes は、地政学、金融、エネルギー、気候、航空、サイバー、軍事、インフラ、ニュースインテリジェンスの各分野にわたる外部プロバイダーと API を集約しています。厳選フィードと鮮度モニターで追跡されます。プロバイダー、フィードのティア、収集方法の詳細は [データソースカタログ](https://app.penoptes.space/docs/data-sources) を参照してください。
-
----
-
-## コントリビューション
-
-コントリビューションを歓迎します！ガイドラインは [CONTRIBUTING.md](./CONTRIBUTING.md) を参照してください。
-
-```bash
-npm run typecheck        # 型チェック
-npm run build:full       # プロダクションビルド
-```
-
----
+MCP サーバー: `https://penoptes.space/mcp`
 
 ## ライセンス
 
-ソースコードは **AGPL-3.0-only** です。AGPL のコピーレフトおよびソース公開の条件を遵守する限り、商用利用も許可されます。
-
-| ユースケース | 可否 |
-|----------|----------|
-| 個人利用 / 研究 / 教育 | 可 (AGPL-3.0-only のもと) |
-| セルフホストインスタンス | 可 (AGPL-3.0-only のもと) |
-| フォークおよび改変 | 可 (必要な場合は AGPL-3.0-only でソースを公開) |
-| 商用利用 / SaaS | 可 (AGPL の義務を遵守する場合、AGPL-3.0-only のもと) |
-| ソース非公開のプロプライエタリ利用、または公式ブランディングの利用 | 別途、商用ライセンスまたは商標の許諾が必要 |
-
-コードライセンスの全文は [LICENSE](LICENSE)、平易な言葉での要約は [docs/license.mdx](docs/license.mdx) を参照してください。AGPL 以外の条件が必要なチーム向けに、商用ライセンスも別途提供しています。
+ソースコードは **AGPL-3.0-only** でライセンスされています。[LICENSE](LICENSE) を参照してください。
 
 Copyright (C) 2026 Elie Habib. All rights reserved.
-
----
-
-## 作者
-
-**Elie Habib** — [GitHub](https://github.com/koala73)
-
-## コントリビューター
-
-<a href="https://github.com/Eneja/penoptes/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=koala73/worldmonitor" />
-</a>
-
-## セキュリティに関する謝辞
-
-セキュリティ上の問題を責任ある形で開示してくださった以下の研究者の方々に感謝します:
-
-- **Cody Richard** — IPC コマンドの露出、レンダラーからサイドカーへの信頼境界の分析、fetch パッチによる資格情報インジェクションのアーキテクチャに関する 3 件のセキュリティ指摘を開示 (2026)
-
-責任ある開示のガイドラインについては [セキュリティポリシー](./SECURITY.md) を参照してください。
-
----
-
-<p align="center">
-  <a href="https://app.penoptes.space">penoptes.space</a> &nbsp;·&nbsp;
-  <a href="https://app.penoptes.space/docs/documentation">docs.penoptes.space</a> &nbsp;·&nbsp;
-  <a href="https://finance.penoptes.space">finance.penoptes.space</a> &nbsp;·&nbsp;
-  <a href="https://commodity.penoptes.space">commodity.penoptes.space</a>
-</p>
-
-## Star History
-
-<a href="https://star-history.dera.page/#koala73/worldmonitor&type=Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=koala73/worldmonitor&type=Date&theme=dark" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=koala73/worldmonitor&type=Date" />
- </picture>
-</a>

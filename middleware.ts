@@ -1,7 +1,6 @@
 import { acceptQuality, isKnownPublicPagePath, originNotFoundResponse } from './src/config/agent-not-found';
 import {
   DOCS_PUBLIC_ORIGIN,
-  DOCS_UPSTREAM_ORIGIN,
   DOCS_UPSTREAM_TIMEOUT_MS,
   filterDocsSitemapXml,
   isDocsFullDocumentRequest,
@@ -56,6 +55,7 @@ import { firstTouchSetCookie } from './shared/acquisition-source';
 import { DASHBOARD_SEARCH_HEADER } from './shared/shell-brief';
 import { next, rewrite } from '@vercel/functions/middleware';
 import { accessGateEnabled, decideAccess } from './server/_shared/penoptes-access';
+import { legalDocumentForDocsPath, localDocsPage, penoptesDocsOrigin } from './server/_shared/penoptes-docs';
 
 // Paths a visitor without access may still reach: the access page, the
 // endpoints that establish access, sign-in hand-offs, and callbacks whose
@@ -83,10 +83,19 @@ const ACCESS_GATE_PUBLIC_PREFIXES = [
   '/api/webhooks/',
   '/.well-known/',
   '/favico/',
+  '/assets/',
+  '/legal/',
 ];
+
+// Stylesheets, scripts, fonts and images carry no private data and are needed
+// to render the access page before a visitor has access.
+const ACCESS_GATE_PUBLIC_ASSET = /\.(?:js|mjs|css|map|woff2?|ttf|otf|png|jpe?g|gif|svg|webp|avif|ico|webmanifest)$/i;
 
 function isAccessGatePublicPath(path: string): boolean {
   if (ACCESS_GATE_PUBLIC_PATHS.has(path)) return true;
+  if (ACCESS_GATE_PUBLIC_ASSET.test(path)) return true;
+  // The legal documents stay readable before a visitor has access.
+  if (legalDocumentForDocsPath(path)) return true;
   return ACCESS_GATE_PUBLIC_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
@@ -130,14 +139,20 @@ function privateResponse(response: Response | undefined): Response | undefined {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-export default async function middleware(request: Request) {
+async function gatedMiddleware(request: Request, url: URL) {
+  const decision = await decideAccess(request);
+  if (!decision.allowed) return accessDeniedResponse(request, url, decision.signedIn === true);
+  const response = await routeWithFirstTouch(request);
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/mcp')) return response;
+  return privateResponse(response);
+}
+
+// Returns the routing result directly when the private gate does not apply, so
+// callers that read the result synchronously keep seeing the same value.
+export default function middleware(request: Request) {
   const url = new URL(request.url);
   if (accessGateEnabled() && request.method !== 'OPTIONS' && !isAccessGatePublicPath(url.pathname)) {
-    const decision = await decideAccess(request);
-    if (!decision.allowed) return accessDeniedResponse(request, url, decision.signedIn === true);
-    const response = await routeWithFirstTouch(request);
-    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/mcp')) return response;
-    return privateResponse(response);
+    return gatedMiddleware(request, url);
   }
   return routeWithFirstTouch(request);
 }
@@ -469,7 +484,7 @@ function route(request: Request) {
   ) {
     return new Response(null, {
       headers: {
-        'x-middleware-rewrite': new URL('/pro/home.md', url).toString(),
+        'x-middleware-rewrite': new URL('/home.md', url).toString(),
         'Content-Type': 'text/markdown; charset=utf-8',
         Vary: 'User-Agent, Accept',
         'Cache-Control': 'private, no-store',
@@ -849,7 +864,24 @@ function liveSituationPage(url: URL): Promise<Response> {
 }
 
 async function proxyDocs(request: Request, url: URL, host: string): Promise<Response> {
-  const upstreamUrl = `${DOCS_UPSTREAM_ORIGIN}${url.pathname}${url.search}`;
+  const docsOrigin = penoptesDocsOrigin();
+  if (!docsOrigin) {
+    const legal = legalDocumentForDocsPath(url.pathname);
+    if (legal) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: new URL(legal, url).toString(), 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
+      });
+    }
+    if (url.pathname.endsWith('.md') || url.pathname.endsWith('.mdx') || url.pathname.endsWith('.xml') || url.pathname.endsWith('.txt')) {
+      return new Response('Penoptes documentation is not available at this address.\n', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
+      });
+    }
+    return localDocsPage();
+  }
+  const upstreamUrl = `${docsOrigin}${url.pathname}${url.search}`;
   const forwardHeaders = new Headers({ 'accept-encoding': 'identity' });
   const isDocsSitemap = url.pathname === '/docs/sitemap.xml';
   for (const name of [
@@ -862,7 +894,7 @@ async function proxyDocs(request: Request, url: URL, host: string): Promise<Resp
     if (value) forwardHeaders.set(name, value);
   }
   if (!forwardHeaders.has('user-agent')) {
-    forwardHeaders.set('user-agent', 'WorldMonitorDocsProxy/1.0');
+    forwardHeaders.set('user-agent', 'PenoptesDocsProxy/1.0');
   }
 
   // The deadline covers the headers and any body this middleware reads itself.
@@ -927,10 +959,7 @@ export const config = {
     '/mcp/claude',
     '/api/:path*',
     '/docs/:path*',
-    '/((?!api(?:/|$)|mcp(?:/|$)|.*\\.[^/]+$).*)',
-    // HTML files have an extension and would otherwise skip the private gate.
-    '/:path*.html',
-    '/blog/:path*',
-    '/pro/:path*',
+    // Every path, including files with extensions, passes through the private gate.
+    '/(.*)',
   ],
 };

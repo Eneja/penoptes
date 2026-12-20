@@ -23,8 +23,8 @@ export const PUBLIC_PRODUCT_METADATA = {
   name: "Penoptes",
   lifecycle: "launched",
   canonicalUrl: "https://app.penoptes.space/",
-  pricingUrl: "https://app.penoptes.space/pro#pricing",
-  primaryCtaLabel: "View Pro plans",
+  pricingUrl: "https://app.penoptes.space/access",
+  primaryCtaLabel: "Enter access code",
   currency: "USD",
   availability: "https://schema.org/InStock",
 } as const;

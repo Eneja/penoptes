@@ -261,7 +261,7 @@ const RENDER = `
 `;
 
 export const COUNTRY_BRIEF_APP_HTML = buildAppHtml({
-  title: 'Country Brief — WorldMonitor',
+  title: 'Country Brief — Penoptes',
   appName: 'worldmonitor-country-brief',
   styles: STYLES,
   body: BODY,

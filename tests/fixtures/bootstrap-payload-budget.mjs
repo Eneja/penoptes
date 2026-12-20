@@ -150,8 +150,8 @@ export const REPRESENTATIVE_BOOTSTRAP_PAYLOADS = Object.freeze({
 // baseline at the same time.
 export const REPRESENTATIVE_PAYLOAD_BYTE_BASELINES = Object.freeze({
   fast: Object.freeze({
-    totalBytes: 12_449,
-    keyBytes: Object.freeze({ marketQuotes: 8_780, weatherAlerts: 3_644 }),
+    totalBytes: 12_077,
+    keyBytes: Object.freeze({ marketQuotes: 8_408, weatherAlerts: 3_644 }),
   }),
   slow: Object.freeze({
     totalBytes: 42_982,

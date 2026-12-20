@@ -216,7 +216,7 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/use-cases/monitor-country-risk/';
   const description =
-    'A repeatable Penoptes country-risk workflow: establish a baseline, review live instability, check corroborating signals, record uncertainty, then act.';
+    'A repeatable Penoptes country-risk review workflow: establish a baseline, review live instability, check corroborating signals, record uncertainty, then act.';
   assertMetaDescription(description, 'monitor-country-risk');
 
   const handoffs = {
@@ -392,7 +392,7 @@ function renderVerifyBreakingNewsUseCase({ tpl, baseUrl, lastmod }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/use-cases/verify-breaking-news/';
   const description =
-    'Verify a breaking claim with Penoptes: capture it, assess sources, check independent signals, record contradictions, then take a qualified next action.';
+    'Verify a breaking claim with Penoptes: capture it, assess its sources, check independent signals, record contradictions, then take a qualified next action.';
   assertMetaDescription(description, 'verify-breaking-news');
 
   const handoffs = {
@@ -571,7 +571,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/use-cases/monitor-supply-chain-disruptions/';
   const description =
-    'Monitor supply-chain disruption with Penoptes: define exposure, baseline routes, detect signals, test transmission paths, record uncertainty, then act.';
+    'Monitor supply-chain disruption with Penoptes: define exposure, baseline routes, detect signals, test transmission paths, record uncertainty, and then act.';
   assertMetaDescription(description, 'monitor-supply-chain-disruptions');
 
   const handoffs = {

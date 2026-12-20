@@ -100,17 +100,11 @@ test('API outcome telemetry emits only the closed key lifecycle buckets at runti
   }
 });
 
-test('dashboard checkout entry fires checkout-start', () => {
+test('dashboard checkout entry opens the access page and starts no checkout', () => {
+  // Penoptes has no payments, so checkout entry points open the access page.
   const src = read('src/services/checkout.ts');
-  assert.match(
-    src,
-    /const checkoutContext = trackCheckoutStart\(\s*productId,\s*Boolean\(user\),/,
-    'startCheckout no longer fires trackCheckoutStart or preserves its checkout context',
-  );
-  assert.ok(
-    src.includes('trackCheckoutUnavailable('),
-    'dashboard checkout error paths no longer emit checkout-unavailable',
-  );
+  assert.doesNotMatch(src, /trackCheckoutStart\(/, 'startCheckout must not record a checkout start');
+  assert.match(src, /const \{ openUpgradePlans \} = await import\('\.\/upgrade-flow'\);/);
 });
 
 test('checkout-return reconciliation fires success/failed events', () => {

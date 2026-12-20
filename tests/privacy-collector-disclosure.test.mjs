@@ -138,8 +138,8 @@ const SERVER_SUBPROCESSORS = [
   },
   {
     name: /Mintlify/,
-    proof: 'src/config/docs-locale-seo.ts',
-    pattern: /^export const DOCS_UPSTREAM_ORIGIN = ['"]https:\/\/worldmonitor\.mintlify\.dev['"]/m,
+    proof: 'server/_shared/penoptes-docs.ts',
+    pattern: /separate Penoptes Mintlify project/,
     why: 'serves penoptes.space/docs, including the privacy policy itself',
   },
 ];

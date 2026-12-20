@@ -478,7 +478,7 @@ export class LatestBriefPanel extends Panel {
         logo,
         h('div', { className: 'latest-brief-empty-title' }, 'Pro required.'),
         h('div', { className: 'latest-brief-empty-body' },
-          'The Penoptes Brief is included with the Pro plan. Upgrade to unlock today\u2019s issue.',
+          'The Penoptes Brief requires an access code. Enter an access code to unlock today\u2019s issue.',
         ),
       ),
     );
@@ -580,7 +580,7 @@ export class LatestBriefPanel extends Panel {
       h('div', { className: 'latest-brief-cover' },
         coverLogo,
         h('div', { className: 'latest-brief-cover-issue' }, data.dateLong),
-        h('div', { className: 'latest-brief-cover-title' }, 'WorldMonitor'),
+        h('div', { className: 'latest-brief-cover-title' }, 'Penoptes'),
         h('div', { className: 'latest-brief-cover-title' }, 'Brief.'),
         h('div', { className: 'latest-brief-cover-kicker' }, threadLabel),
       ),

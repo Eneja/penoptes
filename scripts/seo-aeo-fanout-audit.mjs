@@ -878,6 +878,11 @@ const mdCell = (text) => escapeTableText(String(text ?? '')).replace(/\s+/g, ' '
 
 export function renderFanoutMarkdown(snapshot) {
   const { overall } = snapshot;
+  // Committed snapshots under docs/research/seo-ai-visibility record the upstream
+  // World Monitor site, so their reports keep that name and domain.
+  const historical = JSON.stringify(snapshot).includes('worldmonitor.app');
+  const brandName = historical ? 'World Monitor' : 'Penoptes';
+  const brandDomain = historical ? 'worldmonitor.app' : 'penoptes.space';
   const denom = overall.completedRuns;
   const searchBudgetLabel = snapshot.design.maxSearches === null
     ? 'uncapped web searches'
@@ -887,7 +892,7 @@ export function renderFanoutMarkdown(snapshot) {
     '',
     `Collected via \`${snapshot.backend}\` (\`${snapshot.model}\`) across ${snapshot.design.prompts} fixed buyer prompts × ${snapshot.design.repetitions} run(s) (${overall.runs} total runs, ${overall.completedRuns} completed; ${searchBudgetLabel}).`,
     '',
-    'Note: `first_named` is a deterministic answer-order heuristic (Penoptes named before any tracked competitor in the post-search answer), not an LLM endorsement judge. Use `answerrank/` for LLM-judged recommendations.',
+    'Note: `first_named` is a deterministic answer-order heuristic (' + brandName + ' named before any tracked competitor in the post-search answer), not an LLM endorsement judge. Use `answerrank/` for LLM-judged recommendations.',
     '',
   ];
 
@@ -913,10 +918,10 @@ export function renderFanoutMarkdown(snapshot) {
     `| Completed runs | ${overall.completedRuns} / ${overall.runs} | ${pct(overall.completedRuns, overall.runs)} |`,
     `| Searched the web | ${overall.searchedRuns} / ${denom} | ${pct(overall.searchedRuns, denom)} |`,
     `| First search injected an unprompted brand | ${overall.firstQueryWithInjectedBrandRuns} / ${overall.searchedRuns} | ${pct(overall.firstQueryWithInjectedBrandRuns, overall.searchedRuns)} |`,
-    `| Penoptes appeared in first search | ${overall.wmInFirstQueryRuns} / ${overall.searchedRuns} | ${pct(overall.wmInFirstQueryRuns, overall.searchedRuns)} |`,
-    `| Named Penoptes | ${overall.mentionedRuns} / ${denom} | ${pct(overall.mentionedRuns, denom)} |`,
-    `| Cited \`penoptes.space\` | ${overall.citedRuns} / ${denom} | ${pct(overall.citedRuns, denom)} |`,
-    `| Named Penoptes first (answer-order) | ${overall.firstNamedRuns} / ${denom} | ${pct(overall.firstNamedRuns, denom)} |`,
+    `| ${brandName} appeared in first search | ${overall.wmInFirstQueryRuns} / ${overall.searchedRuns} | ${pct(overall.wmInFirstQueryRuns, overall.searchedRuns)} |`,
+    `| Named ${brandName} | ${overall.mentionedRuns} / ${denom} | ${pct(overall.mentionedRuns, denom)} |`,
+    `| Cited \`${brandDomain}\` | ${overall.citedRuns} / ${denom} | ${pct(overall.citedRuns, denom)} |`,
+    `| Named ${brandName} first (answer-order) | ${overall.firstNamedRuns} / ${denom} | ${pct(overall.firstNamedRuns, denom)} |`,
     '',
     '### Outcome breakdown',
     '',
@@ -949,12 +954,12 @@ export function renderFanoutMarkdown(snapshot) {
     );
   }
 
-  lines.push('', '## Penoptes pages cited without being named first', '');
+  lines.push('', `## ${brandName} pages cited without being named first`, '');
   if (snapshot.citedNotFirstNamedPages.length === 0) {
     lines.push('None recorded in this run.');
   } else {
     lines.push(
-      '| Penoptes URL | Times cited (not first-named) | Prompts | Preceded by |',
+      `| ${brandName} URL | Times cited (not first-named) | Prompts | Preceded by |`,
       '|---|---:|---|---|',
       ...snapshot.citedNotFirstNamedPages.map((row) =>
         `| ${mdCell(row.url)} | ${row.timesCited} | ${row.promptIds.join(', ')} | ${mdCell(row.precededBy.join(', ') || '—')} |`,

@@ -28,7 +28,7 @@ missing source cannot silently become a zero or a site-wide vanity score.
   credentials are configured.
 - `aio/<date>.json` and `aio/<date>.md` — weekly Google AI Overview citation
   counts from `scripts/seo-aio-collect.mjs`: the US Google searches whose AI
-  Overview cites penoptes.space according to DataForSEO Labs, grouped by
+  Overview cites worldmonitor.app according to DataForSEO Labs, grouped by
   URL, with the change since the newest earlier snapshot (newly cited and no
   longer cited searches, only when both snapshots are complete: a partial one
   holds a subset of rows, so a missing row is not a lost citation). Written by the weekly run when `OPENSEO_API_KEY`
@@ -37,14 +37,14 @@ missing source cannot silently become a zero or a site-wide vanity score.
   unavailable and its reason quotes this count.
 - `answerrank/<date>.json` and `answerrank/<date>.md` — weekly AI-answer
   snapshots from `scripts/seo-answerrank-collect.mjs`: how often model API
-  answers to 24 fixed buyer and answer-page questions name or cite Penoptes, and whether
+  answers to 24 fixed buyer and answer-page questions name or cite World Monitor, and whether
   that changed significantly since the last comparable week. They are a proxy,
   not observations of the AI products, so they never fill `aiSurfaces`. See
   `answerrank/README.md`.
 - `fanout/<date>.json` and `fanout/<date>.md` — unbiased Claude query fan-out
   and citation audits from `scripts/seo-aeo-fanout-audit.mjs`: exact web-search
   queries Claude writes before recommending, unprompted brands injected into the
-  first search, `cited_not_first_named` Penoptes pages, and a non-competitor
+  first search, `cited_not_first_named` World Monitor pages, and a non-competitor
   third-party citation outreach queue. See `fanout/README.md`.
 - `experiments.json` — the experiment register: hypothesis, pass criteria,
   freeze dates and readout notes. `frozen-heads.json` holds the titles and
@@ -152,7 +152,7 @@ validates against the set it was measured with
   the first with per-query lookups.
 - `seo-ai-visibility-v2` (reviewed 2026-11-13): q01-q25 unchanged, plus eight
   short searches Search Console did report in both windows of a 2026-11-13
-  lookup: "penoptes", "worldmonitor", "penoptes api", "penoptes
+  lookup: "world monitor", "worldmonitor", "world monitor api", "world monitor
   mcp", "liveuamap alternative", "osint dashboard", "osint world map" and
   "global conflict tracker" (q26-q33). The long queries stay for any future
   AI-answer tracking; answerrank's questions in `answerrank/inputs/` are a
@@ -199,7 +199,7 @@ The manifest is intentionally narrow:
   property IDs and tokens.
 - `bingWebmaster.aiPerformance` contains the same two windows plus provider-
   reported `totalCitations`, `averageCitedPages`, `groundingQueries`, and
-  `citedPages`. Cited pages must be HTTPS `penoptes.space` URLs. Citation
+  `citedPages`. Cited pages must be HTTPS `worldmonitor.app` URLs. Citation
   totals describe observed source usage, not ranking or authority.
 - `referrals` contains bounded aggregate `metrics` or event `rows` grouped only
   by the reviewed `referrerFamily` and `landingPageFamily`. Supported events are
@@ -329,7 +329,7 @@ For each observation record:
 - UTC date/time, country-level geography, locale, device, and signed-in state;
 - brand mention;
 - direct citation only when a visible answer link resolves to a
-  `penoptes.space` host;
+  `worldmonitor.app` host;
 - all visible cited URLs and competitors cited;
 - sentiment and an accuracy judgment;
 - platform limitations, personalization, and any claim that needs correction.

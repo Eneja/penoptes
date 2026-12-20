@@ -46,7 +46,6 @@ import {
   FREE_TIER_FOLLOW_LIMIT,
   type FollowMutationResult,
 } from '@/services/followed-countries';
-import { WEB_APP_ORIGIN } from '@/config/web-origin';
 import { onEntitlementChange } from '@/services/entitlements';
 import { openExternalUrl } from '@/services/external-navigation';
 import { escapeHtml } from '@/utils/sanitize';
@@ -102,7 +101,7 @@ type UpgradeTrigger = (source: string) => void;
  * route exists (#5911). Never throws.
  */
 function openProPricingPage(): void {
-  void openExternalUrl(`${WEB_APP_ORIGIN}/pro#pricing`).catch(() => {
+  void openExternalUrl(`https://app.penoptes.space/access`).catch(() => {
     /* swallow — non-browser env, or the OS opener refused */
   });
 }

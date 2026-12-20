@@ -276,15 +276,14 @@ describe('Penoptes Analyst golden query suite — explicit tiered dashboard, set
     }
   });
 
-  it('grounds canonical plan prices in both system prompt and price-grounding text', () => {
+  it('describes invite-only access without plan prices', () => {
     const productHelp = buildProductHelpContext('billing');
-    assert.ok(productHelp.includes('Pro Monthly'), 'includes canonical Pro Monthly plan');
-    assert.ok(productHelp.includes('$39.99/month'), 'includes canonical Pro Monthly price');
-    assert.ok(productHelp.includes('Pro Business Monthly'), 'includes canonical Pro Business plan');
-    assert.ok(productHelp.includes('$49.99/month'), 'includes canonical Pro Business price');
-    assert.ok(productHelp.includes('API Starter Monthly'), 'includes canonical API Starter plan');
-    assert.ok(productHelp.includes('https://app.penoptes.space/pro#pricing'), 'includes canonical pricing URL');
-    assert.ok(productHelp.includes('Settings -> Account'), 'includes in-app upgrade path');
+    assert.ok(productHelp.includes('PENOPTES ACCESS:'), 'includes the access heading');
+    assert.ok(productHelp.includes('invite-only'), 'says access is invite-only');
+    assert.ok(productHelp.includes('access codes'), 'describes account access codes');
+    assert.ok(productHelp.includes('guest keys'), 'describes guest keys');
+    assert.ok(productHelp.includes('https://app.penoptes.space/access'), 'includes the access page');
+    assert.doesNotMatch(productHelp, /\$\d/, 'publishes no prices');
 
     const groundText = buildAnalystPriceGroundText({
       context: baseCtx(),
@@ -297,7 +296,7 @@ describe('Penoptes Analyst golden query suite — explicit tiered dashboard, set
       'You can upgrade from Pro ($39.99/month) to Pro Business ($49.99/month or $449.99/year) in Settings -> Account.',
       groundText,
     );
-    assert.deepEqual(unsupported, [], 'canonical plan prices must pass live price grounding');
+    assert.ok(unsupported.length > 0, 'Penoptes has no paid plans, so plan prices are unsupported');
 
     // Billing follow-up turns ("How much is that per month?") keep canonical
     // plan facts from the prior user turn without trusting assistant history.
@@ -316,10 +315,9 @@ describe('Penoptes Analyst golden query suite — explicit tiered dashboard, set
       query: 'How much is that per month?',
       productHelp: buildProductHelpContext(followUpTopic!),
     });
-    assert.deepEqual(
-      findUnsupportedPrices('Pro Business is $49.99/month or $449.99/year.', followUpGroundText),
-      [],
-      'follow-up billing quote passes live price grounding via canonical product facts',
+    assert.ok(
+      findUnsupportedPrices('Pro Business is $49.99/month or $449.99/year.', followUpGroundText).length > 0,
+      'follow-up billing quotes of plan prices stay unsupported',
     );
 
     // Unrelated market/geopolitical pivots after a billing turn must NOT reuse billing facts.
@@ -609,41 +607,29 @@ describe('Penoptes Analyst product help — plain pricing questions (#11636)', (
     return buildAnalystPriceGroundText({ context: baseCtx(), domainFocus: 'all', history: [], query, productHelp });
   }
 
-  it('grounds annual savings and price differences between plans', () => {
+  it('treats annual savings and plan price differences as unsupported', () => {
     const ground = groundFor('What does Pro Annual cost compared to Pro Monthly?');
-    assert.deepEqual(
+    assert.ok(
       findUnsupportedPrices(
         'Pro Annual costs $359.99/year, while Pro Monthly costs $39.99/month ($479.88/year if paid monthly). The annual plan saves you $119.89 per year, about $30.00/month.',
         ground,
-      ),
-      [],
-    );
-    assert.deepEqual(
-      findUnsupportedPrices('Pro Business Monthly costs $10.00 more per month than Pro Monthly, and API Starter Annual is $450.00 more than Pro Business Annual.', ground),
-      [],
+      ).length > 0,
     );
   });
 
-  it('answers API access, seat, and refund questions from the product facts', () => {
+  it('answers access questions from the invite-only access facts', () => {
     const help = buildProductHelpContext('billing');
-    assert.match(help, /API access: .*API Starter/);
-    assert.match(help, /Seats: .*five Pro licenses/);
-    assert.match(help, /Refunds: .*non-refundable except/);
-    assert.match(help, /Refunds: .*Beta, preview, and experimental features are excluded/);
-    // The notice is Penoptes's duty, not a deadline for the user ("after 30 days' notice" read as one).
-    // Both refund cases carry the notice, each on its own clause.
-    assert.match(help, /permanently degrades a feature[^)]*\(Penoptes gives at least 30 days' notice/);
-    assert.match(help, /cancel before it takes effect \(Penoptes gives at least 30 days' notice/);
-    assert.doesNotMatch(help, /after 30 days' notice/);
-    assert.match(help, /Enterprise seats are set by the signed agreement/);
+    assert.match(help, /no paid plans, checkout, or billing portal/);
+    assert.match(help, /account access codes/);
+    assert.match(help, /guest keys/);
+    assert.match(help, /ask the superadmin for a new code/);
     assert.match(help, /https:\/\/app\.penoptes\.space\/docs\/terms/);
   });
 
-  it("names the signed-in user's plan so upgrade answers start from it", () => {
+  it('does not name a paid plan for the signed-in user', () => {
     const help = buildProductHelpContext('billing', undefined, 'pro_business_annual');
-    assert.match(help, /current plan: Pro Business Annual/i);
-    assert.doesNotMatch(buildProductHelpContext('billing'), /current plan:/i);
-    assert.doesNotMatch(buildProductHelpContext('billing', undefined, 'not_a_plan'), /current plan:/i);
+    assert.doesNotMatch(help, /current plan:/i);
+    assert.doesNotMatch(help, /\$\d/);
   });
 
   it('tells buildAnalystMessages which actions were emitted without leaking raw widget prefill into the system prompt', () => {

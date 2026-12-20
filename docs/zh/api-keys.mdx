@@ -1,17 +1,17 @@
 ---
 title: "查找或替换你的许可证 / API 密钥"
-description: "了解在何处创建桌面应用、命令行工具或 REST API 所需的 wm_ 开头密钥、哪些订阅套餐会包含密钥额度、如何轮换与撤销现有密钥、以及当仪表盘不再显示完整密钥值时的恢复流程与替代方案，并附上 MCP 客户端、Python SDK 与自建脚本的常见接入示例。"
+description: "了解在何处创建桌面应用、命令行工具或 REST API 所需的 wm_ 开头密钥、哪些账户可以创建密钥、如何轮换与撤销现有密钥、以及当仪表盘不再显示完整密钥值时的恢复流程与替代方案，并附上 MCP 客户端、Python SDK 与自建脚本的常见接入示例。"
 ---
 
 Penoptes 在某些桌面界面中将此值称为**许可证密钥（license key）**，在其他地方称为 **API 密钥（API key）**。它们指的是同一个由用户创建的值，以 `wm_` 开头。
 
 <Info>
-结账不会为你创建可复用的密钥。**API Starter 和 API Business** 订阅用户在登录后自行创建密钥。**Dashboard Pro 与 Pro Business 均不包含手动 API 密钥**；这些订阅用户可以使用已登录的网页版仪表盘，并改用 OAuth 连接受支持的 MCP 客户端。
+Penoptes 没有付费套餐。持有访问码的受邀账户在登录后自行创建密钥，包括 API 密钥和桌面密钥。该账户也可以使用已登录的网页版仪表盘，并通过 OAuth 连接受支持的 MCP 客户端。
 </Info>
 
 ## 创建密钥
 
-1. 打开 [Penoptes 仪表盘](https://app.penoptes.space/dashboard)，使用拥有该 API 订阅的账户登录。
+1. 打开 [Penoptes 仪表盘](https://app.penoptes.space/dashboard)，使用持有访问码的受邀账户登录。
 2. 点击右上角的 **Settings（设置）**。
 3. 打开 **API keys（API 密钥）**。
 4. 输入名称，例如 `desktop` 或 `my-app`，然后点击 **Create Key（创建密钥）**。
@@ -35,15 +35,15 @@ API Keys 页面会列出一个简短前缀，方便你识别每个密钥，但�
 
 对于 API 请求，请在 `X-WorldMonitor-Key` 标头中发送相同的值。示例请参见 [API 快速开始](/zh/usage-quickstart)。
 
-## 如果 API Keys 页面提示你升级
+## 如果 API Keys 页面提示你输入访问码
 
-手动密钥需要有效的 **API Starter** 或 **API Business** 订阅。Dashboard Pro 或 Pro Business 订阅可解锁仪表盘和 MCP 功能，但不包含手动创建 API 密钥。
+手动密钥需要持有访问码的受邀账户。请在[访问页面](https://app.penoptes.space/access)输入访问码。
 
-如果你已经购买了 API 套餐，请确认你是使用拥有该订阅的账户登录的。如果套餐仍未被识别，请从购买时使用的邮箱地址发送邮件至 [support@penoptes.space](mailto:support@penoptes.space)。请附上套餐名称，如有可能，仅提供简短的密钥前缀——**切勿发送完整密钥**。
+如果你已经输入了访问码，请确认你是使用兑换该访问码的账户登录的。如果访问权限仍未被识别，请从账户邮箱发送邮件至 [support@penoptes.space](mailto:support@penoptes.space)。如有可能，仅提供简短的密钥前缀——**切勿发送完整密钥或访问码**。
 
 ## 相关
 
 - [账户与注册](/zh/accounts)
-- [套餐与价格](/zh/pricing)
+- [访问权限](https://app.penoptes.space/access)
 - [身份验证与使用](/zh/usage-auth)
 - [支持与联系](/zh/support)

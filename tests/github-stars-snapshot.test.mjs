@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -275,7 +276,7 @@ describe('github stars publishing check', () => {
       mkdirSync(snapshotsDir, { recursive: true });
       const check = () => execFileSync(
         process.execPath,
-        [new URL('../scripts/github-stars-snapshot.mjs', import.meta.url).pathname],
+        [fileURLToPath(new URL('../scripts/github-stars-snapshot.mjs', import.meta.url))],
         { cwd: root, encoding: 'utf8', stdio: 'pipe' },
       );
       const stale = new Date(Date.now() - (MAX_GITHUB_STARS_SNAPSHOT_AGE_DAYS + 5) * 86_400_000)
@@ -302,7 +303,7 @@ describe('github stars publishing check', () => {
       writeFileSync(join(snapshotsDir, 'github-stars-2026-01-01.json'), snapshot('2026-01-01', 7));
       const check = (asOf) => execFileSync(
         process.execPath,
-        [new URL('../scripts/github-stars-snapshot.mjs', import.meta.url).pathname],
+        [fileURLToPath(new URL('../scripts/github-stars-snapshot.mjs', import.meta.url))],
         { cwd: root, encoding: 'utf8', stdio: 'pipe', env: { ...process.env, SNAPSHOT_FRESHNESS_AS_OF: asOf } },
       );
       assert.match(check('2026-01-20'), /GitHub star snapshot is fresh/);

@@ -169,33 +169,3 @@ describe('snapshotUpstreamResponse — credential redaction', () => {
     assert.equal(html.bodySnippet, '<!DOCTYPE html><html>blocked</html>');
   });
 });
-
-describe('checkout.ts call-site pin', () => {
-  // Count pin ONLY — the behavioural contract lives in the pure helpers
-  // above. This exists solely to catch a future refactor reintroducing an
-  // unguarded body read on this response, which no unit test of the
-  // helpers can see.
-  //
-  // Deliberately anchored on `await resp.json(` rather than `resp.json(`:
-  // both this file and the !ok branch discuss `resp.json()` in prose, and
-  // a bare pattern counts those comments as violations. The awaited form
-  // is the exact shape of the defect and does not appear in any comment.
-  const source = readFileSync(
-    fileURLToPath(new URL('../src/services/checkout.ts', import.meta.url)),
-    'utf8',
-  );
-
-  it('never awaits resp.json() on the create-checkout response', () => {
-    const matches = source.match(/await\s+resp\.json\s*\(/g) ?? [];
-    assert.equal(
-      matches.length,
-      0,
-      'awaiting resp.json() throws an engine-specific DOMException on a non-JSON 200 (WORLDMONITOR-XV) — read text() and parse defensively',
-    );
-  });
-
-  it('reads both response bodies as text so upstream snapshots can be captured', () => {
-    const matches = source.match(/await\s+resp\.text\s*\(/g) ?? [];
-    assert.equal(matches.length, 2, 'expected one resp.text() on the !ok path and one on the success path');
-  });
-});

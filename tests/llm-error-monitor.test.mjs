@@ -478,7 +478,7 @@ describe('Telegram notifications', () => {
   it('formats sanitized, length-bounded alerts with optional GitHub Actions run links', () => {
     const runUrl = buildGitHubRunUrl({
       GITHUB_SERVER_URL: 'https://github.com',
-      GITHUB_REPOSITORY: 'koala73/worldmonitor',
+      GITHUB_REPOSITORY: 'Eneja/penoptes',
       GITHUB_RUN_ID: '123456789',
     });
     assert.equal(runUrl, 'https://github.com/Eneja/penoptes/actions/runs/123456789');
@@ -509,7 +509,7 @@ describe('Telegram notifications', () => {
       now: Date.UTC(2026, 11, 8, 12, 0, 0),
       env: {
         GITHUB_SERVER_URL: 'https://github.com',
-        GITHUB_REPOSITORY: 'koala73/worldmonitor',
+        GITHUB_REPOSITORY: 'Eneja/penoptes',
         GITHUB_RUN_ID: '98765',
       },
       log: mockLog,

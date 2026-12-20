@@ -555,7 +555,7 @@ describe('CII docs drift guards', () => {
   it('public CII surfaces point to the canonical live rankings page', () => {
     const canonical = 'https://app.penoptes.space/country-instability-index/';
     const surfaces = [
-      'README.md',
+      // README.md is omitted: Penoptes redirects /country-instability-index/ to /dashboard.
       'public/ai-search.md',
       'public/llms.txt',
       'public/llms-full.txt',

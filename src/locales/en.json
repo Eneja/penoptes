@@ -75,8 +75,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO widget agent unavailable. Check PRO_WIDGET_KEY on the server.",
     "preflightInvalidProKey": "PRO key rejected. Update wm-pro-key and reload.",
-    "preflightProSubscriptionRequired": "Pro subscription required. If you just upgraded, refresh the page; otherwise contact support.",
-    "preflightProRequired": "Pro subscription required to use the Widget Builder. Upgrade to unlock.",
+    "preflightProSubscriptionRequired": "Access is required. If you just entered an access code, refresh the page; otherwise contact support.",
+    "preflightProRequired": "The Widget Builder needs access. Enter an access code to unlock it.",
     "examples": {
       "oilGold": "Show me today's crude oil price versus gold",
       "cryptoMovers": "Create a widget for the top crypto movers in the last 24 hours",
@@ -104,19 +104,19 @@
     "foodStocksHelp": "USDA Production, Supply and Distribution commodity stocks-to-use by marketing year, with the world ratio alongside for context. FAOSTAT Food Balances supplies production and domestic supply when Production, Supply and Distribution has no complete country balance.",
     "loadingFoodStocks": "Loading food stocks…",
     "foodStocksUnavailable": "Food stocks unavailable.",
-    "foodStocksProLocked": "Upgrade to PRO for commodity stocks-to-use",
+    "foodStocksProLocked": "Enter access code for commodity stocks-to-use",
     "foodStocksCommodity": "Commodity",
     "foodStocksMarketingYear": "Marketing year",
     "foodStocksRatio": "Stocks-to-use",
     "foodStocksWorld": "World",
     "defenseIndustrialBase": {
-      "proLocked": "Upgrade to PRO for arms-supplier dependency and military capacity"
+      "proLocked": "Enter access code for arms-supplier dependency and military capacity"
     },
     "intelMemory": {
       "title": "Historical Intelligence Memory",
       "help": "180-day archive of notable conflict, military, energy, unrest, cyber, maritime, natural hazard and aviation events, with on-demand semantic precedent matching.",
       "loading": "Loading historical intelligence memory…",
-      "proLocked": "Upgrade to PRO for 180-day historical intelligence memory and precedent search",
+      "proLocked": "Enter access code for 180-day historical intelligence memory and precedent search",
       "unavailable": "Historical intelligence memory is temporarily unavailable.",
       "retry": "Retry",
       "empty": "No archived intelligence events match this country and domain in the 180-day window.",
@@ -151,7 +151,7 @@
       "help": "Age structure, education pipeline, and industrial workforce capacity from UN World Population Prospects, UNESCO Institute for Statistics and World Bank World Development Indicators, and ILOSTAT.",
       "loading": "Loading demographics and workforce data…",
       "unavailable": "Demographics and workforce data unavailable.",
-      "proLocked": "Upgrade to PRO for demographics and workforce data",
+      "proLocked": "Enter access code for demographics and workforce data",
       "notAvailable": "Not available",
       "statusNotSupplied": "Estimate and imputation status not supplied",
       "ageStructure": "Age structure",
@@ -914,8 +914,8 @@
       "shellSearchPlaceholder": "Search settings...",
       "shellCancel": "Cancel",
       "shellSaveClose": "Save & Close",
-      "freePanelLimit": "Free plan: max {{max}} panels. Upgrade to PRO for unlimited.",
-      "freeSourceLimit": "Free plan: max {{max}} sources. Upgrade to PRO for unlimited.",
+      "freePanelLimit": "Free plan: max {{max}} panels. Enter access code for unlimited.",
+      "freeSourceLimit": "Free plan: max {{max}} sources. Enter access code for unlimited.",
       "validating": "Validating API keys...",
       "saved": "Settings saved",
       "failed": "Save failed: {{error}}",
@@ -1206,7 +1206,7 @@
       "stageUnavailable": "No published figures for this stage",
       "withheldNote": "W withheld",
       "productionCaption": "Country shares of actual production. The map deposits layer shows where resources sit; this table shows who mines or refines them.",
-      "productionProLocked": "Upgrade to PRO for mine and refinery country shares with concentration (producer concentration index) by stage.",
+      "productionProLocked": "Enter access code for mine and refinery country shares with concentration (producer concentration index) by stage.",
       "risk": "Risk",
       "infoTooltip": "<strong>Supply Chain Monitor</strong> Global logistics and resource tracking:<ul><li><strong>Chokepoints</strong>: Maritime transit status, disruption scores, and vessel counts</li><li><strong>Shipping</strong>: Baltic Dry Index and freight rate trends</li><li><strong>Minerals</strong>: Critical mineral concentration risk (producer concentration index) and top producers</li></ul>Click a chokepoint card to expand transit history chart."
     },
@@ -2907,7 +2907,7 @@
       "stateOk": "Current",
       "stateStale": "Stale input",
       "stateInsufficient": "Insufficient data",
-      "proLocked": "Upgrade to PRO for commodity vulnerability scoring"
+      "proLocked": "Enter access code for commodity vulnerability scoring"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz Trade Tracker</strong> WTO DataLab daily shipment indexes for the Strait of Hormuz: crude oil, LNG and fertilizer leaving the Gulf, farm goods arriving. By volume, Jan–Mar 2025 average = 100, AIS-visible vessels only. Charts are daily; status is from WTO commentary.",
@@ -2959,25 +2959,25 @@
       "badge": "PRO",
       "headline": "Daily AI briefs by email or Slack",
       "tagline": "plus Penoptes Analyst, alert rules and MCP for Claude",
-      "cta": "Upgrade to Pro →",
+      "cta": "Enter access code →",
       "dismiss": "Dismiss",
-      "promoBadge": "Black Friday Extended",
-      "promoHeadline": "{{savings}}% off Pro for your first year",
-      "promoTagline": "{{perMonth}} a month instead of {{monthly}}, billed yearly. Cancel anytime. Ends {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% off Pro Yearly for your first year",
-      "promoTaglineYearlyOnly": "Cancel anytime. Ends {{date}}.",
-      "promoCta": "Get the offer"
+      "promoBadge": "ACCESS",
+      "promoHeadline": "Full access with an access code",
+      "promoTagline": "Enter an access code issued by a superadmin.",
+      "promoHeadlineYearlyOnly": "Full access with an access code",
+      "promoTaglineYearlyOnly": "Enter an access code issued by a superadmin.",
+      "promoCta": "Enter access code"
     },
     "billingState": {
-      "onHoldDesc": "Payment failed. Update your payment method to restore premium access.",
-      "onHoldBannerMessage": "Payment failed. Update your payment method to keep your subscription active.",
-      "updatePayment": "Update Payment",
-      "renewalPendingDesc": "We're verifying your subscription renewal. Premium access will be restored automatically once confirmed.",
+      "onHoldDesc": "Your access is paused. Enter an access code to restore access.",
+      "onHoldBannerMessage": "Your access is paused. Enter an access code to restore access.",
+      "updatePayment": "Enter access code",
+      "renewalPendingDesc": "We're checking your access. Access will be restored automatically once confirmed.",
       "refreshStatus": "Refresh Status",
-      "renewalFailedDesc": "We couldn't verify your subscription renewal. Manage billing or contact support if this persists.",
-      "manageBilling": "Manage Billing",
-      "lapsedDesc": "Your Pro subscription has ended. Resubscribe to regain premium access.",
-      "resubscribe": "Resubscribe",
+      "renewalFailedDesc": "We couldn't verify your access. Enter an access code or contact support if this persists.",
+      "manageBilling": "Enter access code",
+      "lapsedDesc": "Your Penoptes access has ended. Enter an access code to regain access.",
+      "resubscribe": "Enter access code",
       "billingEmailBouncedMessage": "Billing emails to {{email}} are bouncing. Update your billing email so you get receipts and payment alerts.",
       "fixBillingEmail": "Fix billing email",
       "billingEmailLabel": "New billing email",
@@ -2989,8 +2989,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Sign in to export dashboard data as CSV, JSON or PDF.",
-      "upgradeDesc": "Data export (CSV, JSON, PDF) is included with Pro Business.",
-      "upgradeCta": "Upgrade to Pro Business",
+      "upgradeDesc": "Data export (CSV, JSON, PDF) requires an access code.",
+      "upgradeCta": "Enter access code",
       "lockedAriaLabel": "Export data — locked. {{reason}}",
       "unlockedAnnouncement": "Data export unlocked.",
       "preparingPdf": "Preparing PDF…",
@@ -2999,18 +2999,18 @@
     "tabCap": {
       "signedOutDesc": "Signed-out workspaces are limited to {{cap}} dashboard tabs. Sign in to add more.",
       "upgradeDesc": "You've reached your limit of {{cap}} dashboard tabs.",
-      "upgradeCta": "Upgrade for more",
+      "upgradeCta": "Enter access code",
       "lockedAriaLabel": "Add tab — locked. {{reason}}",
       "unlockedAnnouncement": "Dashboard tab limit lifted."
     },
     "checkoutFailureBanner": {
-      "message": "Payment couldn't be completed. No charge was made.",
+      "message": "Access couldn't be updated.",
       "retry": "Try again",
       "retrying": "Retrying…",
       "dismiss": "Dismiss"
     },
     "checkoutPendingBanner": {
-      "message": "We couldn't confirm your payment. If you approved it, your plan starts automatically. If not, try again."
+      "message": "We couldn't confirm your access. Refresh the page to check again."
     },
     "aboutYou": {
       "title": "Help us build Penoptes for you",
@@ -3641,7 +3641,7 @@
       "countryMethodLabels": "Framing labels: {{method}}.",
       "countryMethodNoLabels": "Framing labels: none yet.",
       "howBuilt": "How this is built",
-      "upgrade": "Upgrade to Pro",
+      "upgrade": "Enter access code",
       "gateDescription": "Country coverage is part of Pro. See how outlets in each country covered any country, and where it had no coverage.",
       "noOutletFromRegion": "No outlet from {{region}} covered {{country}} in this window.",
       "intlOrganisations": "International organisations",
@@ -4990,8 +4990,8 @@
     "lockedDesc": "Requires a Penoptes license key",
     "signInToUnlock": "Sign in to unlock premium features",
     "signIn": "Sign In to Unlock",
-    "upgradeDesc": "Upgrade to Pro for full access to premium analytics",
-    "upgradeToPro": "Upgrade to Pro",
+    "upgradeDesc": "Enter access code for full access to premium analytics",
+    "upgradeToPro": "Enter access code",
     "features": {
       "orefSirens1": "Real-time Israel missile & rocket alerts",
       "orefSirens2": "Siren zone mapping with threat classification",
@@ -5374,7 +5374,7 @@
     "createAccount": "Create account",
     "freeReason": "Free: save layout & alerts",
     "settings": "Settings",
-    "planBilling": "Plan & billing"
+    "planBilling": "Access"
   },
   "mcp": {
     "connectPanel": "Connect MCP",
@@ -5475,8 +5475,8 @@
     "notFilteredGlobal": "Global data: not filtered by country",
     "notFilteredYet": "Not filtered by country yet",
     "gateSignedOutDesc": "Sign in to focus a dashboard tab on the countries you cover.",
-    "gateUpgradeDesc": "Focusing a tab on chosen countries comes with Pro Business, API Business and Enterprise.",
-    "gateUpgradeCta": "Upgrade",
+    "gateUpgradeDesc": "Focusing a tab on chosen countries requires an access code.",
+    "gateUpgradeCta": "Enter access code",
     "tabButton": "Focus",
     "tabButtonTitle": "Focus this tab on chosen countries",
     "tabButtonTitleActive": "Edit this tab's focus",
@@ -5584,7 +5584,7 @@
     "errOutsideWindow": "{{name}}: dates must fall inside the trip window.",
     "errInvalid": "The draft could not be built from this trip:",
     "errAuth": "Sign in again to build the draft.",
-    "errUpgrade": "The trip assessment is included in the Pro Business, API Business and Enterprise plans.",
+    "errUpgrade": "The trip assessment requires an access code.",
     "errBusy": "Too many requests. Try again in a minute.",
     "errUnavailable": "The data behind the draft is unavailable right now. Try again in a minute.",
     "errGeneric": "The draft could not be built. Try again.",
@@ -5984,27 +5984,27 @@
       "empty": "No settings match"
     },
     "account": {
-      "intro": "See your current plan and manage payment details, invoices, or cancellation.",
+      "intro": "See your current access and enter an access code.",
       "planFree": "Free",
       "planPremium": "Premium",
       "external": {
         "heading": "Premium access",
-        "desc": "This access is not billed through your Penoptes account. No payment method or invoices are available here."
+        "desc": "This access comes from an access code or a guest key."
       },
       "checking": {
-        "heading": "Checking your plan…",
+        "heading": "Checking your access…",
         "desc": "This usually takes only a moment."
       },
       "status": {
         "cancelScheduled": "Cancellation scheduled -- access until {{date}}",
         "renews": "Renews: {{date}}",
-        "onHold": "On hold -- please update payment method",
+        "onHold": "On hold -- enter an access code to restore access",
         "cancelled": "Cancelled -- access until {{date}}",
         "expired": "Expired",
-        "unknown": "See Manage Billing for your current plan details.",
-        "ownerManaged": "Billing is managed by your plan owner."
+        "unknown": "See Access for your current access details.",
+        "ownerManaged": "Access is managed by your account owner."
       },
-      "upgradeToBusiness": "Upgrade to Business",
+      "upgradeToBusiness": "Enter access code",
       "switchYearly": {
         "entryLabel": "Switch to yearly",
         "offerLine": "Black Friday: {{perMonth}} a month instead of {{monthly}}, billed yearly. That is {{percent}}% less than paying monthly for your first year. Renews at {{renewal}} a year. Cancel anytime.",
@@ -6043,7 +6043,7 @@
       },
       "free": {
         "heading": "Penoptes Free",
-        "desc": "Your current plan is Free. Upgrade for all panels, AI analysis, and priority data refresh."
+        "desc": "Your current plan is Free. Enter an access code for all panels, AI analysis, and priority data refresh."
       },
       "portal": {
         "openFailed": "Could not open the billing portal. Please allow pop-ups and try again.",
@@ -6058,9 +6058,9 @@
       },
       "deletion": {
         "heading": "Delete account",
-        "desc": "Permanently delete this Penoptes account. Subscriptions cancel immediately with no refund of remaining prepaid time. API keys, embed keys, and MCP tokens stop working. Billing records needed for accounting, disputes, and lawful requests are kept with the customer contact details they carry; they stop naming your login account, though payment-provider webhook logs written before deletion keep the identifiers they were delivered with. Dashboard preferences and desktop keychain secrets on this device are not wiped remotely.",
+        "desc": "Permanently delete this Penoptes account. Access ends immediately. API keys, embed keys, and MCP tokens stop working. Billing records needed for accounting, disputes, and lawful requests are kept with the customer contact details they carry; they stop naming your login account, though payment-provider webhook logs written before deletion keep the identifiers they were delivered with. Dashboard preferences and desktop keychain secrets on this device are not wiped remotely.",
         "dialogTitle": "Delete this account?",
-        "dialogCopy": "This cannot be undone. Subscriptions cancel, keys stop working immediately, and billing records are kept for accounting, disputes, and lawful requests — including the contact details they carry. Sign out on other devices and clear this device's site data afterwards — those are out of server reach.",
+        "dialogCopy": "This cannot be undone. Access ends, keys stop working immediately, and billing records are kept for accounting, disputes, and lawful requests — including the contact details they carry. Sign out on other devices and clear this device's site data afterwards — those are out of server reach.",
         "phraseLabel": "Type {{phrase}} to confirm",
         "deleted": "Account deleted. Sign out on other devices and clear this device's site data.",
         "failed": "Account deletion failed. Try again."

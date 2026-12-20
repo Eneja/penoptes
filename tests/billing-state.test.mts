@@ -365,10 +365,10 @@ describe('getBillingGateOverride', () => {
 });
 
 describe('getReactivationHref', () => {
-  it('preserves the returning subscriber plan preference', () => {
-    assert.equal(getReactivationHref('pro_annual'), '/pro?wm_reactivate_plan=pro_annual#pricing');
-    assert.equal(getReactivationHref('pro_monthly'), '/pro?wm_reactivate_plan=pro_monthly#pricing');
-    assert.equal(getReactivationHref(null), '/pro#pricing');
+  it('sends returning subscribers to the access page', () => {
+    assert.equal(getReactivationHref('pro_annual'), '/access');
+    assert.equal(getReactivationHref('pro_monthly'), '/access');
+    assert.equal(getReactivationHref(null), '/access');
   });
 });
 

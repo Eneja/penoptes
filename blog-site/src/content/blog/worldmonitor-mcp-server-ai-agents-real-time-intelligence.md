@@ -62,7 +62,7 @@ The rest cover sanctions, cyber threats, energy intelligence, displacement, natu
 npx @modelcontextprotocol/inspector https://penoptes.space/mcp
 ```
 
-On first use, the client opens a Penoptes sign-in window. A free account works: it can call the cached-data tools, up to 5 calls a day, and `get_sources` needs no account at all. [Pro](https://app.penoptes.space/pro) opens the paid tools with 50 units a day (most calls cost one unit), and Pro Business includes 250. API and Enterprise keys (`X-WorldMonitor-Key`) also work for server-to-server agents. OAuth clients do not need copied keys because the protocol handles token exchange and refresh.
+On first use, the client opens a Penoptes sign-in window. Penoptes is private and invite-only. An invited account with an access code can call the MCP tools, and `get_sources` needs no account at all. Enter an access code on the [access page](https://app.penoptes.space/access). API and Enterprise keys (`X-WorldMonitor-Key`) also work for server-to-server agents. OAuth clients do not need copied keys because the protocol handles token exchange and refresh.
 
 ## Six Pre-Built Workflows
 

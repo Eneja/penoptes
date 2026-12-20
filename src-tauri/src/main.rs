@@ -32,7 +32,7 @@ use clerk_relay::{ClerkClientToken, ClerkFapiRequest, ClerkFapiResponse};
 const DEFAULT_LOCAL_API_PORT: u16 = 46123;
 const SIDECAR_PORT_RECOVERY_TIMEOUT_MS: u64 = 30_000;
 const MAX_LOCAL_API_PROXY_BYTES: usize = 16 * 1024 * 1024;
-const KEYRING_SERVICE: &str = "world-monitor";
+const KEYRING_SERVICE: &str = "penoptes";
 const SECRETS_VAULT_KEYRING_ACCOUNT: &str = "secrets-vault";
 const CLERK_CLIENT_KEYRING_ACCOUNT: &str = "clerk-client";
 const CLERK_RELAY_WINDOWS: [&str; 1] = ["main"];
@@ -3096,7 +3096,7 @@ fn main() {
             Ok(())
         })
         .build(context)
-        .expect("error while running world-monitor tauri application")
+        .expect("error while running penoptes tauri application")
         .run(|app, event| {
             match &event {
                 // macOS: hide window on close instead of quitting (standard behavior)

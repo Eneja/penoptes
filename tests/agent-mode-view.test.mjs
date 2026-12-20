@@ -97,13 +97,13 @@ describe('agent-mode view (/?mode=agent)', () => {
       '## What Penoptes answers',
       '## How the correlation surface works',
       '## Sources, provenance, and freshness',
-      '## Access and plans',
+      '## Access',
       '## For AI agents',
       '## Trust boundaries',
     ]) {
       assert.ok(markdown.includes(heading), `public/home.md is missing ${heading}`);
     }
-    assert.match(markdown, /\[Data source catalog\]\(https:\/\/app\.penoptes\.space\/sources\/\)/);
+    assert.match(markdown, /\[data-source methodology\]\(https:\/\/app\.penoptes\.space\/docs\/data-sources\)/);
   });
 
   it('advertises the schemamap and every section llms.txt', () => {
@@ -149,7 +149,7 @@ describe('agent-mode view (/?mode=agent)', () => {
     );
   });
 
-  it('vercel.json serves it for /?mode=agent ahead of the welcome rewrite', () => {
+  it('vercel.json serves it for /?mode=agent ahead of the dashboard rewrite', () => {
     const rewrites = vercelConfig.rewrites;
     const agentIdx = rewrites.findIndex(
       (r) =>
@@ -158,12 +158,18 @@ describe('agent-mode view (/?mode=agent)', () => {
         r.has.some((h) => h.type === 'query' && h.key === 'mode' && h.value === 'agent') &&
         r.destination === '/agent-view.json',
     );
+    // Penoptes does not serve the marketing welcome page; / serves the dashboard.
     const welcomeIdx = rewrites.findIndex(
-      (r) => r.source === '/' && r.destination === '/pro/welcome.html',
+      (r) => r.source === '/' && r.destination === '/dashboard',
     );
     assert.ok(agentIdx >= 0, 'missing /?mode=agent rewrite to /agent-view.json');
-    assert.ok(welcomeIdx >= 0, 'welcome rewrite missing');
-    assert.ok(agentIdx < welcomeIdx, '?mode=agent rewrite must precede the welcome rewrite (first match wins)');
+    assert.ok(welcomeIdx >= 0, 'dashboard rewrite missing');
+    assert.ok(agentIdx < welcomeIdx, '?mode=agent rewrite must precede the dashboard rewrite (first match wins)');
+    assert.equal(
+      rewrites.some((r) => r.destination === '/pro/welcome.html'),
+      false,
+      'the marketing welcome page must not be served',
+    );
   });
 
   it('every discovery URL it advertises resolves to a tracked file or a live rewrite', () => {

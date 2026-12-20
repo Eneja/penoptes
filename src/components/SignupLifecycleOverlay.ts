@@ -8,8 +8,6 @@ import {
   type BeatId,
 } from '../../shared/beats';
 import { iso2ToCountryName, toIso2 } from '@/utils/country-codes';
-import { WEB_APP_ORIGIN } from '@/config/web-origin';
-import { getLocale } from '@/services/i18n';
 import { openExternalUrl } from '@/services/external-navigation';
 import type { FollowBeatResult } from '@/services/followed-beats';
 import type { FollowMutationResult } from '@/services/followed-countries';
@@ -378,7 +376,7 @@ function noticeCopy(notice: DigestTrialNotice): { title: string; body: string } 
     case 'ended':
       return {
         title: 'Your Pro digest trial has ended',
-        body: `It ended on ${formatExpiryDate(notice.endsAt)}. Each account gets one trial. Upgrade to Pro to keep the daily brief.`,
+        body: `It ended on ${formatExpiryDate(notice.endsAt)}. Each account gets one trial. Enter an access code to keep the daily brief.`,
       };
     case 'used':
       return {
@@ -462,18 +460,17 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
   let offerShown = false;
   const showProOffer = (name: string, kind: 'country' | 'beat'): void => {
     if (offerShown || !deps.canShowProOffer?.()) return;
-    const plan = productFacts.plans.find((p) => p.planKey === 'pro_monthly' && p.currentForCheckout && p.billingPeriod === 'monthly');
-    if (!plan?.price) return;
-    const price = new Intl.NumberFormat(getLocale(), { style: 'currency', currency: plan.priceCurrency }).format(plan.price);
+    const plan = productFacts.plans.find((p) => p.planKey === 'pro_monthly');
+    if (!plan) return;
     const benefit = doc.createElement('p');
     benefit.className = 'wm-lifecycle-subtitle';
     benefit.textContent = kind === 'beat'
-      ? `Keep following ${name} for free. With Pro, you can follow all ${FLAGSHIP_BEATS.length} beats.`
-      : `Keep following ${name} for free. With Pro, you can follow unlimited countries.`;
+      ? `Keep following ${name}. An access code lets you follow all ${FLAGSHIP_BEATS.length} beats.`
+      : `Keep following ${name}. An access code lets you follow unlimited countries.`;
     const link = doc.createElement('a');
     link.className = 'wm-lifecycle-primary';
-    link.href = plan.url;
-    link.textContent = `View Pro plans · ${price}/month`;
+    link.href = 'https://app.penoptes.space/access';
+    link.textContent = 'Enter access code';
     link.setAttribute('data-umami-event', 'lifecycle-d0-follow-pro-click');
     section.append(benefit, link);
     offerShown = true;
@@ -578,7 +575,7 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
     labelOf: getCountryLabel,
     follow: deps.followCountry,
     action: 'country_followed',
-    capMessage: 'Free accounts can follow up to 3 countries.',
+    capMessage: 'Without an access code, you can follow up to 3 countries.',
     onRender: () => {
       for (const [code, opt] of countryOptions) {
         const on = followedCountries.has(code);
@@ -597,7 +594,7 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
     labelOf: (id) => getBeat(id)?.label ?? id,
     follow: deps.followBeat,
     action: 'beat_followed',
-    capMessage: `Free accounts can follow ${FREE_TIER_BEAT_LIMIT} beat (Pro unlocks all ${FLAGSHIP_BEATS.length}).`,
+    capMessage: `Without an access code, you can follow ${FREE_TIER_BEAT_LIMIT} beat (an access code unlocks all ${FLAGSHIP_BEATS.length}).`,
     onRender: (id) => {
       beatTagline.textContent = (id && getBeat(id)?.tagline) ?? '';
     },
@@ -720,7 +717,7 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
     beatsPane.hidden = !onBeats;
     countriesPane.hidden = onBeats;
     label.textContent = onBeats
-      ? `Beats (free: ${FREE_TIER_BEAT_LIMIT}, Pro unlocks all ${FLAGSHIP_BEATS.length})`
+      ? `Beats (without an access code: ${FREE_TIER_BEAT_LIMIT}, an access code unlocks all ${FLAGSHIP_BEATS.length})`
       : 'Countries (free: up to 3)';
     renderFollowButton();
   };
@@ -850,14 +847,14 @@ function createTrialConfirmSection(options: TrialConfirmOptions, shell: OverlayS
       proLink.className = 'wm-lifecycle-primary';
       // Absolute, and opened like the other upgrade links, so the desktop
       // app (tauri://localhost) reaches the public plans page.
-      proLink.href = `${WEB_APP_ORIGIN}/pro#pricing`;
+      proLink.href = `https://app.penoptes.space/access`;
       proLink.addEventListener('click', (event) => {
         event.preventDefault();
         void openExternalUrl(proLink.href);
       });
       proLink.setAttribute('data-lifecycle-pro-plans', '');
       proLink.setAttribute('data-umami-event', `${umamiPrefix}-trial-ended-pro`);
-      proLink.textContent = 'See Pro plans';
+      proLink.textContent = 'Enter access code';
       trialSection.replaceWith(proLink);
     } else {
       trialSection.remove();
@@ -1029,7 +1026,7 @@ export function mountSignupLifecycleOverlay(
   dismissBtn.className = 'wm-lifecycle-dismiss';
   dismissBtn.setAttribute('data-lifecycle-dismiss', '');
   dismissBtn.setAttribute('data-umami-event', `${umamiPrefix}-dismiss`);
-  dismissBtn.textContent = isD0 ? 'Continue with free account' : 'Go to dashboard';
+  dismissBtn.textContent = isD0 ? 'Continue without an access code' : 'Go to dashboard';
 
   footer.append(settingsBtn, dismissBtn);
 

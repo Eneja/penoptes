@@ -155,7 +155,7 @@ const RENDER = `
 `;
 
 export const PREDICTION_MARKETS_APP_HTML = buildAppHtml({
-  title: 'Prediction Markets — WorldMonitor',
+  title: 'Prediction Markets — Penoptes',
   appName: 'worldmonitor-prediction-markets',
   styles: STYLES,
   body: BODY,

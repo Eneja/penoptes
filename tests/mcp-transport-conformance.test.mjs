@@ -1114,7 +1114,7 @@ describe('api/mcp.ts — /.well-known/mcp dual-role alias', () => {
     assert.match(res.headers.get('content-type') ?? '', /text\/html/i);
     const body = await res.text();
     assert.equal(body, setupHtml);
-    assert.match(body, /codex mcp login worldmonitor/);
+    assert.match(body, /codex mcp login penoptes/);
     assert.match(body, /Authenticate/);
     assert.match(body, /https:\/\/penoptes\.space\/mcp/, 'guide must advertise the apex transport URL');
     assert.match(res.headers.get('link') ?? '', /<https:\/\/penoptes\.space\/mcp>;\s*rel="canonical"/,

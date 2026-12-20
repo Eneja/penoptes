@@ -196,7 +196,7 @@
     "foodStocksHelp": "USDA生產、供應和分配商品庫存與用量比，按營銷年度計算，並附帶全球比率作為參考。FAOSTAT食物平衡表在生產、供應和分配資料不完整時提供生產和國內供應資料。",
     "loadingFoodStocks": "正在載入糧食庫存…",
     "foodStocksUnavailable": "糧食庫存不可用。",
-    "foodStocksProLocked": "升級至 PRO 檢視農產品庫存消費比",
+    "foodStocksProLocked": "輸入存取碼檢視農產品庫存消費比",
     "foodStocksCommodity": "農產品",
     "foodStocksMarketingYear": "銷售年度",
     "foodStocksRatio": "庫存消費比",
@@ -214,7 +214,7 @@
       "help": "來自聯合國《世界人口前景》、聯合國教科文組織統計研究所和世界銀行《世界發展指標》及國際勞工組織資料庫的年齡結構、教育儲備和產業勞動力能力。",
       "loading": "正在載入人口與勞動力資料…",
       "unavailable": "人口與勞動力資料不可用。",
-      "proLocked": "升級至 PRO 檢視人口與勞動力資料",
+      "proLocked": "輸入存取碼檢視人口與勞動力資料",
       "notAvailable": "暫無資料",
       "ageStructure": "年齡結構",
       "education": "教育培養",
@@ -297,13 +297,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "升級至PRO以檢視武器供應商依賴關係和軍事能力"
+      "proLocked": "輸入存取碼以檢視武器供應商依賴關係和軍事能力"
     },
     "intelMemory": {
       "title": "歷史情報庫",
       "help": "180天重要事件檔案庫，涵蓋衝突、軍事、能源、動盪、網路、海事、自然災害和航空，支援按需語義先例匹配。",
       "loading": "正在載入歷史情報庫…",
-      "proLocked": "升級至PRO以獲得180天歷史情報庫和先例搜尋",
+      "proLocked": "輸入存取碼以獲得180天歷史情報庫和先例搜尋",
       "unavailable": "歷史情報庫暫時不可用。",
       "retry": "重試",
       "empty": "在180天時間視窗內，沒有與該國家和領域匹配的歸檔情報事件。",
@@ -831,8 +831,8 @@
       "shellSearchPlaceholder": "搜尋設定...",
       "shellCancel": "取消",
       "shellSaveClose": "儲存並關閉",
-      "freePanelLimit": "免費計劃：最多 {{max}} 個面板。升級至 PRO 獲得無限面板。",
-      "freeSourceLimit": "免費計劃：最多 {{max}} 個資訊源。升級至 PRO 獲得無限資訊源。"
+      "freePanelLimit": "免費計劃：最多 {{max}} 個面板。輸入存取碼獲得無限面板。",
+      "freeSourceLimit": "免費計劃：最多 {{max}} 個資訊源。輸入存取碼獲得無限資訊源。"
     },
     "countryBrief": {
       "infra": {
@@ -983,7 +983,7 @@
       "stageUnavailable": "該階段暫無公開資料",
       "withheldNote": "W 表示資料隱去",
       "productionCaption": "各國在實際產量中的份額。地圖礦藏圖層顯示資源分佈，此表顯示由誰開採或冶煉。",
-      "productionProLocked": "升級至PRO版本以獲取按階段分類的採礦和煉油廠國家份額及集中度（生產商集中度指數）。",
+      "productionProLocked": "輸入存取碼以獲取按階段分類的採礦和煉油廠國家份額及集中度（生產商集中度指數）。",
       "navigationWarningsUnavailable": "無法獲取航行警告。{{total}}/{{total}} 處有 AIS 和通行資料，0 處資料完整。缺少警告可能導致評分降低。",
       "partialTransitCoverage": "過境資料不可用：{{names}}",
       "oilPipelinesUnavailable": "石油管道資料不可用",
@@ -2459,7 +2459,7 @@
       "stateOk": "當前",
       "stateStale": "輸入已過期",
       "stateInsufficient": "資料不足",
-      "proLocked": "升級至PRO以檢視商品脆弱性評分"
+      "proLocked": "輸入存取碼以檢視商品脆弱性評分"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>霍爾木茲貿易追蹤</strong> WTO DataLab 關於霍爾木茲海峽的日貨運指數：離開波斯灣的原油、液化天然氣和化肥，以及抵達的農產品。按體積計，2025年1–3月平均值 = 100，僅包括 AIS 可見船舶。圖表為日度資料；狀態來自WTO評論。",
@@ -2729,25 +2729,25 @@
       "badge": "PRO",
       "headline": "每日AI情報摘要，透過郵件或Slack接收",
       "tagline": "另含Penoptes Analyst、告警規則和適用於Claude的MCP",
-      "cta": "升級到Pro →",
+      "cta": "輸入存取碼 →",
       "dismiss": "關閉",
-      "promoBadge": "黑色星期五延長",
-      "promoHeadline": "Pro 首年立省 {{savings}}%",
-      "promoTagline": "每月{{perMonth}}，而非{{monthly}}，按年計費。隨時取消。優惠截止於{{date}}。",
-      "promoHeadlineYearlyOnly": "Pro 年度版首年立省 {{percent}}%",
-      "promoTaglineYearlyOnly": "隨時取消。優惠截止 {{date}}。",
-      "promoCta": "獲取優惠"
+      "promoBadge": "存取",
+      "promoHeadline": "使用存取碼取得完整存取權限",
+      "promoTagline": "輸入超級管理員簽發的存取碼。",
+      "promoHeadlineYearlyOnly": "使用存取碼取得完整存取權限",
+      "promoTaglineYearlyOnly": "輸入超級管理員簽發的存取碼。",
+      "promoCta": "輸入存取碼"
     },
     "billingState": {
-      "onHoldDesc": "支付失敗。請更新您的支付方式以恢復進階存取權限。",
-      "onHoldBannerMessage": "支付失敗。請更新您的支付方式以保持訂閱有效。",
-      "updatePayment": "更新支付方式",
-      "renewalPendingDesc": "我們正在核實您的訂閱續訂。確認後將自動恢復進階存取權限。",
+      "onHoldDesc": "您的存取權限已暫停。輸入存取碼以恢復存取權限。",
+      "onHoldBannerMessage": "您的存取權限已暫停。輸入存取碼以恢復存取權限。",
+      "updatePayment": "輸入存取碼",
+      "renewalPendingDesc": "我們正在檢查您的存取權限。確認後，存取權限將自動恢復。",
       "refreshStatus": "重新整理狀態",
-      "renewalFailedDesc": "我們無法核實您的訂閱續訂。請管理賬單，如問題持續請聯絡支援。",
-      "manageBilling": "管理賬單",
-      "lapsedDesc": "您的 Pro 訂閱已結束。重新訂閱以恢復進階存取權限。",
-      "resubscribe": "重新訂閱",
+      "renewalFailedDesc": "我們無法驗證您的存取權限。請輸入存取碼；如果問題仍然存在，請聯絡支援團隊。",
+      "manageBilling": "輸入存取碼",
+      "lapsedDesc": "您的 Penoptes 存取權限已結束。輸入存取碼以重新取得存取權限。",
+      "resubscribe": "輸入存取碼",
       "billingEmailBouncedMessage": "傳送至 {{email}} 的賬單郵件被退回。請更新您的賬單郵箱，以便收到收據和付款提醒。",
       "fixBillingEmail": "修正賬單郵箱",
       "billingEmailLabel": "新的賬單郵箱",
@@ -2758,13 +2758,13 @@
       "billingEmailUpdateFailed": "無法更新您的賬單郵箱。請重試，如果仍然失敗，請聯絡支援團隊。"
     },
     "checkoutFailureBanner": {
-      "message": "支付無法完成。未進行任何扣款。",
+      "message": "無法更新存取權限。",
       "retry": "重試",
       "retrying": "重試中…",
       "dismiss": "關閉"
     },
     "checkoutPendingBanner": {
-      "message": "我們無法確認您的付款。如果您已批准付款，您的套餐將自動開始。如果沒有，請重試。"
+      "message": "我們無法確認您的存取權限。請重新整理頁面再次檢查。"
     },
     "proActivation": {
       "badge": "PRO",
@@ -3084,8 +3084,8 @@
     },
     "exportGate": {
       "signedOutDesc": "登入以將儀表板資料匯出為 CSV、JSON 或 PDF。",
-      "upgradeDesc": "資料匯出（CSV、JSON、PDF）包含在 Pro Business 中。",
-      "upgradeCta": "升級到 Pro Business",
+      "upgradeDesc": "資料匯出（CSV、JSON、PDF）需要存取碼。",
+      "upgradeCta": "輸入存取碼",
       "lockedAriaLabel": "匯出資料 — 已鎖定。{{reason}}",
       "unlockedAnnouncement": "資料匯出已解鎖。",
       "preparingPdf": "正在準備 PDF…",
@@ -3094,7 +3094,7 @@
     "tabCap": {
       "signedOutDesc": "未登入的工作區限制為 {{cap}} 個儀表板標籤頁。登入以新增更多。",
       "upgradeDesc": "您已達到 {{cap}} 個儀表板標籤頁的上限。",
-      "upgradeCta": "升級獲取更多",
+      "upgradeCta": "輸入存取碼",
       "lockedAriaLabel": "新增標籤頁 — 已鎖定。{{reason}}",
       "unlockedAnnouncement": "儀表板標籤頁限制已解除。"
     },
@@ -3480,7 +3480,7 @@
       "countryMethodLabels": "報道框架標註：{{method}}。",
       "countryMethodNoLabels": "報道框架標註：暫無。",
       "howBuilt": "此檢視的構建方式",
-      "upgrade": "升級到 Pro",
+      "upgrade": "輸入存取碼",
       "gateDescription": "按國家檢視報道是 Pro 功能。檢視各國媒體如何報道任意國家，以及哪些地方沒有報道。",
       "noOutletFromRegion": "此期間沒有來自{{region}}的媒體報道{{country}}。",
       "intlOrganisations": "國際組織",
@@ -4869,8 +4869,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO 小工具代理不可用。請檢查伺服器上的 PRO_WIDGET_KEY。",
     "preflightInvalidProKey": "PRO 金鑰被拒絕。請更新 wm-pro-key 並重新載入。",
-    "preflightProSubscriptionRequired": "需要 Pro 訂閱。如果您剛升級，請重新整理頁面；否則請聯絡支援。",
-    "preflightProRequired": "需要 Pro 訂閱才能使用小工具生成器。升級以解鎖。",
+    "preflightProSubscriptionRequired": "需要存取權限。如果您剛輸入了存取碼，請重新整理頁面；否則請聯絡支援。",
+    "preflightProRequired": "使用小工具生成器需要存取權限。輸入存取碼以解鎖。",
     "examples": {
       "oilGold": "顯示今天的原油價格與黃金價格對比",
       "cryptoMovers": "為過去 24 小時內漲跌幅最大的加密貨幣建立小工具",
@@ -4894,8 +4894,8 @@
     "lockedDesc": "需要 Penoptes 許可證金鑰",
     "signInToUnlock": "登入以解鎖進階功能",
     "signIn": "登入以解鎖",
-    "upgradeDesc": "升級到 Pro 以獲得完整的進階分析存取權限",
-    "upgradeToPro": "升級到 Pro",
+    "upgradeDesc": "輸入存取碼以獲得完整的進階分析存取權限",
+    "upgradeToPro": "輸入存取碼",
     "features": {
       "orefSirens1": "即時以色列導彈和火箭警報",
       "orefSirens2": "警報區域地圖及威脅分類",
@@ -4910,7 +4910,7 @@
     "createAccount": "建立帳戶",
     "freeReason": "免費：儲存佈局和提醒",
     "settings": "設定",
-    "planBilling": "套餐與計費",
+    "planBilling": "存取",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5424,8 +5424,8 @@
     "notFilteredGlobal": "全球資料：未按國家篩選",
     "notFilteredYet": "尚未按國家篩選",
     "gateSignedOutDesc": "登入以將儀表板標籤頁的聚焦設定在您覆蓋的國家。",
-    "gateUpgradeDesc": "將標籤頁聚焦在所選國家需要 Pro Business、API Business 或 Enterprise 套餐。",
-    "gateUpgradeCta": "升級",
+    "gateUpgradeDesc": "將分頁聚焦到所選國家/地區需要存取碼。",
+    "gateUpgradeCta": "輸入存取碼",
     "tabButton": "聚焦",
     "tabButtonTitle": "將此標籤頁聚焦在所選國家",
     "tabButtonTitleActive": "編輯此標籤頁的聚焦",
@@ -5534,7 +5534,7 @@
     "errOutsideWindow": "{{name}}：日期必須在行程視窗內。",
     "errInvalid": "無法從此行程生成初稿：",
     "errAuth": "重新登入以生成初稿。",
-    "errUpgrade": "行程評估包含在 Pro Business、API Business 和 Enterprise 計劃中。",
+    "errUpgrade": "行程評估需要存取碼。",
     "errBusy": "請求過於頻繁。請在一分鐘後重試。",
     "errUnavailable": "初稿背後的資料暫時不可用。請在一分鐘後重試。",
     "errGeneric": "初稿生成失敗。請重試。",
@@ -5961,34 +5961,34 @@
       "empty": "沒有匹配的設定"
     },
     "account": {
-      "intro": "檢視您當前的套餐，管理支付方式、發票或取消訂閱。",
+      "intro": "查看您目前的存取權限並輸入存取碼。",
       "planFree": "免費版",
       "planPremium": "進階版",
       "external": {
         "heading": "進階版存取權限",
-        "desc": "此存取權限不透過您的 Penoptes 帳戶計費。此處無法使用支付方式或檢視發票。"
+        "desc": "此存取權限來自存取碼或訪客金鑰。"
       },
       "checking": {
-        "heading": "正在檢查您的套餐…",
+        "heading": "正在檢查您的存取權限…",
         "desc": "通常只需片刻。"
       },
       "status": {
         "cancelScheduled": "已計劃取消 -- 存取權限保留至 {{date}}",
         "renews": "續訂時間：{{date}}",
-        "onHold": "已暫停 -- 請更新支付方式",
+        "onHold": "您的存取權限已暫停。輸入存取碼以恢復存取權限",
         "cancelled": "已取消 -- 存取權限保留至 {{date}}",
         "expired": "已過期",
-        "unknown": "請檢視\"管理計費\"瞭解您的當前套餐詳情。",
-        "ownerManaged": "計費由您的套餐所有者管理。"
+        "unknown": "請在「存取」中查看目前存取權限的詳細資料。",
+        "ownerManaged": "存取權限由您的帳戶擁有者管理。"
       },
-      "upgradeToBusiness": "升級至 Business",
+      "upgradeToBusiness": "輸入存取碼",
       "unavailable": {
         "heading": "套餐狀態不可用",
         "desc": "我們無法驗證您的當前套餐。請重試或在新標籤頁中檢視套餐。"
       },
       "free": {
         "heading": "Penoptes 免費版",
-        "desc": "您當前的套餐是免費版。升級以獲取全部面板、AI 分析和優先順序資料重新整理。"
+        "desc": "您當前的套餐是免費版。輸入存取碼以獲取全部面板、AI 分析和優先順序資料重新整理。"
       },
       "portal": {
         "openFailed": "無法開啟計費門戶。請允許彈出視窗並重試。",
@@ -5996,9 +5996,9 @@
       },
       "deletion": {
         "heading": "刪除帳戶",
-        "desc": "永久刪除此 Penoptes 帳戶。訂閱立即取消，剩餘預付時長不予退款。API 金鑰、嵌入金鑰和 MCP 令牌將停止工作。會計、糾紛處理和依法請求所需的計費記錄將連同其中的客戶聯絡方式一併保留；這些記錄將不再關聯您的登入帳戶，但支付服務商在刪除前寫入的 webhook 日誌仍保留投遞時附帶的識別符號。此裝置上的儀表板偏好設定和桌面金鑰鏈（系統憑據儲存）中的機密資訊不會被遠端清除。",
+        "desc": "永久刪除此 Penoptes 帳戶。存取權限立即終止。API 金鑰、嵌入金鑰和 MCP 令牌將停止工作。會計、糾紛處理和依法請求所需的計費記錄將連同其中的客戶聯絡方式一併保留；這些記錄將不再關聯您的登入帳戶，但支付服務商在刪除前寫入的 webhook 日誌仍保留投遞時附帶的識別符號。此裝置上的儀表板偏好設定和桌面金鑰鏈（系統憑據儲存）中的機密資訊不會被遠端清除。",
         "dialogTitle": "刪除此帳戶?",
-        "dialogCopy": "此操作無法撤銷。訂閱將取消，金鑰立即停止工作，計費記錄將為會計、糾紛處理和依法請求而保留——包括其中的聯絡方式。之後請在其他裝置上登出，並清除此裝置的網站資料——伺服器無法代為執行這些操作。",
+        "dialogCopy": "此操作無法撤銷。存取權限將終止，金鑰立即停止工作，計費記錄將為會計、糾紛處理和依法請求而保留——包括其中的聯絡方式。之後請在其他裝置上登出，並清除此裝置的網站資料——伺服器無法代為執行這些操作。",
         "phraseLabel": "輸入 {{phrase}} 以確認",
         "deleted": "帳戶已刪除。請在其他裝置上登出，之後清除此裝置的網站資料。",
         "failed": "帳戶刪除失敗。請重試。"

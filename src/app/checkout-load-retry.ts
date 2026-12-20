@@ -94,7 +94,7 @@ export class CheckoutLoadRetryController {
 }
 
 export const CHECKOUT_SUCCESS_FALLBACK_TOAST =
-  'Payment confirmed — refresh if Pro features do not appear shortly.';
+  'Refresh if Pro features do not appear shortly.';
 
 export async function showCheckoutSuccessSafely(options: {
   checkoutSuccess: CheckoutSuccessArgs;

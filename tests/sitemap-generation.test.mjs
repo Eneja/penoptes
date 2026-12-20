@@ -428,7 +428,7 @@ describe('root sitemap generator', () => {
       `${SITE_ORIGIN}/docs/sitemap.xml`,
     ]) {
       const occurrences = robots.split(`Sitemap: ${url}`).length - 1;
-      assert.equal(occurrences, 1, `${url} must be advertised exactly once`);
+      assert.equal(occurrences, 0, `${url} must not be advertised while the service is private`);
     }
   });
 

@@ -1571,7 +1571,7 @@ export function extractPaymentErrorCode(rawPayload: unknown): string | null {
 
 const APP_ORIGIN = "https://app.penoptes.space";
 const DASHBOARD_URL = `${APP_ORIGIN}/dashboard`;
-const PRICING_URL = `${APP_ORIGIN}/pro#pricing`;
+const PRICING_URL = `${APP_ORIGIN}/access`;
 const DUNNING_PORTAL_PATH = "/api/customer-portal";
 
 // Resend caps at 10 requests/second.

@@ -16,13 +16,13 @@ Penoptes 以连接器的形式接入你的 AI 助手。粘贴一个地址并用 
 选择应用，确认连接，然后用你的 Penoptes 账户登录。
 
 <CardGroup cols={3}>
-  <Card title="添加到 Claude" icon="plug" href="https://claude.ai/directory/world-monitor">
-    在 Claude 目录中打开 Penoptes MCP 连接器。
+  <Card title="添加到 Claude" icon="plug" href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp">
+    打开已填好 Penoptes 连接器的 Claude。
   </Card>
-  <Card title="添加到 Cursor" icon="plug" href="https://cursor.com/install-mcp?name=worldmonitor&config=eyJ1cmwiOiJodHRwczovL3dvcmxkbW9uaXRvci5hcHAvbWNwIn0%3D">
+  <Card title="添加到 Cursor" icon="plug" href="https://cursor.com/install-mcp?name=penoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9">
     安装服务器后，点击 **Needs login** 登录。
   </Card>
-  <Card title="添加到 VS Code" icon="plug" href="https://vscode.dev/redirect/mcp/install?name=worldmonitor&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D">
+  <Card title="添加到 VS Code" icon="plug" href="https://vscode.dev/redirect/mcp/install?name=penoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D">
     为 GitHub Copilot 安装，按提示登录。
   </Card>
 </CardGroup>
@@ -31,19 +31,19 @@ Penoptes 以连接器的形式接入你的 AI 助手。粘贴一个地址并用 
 
 <CodeGroup>
 ```bash Claude Code
-claude mcp add --transport http worldmonitor https://penoptes.space/mcp
+claude mcp add --transport http penoptes https://penoptes.space/mcp
 ```
 
 ```bash Codex
-codex mcp add worldmonitor --url https://penoptes.space/mcp && codex mcp login worldmonitor
+codex mcp add penoptes --url https://penoptes.space/mcp && codex mcp login penoptes
 ```
 
 ```bash Gemini CLI
-gemini mcp add --scope user --transport http worldmonitor https://penoptes.space/mcp
+gemini mcp add --scope user --transport http penoptes https://penoptes.space/mcp
 ```
 </CodeGroup>
 
-Claude 和 ChatGPT 的目录均已收录 Penoptes。Grok、Perplexity 等应用可将地址 `https://penoptes.space/mcp` 添加为自定义连接器，各应用步骤见下文。
+Claude、ChatGPT、Grok、Perplexity 等应用可将地址 `https://penoptes.space/mcp` 添加为自定义连接器，各应用步骤见下文。
 
 <Tip>
 已登录[仪表盘](https://app.penoptes.space/dashboard)？在 **Settings → AI Agents** 中可查看已连接的助手和设置选项。
@@ -51,20 +51,11 @@ Claude 和 ChatGPT 的目录均已收录 Penoptes。Grok、Perplexity 等应用�
 
 ## Claude
 
-在 Claude 目录中选择以下任一项即可，无需重复添加。
-
-- **[MCP 连接器](https://claude.ai/directory/world-monitor)** — 适合直接查询实时数据，或使用 `country-briefing` 等预设提示词。连接器使用 `/mcp/claude`，不支持发起结账。
-- **[插件](https://claude.ai/plugins/id/5c3272eb-b95f-45f5-ae17-8bfe98582990%40anthropic-plugin-directory)** — 适合按预设流程完成任务。插件内含标准的 `/mcp` 连接器和多项技能，涵盖全球新闻、国家简报、冲突、航运要道、自然灾害和市场行情。
-
-打开所选条目，点击 **Add**，然后连接 Penoptes 并按提示登录。在新对话中试问“今天哪些航运要道的通行受到影响？请注明数据来源和观测时间。”
-
-### 可选的自定义连接
-
-如果希望自行指定服务器地址，可改用以下步骤。连接后，你账户下的 Claude 桌面版、网页版和移动版均可使用。
+按以下步骤将 Penoptes 作为自定义连接器添加到 Claude。连接后，你账户下的 Claude 桌面版、网页版和移动版均可使用。在新对话中试问“今天哪些航运要道的通行受到影响？请注明数据来源和观测时间。”
 
 <Steps>
   <Step title="打开已填好 Penoptes 的 Claude">
-    点击 **[把 Penoptes 添加到 Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=World%20Monitor&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp)**。Claude 会打开 **Add custom connector** 对话框，名称和地址已经填好。Claude 会提示该链接来自外部；确认地址为 `https://penoptes.space/mcp` 后，点击 **Continue**，再点击 **Add**。
+    点击 **[把 Penoptes 添加到 Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp)**。Claude 会打开 **Add custom connector** 对话框，名称和地址已经填好。Claude 会提示该链接来自外部；确认地址为 `https://penoptes.space/mcp` 后，点击 **Continue**，再点击 **Add**。
 
     <Frame>
       <img width="520" src="/images/mcp/claude-add-dialog.webp" alt="Add custom connector 对话框，已填写名称 Penoptes 和 URL https://penoptes.space/mcp" />
@@ -79,7 +70,7 @@ Claude 和 ChatGPT 的目录均已收录 Penoptes。Grok、Perplexity 等应用�
     </Accordion>
   </Step>
   <Step title="登录 Penoptes">
-    会弹出 Penoptes 窗口，并显示请求访问的应用。用邮箱验证码或通行密钥登录，然后点击 **Authorize**。免费账户即可。
+    会弹出 Penoptes 窗口，并显示请求访问的应用。用邮箱验证码或通行密钥登录，然后点击 **Authorize**。没有访问码的账户即可。
 
     <Columns cols={2}>
       <Frame>
@@ -116,14 +107,10 @@ Claude 和 ChatGPT 的目录均已收录 Penoptes。Grok、Perplexity 等应用�
 ## ChatGPT
 
 <Steps>
-  <Step title="添加插件">
-    打开 [ChatGPT 插件目录中的 Penoptes](https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba)，然后添加它。
+  <Step title="添加自定义服务器">
+    打开 **Plugins**，点击 **+**，选择 **Add custom MCP server**。名称填 `Penoptes`，粘贴 `https://penoptes.space/mcp`，认证方式选择 **OAuth**，然后确认。
 
-    <Accordion title="改为添加自定义服务器">
-      如果你的套餐或工作区没有提供该插件，请使用此方法。打开 **Plugins**，点击 **+**，选择 **Add custom MCP server**。名称填 `Penoptes`，粘贴 `https://penoptes.space/mcp`，认证方式选择 **OAuth**，然后确认。
-
-      ChatGPT 的菜单位置会随版本变化，部分套餐或工作区也会关闭自定义服务器。如果找不到该入口，请参阅 [OpenAI 的自定义 MCP 服务器指南](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt)。
-    </Accordion>
+    ChatGPT 的菜单位置会随版本变化，部分套餐或工作区也会关闭自定义服务器。如果找不到该入口，请参阅 [OpenAI 的自定义 MCP 服务器指南](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt)。
   </Step>
   <Step title="登录并提问">
     在弹出的窗口中用 Penoptes 账户登录，然后在对话的 **+** 菜单中选择 Penoptes。
@@ -135,8 +122,8 @@ Claude 和 ChatGPT 的目录均已收录 Penoptes。Grok、Perplexity 等应用�
 运行两条命令，第二条会打开浏览器让你登录。
 
 ```bash
-codex mcp add worldmonitor --url https://penoptes.space/mcp
-codex mcp login worldmonitor
+codex mcp add penoptes --url https://penoptes.space/mcp
+codex mcp login penoptes
 ```
 
 Codex 应用、CLI 与 IDE 扩展共用这份配置。
@@ -144,19 +131,19 @@ Codex 应用、CLI 与 IDE 扩展共用这份配置。
 ## Claude Code
 
 ```bash
-claude mcp add --transport http worldmonitor https://penoptes.space/mcp
+claude mcp add --transport http penoptes https://penoptes.space/mcp
 ```
 
-然后在 Claude Code 中输入 `/mcp`，选择 `worldmonitor`，再选择 **Authenticate**。
+然后在 Claude Code 中输入 `/mcp`，选择 `penoptes`，再选择 **Authenticate**。
 
 ## Cursor
 
-一键[把 Penoptes 添加到 Cursor](https://cursor.com/install-mcp?name=worldmonitor&config=eyJ1cmwiOiJodHRwczovL3dvcmxkbW9uaXRvci5hcHAvbWNwIn0%3D)，或在 `~/.cursor/mcp.json` 中写入：
+一键[把 Penoptes 添加到 Cursor](https://cursor.com/install-mcp?name=penoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9)，或在 `~/.cursor/mcp.json` 中写入：
 
 ```json
 {
   "mcpServers": {
-    "worldmonitor": { "url": "https://penoptes.space/mcp" }
+    "penoptes": { "url": "https://penoptes.space/mcp" }
   }
 }
 ```
@@ -165,15 +152,15 @@ Cursor 会在 **Settings → MCP** 中的服务器旁显示 **Needs login**，�
 
 ## VS Code
 
-一键[把 Penoptes 添加到 VS Code](https://vscode.dev/redirect/mcp/install?name=worldmonitor&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D)。VS Code 会打开并为 GitHub Copilot 安装该服务器，然后请你登录。
+一键[把 Penoptes 添加到 VS Code](https://vscode.dev/redirect/mcp/install?name=penoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D)。VS Code 会打开并为 GitHub Copilot 安装该服务器，然后请你登录。
 
 ## Gemini CLI
 
 ```bash
-gemini mcp add --scope user --transport http worldmonitor https://penoptes.space/mcp
+gemini mcp add --scope user --transport http penoptes https://penoptes.space/mcp
 ```
 
-然后启动 `gemini`，在询问时信任当前文件夹，再运行 `/mcp auth worldmonitor` 登录。
+然后启动 `gemini`，在询问时信任当前文件夹，再运行 `/mcp auth penoptes` 登录。
 
 ## 其他应用
 
@@ -193,13 +180,13 @@ Perplexity、Mistral Le Chat、Grok、Microsoft 365 Copilot 以及大多数支�
 
 | 套餐 | 助手可使用的内容 | 每日额度 |
 | --- | --- | --- |
-| 免费账户 | 来源列表与少量缓存数据集 | 5 次调用 |
+| 没有访问码的账户 | 来源列表与少量缓存数据集 | 5 次调用 |
 | Pro | 全部工具 | 50 次调用 |
 | Pro Business | 全部工具 | 250 次调用 |
 | API Starter、API Business | 全部工具，与 REST 额度共享 | 1,000 或 10,000 单位（多数调用消耗 1–2） |
 | Enterprise | 全部工具，与 REST 额度共享 | 默认 10,000 个单位，合同可提高 |
 
-一次调用指助手向 Penoptes 发出的一次请求。额度在 UTC 00:00 重置。可在 [penoptes.space/pro](https://app.penoptes.space/pro) 升级。完整限制见 [MCP Server 参考](/zh/mcp-overview)。
+一次调用指助手向 Penoptes 发出的一次请求。额度在 UTC 00:00 重置。可在 [penoptes.space/pro](https://app.penoptes.space/access) 升级。完整限制见 [MCP Server 参考](/zh/mcp-overview)。
 
 ## 遇到问题
 

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
@@ -15,7 +16,7 @@ async function loadSeeder(file, t) {
   globalThis.__imfValues = VALUES;
   t.after(() => { delete globalThis.__imfReleaseFor; delete globalThis.__imfValues; });
   const result = await build({
-    entryPoints: [new URL(`../scripts/${file}`, import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false,
+    entryPoints: [fileURLToPath(new URL(`../scripts/${file}`, import.meta.url))], bundle: true, platform: 'node', format: 'esm', write: false,
     plugins: [{ name: 'fixture-only-seed-boundary', setup(builder) {
       builder.onResolve({ filter: /_seed-utils\.mjs$/ }, () => ({ path: 'fixture-utils', namespace: 'fixture' }));
       builder.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: `

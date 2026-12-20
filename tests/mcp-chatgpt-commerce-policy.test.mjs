@@ -193,7 +193,7 @@ describe('what ChatGPT is offered', () => {
     }
     // Everyone else gets the pricing link to open in a browser, and no checkout tool.
     for (const text of [SERVER_INSTRUCTIONS, MODERN_SERVER_INSTRUCTIONS]) {
-      assert.match(text, /Free-account upgrade: give the user https:\/\/app\.penoptes\.space\/mcp-upgrade to open in a browser/);
+      assert.match(text, /Access code: give the user https:\/\/app\.penoptes\.space\/access\S* to open in a browser/);
       assert.doesNotMatch(text, /start_upgrade/);
     }
 
@@ -273,7 +273,7 @@ describe('denials sent to ChatGPT inform without selling', () => {
     const claude = await invoke(fixture().deps, callBody(SUBSCRIPTION_TOOL.name, {}), 'Claude-User');
     assert.equal(claude.body.error.data.recommendedPlan, 'pro_monthly_mcp');
     assert.equal('checkoutTool' in claude.body.error.data, false);
-    assert.match(claude.body.error.data.nextStep, /penoptes\.space\/mcp-upgrade.* to upgrade in your browser\./);
+    assert.match(claude.body.error.data.nextStep, /enter an access code/);
   });
 
   it('quota-exceeded keeps its documented message and limit', async () => {
@@ -301,7 +301,7 @@ describe('denials sent to ChatGPT inform without selling', () => {
       message: 'API access subscription required. MCP with an API key needs an active API plan; a desktop key or a Pro-only account cannot use it. Upgrade at https://penoptes.space/pricing.',
     }))).json();
     assertInformsOnly(apiPlan.error, 'api-plan gate');
-    assert.match(apiPlan.error.message, /needs an active API plan/);
+    assert.match(apiPlan.error.message, /requires Penoptes access/);
 
     const lapsed = await (await chatgpt(getMcpBillingVerificationDenial({ billingStatus: 'subscription_lapsed' }, {}, 1))).json();
     assert.equal(lapsed.error.data.reason, 'lapsed-subscription');
@@ -314,7 +314,7 @@ describe('denials sent to ChatGPT inform without selling', () => {
     assert.equal(paused.error.data.reason, 'payment-failed');
     assertInformsOnly(paused.error, 'payment-failed');
     assert.doesNotMatch(JSON.stringify(paused.error), /https?:\/\//, 'payment-failed: no billing portal link');
-    assert.match(paused.error.data.nextStep, /paused until the payment method is updated/);
+    assert.match(paused.error.data.nextStep, /Enter an access code to restore access/);
   });
 
   it('leaves non-denial responses byte-identical', async () => {
@@ -434,8 +434,8 @@ describe('denials sent to ChatGPT inform without selling', () => {
   it('get_mcp_allowance and worldmonitor://account/mcp-allowance include upgradeOffer for free non-ChatGPT and omit it for ChatGPT, paid, and paymentFailed', async () => {
     const claudeTool = await invoke(fixture({ planKey: 'free' }).deps, callBody('get_mcp_allowance', {}), 'Claude-User');
     assert.equal(claudeTool.body.result.structuredContent.upgradeOffer.plan, 'pro_monthly_mcp');
-    assert.equal(claudeTool.body.result.structuredContent.upgradeOffer.priceUsd, 14.99);
-    assert.match(claudeTool.body.result.structuredContent.upgradeOffer.upgradeUrl, /https:\/\/app\.penoptes\.space\/mcp-upgrade/);
+    assert.equal(claudeTool.body.result.structuredContent.upgradeOffer.priceUsd, 0);
+    assert.match(claudeTool.body.result.structuredContent.upgradeOffer.upgradeUrl, /https:\/\/app\.penoptes\.space\/access/);
 
     const claudeRes = await invoke(
       fixture({ planKey: 'free' }).deps,

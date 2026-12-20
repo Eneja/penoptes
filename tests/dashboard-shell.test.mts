@@ -75,7 +75,7 @@ describe('GET /api/dashboard-shell', () => {
     assert.equal(briefData(script!).text, 'Ceasefire holds in the north.');
     // Nothing else on the page changes.
     assert.equal(html.replace(script!, SHELL_BRIEF_MARKER), INDEX_HTML);
-    assert.deepEqual(calls.sort(), [`${REDIS_URL}/get/news%3Ainsights%3Av1`, 'https://app.penoptes.space/dashboard.html']);
+    assert.deepEqual(calls.sort(), ['https://app.penoptes.space/dashboard.html', `${REDIS_URL}/get/news%3Ainsights%3Av1`]);
   });
 
   it('keeps brief text that looks like markup or a replacement pattern inside the script', async () => {

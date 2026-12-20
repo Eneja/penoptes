@@ -1175,8 +1175,8 @@ export const NLP_TOOLS: ToolDef[] = [
       required: ['claim', 'found', 'state', 'corroboration', 'publishers', 'publishersUnlisted', 'matchedClusters', 'headlines', 'figures', 'caveat', 'generatedAt'],
       properties: {
         claim: { type: 'string', description: 'The claim as checked (trimmed, capped).' },
-        found: { type: 'boolean', description: 'True when at least one digest cluster reports the same event. False means no match: not in WorldMonitor\'s current sources when state is not-found, or nothing searched when state is unknown. Never false.' },
-        state: { type: 'string', enum: [...CLAIM_CARD_STATES], description: 'not-found when the digest was searched and no cluster reports the claim (not in WorldMonitor\'s sources, never false); unknown when the digest had no headlines to search (see digestCoverage); otherwise corroboration.state.' },
+        found: { type: 'boolean', description: 'True when at least one digest cluster reports the same event. False means no match: not in Penoptes\'s current sources when state is not-found, or nothing searched when state is unknown. Never false.' },
+        state: { type: 'string', enum: [...CLAIM_CARD_STATES], description: 'not-found when the digest was searched and no cluster reports the claim (not in Penoptes\'s sources, never false); unknown when the digest had no headlines to search (see digestCoverage); otherwise corroboration.state.' },
         corroboration: CORROBORATION_OUTPUT_SCHEMA,
         ...PUBLISHER_ROSTER_OUTPUT_PROPERTIES,
         matchedClusters: { type: 'number', description: 'Digest clusters about this event (one event often spans several).' },

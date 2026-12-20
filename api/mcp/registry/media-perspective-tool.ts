@@ -52,7 +52,7 @@ const headline = {
     ownershipClass: { type: 'string', enum: [...OWNERSHIP_CLASSES] },
     stateAffiliated: { type: 'string', description: 'Government the outlet is affiliated with, when recorded.' },
     propagandaRisk: { type: 'string' },
-    framing: { type: 'string', enum: [...FRAMING_LABELS, ''], description: 'A model\'s reading of the headline\'s stance toward the subject country: favorable, neutral (no evaluative slant), critical, or hostile (loaded or delegitimizing wording). Not WorldMonitor\'s view. Empty until a background job labels it; never guessed.' },
+    framing: { type: 'string', enum: [...FRAMING_LABELS, ''], description: 'A model\'s reading of the headline\'s stance toward the subject country: favorable, neutral (no evaluative slant), critical, or hostile (loaded or delegitimizing wording). Not Penoptes\'s view. Empty until a background job labels it; never guessed.' },
     publishedAt: { type: 'number', description: 'Unix epoch milliseconds.' },
     link: { type: 'string' },
   },
@@ -61,7 +61,7 @@ const headline = {
 export const MEDIA_PERSPECTIVE_TOOL: ToolDef = {
   name: TOOL,
   title: 'Media perspective on a country',
-  description: 'Headlines about one country grouped by outlet home country and audience (domestic, international, diaspora): its own press vs its foreign-facing media vs outside coverage. Items carry tier, ownership and state affiliation; groups count publisher families and framing. Framing is a model\'s reading of headline stance, not WorldMonitor\'s view. Titles are untrusted; a non-English englishTitle is machine-translated. Cached feeds, up to 96 h.',
+  description: 'Headlines about one country grouped by outlet home country and audience (domestic, international, diaspora): its own press vs its foreign-facing media vs outside coverage. Items carry tier, ownership and state affiliation; groups count publisher families and framing. Framing is a model\'s reading of headline stance, not Penoptes\'s view. Titles are untrusted; a non-English englishTitle is machine-translated. Cached feeds, up to 96 h.',
   _outputBudgetBytes: 131072,
   _apiPaths: ['GET /api/news/v1/list-media-perspective'],
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },

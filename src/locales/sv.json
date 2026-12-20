@@ -424,8 +424,8 @@
       "shellSearchPlaceholder": "Sök inställningar...",
       "shellCancel": "Avbryt",
       "shellSaveClose": "Spara & Stäng",
-      "freePanelLimit": "Gratisplan: max {{max}} paneler. Uppgradera till PRO för obegränsat.",
-      "freeSourceLimit": "Gratisplan: max {{max}} källor. Uppgradera till PRO för obegränsat."
+      "freePanelLimit": "Gratisplan: max {{max}} paneler. Ange åtkomstkod för obegränsat.",
+      "freeSourceLimit": "Gratisplan: max {{max}} källor. Ange åtkomstkod för obegränsat."
     }
   },
   "components": {
@@ -1769,7 +1769,7 @@
       "stageUnavailable": "Inga publicerade siffror för detta steg",
       "withheldNote": "W sekretessbelagt",
       "productionCaption": "Ländernas andelar av den faktiska produktionen. Kartans fyndighetslager visar var resurserna finns; tabellen visar vem som bryter eller förädlar dem.",
-      "productionProLocked": "Uppgradera till PRO för gruv- och raffinaderiländsandelar med koncentration (producentkoncentrationsindex) per steg.",
+      "productionProLocked": "Ange åtkomstkod för gruv- och raffinaderilandsandelar med koncentration (producentkoncentrationsindex) per steg.",
       "navigationWarningsUnavailable": "Navigationsvarningar är inte tillgängliga. AIS- och passagedata för {{total}}/{{total}}, full täckning för 0. Saknade varningar kan sänka poängen.",
       "partialTransitCoverage": "Transitdata otillgänglig: {{names}}",
       "oilPipelinesUnavailable": "Data om oljeledningar är inte tillgängliga",
@@ -1935,7 +1935,7 @@
       "tripDays": "Resedagar"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Penoptes Analytiker</strong> AI-analytiker med livekontext inom geopolitiska, marknads-, militära och ekonomiska domäner. Drivs av Claude med realtidsdata injicerade från aktiva WorldMonitor-flöden."
+      "infoTooltip": "<strong>Penoptes Analytiker</strong> AI-analytiker med livekontext inom geopolitiska, marknads-, militära och ekonomiska domäner. Drivs av Claude med realtidsdata injicerade från aktiva Penoptes-flöden."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures-positionering</strong> Veckovisa nettopositoner för kommersiella handlare, stora spekulanter och små handlare över råvaru- och finansfutures. Källan är Commodity Futures Trading Commission Commitments of Traders-rapport, publicerad på fredagar."
@@ -1998,7 +1998,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Schemalagda makroekonomiska releaser: konsumentprisindex, icke-jordbruksanställning, bruttonationalprodukt, inköpschefindex och centralbanksbeslut. Visar prognos kontra faktisk kontra tidigare. Höggravitetsfall markerade. Källa: ekonomisk dataproviders."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> WorldMonitor-kvoten av högavkastningskrediter till långa statsobligationer, justerad för aktievolatilitet och högavkastningsspread: (HYG / TLT) / (VIX × högavkastningsspread / 100). Detta är inte Kansas City Feds Financial Stress Index. En avläsning på 1,5 eller högre är låg stress; under 0,3 är hög stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes-kvoten av högavkastningskrediter till långa statsobligationer, justerad för aktievolatilitet och högavkastningsspread: (HYG / TLT) / (VIX × högavkastningsspread / 100). Detta är inte Kansas City Feds Financial Stress Index. En avläsning på 1,5 eller högre är låg stress; under 0,3 är hög stress.",
       "title": "Finansiell stressindikator",
       "usFsiValue": "US Financial Stress Indicator-värde",
       "asOf": "Per {{date}}",
@@ -2058,7 +2058,7 @@
       "stateOk": "Aktuellt",
       "stateStale": "Inaktuell indata",
       "stateInsufficient": "Otillräckliga data",
-      "proLocked": "Uppgradera till PRO för råvarusårbarhetsbedömning"
+      "proLocked": "Ange åtkomstkod för råvarusårbarhetsbedömning"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz-handelsspårare</strong> Dagliga fraktindex från WTO DataLab för Hormuzsundet: råolja, LNG och gödsel som lämnar Persiska viken samt jordbruksvaror som anländer. Volymbaserat index, genomsnittet för januari–mars 2025 = 100, endast AIS-synliga fartyg. Diagram är dagliga; status är från WTO-kommentarer.",
@@ -2086,7 +2086,7 @@
       "infoTooltip": "<strong>Makroindikatorer</strong> USA, euroområdet och Kina priser, aktivitet, politik och valutaindikatorer. Kina kräver aktuell bevakning. Varje ruta visar sin källa och observationsdatum."
     },
     "monitors": {
-      "infoTooltip": "<strong>Nyckelordsmonitorer</strong> Lägg till valfri term för att spåra omnämnanden i nyheter i realtid från alla WorldMonitor-källor. Resultaten uppdateras i realtid allt eftersom matchande artiklar importeras."
+      "infoTooltip": "<strong>Nyckelordsmonitorer</strong> Lägg till valfri term för att spåra omnämnanden i nyheter i realtid från alla Penoptes-källor. Resultaten uppdateras i realtid allt eftersom matchande artiklar importeras."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Andel elproduktion från förnybar energi efter region och år, plus USA installerad kapacitet för sol, vind och kol (MW). Källor: World Bank (EG.ELC.RNEW.ZS) och US Energy Information Administration."
@@ -2329,25 +2329,25 @@
       "badge": "PRO",
       "headline": "Dagliga AI-briefer via mejl eller Slack",
       "tagline": "plus Penoptes Analyst, varningsregler och MCP för Claude",
-      "cta": "Uppgradera till Pro →",
+      "cta": "Ange åtkomstkod →",
       "dismiss": "Stäng",
-      "promoBadge": "Förlängd Black Friday",
-      "promoHeadline": "{{savings}}% rabatt på Pro första året",
-      "promoTagline": "{{perMonth}} per månad istället för {{monthly}}, faktureras årligen. Avbryt när som helst. Slutar {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% rabatt på Pro Yearly första året",
-      "promoTaglineYearlyOnly": "Avbryt när som helst. Upphör {{date}}.",
-      "promoCta": "Hämta erbjudandet"
+      "promoBadge": "ÅTKOMST",
+      "promoHeadline": "Full åtkomst med en åtkomstkod",
+      "promoTagline": "Ange en åtkomstkod som har utfärdats av en superadministratör.",
+      "promoHeadlineYearlyOnly": "Full åtkomst med en åtkomstkod",
+      "promoTaglineYearlyOnly": "Ange en åtkomstkod som har utfärdats av en superadministratör.",
+      "promoCta": "Ange åtkomstkod"
     },
     "billingState": {
-      "onHoldDesc": "Betalningen misslyckades. Uppdatera din betalningsmetod för att återställa premiumåtkomsten.",
-      "onHoldBannerMessage": "Betalningen misslyckades. Uppdatera din betalningsmetod för att hålla din prenumeration aktiv.",
-      "updatePayment": "Uppdatera betalning",
-      "renewalPendingDesc": "Vi verifierar förnyelsen av din prenumeration. Premiumåtkomsten återställs automatiskt när den har bekräftats.",
+      "onHoldDesc": "Din åtkomst är pausad. Ange en åtkomstkod för att återställa åtkomsten.",
+      "onHoldBannerMessage": "Din åtkomst är pausad. Ange en åtkomstkod för att återställa åtkomsten.",
+      "updatePayment": "Ange åtkomstkod",
+      "renewalPendingDesc": "Vi kontrollerar din åtkomst. Åtkomsten återställs automatiskt när den har bekräftats.",
       "refreshStatus": "Uppdatera status",
-      "renewalFailedDesc": "Vi kunde inte verifiera förnyelsen av din prenumeration. Hantera fakturering eller kontakta supporten om problemet kvarstår.",
-      "manageBilling": "Hantera fakturering",
-      "lapsedDesc": "Din Pro-prenumeration har upphört. Prenumerera igen för att återfå premiumåtkomsten.",
-      "resubscribe": "Prenumerera igen",
+      "renewalFailedDesc": "Vi kunde inte verifiera din åtkomst. Ange en åtkomstkod eller kontakta supporten om problemet kvarstår.",
+      "manageBilling": "Ange åtkomstkod",
+      "lapsedDesc": "Din åtkomst till Penoptes har upphört. Ange en åtkomstkod för att få åtkomst igen.",
+      "resubscribe": "Ange åtkomstkod",
       "billingEmailBouncedMessage": "Faktureringsmejl till {{email}} studsar. Uppdatera din faktureringsadress så att du får kvitton och betalningsaviseringar.",
       "fixBillingEmail": "Rätta faktureringsmejl",
       "billingEmailLabel": "Ny e-postadress för fakturering",
@@ -2358,13 +2358,13 @@
       "billingEmailUpdateFailed": "Vi kunde inte uppdatera din e-postadress för fakturering. Försök igen eller kontakta supporten om det fortsätter att misslyckas."
     },
     "checkoutFailureBanner": {
-      "message": "Betalningen kunde inte genomföras. Ingen debitering gjordes.",
+      "message": "Åtkomsten kunde inte uppdateras.",
       "retry": "Försök igen",
       "retrying": "Försöker igen…",
       "dismiss": "Stäng"
     },
     "checkoutPendingBanner": {
-      "message": "Vi kunde inte bekräfta din betalning. Om du godkände den startar din plan automatiskt. Om inte, försök igen."
+      "message": "Vi kunde inte bekräfta din åtkomst. Uppdatera sidan för att kontrollera igen."
     },
     "proActivation": {
       "badge": "PRO",
@@ -2693,8 +2693,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Logga in för att exportera instrumentpaneldata som CSV, JSON eller PDF.",
-      "upgradeDesc": "Dataexport (CSV, JSON, PDF) ingår i Pro Business.",
-      "upgradeCta": "Uppgradera till Pro Business",
+      "upgradeDesc": "Dataexport (CSV, JSON, PDF) kräver en åtkomstkod.",
+      "upgradeCta": "Ange åtkomstkod",
       "lockedAriaLabel": "Exportera data — låst. {{reason}}",
       "unlockedAnnouncement": "Dataexport upplåst.",
       "preparingPdf": "Förbereder PDF…",
@@ -2703,7 +2703,7 @@
     "tabCap": {
       "signedOutDesc": "Utloggade arbetsytor är begränsade till {{cap}} instrumentpanelflikar. Logga in för att lägga till fler.",
       "upgradeDesc": "Du har nått din gräns på {{cap}} instrumentpanelflikar.",
-      "upgradeCta": "Uppgradera för mer",
+      "upgradeCta": "Ange åtkomstkod",
       "lockedAriaLabel": "Lägg till flik — låst. {{reason}}",
       "unlockedAnnouncement": "Gränsen för instrumentpanelflikar upphävd."
     },
@@ -3053,7 +3053,7 @@
       "loadingStories": "Läser in bevakning från nyhetsflödena…",
       "noStories": "Ingen nyhet har ännu bevakats av 3 eller fler medier.",
       "storyMethodCluster": "Varje nyhet samlar rubrikerna i ett nyhetskluster. Endast nyheter som bevakats av 3 eller fler olika medier visas.",
-      "storyMethodGroups": "Mediegrupperna kommer från WorldMonitors granskade källista: först statlig anknytning, sedan medietyp.",
+      "storyMethodGroups": "Mediegrupperna kommer från Penoptes granskade källista: först statlig anknytning, sedan medietyp.",
       "storyMethodNoCoverage": "”Ingen bevakning” visar grupper som bevakade andra aktuella nyheter men inte denna.",
       "storyMethodWording": "”Annan ordalydelse” markerar en rubrik som använder flera ord som inget annat medium använde för samma nyhet. Endast rubriker på nyhetens huvudspråk jämförs.",
       "coveredBy": "Bevakad av",
@@ -3090,7 +3090,7 @@
       "countryMethodLabels": "Vinklingsmärkning: {{method}}.",
       "countryMethodNoLabels": "Vinklingsmärkning: ingen ännu.",
       "howBuilt": "Så byggs vyn",
-      "upgrade": "Uppgradera till Pro",
+      "upgrade": "Ange åtkomstkod",
       "gateDescription": "Landsbevakning ingår i Pro. Se hur medier i varje land bevakade vilket land som helst, och varifrån bevakning saknades.",
       "noOutletFromRegion": "Inget medium från {{region}} bevakade {{country}} under perioden.",
       "intlOrganisations": "Internationella organisationer",
@@ -4638,7 +4638,7 @@
     "foodStocksHelp": "USDA Production, Supply and Distribution lagernivåer i förhållande till användning per marknadsår, med världsratio för kontext. FAOSTAT Food Balances tillhandahåller produktion och inhemsk tillgång när Production, Supply and Distribution saknar fullständig landsbalans.",
     "loadingFoodStocks": "Laddar livsmedelslager…",
     "foodStocksUnavailable": "Livsmedelslager otillgängliga.",
-    "foodStocksProLocked": "Uppgradera till PRO för lager i förhållande till förbrukning",
+    "foodStocksProLocked": "Ange åtkomstkod för lager i förhållande till förbrukning",
     "foodStocksCommodity": "Råvara",
     "foodStocksMarketingYear": "Handelsår",
     "foodStocksRatio": "Lager/förbrukning",
@@ -4656,7 +4656,7 @@
       "help": "Åldersstruktur, utbildningsföljd och industriell arbetskraftskapacitet från FN:s World Population Prospects, UNESCO Institute for Statistics och World Banks World Development Indicators, samt ILOSTAT.",
       "loading": "Laddar demografi- och arbetskraftsdata…",
       "unavailable": "Demografi- och arbetskraftsdata otillgänglig.",
-      "proLocked": "Uppgradera till PRO för demografi- och arbetskraftsdata",
+      "proLocked": "Ange åtkomstkod för demografi- och arbetskraftsdata",
       "notAvailable": "Inte tillgänglig",
       "ageStructure": "Åldersstruktur",
       "education": "Utbildningskedja",
@@ -4739,13 +4739,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Uppgradera till PRO för vapenleverantörsberoende och militär kapacitet"
+      "proLocked": "Ange åtkomstkod för vapenleverantörsberoende och militär kapacitet"
     },
     "intelMemory": {
       "title": "Historiskt underrättelsearkiv",
       "help": "180-dagars arkiv över anmärkningsvärda konflikter, militär verksamhet, energi, oroligheter, cyberattacker, maritima händelser, naturkatastrofer och luftfartshändelser, med på-begäran semantisk sökning efter motsvarigheter.",
       "loading": "Läser in historiskt underrättelsearkiv…",
-      "proLocked": "Uppgradera till PRO för 180-dagars historiskt underrättelsearkiv och sökning efter tidigare fall",
+      "proLocked": "Ange åtkomstkod för 180 dagars historiskt underrättelsearkiv och sökning efter tidigare fall",
       "unavailable": "Historiskt underrättelsearkiv är temporärt otillgängligt.",
       "retry": "Försök igen",
       "empty": "Inga arkiverade underrättelsehändelser matchar detta land och denna domän inom 180-dagarsfönstret.",
@@ -4887,20 +4887,20 @@
     "phaseError": "Fel",
     "previewCheckingHeading": "Ansluter widgetbyggaren",
     "previewReadyHeading": "Beskriv den widget du vill ha",
-    "previewFetchingHeading": "Hämtar live WorldMonitor-data",
+    "previewFetchingHeading": "Hämtar live Penoptes-data",
     "previewComposingHeading": "Komponerar widgetlayouten",
     "previewErrorHeading": "Förhandsvisningen behöver uppmärksamhet",
     "previewCheckingCopy": "Vi validerar din widgetnyckel och servergränssnittsåtkomst innan vi aktiverar generering.",
     "previewReadyCopy": "Använd ett frågeexempel eller beskriv den exakta livevy du vill ha. Förhandsvisningen uppdateras här innan du sparar den.",
-    "previewFetchingCopy": "Agenten anropar godkända WorldMonitor-slutpunkter och formar datasetet för widgeten.",
+    "previewFetchingCopy": "Agenten anropar godkända Penoptes-slutpunkter och formar datasetet för widgeten.",
     "previewComposingCopy": "Förhandsvisningen renderas med de senaste livedata och instrumentpanelsstilen.",
     "previewErrorCopy": "Åtgärda problemet och försök sedan igen. Dina befintliga widgetar påverkas inte.",
     "createInteractive": "Skapa interaktiv widget",
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO-widgetagent otillgänglig. Kontrollera PRO_WIDGET_KEY på servern.",
     "preflightInvalidProKey": "PRO-nyckel avvisad. Uppdatera wm-pro-key och ladda om.",
-    "preflightProSubscriptionRequired": "Pro-prenumeration krävs. Om du precis uppgraderade bör du uppdatera sidan, annars kontaktar du support.",
-    "preflightProRequired": "Pro-prenumeration krävs för att använda Widget Builder. Uppgradera för att låsa upp.",
+    "preflightProSubscriptionRequired": "Åtkomst krävs. Om du precis angav en åtkomstkod bör du uppdatera sidan, annars kontaktar du support.",
+    "preflightProRequired": "Widget Builder kräver åtkomst. Ange en åtkomstkod för att låsa upp den.",
     "examples": {
       "oilGold": "Visa dagens råoljepris jämfört med guld",
       "cryptoMovers": "Skapa en widget för de bästa kryptorörelserna under de senaste 24 timmarna",
@@ -4924,8 +4924,8 @@
     "lockedDesc": "Kräver en Penoptes-licensnyckel",
     "signInToUnlock": "Logga in för att låsa upp premiumfunktioner",
     "signIn": "Logga in för att låsa upp",
-    "upgradeDesc": "Uppgradera till Pro för fullständig åtkomst till premiumanalytik",
-    "upgradeToPro": "Uppgradera till Pro",
+    "upgradeDesc": "Ange åtkomstkod för fullständig åtkomst till premiumanalys",
+    "upgradeToPro": "Ange åtkomstkod",
     "features": {
       "orefSirens1": "Varningar om missiler och raketer från Israel i realtid",
       "orefSirens2": "Sirenzoner med hotklassificering",
@@ -4940,7 +4940,7 @@
     "createAccount": "Skapa konto",
     "freeReason": "Gratis: spara layout och aviseringar",
     "settings": "Inställningar",
-    "planBilling": "Plan & fakturering",
+    "planBilling": "Åtkomst",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5060,7 +5060,7 @@
       "hotspots": {
         "category": "Nyheter / hotspots",
         "purpose": "Lyfter bevakade geopolitiska hotspots och höjer deras nivå när relaterade nyheter och eskaleringssignaler sammanfaller.",
-        "source": "WorldMonitors hotspotregister, RSS/GDELT-nyhetsunderrättelser, poängsättning av hotspot-eskalering, militär aktivitet och landets instabilitetskontext.",
+        "source": "Penoptes hotspotregister, RSS/GDELT-nyhetsunderrättelser, poängsättning av hotspot-eskalering, militär aktivitet och landets instabilitetskontext.",
         "freshness": "Hotspot-positionerna är kuraterade och statiska. Nyhetsflödenas aktualitet följs separat. Hotspot-nivåerna räknas om när instrumentpanelens nyhetsflöden uppdateras, ungefär var 10:e minut. GDELT-underrättelser har en längre budget för inmatning och cache.",
         "confidence": "Användbart som signal för en första sortering. Utan de underliggande nyheterna och landets kontext är det inte ett påstående att citera.",
         "limitations": {
@@ -5107,7 +5107,7 @@
       "conflicts": {
         "category": "Konflikt",
         "purpose": "Visar kuraterade konfliktzoner och geopolitiska gränsöverlägg så att livesignaler kan läsas mot kända konfliktområden.",
-        "source": "WorldMonitors register över konfliktzoner, UCDP/ACLED-konfliktkontext och dokumenterade gränsmetadata, till exempel den koreanska DMZ.",
+        "source": "Penoptes register över konfliktzoner, UCDP/ACLED-konfliktkontext och dokumenterade gränsmetadata, till exempel den koreanska DMZ.",
         "freshness": "Baszonerna är kuraterade och statiska. Dynamiska konflikthändelser följs separat via ACLED/UCDP-flöden och statussignaler.",
         "confidence": "Bra för geografisk orientering. Det bekräftar inte i sig en händelse i realtid.",
         "limitations": {
@@ -5140,7 +5140,7 @@
       "ais": {
         "category": "Maritim",
         "purpose": "Visar fartygsdensitet och AIS-störningssignaler kring strategiska vatten och flaskhalsar.",
-        "source": "Ögonblicksbilder från AISStream-reläet, WorldMonitors maritima tjänst och klassificerare för flaskhalsstörningar.",
+        "source": "Ögonblicksbilder från AISStream-reläet, Penoptes maritima tjänst och klassificerare för flaskhalsstörningar.",
         "freshness": "AIS-reläets ögonblicksbilder byggs om var 5:e sekund som standard. Servern kan cacha basdensitetens ögonblicksbild i 5 minuter. Lagret är avstängt eller inaktuellt när reläets inloggning eller anslutning saknas.",
         "confidence": "Användbart för att sålla marina avvikelser. AIS rapporteras av fartygen själva, och fartyg kan släcka sändningen.",
         "limitations": {
@@ -5157,7 +5157,7 @@
       "tradeRoutes": {
         "category": "Maritim",
         "purpose": "Ritar större container-, energi- och bulkleder genom strategiska flaskhalsar, så att störningsvägar kan följas.",
-        "source": "WorldMonitors register över handelsrutter samt flaskhalsstatus och transitsammanfattningar i försörjningskedjan.",
+        "source": "Penoptes register över handelsrutter samt flaskhalsstatus och transitsammanfattningar i försörjningskedjan.",
         "freshness": "Ruttgeometrin är statisk. Flaskhalsstatus hålls igång med en förfrågan var 6:e minut. Transitsammanfattningar uppdateras var 10:e minut via försörjningskedjans cache och relävägar.",
         "confidence": "Bra som exponering på ruttnivå. Det är inte ett flöde för dirigering av enskilda fartyg.",
         "limitations": {
@@ -5211,7 +5211,7 @@
       "weather": {
         "category": "Väder",
         "purpose": "Visar aktiva officiella varningar för svåra väderförhållanden från nationella vädertjänster, sammanslagna i ett flöde weather:alerts:v1.",
-        "source": "USA:s National Weather Service (NWS), Environment and Climate Change Canada (ECCC) och CAP-aggregering från WMO Severe Weather Information Centre (SWIC), inmatade via WorldMonitor-reläet.",
+        "source": "USA:s National Weather Service (NWS), Environment and Climate Change Canada (ECCC) och CAP-aggregering från WMO Severe Weather Information Centre (SWIC), inmatade via Penoptes-reläet.",
         "freshness": "Varningar från NWS, ECCC och SWIC matas in var 15:e minut av reläet och bevakas mot en aktualitetsbudget på 45 minuter.",
         "confidence": "Auktoritativt för varningar som de deltagande nationella tjänsterna utfärdar, med förbehåll för källans publiceringstid. NWS och ECCC ritas som polygoner. Geokodade SWIC-varningar ritas vid den utfärdande tjänstens landscentroid, med en uttrycklig precisionsmarkör.",
         "limitations": {
@@ -5293,7 +5293,7 @@
       "waterways": {
         "category": "Maritim",
         "purpose": "Markerar strategiska vattenvägar och flaskhalsar så att störningssignaler kan läsas mot den fasta maritima geografin.",
-        "source": "WorldMonitors register över strategiska vattenvägar med statusöverlägg för försörjningskedjans flaskhalsar från AIS, NGA-varningar och flöden som härleds från PortWatch.",
+        "source": "Penoptes register över strategiska vattenvägar med statusöverlägg för försörjningskedjans flaskhalsar från AIS, NGA-varningar och flöden som härleds från PortWatch.",
         "freshness": "Vattenvägarnas lägen är statiska. Live-status för flaskhalsar hålls igång med en förfrågan var 6:e minut. Transitsammanfattningar uppdateras var 10:e minut när vägen via relä och PortWatch fungerar.",
         "confidence": "Hög för den fasta geografin. Tillförlitligheten för en live-störning beror på de medföljande flödena AIS, NGA och PortWatch.",
         "limitations": {
@@ -5310,7 +5310,7 @@
       "ciiChoropleth": {
         "category": "Landsrisk",
         "purpose": "Färgar länder efter det aktuella värdet i Country Instability Index, för en bred första sortering av strategisk risk.",
-        "source": "WorldMonitors poängtjänst för Country Instability Index använder signaler från konflikt, oroligheter, råd, cyber, fartygsspårning, flyg, naturhändelser och nyheter.",
+        "source": "Penoptes poängtjänst för Country Instability Index använder signaler från konflikt, oroligheter, råd, cyber, fartygsspårning, flyg, naturhändelser och nyheter.",
         "freshness": "Cachen för riskpoäng hålls igång med en förfrågan var 8:e minut. seed-meta och health.riskScores visar tillståndet live, inaktuellt, partiellt eller degraderat mot en aktualitetsbudget på 30 minuter.",
         "confidence": "En sammansatt modellsignal. Det är inte ett officiellt landsbetyg och inte en sannolikhetsprognos.",
         "limitations": {
@@ -5454,8 +5454,8 @@
     "notFilteredGlobal": "Global data: inte filtrerad efter land",
     "notFilteredYet": "Inte filtrerad efter land än",
     "gateSignedOutDesc": "Logga in för att fokusera en flik på de länder du täcker.",
-    "gateUpgradeDesc": "Att fokusera en flik på valda länder ingår i Pro Business, API Business och Enterprise.",
-    "gateUpgradeCta": "Uppgradera",
+    "gateUpgradeDesc": "Att fokusera en flik på valda länder kräver en åtkomstkod.",
+    "gateUpgradeCta": "Ange åtkomstkod",
     "tabButton": "Fokus",
     "tabButtonTitle": "Fokusera den här fliken på valda länder",
     "tabButtonTitleActive": "Redigera den här fliken fokus",
@@ -5570,7 +5570,7 @@
     "errOutsideWindow": "{{name}}: datum måste ligga inom resefönstret.",
     "errInvalid": "Utkastet kunde inte byggas från denna resa:",
     "errAuth": "Logga in igen för att bygga utkastet.",
-    "errUpgrade": "Resebedömningen ingår i Pro Business-, API Business- och Enterprise-planerna.",
+    "errUpgrade": "Resebedömningen kräver en åtkomstkod.",
     "errBusy": "För många förfrågningar. Försök igen om en minut.",
     "errUnavailable": "Data bakom utkastet är för närvarande otillgänglig. Försök igen om en minut.",
     "errGeneric": "Utkastet kunde inte byggas. Försök igen.",
@@ -6005,34 +6005,34 @@
       "empty": "Inga inställningar matchar"
     },
     "account": {
-      "intro": "Se din aktuella plan och hantera betalningsuppgifter, fakturor eller uppsägning.",
+      "intro": "Se din nuvarande åtkomst och ange en åtkomstkod.",
       "planFree": "Gratis",
       "planPremium": "Premium",
       "external": {
         "heading": "Premiumåtkomst",
-        "desc": "Denna åtkomst faktureras inte via ditt WorldMonitor-konto. Ingen betalningsmetod eller fakturor är tillgängliga här."
+        "desc": "Den här åtkomsten kommer från en åtkomstkod eller en gästnyckel."
       },
       "checking": {
-        "heading": "Kontrollerar din plan…",
+        "heading": "Kontrollerar din åtkomst…",
         "desc": "Detta tar vanligtvis bara ett ögonblick."
       },
       "status": {
         "cancelScheduled": "Uppsägning planerad – åtkomst till {{date}}",
         "renews": "Förnyas: {{date}}",
-        "onHold": "Pausad – uppdatera din betalningsmetod",
+        "onHold": "Din åtkomst är pausad. Ange en åtkomstkod för att återställa åtkomsten",
         "cancelled": "Uppsagd – åtkomst till {{date}}",
         "expired": "Utgången",
-        "unknown": "Se Hantera fakturering för detaljer om din aktuella plan.",
-        "ownerManaged": "Faktureringen hanteras av planägaren."
+        "unknown": "Se Åtkomst för detaljer om din nuvarande åtkomst.",
+        "ownerManaged": "Åtkomsten hanteras av ägaren till ditt konto."
       },
-      "upgradeToBusiness": "Uppgradera till Business",
+      "upgradeToBusiness": "Ange åtkomstkod",
       "unavailable": {
         "heading": "Planstatus ej tillgänglig",
         "desc": "Vi kunde inte verifiera din aktuella plan. Försök igen eller visa planer i en ny flik."
       },
       "free": {
         "heading": "Penoptes Gratis",
-        "desc": "Din aktuella plan är Gratis. Uppgradera för alla paneler, AI-analys och prioriterad datauppdatering."
+        "desc": "Din aktuella plan är Gratis. Ange en åtkomstkod för alla paneler, AI-analys och prioriterad datauppdatering."
       },
       "portal": {
         "openFailed": "Kunde inte öppna faktureringsportalen. Tillåt popup-fönster och försök igen.",
@@ -6040,9 +6040,9 @@
       },
       "deletion": {
         "heading": "Radera konto",
-        "desc": "Radera detta Penoptes-konto permanent. Prenumerationer avslutas omedelbart utan återbetalning av återstående förbetald tid. API-nycklar, embed-nycklar och MCP-tokens slutar fungera. Faktureringsposter som krävs för bokföring, tvister och lagliga förfrågningar sparas tillsammans med de kundkontaktuppgifter de innehåller; de kopplas inte längre till ditt inloggningskonto, men webhook-loggar från betalningsleverantören som skrevs före raderingen behåller de identifierare de levererades med. Inställningar för instrumentpanelen och skrivbordsappens hemligheter i nyckelringen på den här enheten raderas inte på distans.",
+        "desc": "Radera detta Penoptes-konto permanent. Åtkomsten upphör omedelbart. API-nycklar, embed-nycklar och MCP-tokens slutar fungera. Faktureringsposter som krävs för bokföring, tvister och lagliga förfrågningar sparas tillsammans med de kundkontaktuppgifter de innehåller; de kopplas inte längre till ditt inloggningskonto, men webhook-loggar från betalningsleverantören som skrevs före raderingen behåller de identifierare de levererades med. Inställningar för instrumentpanelen och skrivbordsappens hemligheter i nyckelringen på den här enheten raderas inte på distans.",
         "dialogTitle": "Radera det här kontot?",
-        "dialogCopy": "Detta kan inte ångras. Prenumerationer avslutas, nycklar slutar fungera omedelbart och faktureringsposter sparas för bokföring, tvister och lagliga förfrågningar – inklusive de kontaktuppgifter de innehåller. Logga ut på andra enheter och rensa sedan den här enhetens webbplatsdata – det ligger utanför serverns räckvidd.",
+        "dialogCopy": "Detta kan inte ångras. Åtkomsten upphör, nycklar slutar fungera omedelbart och faktureringsposter sparas för bokföring, tvister och lagliga förfrågningar – inklusive de kontaktuppgifter de innehåller. Logga ut på andra enheter och rensa sedan den här enhetens webbplatsdata – det ligger utanför serverns räckvidd.",
         "phraseLabel": "Skriv {{phrase}} för att bekräfta",
         "deleted": "Konto raderat. Logga ut på andra enheter och rensa den här enhetens webbplatsdata.",
         "failed": "Kontoradering misslyckades. Försök igen."

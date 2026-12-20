@@ -15,7 +15,7 @@
  */
 
 export const MCP_SERVER_URL = 'https://penoptes.space/mcp';
-export const MCP_SERVER_NAME = 'worldmonitor';
+export const MCP_SERVER_NAME = 'penoptes';
 const DISPLAY_NAME = 'Penoptes';
 
 export type McpAgentClientId =
@@ -42,7 +42,6 @@ export interface McpAgentClient {
   action: McpAgentAction;
 }
 
-export const CHATGPT_PLUGIN_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba';
 
 export const CLAUDE_CONNECTOR_URL =
   'https://claude.ai/customize/connectors?modal=add-custom-connector'
@@ -67,8 +66,8 @@ export const MCP_AGENT_CLIENTS: readonly McpAgentClient[] = [
   {
     id: 'chatgpt',
     name: 'ChatGPT',
-    hint: 'Opens Penoptes in ChatGPT. Add it and sign in. Without the plugin, open Plugins, click +, choose Add custom MCP server, paste the server URL and pick OAuth.',
-    action: { kind: 'link', label: 'Add to ChatGPT', href: CHATGPT_PLUGIN_URL },
+    hint: 'Open Plugins, click +, choose Add custom MCP server, name it Penoptes, paste the server URL and pick OAuth.',
+    action: { kind: 'url', openLabel: 'Open ChatGPT', openHref: 'https://chatgpt.com/' },
   },
   {
     id: 'cursor',

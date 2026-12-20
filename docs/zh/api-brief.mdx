@@ -84,7 +84,7 @@ Penoptes 在 Railway 上为每个用户生成情报简报，将每一期存储�
 | 状态 | 响应 |
 |--------|------|
 | 401 | `UNAUTHENTICATED` —— 未提供凭据，或凭据校验失败。请登录，重试无效 |
-| 403 | `Pro subscription required`（已确认非 Pro 套餐）/ `Subscription lapsed`（已向支付方确认订阅失效，设置 `X-Billing-Verification`） / `Payment failed. Update your payment method at …`（续费扣款失败，访问暂停，`X-Billing-Verification: payment_failed`） |
+| 403 | `Pro subscription required`（已确认非 Pro 套餐）/ `Subscription lapsed`（已向支付方确认订阅失效，设置 `X-Billing-Verification`） / `Your access is paused. Enter an access code at …`（续费扣款失败，访问暂停，`X-Billing-Verification: payment_failed`） |
 | 503 | 权限校验无法完成：`entitlement_verification_unavailable` / `renewal_verification_pending` / `renewal_verification_failed`，携带 `Retry-After` 与 `X-Billing-Verification`。参见[错误处理](/usage-errors) |
 
 ### `POST /api/widget-agent`

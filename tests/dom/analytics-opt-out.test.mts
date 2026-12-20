@@ -66,6 +66,8 @@ describe('product analytics opt-out', () => {
   let appendSpy: { mock: { calls: unknown[][] } };
 
   beforeEach(() => {
+    // Penoptes loads analytics only when the deployment opts in.
+    vi.stubEnv('VITE_ANALYTICS_ENABLED', 'true');
     localStorage.clear();
     appendSpy = vi.spyOn(document.head, 'appendChild').mockImplementation((node) => node);
     resetAnalyticsForTesting();

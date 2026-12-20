@@ -34,17 +34,17 @@ function readJson(relativePath) {
 }
 
 describe('GEO residue #7463', () => {
-  it('variant robots.txt authorises the www sitemap for cross-host submission', () => {
+  it('variant robots.txt asks crawlers not to index the private service', () => {
     const body = read('public/robots.variant.txt');
-    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/sitemap\.xml$/m);
-    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/blog\/sitemap-index\.xml$/m);
-    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/docs\/sitemap\.xml$/m);
+    assert.match(body, /^User-agent: \*$/m);
+    assert.match(body, /^Disallow: \/$/m);
+    assert.doesNotMatch(body, /^Sitemap:/m);
   });
 
   it('does not reverse CCBot Disallow:/ and does not invent msvalidate.01', () => {
     for (const file of ['public/robots.www.txt', 'public/robots.variant.txt', 'public/robots.api.txt']) {
       const body = read(file);
-      assert.match(body, /^User-agent: CCBot$/m, `${file} must keep the CCBot group`);
+      assert.match(body, /^User-agent: \*$/m, `${file} must apply to every crawler`);
       assert.match(body, /^Disallow: \/$/m, `${file} must keep Disallow:/`);
     }
 
@@ -637,71 +637,34 @@ describe('GEO residue #7746 (compare discoverability)', () => {
       .filter((loc) => new URL(loc).pathname.startsWith('/compare/'))
       .sort();
 
-  it('lists every sitemap /compare/ URL in llms.txt and the generated llms-full corpus', () => {
-    const urls = sitemapCompareUrls();
-    assert.ok(urls.length >= 13, `sitemap-main.xml should carry the 13-route compare family, got ${urls.length}`);
+  it('leaves unserved comparison pages out of llms.txt and the generated llms-full corpus', () => {
     const generated = buildLlmsFullText({ rootDir: repoRoot });
-    for (const url of urls) {
-      // Exactly once: the splice locates its section by heading, so a renamed
-      // heading would leave a stale copy behind that the fixed-point check
-      // cannot see. Counting the links catches that duplicate.
-      assert.equal(llmsTxt().split(`](${url})`).length, 2, `public/llms.txt must link ${url} exactly once`);
-      assert.ok(generated.includes(`](${url})`), `generated llms-full must link ${url}`);
-    }
+    assert.doesNotMatch(llmsTxt(), /\]\(https:\/\/app\.penoptes\.space\/compare\//, 'public/llms.txt must not link comparison pages');
+    assert.doesNotMatch(generated, /\]\(https:\/\/app\.penoptes\.space\/compare\//, 'generated llms-full must not link comparison pages');
   });
 
-  it('keeps the llms.txt Comparisons section in sync with the generator, between Answer Blocks and Live Instances', () => {
+  it('keeps the llms.txt Comparisons section out while comparison pages are not served', () => {
     const body = llmsTxt();
     assert.equal(
       withComparisonsSection(body),
       body,
       'public/llms.txt Comparisons section is stale — run npm run build:llms-full',
     );
-    const answerBlocks = body.indexOf('\n## AI Search Answer Blocks\n');
-    const comparisons = body.indexOf(`\n${COMPARISONS_HEADING}\n`);
-    const liveInstances = body.indexOf('\n## Live Instances\n');
-    assert.ok(answerBlocks !== -1 && comparisons !== -1 && liveInstances !== -1, 'all three headings must exist');
-    assert.ok(
-      answerBlocks < comparisons && comparisons < liveInstances,
-      'Comparisons must sit between AI Search Answer Blocks and Live Instances',
-    );
     assert.equal(
       (body.match(new RegExp(`^${COMPARISONS_HEADING}$`, 'mg')) ?? []).length,
-      1,
-      'llms.txt must carry exactly one Comparisons section',
+      0,
+      'llms.txt must not carry a Comparisons section',
     );
-  });
-
-  it('derives one query-led discovery entry per compare route, matching the sitemap set exactly', () => {
-    const entries = comparisonDiscoveryEntries('https://app.penoptes.space');
-    assert.deepEqual(entries.map((entry) => entry.url).sort(), sitemapCompareUrls());
-    const descriptions = new Set();
-    for (const entry of entries) {
-      assert.ok(entry.title.length > 0, `${entry.url} needs a title`);
-      assert.ok(
-        entry.description.length >= 60 && entry.description.length <= 240,
-        `${entry.url} summary must be 60–240 chars, got ${entry.description.length}`,
-      );
-      assert.ok(!descriptions.has(entry.description), `${entry.url} summary duplicates another entry`);
-      descriptions.add(entry.description);
-      assert.ok(
-        llmsTxt().includes(`- [${entry.title}](${entry.url}): ${entry.description}`),
-        `llms.txt must carry the exact entry for ${entry.url}`,
-      );
-    }
   });
 
   it('splices the section idempotently and fails loudly on malformed input', () => {
     const doc = '# X\n\n## AI Search Answer Blocks\n\nbody\n\n## Live Instances\n\n- a\n';
     const once = withComparisonsSection(doc);
-    assert.ok(once.includes(`\n${COMPARISONS_HEADING}\n`), 'first run inserts the section');
-    assert.ok(once.indexOf(COMPARISONS_HEADING) < once.indexOf('## Live Instances'), 'inserted ahead of Live Instances');
-    assert.equal(withComparisonsSection(once), once, 'the inserted document is a fixed point');
-    const edited = once.replace('- [Compare Penoptes]', '- [Stale]');
-    assert.notEqual(edited, once);
-    assert.equal(withComparisonsSection(edited), once, 'a hand-edited section is replaced in place');
-    assert.throws(() => withComparisonsSection('# X\n\n## Documentation\n\n- a\n'), /Live Instances/);
-    assert.throws(() => withComparisonsSection(`${once}\n${COMPARISONS_HEADING}\n\nextra\n`), /exactly one/);
+    assert.equal(once, doc, 'comparison pages are not served, so no section is inserted');
+    assert.equal(withComparisonsSection(once), once, 'the document is a fixed point');
+    const stale = doc.replace('## Live Instances', `${COMPARISONS_HEADING}\n\n- [Compare Penoptes](https://app.penoptes.space/compare/)\n\n## Live Instances`);
+    assert.equal(withComparisonsSection(stale), doc, 'a stale section is removed');
+    assert.throws(() => withComparisonsSection(`${doc}\n${COMPARISONS_HEADING}\n\n${COMPARISONS_HEADING}\n`), /exactly one/);
   });
 
   it('links the Liveuamap FAQ answer to the comparison page on the homepage and its agent mirror', () => {
@@ -735,15 +698,15 @@ describe('GEO residue #7746 (compare discoverability)', () => {
     assert.ok(en.welcome.faq.a5.includes(dashboardLabel));
     assert.ok(faqSource.includes(`label: '${dashboardLabel}', href: '${dashboardHref}'`));
     assert.ok(comparisonDiscoveryEntries('https://app.penoptes.space').some((entry) => entry.url === `https://app.penoptes.space${dashboardHref}`));
-    assert.match(
+    assert.doesNotMatch(
       read('public/home.md'),
       /\]\(https:\/\/app\.penoptes\.space\/compare\/\)/,
-      'home.md must link the comparison hub',
+      'home.md must not link the unserved comparison hub',
     );
-    assert.match(
+    assert.doesNotMatch(
       read('public/ai-search.md'),
       /^- Competitor comparisons[^\n]*https:\/\/app\.penoptes\.space\/compare\/$/m,
-      'ai-search.md Relevant Pages must list the comparison hub',
+      'ai-search.md must not list the unserved comparison hub',
     );
     assert.match(
       read('.github/workflows/resilience-snapshot-refresh.yml'),
@@ -826,7 +789,7 @@ describe('llms.txt current figures (#11509)', () => {
       assert.equal(statableFacts([fact]).length, 1, `${fact.id}: ${currentFigureLine(fact)}`);
     }
     const tied = statableFacts([longest[1]])[0];
-    assert.equal(tied.value, longest[1].compactValue, 'a tie the full line cannot name is counted instead');
+    assert.equal(tied.value, longest[1].value, 'a tie whose full line fits the cap names the tied countries');
   });
 
   it('states current figures without a volatile inventory claim', () => {

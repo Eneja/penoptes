@@ -13,7 +13,7 @@ You can build the same draft two ways: over MCP, or from the dashboard with [Tri
 
 The tool is included in the **Pro Business**, **API Business** and **Enterprise** plans. Members of an Enterprise account have it too.
 
-Pro, API Starter and free accounts can see the tool in `tools/list`, but a call returns JSON-RPC error `-32002` (HTTP 403) with `data.reason: "upgrade-required"` and `data.planFeature: "travelRiskAssessment"`. The server checks the plan for every caller, whether the client signed in with OAuth or sends an API key. The refusal comes before the arguments are read and before the call is counted against any allowance, so a refused call costs nothing. See the [MCP error catalog](/mcp-error-catalog) for the full refusal shape and the upgrade path it names.
+Pro, API Starter and accounts without an access code can see the tool in `tools/list`, but a call returns JSON-RPC error `-32002` (HTTP 403) with `data.reason: "upgrade-required"` and `data.planFeature: "travelRiskAssessment"`. The server checks the plan for every caller, whether the client signed in with OAuth or sends an API key. The refusal comes before the arguments are read and before the call is counted against any allowance, so a refused call costs nothing. See the [MCP error catalog](/mcp-error-catalog) for the full refusal shape and the upgrade path it names.
 
 A call counts 1 against a plan with its own MCP allowance, such as Pro Business. On plans where MCP and the HTTP API share a single allowance, such as API Business, a call counts 2, as other multi-source tools do.
 
@@ -89,4 +89,4 @@ The draft repeats your itinerary. Store and share it as you would the trip plan 
 - [Countries tool reference](/mcp-tools/countries#prepare_travel_risk_assessment)
 - [MCP error catalog](/mcp-error-catalog)
 - [Agent skills](/agent-skills)
-- [Plans and pricing](https://app.penoptes.space/pro)
+- [Plans and pricing](https://app.penoptes.space/access)

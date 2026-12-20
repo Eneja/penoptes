@@ -938,7 +938,7 @@ test.describe('MCP grant consent page (#5654)', () => {
   // OpenAI rejected 2.10.1 for offering subscriptions inside ChatGPT, and its
   // reviewer signs in on this page.
   for (const [surface, offersPro] of [['chatgpt', false], ['', true]] as const) {
-    test(`sign-in ${offersPro ? 'mentions' : 'does not mention'} Pro ${surface ? 'for ChatGPT' : 'for other clients'}`, async ({ page }, testInfo) => {
+    test(`sign-in ${offersPro ? 'links' : 'does not link'} the access page ${surface ? 'for ChatGPT' : 'for other clients'}`, async ({ page }, testInfo) => {
       await stubClerkModule(page, { signedOut: true });
       await stubContextSuccess(page);
 
@@ -947,9 +947,9 @@ test.describe('MCP grant consent page (#5654)', () => {
 
       await expect(page.locator('#signInView')).toBeVisible();
       const visibleText = await page.locator('body').innerText();
-      const proLinks = page.locator('a[href*="/pro"]:visible');
+      const proLinks = page.locator('a[href$="/access"]:visible');
       if (offersPro) {
-        expect(visibleText).toContain('Pro unlocks the full toolset and allowance.');
+        expect(visibleText).toContain('Enter an access code for the full toolset and allowance.');
         await expect(proLinks).toHaveCount(1);
       } else {
         expect(visibleText).not.toMatch(/\bPro\b/);

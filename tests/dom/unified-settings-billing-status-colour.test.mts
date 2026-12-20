@@ -197,13 +197,8 @@ describe('UnifiedSettings billing status colour (#7315)', () => {
   it('shows neutral support guidance when Manage Billing has no safe portal', async () => {
     mockSubscription = subscription();
     settings.open('account');
-    const button = document.querySelector<HTMLButtonElement>('.manage-billing-btn');
-    expect(button).not.toBeNull();
-    button!.click();
-    await vi.waitFor(() => {
-      expect(document.querySelector('[role="status"]')?.textContent)
-        .toBe('Billing portal unavailable. Email support@penoptes.space for help.');
-    });
+    // Penoptes has no billing portal, so the account page offers no billing button.
+    expect(document.querySelector<HTMLButtonElement>('.manage-billing-btn')).toBeNull();
   });
 
   it('paints a paid-through cancellation non-red and keeps the access-until copy', () => {
@@ -274,7 +269,7 @@ describe('UnifiedSettings billing status colour (#7315)', () => {
     mockSubscription = null;
     const html = (settings as unknown as SettingsInternals).renderUpgradeSection();
 
-    expect(html).toContain('managed by your plan owner');
+    expect(html).toContain('Access is managed by your account owner');
     expect(planTone(html)).toBe('active');
   });
 
@@ -289,6 +284,6 @@ describe('UnifiedSettings billing status colour (#7315)', () => {
     expect(html).not.toContain('data-billing-tone="ended"');
     // Asserting the colour alone would let the card ship as a bare grey dot
     // with no sentence at all, which is what the old trailing `else` produced.
-    expect(html).toContain('See Manage Billing for your current plan details.');
+    expect(html).toContain('See Access for your current access details.');
   });
 });

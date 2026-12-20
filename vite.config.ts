@@ -293,6 +293,8 @@ function stripStaticUmamiTagsPlugin(): Plugin {
 const PAGES_WITH_OWN_HEAD_META = new Set([
   'verify.html',
   'desktop-sign-in.html',
+  'access.html',
+  'admin.html',
   'mcp-grant.html',
   'mcp-upgrade.html',
 ]);
@@ -1475,6 +1477,8 @@ export default defineConfig(({ mode, command }) => {
           mcpUpgrade: resolve(__dirname, 'mcp-upgrade.html'),
           verify: resolve(__dirname, 'verify.html'),
           desktopSignIn: resolve(__dirname, 'desktop-sign-in.html'),
+          access: resolve(__dirname, 'access.html'),
+          admin: resolve(__dirname, 'admin.html'),
         },
         output: {
           // onlyExplicitManualChunks keeps the panel clusters from forming

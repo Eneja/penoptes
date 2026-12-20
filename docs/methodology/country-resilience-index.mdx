@@ -3,7 +3,7 @@ title: "Country Resilience Index"
 description: "Live resilience scoring with 170 of 196 countries ranked, using 72 indicators across 21 dimensions and 6 domains, with a monthly crawlable snapshot."
 ---
 
-_Methodology maintained by [Elie Habib](https://app.penoptes.space/blog/authors/elie-habib/), founder of Penoptes. Published revisions are recorded in the [corrections log](/corrections)._
+_Methodology based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Published revisions are recorded in the [corrections log](/corrections)._
 
 ## Start here
 
@@ -106,7 +106,7 @@ CRI is surfaced across three places in the product, all driven from the same cur
 - **Country Deep-Dive** — inside the per-country drill-down panel, CRI appears alongside CII (Country Instability Index) as a structural complement to the short-horizon stress signal. CII and CRI are intentionally **not interchangeable**: CII answers "how much stress is on this country right now?"; CRI answers "how well-positioned is this country to absorb and recover from shocks?"
 - **Map choropleth** — the resilience score drives a country-level choropleth layer on the main map. Toggle it from the map's layer panel or via Cmd+K.
 
-All three dashboard surfaces are free to view. Direct score and ranking API calls require the normal Pro/API auth path, while the runtime manifest is public at `/api/resilience/v1/get-runtime-manifest`; see [Resilience service](https://github.com/Eneja/penoptes/blob/main/docs/api/ResilienceService.openapi.yaml) for the HTTP contract.
+All three dashboard surfaces are available to invited users with access. Direct score and ranking API calls require the normal Pro/API auth path, while the runtime manifest is public at `/api/resilience/v1/get-runtime-manifest`; see [Resilience service](https://github.com/Eneja/penoptes/blob/main/docs/api/ResilienceService.openapi.yaml) for the HTTP contract.
 
 The Pro-only `/api/resilience/v1/get-resilience-indicators` method explains one country across the complete 72-row registry. It reports the exact normalized component scores and runtime weights used by the active scorer, then reconciles post-policy effective contributions to each published dimension score. Rows also distinguish observed, imputed, missing, fallback, source-failure, inactive, retired, and not-applicable states. The existing `get-resilience-score` response remains unchanged. Raw source values are selective and fail closed under the [indicator redistribution audit](./resilience-indicator-licensing.mdx); restricted rows still return Penoptes's normalized score, contribution, source attribution, and source year when known.
 

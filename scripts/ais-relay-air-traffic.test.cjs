@@ -163,7 +163,7 @@ function spawnRelay(redis, extraEnv) {
       AIR_TRAFFIC_RETRY_DELAY_MS: '20',
       RELAY_TEST_CLOCK_START_MS: String(Date.UTC(2026, 10, 13, 20, 30)),
       RELAY_TEST_CLOCK_RATE: '300',
-      NODE_OPTIONS: `--require=${path.join(__dirname, 'ais-relay-test-preload.cjs')}`,
+      NODE_OPTIONS: `--require="${path.join(__dirname, 'ais-relay-test-preload.cjs')}"`,
       ...extraEnv,
     },
     stdio: ['ignore', 'pipe', 'pipe'],

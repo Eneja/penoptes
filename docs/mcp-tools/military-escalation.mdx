@@ -15,7 +15,7 @@ Observed military aircraft from the seeded flight snapshot: total, type breakdow
 **Parameters (tool-specific):** none.
 
 - **API endpoints:** none (MCP-only derived analysis).
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis over `military:flights:v1`; no new provider or seeder.
 - **Freshness budget:** flights **30 min** before `stale: true`; `cached_at` is derived from `seed-meta:military:flights.fetchedAt`, not the snapshot’s `fetchedAt`. Missing or invalid seed metadata yields `cached_at: null` and `stale: true`.
 - **Coverage:** `data.coverage` preserves `global` or `regional`; absent or unrecognized scope becomes `unknown`. Regional and unknown scope set `data.partial: true`, so counts describe an observed subset, never a worldwide total. Global scope still does not imply every military aircraft is observable. Coverage and freshness are independent. Missing snapshots fail explicitly.
@@ -35,7 +35,7 @@ Military surge watch: per-theater aircraft postures (fighters, tankers, AWACS, r
 | `theater` | string | Filter to one theater by id or name substring (case-insensitive). |
 
 - **API endpoints:** none (MCP-only derived analysis; posture aggregates are also served by `get_military_posture`).
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis — shared dashboard engine over Redis seed caches.
 - **Freshness budget:** flights **30 min**, theater posture **60 min** before `stale: true`.
 
@@ -67,7 +67,7 @@ Return the seeded theater posture assessment: for each global theater (Iran, Tai
 | `limit` | number | Cap the theaters list to at most this many items (default 30, pass 0 for no cap). |
 
 - **API endpoints:** `GET /api/military/v1/get-theater-posture`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **2 h** before `stale: true` is flagged (set by the seeder cron's expected interval).
 
@@ -98,7 +98,7 @@ Hotspot escalation scores: the 29 curated intelligence hotspots ranked on the do
 | `limit` | number | Maximum hotspots returned, highest `combinedScore` first; omitted, 0 or a negative value returns all 29. |
 
 - **API endpoints:** none (MCP-only derived analysis).
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis — shared dashboard engine over Redis seed caches.
 - **Freshness budget:** up to **30 min** for news/risk/flights, **120 min** for unrest before `stale: true`.
 
@@ -137,7 +137,7 @@ In events mode, conflict rows are one per location, folded using coordinates rou
 | `limit` | number | Cap locations after conflict folding (default 20, pass 0 for no cap). Use a limit or `jmespath` to stay within the output budget. |
 
 - **API endpoints:** `GET /api/displacement/v1/get-population-exposure`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis — shared exposure core; events mode reads Redis seed caches.
 - **Freshness budget:** per-feed (earthquakes 30 min, wildfires 360 min, conflicts 1440 min); point and countries modes are computed, `cached_at: null`.
 
@@ -173,7 +173,7 @@ Pass `countries` to compare subsea cable exposure. Each `data.exposure` entry li
 | `countries` | array | Up to 10 countries (ISO alpha-2, alpha-3 or English name) for the per-country cable exposure comparison in `data.exposure`. Combines with the cut arguments. |
 
 - **API endpoints:** none (MCP-only derived analysis).
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis — dependency graph built per request from the seeded cable table.
 - **Freshness budget:** up to **25200 min** (~17.5 days) for the weekly cable table before `stale: true`.
 
@@ -208,7 +208,7 @@ does not expose detailed bilateral trade rows or operator-only source health.
 
 - **Parameters:** none, apart from the optional common `jmespath` projection.
 - **API endpoint:** `GET /api/intelligence/v1/get-china-decision-signals`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** canonical RPC over the Railway-composed cache.
 - **Refresh cadence:** every **15 min**; each group can degrade independently.
 
@@ -241,7 +241,7 @@ The weekly view adds `weekly.cii_movers` with up to five risers and five fallers
 | `movers_days` | integer | Weekly CII comparison window, 7-90 days, default 7; rejected with the today view |
 
 - **API endpoints:** none (MCP-only derived analysis).
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis — shared digest core over seven Redis seed caches.
 - **Freshness budget:** per-feed (30-360 min); `stale: true` when any contributing feed exceeds its budget.
 
@@ -274,7 +274,7 @@ Geographic signal convergence: one-degree grid cells where protests, military fl
 | `min_domains` | number | Distinct signal domains required per cell, 2-5 (default 3). With the current four feeds, 5 is a compatibility safety threshold that yields no alerts. |
 
 - **API endpoints:** none (MCP-only derived analysis).
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis — shared dashboard engine over Redis seed caches.
 - **Freshness budget:** per-feed (flights 30 min, unrest 120 min, earthquakes 30 min, fleet 720 min); `stale: true` when any feed exceeds its budget.
 
@@ -305,7 +305,7 @@ Focal-point detection: entities where news coverage and live map signals converg
 | `limit` | number | Maximum focal points returned, highest `focalScore` first; omitted means 10, and 0 or a negative value returns all. |
 
 - **API endpoints:** none (MCP-only derived analysis).
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** derived analysis — shared dashboard engine over Redis seed caches.
 - **Freshness budget:** up to **30 min** per contributing feed before `stale: true`.
 

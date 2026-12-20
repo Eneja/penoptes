@@ -43,7 +43,7 @@ describe('resolveCheckoutReturnOrigin (#5911)', () => {
     it(`replaces the desktop WebView origin ${webviewOrigin}, which serves no dashboard`, () => {
       assert.equal(
         resolveCheckoutReturnOrigin(webviewOrigin, true),
-        'https://penoptes.space',
+        'https://app.penoptes.space',
       );
     });
   }
@@ -57,7 +57,7 @@ describe('resolveCheckoutReturnOrigin (#5911)', () => {
         resolveCheckoutReturnOrigin('tauri://localhost', true),
         DESKTOP_CHECKOUT_SOURCE,
       ),
-      'https://penoptes.space/dashboard?wm_checkout=return&wm_src=desktop',
+      'https://app.penoptes.space/dashboard?wm_checkout=return&wm_src=desktop',
     );
   });
 });

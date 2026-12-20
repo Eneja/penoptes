@@ -81,7 +81,9 @@ const LAPSED_HINT_KEY = 'wm-pro-banner-lapsed';
 
 /** The promotion the free banner advertises now, or null. */
 function bannerPromo(): PromoCampaign | null {
-  return activePromo(Date.now());
+  // Penoptes has no paid plans or promotions.
+  void activePromo;
+  return null;
 }
 
 function readStoredInstant(key: string): number {
@@ -423,7 +425,7 @@ export function showProBanner(container: HTMLElement): void {
   trackGateHit('pro-banner');
   setReservation(true);
 
-  const ctaHref = returning ? getReactivationHref(subscription?.planKey) : '/pro#pricing';
+  const ctaHref = returning ? getReactivationHref(subscription?.planKey) : '/access';
   const banner = document.createElement('div');
   banner.className = 'pro-banner';
   banner.dataset.billingState = returning ? 'lapsed' : 'upgrade';

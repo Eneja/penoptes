@@ -3224,7 +3224,7 @@ describe('docker-publish conditions', () => {
     for (const command of ['node scripts/check-crawlable-live-pulse.mjs', 'node scripts/github-stars-snapshot.mjs']) {
       const gate = job.steps.findIndex((step) => step.run === command);
       assert.ok(gate >= 0 && gate < firstBuild, `${command} must run before the first Docker build`);
-      assert.equal(job.steps[gate].if, "matrix.image == 'worldmonitor-selfhosted'");
+      assert.equal(job.steps[gate].if, "matrix.image == 'penoptes-selfhosted'");
       assert.equal(job.steps[gate]['continue-on-error'], undefined);
     }
   });
@@ -3239,7 +3239,7 @@ describe('docker-publish conditions', () => {
       {
         steps: (Object.values(selfHosted.jobs) as Array<{ steps?: Array<Record<string, any>> }>)
           .find((job) => job.steps?.some((step) => step.run === 'node scripts/check-crawlable-live-pulse.mjs'))!.steps!,
-        gate: "github.ref_type == 'tag' && matrix.image == 'worldmonitor-selfhosted'",
+        gate: "github.ref_type == 'tag' && matrix.image == 'penoptes-selfhosted'",
       },
     ];
     for (const { steps, gate } of jobs) {
@@ -3654,7 +3654,12 @@ describe('scheduled workflows run only in the upstream repository', () => {
       const on = workflow.on ?? workflow[true as unknown as string];
       if (!on || typeof on !== 'object' || !('schedule' in on)) continue;
       for (const [jobId, job] of Object.entries(workflow.jobs as Record<string, { if?: unknown }>)) {
-        if (!String(job.if ?? '').includes(FORK_GUARD)) missing.push(`${name}#${jobId}`);
+        // Penoptes builds its desktop releases from Eneja/penoptes, so those jobs
+        // carry the guard for that repository.
+        const guard = name === 'desktop-release-train.yml'
+          ? "github.event_name != 'schedule' || github.repository == 'Eneja/penoptes'"
+          : FORK_GUARD;
+        if (!String(job.if ?? '').includes(guard)) missing.push(`${name}#${jobId}`);
       }
     }
     assert.deepEqual(missing, [], `add \`(${FORK_GUARD})\` to the job-level if of: ${missing.join(', ')}`);

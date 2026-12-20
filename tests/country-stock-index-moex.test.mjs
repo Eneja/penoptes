@@ -78,7 +78,7 @@ test('requests the ISS history window with the join columns and a User-Agent, an
   assert.equal(url.searchParams.get('from'), '2026-09-14');
   assert.equal(url.searchParams.get('till'), '2026-10-29');
   assert.equal(calls[0].url, moexHistoryUrl('IMOEX', now));
-  assert.match(calls[0].headers['User-Agent'], /WorldMonitor/);
+  assert.match(calls[0].headers['User-Agent'], /Penoptes/);
 
   await assert.rejects(fetchMoexCountryStockIndexSnapshot(RU, { fetchImpl: async () => ({ ok: false, status: 503 }) }), /HTTP 503/);
   await assert.rejects(fetchMoexCountryStockIndexSnapshot(RU, { fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({}) }) }), /insufficient market data/);

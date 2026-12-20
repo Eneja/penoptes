@@ -97,7 +97,12 @@ jobs:
               www|finance|tech|commodity|energy|happy) ;;
               *) echo "::error::Unknown monitor '$host'"; exit 1 ;;
             esac
-            target="https://$host.penoptes.space"
+            # Upstream `www.` maps to `app.` on Penoptes.
+            if [ "$host" = www ]; then
+              target="https://app.penoptes.space"
+            else
+              target="https://$host.penoptes.space"
+            fi
             agent-browser --session plan open "$target/dashboard" > /dev/null
             # The app writes its catalog during boot; a slow boot gets up to a minute. The planner fails the run
             # if a monitor still has none, so a monitor never silently drops out of the review.

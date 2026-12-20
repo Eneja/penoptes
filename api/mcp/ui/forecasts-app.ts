@@ -616,7 +616,7 @@ const RENDER = `
 `;
 
 export const FORECASTS_APP_HTML = buildAppHtml({
-  title: 'Forecasts — WorldMonitor',
+  title: 'Forecasts — Penoptes',
   appName: 'worldmonitor-forecasts',
   styles: STYLES,
   body: BODY,

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,7 +24,7 @@ import {
 const FIXTURES = 'tests/fixtures/gsc/';
 const QUERY_SET = 'docs/research/seo-ai-visibility/query-sets/seo-ai-visibility-v1.json';
 const silent = () => {};
-const repoPath = (relativePath) => new URL(`../${relativePath}`, import.meta.url).pathname;
+const repoPath = (relativePath) => fileURLToPath(new URL(`../${relativePath}`, import.meta.url));
 
 const fixtureSnapshot = async () => {
   const { snapshot, markdown } = await runCli(

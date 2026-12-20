@@ -20,7 +20,7 @@ API Business and Enterprise callers (agents, scripts, SDKs) can present an API k
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
-Issue a key at https://app.penoptes.space/pro. The key's owner must be on API Business or Enterprise.
+Issue a key at https://app.penoptes.space/access. The key's owner must be on API Business or Enterprise.
 
 ## Endpoint
 

@@ -3492,12 +3492,12 @@ describe('crawlable corpus generator', () => {
         assert.ok(country.identity.officialName, `${country.code} must retain an official name`);
         for (const legacySlug of country.legacySlugs) {
           assert.ok(
-            redirectPairs.has(`/countries/${legacySlug} -> /countries/${country.slug}/`),
-            `${legacySlug} must permanently redirect to ${country.slug}`,
+            redirectPairs.has(`/countries/${legacySlug} -> /dashboard`),
+            `${legacySlug} must permanently redirect to the dashboard, because Penoptes does not serve country pages`,
           );
           assert.ok(
-            redirectPairs.has(`/countries/${legacySlug}/ -> /countries/${country.slug}/`),
-            `${legacySlug}/ must permanently redirect to ${country.slug}/`,
+            redirectPairs.has(`/countries/${legacySlug}/ -> /dashboard`),
+            `${legacySlug}/ must permanently redirect to the dashboard, because Penoptes does not serve country pages`,
           );
         }
         const route = `/countries/${country.slug}/`;
@@ -6256,7 +6256,7 @@ describe('crawlable corpus generator', () => {
         window.close();
       }
     }
-    assert.equal(titles.get('/sources/energy/'), 'Energy & Commodities Data Sources | Penoptes');
+    assert.equal(titles.get('/sources/energy/'), 'Energy & Commodities: Data Sources and Providers | Penoptes');
     assert.equal(titles.get('/sources/china/'), 'China Coverage: Data Sources and Providers | Penoptes');
 
     const sourcesHtml = read(outDir, 'sources/index.html');

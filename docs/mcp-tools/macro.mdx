@@ -21,7 +21,7 @@ The default bundle covers rates, economic calendars, official China macro indica
 | `limit` | number | Cap each list dataset (calendar, spending, earnings) to at most this many items (default 30, pass 0 for no cap). |
 
 - **API endpoints:** `GET /api/economic/v1/get-china-macro-snapshot`, `GET /api/economic/v1/get-ecb-fx-rates`, `GET /api/economic/v1/get-economic-calendar`, `GET /api/economic/v1/get-eu-yield-curve`, `GET /api/economic/v1/list-fuel-prices`, `GET /api/market/v1/get-cot-positioning`, `GET /api/market/v1/list-earnings-calendar`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **1 d** before `stale: true` is flagged (set by the seeder cron's expected interval).
 - **Per-dataset caveat:** the single `stale` flag is derived from a subset of these sub-datasets, so it is not a per-dataset guarantee. `cbr-rates` is not one of them — it is published daily on a 3-day staleness budget with a 14-day content-age contract, both monitored on `/api/health` rather than through this flag. Read `cbr-rates.effectiveDate` when the age of that dataset specifically matters.
@@ -87,7 +87,7 @@ Each Eurostat country entry carries `value`, `priorValue`, `hasPrior`, `date`, `
 The IMF maps are keyed by ISO-2 and the Eurostat maps by Eurostat geo code, so one `countries: ["Greece"]` call returns `GR` in the IMF datasets and `EL` in the Eurostat ones.
 
 - **API endpoints:** none directly — reads from bootstrap-aggregate cache keys (no 1:1 REST endpoint).
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** per dataset — IMF **70 d**, `house-prices` **50 d**, `gov-debt-q` **14 d**, `industrial-production` **5 d**. A call reads, and judges `stale` on, only the datasets it selects; omitting `dataset` judges all seven.
 
@@ -135,7 +135,7 @@ Formerly `get_tariff_trends`. A call to that old name with only the tariffs data
 | `limit` | number | Cap each list dataset (BigMac countries, debt entries) to at most this many items (default 30, pass 0 for no cap). |
 
 - **API endpoints:** `GET /api/economic/v1/get-fao-food-price-index`, `GET /api/economic/v1/get-national-debt`, `GET /api/economic/v1/list-bigmac-prices`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** per sub-dataset — BigMac **7 d**, FAO FFPI and national debt **60 d** each. The single `stale` flag ORs all three checks: it flips as soon as any one sub-dataset exceeds its own budget.
 
@@ -172,7 +172,7 @@ Works for any economy and any pair: pass several `country` values to compare, ad
 | `limit` | number | Cap the ranking to this many countries (default 30, pass 0 for no cap). Ignored with country. |
 
 - **API endpoints:** `GET /api/economic/v1/get-capital-flows`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis.
 - **Freshness budget:** **10 d** since the last weekly seed, plus a content-age check: `stale` flips when the newest IMF BOP quarter is more than 12 months old.
 

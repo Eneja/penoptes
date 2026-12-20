@@ -11,7 +11,7 @@ describe('MCP serverInfo metadata', () => {
   it('keeps name and version and adds a human title, description and website', () => {
     assert.equal(SERVER_INFO.name, SERVER_NAME);
     assert.equal(SERVER_INFO.version, SERVER_VERSION);
-    assert.equal(SERVER_INFO.title, 'WorldMonitor');
+    assert.equal(SERVER_INFO.title, 'Penoptes');
     assert.ok(SERVER_INFO.description.length >= 60 && SERVER_INFO.description.length <= 400);
     assert.equal(SERVER_INFO.websiteUrl, 'https://app.penoptes.space');
   });

@@ -135,6 +135,21 @@ export const ACCOUNT_DELETION_REGISTRY: readonly RegistryEntry[] = [
     notes: "Pending dunning email retry payloads; cleared on send or account deletion",
   },
   {
+    target: "accessCodeRedemptions",
+    action: "delete",
+    notes: "Access-code redemptions belonging to the deleted account",
+  },
+  {
+    target: "accessCodes",
+    action: "retain",
+    notes: "Superadmin-issued access codes; createdBy names the issuing superadmin",
+  },
+  {
+    target: "guestKeys",
+    action: "retain",
+    notes: "Superadmin-issued guest keys; they belong to no user account",
+  },
+  {
     target: "customers",
     action: "anonymize",
     notes: "Keep dodoCustomerId and contact email; tombstone userId",

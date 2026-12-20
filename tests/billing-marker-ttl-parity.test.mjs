@@ -5,6 +5,7 @@
 // to either copy desyncs the denial contract between surfaces; this test
 // makes that drift red instead of silent.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { strict as assert } from 'node:assert';
 
@@ -129,7 +130,7 @@ test('exactly four files derive the entitlements cache key', async () => {
   // in the repo would be invisible to it — the drift would be silent in exactly
   // the way #5600 was. Pin the count repo-wide.
   const { execFileSync } = await import('node:child_process');
-  const root = new URL('../', import.meta.url).pathname;
+  const root = fileURLToPath(new URL('../', import.meta.url));
   const out = execFileSync(
     'git',
     ['grep', '-l', '-F', 'entitlements:${', '--', 'api', 'server', 'convex', 'src', 'scripts'],

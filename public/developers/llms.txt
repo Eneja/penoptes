@@ -2,7 +2,7 @@
 
 > Section-scoped llms.txt for the developer surface — the MCP server, REST API, SDKs, CLI, sandbox, and agent skills that expose Penoptes's real-time global-intelligence data as structured JSON. Fetch this file instead of the site-wide briefing when the task is "build against or integrate Penoptes".
 
-All developer surfaces share one tool inventory and one auth model (OAuth 2.1 `scope=mcp` for MCP; API key `X-WorldMonitor-Key: wm_<40-hex>` for REST, a paid feature). `get_sources` is daily-quota-free; anonymous calls use a separate fail-closed 10/minute/IP ceiling. `get_sources` needs no account. A free Penoptes account can call the cached-data tools (marked `free-account` in the server card) within a daily allowance; the remaining tools need a paid plan. Sign in with OAuth — no API key needed. Every surface returns source-attributed structured JSON and supports server-side JMESPath projection.
+All developer surfaces share one tool inventory and one auth model (OAuth 2.1 `scope=mcp` for MCP; API key `X-WorldMonitor-Key: wm_<40-hex>` for REST, a paid feature). `get_sources` is daily-quota-free; anonymous calls use a separate fail-closed 10/minute/IP ceiling. Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access). Every surface returns source-attributed structured JSON and supports server-side JMESPath projection.
 
 ## Build Surfaces
 
@@ -12,7 +12,7 @@ All developer surfaces share one tool inventory and one auth model (OAuth 2.1 `s
 - [Incident feed](https://app.penoptes.space/docs/incident-feed): the conflict, unrest, news-cluster and event-history endpoints for feeding incidents into your own app — record fields, filters, retention per feed, signed webhooks, SDK calls and self-serve plans
 - [CLI](https://www.npmjs.com/package/worldmonitor): `npx worldmonitor tools` lists every tool with no key; `npm install -g worldmonitor` installs the command; `brew install worldmonitor` installs it with Homebrew (https://formulae.brew.sh/formula/worldmonitor)
 - [SDKs](https://app.penoptes.space/sdks.md): Python `pip install worldmonitor-sdk` · Ruby `gem install worldmonitor` · Go `go get github.com/Eneja/penoptes/sdk/go` · JavaScript (npm `worldmonitor`) · Rust `cargo add worldmonitor`
-- [Agent Skills](https://penoptes.space/.well-known/agent-skills/index.json): installable skills manifest — `npx skills add koala73/worldmonitor`
+- [Agent Skills](https://penoptes.space/.well-known/agent-skills/index.json): installable skills manifest — `npx skills add Eneja/penoptes`
 - [Agent Plugin metadata](https://app.penoptes.space/plugin.json): public metadata for the Agent Plugins 1.0.0 repository package. Install from https://github.com/Eneja/penoptes (root `plugin.json`, `mcp.json`, and `skills/*/SKILL.md` live in the repository, not as sibling HTTP files)
 
 ## Test Without a Key
@@ -24,8 +24,8 @@ All developer surfaces share one tool inventory and one auth model (OAuth 2.1 `s
 
 ## Auth, Limits, Support
 
-- [auth.md](https://app.penoptes.space/auth.md): agent auth walkthrough — API keys and OAuth 2.1 with dynamic client registration; issue a key at https://app.penoptes.space/pro
-- [pricing.md](https://app.penoptes.space/pricing.md): machine-readable plans and limits · live catalog: https://app.penoptes.space/api/product-catalog
+- [auth.md](https://app.penoptes.space/auth.md): agent auth walkthrough — API keys and OAuth 2.1 with dynamic client registration; issue a key at https://app.penoptes.space/access
+- [Access](https://app.penoptes.space/access): enter an account access code or a guest key · live catalog: https://app.penoptes.space/api/product-catalog
 - [support.md](https://app.penoptes.space/support.md): support channels · status: https://status.penoptes.space
 
 ## Related Section Files

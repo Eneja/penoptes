@@ -4,7 +4,7 @@
 // resolve that import and will fail with ERR_MODULE_NOT_FOUND — this is
 // expected; use tsx (the project's standard test runner).
 import { strict as assert } from 'node:assert';
-import { afterEach, describe, it } from 'node:test';
+import { afterEach, beforeEach, describe, it } from 'node:test';
 import { Ratelimit } from '@upstash/ratelimit';
 import handler, {
   buildJsonRpcError,
@@ -19,6 +19,11 @@ import { CACHE_POLICY_HEADER_NAME, CDN_CACHE_HEADERS } from './helpers/shared-ca
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 const originalSlidingWindow = Ratelimit.slidingWindow;
+
+beforeEach(() => {
+  // The documentation MCP endpoint forwards to the separate Penoptes Mintlify project.
+  process.env.PENOPTES_DOCS_ORIGIN = 'https://penoptes.mintlify.app';
+});
 
 function clearUpstashEnv() {
   // This suite assumes Redis is absent so checkScopedRateLimit fails open
@@ -339,7 +344,7 @@ describe('docs-mcp handler', () => {
     );
     assert.equal(res.status, 200);
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, 'https://worldmonitor.mintlify.dev/docs/mcp');
+    assert.equal(calls[0].url, 'https://penoptes.mintlify.app/docs/mcp');
     const text = await res.text();
     const data = JSON.parse(text.split('\n').find((l) => l.startsWith('data: ')).slice('data: '.length));
     assert.deepEqual(data, buildJsonRpcError(1, -32602, 'Tool nope not found'));
@@ -529,7 +534,7 @@ describe('docs-mcp browser navigation', () => {
       const res = await handler(get(accept));
       assert.equal(res.status, 200);
       assert.equal(calls.length, 1);
-      assert.equal(calls[0].url, 'https://worldmonitor.mintlify.dev/docs/mcp');
+      assert.equal(calls[0].url, 'https://penoptes.mintlify.app/docs/mcp');
     });
   }
 });

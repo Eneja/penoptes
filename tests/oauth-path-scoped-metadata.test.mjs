@@ -68,7 +68,7 @@ describe('protected-resource metadata — path-scoped /mcp document', () => {
     assert.equal(res.status, 200);
     const json = await res.json();
     assert.equal(json.resource, 'https://penoptes.space/api');
-    assert.equal(json.api_key_registration_uri, 'https://app.penoptes.space/pro');
+    assert.equal(json.api_key_registration_uri, 'https://app.penoptes.space/access');
   });
 
   it('a spoofed Host is not reflected into the path-scoped resource', async () => {

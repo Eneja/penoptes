@@ -85,7 +85,7 @@ export function legalHistoryUrl(docPath: string): string {
  * would trip the shell-namespace byte budget for a line that must never fail to
  * render.
  */
-export const CHECKOUT_CONSENT_LEAD = 'By subscribing you agree to the';
+export const CHECKOUT_CONSENT_LEAD = 'By continuing you agree to the';
 /**
  * Points at the EULA, not the Terms: the licence is the document carrying the
  * plan scopes, the seat rules and the redistribution limits a buyer is agreeing

@@ -10,7 +10,7 @@ The `curl` examples assume `export WM_KEY="wm_…"`. With an OAuth token, replac
 
 ### `get_no2_activity`
 
-Industrial activity direction from Sentinel-5P tropospheric NO2 for 167 countries and 32 industrial clusters: the latest 56-day window against the same dates in the prior three years, as changePercent and a direction after a 10% dead band. A region with no reading carries an exclusion; baseline_backfill_pending is expected while prior years are still being fetched, not a fault. Filter by country_code (the country plus its clusters), region_id or kind. Daily seed, never a live Copernicus call; reproduce attribution. Requires a paid plan; one downstream fetch, weight 2 on API plans. Read-only.
+Industrial activity direction from Sentinel-5P tropospheric NO2 for 167 countries and 32 industrial clusters: the latest 56-day window against the same dates in the prior three years, as changePercent and a direction after a 10% dead band. A region with no reading carries an exclusion; baseline_backfill_pending is expected while prior years are still being fetched, not a fault. Filter by country_code (the country plus its clusters), region_id or kind. Daily seed, never a live Copernicus call; reproduce attribution. Requires an access code; one downstream fetch, weight 2 on API plans. Read-only.
 
 Each region reports `windowStart`, `windowEnd`, `validDays` (days with enough cloud-free, quality-filtered pixels), the mean NO2 column in mol/m2, the prior years that entered the baseline, `changePercent`, `signalValue` (the change outside the 10% dead band, 0 inside it) and `direction` (`strengthening`, `weakening`, `unchanged`). A region without a reading has `direction: null` and an `exclusion` from the closed vocabulary `request_failed`, `baseline_backfill_pending`, `insufficient_valid_days`, `insufficient_baseline_years`. The response carries `method` (the constants pinned by the route's `methodVersion`), `generatedAt`, `stale` (true past the 72 h health budget) and the required credit line in `attribution`, for example "Contains modified Copernicus Sentinel data 2023-2026". See [China activity nowcast methodology](/methodology/china-activity-nowcast#satellite-no2) for the method.
 
@@ -25,7 +25,7 @@ Each region reports `windowStart`, `windowEnd`, `validDays` (days with enough cl
 **Response distinctions:** `unavailableReason` is the closed `No2ActivityUnavailableReason` enum from the RPC. `NO2_ACTIVITY_UNAVAILABLE_REASON_NOT_COVERED` is a contract answer (the filters name no registered region, a retry cannot help) with `upstreamUnavailable: false`. `NO2_ACTIVITY_UNAVAILABLE_REASON_INVALID_REQUEST` is a client error (a malformed filter reached the handler directly; the gateway answers HTTP 400 first) with `upstreamUnavailable: false`. The remaining reasons name faults (`seed_missing`, `invalid_dataset`, `cache_unavailable`) with `upstreamUnavailable: true`. A per-region `exclusion` never withholds the response: `baseline_backfill_pending`, `insufficient_valid_days` and `insufficient_baseline_years` mean the method refused a reading it cannot support, while `request_failed` means that region's own source refresh has been failing for longer than the retained data lasts.
 
 - **API endpoint:** `GET /api/economic/v1/get-no2-activity`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC proxy over the canonical NO2 activity route (the handler owns filtering, contract validation and miss classification).
 - **Freshness budget:** up to **72 h** before `stale` (daily seeder cadence times three, matching `/api/health`).
 
@@ -55,7 +55,7 @@ Country age structure, education capacity, and industrial-workforce observations
 | `country_code` | string | yes | ISO alpha-2 or alpha-3 code, or a country name in any supported dashboard locale (e.g. `"Egypt"`, `"مصر"`). |
 
 - **API endpoint:** `GET /api/resilience/v1/get-demographics-capability`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** subscription RPC proxy over the annual demographics seed.
 - **Freshness:** read each observation's `year`; it is the source observation year, not the seed run year. Stage metadata reports whether the current snapshot is `fresh`, retained a last-good stage, or is unavailable.
 
@@ -91,7 +91,7 @@ Return the frozen v1 scorecard. Pass one of a country code, an official bloc pre
 Two selectors in one call return Invalid params before any allowance is spent.
 
 - **API endpoints:** `GET /api/scorecard/v1/get-five-factor-scorecard`, `GET /api/scorecard/v1/get-bloc-scorecard`, `GET /api/scorecard/v1/list-five-factor-scorecards` — free for anonymous REST callers.
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument; use `jmespath` to trim evidence.
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument; use `jmespath` to trim evidence.
 - **Kind:** canonical RPC proxy over `scorecard:five-factor:v1`; it does not fetch source datasets at request time.
 - **Freshness:** daily seed with a 36-hour freshness budget. Read `computedAt`, `methodologyVersion`, and the seed health metadata separately when operational freshness matters.
 
@@ -153,7 +153,7 @@ Explain one country's Country Resilience Index score across the complete 72-row 
 | `country_code` | string | yes | ISO alpha-2 or alpha-3 code, or a country name in any supported dashboard locale (e.g. `"Egypt"`, `"مصر"`). |
 
 - **API endpoint:** `GET /api/resilience/v1/get-resilience-indicators`
-- **Access:** `subscription` — requires a Pro subscription on both the REST and MCP paths.
+- **Access:** `subscription` — requires an access code on both the REST and MCP paths.
 - **Kind:** request-local trace of the scorer branch that actually ran; it is not a second scoring implementation.
 - **Freshness:** reads the immutable trace generation referenced by the six-hour public score cache. The trace lives in a separate seven-hour sidecar so score and ranking reads stay small.
 - **Spoken mode:** `response_mode: "spoken"` returns 2-3 sentences: the number of scored dimensions and the data snapshot month, the two strongest and two weakest dimensions in plain words, and how many indicators are directly observed. Citations are the score plus each distinct indicator source with URL and retrieval time.
@@ -192,7 +192,7 @@ Country shares of mine and refinery production, plus HHI, from the annual USGS M
 | `stage` | string: mine / refinery | no | Restrict to one stage |
 
 - **API endpoints:** `GET /api/supply-chain/v1/get-mineral-production`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** RPC fetch — proxies `GET /api/supply-chain/v1/get-mineral-production`, which serves the Redis seed `supply-chain:mineral-production:v1`. An `_execute` tool, hence `subscription` access and no `summary` argument.
 - **Freshness budget:** annual MCS edition. Withheld USGS values stay flagged and are never treated as zero.
 
@@ -223,7 +223,7 @@ A curated, static list of 71 major mine sites with coordinates, country, mineral
 | `country` | string | no | Filter by country name (e.g. "Australia", "Chile") |
 
 - **API endpoints:** none — this tool reads no cache and makes no HTTP fetch.
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** static registry — filters the bundled `MINING_SITES_RAW` constant (in-memory, ships with the MCP server's edge bundle). Sub-millisecond, no upstream call. The dataset updates only when the MCP server is redeployed with a refreshed registry. Implemented as an `_execute` tool, so its access class is `subscription` and it takes no `summary` argument despite making no fetch.
 
 <CodeGroup>

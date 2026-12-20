@@ -37,9 +37,9 @@ Pro 订阅者无需粘贴任何 API key 即可接入 Claude Desktop / Cursor / c
 | `https://penoptes.space/.well-known/oauth-protected-resource/mcp` | MCP 端点的资源服务器元数据（RFC 9728），其 `resource` 为 `https://penoptes.space/mcp`；`401` 质询即指向此文档 |
 | `https://penoptes.space/.well-known/oauth-protected-resource` | 源站的资源服务器元数据（RFC 9728），保留给在路径限定文档出现之前已完成发现的客户端 |
 
-服务器标识：`worldmonitor` v1.64.0。
+服务器标识：`worldmonitor` v1.65.0。
 
-注册表登记：该服务器以 `app.worldmonitor/mcp` 之名发布于[官方 MCP 注册表](https://registry.modelcontextprotocol.io/v0/servers?search=worldmonitor) —— 这是一个经过域名验证的命名空间，因此通过注册表解析服务器的客户端获得的端点和元数据与上方的服务器卡片一致 —— 并在 [Smithery](https://smithery.ai/servers/worldmonitor/wm-mcp)、[mcp.so](https://mcp.so/server/world-monitor) 和 [ChatGPT 插件目录](https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba) 上列出。
+Penoptes MCP 服务器地址为 `https://penoptes.space/mcp`。服务器卡片位于 https://penoptes.space/.well-known/mcp/server-card.json。设置步骤见 https://app.penoptes.space/mcp-setup。
 
 ### 协议协商
 
@@ -206,8 +206,7 @@ Penoptes 还会在 Settings 中显示当前的 MCP 套餐限额通知，并在�
 
 Claude 目录提供两种使用 Penoptes 的方式，选择其中一种即可。
 
-- [Penoptes MCP 连接器](https://claude.ai/directory/world-monitor) 使用 `penoptes.space` 上的 `/mcp/claude` 路径，提供新闻摘要、市场报价等工具和预设提示词。
-- [Penoptes 插件](https://claude.ai/plugins/id/5c3272eb-b95f-45f5-ae17-8bfe98582990%40anthropic-plugin-directory) 内含标准的 `/mcp` 连接和多项技能。例如，`chokepoint-check` 技能会引导 Claude 生成航运受阻报告，并注明数据来源和观测时间。
+- 在 Claude 中将 Penoptes 添加为[自定义连接器](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp)，地址为 `https://penoptes.space/mcp`。它提供新闻摘要、市场报价等工具和预设提示词。
 
 如需跳过目录，自行添加连接器，请按以下步骤操作。
 
@@ -225,7 +224,7 @@ Claude 目录提供两种使用 Penoptes 的方式，选择其中一种即可。
 ```json
 {
   "mcpServers": {
-    "worldmonitor": {
+    "penoptes": {
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://penoptes.space/mcp", "--header", "X-WorldMonitor-Key:wm_YOUR_KEY"]
     }
@@ -239,8 +238,8 @@ Claude 目录提供两种使用 Penoptes 的方式，选择其中一种即可。
 ### Codex
 
 ```bash
-codex mcp add worldmonitor --url https://penoptes.space/mcp
-codex mcp login worldmonitor
+codex mcp add penoptes --url https://penoptes.space/mcp
+codex mcp login penoptes
 ```
 
 CLI、IDE 扩展与 Codex 应用读取同一份 `~/.codex/config.toml`。
@@ -248,7 +247,7 @@ CLI、IDE 扩展与 Codex 应用读取同一份 `~/.codex/config.toml`。
 ### Claude Code
 
 ```bash
-claude mcp add --transport http worldmonitor https://penoptes.space/mcp
+claude mcp add --transport http penoptes https://penoptes.space/mcp
 ```
 
 然后在 Claude Code 中运行 `/mcp` 并选择 **Authenticate**。
@@ -260,7 +259,7 @@ claude mcp add --transport http worldmonitor https://penoptes.space/mcp
 ```json
 {
   "mcpServers": {
-    "worldmonitor": {
+    "penoptes": {
       "url": "https://penoptes.space/mcp"
     }
   }
@@ -271,7 +270,7 @@ Cursor Agents、Cursor 网页版与 Grok Bot 使用同一 URL，并通过 Cursor
 
 ### 其他托管客户端
 
-ChatGPT、Grok、Perplexity、Mistral Le Chat、Devin、Google Antigravity 与 VS Code：将 `https://penoptes.space/mcp` 添加为自定义连接器或远程 MCP 服务器。ChatGPT 的[插件目录](https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba)中也收录了 Penoptes。注册接受 [Redirect URI 允许列表](#redirect-uri-允许列表) 中列出的回调地址。
+ChatGPT、Grok、Perplexity、Mistral Le Chat、Devin、Google Antigravity 与 VS Code：将 `https://penoptes.space/mcp` 添加为自定义连接器或远程 MCP 服务器。注册接受 [Redirect URI 允许列表](#redirect-uri-允许列表) 中列出的回调地址。
 
 ### MCP Inspector（调试）
 
@@ -285,7 +284,7 @@ npx @modelcontextprotocol/inspector https://penoptes.space/mcp
 
 从 v1.63.0 起，除 Claude 外，其他 MCP 客户端的订阅用户可再次使用 `get_stock_research`。Claude 目录连接器、插件、Desktop、Code 和自定义连接均不列出此工具，直接调用会返回 `Unknown tool`。市场行情仍可通过 `get_market_data` 获取。
 
-从 v1.64.0 起，`start_upgrade` 已移除，任何工具都不会在对话中创建结账。付费套餐可以解决的拒绝会附上定价页链接，用户在浏览器中打开该页面付款。ChatGPT 与 Claude 目录 URL（`/mcp/claude`）的拒绝不含该链接和套餐名称。直接调用 `start_upgrade` 会返回 `Unknown tool`，并在 `error.data` 中附带 `removed: true` 和指向 `get_mcp_allowance` 的 `reason`。
+从 v1.64.0 起，`start_upgrade` 已移除，任何工具都不会在对话中创建结账。需要访问权限的拒绝会附上访问页面链接，用户可以在该页面输入访问码。ChatGPT 与 Claude 目录 URL（`/mcp/claude`）的拒绝不含该链接和套餐名称。直接调用 `start_upgrade` 会返回 `Unknown tool`，并在 `error.data` 中附带 `removed: true` 和指向 `get_mcp_allowance` 的 `reason`。
 
 保留兼容别名的工具仍可通过旧名称调用。v1.61.0 合并的七个旧名称保留原有响应。更早的别名可能返回指明实际执行工具的 `deprecation` 通知；已退役的工具（例如两个多伦多工具）则原样返回之前的响应。
 
@@ -668,7 +667,7 @@ MCP handler 在三个独立层次上发出失败信号 —— **HTTP 状态**、
 - [MCP 错误目录](/zh/mcp-error-catalog) —— 服务器发出的每个 JSON-RPC 错误码、HTTP 状态和 soft envelope
 - [认证概览](/zh/authentication) —— 浏览器 vs bearer vs OAuth
 - [API 参考](/zh/api-reference) —— 通过 REST 获取同样的数据
-- [Pro 功能](https://app.penoptes.space/pro)
+- [Pro 功能](https://app.penoptes.space/access)
 
 ## 自然灾害面板请求
 

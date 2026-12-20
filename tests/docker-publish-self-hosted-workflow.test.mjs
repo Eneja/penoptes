@@ -98,7 +98,7 @@ test('the workflow keeps docker-publish.yml\'s safeguards for unattended publish
   const smokeBuild = job.steps.find((s) => s.name?.startsWith('Build the amd64 image'));
   assert.ok(job.steps.indexOf(smokeBuild) < job.steps.indexOf(smoke));
   assert.ok(job.steps.indexOf(smoke) < job.steps.findIndex((s) => s.with?.push === true), 'smoke must precede the push');
-  assert.equal(job.strategy.matrix.include.filter((l) => l.smoke).map((l) => l.image).join(), 'worldmonitor-selfhosted');
+  assert.equal(job.strategy.matrix.include.filter((l) => l.smoke).map((l) => l.image).join(), 'penoptes-selfhosted');
 
   const report = selfHosted.jobs['report-failure'];
   assert.equal(report.needs, 'docker');
@@ -114,8 +114,8 @@ test('the build matrix covers every compose service with the context its Dockerf
 
   for (const [service, def] of Object.entries(compose.services)) {
     if (!def.build) continue;
-    const [, name] = /^ghcr\.io\/koala73\/([\w-]+):/.exec(def.image) ?? [];
-    assert.ok(name, `${service}: image must point at ghcr.io/koala73/<name>`);
+    const [, name] = /^ghcr\.io\/eneja\/([\w-]+):/.exec(def.image) ?? [];
+    assert.ok(name, `${service}: image must point at ghcr.io/eneja/<name>`);
 
     const leg = legs.find((l) => l.image === name);
     assert.ok(leg, `${service}: no matrix leg publishes ${name}`);

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +15,7 @@ import {
 } from '../scripts/seo-bing-collect.mjs';
 import { isBrandQuery } from '../scripts/seo-gsc-collect.mjs';
 
-const repoPath = (relativePath) => new URL(`../${relativePath}`, import.meta.url).pathname;
+const repoPath = (relativePath) => fileURLToPath(new URL(`../${relativePath}`, import.meta.url));
 
 const FIXTURES = 'tests/fixtures/bing/';
 const FAILED_CRAWL = 'tests/fixtures/bing/failed-crawl/';
@@ -144,7 +145,7 @@ describe('Bing Webmaster collector', () => {
     assert.equal(window.impressions, window.brand.impressions + window.nonBrand.impressions);
     assert.equal(window.weeks, 4);
     assert.deepEqual([window.firstWeekEnding, window.lastWeekEnding], ['2026-10-09', '2026-10-30']);
-    const top = window.topQueries.find((row) => row.query === 'penoptes');
+    const top = window.topQueries.find((row) => row.query === 'world monitor');
     assert.equal(top.brand, true);
   });
 
@@ -164,7 +165,7 @@ describe('Bing Webmaster collector', () => {
     const snapshot = await collectBingSnapshot({
       transport: memoryTransport({
         GetRankAndTrafficStats: [daily('2026-10-31', 1, 0)],
-        GetQueryStats: [...full, weekly('2026-10-23', 'penoptes', 50, 10)],
+        GetQueryStats: [...full, weekly('2026-10-23', 'world monitor', 50, 10)],
       }),
       observedAt: OBSERVED_AT,
     });
@@ -184,8 +185,8 @@ describe('Bing Webmaster collector', () => {
       transport: memoryTransport({
         GetRankAndTrafficStats: [daily('2026-10-31', 1, 0)],
         GetQueryStats: [
-          weekly('2026-10-30', 'penoptes', 30, 3, 2, 4),
-          weekly('2026-10-23', 'penoptes', 10, 1, 6, -1),
+          weekly('2026-10-30', 'world monitor', 30, 3, 2, 4),
+          weekly('2026-10-23', 'world monitor', 10, 1, 6, -1),
         ],
       }),
       observedAt: OBSERVED_AT,
@@ -201,9 +202,9 @@ describe('Bing Webmaster collector', () => {
         GetRankAndTrafficStats: [daily('2026-10-31', 1, 0)],
         GetPageStats: [
           weekly('2026-10-30', SITE_URL, 100, 20),
-          weekly('2026-10-30', 'https://app.penoptes.space/pro', 10, 1),
-          weekly('2026-10-30', 'https://status.penoptes.space/', 4, 0),
-          weekly('2026-10-23', 'https://status.penoptes.space/', 3, 1),
+          weekly('2026-10-30', 'https://www.worldmonitor.app/pro', 10, 1),
+          weekly('2026-10-30', 'https://status.worldmonitor.app/', 4, 0),
+          weekly('2026-10-23', 'https://status.worldmonitor.app/', 3, 1),
         ],
       }),
       observedAt: OBSERVED_AT,
@@ -214,13 +215,13 @@ describe('Bing Webmaster collector', () => {
     assert.equal(window.impressions, 117);
     assert.equal(window.unmapped.impressions, 7);
     assert.deepEqual(window.unmapped.urls.map((row) => [row.url, row.impressions, row.clicks]), [
-      ['status.penoptes.space/', 7, 1],
+      ['status.worldmonitor.app/', 7, 1],
     ]);
     assert.match(window.unmapped.urls[0].reason, /no page family/);
     const serialized = JSON.stringify(snapshot);
     assert.equal(serialized.includes(SITE_URL), false);
     assert.doesNotThrow(() => assertNoSecrets(serialized));
-    assert.match(renderBingMarkdown(snapshot), /`status\.penoptes\.space\/`: 7 impressions, 1 clicks/);
+    assert.match(renderBingMarkdown(snapshot), /`status\.worldmonitor\.app\/`: 7 impressions, 1 clicks/);
   });
 
   it('reports the latest crawl row and its change over 28 days', async () => {
@@ -292,7 +293,7 @@ describe('Bing Webmaster collector degradation', () => {
     const snapshot = await collectBingSnapshot({
       transport: memoryTransport({
         GetRankAndTrafficStats: new Error('[seo-bing] GetRankAndTrafficStats failed with HTTP 500 after 4 attempts'),
-        GetQueryStats: [weekly('2026-10-30', 'penoptes', 50, 10)],
+        GetQueryStats: [weekly('2026-10-30', 'world monitor', 50, 10)],
       }),
       observedAt: OBSERVED_AT,
     });
@@ -308,7 +309,7 @@ describe('Bing Webmaster collector degradation', () => {
     const snapshot = await collectBingSnapshot({
       transport: memoryTransport({
         GetRankAndTrafficStats: new Error('[seo-bing] GetRankAndTrafficStats failed with HTTP 500 after 4 attempts'),
-        GetQueryStats: [weekly('2026-10-23', 'penoptes', 50, 10)],
+        GetQueryStats: [weekly('2026-10-23', 'world monitor', 50, 10)],
         GetPageStats: [weekly('2026-10-30', `${SITE_URL}chokepoints/`, 7, 1)],
       }),
       observedAt: OBSERVED_AT,
@@ -371,15 +372,15 @@ describe('Bing Webmaster collector secrecy', () => {
       assert.throws(() => assertNoSecrets(serialized, { apiKey: API_KEY }), /refusing to write output/);
     }
     assert.equal(
-      assertNoSecrets('{"url":"penoptes.space/"}', { apiKey: API_KEY }),
-      '{"url":"penoptes.space/"}',
+      assertNoSecrets('{"url":"worldmonitor.app/"}', { apiKey: API_KEY }),
+      '{"url":"worldmonitor.app/"}',
     );
   });
 
   it('writes no marker from the recorded payloads into the snapshot or summary', async () => {
     // The recordings keep Bing's __type and /Date( fields, so a payload copied
     // wholesale would fail here; without them this test could not fail.
-    assert.match(readFileSync(repoPath('tests/fixtures/bing/page-stats.json'), 'utf8'), /__type[\s\S]*"https:\/\/penoptes\.space\/"/);
+    assert.match(readFileSync(repoPath('tests/fixtures/bing/page-stats.json'), 'utf8'), /__type[\s\S]*"https:\/\/worldmonitor\.app\/"/);
     const { snapshot, markdown } = await collect();
     for (const output of [JSON.stringify(snapshot), markdown]) {
       assert.doesNotThrow(() => assertNoSecrets(output, { apiKey: API_KEY }));

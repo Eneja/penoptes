@@ -99,7 +99,7 @@ const HOW_TO_CALL = {
   mcp: {
     endpoint: 'https://penoptes.space/mcp',
     transport: 'streamable-http',
-    note: "Issue tools/list for the live inventory (anonymous). get_sources is the sole credential-free, daily-quota-free data tool and has a separate fail-closed 10/min/IP ceiling; all other MCP data tools need subscription access through OAuth2 (scope=mcp) or 'X-WorldMonitor-Key: wm_<40-hex>' — issue one at https://penoptes.space/pro.",
+    note: "Issue tools/list for the live inventory (anonymous). get_sources is the sole credential-free, daily-quota-free data tool and has a separate fail-closed 10/min/IP ceiling; all other MCP data tools need subscription access through OAuth2 (scope=mcp) or 'X-WorldMonitor-Key: wm_<40-hex>' — issue one at https://app.penoptes.space/access.",
   },
   rest: {
     base: 'https://api.penoptes.space',

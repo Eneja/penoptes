@@ -358,7 +358,7 @@ describe('querySearchIndex', () => {
     });
 
     it('does not let the alert wording alone match every alert', () => {
-      for (const word of ['critical', 'high', 'info', 'worldmonitor alert', '[critical]', 'worldmonitor alert:']) {
+      for (const word of ['critical', 'high', 'info', 'worldmonitor alert', 'penoptes alert', '[critical]', 'worldmonitor alert:', 'penoptes alert:']) {
         assert.deepEqual(entityIds(search({ rawInput: word, sources: [alerts] })), [], word);
       }
     });

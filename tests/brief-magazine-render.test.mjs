@@ -1067,7 +1067,7 @@ describe('renderBriefMagazine — publicMode', () => {
     const publicHtml = renderBriefMagazine(env, { publicMode: true });
     assert.ok(!publicHtml.includes('Hormuz is roughly a fifth'), 'whyMatters stripped on public');
     assert.ok(
-      publicHtml.includes('Subscribe to Penoptes Brief to see the full editorial'),
+      publicHtml.includes('Enter a Penoptes access code to see the full editorial on this story.'),
       'generic placeholder callout rendered',
     );
   });
@@ -1084,14 +1084,14 @@ describe('renderBriefMagazine — publicMode', () => {
     const env = envelope();
     const html = renderBriefMagazine(env, { publicMode: true });
     assert.ok(html.includes('class="wm-public-strip"'), 'subscribe strip element emitted');
-    assert.ok(html.includes('penoptes.space/pro'), 'strip links to /pro');
-    assert.ok(html.includes('Subscribe'), 'strip CTA text present');
+    assert.ok(html.includes('penoptes.space/access'), 'strip links to /pro');
+    assert.ok(html.includes('Enter access code'), 'strip CTA text present');
   });
 
   it('attaches ?ref= to public CTAs when refCode is provided', () => {
     const env = envelope();
     const html = renderBriefMagazine(env, { publicMode: true, refCode: 'ABC123' });
-    assert.ok(html.includes('penoptes.space/pro?ref=ABC123'), 'refCode appended to /pro URL');
+    assert.ok(html.includes('penoptes.space/access?ref=ABC123'), 'refCode appended to /pro URL');
   });
 
   it('HTML-escapes a hostile refCode before interpolation', () => {

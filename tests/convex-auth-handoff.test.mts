@@ -721,15 +721,14 @@ describe('generation-scoped Convex auth handoff', () => {
     }
   });
 
-  it('closes the reserved tab instead of navigating B to A billing portal', async () => {
+  it('opens the access page in the reserved tab without requesting a billing portal', async () => {
+    // Penoptes has no billing, so no account-specific portal URL is fetched.
     __setClerkInstanceForTests({
       session: { getToken: async () => 'token-a' },
       user: { id: 'A' },
     } as never);
     const fake = installFakeClient();
     fake.authConfigs[0].onChange(true);
-    const action = deferred<{ portal_url: string }>();
-    fake.actionResult = action.promise;
     const reserved = {
       closed: false,
       location: { href: '' },
@@ -738,20 +737,12 @@ describe('generation-scoped Convex auth handoff', () => {
       },
     };
 
-    const opening = openBillingPortal(reserved as never);
-    await waitForCalls(fake.actions, 1);
-
-    action.resolve({ portal_url: 'https://portal.example/account-a-secret' });
-    queueMicrotask(() => {
-      __setClerkInstanceForTests({
-        session: { getToken: async () => 'token-b' },
-        user: { id: 'B' },
-      } as never);
+    assert.deepEqual(await openBillingPortal(reserved as never), {
+      outcome: 'opened',
+      url: 'https://app.penoptes.space/access',
     });
-
-    assert.deepEqual(await opening, { outcome: 'account-changed' });
-    assert.equal(reserved.closed, true);
-    assert.equal(reserved.location.href, '', 'A portal URL must never be assigned');
+    assert.equal(reserved.location.href, 'https://app.penoptes.space/access');
+    assert.equal(fake.actions.length, 0, 'no billing portal session is requested');
   });
 
   it('distinguishes a confirmed no-subscription snapshot from a pending or failed read', async () => {

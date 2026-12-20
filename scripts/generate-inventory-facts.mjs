@@ -85,7 +85,19 @@ function expectedInventoryOutputs({ loadStats = loadStatsForInventoryFacts } = {
 
   const stats = loadStats();
   const inventoryFacts = buildInventoryFacts(stats);
-  const publicFacts = { ...productFacts, capabilities: inventoryFacts.capabilities };
+  // Penoptes has no paid plans. The public file describes access and omits
+  // plan prices; internal generated facts keep the catalog for unused billing code.
+  const publicFacts = {
+    ...productFacts,
+    plans: [{
+      planKey: 'access',
+      name: 'Access',
+      price: null,
+      url: 'https://app.penoptes.space/access',
+      description: 'Penoptes is private and invite-only. An account access code unlocks the full features for an invited account, and a guest key unlocks Pro panels and AI in one browser.',
+    }],
+    capabilities: inventoryFacts.capabilities,
+  };
   const edgeModule = `// AUTO-GENERATED build artifact from authoritative registries.\n// Do not edit manually. Run: npm run inventory:facts\n// @ts-check\n\nexport const PUBLIC_INVENTORY_FACTS = ${JSON.stringify(inventoryFacts, null, 2)};\n`;
 
   return new Map([

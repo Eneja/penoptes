@@ -53,8 +53,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Wakala wa wijeti ya PRO hapatikani. Angalia PRO_WIDGET_KEY kwenye seva.",
     "preflightInvalidProKey": "Ufunguo wa PRO umekataliwa. Sasisha ufunguo wa wm-pro na upakie upya.",
-    "preflightProSubscriptionRequired": "Usajili wa Pro unahitajika. Ikiwa umesasisha hivi karibuni, onyesha upya ukurasa; vinginevyo wasiliana na usaidizi.",
-    "preflightProRequired": "Usajili wa Pro unahitajika ili kutumia Kiunda Wijeti. Boresha ili kufungua.",
+    "preflightProSubscriptionRequired": "Ufikiaji unahitajika. Ikiwa umeweka msimbo wa ufikiaji hivi karibuni, onyesha upya ukurasa; vinginevyo wasiliana na usaidizi.",
+    "preflightProRequired": "Kiunda Wijeti kinahitaji ufikiaji. Weka msimbo wa ufikiaji ili kukifungua.",
     "examples": {
       "oilGold": "Nionyeshe bei ya mafuta ghafi ya leo dhidi ya dhahabu",
       "cryptoMovers": "Unda wijeti ya wahamishaji bora wa crypto katika saa 24 zilizopita",
@@ -267,7 +267,7 @@
     "foodStocksHelp": "Hifadhi za USDA za uzalishaji, ugavi na usambazaji kwa uwiano wa matumizi kupwa kwa mwaka wa soko, na uwiano wa dunia kando kwa muktadha. FAOSTAT Food Balances inatoa uzalishaji na ugavi wa ndani wakati Production, Supply and Distribution haina salio kamili la nchi.",
     "loadingFoodStocks": "Inapakia hifadhi za chakula…",
     "foodStocksUnavailable": "Hifadhi za chakula hazipatikani.",
-    "foodStocksProLocked": "Panda hadi PRO kwa uwiano wa hifadhi na matumizi ya bidhaa",
+    "foodStocksProLocked": "Weka msimbo wa ufikiaji kwa uwiano wa hifadhi na matumizi ya bidhaa",
     "foodStocksCommodity": "Bidhaa",
     "foodStocksMarketingYear": "Mwaka wa masoko",
     "foodStocksRatio": "Uwiano wa hifadhi na matumizi",
@@ -285,7 +285,7 @@
       "help": "Muundo wa umri, njia ya elimu, na uwezo wa kazi ya viwanda kutoka kwa UN World Population Prospects, UNESCO Institute for Statistics na World Bank World Development Indicators, na ILOSTAT.",
       "loading": "Inapakia demografia na nguvu kazi…",
       "unavailable": "Hakuna data ya demografia inayopatikana",
-      "proLocked": "Pandisha hadi PRO kwa demografia na nguvu kazi",
+      "proLocked": "Weka msimbo wa ufikiaji kwa data ya demografia na nguvu kazi",
       "notAvailable": "Hakuna data",
       "ageStructure": "Muundo wa umri",
       "education": "Njia ya elimu",
@@ -368,13 +368,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Boreshaji hadi PRO kwa utegemezi wa wauzaji wa silaha na uwezo wa kijeshi"
+      "proLocked": "Weka msimbo wa ufikiaji kwa utegemezi wa wauzaji wa silaha na uwezo wa kijeshi"
     },
     "intelMemory": {
       "title": "Kumbukumbu la Habari za Mitaala Zilizopita",
       "help": "Kumbukumbu ya siku 180 ya matukio muhimu ya migogoro, kijeshi, nishati, machafuko, mtandao, baharini, majanga ya asili na anga, pamoja na utafutaji wa matukio yanayofanana unapohitajika.",
       "loading": "Inapakia kumbukumbu la habari za mitaala zilizopita…",
-      "proLocked": "Boresha hadi PRO kwa kumbukumbu la habari za mitaala za siku 180 na utaftaji wa matukio yaliyopita",
+      "proLocked": "Weka msimbo wa ufikiaji kwa kumbukumbu ya habari za kihistoria za siku 180 na utafutaji wa matukio yaliyopita",
       "unavailable": "Kumbukumbu la habari za mitaala zilizopita haipatikani kwa sasa.",
       "retry": "Jaribu tena",
       "empty": "Hakuna matukio ya habari za mitaala yaliyohifadhiwa yanayolingana na nchi hii na kikoa katika dirisha la siku 180.",
@@ -868,8 +868,8 @@
       "shellSearchPlaceholder": "Tafuta mipangilio...",
       "shellCancel": "Ghairi",
       "shellSaveClose": "Hifadhi na Ufunge",
-      "freePanelLimit": "Mpango usiolipishwa: paneli zisizozidi {{max}}. Boresha hadi PRO kwa ukomo.",
-      "freeSourceLimit": "Mpango usiolipishwa: upeo wa vyanzo {{max}}. Boresha hadi PRO kwa ukomo.",
+      "freePanelLimit": "Mpango usiolipishwa: paneli zisizozidi {{max}}. Weka msimbo wa ufikiaji kwa idadi isiyo na kikomo.",
+      "freeSourceLimit": "Mpango usiolipishwa: upeo wa vyanzo {{max}}. Weka msimbo wa ufikiaji kwa idadi isiyo na kikomo.",
       "validating": "Inathibitisha funguo za API...",
       "saved": "Mipangilio imehifadhiwa",
       "failed": "Imeshindwa kuhifadhi: {{error}}",
@@ -1094,7 +1094,7 @@
       "stageUnavailable": "Hakuna takwimu iliyochapishwa kwa hatua hii",
       "withheldNote": "W haijawekwa wazi",
       "productionCaption": "Sehemu ya kila nchi katika uzalishaji halisi. Safu ya mashapo kwenye ramani inaonyesha rasilimali ilipo; jedwali hili linaonyesha nani anaichimba au kuisafisha.",
-      "productionProLocked": "Panda kwa PRO kwa sehemu za nchi ya mgodi na rafinery na mkusanyiko (fahirisi ya mkusanyiko wa uzalishaji) kwa hatua.",
+      "productionProLocked": "Weka msimbo wa ufikiaji kwa sehemu za nchi za migodi na viwanda vya kusafisha mafuta pamoja na mkusanyiko (fahirisi ya mkusanyiko wa wazalishaji) kwa hatua.",
       "navigationWarningsUnavailable": "Maonyo ya urambazaji hayapatikani. Data za AIS na upitaji kwa {{total}}/{{total}}, data kamili kwa 0. Kukosekana kwa maonyo kunaweza kupunguza alama.",
       "partialTransitCoverage": "{{names}} data ya usafiri haipatikani",
       "oilPipelinesUnavailable": "Data ya mabomba ya mafuta haipatikani",
@@ -2768,7 +2768,7 @@
       "stateOk": "Ya sasa",
       "stateStale": "Ingizo la zamani",
       "stateInsufficient": "Data haitoshi",
-      "proLocked": "Boreshaji hadi PRO kwa alama ya kufa kwa kilicho haraka cha bidhaa"
+      "proLocked": "Weka msimbo wa ufikiaji kwa alama za udhaifu wa bidhaa"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Kifuatiliaji cha Biashara cha Hormuz</strong> Fahirisi za kila siku za usafirishaji kupitia Mlango-bahari wa Hormuz kutoka WTO DataLab: mafuta ghafi, LNG na mbolea zinazoondoka Ghuba, na bidhaa za kilimo zinazowasili. Kwa kiasi, wastani wa Januari–Machi 2025 = 100, meli zinazoonekana kupitia AIS pekee. Chati ni za kila siku; hali inatoka kwa maoni ya WTO.",
@@ -2820,23 +2820,23 @@
       "badge": "PRO",
       "headline": "Muhtasari wa AI kila siku kwa barua pepe au Slack",
       "tagline": "pamoja na Penoptes Analyst, sheria za arifa na MCP kwa Claude",
-      "cta": "Jiunge na Pro →",
+      "cta": "Weka msimbo wa ufikiaji →",
       "dismiss": "Ondoa",
-      "promoBadge": "Ijumaa Nyeusi imeongezwa",
-      "promoHeadline": "{{savings}}% punguzo kwenye Pro kwa mwaka wako wa kwanza",
-      "promoTagline": "{{perMonth}} kwa mwezi badala ya {{monthly}}, kulipwa kila mwaka. Futa wakati wowote. Inaishia {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% punguzo kwenye Pro Yearly kwa mwaka wako wa kwanza",
-      "promoTaglineYearlyOnly": "Futa wakati wowote. Inaishia {{date}}.",
-      "promoCta": "Pata ofa"
+      "promoBadge": "UFIKIAJI",
+      "promoHeadline": "Ufikiaji kamili kwa msimbo wa ufikiaji",
+      "promoTagline": "Weka msimbo wa ufikiaji uliotolewa na msimamizi mkuu.",
+      "promoHeadlineYearlyOnly": "Ufikiaji kamili kwa msimbo wa ufikiaji",
+      "promoTaglineYearlyOnly": "Weka msimbo wa ufikiaji uliotolewa na msimamizi mkuu.",
+      "promoCta": "Weka msimbo wa ufikiaji"
     },
     "checkoutFailureBanner": {
-      "message": "Malipo hayakuweza kukamilika. Hakuna malipo yaliyofanywa.",
+      "message": "Ufikiaji haukuweza kusasishwa.",
       "retry": "Jaribu tena",
       "retrying": "Inajaribu tena...",
       "dismiss": "Ondoa"
     },
     "checkoutPendingBanner": {
-      "message": "Hatukuweza kuthibitisha malipo yako. Ikiwa uliyaidhinisha, mpango wako utaanza kiotomatiki. Ikiwa sivyo, jaribu tena."
+      "message": "Hatukuweza kuthibitisha ufikiaji wako. Onyesha upya ukurasa ili kukagua tena."
     },
     "frameworkSelector": {
       "label": "Mfumo wa Uchambuzi",
@@ -3073,15 +3073,15 @@
       }
     },
     "billingState": {
-      "onHoldDesc": "Malipo yameshindwa. Sasisha njia yako ya malipo ili kurejesha ufikiaji wa premium.",
-      "onHoldBannerMessage": "Malipo yameshindwa. Sasisha njia yako ya malipo ili usajili wako uendelee.",
-      "updatePayment": "Sasisha malipo",
-      "renewalPendingDesc": "Tunathibitisha usasishaji wa usajili wako. Ufikiaji wa premium utarejeshwa kiotomatiki baada ya kuthibitishwa.",
+      "onHoldDesc": "Ufikiaji wako umesimamishwa. Weka msimbo wa ufikiaji ili kurejesha ufikiaji.",
+      "onHoldBannerMessage": "Ufikiaji wako umesimamishwa. Weka msimbo wa ufikiaji ili kurejesha ufikiaji.",
+      "updatePayment": "Weka msimbo wa ufikiaji",
+      "renewalPendingDesc": "Tunakagua ufikiaji wako. Ufikiaji utarejeshwa kiotomatiki baada ya kuthibitishwa.",
       "refreshStatus": "Onyesha upya hali",
-      "renewalFailedDesc": "Hatukuweza kuthibitisha usasishaji wa usajili wako. Dhibiti malipo au wasiliana na msaada tatizo likiendelea.",
-      "manageBilling": "Dhibiti malipo",
-      "lapsedDesc": "Usajili wako wa Pro umekwisha. Jisajili upya ili kurejesha ufikiaji wa premium.",
-      "resubscribe": "Jisajili upya",
+      "renewalFailedDesc": "Hatukuweza kuthibitisha ufikiaji wako. Weka msimbo wa ufikiaji au wasiliana na usaidizi ikiwa tatizo linaendelea.",
+      "manageBilling": "Weka msimbo wa ufikiaji",
+      "lapsedDesc": "Ufikiaji wako wa Penoptes umeisha. Weka msimbo wa ufikiaji ili kupata ufikiaji tena.",
+      "resubscribe": "Weka msimbo wa ufikiaji",
       "billingEmailBouncedMessage": "Barua pepe za malipo kwa {{email}} zinarudishwa. Sasisha barua pepe yako ya malipo ili upokee risiti na arifa za malipo.",
       "fixBillingEmail": "Rekebisha barua pepe ya malipo",
       "billingEmailLabel": "Barua pepe mpya ya malipo",
@@ -3093,8 +3093,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Ingia ili kuhamisha data ya dashibodi kama CSV, JSON au PDF.",
-      "upgradeDesc": "Uhamishaji wa data (CSV, JSON, PDF) umejumuishwa katika Pro Business.",
-      "upgradeCta": "Pandisha hadi Pro Business",
+      "upgradeDesc": "Kuhamisha data (CSV, JSON, PDF) kunahitaji msimbo wa ufikiaji.",
+      "upgradeCta": "Weka msimbo wa ufikiaji",
       "lockedAriaLabel": "Kuhamisha data — imefungwa. {{reason}}",
       "unlockedAnnouncement": "Uhamishaji wa data umefunguliwa.",
       "preparingPdf": "Inaandaa PDF…",
@@ -3103,7 +3103,7 @@
     "tabCap": {
       "signedOutDesc": "Nafasi za kazi ambazo hujaingia zina kikomo cha vichupo {{cap}} vya dashibodi. Ingia ili kuongeza zaidi.",
       "upgradeDesc": "Umefikia kikomo chako cha vichupo {{cap}} vya dashibodi.",
-      "upgradeCta": "Pandisha kwa zaidi",
+      "upgradeCta": "Weka msimbo wa ufikiaji",
       "lockedAriaLabel": "Ongeza kichupo — imefungwa. {{reason}}",
       "unlockedAnnouncement": "Kikomo cha vichupo vya dashibodi kimeondolewa."
     },
@@ -3578,7 +3578,7 @@
       "countryMethodLabels": "Lebo za mtazamo: {{method}}.",
       "countryMethodNoLabels": "Lebo za mtazamo: bado hakuna.",
       "howBuilt": "Jinsi mwonekano huu unavyojengwa",
-      "upgrade": "Pandisha hadi Pro",
+      "upgrade": "Weka msimbo wa ufikiaji",
       "gateDescription": "Uripoti wa nchi ni sehemu ya Pro. Ona jinsi vyombo vya kila nchi vilivyoripoti nchi yoyote, na mahali ambapo hapakuwa na uripoti.",
       "noOutletFromRegion": "Hakuna chombo kutoka {{region}} kilichoripoti {{country}} katika kipindi hiki.",
       "intlOrganisations": "Mashirika ya kimataifa",
@@ -4918,8 +4918,8 @@
     "lockedDesc": "Inahitaji ufunguo wa leseni ya Monitor Duniani",
     "signInToUnlock": "Ingia katika akaunti ili ufungue vipengele vinavyolipiwa",
     "signIn": "Ingia ili Kufungua",
-    "upgradeDesc": "Pata toleo jipya la Pro ili upate ufikiaji kamili wa uchanganuzi unaolipishwa",
-    "upgradeToPro": "Pata toleo jipya la Pro",
+    "upgradeDesc": "Weka msimbo wa ufikiaji ili upate ufikiaji kamili wa uchanganuzi wa hali ya juu",
+    "upgradeToPro": "Weka msimbo wa ufikiaji",
     "features": {
       "orefSirens1": "Arifa za wakati halisi za kombora na roketi za Israeli",
       "orefSirens2": "Ramani ya eneo la king'ora na uainishaji wa vitisho",
@@ -4940,7 +4940,7 @@
     "createAccount": "Fungua akaunti",
     "freeReason": "Bure: hifadhi mpangilio na arifa",
     "settings": "Mipangilio",
-    "planBilling": "Mpango & malipo",
+    "planBilling": "Ufikiaji",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5454,8 +5454,8 @@
     "notFilteredGlobal": "Data ya Dunia: haijachujwa kwa nchi",
     "notFilteredYet": "Haijachujwa kwa nchi bado",
     "gateSignedOutDesc": "Ingia ili kulenga kichupo cha dashboard kwenye nchi unazofuatilia.",
-    "gateUpgradeDesc": "Kulenga kichupo kwenye nchi zilizochaguliwa kunapatikana na Pro Business, API Business na Enterprise.",
-    "gateUpgradeCta": "Boresha",
+    "gateUpgradeDesc": "Kuelekeza kichupo kwenye nchi zilizochaguliwa kunahitaji msimbo wa ufikiaji.",
+    "gateUpgradeCta": "Weka msimbo wa ufikiaji",
     "tabButton": "Kuzingatia",
     "tabButtonTitle": "Lenga kichupo hiki kwenye nchi zilizochaguliwa",
     "tabButtonTitleActive": "Hariri lengo la kichupo hiki",
@@ -5570,7 +5570,7 @@
     "errOutsideWindow": "{{name}}: tarehe lazima ziwe ndani ya dirisha la safari.",
     "errInvalid": "Rasimu haikuweza kujenguliwa kutoka safari hii:",
     "errAuth": "Ingia tena kujenga rasimu.",
-    "errUpgrade": "Tathmini ya safari inajumuishwa katika mipango ya Pro Business, API Business na Enterprise.",
+    "errUpgrade": "Tathmini ya safari inahitaji msimbo wa ufikiaji.",
     "errBusy": "Maombi mengi sana. Jaribu tena baada ya dakika moja.",
     "errUnavailable": "Data nyuma ya rasimu haipatikani sasa. Jaribu tena baada ya dakika moja.",
     "errGeneric": "Rasimu haikuweza kujenguliwa. Jaribu tena.",
@@ -6005,34 +6005,34 @@
       "empty": "Hakuna mipangilio inayolingana"
     },
     "account": {
-      "intro": "Angalia mpango wako wa sasa na udhibiti maelezo ya malipo, ankara au kughairi.",
+      "intro": "Angalia ufikiaji wako wa sasa na uweke msimbo wa ufikiaji.",
       "planFree": "Bure",
       "planPremium": "Premium",
       "external": {
         "heading": "Ufikiaji wa Premium",
-        "desc": "Ufikiaji huu haulipiwi kupitia akaunti yako ya Penoptes. Hakuna njia ya malipo wala ankara zinazopatikana hapa."
+        "desc": "Ufikiaji huu unatokana na msimbo wa ufikiaji au ufunguo wa mgeni."
       },
       "checking": {
-        "heading": "Inakagua mpango wako…",
+        "heading": "Inakagua ufikiaji wako…",
         "desc": "Kwa kawaida huchukua muda mfupi tu."
       },
       "status": {
         "cancelScheduled": "Kughairi kumepangwa -- ufikiaji hadi {{date}}",
         "renews": "Itasasishwa: {{date}}",
-        "onHold": "Imesimamishwa -- tafadhali sasisha njia ya malipo",
+        "onHold": "Ufikiaji wako umesimamishwa. Weka msimbo wa ufikiaji ili kurejesha ufikiaji",
         "cancelled": "Imeghairiwa -- ufikiaji hadi {{date}}",
         "expired": "Imeisha muda",
-        "unknown": "Angalia Dhibiti Malipo kwa maelezo ya mpango wako wa sasa.",
-        "ownerManaged": "Malipo yanadhibitiwa na mmiliki wa mpango wako."
+        "unknown": "Angalia sehemu ya Ufikiaji kwa maelezo ya ufikiaji wako wa sasa.",
+        "ownerManaged": "Ufikiaji unasimamiwa na mmiliki wa akaunti yako."
       },
-      "upgradeToBusiness": "Pandisha hadi Business",
+      "upgradeToBusiness": "Weka msimbo wa ufikiaji",
       "unavailable": {
         "heading": "Hali ya mpango haipatikani",
         "desc": "Hatukuweza kuthibitisha mpango wako wa sasa. Jaribu tena au angalia mipango katika kichupo kipya."
       },
       "free": {
         "heading": "Penoptes Bure",
-        "desc": "Mpango wako wa sasa ni Bure. Pandisha daraja upate paneli zote, uchanganuzi wa AI na usasishaji wa data wa kipaumbele."
+        "desc": "Mpango wako wa sasa ni Bure. Weka msimbo wa ufikiaji upate paneli zote, uchanganuzi wa AI na usasishaji wa data wa kipaumbele."
       },
       "portal": {
         "openFailed": "Imeshindwa kufungua lango la malipo. Tafadhali ruhusu madirisha ibukizi kisha ujaribu tena.",
@@ -6040,9 +6040,9 @@
       },
       "deletion": {
         "heading": "Futa akaunti",
-        "desc": "Futa kabisa akaunti hii ya Penoptes. Usajili unaghairiwa mara moja bila kurejeshewa pesa za muda uliosalia uliolipiwa mapema. Funguo za API, funguo za kupachika na tokeni za MCP zinaacha kufanya kazi. Rekodi za malipo zinazohitajika kwa uhasibu, mizozo na maombi ya kisheria huhifadhiwa pamoja na maelezo ya mawasiliano ya mteja yaliyomo; hazitaitaja tena akaunti yako ya kuingia, ingawa kumbukumbu za webhook za mtoa huduma wa malipo zilizoandikwa kabla ya kufutwa huhifadhi vitambulisho zilivyowasilishwa navyo. Mapendeleo ya dashibodi na siri zilizo kwenye keychain ya kompyuta (hifadhi ya siri ya mfumo) kwenye kifaa hiki hazifutwi kwa mbali.",
+        "desc": "Futa kabisa akaunti hii ya Penoptes. Ufikiaji unaisha mara moja. Funguo za API, funguo za kupachika na tokeni za MCP zinaacha kufanya kazi. Rekodi za malipo zinazohitajika kwa uhasibu, mizozo na maombi ya kisheria huhifadhiwa pamoja na maelezo ya mawasiliano ya mteja yaliyomo; hazitaitaja tena akaunti yako ya kuingia, ingawa kumbukumbu za webhook za mtoa huduma wa malipo zilizoandikwa kabla ya kufutwa huhifadhi vitambulisho zilivyowasilishwa navyo. Mapendeleo ya dashibodi na siri zilizo kwenye keychain ya kompyuta (hifadhi ya siri ya mfumo) kwenye kifaa hiki hazifutwi kwa mbali.",
         "dialogTitle": "Futa akaunti hii?",
-        "dialogCopy": "Hatua hii haiwezi kutenduliwa. Usajili unaghairiwa, funguo zinaacha kufanya kazi mara moja, na rekodi za malipo huhifadhiwa kwa uhasibu, mizozo na maombi ya kisheria — pamoja na maelezo ya mawasiliano yaliyomo. Baadaye, toka kwenye vifaa vingine na ufute data ya tovuti kwenye kifaa hiki — hayo yako nje ya uwezo wa seva.",
+        "dialogCopy": "Hatua hii haiwezi kutenduliwa. Ufikiaji unaisha, funguo zinaacha kufanya kazi mara moja, na rekodi za malipo huhifadhiwa kwa uhasibu, mizozo na maombi ya kisheria — pamoja na maelezo ya mawasiliano yaliyomo. Baadaye, toka kwenye vifaa vingine na ufute data ya tovuti kwenye kifaa hiki — hayo yako nje ya uwezo wa seva.",
         "phraseLabel": "Andika {{phrase}} kuthibitisha",
         "deleted": "Akaunti imefutwa. Toka kwenye vifaa vingine na ufute data ya tovuti kwenye kifaa hiki.",
         "failed": "Imeshindwa kufuta akaunti. Jaribu tena."

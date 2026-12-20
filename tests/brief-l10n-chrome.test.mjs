@@ -90,7 +90,7 @@ describe('localized subjects', () => {
     assert.equal(subjectForBrief({ briefLead: 'x', synthesisLevel: 1, shortDate: 'Nov 17' }), 'Penoptes Intelligence Brief — Nov 17');
     assert.equal(subjectForBrief({ briefLead: null, synthesisLevel: 3, shortDate: 'Nov 17' }), 'Penoptes Digest — Nov 17');
     const fr = subjectForBrief({ briefLead: 'x', synthesisLevel: 1, shortDate: '17 nov.', lang: 'fr' });
-    assert.ok(fr.startsWith('WorldMonitor') && fr.endsWith('17 nov.') && fr !== 'Penoptes Intelligence Brief — 17 nov.');
+    assert.ok(fr.startsWith('Penoptes') && fr.endsWith('17 nov.') && fr !== 'Penoptes Intelligence Brief — 17 nov.');
   });
 });
 

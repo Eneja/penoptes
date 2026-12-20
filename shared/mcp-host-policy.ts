@@ -12,7 +12,9 @@ export const MCP_CANONICAL_ENDPOINT_ERROR_DATA = {
   endpoint: MCP_CANONICAL_ENDPOINT,
 } as const;
 
+// Upstream `www.` maps to `app.` on Penoptes, so `app.` is treated like `www.`.
 export const MCP_PRODUCTION_ALIAS_LABELS = [
+  'app',
   'www',
   'api',
   'tech',
@@ -33,7 +35,7 @@ export const MCP_PRODUCTION_ALIAS_LABELS = [
 // ("Couldn't start sign-in"). A POST redirect cannot fix either host: the
 // OAuth resource is bound to the URL the user typed, and a cross-origin
 // redirect drops the Authorization header.
-export const MCP_SERVED_ALIAS_LABELS = ['api', 'www'] as const;
+export const MCP_SERVED_ALIAS_LABELS = ['api', 'app', 'www'] as const;
 
 // Aliases whose MCP paths are retired: GET/HEAD 308, transport operations 410.
 export const MCP_RETIRED_ALIAS_LABELS = MCP_PRODUCTION_ALIAS_LABELS.filter(

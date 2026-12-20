@@ -134,7 +134,7 @@ describe('Signup Lifecycle D0 & ?action=start-digest-trial (#11549)', () => {
     expect(el.getAttribute('aria-modal')).toBe('true');
 
     const dismissBtn = el.querySelector<HTMLButtonElement>('[data-lifecycle-dismiss]')!;
-    expect(dismissBtn.textContent).toBe('Continue with free account');
+    expect(dismissBtn.textContent).toBe('Continue without an access code');
     expect(dismissBtn.getAttribute('data-umami-event')).toBe('lifecycle-d0-dismiss');
 
     const uaChip = el.querySelector<HTMLButtonElement>('[data-lifecycle-country="UA"]')!;
@@ -191,12 +191,13 @@ describe('Signup Lifecycle D0 & ?action=start-digest-trial (#11549)', () => {
     expect(el.querySelector('a')).toBeNull();
     el.querySelector<HTMLButtonElement>(`[data-lifecycle-${kind}="${id}"]`)!.click();
     await flush();
-    expect(el.textContent).toContain(`Keep following ${name} for free`);
+    expect(el.textContent).toContain(`Keep following ${name}. An access code lets you follow`);
     expect(el.textContent).toContain(benefit);
     const link = el.querySelector('a')!;
-    expect(link.href).toBe('https://app.penoptes.space/pro#pricing');
+    expect(link.href).toBe('https://app.penoptes.space/access');
     const monthly = productFacts.plans.find((p) => p.planKey === 'pro_monthly')!;
-    expect(link.textContent).toContain(`$${monthly.price?.toFixed(2)}/month`);
+    expect(link.textContent).toBe('Enter access code');
+    expect(link.textContent).not.toMatch(/\$\d/);
     expect(link.dataset.umamiEvent).toBe('lifecycle-d0-follow-pro-click');
     el.querySelector<HTMLButtonElement>('[data-lifecycle-country="US"]')!.click();
     await flush();
@@ -325,7 +326,7 @@ describe('Signup Lifecycle D0 & ?action=start-digest-trial (#11549)', () => {
     expect(el.querySelector('[data-lifecycle-start-trial]')).toBeNull();
     expect(el.textContent).toContain('ended on 6 Dec 2026');
     // An absolute URL, so the desktop app (tauri://localhost) reaches the public plans page.
-    expect(el.querySelector<HTMLAnchorElement>('[data-lifecycle-pro-plans]')?.getAttribute('href')).toBe('https://penoptes.space/pro#pricing');
+    expect(el.querySelector<HTMLAnchorElement>('[data-lifecycle-pro-plans]')?.getAttribute('href')).toBe('https://app.penoptes.space/access');
   });
 
   it('turns a TRIAL_ALREADY_USED refusal at click time into the active-trial notice', async () => {

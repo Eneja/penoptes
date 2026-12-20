@@ -950,7 +950,7 @@ export class OrbitalWatchPage {
     if (this.watchedSite.kind === 'none') return null;
     return h('div', { className: 'ies-alert', dataset: { section: 'alert' } },
       h('span', null, t('orbitalWatch.sheet.alert')),
-      h('a', { className: 'ies-alert-cta', href: '/pro#pricing', target: '_blank', rel: 'noopener' }, t('orbitalWatch.sheet.alertCta')));
+      h('a', { className: 'ies-alert-cta', href: '/access', target: '_blank', rel: 'noopener' }, t('orbitalWatch.sheet.alertCta')));
   }
 
   private staleBanner(lookup: PointPassLookup): DomChild {
@@ -1192,7 +1192,7 @@ export class OrbitalWatchPage {
     const credits: ResultCredit[] = [];
     if (events.conflict.status === 'ok' || events.unrest.status === 'ok') credits.push({ source: 'GDELT · UCDP', text: t('orbitalWatch.sources.conflict') });
     if (events.fires.status === 'ok') credits.push({ source: 'NASA FIRMS', text: t('orbitalWatch.sources.fires') });
-    if (events.outages.status === 'ok') credits.push({ source: 'WorldMonitor', text: t('orbitalWatch.sources.outages') });
+    if (events.outages.status === 'ok') credits.push({ source: 'Penoptes', text: t('orbitalWatch.sources.outages') });
     if (live.vessels.status === 'ok') credits.push({ source: 'AIS', text: t('orbitalWatch.sources.vessels') });
     return credits;
   }

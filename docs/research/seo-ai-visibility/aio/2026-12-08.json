@@ -3,7 +3,7 @@
   "snapshotId": "aio-2026-12-08",
   "observedAt": "2026-12-08T06:45:47.619Z",
   "source": "openseo-dataforseo-labs",
-  "target": "penoptes.space",
+  "target": "worldmonitor.app",
   "locationCode": 2840,
   "languageCode": "en",
   "availability": "available",
@@ -124,7 +124,7 @@
       "relativeUrl": "/blog/glossary/pentagon-pizza-index/"
     },
     {
-      "keyword": "penoptes",
+      "keyword": "world monitor",
       "rankGroup": 1,
       "searchVolume": 12100,
       "etv": 6.72,
@@ -166,7 +166,7 @@
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes app",
+      "keyword": "world monitor app",
       "rankGroup": 1,
       "searchVolume": 6600,
       "etv": 61.11,
@@ -425,7 +425,7 @@
       "relativeUrl": "/blog/posts/track-global-conflicts-in-real-time/"
     },
     {
-      "keyword": "penoptes v2",
+      "keyword": "world monitor v2",
       "rankGroup": 1,
       "searchVolume": 260,
       "etv": 0.32,
@@ -558,28 +558,28 @@
       "relativeUrl": "/docs/natural-disasters"
     },
     {
-      "keyword": "penoptes dot app",
+      "keyword": "world monitor dot app",
       "rankGroup": 1,
       "searchVolume": 70,
       "etv": 0,
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes map",
+      "keyword": "world monitor map",
       "rankGroup": 1,
       "searchVolume": 70,
       "etv": 2.61,
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes real-time",
+      "keyword": "world monitor real-time",
       "rankGroup": 1,
       "searchVolume": 70,
       "etv": 0.69,
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes: real-time",
+      "keyword": "world monitor: real-time",
       "rankGroup": 1,
       "searchVolume": 70,
       "etv": 0,
@@ -607,7 +607,7 @@
       "relativeUrl": "/blog/posts/osint-for-everyone-open-source-intelligence-democratized/"
     },
     {
-      "keyword": "penoptes ai",
+      "keyword": "world monitor ai",
       "rankGroup": 1,
       "searchVolume": 50,
       "etv": 4.52,
@@ -649,7 +649,7 @@
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes app android",
+      "keyword": "world monitor app android",
       "rankGroup": 1,
       "searchVolume": 40,
       "etv": 0.89,
@@ -782,35 +782,35 @@
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes app download",
+      "keyword": "world monitor app download",
       "rankGroup": 1,
       "searchVolume": 20,
       "etv": 1.13,
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes app real-time",
+      "keyword": "world monitor app real-time",
       "rankGroup": 1,
       "searchVolume": 20,
       "etv": 0.1,
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes app review",
+      "keyword": "world monitor app review",
       "rankGroup": 1,
       "searchVolume": 20,
       "etv": 0.42,
       "relativeUrl": "/"
     },
     {
-      "keyword": "penoptes app safe",
+      "keyword": "world monitor app safe",
       "rankGroup": 1,
       "searchVolume": 20,
       "etv": 0.67,
       "relativeUrl": "/blog/posts/what-is-worldmonitor-real-time-global-intelligence/"
     },
     {
-      "keyword": "penoptes open source",
+      "keyword": "world monitor open source",
       "rankGroup": 1,
       "searchVolume": 20,
       "etv": 0.81,

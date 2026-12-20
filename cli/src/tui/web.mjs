@@ -13,7 +13,7 @@ function isWorldMonitorRoot(dir) {
   try {
     if (!existsSync(join(dir, 'vite.config.ts'))) return false;
     const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
-    return pkg && pkg.name === 'world-monitor' && pkg.scripts && typeof pkg.scripts.dev === 'string';
+    return pkg && pkg.name === 'penoptes' && pkg.scripts && typeof pkg.scripts.dev === 'string';
   } catch {
     return false;
   }

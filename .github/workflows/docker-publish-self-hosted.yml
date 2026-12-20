@@ -1,16 +1,16 @@
 name: Publish self-hosted Docker images
 
-# docker-publish.yml publishes ghcr.io/koala73/worldmonitor from
+# docker-publish.yml publishes ghcr.io/eneja/penoptes from
 # docker/Dockerfile — a frontend-only nginx image pointed at the hosted
 # api.penoptes.space backend. It is not the image docker-compose.yml's
 # self-hosting stack builds.
 #
 # This workflow publishes the four images that stack needs, built from the
 # same Dockerfiles docker-compose.yml builds locally:
-#   worldmonitor-selfhosted -> Dockerfile (nginx + the bundled Node API sidecar)
-#   worldmonitor-ais-relay  -> Dockerfile.relay
-#   worldmonitor-redis-rest -> docker/Dockerfile.redis-rest
-#   worldmonitor-seeders    -> Dockerfile.seeders (the opt-in `seeders` profile)
+#   penoptes-selfhosted -> Dockerfile (nginx + the bundled Node API sidecar)
+#   penoptes-ais-relay  -> Dockerfile.relay
+#   penoptes-redis-rest -> docker/Dockerfile.redis-rest
+#   penoptes-seeders    -> Dockerfile.seeders (the opt-in `seeders` profile)
 # so self-hosting with docker-compose.yml can pull instead of building.
 #
 # Two kinds of run, tagged differently on purpose:
@@ -93,19 +93,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: worldmonitor-selfhosted
+          - image: penoptes-selfhosted
             dockerfile: Dockerfile
             context: .
             smoke: true
-          - image: worldmonitor-ais-relay
+          - image: penoptes-ais-relay
             dockerfile: Dockerfile.relay
             context: .
             smoke: false
-          - image: worldmonitor-redis-rest
+          - image: penoptes-redis-rest
             dockerfile: docker/Dockerfile.redis-rest
             context: docker
             smoke: false
-          - image: worldmonitor-seeders
+          - image: penoptes-seeders
             dockerfile: Dockerfile.seeders
             context: .
             smoke: false
@@ -114,7 +114,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: matrix.image == 'worldmonitor-selfhosted'
+        if: matrix.image == 'penoptes-selfhosted'
         with:
           node-version-file: .nvmrc
 
@@ -124,17 +124,17 @@ jobs:
       # snapshots as of the tagged commit's UTC date. main, the cron and
       # dispatches against main still measure against today.
       - name: Pin snapshot freshness to the release commit
-        if: github.ref_type == 'tag' && matrix.image == 'worldmonitor-selfhosted'
+        if: github.ref_type == 'tag' && matrix.image == 'penoptes-selfhosted'
         run: echo "SNAPSHOT_FRESHNESS_AS_OF=$(TZ=UTC git log -1 --date=format-local:%Y-%m-%d --format=%cd HEAD)" >> "$GITHUB_ENV"
 
       # Only the app image builds the crawlable corpus and /pro. Run outside
       # Docker so the wall-clock checks cannot reuse a cached layer.
       - name: Check the crawlable live pulse before publishing
-        if: matrix.image == 'worldmonitor-selfhosted'
+        if: matrix.image == 'penoptes-selfhosted'
         run: node scripts/check-crawlable-live-pulse.mjs
 
       - name: Check the GitHub star snapshot before publishing
-        if: matrix.image == 'worldmonitor-selfhosted'
+        if: matrix.image == 'penoptes-selfhosted'
         run: node scripts/github-stars-snapshot.mjs
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
@@ -152,7 +152,7 @@ jobs:
         env:
           DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
         with:
-          images: ghcr.io/koala73/${{ matrix.image }}
+          images: ghcr.io/eneja/${{ matrix.image }}
           # `latest=auto` would append `latest` to any semver tag, a pre-release
           # included; turning it off leaves the `latest` rule below as the one
           # place it is decided.
@@ -180,7 +180,7 @@ jobs:
           provenance: false
           sbom: false
           platforms: linux/amd64
-          tags: worldmonitor-smoke:candidate
+          tags: penoptes-smoke:candidate
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
 
@@ -195,7 +195,7 @@ jobs:
           set -euo pipefail
           docker run -d --name wm-smoke -p 8080:8080 \
             -e WM_SESSION_SECRET="$(openssl rand -hex 32)" \
-            worldmonitor-smoke:candidate
+            penoptes-smoke:candidate
 
           cleanup() {
             echo "--- container logs ---"

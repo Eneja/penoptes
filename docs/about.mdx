@@ -1,11 +1,11 @@
 ---
 title: "About Penoptes"
-description: "Penoptes is a free, open-source real-time global intelligence map for geopolitics, markets, shipping, and cyber — built by Elie Habib for 2M+ users."
+description: "Penoptes is a private, invite-only, open-source real-time global intelligence map for geopolitics, markets, shipping, and cyber, based on World Monitor."
 ---
 
 {/* Canonical About. The lead paragraph is the "Full About" version of the canonical description; the one-liner lives in `description:` above. Inventory counters (feeds, providers, layer types, Tier-1 countries, hotspots, chokepoints, cables) and the Pro price are rewritten by `npm run product:facts` (`restateAboutFacts`), and its `--check` fails when they drift or their wording changes. The two resilience-coverage statements are rewritten by `npm run resilience:coverage`, and the 190+ reach sentence is pinned by `scripts/docs-stats.mjs`. */}
 
-Penoptes is a free, open-source (AGPL-3.0) real-time global intelligence dashboard. It fuses the world's raw signals — ships, aircraft, satellites, sirens, cables, markets and 990 news and OSINT feed hosts from 1396 attributed providers — onto one live map with 63 layer types, and flags when they converge into something that matters. Over [2 million people](https://siliconcanals.com/sc-n-anghami-ceos-side-project-world-monitor-now-has-2-million-users-tracking-conflicts-in-real-time/) in 190+ countries use it, with no account and no trial clock.
+Penoptes is a private, invite-only, open-source (AGPL-3.0) real-time global intelligence dashboard. It fuses the world's raw signals — ships, aircraft, satellites, sirens, cables, markets and 990 news and OSINT feed hosts from 1396 attributed providers — onto one live map with 63 layer types, and flags when they converge into something that matters. It is based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Access requires an invitation and an access code or a guest key.
 
 Every figure is sourced and every method documented. By the time it's news, you already knew.
 
@@ -80,11 +80,11 @@ Everything on the map is also an API. Your code researches with live data instea
 - **Signed webhooks** for chokepoint disruptions, country risk surges, breaking news, market moves and natural hazards
 - **[Agent skills](https://app.penoptes.space/agent/)** for Claude, ChatGPT, Cursor and any MCP client
 
-## Free is the observatory. Pro is the operations room.
+## Features available with an access code
 
-The free dashboard is a full product, not a trial: every map layer except Resilience, all six monitors, country briefs, chokepoints, cascade analysis, the breaking-alert pipeline and watchlists.
+Penoptes is private and invite-only. An invited account with an access code can use every map layer, all six monitors, country briefs, chokepoints, cascade analysis, the breaking-alert pipeline and watchlists.
 
-**[Penoptes Pro](https://app.penoptes.space/pro)**, from $39.99 a month, adds the decision layer:
+An [access code](https://app.penoptes.space/access) also unlocks the decision layer:
 
 - **Penoptes Analyst**, a cited AI analyst across live services
 - **Scenario Engine** that runs hourly, and **Route Explorer**
@@ -95,15 +95,13 @@ The free dashboard is a full product, not a trial: every map layer except Resili
 - **Custom widget builder** and the **Resilience** map layer
 - **MCP access** for Claude, ChatGPT and other AI clients over OAuth
 
-Pro Business adds a commercial licence and data export. API plans add REST and SDK keys, quota and webhooks, and API Business adds redistribution rights. Enterprise adds SSO, team workspaces, white-label panels and on-premises or air-gapped deployment. See [pricing](https://app.penoptes.space/pro#pricing) and the [licence scope](/eula).
+An account access code includes data export, alerts, digests, and saved dashboards. See [access](https://app.penoptes.space/access) and the [licence scope](/eula).
 
 ## Origin
 
-{/* Traction: 2M+ users cited from Silicon Canals; country reach matches homepage/llms.txt (190+); GitHub stars render live via shields.io (GitHub API). */}
+Penoptes is based on World Monitor, which began in January 2026 as a weekend project. Elie Habib, co-founder and CEO of the music-streaming platform Anghami, built the first version in a matter of days to see whether a day's worth of chaotic geopolitical news could be made legible on one map. He posted it once and moved on.
 
-Penoptes began in January 2026 as a weekend project. Elie Habib, co-founder and CEO of the music-streaming platform Anghami, built the first version in a matter of days to see whether a day's worth of chaotic geopolitical news could be made legible on one map. He posted it once and moved on.
-
-It didn't stay quiet. As global events escalated through 2026, the dashboard reached hundreds of thousands of users in its first week and has since grown past two million people who live in 190+ countries, with structural resilience ranked for 170 of 196 countries. Most of those users sit well outside the usual intelligence-tooling audience. It is now one of the most-starred open-source OSINT projects on GitHub ([![GitHub Repo stars](https://img.shields.io/github/stars/koala73/worldmonitor)](https://github.com/Eneja/penoptes/stargazers)).
+It didn't stay quiet. As global events escalated through 2026, the dashboard reached hundreds of thousands of users in its first week and has since grown past two million people who live in 190+ countries, with structural resilience ranked for 170 of 196 countries. Most of those users sit well outside the usual intelligence-tooling audience. It is now one of the most-starred open-source OSINT projects on GitHub ([![GitHub Repo stars](https://img.shields.io/github/stars/koala73/worldmonitor)](https://github.com/koala73/worldmonitor/stargazers)).
 
 ## Mission
 
@@ -111,23 +109,25 @@ Situational awareness of the world shouldn't require a five-figure terminal. Pen
 
 ## Who builds it
 
-Penoptes is built by [Elie Habib](https://x.com/eliehabib), co-founder and CEO of Anghami, the first Arab technology company to list on Nasdaq. The platform is open source under AGPL-3.0-only; see the [License](/license) and [Trademark Policy](/trademark-policy). The maintained repository is [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes); other copies and similarly named products are [not affiliated](https://app.penoptes.space/world-monitor.md).
+Penoptes is operated by Parker Alliance. It is based on [World Monitor](https://github.com/koala73/worldmonitor), which is built by Elie Habib, co-founder and CEO of Anghami, the first Arab technology company to list on Nasdaq. The platform is open source under AGPL-3.0-only; see the [License](/license) and [Trademark Policy](/trademark-policy). The maintained repository is [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes); other copies and similarly named products are [not affiliated](https://app.penoptes.space/world-monitor.md).
 
 ## In the press
 
+These articles cover World Monitor, the open-source project that Penoptes is based on.
+
 - [WIRED — How a music-streaming CEO built an open-source global threat map in his spare time](https://www.wired.com/story/world-monitor-elie-habib/)
-- [The Atlantic — Doomscrolling Is Over: how Penoptes turns a browser into a situation room](https://www.theatlantic.com/technology/2026/03/world-monitor-situation-meme/686389/)
+- [The Atlantic — Doomscrolling Is Over: how World Monitor turns a browser into a situation room](https://www.theatlantic.com/technology/2026/03/world-monitor-situation-meme/686389/)
 - [El País — El riesgo de seguir en directo el conflicto de Oriente Próximo en plataformas hechas con IA](https://elpais.com/tecnologia/2026-03-16/el-riesgo-de-seguir-en-directo-el-conflicto-de-oriente-proximo-en-plataformas-hechas-con-ia-hacen-que-parezca-casi-como-un-videojuego.html)
 - [The Economic Times — God's view: the rise of AI war dashboards](https://m.economictimes.com/tech/artificial-intelligence/gods-view-the-rise-of-ai-war-dashboards/articleshow/129553559.cms)
 - [Arabian Business — Anghami co-founder's AI tool tracking global crises draws millions of users](https://www.arabianbusiness.com/business/technology/exclusive-anghami-co-founders-ai-tool-tracking-global-crises-draws-millions-of-users)
-- [Entrepreneur Middle East — How Elie Habib built Penoptes to track global events in real time](https://mena.entrepreneur.com/business-news/how-elie-habib-built-world-monitor-to-track-global-events-in-real-time)
+- [Entrepreneur Middle East — How Elie Habib built World Monitor to track global events in real time](https://mena.entrepreneur.com/business-news/how-elie-habib-built-world-monitor-to-track-global-events-in-real-time)
 - [Silicon Canals — Anghami CEO's side project now has 2 million users](https://siliconcanals.com/sc-n-anghami-ceos-side-project-world-monitor-now-has-2-million-users-tracking-conflicts-in-real-time/)
 - [L'Orient Today — How the Anghami CEO's side project became a go-to for geopolitics research](https://today.lorientlejour.com/article/1496089/world-monitor-how-anghami-ceos-side-project-became-a-go-to-for-geopolitics-research.html)
 
 ## Explore
 
 - [Dashboard](https://app.penoptes.space/dashboard) — the live map
-- [Pro](https://app.penoptes.space/pro) — the decision layer
+- [Pro](https://app.penoptes.space/access) — the decision layer
 - [Documentation](/documentation) — API, MCP and platform guides
 - [Coverage catalog](https://app.penoptes.space/reference/coverage/) — every panel, layer and tool by name
 - [Sources](https://app.penoptes.space/sources/) — all 1396 attributed providers
@@ -140,4 +140,4 @@ Penoptes is distributed exclusively through [https://app.penoptes.space](https:/
 
 ## Contact
 
-General questions and support: [support@penoptes.space](mailto:support@penoptes.space). Enterprise and partnerships: [enterprise@penoptes.space](mailto:enterprise@penoptes.space). See [Support & Contact](/support) for all channels.
+General questions and support: [support@penoptes.space](mailto:support@penoptes.space). Legal matters: [legal@penoptes.space](mailto:legal@penoptes.space). See [Support & Contact](/support) for all channels.

@@ -224,8 +224,8 @@ const ATTRIBUTABLE_PUBLISHED = 'attributable published forecasts';
 const ledgerIsPublished = (scorecard) => isFiniteNumber(scorecard?.schemaVersion) && scorecard.schemaVersion >= PUBLISHED_LEDGER_SCHEMA;
 const BRIER_DELTA_CONVENTION = 'The published delta is the market Brier minus the forecast Brier, and lower is better, so a negative delta means the market scored better.';
 
-const META_DESCRIPTION = 'Penoptes grades its own forecasts against always forecasting how often events actually happened: skill scores, Brier and log scores, and sample sizes.';
-const AUDIT_META_DESCRIPTION = 'Penoptes\'s forecast accuracy record is under audit. Its scores are withdrawn while scoring errors are corrected; the method and the receipts stay public.';
+const META_DESCRIPTION = 'Penoptes grades its own forecasts against always forecasting how often events actually happened: skill scores, Brier and log scores, and all the sample sizes.';
+const AUDIT_META_DESCRIPTION = 'Penoptes\'s forecast accuracy record is under audit. Its scores are withdrawn while the scoring errors are corrected; the method and the receipts stay public.';
 
 export function auditIssueUrl(audit) {
   return `${ISSUE_URL}/${audit.issue}`;

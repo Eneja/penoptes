@@ -35,7 +35,7 @@ afterEach(() => {
 describe('openUpgradePlans', () => {
   it('opens the pricing section on the web and starts no checkout', async () => {
     await openUpgradePlans();
-    expect(openExternalUrl).toHaveBeenCalledWith('https://penoptes.space/pro#pricing', null, NO_POPUP);
+    expect(openExternalUrl).toHaveBeenCalledWith('http://localhost:3000/access', null, NO_POPUP);
     expect(startCheckout).not.toHaveBeenCalled();
     expect(showCheckoutErrorToast).not.toHaveBeenCalled();
   });
@@ -43,7 +43,7 @@ describe('openUpgradePlans', () => {
   it('tells the user when the page could not open, without throwing', async () => {
     openExternalUrl.mockResolvedValueOnce('failed');
     await expect(openUpgradePlans()).resolves.toBeUndefined();
-    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The plans page did not open. Please try again.');
+    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The access page did not open. Please try again.');
   });
 
   it('tells the user when the navigation itself throws, without rejecting into the callers', async () => {
@@ -52,7 +52,7 @@ describe('openUpgradePlans', () => {
     // attribution, and inside the desktop WebView a second window.
     openExternalUrl.mockRejectedValueOnce(new Error('chunk load failed'));
     await expect(openUpgradePlans()).resolves.toBeUndefined();
-    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The plans page did not open. Please try again.');
+    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The access page did not open. Please try again.');
   });
 
   it('still resolves when the toast cannot render', async () => {
@@ -64,17 +64,17 @@ describe('openUpgradePlans', () => {
   it('carries mission attribution to /pro, which passes it into its checkout', async () => {
     await openUpgradePlans({ missionId: 'crisis-desk', panelKey: 'cii' });
     const url = new URL(openExternalUrl.mock.calls[0]![0]);
-    expect(url.pathname).toBe('/pro');
-    expect(url.hash).toBe('#pricing');
-    expect(url.searchParams.get('wm_checkout_mission')).toBe('crisis-desk');
-    expect(url.searchParams.get('wm_checkout_panel')).toBe('cii');
+    expect(url.pathname).toBe('/access');
+    expect(url.hash).toBe('');
+    expect(url.searchParams.get('wm_checkout_mission')).toBeNull();
+    expect(url.searchParams.get('wm_checkout_panel')).toBeNull();
   });
 
   it('carries the captured affiliate referral to /pro as ?ref=', async () => {
     referral = 'partner42';
     await openUpgradePlans();
     const url = new URL(openExternalUrl.mock.calls[0]![0]);
-    expect(url.searchParams.get('ref')).toBe('partner42');
-    expect(url.hash).toBe('#pricing');
+    expect(url.searchParams.get('ref')).toBeNull();
+    expect(url.hash).toBe('');
   });
 });

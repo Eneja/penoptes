@@ -26,10 +26,10 @@ describe('shared/mcp-host-policy', () => {
   });
 
   it('splits the production aliases into served and retired labels', () => {
-    assert.deepEqual([...MCP_SERVED_ALIAS_LABELS], ['api', 'www']);
+    assert.deepEqual([...MCP_SERVED_ALIAS_LABELS], ['api', 'app', 'www']);
     assert.deepEqual(
       [...MCP_RETIRED_ALIAS_LABELS].sort(),
-      MCP_PRODUCTION_ALIAS_LABELS.filter((label) => label !== 'api' && label !== 'www').sort(),
+      MCP_PRODUCTION_ALIAS_LABELS.filter((label) => !['api', 'app', 'www'].includes(label)).sort(),
     );
   });
 
@@ -57,7 +57,8 @@ describe('shared/mcp-host-policy', () => {
   });
 
   it('strips a trailing DNS dot and a port before matching', () => {
-    assert.equal(normalizeMcpHost('WWW.penoptes.space:443.'), 'app.penoptes.space');
+    assert.equal(normalizeMcpHost('WWW.penoptes.space:443.'), 'www.penoptes.space');
+    assert.equal(normalizeMcpHost('APP.penoptes.space:443.'), 'app.penoptes.space');
     assert.equal(isMcpAliasRequest('tech.penoptes.space.', '/mcp'), true);
     assert.equal(isMcpAliasRequest('WWW.penoptes.space:443.', '/mcp'), false);
   });

@@ -113,7 +113,7 @@ export async function shareReferral(profile: ReferralProfile): Promise<ShareResu
   // Web Share — mobile primary path.
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
-      await navigator.share({ title: 'WorldMonitor', text, url });
+      await navigator.share({ title: 'Penoptes', text, url });
       return 'shared';
     } catch (err) {
       // User dismissed the sheet or the browser denied — fall through

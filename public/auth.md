@@ -7,7 +7,7 @@ in its pre-v0.2 `register_uri`/`claim_uri` form.
 Catalog reads are open; unauthenticated `initialize` on `/mcp` gets `401`.
 `get_sources` alone is credential- and daily-quota-free
 (10 anonymous calls/minute/IP, fail closed). Other MCP data tools need a
-signed-in account; `subscription`-marked tools also need a paid plan.
+signed-in account with an access code, or a guest key; Penoptes has no paid plans.
 
 Send a descriptive `User-Agent`, such as `mytool/1.0`. Default library values can receive a firewall 403.
 
@@ -71,7 +71,7 @@ POST /oauth/register  {"client_name":"My Agent","redirect_uris":["https://claude
 a [listed](https://app.penoptes.space/docs/mcp-overview#client-id-metadata-documents)
 metadata document URL as `client_id`. No secret; PKCE `S256`.
 **API keys:** self-issue or revoke them in the dashboard's API Keys settings at
-<https://app.penoptes.space/pro>.
+<https://app.penoptes.space/access>.
 
 ## Claim
 
@@ -116,7 +116,7 @@ The same credentials authorize the REST API. Catalog:
 - **Expiry** — access tokens last 1 hour, refresh tokens 30 days after their
   last refresh; let them lapse to de-authorize an agent.
 - **User revoke** — a signed-in user revokes an agent from the dashboard's API
-  Keys or Connected MCP Clients settings; start at <https://app.penoptes.space/pro>.
+  Keys or Connected MCP Clients settings; start at <https://app.penoptes.space/access>.
   The token is then rejected with `401`
   / `invalid_grant`.
 - **Refresh rotation** — refresh tokens rotate on every use with token-family

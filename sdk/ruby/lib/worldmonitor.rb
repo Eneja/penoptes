@@ -41,7 +41,7 @@ module Penoptes
   MCP_AUTH_ERROR_CODE = -32_001
 
   AUTH_HINT = "Hint: this call needs a key - pass api_key: or set " \
-              "WORLDMONITOR_API_KEY (get one at https://penoptes.space/pro)."
+              "WORLDMONITOR_API_KEY (get one at https://app.penoptes.space/access)."
 
   DEFAULT_TIMEOUT = 30
 

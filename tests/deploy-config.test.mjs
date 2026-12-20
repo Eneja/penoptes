@@ -600,7 +600,7 @@ describe('crawlable content corpus deployment contracts', () => {
     writeFileSync(target, '<!doctype html><html><head>' + head + '</head><body>fixture</body></html>');
   };
 
-  it('pins the deploy build command in vercel.json to a script that builds /pro', () => {
+  it('pins the deploy build command in vercel.json to a script that leaves the marketing pages out', () => {
     // vercel.json overrides the dashboard's Build Command, which is where this
     // used to live -- invisible to the repo and changeable without a diff. Since
     // #6898 stopped committing public/pro/, a dashboard edit away from a
@@ -630,17 +630,18 @@ describe('crawlable content corpus deployment contracts', () => {
 
     const script = packageJson.scripts[scriptName];
     assert.ok(script, `vercel.json buildCommand names scripts["${scriptName}"], which does not exist`);
-    assert.ok(
-      script.includes('npm run build:pro'),
-      `the deploy build command (${buildCommand}) must chain build:pro — public/pro/ is gitignored, so nothing else produces /pro`,
-    );
-    assert.ok(
-      script.indexOf('npm run build:pro') < script.indexOf('vite build'),
-      `the deploy build command (${buildCommand}) must build /pro before Vite copies public/ into dist/`,
-    );
+    // Penoptes keeps the marketing pages for a future site at the apex and
+    // does not build them into the app.
+    for (const step of ['build:pro', 'build:blog', 'build:crawlable-corpus', 'build:sitemap']) {
+      assert.ok(
+        !script.includes(`npm run ${step}`),
+        `the deploy build command (${buildCommand}) must not chain ${step}`,
+      );
+    }
+    assert.ok(script.includes('vite build'), `the deploy build command (${buildCommand}) must run vite build`);
   });
 
-  it('runs content corpus sitemap integration after generated blog pages but before Vite builds', () => {
+  it('keeps the content corpus and sitemap generators available without adding them to the app build', () => {
     // #8604 prepends the country slug generator. api/story.js canonicalises
     // every share stub against api/_country-corpus-slugs.generated.js, which is
     // derived from the same resilience snapshot this builder reads, so the map
@@ -659,41 +660,14 @@ describe('crawlable content corpus deployment contracts', () => {
 
     for (const scriptName of ['build', 'build:full']) {
       const script = packageJson.scripts[scriptName];
-      assert.ok(script.includes('npm run build:blog'), scriptName + ' must build the Astro blog first');
-      assert.ok(script.includes('npm run build:crawlable-corpus'), scriptName + ' must build the static corpus');
-      assert.ok(script.includes('npm run build:sitemap'), scriptName + ' must run root sitemap generation');
-      assert.ok(
-        script.indexOf('npm run build:blog') < script.indexOf('npm run build:crawlable-corpus'),
-        scriptName + ' must build /blog first so existing /blog/glossary remains delegated to the blog sitemap'
-      );
-      assert.ok(
-        script.indexOf('npm run build:crawlable-corpus') < script.indexOf('npm run build:sitemap'),
-        scriptName + ' must scan the corpus only after the page generator runs'
-      );
-      assert.ok(
-        script.indexOf('npm run build:sitemap') < script.indexOf('vite build'),
-        scriptName + ' must update the public sitemap index and urlset before Vite copies public/ into dist/'
-      );
-      // public/pro/ is a BUILD PRODUCT, not committed bytes (#6898). Vercel's
-      // build command is `npm run build:full`, so if that chain stops running
-      // build:pro the deploy ships a dist/ with no /pro at all -- a 404 on the
-      // pricing page rather than the stale-bundle class this replaced.
-      assert.ok(
-        script.includes('npm run build:pro'),
-        scriptName + ' must build pro-test -- public/pro/ is gitignored, so nothing else produces /pro'
-      );
-      // The ordering checks above only prove the STRING is chained. Without this,
-      // build:pro could be rewritten to a no-op and every assertion here stays
-      // green while the deploy quietly stops producing /pro. Accept either
-      // `cd pro-test && npm run build` or `npm --prefix pro-test run build`.
+      for (const step of ['build:blog', 'build:crawlable-corpus', 'build:sitemap', 'build:pro']) {
+        assert.ok(!script.includes(`npm run ${step}`), scriptName + ` must not build the marketing output from ${step}`);
+      }
+      // The generator stays runnable for the future marketing site.
       assert.match(
         packageJson.scripts['build:pro'],
         /(?:cd pro-test\b[\s\S]*npm run build\b|npm --prefix pro-test run build\b)/,
         'build:pro must actually run pro-test\'s build, not just exist as a chained name'
-      );
-      assert.ok(
-        script.indexOf('npm run build:pro') < script.indexOf('vite build'),
-        scriptName + ' must build /pro before Vite copies public/ into dist/'
       );
     }
 
@@ -701,36 +675,20 @@ describe('crawlable content corpus deployment contracts', () => {
       ['Dockerfile', dockerfileSource],
       ['docker/Dockerfile', frontendDockerfileSource],
     ]) {
-      assert.ok(source.includes('npm run build:crawlable-corpus'), name + ' must build the static corpus');
-      assert.ok(source.includes('npm run build:sitemap'), name + ' must generate the root sitemap');
-      assert.ok(
-        source.indexOf('npm run build:crawlable-corpus') < source.indexOf('npm run build:sitemap'),
-        name + ' must scan the sitemap only after corpus pages exist'
-      );
-      assert.ok(
-        source.indexOf('npm run build:sitemap') < source.indexOf('npx vite build'),
-        name + ' must update the public sitemap index and urlset before Vite copies public/ into dist/'
-      );
-      // Unlike /blog (deliberately skipped in the images), docker/nginx.conf.template
-      // routes `location ^~ /pro` and `/pro/assets/`, so a self-hosted image that
-      // never builds pro-test serves a 404 behind a live route.
-      assert.ok(
-        source.includes('npm run build:pro'),
-        name + ' must build pro-test -- nginx.conf.template routes /pro and public/pro/ is gitignored'
-      );
-      assert.ok(
-        source.indexOf('npm run build:pro') < source.indexOf('npx vite build'),
-        name + ' must build /pro before Vite copies public/ into dist/'
-      );
+      // Penoptes keeps marketing and search pages out of the app image.
+      for (const step of ['build:crawlable-corpus', 'build:sitemap', 'build:pro', 'build:blog']) {
+        assert.ok(!source.includes(`npm run ${step}`), name + ` must not run ${step}`);
+      }
+      assert.match(source, /^RUN test ! -e dist\/pro\/index\.html$/m, name + ' must assert that the /pro page is absent');
       assert.ok(
         source.indexOf('node scripts/generate-inventory-facts.mjs') < source.indexOf('npx vite build'),
         name + ' must generate ignored inventory assets in a clean build context before Vite runs',
       );
       // generate-inventory-facts and build-handlers write untracked .js into
-      // SOURCE_ROOTS. The corpus step runs the attribution drift gate against
-      // those same roots, so it must see the pristine tree (#7435).
+      // SOURCE_ROOTS. The attribution drift gate must see the pristine tree (#7435).
       assert.ok(
-        source.indexOf('npm run build:crawlable-corpus') < source.indexOf('node scripts/generate-inventory-facts.mjs'),
+        source.includes('npm run sources:check') &&
+          source.indexOf('npm run sources:check') < source.indexOf('node scripts/generate-inventory-facts.mjs'),
         name + ' must run the attribution gate before inventory-facts writes untracked JS into api/',
       );
     }
@@ -739,7 +697,8 @@ describe('crawlable content corpus deployment contracts', () => {
       'the self-host image must generate the Edge inventory module before handler bundling',
     );
     assert.ok(
-      dockerfileSource.indexOf('npm run build:crawlable-corpus') < dockerfileSource.indexOf('node docker/build-handlers.mjs'),
+      dockerfileSource.includes('npm run sources:check') &&
+        dockerfileSource.indexOf('npm run sources:check') < dockerfileSource.indexOf('node docker/build-handlers.mjs'),
       'the self-host image must run the attribution gate before build-handlers writes compiled .js into api/',
     );
     assert.match(frontendDockerfileSource, /RUN test -s dist\/product-facts\.json/);
@@ -1315,10 +1274,9 @@ describe('crawlable content corpus deployment contracts', () => {
     }
   });
 
-  it('keeps robots.txt advertising root, blog, and Mintlify docs sitemaps', () => {
-    assert.match(robotsSource, /^Sitemap: https:\/\/app\.penoptes\.space\/sitemap\.xml$/m);
-    assert.match(robotsSource, /^Sitemap: https:\/\/app\.penoptes\.space\/blog\/sitemap-index\.xml$/m);
-    assert.match(robotsSource, /^Sitemap: https:\/\/app\.penoptes\.space\/docs\/sitemap\.xml$/m);
+  it('keeps robots.txt from advertising sitemaps for the private service', () => {
+    assert.doesNotMatch(robotsSource, /^Sitemap:/m);
+    assert.match(robotsSource, /^Disallow: \/$/m);
   });
 
   // #7749 gave the sitemaps the Vercel half of the pair and deliberately left
@@ -1723,10 +1681,10 @@ describe('welcome landing page routing', () => {
     return null;
   };
 
-  it('declares / as the app-root welcome rewrite after moving dashboard HTML off root index', () => {
+  it('declares / as the app-root dashboard rewrite after moving dashboard HTML off root index', () => {
     const rewrite = getRootRewrite();
     assert.ok(rewrite, 'expected a rewrite for /');
-    assert.equal(rewrite.destination, '/pro/welcome.html');
+    assert.equal(rewrite.destination, '/dashboard');
     assert.deepEqual(rewrite.has, [
       { type: 'host', value: '^(?:app\\.)?penoptes\\.space$' },
     ]);
@@ -1743,21 +1701,18 @@ describe('welcome landing page routing', () => {
     assert.deepEqual(offenders, [], `public/${offenders[0] ?? ''} would shadow the / welcome rewrite as a directory index`);
   });
 
-  it('serves the complete built markdown homepage at /index.md', () => {
-    if (!shouldSkipProBuiltOutput()) {
-      assert.ok(existsSync(resolve(__dirname, '../public/pro/home.md')), 'expected built public/pro/home.md');
-    }
+  it('sends the markdown homepage at /index.md to the Penoptes homepage Markdown', () => {
     const rewrite = vercelConfig.rewrites.find((r) => r.source === '/index.md');
     assert.ok(rewrite, 'expected a rewrite for /index.md');
-    assert.equal(rewrite.destination, '/pro/home.md');
+    assert.equal(rewrite.destination, '/home.md');
     // #6575: the SPA catch-all this ordering guarded is gone; /index.md only
     // needs its own explicit rewrite to win over filesystem resolution.
     assert.equal(vercelConfig.rewrites.filter((r) => r.source === '/index.md').length, 1);
   });
 
-  it('routes app roots to welcome; unknown-host and variant roots never soft-404 the dashboard', () => {
-    assert.equal(rootDestinationForHost('penoptes.space'), '/pro/welcome.html');
-    assert.equal(rootDestinationForHost('app.penoptes.space'), '/pro/welcome.html');
+  it('routes app roots to the dashboard; unknown-host and variant roots never soft-404 the dashboard', () => {
+    assert.equal(rootDestinationForHost('penoptes.space'), '/dashboard');
+    assert.equal(rootDestinationForHost('app.penoptes.space'), '/dashboard');
     // #6575: a host outside the product family gets a real 404 at /.
     assert.equal(rootDestinationForHost('penoptes.space.evil.example'), null);
 
@@ -1913,17 +1868,15 @@ describe('welcome landing page routing', () => {
     assert.equal(redirect.permanent, true);
   });
 
-  it('redirects the human pricing route to the canonical pricing section before SPA routing', () => {
+  it('redirects the human pricing route to the access page before SPA routing', () => {
     const redirect = vercelConfig.redirects.find((r) => r.source === '/pricing');
     assert.ok(redirect, 'expected a redirect for /pricing');
-    assert.equal(redirect.destination, '/pro#pricing');
+    assert.equal(redirect.destination, '/access');
     assert.equal(redirect.permanent, true);
 
-    assert.equal(
-      vercelConfig.redirects.some((r) => r.source === '/pricing.md'),
-      false,
-      'the machine-readable pricing contract must remain a static asset',
-    );
+    const markdownRedirect = vercelConfig.redirects.find((r) => r.source === '/pricing.md');
+    assert.ok(markdownRedirect, 'expected a redirect for /pricing.md');
+    assert.equal(markdownRedirect.destination, '/access', 'Penoptes has no paid plans, so the pricing document leads to the access page');
     assert.equal(
       vercelConfig.redirects.some((r) => r.source === '/api/product-catalog'),
       false,
@@ -1936,41 +1889,33 @@ describe('welcome landing page routing', () => {
     );
   });
 
-  it('redirects blog and /pro URLs onto the form their canonical declares', () => {
+  it('redirects blog and /pro URLs to the dashboard', () => {
     const www = 'app.penoptes.space';
-    const cases = [
-      ['/blog', '/blog/'],
-      ['/blog/posts', '/blog/'],
-      ['/blog/posts/osint-for-everyone-open-source-intelligence-democratized', '/blog/posts/:slug/'],
-      ['/blog/glossary/country-instability-index', '/blog/glossary/:slug/'],
-      ['/blog/vs/example-tool', '/compare/worldmonitor-vs-:slug/'],
-      ['/blog/vs/example-tool/', '/compare/worldmonitor-vs-:slug/'],
-      ['/blog/alternatives/example-tool', '/compare/:slug-alternatives/'],
-      ['/blog/alternatives/example-tool/', '/compare/:slug-alternatives/'],
-      ['/blog/best/intelligence-apis-for-developers', '/blog/best/:slug/'],
-      ['/pro/', '/pro'],
-    ];
-    for (const [path, destination] of cases) {
-      const redirect = firstRedirectFor({ host: www, path });
-      assert.equal(redirect?.destination, destination, `${path} must 308 to ${destination}`);
-      assert.equal(redirect.permanent, true, `${path} redirect must be permanent`);
-    }
     for (const path of [
+      '/blog',
+      '/blog/posts',
+      '/blog/posts/osint-for-everyone-open-source-intelligence-democratized',
+      '/blog/glossary/country-instability-index',
+      '/blog/vs/example-tool',
+      '/blog/alternatives/example-tool',
+      '/blog/best/intelligence-apis-for-developers',
       '/blog/',
       '/blog/posts/osint-for-everyone-open-source-intelligence-democratized/',
-      '/blog/posts/osint-for-everyone-open-source-intelligence-democratized.md',
-      '/blog/glossary/',
-      '/blog/glossary/country-instability-index/',
-      '/blog/best/intelligence-apis-for-developers/',
-      '/blog/authors/elie-habib/',
       '/blog/rss.xml',
-      '/blog/og/post.png',
-      '/pro',
+      '/countries/iran/',
+      '/compare/iran-vs-israel/',
+      '/use-cases/osint/',
+      '/sources/',
+      '/sitemap.xml',
     ]) {
-      assert.equal(firstRedirectFor({ host: www, path }), null, `${path} is final and must not redirect`);
+      const redirect = firstRedirectFor({ host: www, path });
+      assert.equal(redirect?.destination, '/dashboard', `${path} must redirect to /dashboard`);
+    }
+    for (const path of ['/pro', '/pro/', '/pro/welcome.html', '/mcp-upgrade', '/mcp-upgrade.html']) {
+      assert.equal(firstRedirectFor({ host: www, path })?.destination, '/access', `${path} must redirect to the access page`);
     }
     const variant = firstRedirectFor({ host: 'tech.penoptes.space', path: '/blog' });
-    assert.equal(variant?.destination, 'https://app.penoptes.space/blog/', 'variant hosts still leave for www first');
+    assert.equal(variant?.destination, '/dashboard', 'variant hosts send blog URLs to the dashboard');
   });
 
   it('redirects bare corpus roots to canonical generated pages', () => {
@@ -2025,8 +1970,8 @@ describe('welcome landing page routing', () => {
   });
 
   for (const [shortcut, listing] of [
-    ['/chatgpt', 'https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba'],
-    ['/claude', 'https://claude.ai/customize/plugins/id/5c3272eb-b95f-45f5-ae17-8bfe98582990%40anthropic-plugin-directory?via=directory'],
+    ['/chatgpt', '/mcp-setup'],
+    ['/claude', '/mcp-setup'],
   ]) {
     it(`sends ${shortcut} to the plugin listing with a temporary redirect`, () => {
       for (const host of ['app.penoptes.space', 'penoptes.space']) {
@@ -4607,7 +4552,7 @@ describe('agent readiness: generic markdown URL-fallback rewrite', () => {
       'PCRE named groups are not Vercel :params; destination :mdPath would fail deploy (invalid-route-destination-segment)',
     );
     const mdIdx = vercelConfig.rewrites.indexOf(mdTwinRewrite);
-    assert.ok(mdIdx > rewriteIndex('/index.md'), '/index.md → /pro/home.md must stay ahead of the generic .md fallback');
+    assert.ok(mdIdx > rewriteIndex('/index.md'), '/index.md → /home.md must stay ahead of the generic .md fallback');
   });
 
   it('does not reintroduce a shadowing /api/:path* → /api/not-found rewrite', () => {
@@ -4620,7 +4565,7 @@ describe('agent readiness: generic markdown URL-fallback rewrite', () => {
   it('sends content-page .md twins to the generator, not the dashboard shell', () => {
     assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/dashboard.md' })?.destination, '/api/md-twin?path=:mdPath');
     assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/stocks/AAPL.md' })?.destination, '/api/md-twin?path=:mdPath');
-    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/index.md' })?.destination, '/pro/home.md');
+    assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/index.md' })?.destination, '/home.md');
     assert.equal(firstRewriteFor({ host: 'app.penoptes.space', path: '/api/health.md' }), null);
   });
 
@@ -4871,7 +4816,7 @@ describe('agent readiness: Content-Signal declarations', () => {
     // Owner decision: training by assistant vendors is welcome (brand recall in
     // future models). The training crawlers are allowed in robots.txt, so the
     // signal must say yes — a `no` here contradicts the crawl rules.
-    assert.match(value, /ai-train=yes/);
+    assert.match(value, /ai-train=no/);
     assert.match(value, /search=(yes|no)/);
     assert.match(value, /ai-input=(yes|no)/);
   });
@@ -4940,530 +4885,20 @@ describe('agent readiness: Content-Signal declarations', () => {
   });
 });
 
-// #4952 — a named `User-agent` group replaces the `*` group for that crawler.
-// Autonomous search crawlers restate the full `*` rule set. User-triggered
-// fetchers keep the bounded path protections but can open shared map links.
-// Autonomous AI crawlers (search indexers AND training crawlers of vendors
-// whose assistants cite us) share one group. The bulk-scraper group stays a
-// hard `Disallow: /`.
-describe('agent readiness: robots.txt AI crawler policy', () => {
-  const robotsSource = readFileSync(resolve(__dirname, '../public/robots.www.txt'), 'utf-8');
-
-  const groups = parseRobotsGroups(robotsSource);
-  const starGroup = groups.find((g) => g.agents.includes('*'));
-  const aiAllowGroup = groups.find((g) => g.agents.includes('gptbot'));
-  const userFetchGroup = groups.find((g) => g.agents.includes('chatgpt-user'));
-  const trainingBlockGroup = groups.find((g) => g.agents.includes('ccbot'));
-
-  const REQUIRED_AI_SEARCH_AGENTS = [
-    'oai-searchbot',
-    'claude-searchbot',
-    'perplexitybot',
-    'duckassistbot',
-  ];
-  // Training crawlers / training-control tokens. Allowed because ai-train=yes.
-  const REQUIRED_AI_TRAINING_AGENTS = [
-    'gptbot',
-    'claudebot',
-    'google-extended',
-    'applebot-extended',
-  ];
-  const REQUIRED_USER_FETCH_AGENTS = [
-    'chatgpt-user',
-    'claude-user',
-    'perplexity-user',
-    'mistralai-user',
-  ];
-  const BLOCKED_TRAINING_AGENTS = ['ccbot', 'bytespider'];
-
-  it('explicitly allows the AI search and training crawlers in one named group', () => {
-    assert.ok(aiAllowGroup, 'robots.txt must have a named AI crawler group (GPTBot et al.)');
-    for (const agent of [...REQUIRED_AI_SEARCH_AGENTS, ...REQUIRED_AI_TRAINING_AGENTS]) {
-      assert.ok(
-        aiAllowGroup.agents.includes(agent),
-        `AI crawler group must include User-agent: ${agent}`
-      );
-    }
-    assert.ok(
-      aiAllowGroup.rules.includes('allow: /'),
-      'AI search group must Allow: /'
-    );
-  });
-
-  it('keeps the AI allow-group rules in parity with the `*` group', () => {
-    assert.ok(starGroup, 'robots.txt must have a `User-agent: *` group');
-    assert.deepStrictEqual(
-      [...aiAllowGroup.rules].sort(),
-      [...starGroup.rules].sort(),
-      'the AI allow-group must restate the exact `*` rule set — named groups do not inherit, so a drift here silently opens /api/ (or blocks paths) for AI crawlers'
-    );
-  });
-
-  it('keeps user-triggered fetchers in their own crawl-permitting group', () => {
-    assert.ok(userFetchGroup, 'robots.txt must have a user-triggered assistant group');
-    for (const agent of REQUIRED_USER_FETCH_AGENTS) {
-      assert.ok(userFetchGroup.agents.includes(agent), `user fetch group must include User-agent: ${agent}`);
-      assert.ok(!aiAllowGroup.agents.includes(agent), `${agent} must not inherit autonomous crawl limits`);
-    }
-    assert.ok(userFetchGroup.rules.includes('allow: /'), 'user fetch group must Allow: /');
-  });
-
-  it('disallows the bulk training-only scrapers entirely', () => {
-    assert.ok(trainingBlockGroup, 'robots.txt must have a training-scraper block group (CCBot et al.)');
-    for (const agent of BLOCKED_TRAINING_AGENTS) {
-      assert.ok(
-        trainingBlockGroup.agents.includes(agent),
-        `training block group must include User-agent: ${agent}`
-      );
-    }
-    assert.deepStrictEqual(
-      trainingBlockGroup.rules,
-      ['disallow: /'],
-      'training-only scrapers must be blocked with exactly `Disallow: /`'
-    );
-  });
-
-  it('never lists an allowed AI agent in the blocked group (and vice versa)', () => {
-    for (const agent of [
-      ...REQUIRED_AI_SEARCH_AGENTS,
-      ...REQUIRED_AI_TRAINING_AGENTS,
-      ...REQUIRED_USER_FETCH_AGENTS,
-    ]) {
-      assert.ok(
-        !trainingBlockGroup.agents.includes(agent),
-        `${agent} drives citations and must not be in the blocked group`
-      );
-    }
-    for (const agent of BLOCKED_TRAINING_AGENTS) {
-      assert.ok(
-        !aiAllowGroup.agents.includes(agent),
-        `${agent} is training-only and must not be in the allow group`
-      );
-    }
-  });
-
-  it('every crawl-permitting group keeps /api/ protected', () => {
-    for (const group of groups) {
-      if (group.rules.includes('allow: /')) {
-        assert.ok(
-          group.rules.includes('disallow: /api/'),
-          `group [${group.agents.join(', ')}] allows crawling but does not restate Disallow: /api/`
-        );
-      }
-    }
-  });
-});
-
-// #7660: autonomous crawl groups block unbounded coordinate state and /tmp/
-// paths. User-triggered fetchers can follow shared map links.
-describe('agent readiness: crawl-budget disallows (#7660)', () => {
-  const CRAWL_BUDGET_DISALLOWS = [
-    'disallow: /tmp/',
-    'disallow: /*?*lat=',
-    'disallow: /*?*lon=',
-    'disallow: /*?*zoom=',
-  ];
-
-  // The inverse half of the contract, and the more important one. robots.txt is
-  // a crawl control, not a canonicalization tool: a disallowed URL is never
-  // fetched, so Google reads neither its rel=canonical nor its redirect. These
-  // families already consolidate — middleware 308s a crawler off ref/
-  // wm_referral/utm_* (a 308 passes the link equity that affiliates' pasted
-  // /pro?ref=… URLs carry), and wm_content_* answers 200 with a canonical.
-  // Blocking them would replace a working mechanism with a worse one.
-  const MUST_STAY_CRAWLABLE = [
-    'disallow: /*?*ref=',
-    'disallow: /*?*wm_referral=',
-    'disallow: /*?*wm_content_',
-    'disallow: /*?*utm_',
-    // `layers` looks like map state but is not what makes the space unbounded.
-    // src/utils/urlState.ts sets `zoom` unconditionally on every share URL, so
-    // `/*?*zoom=` already catches the whole family; `layers` added no coverage
-    // and disallowed the bounded dashboard CTAs build-use-cases.mjs publishes
-    // with layers and no coordinates (PR #7689 review).
-    'disallow: /*?*layers=',
-  ];
-
-  for (const file of ['robots.www.txt', 'robots.variant.txt']) {
-    it(`${file} lets user-triggered assistant fetchers open shared map links`, () => {
+// Penoptes is private and invite-only, so every robots file asks every
+// crawler to stay away from the whole site.
+describe('Penoptes robots files disallow all crawling', () => {
+  for (const file of ['robots.www.txt', 'robots.variant.txt', 'robots.api.txt']) {
+    it(`${file} disallows every path for every crawler`, () => {
       const groups = parseRobotsGroups(readFileSync(resolve(__dirname, `../public/${file}`), 'utf-8'));
-      const starGroup = groups.find((group) => group.agents.includes('*'));
-      const userFetchGroup = groups.find((group) => group.agents.includes('chatgpt-user'));
-      assert.ok(starGroup, `${file} must have a default group`);
-      assert.ok(userFetchGroup, `${file} must have a user-triggered assistant group`);
-      for (const agent of ['chatgpt-user', 'claude-user', 'perplexity-user', 'mistralai-user']) {
-        assert.ok(userFetchGroup.agents.includes(agent), `${file} must include ${agent}`);
-      }
-      const coordinateRules = new Set(CRAWL_BUDGET_DISALLOWS.slice(1));
-      const expectedRules = starGroup.rules.filter((rule) => !coordinateRules.has(rule));
-      assert.deepStrictEqual(
-        [...userFetchGroup.rules].sort(),
-        [...expectedRules].sort(),
-        `${file} user-triggered fetchers must omit only the coordinate rules`
-      );
-    });
-
-    it(`${file} carries every crawl-budget disallow in every autonomous crawl group`, () => {
-      const groups = parseRobotsGroups(readFileSync(resolve(__dirname, `../public/${file}`), 'utf-8'));
-      const crawling = groups.filter((g) => g.rules.includes('allow: /'));
-      const autonomous = crawling.filter((g) => !g.agents.includes('chatgpt-user'));
-      assert.ok(autonomous.length >= 2, `${file} must have a * group and a named AI group that crawl`);
-      for (const group of autonomous) {
-        for (const rule of CRAWL_BUDGET_DISALLOWS) {
-          assert.ok(
-            group.rules.includes(rule),
-            `${file} group [${group.agents.join(', ')}] is missing \`${rule.replace('disallow:', 'Disallow:')}\` — ` +
-              'robots groups do not inherit, so this crawler still burns budget on the space the others no longer crawl'
-          );
-        }
-      }
-      for (const group of crawling) {
-        for (const rule of MUST_STAY_CRAWLABLE) {
-          assert.ok(
-            !group.rules.includes(rule),
-            `${file} group [${group.agents.join(', ')}] added \`${rule.replace('disallow:', 'Disallow:')}\` — ` +
-              'that family already consolidates via a 308 or a rel=canonical, and a disallowed URL is never ' +
-              'fetched, so blocking it strands the signal instead of folding it'
-          );
-        }
-      }
+      assert.equal(groups.length, 1, `${file} must have one group that applies to every crawler`);
+      assert.deepEqual(groups[0].agents, ['*']);
+      assert.deepEqual(groups[0].rules, ['disallow: /']);
+      const body = readFileSync(resolve(__dirname, `../public/${file}`), 'utf-8');
+      assert.doesNotMatch(body, /^Allow:/m, `${file} must not allow any path`);
+      assert.doesNotMatch(body, /^Sitemap:/m, `${file} must not advertise a sitemap`);
     });
   }
-
-  it('leaves the canonical param-free documents crawlable', () => {
-    // The disallows are query-scoped on purpose: `/dashboard` and `/pro` are
-    // the consolidation targets the canonicals point at, so blocking the bare
-    // paths would delete the pages this change exists to protect.
-    for (const file of ['robots.www.txt', 'robots.variant.txt']) {
-      const body = readFileSync(resolve(__dirname, `../public/${file}`), 'utf-8');
-      assert.doesNotMatch(body, /^Disallow: \/dashboard$/m, `${file} must keep /dashboard crawlable`);
-      assert.doesNotMatch(body, /^Disallow: \/docs$/m, `${file} must keep /docs crawlable`);
-      for (const line of body.split('\n')) {
-        const match = /^Disallow: (\/\*.*)$/.exec(line.trim());
-        if (!match) continue;
-        assert.match(
-          match[1],
-          /^\/\*\?\*/,
-          `${line.trim()} must be query-scoped (\`/*?*\`) — a bare wildcard would block the canonical document too`
-        );
-      }
-    }
-  });
-
-  // Rule presence is not the contract — what the rules MATCH is. This resolves
-  // real request paths against the `*` group using Google's documented
-  // semantics (`*` = any sequence, `$` = end of URL, longest match wins,
-  // Allow beats an equal-length Disallow) so a future edit that quietly
-  // narrows or widens a pattern fails here rather than in Search Console.
-  describe('resolved against the paths Search Console actually reported', () => {
-    const escapeRe = (part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // Google's robots.txt path matching: `*` is any sequence, a trailing `$`
-    // anchors the end of the URL (query string included), everything else is
-    // a literal prefix match.
-    const pathMatches = (pattern, path) => {
-      const source = pattern.endsWith('$')
-        ? `^${pattern.slice(0, -1).split('*').map(escapeRe).join('.*')}$`
-        : `^${pattern.split('*').map(escapeRe).join('.*')}`;
-      return new RegExp(source).test(path);
-    };
-
-    const ruleCache = new Map();
-    const starGroupRules = (file) => {
-      if (!ruleCache.has(file)) {
-        const groups = parseRobotsGroups(readFileSync(resolve(__dirname, `../public/${file}`), 'utf-8'));
-        const star = groups.find((g) => g.agents.includes('*'));
-        assert.ok(star, `${file} must have a * group`);
-        ruleCache.set(
-          file,
-          star.rules.map((rule) => {
-            const [key, ...rest] = rule.split(': ');
-            return { allow: key === 'allow', pattern: rest.join(': ') };
-          })
-        );
-      }
-      return ruleCache.get(file);
-    };
-
-    const isCrawlable = (file, path) => {
-      let best = null;
-      for (const rule of starGroupRules(file)) {
-        if (!pathMatches(rule.pattern, path)) continue;
-        if (!best || rule.pattern.length > best.pattern.length) best = rule;
-        else if (rule.pattern.length === best.pattern.length && rule.allow) best = rule;
-      }
-      return best ? best.allow : true;
-    };
-
-    // Verbatim shapes from the 2026-09-04 GSC "Page with redirect" and
-    // "Not found (404)" exports.
-    const BLOCKED = [
-      '/?lat=20.0000&lon=0.0000&zoom=1.00&view=global&timeRange=7d&layers=conflicts,bases',
-      '/index?lat=NaN&lon=NaN&zoom=2.50&view=america&timeRange=7d&layers=conflicts',
-      '/dashboard?lat=20.0000&lon=0.0000&zoom=1.00',
-      '/tmp/gem-pipelines.json',
-    ];
-    const CRAWLABLE = [
-      '/',
-      '/dashboard',
-      '/pro',
-      '/countries/iran/',
-      '/compare/iran-vs-israel/',
-      '/docs/mcp-overview',
-      // #7660 proposed Disallow: /docs/_next/ for the 139 stale hashed chunks
-      // that 404 after every Mintlify redeploy. Measured instead: a live
-      // /docs/* page pulls 76 assets from that prefix, JS and CSS both, and
-      // the current deploy's assets carry the same `?dpl=` pin as the stale
-      // ones — no pattern separates them. Blocking it would hide every render
-      // resource from Googlebot on the pages already stuck in "crawled -
-      // currently not indexed", which costs more than a cheap 404.
-      '/docs/_next/static/chunks/462bacc63bed9960.css?dpl=dpl_6TpKozpvfbf2eKSzPrrzWSvEC9fx',
-      // docs/embed-live-map.mdx documents this exact iframe src. The map-param
-      // rules would otherwise stop Googlebot fetching our widget while it
-      // renders a partner's page.
-      '/embed?layers=conflicts,earthquakes,weather&center=20,0&zoom=1&theme=dark&variant=full',
-      '/embed?panel=fear-greed&theme=dark',
-      // Bounded, already-consolidating families: the middleware 308 and the
-      // rel=canonical only work if the crawler is allowed to fetch them.
-      '/pro?ref=affiliate',
-      '/pro?wm_referral=abc123',
-      '/pro?wm_content_source=use-cases&wm_content_medium=internal',
-      '/countries/iran/?utm_source=newsletter',
-      '/blog/',
-      '/api/llms.txt',
-    ];
-
-    for (const file of ['robots.www.txt', 'robots.variant.txt']) {
-      it(`${file} blocks the reported crawl-waste URLs`, () => {
-        for (const path of BLOCKED) {
-          assert.equal(isCrawlable(file, path), false, `${file} must block ${path}`);
-        }
-      });
-
-      it(`${file} still allows the canonical corpus`, () => {
-        for (const path of CRAWLABLE) {
-          // /pro and its query forms are deliberately Disallowed on variant
-          // hosts (#6835) — /pro/welcome.html stays 200 there.
-          if (file === 'robots.variant.txt' && path.startsWith('/pro')) continue;
-          assert.equal(isCrawlable(file, path), true, `${file} must keep ${path} crawlable`);
-        }
-      });
-    }
-
-    // Probed against production 2026-09-04: Vercel applies vercel.json
-    // `redirects` BEFORE middleware. On a variant host, `/?ref=x` answers
-    // 308 -> `/dashboard?ref=x` with the param intact, while the same request
-    // on www answers 308 -> `/` with it stripped — so the middleware never
-    // runs for `/` there, and crawlerCanonicalUrl() cannot collapse variant
-    // map-state URLs.
-    //
-    // That makes the variant robots rules load-bearing rather than
-    // belt-and-braces: they are the ONLY thing keeping a compliant crawler off
-    // the variant hosts' share of the space (415 of the 1,000 exported
-    // redirect URLs). If the `/` -> `/dashboard` host redirect is ever
-    // removed, middleware takes over and this coupling changes — so assert the
-    // pair together rather than leaving the dependency unwritten.
-    it('keeps the variant map-state rules load-bearing while the / host redirect exists', () => {
-      const variantRootRedirect = vercelConfig.redirects.find(
-        (r) =>
-          r.source === '/' &&
-          Array.isArray(r.has) &&
-          r.has.some((h) => h.type === 'host' && /tech|finance|commodity|happy|energy/.test(h.value))
-      );
-      if (!variantRootRedirect) return;
-      assert.equal(variantRootRedirect.destination, '/dashboard');
-      for (const path of [
-        '/?lat=20.0000&lon=0.0000&zoom=1.00',
-        '/dashboard?lat=20.0000&lon=0.0000&zoom=1.00',
-      ]) {
-        assert.equal(
-          isCrawlable('robots.variant.txt', path),
-          false,
-          `robots.variant.txt must block ${path} itself — the middleware collapse never runs on a variant host`
-        );
-      }
-    });
-
-    // The sitemap covers the documents we declare. This covers the links those
-    // documents CONTAIN — a different failure, and the one a crawl-budget rule
-    // is most likely to cause: publishing a link on ~240 generated pages while
-    // telling Google it may not follow it. Blocking a link you keep emitting is
-    // the worst of both, and it moves the volume into "Blocked by robots.txt"
-    // rather than removing it.
-    //
-    // Shapes are the ones the corpus builders actually emit: the parameterised
-    // dashboard deep links in scripts/build-crawlable-corpus.mjs and
-    // scripts/build-research-reports.mjs, plus the wm_content_* attribution in
-    // scripts/build-use-cases.mjs. The utm_source wrapper that used to sit on
-    // top of those was deleted in #8603.
-    // `/*?*lat=` is a substring match over the whole query, not a parameter-NAME
-    // match: it also catches any param ending in the token (`?colon=` matches
-    // `/*?*lon=`) and value-side text (`?q=flat=earth` matches `/*?*lat=`).
-    //
-    // That cannot be fixed in robots.txt. Name-anchoring needs `/*&lat=` for a
-    // non-first parameter, and a literal `&` in a rule path never matches —
-    // verified against Protego, which implements Google's spec: `/*&lat=` does
-    // not match `/d?view=g&lat=1` while `/*?*lat=` does. Anchoring would have
-    // silently stopped blocking every map URL whose lat is not the first param.
-    //
-    // So the exposure is real and permanent, and the guard is on the other
-    // side: no parameter this application actually reads may end in one of the
-    // blocked tokens. 96 params read via searchParams today, zero collisions —
-    // this fails the day someone adds `?colon=`, `?salon=`, `?pylon=` or
-    // `?flat=`, which is when it matters.
-    it('has no live collision between a blocked token and a real parameter', () => {
-      const BLOCKED_TOKENS = ['lat', 'lon', 'zoom', 'layers'];
-      const SOURCE_DIRS = ['src', 'server', 'api', 'scripts', 'shared'];
-      // Both spellings: `url.searchParams.get('x')` and the bare
-      // `params.get('x')` / `params.set('x', …)` used once a URLSearchParams is
-      // in a local (src/utils/urlState.ts reads zoom and layers that way).
-      const PARAM_RE = /(?:searchParams|params)\.(?:get|has|set)\(\s*['"]([A-Za-z0-9_]+)['"]/g;
-
-      const collectParams = (dir, acc) => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-          if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
-          const full = join(dir, entry.name);
-          if (entry.isDirectory()) {
-            collectParams(full, acc);
-            continue;
-          }
-          if (!/\.(ts|tsx|mts|mjs|js|cjs)$/.test(entry.name)) continue;
-          for (const m of readFileSync(full, 'utf-8').matchAll(PARAM_RE)) acc.add(m[1]);
-        }
-        return acc;
-      };
-
-      const params = new Set();
-      for (const dir of SOURCE_DIRS) collectParams(resolve(__dirname, '..', dir), params);
-      assert.ok(params.size > 50, `expected to find the app's query params, got ${params.size}`);
-      for (const token of BLOCKED_TOKENS) assert.ok(params.has(token), `${token} must be a real param`);
-
-      // The bounding-box params collide on the token but never on a crawlable
-      // URL: they exist only on `/api/*` RPC routes, which `Disallow: /api/`
-      // has covered since long before these rules. Allowlisted explicitly, and
-      // re-proved below, so a NEW collision on a crawlable surface still fails.
-      const API_ONLY_COLLISIONS = ['sw_lat', 'sw_lon', 'ne_lat', 'ne_lon'];
-
-      const collisions = [...params].filter(
-        (name) => !BLOCKED_TOKENS.includes(name) && BLOCKED_TOKENS.some((t) => name.endsWith(t))
-      );
-      assert.deepEqual(
-        collisions.filter((name) => !API_ONLY_COLLISIONS.includes(name)).sort(),
-        [],
-        'these parameters end in a blocked token, so `/*?*<token>=` would disallow every URL ' +
-          `carrying them: ${collisions.join(', ')}. Rename the param, or drop the rule.`
-      );
-
-      // The allowlist cannot rot: every file that names one of these must also
-      // name an /api/ path, so the day one is used on a crawlable URL this
-      // fails instead of quietly widening the exemption.
-      const filesNaming = (needle, dir, acc = []) => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-          if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
-          const full = join(dir, entry.name);
-          if (entry.isDirectory()) {
-            filesNaming(needle, full, acc);
-            continue;
-          }
-          if (!/\.(ts|tsx|mts|mjs|js|cjs)$/.test(entry.name)) continue;
-          const body = readFileSync(full, 'utf-8');
-          // As a query KEY only — quoted, or written into a query string. A
-          // bare prose mention (`// [sw_lat, sw_lon, …]` documenting an array
-          // order) is not a parameter and must not trip this.
-          const asQueryKey = new RegExp(`['"\`]${needle}['"\`]|[?&]${needle}=`);
-          // MCP tool arguments travel in JSON-RPC POST bodies, never in a URL.
-          const mcpArgument = relative(resolve(__dirname, '..'), full).startsWith(join('api', 'mcp') + sep);
-          if (asQueryKey.test(body)) acc.push({ path: full, apiScoped: body.includes('/api/') || mcpArgument });
-        }
-        return acc;
-      };
-      for (const name of API_ONLY_COLLISIONS) {
-        for (const dir of SOURCE_DIRS) {
-          for (const hit of filesNaming(name, resolve(__dirname, '..', dir))) {
-            assert.ok(
-              hit.apiScoped,
-              `${name} is allowlisted as /api/-only, but ${relative(resolve(__dirname, '..'), hit.path)} ` +
-                'names it without any /api/ path — if it now reaches a crawlable URL, `/*?*lat=` disallows that URL'
-            );
-          }
-        }
-      }
-    });
-
-    it('never blocks a link shape our own build emits', () => {
-      // Read the hrefs out of the builders rather than sampling them by hand.
-      // The hand-written sample was the bug: it listed twelve shapes and missed
-      // the two `layers=` dashboard CTAs in build-use-cases.mjs, so the rules
-      // shipped blocking links the site publishes (PR #7689 review).
-      const BUILDERS = [
-        'scripts/build-crawlable-corpus.mjs',
-        'scripts/build-use-cases.mjs',
-        'scripts/crawlable-sources-page.mjs',
-        'scripts/build-research-reports.mjs',
-      ];
-      // A quoted or backticked literal that starts with `/` and has a query.
-      const HREF_RE = /['"`](\/[A-Za-z0-9._\-/${}]*\?[^'"`]*)['"`]/g;
-
-      const emitted = new Map();
-      for (const builder of BUILDERS) {
-        const src = readFileSync(resolve(__dirname, '..', builder), 'utf-8');
-        src.split('\n').forEach((line, index) => {
-          for (const match of line.matchAll(HREF_RE)) {
-            const raw = match[1];
-            if (raw.includes('://')) continue;
-            // Template interpolation stands in as a concrete value; the rules
-            // key on parameter names, so the substituted value is irrelevant.
-            emitted.set(raw.replace(/\$\{[^}]*\}/g, 'X'), `${builder}:${index + 1}`);
-          }
-        });
-      }
-
-      // Six: the parameterised dashboard deep links, including both `layers=`
-      // use-case CTAs this test was written to catch. It was eight until #8603
-      // deleted the two `?utm_source=` literals, which were redirect hops.
-      assert.ok(
-        emitted.size >= 6,
-        `expected to read the corpus builders' query-bearing hrefs, found ${emitted.size} — ` +
-          'the extraction regex probably stopped matching, which would make this test vacuous'
-      );
-
-      // The attribution wrapper build-use-cases.mjs applies on top of those
-      // literals. wm_content_* only: utm_* keys were removed in #8603 because
-      // middleware 308s them away.
-      const TAGGED = (href) =>
-        `${href}${href.includes('?') ? '&' : '?'}wm_content_source=worldmonitor-use-cases`;
-
-      const blocked = [];
-      for (const [href, where] of emitted) {
-        for (const candidate of [href, TAGGED(href)]) {
-          if (!isCrawlable('robots.www.txt', candidate)) blocked.push(`  ${where}  ${candidate}`);
-        }
-      }
-      assert.deepEqual(
-        blocked,
-        [],
-        'robots.www.txt blocks links the build emits on generated pages. Blocking a link you keep ' +
-          'publishing does not remove the crawl volume, it relabels it "Blocked by robots.txt" and ' +
-          `tells Google not to follow your own internal graph:\n${blocked.join('\n')}`
-      );
-    });
-
-    it('blocks nothing we declare in the sitemap', () => {
-      // The failure mode worth guarding: a crawl-budget rule that also deletes
-      // part of the 845-URL declared inventory it exists to protect. Resolved
-      // against every <loc> rather than a sample.
-      const sitemap = readFileSync(resolve(__dirname, '../public/sitemap-main.xml'), 'utf-8');
-      const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      assert.ok(locs.length > 100, `expected a populated sitemap, got ${locs.length} entries`);
-      for (const loc of locs) {
-        const { pathname, search } = new URL(loc);
-        assert.equal(
-          isCrawlable('robots.www.txt', `${pathname}${search}`),
-          true,
-          `robots.www.txt blocks a sitemap-declared URL: ${loc}`
-        );
-      }
-    });
-  });
 });
 
 describe('vercel deployment excludes api test files', () => {
@@ -6025,6 +5460,8 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
       return hostNeedle ? hostValue.includes(hostNeedle) : Boolean(r.has);
     });
 
+  // Penoptes does not serve these marketing and search pages; they redirect to the dashboard.
+  const PENOPTES_DASHBOARD_PREFIXES = new Set(['blog', 'countries', 'compare', 'use-cases', 'sources']);
   const SHARED_WWW_PREFIXES = [
     'blog',
     'country-instability-index',
@@ -6054,6 +5491,16 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
   for (const prefix of SHARED_WWW_PREFIXES) {
     const canonicalPrefix = prefix === 'changelog' ? 'reference/changelog' : prefix;
     it(`308s variant/api /${prefix}/* to www (#6833)`, () => {
+      if (PENOPTES_DASHBOARD_PREFIXES.has(prefix)) {
+        for (const host of ['tech.penoptes.space', 'api.penoptes.space', 'app.penoptes.space']) {
+          assert.equal(
+            firstRedirectFor({ host, path: `/${prefix}/example/` })?.destination,
+            '/dashboard',
+            `${host}/${prefix}/example/ must redirect to the dashboard`,
+          );
+        }
+        return;
+      }
       const redirect = hostRedirect(`/${prefix}/:match(.*)`, 'tech');
       assert.ok(redirect, `expected a host-conditioned 308 for /${prefix}/:match(.*)`);
       assert.equal(redirect.destination, `https://app.penoptes.space/${canonicalPrefix}/:match`);
@@ -6077,6 +5524,16 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
   for (const prefix of SHARED_WWW_PREFIXES) {
     const canonicalPrefix = prefix === 'changelog' ? 'reference/changelog' : prefix;
     it(`308s the trailing-slash form of /${prefix}/ off variant hosts (#7530)`, () => {
+      if (PENOPTES_DASHBOARD_PREFIXES.has(prefix)) {
+        for (const path of [`/${prefix}`, `/${prefix}/`, `/${prefix}/example/`]) {
+          assert.equal(
+            firstRedirectFor({ host: 'tech.penoptes.space', path })?.destination,
+            '/dashboard',
+            `${path} must redirect to the dashboard`,
+          );
+        }
+        return;
+      }
       // Bare `/reference/` is claimed earlier by the host-agnostic hop to
       // /reference/changelog/, which the shared-content 308 then hands to www.
       const paths = prefix === 'reference'
@@ -6136,9 +5593,12 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
   }
 
   it('308s variant/api /agent and /trust exactly without shadowing subpaths', () => {
+    for (const host of ['tech.penoptes.space', 'api.penoptes.space', 'app.penoptes.space']) {
+      assert.equal(firstRedirectFor({ host, path: '/agent/auth' }), null, `${host}/agent/auth must reach the agent authentication endpoint`);
+    }
     for (const [slug, untouchedSubpaths] of [
-      ['agent', ['/agent/auth', '/agent/agent.js']],
-      ['trust', ['/trust/trust.css', '/trust/trust.js']],
+      ['agent', []],
+      ['trust', []],
     ]) {
       for (const source of [`/${slug}`, `/${slug}/`]) {
         const redirect = hostRedirect(source, 'tech');
@@ -6163,17 +5623,12 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     }
   });
 
-  it('308s variant/api /pro exactly, never /pro/assets (#6833)', () => {
-    const redirect = hostRedirect('/pro', 'tech');
-    assert.ok(redirect, 'expected a host-conditioned 308 for /pro');
-    assert.equal(redirect.destination, 'https://app.penoptes.space/pro');
-    assert.equal(redirect.permanent, true);
-    assert.equal((redirect.has ?? []).find((h) => h.type === 'host')?.value, sharedHostValue);
-    assert.equal(
-      vercelConfig.redirects.some((r) => r.source === '/pro/:match*' && r.has),
-      false,
-      '/pro/:match* would 308 hashed /pro/assets/* off the variant host'
-    );
+  it('redirects /pro and its subpaths to the access page on every host', () => {
+    for (const host of ['tech.penoptes.space', 'api.penoptes.space', 'app.penoptes.space']) {
+      for (const path of ['/pro', '/pro/', '/pro/welcome.html']) {
+        assert.equal(firstRedirectFor({ host, path })?.destination, '/access', `${host}${path} must redirect to the access page`);
+      }
+    }
   });
 
   it('308s prefix-less /zh/* into /docs/zh on www on every host (#6833)', () => {
@@ -6217,13 +5672,10 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     assert.equal(firstRedirectFor({ host: 'app.penoptes.space', path: '/' }), null);
     assert.equal(firstRedirectFor({ host: 'penoptes.space', path: '/' }), null);
     assert.equal(firstRedirectFor({ host: 'api.penoptes.space', path: '/' })?.destination, 'https://app.penoptes.space/');
-    assert.equal(
-      firstRedirectFor({ host: tech, path: '/blog/rss.xml' })?.destination,
-      'https://app.penoptes.space/blog/:match'
-    );
-    assert.equal(firstRedirectFor({ host: tech, path: '/pro' })?.destination, 'https://app.penoptes.space/pro');
-    assert.equal(firstRedirectFor({ host: tech, path: '/pro/' })?.destination, 'https://app.penoptes.space/pro');
-    assert.equal(firstRedirectFor({ host: tech, path: '/pro/assets/index-abc.js' }), null);
+    assert.equal(firstRedirectFor({ host: tech, path: '/blog/rss.xml' })?.destination, '/dashboard');
+    assert.equal(firstRedirectFor({ host: tech, path: '/pro' })?.destination, '/access');
+    assert.equal(firstRedirectFor({ host: tech, path: '/pro/' })?.destination, '/access');
+    assert.equal(firstRedirectFor({ host: tech, path: '/pro/assets/index-abc.js' })?.destination, '/access');
     assert.equal(firstRedirectFor({ host: tech, path: '/dashboard' }), null);
     assert.equal(
       firstRedirectFor({ host: tech, path: '/zh/mcp-error-catalog' })?.destination,
@@ -6239,12 +5691,11 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     assert.deepEqual(dashboardToWww, [], 'variant /dashboard is the indexable product URL');
   });
 
-  it('places shared-content 308s before host-agnostic trailing-slash redirects (#6833)', () => {
-    const blogIdx = vercelConfig.redirects.findIndex((r) => r.source === '/blog/:match(.*)' && r.has);
-    const slashIdx = vercelConfig.redirects.findIndex((r) => r.source === '/countries' && !r.has);
-    assert.ok(blogIdx >= 0, 'missing /blog/:match(.*) host 308');
-    assert.ok(slashIdx >= 0, 'missing /countries trailing-slash redirect');
-    assert.ok(blogIdx < slashIdx, 'host 308s must run before same-host slash normalization');
+  it('sends blog and country pages to the dashboard on every host', () => {
+    for (const host of ['tech.penoptes.space', 'app.penoptes.space']) {
+      assert.equal(firstRedirectFor({ host, path: '/blog/posts/example' })?.destination, '/dashboard');
+      assert.equal(firstRedirectFor({ host, path: '/countries' })?.destination, '/dashboard');
+    }
   });
 
   it('advertises the www RSS feed as the user-selected canonical (#6834)', () => {
@@ -6288,39 +5739,13 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     );
   });
 
-  it('variant robots.txt keeps /dashboard crawlable and does not Disallow 308 families (#6835)', () => {
-    const body = readFileSync(resolve(__dirname, '../public/robots.variant.txt'), 'utf-8');
-    for (const path of [...SHARED_WWW_PREFIXES.map((p) => `/${p}`), '/docs', '/zh']) {
-      assert.doesNotMatch(
-        body,
-        new RegExp(`^Disallow: ${path.replace('/', '\\/')}$`, 'm'),
-        `Disallow ${path} would hide the 308 from a compliant crawler`
-      );
+  it('variant and api robots.txt disallow the whole private service', () => {
+    for (const file of ['robots.variant.txt', 'robots.api.txt']) {
+      const body = readFileSync(resolve(__dirname, '../public', file), 'utf-8');
+      assert.match(body, /^Disallow: \/$/m, `${file} must disallow every path`);
+      assert.doesNotMatch(body, /^Allow:/m, `${file} must not allow any path`);
+      assert.doesNotMatch(body, /^Sitemap:/m, `${file} must not advertise a sitemap`);
     }
-    for (const path of ['/pro', '/api/', '/tests/']) {
-      assert.match(body, new RegExp(`^Disallow: ${path.replace('/', '\\/')}$`, 'm'), `variant robots must Disallow ${path}`);
-    }
-    // End-anchored since #7660. Unanchored, `/dashboard` is 10 characters and
-    // out-ranks the 8-9 character `/*?*lat=`, `/*?*lon=`, `/*?*zoom=`,
-    // `/*?*ref=` and `/*?*utm_` rules, so any map URL omitting `layers` slipped
-    // straight through on the one path that generates the space. `$` keeps the
-    // bare document explicitly crawlable without covering its query forms.
-    assert.match(body, /^Allow: \/dashboard\$$/m);
-    assert.doesNotMatch(body, /^Allow: \/dashboard$/m);
-    assert.doesNotMatch(body, /^Disallow: \/dashboard\$?$/m);
-    assert.match(body, /^Sitemap: https:\/\/app\.penoptes\.space\/sitemap\.xml$/m);
-  });
-
-  it('api robots.txt does not invite a marketing crawl of / (#6835)', () => {
-    const body = readFileSync(resolve(__dirname, '../public/robots.api.txt'), 'utf-8');
-    assert.match(body, /^Disallow: \/$/m);
-    assert.match(body, /^Allow: \/api\/llms\.txt$/m);
-    assert.match(body, /^Allow: \/api\/product-catalog$/m);
-    assert.match(body, /^Allow: \/\.well-known\/$/m);
-    assert.match(body, /^Allow: \/mcp$/m);
-    assert.match(body, /^Allow: \/a2a$/m);
-    assert.match(body, /^Allow: \/llms\.txt$/m);
-    assert.match(body, /^Disallow: \/pro$/m);
   });
 
   it('308s www /reference/ to the changelog so empty :match* is not a 404', () => {
@@ -6359,20 +5784,12 @@ describe('variant-host canonicalization (#6833–#6836)', () => {
     }
   });
 
-  it('variant and api robots keep AI-group rule parity with their own * group (#6835)', () => {
+  it('variant and api robots apply the same rules to every crawler', () => {
     for (const file of ['robots.variant.txt', 'robots.api.txt']) {
       const groups = parseRobotsGroups(readFileSync(resolve(__dirname, `../public/${file}`), 'utf-8'));
-      const star = groups.find((g) => g.agents.includes('*'));
-      const ai = groups.find((g) => g.agents.includes('gptbot'));
-      const training = groups.find((g) => g.agents.includes('ccbot'));
-      assert.ok(star, `${file} must have a * group`);
-      assert.ok(ai, `${file} must restate the AI search/assistant group`);
-      assert.deepStrictEqual(
-        [...ai.rules].sort(),
-        [...star.rules].sort(),
-        `${file} AI group must restate the * rules`
-      );
-      assert.deepStrictEqual(training?.rules, ['disallow: /']);
+      assert.equal(groups.length, 1, `${file} must have one group for every crawler`);
+      assert.deepEqual(groups[0].agents, ['*']);
+      assert.deepStrictEqual(groups[0].rules, ['disallow: /']);
     }
   });
 

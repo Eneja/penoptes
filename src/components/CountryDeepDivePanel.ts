@@ -3632,7 +3632,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
         notice.append(button);
       } else if (data.accessNotice === 'pro') {
         const link = this.el('a', 'panel-locked-cta', t('premium.upgradeToPro'));
-        link.href = '/pro#pricing';
+        link.href = '/access';
         notice.append(link);
       }
       this.briefBody.append(notice);
@@ -3759,7 +3759,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     followHost.dataset.country = code;
     const notifyHost = this.el('span', 'cdp-notify-link-host');
     if (this.source?.mode === 'host') {
-      const link = this.el('a', 'cdp-action-btn', 'Follow / notifications on WorldMonitor') as HTMLAnchorElement;
+      const link = this.el('a', 'cdp-action-btn', 'Follow / notifications on Penoptes') as HTMLAnchorElement;
       link.href = `https://app.penoptes.space/dashboard?c=${encodeURIComponent(code)}`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -3835,7 +3835,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
       if (evidenceButton.disabled) return;
       if (!this.canRequestPremium()) {
         trackGateHit('evidence-export');
-        showToast('Evidence export is available on Pro.');
+        showToast('Evidence export requires an access code.');
         return;
       }
       const signal = this.signal;

@@ -5,6 +5,19 @@
 # plan-change and digest-trial refusals the user is shown.
 # Public function names are intentionally absent — deploy-skew must still report.
 #
+*Could not find public function for 'access:adminCreateAccessCode'*
+*Could not find public function for 'access:adminCreateGuestKey'*
+*Could not find public function for 'access:adminInvite'*
+*Could not find public function for 'access:adminListAccess'*
+*Could not find public function for 'access:adminRevokeAccessCode'*
+*Could not find public function for 'access:adminRevokeGuestKey'*
+*Could not find public function for 'access:adminRevokeUserAccess'*
+*Could not find public function for 'access:guestKeyById'*
+*Could not find public function for 'access:myAccess'*
+*Could not find public function for 'access:redeemAccessCode'*
+*Could not find public function for 'access:touchGuestKey'*
+*Could not find public function for 'access:userHasAccess'*
+*Could not find public function for 'access:validateGuestKeyByHash'*
 *Could not find public function for 'accountDeletion/batches:advanceErase'*
 *Could not find public function for 'accountDeletion/batches:advanceEraseSafely'*
 *Could not find public function for 'accountDeletion/batches:completeEmailKeyedErasure'*

@@ -98,7 +98,7 @@ const INSTRUCTIONS = [
   '- MCP server (recommended): https://penoptes.space/mcp — Streamable HTTP; issue `tools/list` for the live inventory.',
   '- REST API: base https://api.penoptes.space — OpenAPI spec at https://app.penoptes.space/openapi.yaml.',
   '- CLI (shell/scripts): the `worldmonitor` npm package wraps these tools — `npx worldmonitor tools` (public, no key) or `npm i -g worldmonitor`, then pass `--api-key` for data calls. https://www.npmjs.com/package/worldmonitor',
-  '- Auth: OAuth2 (`scope=mcp`) or an API-key header `X-WorldMonitor-Key: wm_<40-hex>`. Issue a key at https://app.penoptes.space/pro.',
+  '- Auth: OAuth2 (`scope=mcp`) or an API-key header `X-WorldMonitor-Key: wm_<40-hex>`. Issue a key at https://app.penoptes.space/access.',
 ].join('\n');
 
 // Closing fence must be anchored to its own line so values that happen to

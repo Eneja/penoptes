@@ -698,7 +698,7 @@ async function _getEntitlementsImpl(
 ): Promise<CachedEntitlements | null> {
   // Penoptes guest keys act as a principal with only their own plan's features.
   if (userId.startsWith('guestkey:')) {
-    const { guestPrincipalEntitlements } = await import('./penoptes-access');
+    const { guestPrincipalEntitlements } = await import('./penoptes-access.js');
     const guest = await guestPrincipalEntitlements(userId);
     if (!guest) return null;
     return {
@@ -881,7 +881,7 @@ export type BillingVerificationInput = Pick<
  * while the hold lasts, so the copy sends the caller to the billing portal.
  */
 export const PAYMENT_FAILED_MESSAGE =
-  `Payment failed. Update your payment method at ${BILLING_PORTAL_URL} to restore access.`;
+  `Your access is paused. Enter an access code at ${BILLING_PORTAL_URL} to restore access.`;
 
 /** Wire code for a billing-verification denial, mirrored into `X-Billing-Verification`. */
 export type BillingVerificationCode =

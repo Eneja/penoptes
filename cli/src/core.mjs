@@ -29,7 +29,7 @@ export const MCP_AUTH_ERROR_CODE = -32001;
 // Shown on any auth failure (MCP -32001 or a REST 401) so the fix is always one
 // hint away, whichever surface the user hit.
 export const AUTH_HINT =
-  'Hint: this call needs a key — pass --api-key or set WORLDMONITOR_API_KEY (get one at https://penoptes.space/pro).';
+  'Hint: this call needs a key — pass --api-key or set WORLDMONITOR_API_KEY (get one at https://app.penoptes.space/access).';
 
 // Replace the MCP server's -32001 refusal. Its advice names OAuth flows of MCP
 // hosts; the CLI says what to run. `sent` is 'key', 'login', or undefined.
@@ -38,13 +38,13 @@ export function mcpAuthMessage(rpc, error, sent) {
     // Server text reaches a terminal: escape control and text-direction characters.
     const raw = escapeTerminalControls(String((error && error.message) || '')).trim();
     const reason = raw.replace(/\.+$/, '') || 'API key rejected';
-    return `Error: ${reason}. Check the key passed with --api-key or set in WORLDMONITOR_API_KEY (keys: https://penoptes.space/pro).`;
+    return `Error: ${reason}. Check the key passed with --api-key or set in WORLDMONITOR_API_KEY (keys: https://app.penoptes.space/access).`;
   }
   if (sent === 'login') return LOGIN_EXPIRED_MESSAGE;
   const name = rpc && rpc.method === 'tools/call' && rpc.params && rpc.params.name;
   const subject = name || 'This call';
   return [
-    `Error: ${subject} needs sign-in. Run \`worldmonitor login\` (a free account covers some data tools) or pass --api-key / set WORLDMONITOR_API_KEY (keys: https://penoptes.space/pro).`,
+    `Error: ${subject} needs sign-in. Run \`worldmonitor login\` (a free account covers some data tools) or pass --api-key / set WORLDMONITOR_API_KEY (keys: https://app.penoptes.space/access).`,
     'Without signing in, `worldmonitor tools` and `worldmonitor call get_sources` work.',
   ].join('\n');
 }
@@ -480,4 +480,4 @@ Any other --key value pair becomes a tool/request parameter, e.g.
   worldmonitor call get_market_data --asset_class crypto --api-key wm_xxx
   worldmonitor tools
 
-Sign in with worldmonitor login, or get an API key at https://penoptes.space/pro · docs https://penoptes.space/docs/cli`;
+Sign in with worldmonitor login, or get an API key at https://app.penoptes.space/access · docs https://penoptes.space/docs/cli`;

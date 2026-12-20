@@ -20,10 +20,10 @@ This is the API-section companion to the site-wide briefing at https://app.penop
 
 ## Authentication
 
-- **API key:** send header `X-WorldMonitor-Key: wm_<40-hex>` on REST API calls and paid MCP tools; API keys are a paid feature. Issue a key at https://app.penoptes.space/pro
-- **Free MCP access:** `get_sources` needs no account. A free Penoptes account can call the cached-data tools (marked `free-account` in the server card) within a daily allowance; the remaining tools need a paid plan. Sign in with OAuth — no API key needed. Anonymous `get_sources` calls use a separate fail-closed limit of 10/minute/IP.
+- **API key:** send header `X-WorldMonitor-Key: wm_<40-hex>` on REST API calls and MCP tools that need access; API keys require an account with an access code. Issue a key at https://app.penoptes.space/access
+- **MCP access:** Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access). Anonymous `get_sources` calls use a separate fail-closed limit of 10/minute/IP.
 - **OAuth 2.1:** the MCP server supports OAuth (`scope=mcp`). Authorization-server metadata: https://penoptes.space/.well-known/oauth-authorization-server · protected-resource metadata: https://penoptes.space/.well-known/oauth-protected-resource
-- **Auth matrix, plans & limits:** https://app.penoptes.space/docs/usage-auth · machine-readable pricing: https://app.penoptes.space/pricing.md · human auth guide: https://app.penoptes.space/auth.md
+- **Auth matrix, plans & limits:** https://app.penoptes.space/docs/usage-auth · access information: https://app.penoptes.space/access · human auth guide: https://app.penoptes.space/auth.md
 
 ## Common Tasks → Tools
 
@@ -46,7 +46,7 @@ This is the API-section companion to the site-wide briefing at https://app.penop
 ## Rate Limits & Quota
 
 - Discovery methods (`tools/list`, `prompts/list`, `describe_tool`) are quota-exempt but rate-limited to 60 requests/minute.
-- `get_sources` consumes no daily quota. Free-account tools draw on the free daily allowance; paid tools use the applicable plan limits. Details: https://app.penoptes.space/pricing.md
+- `get_sources` consumes no daily quota. Tools available without an access code draw on a limited daily allowance; the other tools need an access code. Details: https://app.penoptes.space/access
 
 ## Developer Resource Pages
 

@@ -16,7 +16,7 @@ Server-to-server callers (agents, scripts, SDKs) must present an API key in the 
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
-Issue a key at https://app.penoptes.space/pro and set `WM_API_KEY` to that key before running the example below.
+Issue a key at https://app.penoptes.space/access and set `WM_API_KEY` to that key before running the example below.
 
 ## Endpoint
 

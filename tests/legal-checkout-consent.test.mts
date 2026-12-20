@@ -79,7 +79,7 @@ describe('checkout consent copy', () => {
   it('names the licence and the privacy policy, and reads as an agreement', () => {
     assert.equal(
       CHECKOUT_CONSENT_TEXT,
-      'By subscribing you agree to the License Agreement and Privacy Policy.',
+      'By continuing you agree to the License Agreement and Privacy Policy.',
     );
   });
 
@@ -106,12 +106,11 @@ describe('every checkout entry point presents the Terms first', () => {
     assert.ok(checkoutCallers.includes('src/components/UnifiedSettings.ts'));
   });
 
-  it('the shared upgrade helper opens the /pro plan picker and starts no checkout', () => {
-    // Its callers render no assent line because /pro shows one above every
-    // plan button (asserted below). If this helper went back to starting a
-    // checkout, those CTAs would reach Dodo with no Terms shown.
+  it('the shared upgrade helper opens the access page and starts no checkout', () => {
+    // Penoptes has no payments, so upgrade prompts lead to the access page.
     assert.ok(!checkoutCallers.includes('src/services/upgrade-flow.ts'));
-    assert.match(stripComments(read('src/services/upgrade-flow.ts')), /\/pro#pricing/);
+    assert.match(stripComments(read('src/services/upgrade-flow.ts')), /openExternalUrl\(accessPageUrl\(\)/);
+    assert.match(read('src/services/access-page.ts'), /APP_ACCESS_URL = 'https:\/\/app\.penoptes\.space\/access'/);
   });
 
   for (const file of checkoutCallers) {

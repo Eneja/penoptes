@@ -35,7 +35,7 @@ export function corporateUpgradeHeading(domain: string): string {
 }
 
 export const CORPORATE_UPGRADE_DESC =
-  'Pro is a personal license for one user. Upgrade to Pro Business for commercial use, CSV/JSON/PDF export, 25 dashboards, and priority support.';
+  'Commercial use, CSV/JSON/PDF export, 25 dashboards, and priority support require an access code.';
 
 export const CORPORATE_TEAM_SEATS_PREFIX = 'Need seats for teammates?';
 export const CORPORATE_TEAM_SEATS_LINK_LABEL = 'API Business (5 seats) & Enterprise →';

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, createVerify } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
@@ -35,7 +36,7 @@ import {
 import { normalizeSearchExport } from '../scripts/seo-ai-visibility-collector.mjs';
 import { computeQuerySetDigest } from '../scripts/seo-ai-visibility-scorecard.mjs';
 
-const repoPath = (relativePath) => new URL(`../${relativePath}`, import.meta.url).pathname;
+const repoPath = (relativePath) => fileURLToPath(new URL(`../${relativePath}`, import.meta.url));
 
 const FIXTURES = 'tests/fixtures/gsc/';
 // The recorded lookups answer the queries of the set they were recorded with.
@@ -133,8 +134,8 @@ describe('Search Console collector', () => {
     const { snapshot } = await collect();
     const mismatches = snapshot.indexation.canonicalMismatches;
     assert.equal(mismatches.length, 1);
-    assert.equal(mismatches[0].url, 'https://app.penoptes.space/compare/worldmonitor-vs-acled/');
-    assert.equal(mismatches[0].googleCanonical, 'https://app.penoptes.space/compare/');
+    assert.equal(mismatches[0].url, 'https://www.worldmonitor.app/compare/worldmonitor-vs-acled/');
+    assert.equal(mismatches[0].googleCanonical, 'https://www.worldmonitor.app/compare/');
     assert.notEqual(mismatches[0].googleCanonical, mismatches[0].userCanonical);
   });
 
@@ -149,7 +150,7 @@ describe('Search Console collector', () => {
     const { snapshot } = await collect();
     const flagged = snapshot.indexation.liveStateDisagreements;
     const redirected = flagged.find(
-      (row) => row.url === 'https://app.penoptes.space/crises/sudan-conflict/',
+      (row) => row.url === 'https://www.worldmonitor.app/crises/sudan-conflict/',
     );
     assert.ok(redirected, 'a recorded 404 that now redirects must be flagged');
     assert.equal(redirected.coverageState, 'Not found (404)');
@@ -167,12 +168,12 @@ describe('Search Console collector', () => {
     const { snapshot } = await collect();
     assert.deepEqual(
       Object.keys(snapshot.inventory.byHost).sort(),
-      ['tech.penoptes.space', 'penoptes.space', 'app.penoptes.space'],
+      ['tech.worldmonitor.app', 'worldmonitor.app', 'www.worldmonitor.app'],
     );
-    assert.equal(snapshot.indexation.byHost['penoptes.space'].declared, 1);
-    assert.equal(snapshot.indexation.byHost['tech.penoptes.space'].indexed, 1);
+    assert.equal(snapshot.indexation.byHost['worldmonitor.app'].declared, 1);
+    assert.equal(snapshot.indexation.byHost['tech.worldmonitor.app'].indexed, 1);
     // Without the host dimension the www denominator would absorb both.
-    assert.equal(snapshot.indexation.byHost['app.penoptes.space'].declared, 13);
+    assert.equal(snapshot.indexation.byHost['www.worldmonitor.app'].declared, 13);
   });
 
   it('reports HTML indexability apart from subresources and markdown twins', async () => {
@@ -187,7 +188,7 @@ describe('Search Console collector', () => {
     assert.equal(htmlPages.actionable, 1);
     assert.equal(
       htmlPages.actionableUrls[0].url,
-      'https://app.penoptes.space/countries/france/',
+      'https://www.worldmonitor.app/countries/france/',
     );
     assert.equal(htmlPages.indexedShare.basis, 'inspected-html');
   });
@@ -196,7 +197,7 @@ describe('Search Console collector', () => {
     const { snapshot } = await collect();
     const disagreements = snapshot.indexation.kindDisagreements;
     assert.equal(disagreements.length, 1);
-    assert.equal(disagreements[0].url, 'https://app.penoptes.space/pricing.md');
+    assert.equal(disagreements[0].url, 'https://www.worldmonitor.app/pricing.md');
     assert.equal(disagreements[0].declaredKind, 'markdown-twin');
     assert.equal(disagreements[0].observedKind, 'html');
   });
@@ -242,11 +243,11 @@ describe('Search Console collector', () => {
   it('samples every family before giving any family a second slot', () => {
     const urls = [
       ...Array.from({ length: 10 }, (_, index) => ({
-        url: `https://app.penoptes.space/countries/c${index}/`,
+        url: `https://www.worldmonitor.app/countries/c${index}/`,
         family: 'country_pages',
       })),
-      { url: 'https://app.penoptes.space/tools/a/', family: 'tools' },
-      { url: 'https://app.penoptes.space/compare/a/', family: 'compare' },
+      { url: 'https://www.worldmonitor.app/tools/a/', family: 'tools' },
+      { url: 'https://www.worldmonitor.app/compare/a/', family: 'compare' },
     ];
     const picked = stratifiedSample(urls, 3);
     assert.deepEqual(
@@ -283,7 +284,7 @@ describe('Search Console collector secrecy', () => {
   it('leaves the property identifier out of the picked index status', () => {
     const response = JSON.parse(
       readFileSync(repoPath('tests/fixtures/gsc/url-inspection.json'), 'utf8'),
-    )['https://app.penoptes.space/'];
+    )['https://www.worldmonitor.app/'];
     // The recording deliberately carries the link that embeds the property id.
     // If it did not, this test could not fail and would prove nothing.
     assert.match(JSON.stringify(response), /sc-domain:/);
@@ -323,7 +324,7 @@ describe('Search Console collector secrecy', () => {
       /below the floor/,
     );
     assert.throws(
-      () => assertPublishableQueryPages({ rows: [{ query: 'q', pages: [{ path: 'https://app.penoptes.space/', impressions: 20 }] }] }, 'probe'),
+      () => assertPublishableQueryPages({ rows: [{ query: 'q', pages: [{ path: 'https://www.worldmonitor.app/', impressions: 20 }] }] }, 'probe'),
       /not a bare path/,
     );
     const directory = repoPath('docs/research/seo-ai-visibility/gsc');
@@ -388,12 +389,12 @@ describe('Search Console collector units', () => {
   it('counts a sitemap index by its children rather than as a page', () => {
     const inventory = buildInventory([
       {
-        url: 'https://app.penoptes.space/sitemap.xml',
-        xml: '<sitemapindex><sitemap><loc>https://app.penoptes.space/sitemap-main.xml</loc></sitemap></sitemapindex>',
+        url: 'https://www.worldmonitor.app/sitemap.xml',
+        xml: '<sitemapindex><sitemap><loc>https://www.worldmonitor.app/sitemap-main.xml</loc></sitemap></sitemapindex>',
       },
       {
-        url: 'https://app.penoptes.space/sitemap-main.xml',
-        xml: '<urlset><url><loc>https://app.penoptes.space/</loc></url></urlset>',
+        url: 'https://www.worldmonitor.app/sitemap-main.xml',
+        xml: '<urlset><url><loc>https://www.worldmonitor.app/</loc></url></urlset>',
       },
     ]);
     assert.equal(inventory.urls.length, 1);
@@ -404,10 +405,10 @@ describe('Search Console collector units', () => {
 
   it('follows a sitemap index down to its children when fetching live', async () => {
     const documents = {
-      'https://app.penoptes.space/blog/sitemap-index.xml':
-        '<sitemapindex><sitemap><loc>https://app.penoptes.space/blog/sitemap-0.xml</loc></sitemap></sitemapindex>',
-      'https://app.penoptes.space/blog/sitemap-0.xml':
-        '<urlset><url><loc>https://app.penoptes.space/blog/a-post/</loc></url></urlset>',
+      'https://www.worldmonitor.app/blog/sitemap-index.xml':
+        '<sitemapindex><sitemap><loc>https://www.worldmonitor.app/blog/sitemap-0.xml</loc></sitemap></sitemapindex>',
+      'https://www.worldmonitor.app/blog/sitemap-0.xml':
+        '<urlset><url><loc>https://www.worldmonitor.app/blog/a-post/</loc></url></urlset>',
     };
     const fetchImpl = async (url) => ({
       ok: documents[url] !== undefined,
@@ -415,7 +416,7 @@ describe('Search Console collector units', () => {
       text: async () => documents[url],
     });
     const transport = createLiveTransport({ accessToken: 'unused', property: 'unused', fetchImpl });
-    const fetched = await transport.sitemaps(['https://app.penoptes.space/blog/sitemap-index.xml']);
+    const fetched = await transport.sitemaps(['https://www.worldmonitor.app/blog/sitemap-index.xml']);
     assert.equal(fetched.length, 2);
     // Stopping at the index would report the blog family as undeclared while
     // it was earning impressions.
@@ -446,7 +447,7 @@ describe('Search Console collector units', () => {
     assert.match(markdown, /## By page family/);
     assert.match(markdown, /## By declared kind/);
     assert.match(markdown, /### Observed response-kind mismatches/);
-    assert.match(markdown, /\| https:\/\/app\.penoptes\.space\/pricing\.md \| markdown-twin \| html \| text\/html; charset=utf-8 \|/);
+    assert.match(markdown, /\| https:\/\/www\.worldmonitor\.app\/pricing\.md \| markdown-twin \| html \| text\/html; charset=utf-8 \|/);
     assert.match(markdown, /## By host/);
     assert.match(markdown, /## Sampling/);
     assert.match(markdown, /Property identifier: withheld/);
@@ -458,7 +459,7 @@ describe('Search Console collector units', () => {
     await assert.rejects(
       () => collectGscSnapshot({
         transport,
-        documents: [{ url: 'https://app.penoptes.space/sitemap-main.xml', xml: '<urlset></urlset>' }],
+        documents: [{ url: 'https://www.worldmonitor.app/sitemap-main.xml', xml: '<urlset></urlset>' }],
         observedAt: '2026-09-24T00:00:00Z',
         windows: [],
       }),
@@ -468,13 +469,13 @@ describe('Search Console collector units', () => {
 });
 
 const LIVE_RUN_DOCUMENTS = [{
-  url: 'https://app.penoptes.space/sitemap-main.xml',
+  url: 'https://www.worldmonitor.app/sitemap-main.xml',
   xml: [
     '<urlset>',
-    '<url><loc>https://app.penoptes.space/countries/iran/</loc></url>',
-    '<url><loc>https://app.penoptes.space/countries/chad/</loc></url>',
-    '<url><loc>https://app.penoptes.space/crises/sudan-conflict/</loc></url>',
-    '<url><loc>https://app.penoptes.space/chokepoints/suez-canal/</loc></url>',
+    '<url><loc>https://www.worldmonitor.app/countries/iran/</loc></url>',
+    '<url><loc>https://www.worldmonitor.app/countries/chad/</loc></url>',
+    '<url><loc>https://www.worldmonitor.app/crises/sudan-conflict/</loc></url>',
+    '<url><loc>https://www.worldmonitor.app/chokepoints/suez-canal/</loc></url>',
     '</urlset>',
   ].join(''),
 }];
@@ -516,9 +517,9 @@ describe('Search Console collector on live data', () => {
   it('reports Search Analytics rows outside every family instead of failing the run', async () => {
     const snapshot = await collectFrom(memoryTransport({
       pageRows: [
-        pageRow('https://app.penoptes.space/countries/iran/', 10),
-        pageRow('https://status.penoptes.space/', 5),
-        pageRow('https://app.penoptes.space/download', 7),
+        pageRow('https://www.worldmonitor.app/countries/iran/', 10),
+        pageRow('https://status.worldmonitor.app/', 5),
+        pageRow('https://www.worldmonitor.app/download', 7),
       ],
     }));
     const [window] = snapshot.performance.windows;
@@ -528,14 +529,14 @@ describe('Search Console collector on live data', () => {
     assert.equal(window.unmapped.impressions, 12);
     assert.deepEqual(
       window.unmapped.topUrls.map((row) => row.url),
-      ['https://app.penoptes.space/download', 'https://status.penoptes.space/'],
+      ['https://www.worldmonitor.app/download', 'https://status.worldmonitor.app/'],
     );
     assert.ok(snapshot.samplingNotes.some((note) => /2 page rows map to no family/.test(note)));
     assert.match(renderGscMarkdown(snapshot), /## URLs outside every family \(28d\)[\s\S]*\/download/);
   });
 
   it('lists every unmapped URL by name, not only the top few', async () => {
-    const legacy = Array.from({ length: 25 }, (_, index) => pageRow(`https://app.penoptes.space/legacy-${index}`, index + 1));
+    const legacy = Array.from({ length: 25 }, (_, index) => pageRow(`https://www.worldmonitor.app/legacy-${index}`, index + 1));
     const snapshot = await collectFrom(memoryTransport({ pageRows: legacy }));
     const [window] = snapshot.performance.windows;
     assert.equal(window.unmapped.urls, 25);
@@ -558,7 +559,7 @@ describe('Search Console collector on live data', () => {
   it('inspects URLs concurrently and keeps records in sample order', async () => {
     let inFlight = 0;
     let peak = 0;
-    const delays = { 'https://app.penoptes.space/countries/chad/': 30 };
+    const delays = { 'https://www.worldmonitor.app/countries/chad/': 30 };
     const { indexation } = await collectFrom(memoryTransport({
       inspect: async (url) => {
         inFlight += 1;
@@ -574,7 +575,7 @@ describe('Search Console collector on live data', () => {
   });
 
   it('records one failed inspection and keeps inspecting the rest', async () => {
-    const failing = 'https://app.penoptes.space/countries/chad/';
+    const failing = 'https://www.worldmonitor.app/countries/chad/';
     const snapshot = await collectFrom(memoryTransport({
       inspect: async (url) => {
         if (url === failing) throw new Error('Search Console request failed with HTTP 503 after 4 attempts');
@@ -623,8 +624,8 @@ describe('Search Console collector on live data', () => {
       inspectionResult: { indexStatusResult: { verdict: 'NEUTRAL', coverageState } },
     });
     const states = {
-      'https://app.penoptes.space/countries/chad/': withState('Crawled - currently not indexed'),
-      'https://app.penoptes.space/crises/sudan-conflict/': withState('Discovered - currently not indexed'),
+      'https://www.worldmonitor.app/countries/chad/': withState('Crawled - currently not indexed'),
+      'https://www.worldmonitor.app/crises/sudan-conflict/': withState('Discovered - currently not indexed'),
     };
     const snapshot = await collectFrom(memoryTransport({
       inspect: async (url) => states[url] ?? indexedResponse,
@@ -653,7 +654,7 @@ describe('Search Console collector on live data', () => {
     assert.equal(toScorecardSearchExport(capped).windows[0].indexedPages, null);
 
     const complete = await collectFrom(memoryTransport({
-      pageRows: [pageRow('https://app.penoptes.space/countries/iran/', 10)],
+      pageRows: [pageRow('https://www.worldmonitor.app/countries/iran/', 10)],
     }));
     const [window] = toScorecardSearchExport(complete).windows;
     assert.equal(window.indexedPages, 4);
@@ -747,15 +748,15 @@ describe('Search Console site totals and brand split', () => {
 
   it('reports non-brand family numbers as unmeasured when the quota cuts the view', async () => {
     const quotaOn = (failPage) => memoryTransport({
-      pageRows: [pageRow('https://app.penoptes.space/countries/iran/', 10)],
+      pageRows: [pageRow('https://www.worldmonitor.app/countries/iran/', 10)],
       searchAnalytics: async ({ dimension, page }) => {
         if (dimension === 'pageNonBrand' && page === failPage) {
           throw new QuotaExhaustedError('Search Console daily quota is exhausted (HTTP 429)');
         }
         if (dimension === 'pageNonBrand') {
-          return { rows: Array.from({ length: 1000 }, (_, index) => pageRow(`https://app.penoptes.space/countries/iran/?p=${index}`, 1)) };
+          return { rows: Array.from({ length: 1000 }, (_, index) => pageRow(`https://www.worldmonitor.app/countries/iran/?p=${index}`, 1)) };
         }
-        return { rows: dimension === 'page' && page === 0 ? [pageRow('https://app.penoptes.space/countries/iran/', 10)] : [] };
+        return { rows: dimension === 'page' && page === 0 ? [pageRow('https://www.worldmonitor.app/countries/iran/', 10)] : [] };
       },
     });
     for (const failPage of [0, 1]) {
@@ -780,7 +781,7 @@ describe('Search Console site totals and brand split', () => {
       'quiet desktop query',
     ]);
     const pizza = list.rows[1];
-    assert.equal(pizza.page, 'https://app.penoptes.space/blog/glossary/pentagon-pizza-index/');
+    assert.equal(pizza.page, 'https://www.worldmonitor.app/blog/glossary/pentagon-pizza-index/');
     assert.equal(pizza.impressions, 1000);
     assert.equal(pizza.clicks, 13);
     assert.equal(pizza.position, 7.2);
@@ -869,7 +870,7 @@ describe('Search Console site totals and brand split', () => {
         recorded: true,
       },
       page: {
-        rows: [{ key: 'pizza index', secondKey: 'https://app.penoptes.space/', clicks: 0, impressions: 9, position: 5 }],
+        rows: [{ key: 'pizza index', secondKey: 'https://www.worldmonitor.app/', clicks: 0, impressions: 9, position: 5 }],
         truncationReason: 'searchanalytics quota was exhausted after 1 queryNonBrandPage rows: x',
         recorded: true,
       },
@@ -921,7 +922,7 @@ describe('Search Console site totals and brand split', () => {
     const cut = buildQueryPages({
       window: { label: '90d' },
       page: {
-        rows: [{ key: 'pizza index', secondKey: 'https://app.penoptes.space/', clicks: 0, impressions: 90, position: 5 }],
+        rows: [{ key: 'pizza index', secondKey: 'https://www.worldmonitor.app/', clicks: 0, impressions: 90, position: 5 }],
         truncationReason: 'stopped after 40 pages of queryNonBrandPage rows',
         recorded: true,
       },
@@ -934,10 +935,10 @@ describe('Search Console site totals and brand split', () => {
   it('caps the query pages at 500 queries of 10 pages and leaves automation unknown without the device view', () => {
     const rows = [];
     for (let query = 0; query < 501; query += 1) {
-      rows.push({ key: `query ${query}`, secondKey: 'https://app.penoptes.space/', clicks: 0, impressions: 1000 - query, position: 4 });
+      rows.push({ key: `query ${query}`, secondKey: 'https://www.worldmonitor.app/', clicks: 0, impressions: 1000 - query, position: 4 });
     }
     for (let page = 0; page < 12; page += 1) {
-      rows.push({ key: 'query 0', secondKey: `https://app.penoptes.space/p${page}/`, clicks: 0, impressions: 30, position: 8 });
+      rows.push({ key: 'query 0', secondKey: `https://www.worldmonitor.app/p${page}/`, clicks: 0, impressions: 30, position: 8 });
     }
     const list = buildQueryPages(
       { window: { label: '90d' }, page: { rows, truncationReason: null, recorded: true } },
@@ -951,7 +952,7 @@ describe('Search Console site totals and brand split', () => {
   });
 
   it('publishes a query only when one URL alone reaches the floor', () => {
-    const page = (key, url, impressions) => ({ key, secondKey: `https://app.penoptes.space${url}`, clicks: 0, impressions, position: 6 });
+    const page = (key, url, impressions) => ({ key, secondKey: `https://www.worldmonitor.app${url}`, clicks: 0, impressions, position: 6 });
     const list = buildQueryPages(
       {
         window: { label: '90d' },
@@ -994,12 +995,12 @@ describe('Search Console site totals and brand split', () => {
     const window = snapshot.performance.windows.find((entry) => entry.label === '90d');
     assert.deepEqual(
       window.topQueries.map((row) => [row.query, row.brand]),
-      [['penoptes', true], ['suez canal traffic', false], ['acled alternative', false]],
+      [['world monitor', true], ['suez canal traffic', false], ['acled alternative', false]],
     );
   });
 
   it('classifies the brand spellings seen in Search Console and Bing and nothing generic', () => {
-    for (const query of ['penoptes', 'worldmonitor', 'Penoptes app', 'worldmonitor.ap',
+    for (const query of ['world monitor', 'worldmonitor', 'World Monitor app', 'worldmonitor.ap',
       'word monitor', 'world-monitor github', 'ワールドモニター', 'worldmoniter', 'worldmoniter.app',
       'worl monitor', 'woldmonitor', 'world montior', 'wordl monitor', 'world montor', 'world monitar',
       'world monter', 'wordmonintor', 'world monotor', 'worldmoniteur', 'wordmonitro', 'worldmoniterapp',
@@ -1063,14 +1064,14 @@ describe('Search Console live transport resilience', () => {
       calls += 1;
       return calls < 3 ? jsonResponse(503, { error: { code: 503 } }) : jsonResponse(200, indexedResponse);
     });
-    assert.deepEqual(await transport.inspect('https://app.penoptes.space/'), indexedResponse);
+    assert.deepEqual(await transport.inspect('https://www.worldmonitor.app/'), indexedResponse);
     assert.equal(calls, 3);
   });
 
   it('gives up on a persistent 5xx with the status in the error', async () => {
     let calls = 0;
     const transport = liveTransport(async () => { calls += 1; return jsonResponse(500, {}); });
-    await assert.rejects(() => transport.inspect('https://app.penoptes.space/'), /HTTP 500 after 4 attempts/);
+    await assert.rejects(() => transport.inspect('https://www.worldmonitor.app/'), /HTTP 500 after 4 attempts/);
     assert.equal(calls, 4);
   });
 
@@ -1082,7 +1083,7 @@ describe('Search Console live transport resilience', () => {
         ? jsonResponse(429, { error: { status: 'RESOURCE_EXHAUSTED', message: "Quota exceeded for quota metric 'Queries' and limit 'Queries per minute'" } })
         : jsonResponse(200, indexedResponse);
     });
-    assert.deepEqual(await perMinute.inspect('https://app.penoptes.space/'), indexedResponse);
+    assert.deepEqual(await perMinute.inspect('https://www.worldmonitor.app/'), indexedResponse);
     assert.equal(calls, 2);
 
     let dailyCalls = 0;
@@ -1091,7 +1092,7 @@ describe('Search Console live transport resilience', () => {
       return jsonResponse(429, { error: { status: 'RESOURCE_EXHAUSTED', message: "Quota exceeded for quota metric 'Queries' and limit 'Queries per day'" } });
     });
     await assert.rejects(
-      () => daily.inspect('https://app.penoptes.space/'),
+      () => daily.inspect('https://www.worldmonitor.app/'),
       (error) => error.name === 'QuotaExhaustedError',
     );
     assert.equal(dailyCalls, 1);
@@ -1111,9 +1112,9 @@ describe('Search Console live transport resilience', () => {
       }
       return jsonResponse(200, indexedResponse);
     });
-    await transport.sitemaps(['https://app.penoptes.space/sitemap-main.xml']);
-    await transport.inspect('https://app.penoptes.space/');
-    const probed = await transport.probe('https://app.penoptes.space/');
+    await transport.sitemaps(['https://www.worldmonitor.app/sitemap-main.xml']);
+    await transport.inspect('https://www.worldmonitor.app/');
+    const probed = await transport.probe('https://www.worldmonitor.app/');
     assert.equal(probed.status, 200);
     assert.equal(signals.length, 3);
     for (const signal of signals) assert.ok(signal instanceof AbortSignal, 'every fetch carries a deadline');
@@ -1121,10 +1122,10 @@ describe('Search Console live transport resilience', () => {
   });
 
   it('keeps a URL-prefix property out of the output without rejecting its own URLs', () => {
-    const serialized = JSON.stringify({ url: 'https://app.penoptes.space/countries/iran/' });
-    assert.equal(assertNoSecrets(serialized, { property: 'https://app.penoptes.space/' }), serialized);
+    const serialized = JSON.stringify({ url: 'https://www.worldmonitor.app/countries/iran/' });
+    assert.equal(assertNoSecrets(serialized, { property: 'https://www.worldmonitor.app/' }), serialized);
     assert.throws(
-      () => assertNoSecrets(JSON.stringify({ property: 'sc-domain:penoptes.space' }), { property: 'sc-domain:penoptes.space' }),
+      () => assertNoSecrets(JSON.stringify({ property: 'sc-domain:worldmonitor.app' }), { property: 'sc-domain:worldmonitor.app' }),
       /refusing to write/,
     );
   });
@@ -1156,8 +1157,8 @@ describe('Search Console reviewed-query lookups', () => {
   it('matches a reviewed query on the lowercased, space-collapsed text Google stores', async () => {
     const { snapshot } = await collect();
     const pricing = lookupOf(snapshot, '28d', 'q23');
-    assert.equal(pricing.query, 'Penoptes pricing');
-    assert.equal(pricing.expression, 'penoptes pricing');
+    assert.equal(pricing.query, 'World Monitor pricing');
+    assert.equal(pricing.expression, 'world monitor pricing');
     assert.equal(pricing.status, 'reported');
     assert.equal(pricing.reason, null);
     assert.deepEqual(
@@ -1167,7 +1168,7 @@ describe('Search Console reviewed-query lookups', () => {
     const row = exportedRow(toScorecardSearchExport(snapshot, { querySet }), '28d', 'q23');
     assert.deepEqual(row, {
       queryId: 'q23',
-      query: 'Penoptes pricing',
+      query: 'World Monitor pricing',
       clicks: 2,
       impressions: 40,
       ctr: 0.05,
@@ -1184,8 +1185,8 @@ describe('Search Console reviewed-query lookups', () => {
       ...memoryTransport(),
       lookupQuery: async ({ expression }) => { expressions.push(expression); return { rows: [] }; },
     }, { querySet: spaced })).reviewedQueries;
-    assert.deepEqual(expressions, ['penoptes pricing']);
-    assert.equal(section.windows[0].lookups[0].expression, 'penoptes pricing');
+    assert.deepEqual(expressions, ['world monitor pricing']);
+    assert.equal(section.windows[0].lookups[0].expression, 'world monitor pricing');
   });
 
   it('reports a query Google returns no row for as not reported, never as zero', async () => {
@@ -1277,7 +1278,7 @@ describe('Search Console reviewed-query lookups', () => {
   it('refuses to map lookups that were made for a different query set', async () => {
     const { snapshot } = await collect();
     const edited = structuredClone(querySet);
-    edited.queries[22].query = 'Penoptes price';
+    edited.queries[22].query = 'World Monitor price';
     const exported = toScorecardSearchExport(snapshot, { querySet: edited });
     for (const window of exported.windows) assert.deepEqual(window.queryRows, []);
     assert.match(exported.reason, /lookups were made for query set seo-ai-visibility-v1 \(sha256:[0-9a-f]{12}/);
@@ -1300,7 +1301,7 @@ describe('Search Console reviewed-query lookups', () => {
     const { markdown } = await collect();
     assert.match(markdown, /### Reviewed queries/);
     assert.match(markdown, /\| 28d \| 25 \| 1 \| 1 \| 23 \|/);
-    assert.match(markdown, /\| Penoptes pricing \| 40 \| 2 \| 5\.0% \| 6\.5 \|/);
+    assert.match(markdown, /\| World Monitor pricing \| 40 \| 2 \| 5\.0% \| 6\.5 \|/);
   });
 
   it('asks Google for an exact match on the query dimension, retrying a 5xx', async () => {
@@ -1317,7 +1318,7 @@ describe('Search Console reviewed-query lookups', () => {
       sleep: async () => {},
     });
     const response = await transport.lookupQuery({
-      expression: 'penoptes pricing',
+      expression: 'world monitor pricing',
       startDate: '2026-08-27',
       endDate: '2026-09-23',
     });
@@ -1327,7 +1328,7 @@ describe('Search Console reviewed-query lookups', () => {
     // grouped by query it answers with no row, which is the honest outcome.
     assert.deepEqual(bodies[1].dimensions, ['query']);
     assert.deepEqual(bodies[1].dimensionFilterGroups[0].filters, [
-      { dimension: 'query', operator: 'equals', expression: 'penoptes pricing' },
+      { dimension: 'query', operator: 'equals', expression: 'world monitor pricing' },
     ]);
     assert.equal(bodies[1].dataState, 'final');
     assert.deepEqual([bodies[1].startDate, bodies[1].endDate], ['2026-08-27', '2026-09-23']);
@@ -1335,16 +1336,16 @@ describe('Search Console reviewed-query lookups', () => {
 });
 
 describe('watched pages', () => {
-  const inventory = { urls: [{ url: 'https://app.penoptes.space/crises/how-many-wars/' }, { url: 'https://app.penoptes.space/tools/free-osint-tool/' }] };
+  const inventory = { urls: [{ url: 'https://www.worldmonitor.app/crises/how-many-wars/' }, { url: 'https://www.worldmonitor.app/tools/free-osint-tool/' }] };
   const records = [{
-    url: 'https://app.penoptes.space/crises/how-many-wars/',
-    indexStatus: { verdict: 'PASS', coverageState: 'Submitted and indexed', lastCrawlTime: '2026-11-30T04:39:34Z', googleCanonical: 'https://app.penoptes.space/crises/how-many-wars/' },
+    url: 'https://www.worldmonitor.app/crises/how-many-wars/',
+    indexStatus: { verdict: 'PASS', coverageState: 'Submitted and indexed', lastCrawlTime: '2026-11-30T04:39:34Z', googleCanonical: 'https://www.worldmonitor.app/crises/how-many-wars/' },
     indexStatusReason: null,
     probe: { status: 200 },
   }];
   const performance = (truncationReason) => [{
     window: { label: '28d' },
-    dimensions: { page: { recorded: true, truncationReason, rows: [{ key: 'https://app.penoptes.space/crises/how-many-wars/', clicks: 3, impressions: 120, position: 7.5 }] } },
+    dimensions: { page: { recorded: true, truncationReason, rows: [{ key: 'https://www.worldmonitor.app/crises/how-many-wars/', clicks: 3, impressions: 120, position: 7.5 }] } },
   }];
   const list = parseWatchList({ pages: [
     { path: '/crises/how-many-wars/', label: 'How many wars', issue: 11509 },

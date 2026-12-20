@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import { fileURLToPath } from 'node:url';
 /**
  * Validates every key in ENDPOINT_RATE_POLICIES (server/_shared/rate-limit.ts)
  * is a real gateway route by checking the OpenAPI specs generated from protos.
@@ -46,7 +47,7 @@ import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { parse as parseYaml } from 'yaml';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OPENAPI_DIR = join(ROOT, 'docs/api');
 const RATE_LIMIT_SRC = join(ROOT, 'server/_shared/rate-limit.ts');
 const API_EXCEPTIONS = join(ROOT, 'api/api-route-exceptions.json');

@@ -373,7 +373,11 @@ function pageRoute(value, field) {
   }
   invariant(parsed.protocol === 'https:', `${field} must be an HTTPS URL`);
   const normalizedPath = parsed.pathname.replace(/\/+$/, '') || '/';
-  return `${parsed.hostname}${normalizedPath}`;
+  // Historical research records upstream World Monitor hosts; compare them by route.
+  const hostname = parsed.hostname
+    .replace(/(^|\.)worldmonitor\.app$/, '$1penoptes.space')
+    .replace(/^www\.penoptes\.space$/, 'app.penoptes.space');
+  return `${hostname}${normalizedPath}`;
 }
 
 function createQueryIndexes(querySet) {
@@ -638,6 +642,8 @@ function normalizeBingAiWindow(window) {
       isWorldMonitorUrl(parsed.toString()),
       `citedPages[${index}].url must be a Penoptes HTTPS URL`,
     );
+    // Upstream `www.` maps to `app.` on Penoptes.
+    if (parsed.hostname === 'www.penoptes.space') parsed.hostname = 'app.penoptes.space';
     return {
       url: parsed.toString(),
       citationCount: finiteNumber(

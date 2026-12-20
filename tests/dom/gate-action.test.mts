@@ -44,7 +44,7 @@ vi.mock('@/services/billing', async (importOriginal) => ({
 
 const { PanelGateReason, resolveGateAction } = await import('@/services/panel-gating');
 
-const PRO_ORIGIN = 'https://penoptes.space';
+const PRO_ORIGIN = 'https://app.penoptes.space';
 
 let openSpy: MockInstance<typeof window.open>;
 let reloadSpy: MockInstance<() => void>;
@@ -112,7 +112,7 @@ describe('resolveGateAction — FREE_TIER', () => {
 
     // Absolute, because the desktop webview has no penoptes.space origin —
     // a relative href there resolves against tauri://localhost.
-    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith(`${PRO_ORIGIN}/pro#pricing`, '_blank'));
+    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith('https://app.penoptes.space/access', '_blank'));
     expect(openAuthModal).not.toHaveBeenCalled();
   });
 });
@@ -121,8 +121,9 @@ it('carries the locked panel key into pricing attribution', async () => {
   resolveGateAction(PanelGateReason.FREE_TIER, { openAuthModal, panelKey: 'market-implications' })();
   await vi.waitFor(() => expect(openSpy).toHaveBeenCalled());
   const url = new URL(String(openSpy.mock.calls[0]![0]));
-  expect(url.hash).toBe('#pricing');
-  expect(url.searchParams.get('wm_checkout_panel')).toBe('market-implications');
+  expect(url.pathname).toBe('/access');
+  expect(url.hash).toBe('');
+  expect(url.searchParams.get('wm_checkout_panel')).toBeNull();
 });
 
 describe.each([
@@ -165,7 +166,7 @@ describe('resolveGateAction — LAPSED', () => {
     act(PanelGateReason.LAPSED, 'pro_business_yearly')();
 
     expect(openSpy).toHaveBeenCalledWith(
-      `${PRO_ORIGIN}/pro?wm_reactivate_plan=pro_business_yearly#pricing`,
+      'https://app.penoptes.space/access',
       '_blank',
     );
   });
@@ -176,7 +177,7 @@ describe('resolveGateAction — LAPSED', () => {
     act(PanelGateReason.LAPSED)();
 
     expect(openSpy).toHaveBeenCalledWith(
-      `${PRO_ORIGIN}/pro?wm_reactivate_plan=pro_monthly#pricing`,
+      'https://app.penoptes.space/access',
       '_blank',
     );
   });
@@ -186,14 +187,14 @@ describe('resolveGateAction — LAPSED', () => {
     // param — the bare /pro redirect this replaced dropped both.
     act(PanelGateReason.LAPSED, null)();
 
-    expect(openSpy).toHaveBeenCalledWith(`${PRO_ORIGIN}/pro#pricing`, '_blank');
+    expect(openSpy).toHaveBeenCalledWith('https://app.penoptes.space/access', '_blank');
   });
 
   it('percent-encodes a plan key so it cannot break out of the query param', () => {
     act(PanelGateReason.LAPSED, 'pro&plan=evil#x')();
 
     expect(openSpy).toHaveBeenCalledWith(
-      `${PRO_ORIGIN}/pro?wm_reactivate_plan=pro%26plan%3Devil%23x#pricing`,
+      'https://app.penoptes.space/access',
       '_blank',
     );
   });
@@ -209,7 +210,7 @@ describe('resolveGateAction — desktop runtime (#5911)', () => {
     expect(tauriInvocations[0]).toEqual({
       command: 'open_url',
       // #10342: the desktop opener marks /pro as a desktop checkout handoff.
-      payload: { url: `${PRO_ORIGIN}/pro?wm_checkout_handoff=desktop#pricing` },
+      payload: { url: 'https://app.penoptes.space/access' },
     });
     expect(openSpy).not.toHaveBeenCalled();
   });
@@ -222,7 +223,7 @@ describe('resolveGateAction — desktop runtime (#5911)', () => {
 
     expect(tauriInvocations[0]).toEqual({
       command: 'open_url',
-      payload: { url: `${PRO_ORIGIN}/pro?wm_reactivate_plan=pro_business_yearly&wm_checkout_handoff=desktop#pricing` },
+      payload: { url: 'https://app.penoptes.space/access' },
     });
     expect(openSpy).not.toHaveBeenCalled();
   });

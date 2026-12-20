@@ -200,7 +200,7 @@
     "foodStocksHelp": "Producție USDA, aprovizionare și distribuție — stocuri de mărfuri raportate la consum pe an de comercializare, cu raportul mondial alături pentru context. Balanțe alimentare FAOSTAT furnizează producție și aprovizionare internă atunci când Producție, Aprovizionare și Distribuție nu are bilanț complet pe țară.",
     "loadingFoodStocks": "Se încarcă stocurile alimentare…",
     "foodStocksUnavailable": "Nu există date despre stocurile alimentare",
-    "foodStocksProLocked": "Treceți la PRO pentru raporturile stoc/consum",
+    "foodStocksProLocked": "Introduceți codul de acces pentru raporturile stoc/consum",
     "foodStocksCommodity": "Marfă",
     "foodStocksMarketingYear": "An comercial",
     "foodStocksRatio": "Stoc/consum",
@@ -218,7 +218,7 @@
       "help": "Structura pe vârste, progresie educațională și capacitate de forță de muncă industrială din UN World Population Prospects, UNESCO Institute for Statistics și World Bank World Development Indicators, și ILOSTAT.",
       "loading": "Se încarcă demografia și forța de muncă…",
       "unavailable": "Nu există date demografice disponibile",
-      "proLocked": "Treceți la PRO pentru demografie și forța de muncă",
+      "proLocked": "Introduceți codul de acces pentru demografie și forța de muncă",
       "notAvailable": "Fără date",
       "ageStructure": "Structura pe vârste",
       "education": "Parcurs educațional",
@@ -301,13 +301,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Actualizare la PRO pentru dependența furnizorilor de arme și capacitatea militară"
+      "proLocked": "Introduceți codul de acces pentru dependența de furnizorii de arme și capacitatea militară"
     },
     "intelMemory": {
       "title": "Memorie istorică a informațiilor",
       "help": "Arhivă de 180 de zile a evenimentelor notabile de conflict, militare, energetice, tulburări civile, cibernetice, maritime, catastrofe naturale și aviatice, cu potrivire semantică a precedenților la cerere.",
       "loading": "Se încarcă memorie istorică a informațiilor…",
-      "proLocked": "Faceți upgrade la PRO pentru memorie istorică de 180 de zile și căutare de precedente",
+      "proLocked": "Introduceți codul de acces pentru memoria istorică de 180 de zile și căutarea de precedente",
       "unavailable": "Memorie istorică a informațiilor nu este disponibilă temporar.",
       "retry": "Reîncercați",
       "empty": "Niciun eveniment arhivat din informații nu se potrivește acestei țări și domeniu în perioada de 180 de zile.",
@@ -837,8 +837,8 @@
       "shellSearchPlaceholder": "Căutați setări...",
       "shellCancel": "Anulare",
       "shellSaveClose": "Salvare & Închidere",
-      "freePanelLimit": "Plan gratuit: max {{max}} panouri. Upgrade la PRO pentru nelimitat.",
-      "freeSourceLimit": "Plan gratuit: max {{max}} surse. Upgrade la PRO pentru nelimitat."
+      "freePanelLimit": "Plan gratuit: max {{max}} panouri. Introduceți codul de acces pentru nelimitat.",
+      "freeSourceLimit": "Plan gratuit: max {{max}} surse. Introduceți codul de acces pentru nelimitat."
     },
     "countryBrief": {
       "infra": {
@@ -991,7 +991,7 @@
       "stageUnavailable": "Nicio cifră publicată pentru această etapă",
       "withheldNote": "W nedivulgat",
       "productionCaption": "Ponderea fiecărei țări în producția reală. Stratul de zăcăminte de pe hartă arată unde se află resursa; acest tabel arată cine o extrage sau o rafinează.",
-      "productionProLocked": "Upgrade la PRO pentru ponderi de țară ale minelor și rafinăriilor cu concentrare (indice de concentrare a producătorilor) pe etapă.",
+      "productionProLocked": "Introduceți codul de acces pentru ponderile pe țară ale minelor și rafinăriilor cu concentrare (indice de concentrare a producătorilor) pe etapă.",
       "navigationWarningsUnavailable": "Avertismentele de navigație nu sunt disponibile. Date AIS și de tranzit pentru {{total}}/{{total}}, acoperire completă pentru 0. Scorurile pot scădea din cauza avertismentelor lipsă.",
       "partialTransitCoverage": "Date de tranzit indisponibile pentru {{names}}",
       "oilPipelinesUnavailable": "Datele conductelor de petrol nu sunt disponibile",
@@ -2495,7 +2495,7 @@
       "stateOk": "Actual",
       "stateStale": "Date de intrare învechite",
       "stateInsufficient": "Date insuficiente",
-      "proLocked": "Actualizare la PRO pentru scoruri de vulnerabilitate a mărfurilor"
+      "proLocked": "Introduceți codul de acces pentru scorurile de vulnerabilitate a mărfurilor"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Urmăritor Comerț Hormuz</strong> indici zilnici ai expedierilor WTO DataLab pentru Strâmtoarea Hormuz: petrol brut, GNL și îngrășământ plecând din Golf, produse agricole care sosesc. După volum, media ianuarie–martie 2025 = 100, doar vase vizibile AIS. Graficele sunt zilnice; statusul provine din comentariile WTO.",
@@ -2767,25 +2767,25 @@
       "badge": "PRO",
       "headline": "Rapoarte zilnice AI prin email sau Slack",
       "tagline": "plus Penoptes Analyst, reguli de alertă și MCP pentru Claude",
-      "cta": "Upgrade la Pro →",
+      "cta": "Introduceți codul de acces →",
       "dismiss": "Închide",
-      "promoBadge": "Black Friday prelungit",
-      "promoHeadline": "{{savings}}% reducere la Pro pentru primul an",
-      "promoTagline": "{{perMonth}} pe lună în loc de {{monthly}}, facturare anuală. Anulați oricând. Se încheie {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% reducere la Pro Yearly pentru primul an",
-      "promoTaglineYearlyOnly": "Anulează oricând. Se încheie {{date}}.",
-      "promoCta": "Obține oferta"
+      "promoBadge": "ACCES",
+      "promoHeadline": "Acces complet cu un cod de acces",
+      "promoTagline": "Introduceți un cod de acces emis de un superadministrator.",
+      "promoHeadlineYearlyOnly": "Acces complet cu un cod de acces",
+      "promoTaglineYearlyOnly": "Introduceți un cod de acces emis de un superadministrator.",
+      "promoCta": "Introduceți codul de acces"
     },
     "billingState": {
-      "onHoldDesc": "Plata a eșuat. Actualizează metoda de plată pentru a restabili accesul premium.",
-      "onHoldBannerMessage": "Plata a eșuat. Actualizează metoda de plată pentru a-ți menține abonamentul activ.",
-      "updatePayment": "Actualizează plata",
-      "renewalPendingDesc": "Verificăm reînnoirea abonamentului tău. Accesul premium va fi restabilit automat după confirmare.",
+      "onHoldDesc": "Accesul dvs. este suspendat. Introduceți un cod de acces pentru a-l restabili.",
+      "onHoldBannerMessage": "Accesul dvs. este suspendat. Introduceți un cod de acces pentru a-l restabili.",
+      "updatePayment": "Introduceți codul de acces",
+      "renewalPendingDesc": "Verificăm accesul dvs. Accesul va fi restabilit automat după confirmare.",
       "refreshStatus": "Actualizează starea",
-      "renewalFailedDesc": "Nu am putut verifica reînnoirea abonamentului tău. Gestionează facturarea sau contactează asistența dacă problema persistă.",
-      "manageBilling": "Gestionează facturarea",
-      "lapsedDesc": "Abonamentul tău Pro s-a încheiat. Reabonează-te pentru a recâștiga accesul premium.",
-      "resubscribe": "Reabonare",
+      "renewalFailedDesc": "Nu am putut verifica accesul dvs. Introduceți un cod de acces sau contactați asistența dacă problema persistă.",
+      "manageBilling": "Introduceți codul de acces",
+      "lapsedDesc": "Accesul dvs. la Penoptes s-a încheiat. Introduceți un cod de acces pentru a recăpăta accesul.",
+      "resubscribe": "Introduceți codul de acces",
       "billingEmailBouncedMessage": "E-mailurile de facturare către {{email}} sunt respinse. Actualizează adresa de e-mail pentru facturare ca să primești chitanțe și alerte de plată.",
       "fixBillingEmail": "Corectează e-mailul de facturare",
       "billingEmailLabel": "E-mail de facturare nou",
@@ -2796,13 +2796,13 @@
       "billingEmailUpdateFailed": "Nu am putut actualiza e-mailul de facturare. Încearcă din nou sau contactează asistența dacă problema persistă."
     },
     "checkoutFailureBanner": {
-      "message": "Plata nu a putut fi finalizată. Nu a fost făcută nicio încărcare.",
+      "message": "Accesul nu a putut fi actualizat.",
       "retry": "Încearcă din nou",
       "retrying": "Se încearcă din nou…",
       "dismiss": "Închide"
     },
     "checkoutPendingBanner": {
-      "message": "Nu am putut confirma plata. Dacă ați aprobat-o, planul începe automat. Dacă nu, încercați din nou."
+      "message": "Nu am putut confirma accesul dvs. Reîncărcați pagina pentru a verifica din nou."
     },
     "proActivation": {
       "badge": "PRO",
@@ -3140,8 +3140,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Autentifică-te pentru a exporta datele tabloului de bord ca CSV, JSON sau PDF.",
-      "upgradeDesc": "Exportul de date (CSV, JSON, PDF) este inclus în Pro Business.",
-      "upgradeCta": "Actualizează la Pro Business",
+      "upgradeDesc": "Exportul datelor (CSV, JSON, PDF) necesită un cod de acces.",
+      "upgradeCta": "Introduceți codul de acces",
       "lockedAriaLabel": "Exportă date — blocat. {{reason}}",
       "unlockedAnnouncement": "Exportul de date a fost deblocat.",
       "preparingPdf": "Se pregătește PDF-ul…",
@@ -3150,7 +3150,7 @@
     "tabCap": {
       "signedOutDesc": "Spațiile de lucru fără autentificare sunt limitate la {{cap}} file. Autentifică-te pentru a adăuga mai multe.",
       "upgradeDesc": "Ai atins limita de {{cap}} file ale tabloului de bord.",
-      "upgradeCta": "Actualizează pentru mai mult",
+      "upgradeCta": "Introduceți codul de acces",
       "lockedAriaLabel": "Adaugă filă — blocat. {{reason}}",
       "unlockedAnnouncement": "Limita filelor tabloului de bord a fost ridicată."
     },
@@ -3538,7 +3538,7 @@
       "countryMethodLabels": "Etichete de încadrare: {{method}}.",
       "countryMethodNoLabels": "Etichete de încadrare: niciuna încă.",
       "howBuilt": "Cum este construită această vizualizare",
-      "upgrade": "Treceți la Pro",
+      "upgrade": "Introduceți codul de acces",
       "gateDescription": "Relatările pe țări fac parte din Pro. Vedeți cum au relatat publicațiile din fiecare țară despre orice țară și de unde au lipsit relatările.",
       "noOutletFromRegion": "Nicio publicație din {{region}} nu a relatat despre {{country}} în această perioadă.",
       "intlOrganisations": "Organizații internaționale",
@@ -4929,8 +4929,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Agentul widget PRO este indisponibil. Verifică PRO_WIDGET_KEY pe server.",
     "preflightInvalidProKey": "Cheia PRO respingă. Actualizează wm-pro-key și reîncarcă.",
-    "preflightProSubscriptionRequired": "Abonament Pro necesar. Dacă tocmai ai upgrade-uit, reîmprospătează pagina; altfel contactează suportul.",
-    "preflightProRequired": "Abonamentul Pro este necesar pentru a utiliza Widget Builder. Faceți upgrade pentru a debloca.",
+    "preflightProSubscriptionRequired": "Este necesar accesul. Dacă tocmai ai introdus un cod de acces, reîmprospătează pagina; altfel contactează suportul.",
+    "preflightProRequired": "Widget Builder necesită acces. Introduceți un cod de acces pentru a-l debloca.",
     "examples": {
       "oilGold": "Arătați-mi prețul atual al petrolului brut în comparație cu aurul",
       "cryptoMovers": "Creați un widget pentru cei mai mari mișcători de criptomonede în ultimele 24 de ore",
@@ -4954,8 +4954,8 @@
     "lockedDesc": "Necesită o cheie de licență Penoptes",
     "signInToUnlock": "Conectați-vă pentru a debloca funcțiile premium",
     "signIn": "Conectați-vă pentru a debloca",
-    "upgradeDesc": "Upgrade la Pro pentru acces deplin la analitica premium",
-    "upgradeToPro": "Upgrade la Pro",
+    "upgradeDesc": "Introduceți codul de acces pentru acces deplin la analitica premium",
+    "upgradeToPro": "Introduceți codul de acces",
     "features": {
       "orefSirens1": "Alerte în timp real pentru rachete și rachete Israel",
       "orefSirens2": "Hartă zonelor de sirenă cu clasificare amenințărilor",
@@ -4970,7 +4970,7 @@
     "createAccount": "Creare cont",
     "freeReason": "Gratuit: salvează aspectul și alertele",
     "settings": "Setări",
-    "planBilling": "Plan și facturare",
+    "planBilling": "Acces",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5484,8 +5484,8 @@
     "notFilteredGlobal": "Date globale: nefiltrate după țară",
     "notFilteredYet": "Nefiltrate după țară încă",
     "gateSignedOutDesc": "Conectează-te pentru a focaliza o filă de dashboard pe țările pe care le urmărești.",
-    "gateUpgradeDesc": "Focalizarea unei file pe țările selectate este inclusă în Pro Business, API Business și Enterprise.",
-    "gateUpgradeCta": "Upgrade",
+    "gateUpgradeDesc": "Concentrarea unei file pe țările alese necesită un cod de acces.",
+    "gateUpgradeCta": "Introduceți codul de acces",
     "tabButton": "Focus",
     "tabButtonTitle": "Focalizează această filă pe țările selectate",
     "tabButtonTitleActive": "Editează focusul acestei file",
@@ -5606,7 +5606,7 @@
     "errOutsideWindow": "{{name}}: datele trebuie să se încadreze în perioada călătoriei.",
     "errInvalid": "Varianta nu a putut fi construită din această călătorie:",
     "errAuth": "Conectați-vă din nou pentru a construi varianta.",
-    "errUpgrade": "Evaluarea călătoriei este inclusă în planurile Pro Business, API Business și Enterprise.",
+    "errUpgrade": "Evaluarea călătoriei necesită un cod de acces.",
     "errBusy": "Prea multe cereri. Încercați din nou peste un minut.",
     "errUnavailable": "Datele din spatele variantei nu sunt disponibile acum. Încercați din nou peste un minut.",
     "errGeneric": "Varianta nu a putut fi construită. Încercați din nou.",
@@ -6049,34 +6049,34 @@
       "empty": "Nicio setare nu corespunde"
     },
     "account": {
-      "intro": "Vedeți planul dvs. actual și gestionați detaliile plății, facturile sau anularea.",
+      "intro": "Vedeți accesul dvs. actual și introduceți un cod de acces.",
       "planFree": "Gratuit",
       "planPremium": "Premium",
       "external": {
         "heading": "Acces Premium",
-        "desc": "Acest acces nu este facturat prin contul dvs. Penoptes. Nu sunt disponibile metode de plată sau facturi aici."
+        "desc": "Acest acces provine dintr-un cod de acces sau dintr-o cheie de invitat."
       },
       "checking": {
-        "heading": "Se verifică planul dvs.…",
+        "heading": "Se verifică accesul…",
         "desc": "De obicei, durează doar un moment."
       },
       "status": {
         "cancelScheduled": "Anulare programată -- acces până la {{date}}",
         "renews": "Se reînnoiește: {{date}}",
-        "onHold": "Suspendat -- vă rugăm să actualizați metoda de plată",
+        "onHold": "Accesul dvs. este suspendat. Introduceți un cod de acces pentru a-l restabili",
         "cancelled": "Anulat -- acces până la {{date}}",
         "expired": "Expirat",
-        "unknown": "Consultați Gestionare facturare pentru detaliile planului dvs. actual.",
-        "ownerManaged": "Facturarea este gestionată de proprietarul planului dvs."
+        "unknown": "Consultați secțiunea Acces pentru detaliile accesului actual.",
+        "ownerManaged": "Accesul este gestionat de proprietarul contului dvs."
       },
-      "upgradeToBusiness": "Upgrade la Business",
+      "upgradeToBusiness": "Introduceți codul de acces",
       "unavailable": {
         "heading": "Starea planului indisponibilă",
         "desc": "Nu am putut verifica planul dvs. actual. Încercați din nou sau vizualizați planurile într-o filă nouă."
       },
       "free": {
         "heading": "Penoptes Gratuit",
-        "desc": "Planul dvs. actual este Gratuit. Faceți upgrade pentru toate panourile, analiza AI și reîmprospătarea prioritară a datelor."
+        "desc": "Planul dvs. actual este Gratuit. Introduceți un cod de acces pentru toate panourile, analiza AI și reîmprospătarea prioritară a datelor."
       },
       "portal": {
         "openFailed": "Nu s-a putut deschide portalul de facturare. Vă rugăm să permiteți pop-up-uri și încercați din nou.",
@@ -6084,9 +6084,9 @@
       },
       "deletion": {
         "heading": "Ștergere cont",
-        "desc": "Ștergeți permanent acest cont Penoptes. Abonamentele se anulează imediat, fără rambursarea timpului preplătit rămas. Cheile API, cheile de încorporare și tokenurile MCP nu mai funcționează. Înregistrările de facturare necesare pentru contabilitate, litigii și solicitări legale sunt păstrate împreună cu datele de contact ale clientului pe care le conțin; acestea nu mai identifică contul dvs. de conectare, deși jurnalele webhook ale furnizorului de plăți scrise înainte de ștergere păstrează identificatorii cu care au fost livrate. Preferințele tabloului de bord și secretele aplicației desktop din depozitul de chei al sistemului (keychain) de pe acest dispozitiv nu sunt șterse de la distanță.",
+        "desc": "Ștergeți permanent acest cont Penoptes. Accesul încetează imediat. Cheile API, cheile de încorporare și tokenurile MCP nu mai funcționează. Înregistrările de facturare necesare pentru contabilitate, litigii și solicitări legale sunt păstrate împreună cu datele de contact ale clientului pe care le conțin; acestea nu mai identifică contul dvs. de conectare, deși jurnalele webhook ale furnizorului de plăți scrise înainte de ștergere păstrează identificatorii cu care au fost livrate. Preferințele tabloului de bord și secretele aplicației desktop din depozitul de chei al sistemului (keychain) de pe acest dispozitiv nu sunt șterse de la distanță.",
         "dialogTitle": "Ștergeți acest cont?",
-        "dialogCopy": "Acțiunea nu poate fi anulată. Abonamentele se anulează, cheile nu mai funcționează imediat, iar înregistrările de facturare sunt păstrate pentru contabilitate, litigii și solicitări legale -- inclusiv datele de contact pe care le conțin. Apoi deconectați-vă pe alte dispozitive și ștergeți datele site-ului de pe acest dispozitiv -- acestea sunt în afara controlului serverului.",
+        "dialogCopy": "Acțiunea nu poate fi anulată. Accesul încetează, cheile nu mai funcționează imediat, iar înregistrările de facturare sunt păstrate pentru contabilitate, litigii și solicitări legale -- inclusiv datele de contact pe care le conțin. Apoi deconectați-vă pe alte dispozitive și ștergeți datele site-ului de pe acest dispozitiv -- acestea sunt în afara controlului serverului.",
         "phraseLabel": "Tastați {{phrase}} pentru a confirma",
         "deleted": "Cont șters. Deconectați-vă pe alte dispozitive și ștergeți datele site-ului de pe acest dispozitiv.",
         "failed": "Ștergerea contului a eșuat. Încercați din nou."

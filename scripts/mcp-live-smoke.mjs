@@ -115,7 +115,7 @@ const CANONICAL_LINK_RE = /<https:\/\/penoptes\.space\/mcp>;\s*rel="canonical"/i
 const DEFAULT_ALIAS_LABELS = ['tech', 'finance', 'commodity', 'happy', 'energy'];
 // Served aliases keep the transport (shared/mcp-host-policy.ts). The smoke
 // checks their connect-time challenge names the alias's own OAuth document.
-const DEFAULT_SERVED_ALIAS_LABELS = ['api', 'www'];
+const DEFAULT_SERVED_ALIAS_LABELS = ['api', 'app', 'www'];
 
 function csvList(raw) {
   return String(raw ?? '').split(',').map((part) => part.trim()).filter(Boolean);

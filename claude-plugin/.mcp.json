@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "worldmonitor": {
+    "penoptes": {
       "type": "http",
       "url": "https://penoptes.space/mcp"
     }

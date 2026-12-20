@@ -610,7 +610,7 @@ describe('grantContextHandler', () => {
     assert.match(body.mcp_offer.label, /\$39\.99/);
     assert.equal(
       body.mcp_offer.url,
-      'https://app.penoptes.space/mcp-upgrade?nonce=nonce_xyz&utm_source=mcp&utm_medium=oauth&utm_campaign=mcp-paid-funnel&utm_content=mcp-grant',
+      'https://app.penoptes.space/access?nonce=nonce_xyz&utm_source=mcp&utm_medium=oauth&utm_campaign=mcp-paid-funnel&utm_content=mcp-grant',
     );
   });
 

@@ -2,300 +2,94 @@
 
 <!-- keep-upstream -->
 > **About this fork.** Penoptes is a private, invite-only deployment based on
-> [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib, licensed
-> under the GNU Affero General Public License v3.0. Source code for Penoptes,
-> including all modifications, is available at
+> [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib.
+> Based on World Monitor (AGPL-3.0).
+> Source code for Penoptes, including all modifications, is available at
 > [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes) under the same
 > license. Penoptes is not affiliated with or endorsed by World Monitor; see
-> [TRADEMARK.md](TRADEMARK.md) for the upstream trademark policy. Pricing and
-> plan descriptions below are inherited from upstream and do not apply to Penoptes.
+> [TRADEMARK.md](TRADEMARK.md) for the upstream trademark policy.
 > The build plan for this fork is in [PENOPTES_PLAN.md](PENOPTES_PLAN.md).
 <!-- /keep-upstream -->
 
 [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md) | [Русский](README.ru.md)
 
-**Real-time global intelligence dashboard** — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface.
-Curated news & OSINT feeds from attributed global providers, live conflict, maritime, aviation, market, cyber, and climate layers — one live map.
-
-**[▶ Open the free dashboard](https://app.penoptes.space/dashboard?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=hero_free)**
-— no signup, no trial clock. &nbsp;·&nbsp;
-**[Penoptes Pro](https://app.penoptes.space/pro?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=hero_pro#pricing)**
-— AI analyst, scheduled digests & alerts, higher MCP limits, from $39.99/mo.
-&nbsp;·&nbsp; Prefer your own infrastructure? [Self-host it](#quick-start) — AGPL-3.0, $0.
-
-[![GitHub stars](https://img.shields.io/github/stars/koala73/worldmonitor?style=social)](https://github.com/Eneja/penoptes/stargazers)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Last commit](https://img.shields.io/github/last-commit/koala73/worldmonitor)](https://github.com/Eneja/penoptes/commits/main)
-[![Latest release](https://img.shields.io/github/v/release/koala73/worldmonitor?style=flat)](https://github.com/Eneja/penoptes/releases/latest)
-[![npm: worldmonitor](https://img.shields.io/npm/v/worldmonitor?logo=npm&label=npm)](https://www.npmjs.com/package/worldmonitor)
-[![skills.sh](https://skills.sh/b/koala73/worldmonitor)](https://skills.sh/koala73/worldmonitor)
 
-<p align="center">
-  <a href="https://app.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=variant_web"><img src="https://img.shields.io/badge/Web_App-penoptes.space-blue?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web App"></a>&nbsp;
-  <a href="https://tech.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=variant_tech"><img src="https://img.shields.io/badge/Tech_Variant-tech.penoptes.space-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Tech Variant"></a>&nbsp;
-  <a href="https://finance.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=variant_finance"><img src="https://img.shields.io/badge/Finance_Variant-finance.penoptes.space-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Finance Variant"></a>&nbsp;
-  <a href="https://commodity.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=variant_commodity"><img src="https://img.shields.io/badge/Commodity_Variant-commodity.penoptes.space-b45309?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Commodity Variant"></a>&nbsp;
-  <a href="https://happy.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=variant_happy"><img src="https://img.shields.io/badge/Happy_Variant-happy.penoptes.space-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Happy Variant"></a>&nbsp;
-  <a href="https://energy.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=variant_energy"><img src="https://img.shields.io/badge/Energy_Variant-energy.penoptes.space-eab308?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Energy Variant"></a>
-</p>
+Penoptes is a real-time global intelligence dashboard. It brings curated news, geopolitics, military activity, markets, climate, cyber threats, maritime traffic, and aviation together on one live map.
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/worldmonitor"><img src="https://img.shields.io/npm/v/worldmonitor?style=for-the-badge&logo=npm&logoColor=white&label=npm%20i%20worldmonitor&color=CB3837" alt="npm i worldmonitor"></a>&nbsp;
-  <a href="https://app.penoptes.space/docs/cli-dashboard?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=badge_cli_dashboard"><img src="https://img.shields.io/badge/Terminal_Dashboard-npx%20worldmonitor-CB3837?style=for-the-badge&logo=gnometerminal&logoColor=white" alt="Terminal dashboard: npx worldmonitor"></a>&nbsp;
-  <a href="https://pypi.org/project/worldmonitor-sdk/"><img src="https://img.shields.io/pypi/v/worldmonitor-sdk?style=for-the-badge&logo=pypi&logoColor=white&label=pip%20install%20worldmonitor-sdk&color=3775A9" alt="pip install worldmonitor-sdk"></a>&nbsp;
-  <a href="https://rubygems.org/gems/worldmonitor"><img src="https://img.shields.io/gem/v/worldmonitor?style=for-the-badge&logo=rubygems&logoColor=white&label=gem%20install%20worldmonitor&color=E9573F" alt="gem install worldmonitor"></a>&nbsp;
-  <a href="https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go"><img src="https://img.shields.io/badge/go%20get-sdk%2Fgo-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="go get github.com/Eneja/penoptes/sdk/go"></a>
-</p>
+## Access
 
-<p align="center">
-  <a href="https://app.penoptes.space/api/download?platform=windows-exe"><img src="https://img.shields.io/badge/Download-Windows_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows"></a>&nbsp;
-  <a href="https://app.penoptes.space/api/download?platform=macos-arm64"><img src="https://img.shields.io/badge/Download-macOS_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS ARM"></a>&nbsp;
-  <a href="https://app.penoptes.space/api/download?platform=macos-x64"><img src="https://img.shields.io/badge/Download-macOS_Intel-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Intel"></a>&nbsp;
-  <a href="https://app.penoptes.space/api/download?platform=linux-appimage"><img src="https://img.shields.io/badge/Download-Linux_(.AppImage)-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux"></a>
-</p>
+The hosted app at [app.penoptes.space](https://app.penoptes.space) is private and invite-only. Visitors without access are sent to the [access page](https://app.penoptes.space/access).
 
-<p align="center">
-  <a href="https://app.penoptes.space/docs/documentation?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=nav_docs"><strong>Documentation</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Eneja/penoptes/releases/latest"><strong>Releases</strong></a> &nbsp;·&nbsp;
-  <a href="https://app.penoptes.space/docs/contributing?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=nav_contributing"><strong>Contributing</strong></a>
-</p>
+- **Invited accounts** sign in through an invitation and redeem an account access code. An account access code unlocks the full feature set, including alerts, digests, and saved dashboards.
+- **Guest keys** unlock Pro panels and AI in one browser without an account.
+- The superadmin issues and revokes access codes and guest keys from the admin page.
 
-![Penoptes Dashboard](docs/images/worldmonitor-7-mar-2026.jpg)
+There are no paid plans and no checkout. Penoptes is free for everyone who has access.
 
-## Hosted or self-hosted?
+The dashboard has themed editions: [Tech](https://tech.penoptes.space), [Finance](https://finance.penoptes.space), [Commodity](https://commodity.penoptes.space), [Happy](https://happy.penoptes.space), and [Energy](https://energy.penoptes.space).
 
-Penoptes is open source (AGPL-3.0) and the core dashboard is free. Paid plans
-fund the data feeds and the AI layer — they don't gate the map.
+## What it does
 
-| Feature | **Free hosted** | **Pro** | **Self-hosted** |
-|---|---|---|---|
-| Price | $0, no signup | $39.99/mo or $359.99/yr, personal license | $0, your infrastructure |
-| Dashboard | All map layers except Resilience, 3 tabs, standard refresh | + Resilience layer, 10 custom dashboards, shorter browser cache for market quotes, 2 desktop keys | Full stack via Docker, your provider & LLM keys |
-| Dashboard AI | Cached briefs & browser-side Transformers.js (no hosted AI chat) | Penoptes Analyst chat, Scenario Engine, Route Explorer, Custom Widget Builder (500 shared dashboard-AI requests/day) | Local AI via Ollama, or your own OpenAI-compatible endpoint |
-| Alerts & digests | Breaking alerts in-app; free account adds critical web-push & email alerts (up to 3 countries) | Scheduled AI digest (daily / twice-daily / weekly) + real-time alert rules to Slack, Teams, Discord, Telegram, Notion, email, web push, webhook | — (bring your own) |
-| MCP (`penoptes.space/mcp`) | Free account (OAuth): 5 cached-data calls/day across up to 3 request windows/UTC day (15-min idle opens a new window) | 50 calls/day via OAuth, live-data tools (no API key) | Run your own (`/api/mcp`) |
-| REST API | — | — (see API plans; desktop keys: desktop app & self-hosted only) | Your own deployment |
-| Support | Community / best effort | Best effort (Priority on Pro Business) | Community |
+- Curated news feeds across global and regional categories, summarized into AI briefs
+- A 3D globe and a WebGL flat map that share one catalog of map layers
+- Correlation across military, economic, disaster, and escalation signals
+- Country Instability Index (CII v14) scores for 31 Tier-1 countries, finance and market panels, and infrastructure tracking
+- Alerts and scheduled digests by email, Telegram, Slack, Discord, Notion, and web push
+- The MCP server at `https://penoptes.space/mcp` and the REST API at `https://api.penoptes.space`
+- A multilingual interface with right-to-left support
 
-Working with clients or a team? [Pro Business](https://app.penoptes.space/pro?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=table_pro_business#pricing)
-($49.99/mo or $449.99/yr) adds a commercial license, CSV/JSON/PDF export, 25 custom dashboards, 250 MCP calls/day, 2,500 dashboard-AI requests/day, and priority support.
-Calling the REST API or official SDKs with a key? That starts at
-[API Starter](https://app.penoptes.space/pro?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=table_api_starter#pricing)
-($99.99/mo or $899.99/yr) — Pro and Pro Business do not include REST API keys.
-Full comparison: [penoptes.space/pro](https://app.penoptes.space/pro?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=table_full_pricing#pricing)
+## Desktop apps
 
-## Ways to Use It
+Penoptes desktop apps for macOS, Windows, and Linux are published as [GitHub releases of Eneja/penoptes](https://github.com/Eneja/penoptes/releases/latest).
 
-| Surface | Get it | Docs |
-|---------|--------|------|
-| **Web app — free, no signup** | [penoptes.space](https://app.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=ways_web_app) and the tech, finance, commodity, happy and energy variants | [Getting Started](https://app.penoptes.space/docs/getting-started?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=ways_docs_getting_started) |
-| **Desktop app** (Tauri) | Windows, macOS and Linux downloads above | [Desktop App](https://app.penoptes.space/docs/desktop-app?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=ways_docs_desktop_app) |
-| **Terminal dashboard** | `npx worldmonitor` | [Terminal Dashboard](https://app.penoptes.space/docs/cli-dashboard?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=ways_docs_cli_dashboard) |
-| **CLI** | `npm install -g worldmonitor` or `brew install worldmonitor` | [Command-Line Client](https://app.penoptes.space/docs/cli?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=ways_docs_cli) |
-| **SDKs** | `pip install worldmonitor-sdk` · `npm install worldmonitor` · `gem install worldmonitor` · `go get github.com/Eneja/penoptes/sdk/go` · `cargo add worldmonitor` | [SDKs](https://app.penoptes.space/docs/sdks?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=ways_docs_sdks) |
-| **MCP server** | `https://penoptes.space/mcp` | [MCP Overview](https://app.penoptes.space/docs/mcp-overview?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=ways_docs_mcp) |
+- [Windows (.exe)](https://app.penoptes.space/api/download?platform=windows-exe)
+- [macOS, Apple Silicon](https://app.penoptes.space/api/download?platform=macos-arm64)
+- [macOS, Intel](https://app.penoptes.space/api/download?platform=macos-x64)
+- [Linux (.AppImage)](https://app.penoptes.space/api/download?platform=linux-appimage)
 
-The terminal dashboard runs the same live data in your shell: world map, news, markets, conflict, military flights, cyber, climate, prediction markets and live TV, with mouse support and colour themes. No API key needed.
+One desktop app covers every edition. Switch between the world, tech, finance, commodity, energy, and happy editions inside the app.
 
-![Penoptes terminal dashboard](docs/images/tui/overview.webp)
+## Documentation
 
----
+Documentation is at [app.penoptes.space/docs](https://app.penoptes.space/docs/documentation). Until the Penoptes documentation project is available, that address serves the Penoptes legal documents: [Terms](https://app.penoptes.space/legal/terms.pdf), [EULA](https://app.penoptes.space/legal/eula.pdf), [Privacy Policy](https://app.penoptes.space/legal/privacy.pdf), and [DPA](https://app.penoptes.space/legal/dpa.pdf).
 
-## What It Does
+## Local development and self-hosting
 
-- **Curated news feeds** across global and regional categories, AI-synthesized into briefs
-- **Dual map engine** — 3D globe (globe.gl) and WebGL flat map (deck.gl) with a shared map-layer catalog
-- **Panel inventory** — concrete panel implementations across specialized variants
-- **Cross-stream correlation** — military, economic, disaster, and escalation signal convergence
-- **[Country Instability Index (CII)](https://app.penoptes.space/country-instability-index/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=cii)** — live CII v14 scores, bands, and approximate 24-hour movement for 31 Tier-1 countries
-- **Finance radar** — stock exchanges, commodities, crypto, and a market composite
-- **Local AI** — run everything with Ollama, no API keys required
-- **Site variants** from a single codebase (world, tech, finance, commodity, happy, energy)
-- **Native desktop app** (Tauri 2) for macOS, Windows, and Linux
-- **Multilingual UI** with native-language feeds and RTL support
+Requires Node.js 24, the version pinned in `.nvmrc`.
 
-For the full feature list, architecture, data sources, and algorithms, see the **[documentation](https://app.penoptes.space/docs/documentation?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=features_docs)**.
+```bash
+git clone https://github.com/Eneja/penoptes.git
+cd penoptes
+npm install
+npm run dev
+```
 
----
+Open [localhost:3000](http://localhost:3000). Feature-specific data sources may need credentials; see [.env.example](.env.example).
 
-## Support Status
-
-All site variants and desktop binaries are built from a single codebase and ship from the same release process. The table below clarifies maintenance status so you know which surfaces are safe to depend on.
-
-| Surface | Status | Notes |
-|---------|--------|-------|
-| `penoptes.space`, `tech.`, `finance.`, `commodity.`, `happy.`, `energy.` | Stable | Public deployments built from this repo, actively maintained |
-| Desktop binaries (Windows / macOS Apple Silicon / macOS Intel / Linux AppImage x64 and ARM64) | Stable | One Tauri binary for every variant — install Penoptes and switch to tech, finance, commodity, energy, or happy in-app. There is deliberately no per-variant download |
-| `worldmonitor` npm package (terminal dashboard and CLI) | Stable | Published from [`cli/`](cli/) on every `cli-v*` tag |
-
-Issues filed against any of the above are triaged from the same backlog — see the [issues board](https://github.com/Eneja/penoptes/issues) for currently-open work.
-
----
-
-## Quick Start
-
-**One-line install** (self-host the full stack with Docker — dashboard, Redis, AIS relay, seeded public data):
+To self-host the full stack with Docker:
 
 ```bash
 curl -fsSL https://app.penoptes.space/install.sh | bash
 ```
 
-This clones into `./worldmonitor` (or reuses your checkout), generates the required secrets, starts the stack, and seeds data. Then open [localhost:3000](http://localhost:3000). Options: `--dir`, `--port`, `--no-seed`, `--no-build`, passed after `bash -s --` (see `scripts/install.sh --help`). API keys are optional. Details, production notes, and uninstall: [SELF_HOSTING.md](./SELF_HOSTING.md).
+See [SELF_HOSTING.md](./SELF_HOSTING.md) for details. The architecture is described in [ARCHITECTURE.md](./ARCHITECTURE.md), and contribution guidelines are in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-**Local development** (hot-reload Vite server):
-
-Requires Node.js 24, the version pinned in `.nvmrc`. Distribution packages are often older. Debian 12 and Raspberry Pi OS ship Node.js 18 with npm 9.2.0, where `npm install` stops with `Invalid comparator: file:vendor/braces`. Install Node.js 24 with [nvm](https://github.com/nvm-sh/nvm) (`nvm install` inside the checkout reads `.nvmrc`) or from [nodejs.org](https://nodejs.org/en/download).
-
-```bash
-git clone https://github.com/Eneja/penoptes.git
-cd worldmonitor
-npm install
-npm run dev
-```
-
-Open [localhost:3000](http://localhost:3000) (override the port with `DEV_PORT` in `.env.local`). The app runs with no environment variables.
-
-Feature-specific data sources may require credentials. See `.env.example` for the full list.
-
-For variant-specific development:
-
-```bash
-npm run dev:tech       # tech.penoptes.space
-npm run dev:finance    # finance.penoptes.space
-npm run dev:commodity  # commodity.penoptes.space
-npm run dev:happy      # happy.penoptes.space
-npm run dev:energy     # energy.penoptes.space
-```
-
-See the **[self-hosting guide](https://app.penoptes.space/docs/getting-started?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=quickstart_self_hosting)** for deployment options (Vercel, Docker, static).
-
----
-
-## Tech Stack
+## Tech stack
 
 | Category | Technologies |
 |----------|-------------|
 | **Frontend** | Vanilla TypeScript, Vite, globe.gl + Three.js, deck.gl + MapLibre GL |
-| **Desktop** | Tauri 2 (Rust) with Node.js sidecar |
-| **AI/ML** | Ollama / OpenRouter, Transformers.js (browser-side) |
-| **API Contracts** | Protocol Buffers and sebuf HTTP annotations |
-| **Deployment** | Vercel Edge Functions, Railway relay, Tauri, PWA |
-| **Caching** | Redis (Upstash), 3-tier cache, CDN, service worker |
-
-Full stack details in the **[architecture docs](https://app.penoptes.space/docs/architecture?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=architecture_docs)**.
-
----
-
-## Programmatic Access
-
-Penoptes is built for agents and scripts as well as browsers:
-
-- **MCP server** — `https://penoptes.space/mcp` (Streamable HTTP). Public `tools/list`; `tools/call` authenticates with a `X-WorldMonitor-Key` header or OAuth.
-  The server also publishes its Agent Skills through the draft `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`, and `skill://…` resource reads).
-- **Google Antigravity and Gemini listing preparation** — install the MIT-licensed Antigravity plugin with `agy plugin install https://github.com/Eneja/penoptes-antigravity`. Gemini custom apps and Connected Apps sign in through Google's OAuth callbacks. See [Gemini and Antigravity](https://app.penoptes.space/docs/gemini-antigravity?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=programmatic_gemini).
-- **REST API** — base `https://api.penoptes.space`, described by the [OpenAPI spec](https://penoptes.space/openapi.yaml).
-- **CLI** — the official [`worldmonitor`](https://www.npmjs.com/package/worldmonitor) npm package (source in [`cli/`](cli/)). Run it with no arguments in a terminal for the [terminal dashboard](https://app.penoptes.space/docs/cli-dashboard?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=programmatic_cli_dashboard):
-
-  ```sh
-  npx worldmonitor tools          # run ad-hoc — list every MCP tool (no key needed)
-  npm install -g worldmonitor     # or install the `worldmonitor` (alias `wm`) command
-  brew install worldmonitor       # or install it with Homebrew
-  worldmonitor risk IR --api-key wm_xxx
-  ```
-
-- **SDKs** — official zero-dependency client libraries mirroring the CLI: Python [`worldmonitor-sdk`](https://pypi.org/project/worldmonitor-sdk/) (source in [`sdk/python/`](sdk/python/)), Ruby [`worldmonitor`](https://rubygems.org/gems/worldmonitor) ([`sdk/ruby/`](sdk/ruby/)), Go [`github.com/Eneja/penoptes/sdk/go`](https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go) ([`sdk/go/`](sdk/go/)). Guide: [penoptes.space/docs/sdks](https://app.penoptes.space/docs/sdks?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=programmatic_sdks).
-
-Agent discovery files: [`llms.txt`](https://penoptes.space/llms.txt) · [agent-skills manifest](https://penoptes.space/.well-known/agent-skills/index.json) · [api-catalog](https://penoptes.space/.well-known/api-catalog). MCP access: `get_sources` needs no account; Free and [Pro](https://app.penoptes.space/pro?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=programmatic_pro#pricing)
-connect via OAuth — a free account includes 5 cached-data calls/day across up to 3 request windows per UTC day (15 minutes idle opens a new window), and Pro raises that to 50 calls/day with live-data tools. `X-WorldMonitor-Key` (`wm_…`) keys for the REST API, CLI, official SDKs, and keyed MCP start at
-[API Starter](https://app.penoptes.space/pro?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=programmatic_api#pricing)
-($99.99/mo or $899.99/yr, includes a Pro seat; Pro's desktop keys work only in the desktop app and self-hosted dashboards).
-
----
-
-## Flight Data
-
-Flight data provided graciously by [Wingbits](https://wingbits.com?utm_source=worldmonitor&utm_medium=referral&utm_campaign=worldmonitor), the most advanced ADS-B flight data solution.
-
----
-
-## Supported By
-
-Penoptes's web app and API run on [Vercel](https://vercel.com?utm_source=worldmonitor&utm_medium=referral&utm_campaign=worldmonitor). Thank you to Vercel for their generous support of the project.
-
----
-
-## Data Sources
-
-Penoptes aggregates attributed upstream sources across geopolitics, finance, energy, climate, aviation, cyber, military, infrastructure, and news intelligence. Curated feeds and freshness-tracked source groups are published in the full [data sources catalog](https://app.penoptes.space/docs/data-sources?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=data_sources_docs), with provider, feed-tier, license-posture, and collection-method details.
-
----
-
-## Contributing
-
-Contributions welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
-
-```bash
-npm run typecheck        # Type checking
-npm run build:full       # Production build
-```
-
----
+| **Desktop** | Tauri 2 (Rust) with a Node.js sidecar |
+| **Accounts and access** | Clerk and Convex |
+| **AI** | OpenRouter, Ollama, Transformers.js |
+| **API contracts** | Protocol Buffers and sebuf HTTP annotations |
+| **Deployment** | Vercel Edge Functions, Railway workers, Upstash Redis |
 
 ## License
 
-**AGPL-3.0-only** for the source code. Commercial use is permitted under the AGPL when you comply with its copyleft and source-availability terms.
-
-| Use Case | Allowed? |
-|----------|----------|
-| Personal / research / educational | Yes, under AGPL-3.0-only |
-| Self-hosted instance | Yes, under AGPL-3.0-only |
-| Fork and modify | Yes, share source under AGPL-3.0-only when required |
-| Commercial use / SaaS | Yes, under AGPL-3.0-only when you comply with AGPL obligations |
-| Private-source proprietary use or official branding rights | Separate commercial or trademark permission needed |
-
-The Penoptes name and wordmark identify the official site at
-[app.penoptes.space](https://app.penoptes.space);
-please don't present a fork as the official site.
-
-See [LICENSE](LICENSE) for the full code license and [docs/license.mdx](docs/license.mdx) for a plain-language summary. Commercial licensing is available as an alternative option for teams that need non-AGPL terms.
+The source code is licensed under **AGPL-3.0-only**. See [LICENSE](LICENSE).
 
 Copyright (C) 2026 Elie Habib. All rights reserved.
 
----
-
-## Author
-
-**Elie Habib** — [GitHub](https://github.com/koala73)
-
-## Contributors
-
-<a href="https://github.com/Eneja/penoptes/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=koala73/worldmonitor" />
-</a>
-
-## Security Acknowledgments
-
-We thank the following researchers for responsibly disclosing security issues:
-
-- **Cody Richard** — Disclosed three security findings covering IPC command exposure, renderer-to-sidecar trust boundary analysis, and fetch patch credential injection architecture (2026)
-
-See our [Security Policy](./SECURITY.md) for responsible disclosure guidelines.
-
----
-
-<p align="center">
-  <a href="https://app.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=footer_web">penoptes.space</a> &nbsp;·&nbsp;
-  <a href="https://app.penoptes.space/docs/documentation?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=footer_docs">docs.penoptes.space</a> &nbsp;·&nbsp;
-  <a href="https://finance.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=footer_finance">finance.penoptes.space</a> &nbsp;·&nbsp;
-  <a href="https://commodity.penoptes.space/?utm_source=github&utm_medium=readme&utm_campaign=readme_funnel&utm_content=footer_commodity">commodity.penoptes.space</a>
-</p>
-
-## Star History
-
-<a href="https://star-history.dera.page/#koala73/worldmonitor&type=Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=koala73/worldmonitor&type=Date&theme=dark" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=koala73/worldmonitor&type=Date" />
- </picture>
-</a>
+Report security issues as described in [SECURITY.md](./SECURITY.md). Legal contact: `legal@penoptes.space`.

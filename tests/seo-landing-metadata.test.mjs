@@ -83,8 +83,8 @@ describe('reported landing-page SEO metadata', () => {
   it('keeps the homepage snippet brand-first, bounded, and identical on every emission', () => {
     const welcomeHtml = source('pro-test/welcome.html');
     const welcomeLocale = JSON.parse(source('pro-test/src/locales/en.json')).welcome.meta;
-    const expectedTitle = 'Penoptes: Free Live Geopolitical Intelligence Dashboard';
-    const expectedDescription = 'Monitor the situation live: Penoptes is a free real-time map of wars and conflicts, shipping, flights, markets and cyber, with an API and MCP server.';
+    const expectedTitle = 'Penoptes: Invite-Only Geopolitical Intelligence Dashboard';
+    const expectedDescription = 'Monitor the situation live: Penoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server.';
 
     assert.match(welcomeLocale.title, /^Penoptes: /, 'the homepage title must lead with the brand');
     assertTitle('homepage locale', welcomeLocale.title);

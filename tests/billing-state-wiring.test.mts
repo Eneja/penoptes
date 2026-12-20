@@ -82,7 +82,7 @@ describe('payment-failure-banner billing-state wiring (#4771)', () => {
     // Issue #4771 AC: the on_hold payment-failure banner remains intact.
     assert.equal(
       billingState.onHoldBannerMessage,
-      'Payment failed. Update your payment method to keep your subscription active.',
+      'Your access is paused. Enter an access code to restore access.',
     );
   });
 });
@@ -277,8 +277,8 @@ describe('returning-subscriber surfaces (#4799)', () => {
     const src = await read('src/components/UnifiedSettings.ts');
     assert.match(src, /deriveBillingUxState\(/);
     assert.match(src, /onSubscriptionChange\(/);
-    assert.match(src, /components\.billingState\.lapsedDesc/);
-    assert.match(src, /components\.billingState\.resubscribe/);
+    assert.match(src, /premium\.upgradeDesc/);
+    assert.match(src, /premium\.upgradeToPro/);
     assert.match(src, /getReactivationHref\(/);
   });
 
@@ -297,9 +297,9 @@ describe('paused failed-renewal surfaces', () => {
     assert.ok(paused > 0, 'paused branch present');
     assert.ok(freeCard > paused, 'paused branch returns before the free Upgrade card');
     const branch = src.slice(paused, freeCard);
-    assert.match(branch, /components\.billingState\.onHoldDesc/);
+    assert.match(branch, /premium\.upgradeDesc/);
     assert.match(branch, /class="manage-billing-btn manage-billing-btn-primary"/);
-    assert.match(branch, /components\.billingState\.updatePayment/);
+    assert.match(branch, /premium\.upgradeToPro/);
     assert.doesNotMatch(branch.slice(0, branch.indexOf('</div>\n      `;')), /upgrade-pro-cta"/);
   });
 
@@ -311,9 +311,7 @@ describe('paused failed-renewal surfaces', () => {
     assert.match(src, /const nextState = getProBannerVariant\(/);
   });
 
-  it('a paused hold never enters the in-place Pro Business upgrade on either checkout', async () => {
-    const dashboard = await read('src/services/checkout.ts');
-    assert.match(dashboard, /const isProBusinessUpgrade = !paused && /);
+  it('a paused hold never enters the in-place Pro Business upgrade on the /pro checkout', async () => {
     const pro = await read('pro-test/src/services/checkout.ts');
     const branch = pro.indexOf('PRO_BUSINESS_PRODUCT_IDS.has(productId) &&');
     assert.ok(branch > 0, 'in-place upgrade branch present');

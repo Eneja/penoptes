@@ -198,7 +198,7 @@
     "foodStocksHelp": "USDA Üretim, Arz ve Dağıtım emtia stokları-kullanım oranı pazarlama yılına göre, bağlam için dünya oranı da dahil. FAOSTAT Gıda Dengesi, Üretim, Arz ve Dağıtım'ın tam ülke dengesi olmadığı durumlarda üretim ve iç arz sağlar.",
     "loadingFoodStocks": "Gıda stokları yükleniyor…",
     "foodStocksUnavailable": "Gıda stokları kullanılamıyor.",
-    "foodStocksProLocked": "Emtia stok/kullanım oranı için PRO'ya yükseltin",
+    "foodStocksProLocked": "Emtia stok/kullanım oranı için erişim kodunu girin",
     "foodStocksCommodity": "Emtia",
     "foodStocksMarketingYear": "Pazarlama yılı",
     "foodStocksRatio": "Stok/kullanım",
@@ -216,7 +216,7 @@
       "help": "Yaş yapısı, eğitim hattı ve endüstriyel işgücü kapasitesi BM Dünya Nüfus Beklentileri, UNESCO İstatistik Enstitüsü ve Dünya Bankası Dünya Kalkınma Göstergeleri ve ILOSTAT'tan.",
       "loading": "Demografi ve işgücü verileri yükleniyor…",
       "unavailable": "Demografi ve işgücü verileri kullanılamıyor.",
-      "proLocked": "Demografi ve işgücü verileri için PRO'ya yükseltin",
+      "proLocked": "Demografi ve işgücü verileri için erişim kodunu girin",
       "notAvailable": "Mevcut değil",
       "ageStructure": "Yaş yapısı",
       "education": "Eğitim hattı",
@@ -299,13 +299,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Silah tedarikçisi bağımlılığı ve askeri kapasite için PRO'ya yükseltin"
+      "proLocked": "Silah tedarikçisi bağımlılığı ve askeri kapasite için erişim kodunu girin"
     },
     "intelMemory": {
       "title": "Tarihsel İstihbarat Hafızası",
       "help": "Önemli çatışma, askeri, enerji, toplumsal huzursuzluk, siber, denizcilik, doğal afet ve havacılık olaylarının 180 günlük arşivi; isteğe bağlı anlamsal emsal eşleştirmesiyle.",
       "loading": "Tarihsel istihbarat hafızası yükleniyor…",
-      "proLocked": "180 günlük tarihsel istihbarat hafızası ve öncül araması için PRO sürümüne yükseltin",
+      "proLocked": "180 günlük tarihsel istihbarat hafızası ve öncül araması için erişim kodunu girin",
       "unavailable": "Tarihsel istihbarat hafızası geçici olarak kullanılamıyor.",
       "retry": "Yeniden Dene",
       "empty": "Bu ülke ve alan için 180 günlük pencerede arşivlenmiş istihbarat olayı yok.",
@@ -834,8 +834,8 @@
       "shellSearchPlaceholder": "Ayarları ara...",
       "shellCancel": "İptal",
       "shellSaveClose": "Kaydet ve Kapat",
-      "freePanelLimit": "Ücretsiz plan: en fazla {{max}} panel. Sınırsız kullanım için PRO'ya yükseltin.",
-      "freeSourceLimit": "Ücretsiz plan: en fazla {{max}} kaynak. Sınırsız kullanım için PRO'ya yükseltin."
+      "freePanelLimit": "Ücretsiz plan: en fazla {{max}} panel. Sınırsız kullanım için erişim kodunu girin.",
+      "freeSourceLimit": "Ücretsiz plan: en fazla {{max}} kaynak. Sınırsız kullanım için erişim kodunu girin."
     },
     "countryBrief": {
       "infra": {
@@ -987,7 +987,7 @@
       "stageUnavailable": "Bu aşama için yayımlanmış veri yok",
       "withheldNote": "W gizli",
       "productionCaption": "Fiili üretimdeki ülke payları. Haritadaki yataklar katmanı kaynakların nerede olduğunu, bu tablo ise onları kimin çıkardığını veya rafine ettiğini gösterir.",
-      "productionProLocked": "Madencilik ve rafineri ülke payları için (üretici yoğunlaşma endeksi) aşama bazında yoğunlaşma ile PRO sürümüne yükseltin.",
+      "productionProLocked": "Madencilik ve rafineri ülke payları için (üretici yoğunlaşma endeksi) aşama bazında yoğunlaşma ile birlikte görmek üzere erişim kodunu girin.",
       "navigationWarningsUnavailable": "Seyir uyarılarına erişilemiyor. AIS ve geçiş verileri {{total}}/{{total}} nokta için mevcut, tam veri olan nokta sayısı 0. Eksik uyarılar puanları düşürebilir.",
       "partialTransitCoverage": "{{names}} transit verileri kullanılamıyor",
       "oilPipelinesUnavailable": "Petrol boru hattı verileri kullanılamıyor",
@@ -2477,7 +2477,7 @@
       "stateOk": "Güncel",
       "stateStale": "Eski girdi",
       "stateInsufficient": "Yetersiz veri",
-      "proLocked": "Emtia kırılganlık puanlandırması için PRO'ya yükseltin"
+      "proLocked": "Emtia kırılganlık puanlandırması için erişim kodunu girin"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz Ticaret İzleyicisi</strong> WTO DataLab'ın Hormuz Boğazı günlük sevkiyat endeksleri: Körfez'den çıkan ham petrol, LNG ve gübre, gelen tarım ürünleri. Hacim bazında, Ocak–Mart 2025 ortalaması = 100, yalnızca AIS-görünür gemiler. Grafikler günlük; durum WTO yorumundan alınmıştır.",
@@ -2748,25 +2748,25 @@
       "badge": "PRO",
       "headline": "E-posta veya Slack'te günlük AI raporları",
       "tagline": "artı Penoptes Analyst, uyarı kuralları ve Claude için MCP",
-      "cta": "Pro'ya Yükselt →",
+      "cta": "Erişim kodunu girin →",
       "dismiss": "Kapat",
-      "promoBadge": "Kara Cuma uzatıldı",
-      "promoHeadline": "Pro için ilk yılınızda %{{savings}} indirim",
-      "promoTagline": "Aylık {{monthly}} yerine {{perMonth}}, yıllık faturalandırılır. İstediğiniz zaman iptal edebilirsiniz. {{date}} tarihinde sona erer.",
-      "promoHeadlineYearlyOnly": "Pro Yıllık için ilk yılınızda %{{percent}} indirim",
-      "promoTaglineYearlyOnly": "İstediğiniz zaman iptal edin. {{date}}'de sona eriyor.",
-      "promoCta": "Teklifi al"
+      "promoBadge": "ERİŞİM",
+      "promoHeadline": "Erişim koduyla tam erişim",
+      "promoTagline": "Süper yöneticinin verdiği erişim kodunu girin.",
+      "promoHeadlineYearlyOnly": "Erişim koduyla tam erişim",
+      "promoTaglineYearlyOnly": "Süper yöneticinin verdiği erişim kodunu girin.",
+      "promoCta": "Erişim kodunu girin"
     },
     "billingState": {
-      "onHoldDesc": "Ödeme başarısız oldu. Premium erişimi geri yüklemek için ödeme yönteminizi güncelleyin.",
-      "onHoldBannerMessage": "Ödeme başarısız oldu. Aboneliğinizi aktif tutmak için ödeme yönteminizi güncelleyin.",
-      "updatePayment": "Ödemeyi Güncelle",
-      "renewalPendingDesc": "Aboneliğinizin yenilenmesini doğruluyoruz. Onaylandığında premium erişim otomatik olarak geri yüklenecek.",
+      "onHoldDesc": "Erişiminiz duraklatıldı. Erişimi geri yüklemek için bir erişim kodu girin.",
+      "onHoldBannerMessage": "Erişiminiz duraklatıldı. Erişimi geri yüklemek için bir erişim kodu girin.",
+      "updatePayment": "Erişim kodunu girin",
+      "renewalPendingDesc": "Erişiminizi kontrol ediyoruz. Onaylandıktan sonra erişim otomatik olarak geri yüklenecek.",
       "refreshStatus": "Durumu Yenile",
-      "renewalFailedDesc": "Aboneliğinizin yenilenmesini doğrulayamadık. Sorun devam ederse faturalandırmayı yönetin veya destekle iletişime geçin.",
-      "manageBilling": "Faturalandırmayı Yönet",
-      "lapsedDesc": "Pro aboneliğiniz sona erdi. Premium erişimi yeniden kazanmak için tekrar abone olun.",
-      "resubscribe": "Tekrar Abone Ol",
+      "renewalFailedDesc": "Erişiminizi doğrulayamadık. Bir erişim kodu girin veya sorun devam ederse destekle iletişime geçin.",
+      "manageBilling": "Erişim kodunu girin",
+      "lapsedDesc": "Penoptes erişiminiz sona erdi. Yeniden erişim kazanmak için bir erişim kodu girin.",
+      "resubscribe": "Erişim kodunu girin",
       "billingEmailBouncedMessage": "{{email}} adresine gönderilen fatura e-postaları geri dönüyor. Makbuzları ve ödeme uyarılarını alabilmek için fatura e-postanızı güncelleyin.",
       "fixBillingEmail": "Fatura e-postasını düzelt",
       "billingEmailLabel": "Yeni fatura e-postası",
@@ -2777,13 +2777,13 @@
       "billingEmailUpdateFailed": "Fatura e-postanız güncellenemedi. Tekrar deneyin veya sorun devam ederse destekle iletişime geçin."
     },
     "checkoutFailureBanner": {
-      "message": "Ödeme tamamlanamadı. Herhangi bir ücret alınmadı.",
+      "message": "Erişim güncellenemedi.",
       "retry": "Tekrar Dene",
       "retrying": "Tekrar Deneniyor…",
       "dismiss": "Kapat"
     },
     "checkoutPendingBanner": {
-      "message": "Ödemenizi doğrulayamadık. Ödemeyi onayladıysanız planınız otomatik olarak başlar. Onaylamadıysanız tekrar deneyin."
+      "message": "Erişiminizi doğrulayamadık. Tekrar kontrol etmek için sayfayı yenileyin."
     },
     "proActivation": {
       "badge": "PRO",
@@ -3112,8 +3112,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Panel verilerini CSV, JSON veya PDF olarak dışa aktarmak için giriş yapın.",
-      "upgradeDesc": "Veri dışa aktarma (CSV, JSON, PDF) Pro Business'a dahildir.",
-      "upgradeCta": "Pro Business'a yükselt",
+      "upgradeDesc": "Veri dışa aktarma (CSV, JSON, PDF) için erişim kodu gerekir.",
+      "upgradeCta": "Erişim kodunu girin",
       "lockedAriaLabel": "Veri dışa aktar — kilitli. {{reason}}",
       "unlockedAnnouncement": "Veri dışa aktarma kilidi açıldı.",
       "preparingPdf": "PDF hazırlanıyor…",
@@ -3122,7 +3122,7 @@
     "tabCap": {
       "signedOutDesc": "Oturum açılmamış çalışma alanları {{cap}} panel sekmesiyle sınırlıdır. Daha fazlası için giriş yapın.",
       "upgradeDesc": "{{cap}} panel sekmesi sınırınıza ulaştınız.",
-      "upgradeCta": "Daha fazlası için yükseltin",
+      "upgradeCta": "Erişim kodunu girin",
       "lockedAriaLabel": "Sekme ekle — kilitli. {{reason}}",
       "unlockedAnnouncement": "Panel sekmesi limiti kaldırıldı."
     },
@@ -3509,7 +3509,7 @@
       "countryMethodLabels": "Çerçeveleme etiketleri: {{method}}.",
       "countryMethodNoLabels": "Çerçeveleme etiketleri: henüz yok.",
       "howBuilt": "Bu görünüm nasıl oluşturulur",
-      "upgrade": "Pro'ya yükselt",
+      "upgrade": "Erişim kodunu girin",
       "gateDescription": "Ülke kapsamı Pro'nun bir parçasıdır. Her ülkedeki yayın organlarının herhangi bir ülkeyi nasıl işlediğini ve nereden kapsam gelmediğini görün.",
       "noOutletFromRegion": "Bu dönemde {{region}} bölgesinden hiçbir yayın organı {{country}} hakkında haber yapmadı.",
       "intlOrganisations": "Uluslararası kuruluşlar",
@@ -4899,8 +4899,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO widget ajanı kullanılamıyor. Sunucudaki PRO_WIDGET_KEY kontrol edin.",
     "preflightInvalidProKey": "PRO anahtarı reddedildi. wm-pro-key'i güncelleyin ve yeniden yükleyin.",
-    "preflightProSubscriptionRequired": "Pro aboneliği gerekli. Az önce yükseltildiyse sayfayı yenileyin; aksi takdirde desteğe başvurun.",
-    "preflightProRequired": "Pro aboneliği Widget Builder'ı kullanmak için gereklidir. Kilidini açmak için yükselt.",
+    "preflightProSubscriptionRequired": "Erişim gerekli. Az önce bir erişim kodu girdiyseniz sayfayı yenileyin; aksi takdirde desteğe başvurun.",
+    "preflightProRequired": "Widget Builder'ı kullanmak için erişim gereklidir. Kilidini açmak için bir erişim kodu girin.",
     "examples": {
       "oilGold": "Bugünün ham petrol fiyatını altınla karşılaştır",
       "cryptoMovers": "Son 24 saatte en çok hareket eden kripto varlıklar için widget oluştur",
@@ -4924,8 +4924,8 @@
     "lockedDesc": "Penoptes lisans anahtarı gereklidir",
     "signInToUnlock": "Premium özelliklerin kilidini açmak için oturum açın",
     "signIn": "Kilidini Açmak İçin Oturum Aç",
-    "upgradeDesc": "Premium analitiğe tam erişim için Pro'ya yükseltin",
-    "upgradeToPro": "Pro'ya Yüksel",
+    "upgradeDesc": "Premium analitiğe tam erişim için erişim kodunu girin",
+    "upgradeToPro": "Erişim kodunu girin",
     "features": {
       "orefSirens1": "Gerçek zamanlı İsrail füze ve roket uyarıları",
       "orefSirens2": "Tehdit sınıflandırması ile siren bölgesi haritalaması",
@@ -4940,7 +4940,7 @@
     "createAccount": "Hesap oluştur",
     "freeReason": "Ücretsiz: düzeni ve uyarıları kaydet",
     "settings": "Ayarlar",
-    "planBilling": "Plan ve faturalama",
+    "planBilling": "Erişim",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5454,8 +5454,8 @@
     "notFilteredGlobal": "Küresel veriler: ülkeye göre filtrelenmemiş",
     "notFilteredYet": "Henüz ülkeye göre filtrelenmemiş",
     "gateSignedOutDesc": "Pano sekmesini izlediğiniz ülkelere odaklamak için oturum açın.",
-    "gateUpgradeDesc": "Sekmeyi seçilen ülkelere odaklamak Pro Business, API Business ve Enterprise sürümleriyle sunulur.",
-    "gateUpgradeCta": "Yükselt",
+    "gateUpgradeDesc": "Bir sekmeyi seçilen ülkelere odaklamak için erişim kodu gerekir.",
+    "gateUpgradeCta": "Erişim kodunu girin",
     "tabButton": "Odak",
     "tabButtonTitle": "Bu sekmeyi seçilen ülkelere odakla",
     "tabButtonTitleActive": "Bu sekmenin odağını düzenle",
@@ -5570,7 +5570,7 @@
     "errOutsideWindow": "{{name}}: tarihler seyahat penceresinin içinde olmalıdır.",
     "errInvalid": "Taslak bu seyahatten oluşturulamadı:",
     "errAuth": "Taslağı oluşturmak için yeniden oturum açın.",
-    "errUpgrade": "Seyahat değerlendirmesi Pro Business, API Business ve Enterprise planlarında bulunur.",
+    "errUpgrade": "Seyahat değerlendirmesi için erişim kodu gerekir.",
     "errBusy": "Çok fazla istek. Bir dakika sonra yeniden deneyin.",
     "errUnavailable": "Taslağın arkasındaki veriler şu anda kullanılamıyor. Bir dakika sonra yeniden deneyin.",
     "errGeneric": "Taslak oluşturulamadı. Yeniden deneyin.",
@@ -6005,34 +6005,34 @@
       "empty": "Eşleşen ayar yok"
     },
     "account": {
-      "intro": "Geçerli planınızı görüntüleyin ve ödeme bilgilerini, faturaları veya iptal işlemlerini yönetin.",
+      "intro": "Mevcut erişiminizi görün ve bir erişim kodu girin.",
       "planFree": "Ücretsiz",
       "planPremium": "Premium",
       "external": {
         "heading": "Premium erişimi",
-        "desc": "Bu erişim Penoptes hesabınız üzerinden faturalandırılmaz. Burada ödeme yöntemi veya fatura bulunmamaktadır."
+        "desc": "Bu erişim bir erişim kodundan veya misafir anahtarından gelir."
       },
       "checking": {
-        "heading": "Plan kontrol ediliyor…",
+        "heading": "Erişiminiz kontrol ediliyor…",
         "desc": "Bu genellikle sadece bir an sürer."
       },
       "status": {
         "cancelScheduled": "İptal planlandı -- {{date}} tarihine kadar erişim",
         "renews": "Yenilenir: {{date}}",
-        "onHold": "Askıda -- ödeme yönteminizi güncelleyin",
+        "onHold": "Erişiminiz duraklatıldı. Erişimi geri yüklemek için bir erişim kodu girin",
         "cancelled": "İptal edildi -- {{date}} tarihine kadar erişim",
         "expired": "Süresi doldu",
-        "unknown": "Geçerli plan detayları için Faturalama Yönetimi'ne bakın.",
-        "ownerManaged": "Faturalama plan sahibi tarafından yönetilmektedir."
+        "unknown": "Mevcut erişim ayrıntılarınız için Erişim bölümüne bakın.",
+        "ownerManaged": "Erişim, hesap sahibiniz tarafından yönetilir."
       },
-      "upgradeToBusiness": "Business'a Yükselt",
+      "upgradeToBusiness": "Erişim kodunu girin",
       "unavailable": {
         "heading": "Plan durumu kullanılamıyor",
         "desc": "Geçerli planınız doğrulanamadı. Yeniden deneyin veya planları yeni bir sekmede görüntüleyin."
       },
       "free": {
         "heading": "Penoptes Ücretsiz",
-        "desc": "Geçerli planınız Ücretsiz'dir. Tüm paneller, AI analizi ve öncelikli veri yenilemesi için yükseltin."
+        "desc": "Geçerli planınız Ücretsiz'dir. Tüm paneller, AI analizi ve öncelikli veri yenilemesi için erişim kodunu girin."
       },
       "portal": {
         "openFailed": "Faturalama portalı açılamadı. Lütfen açılır pencerelere izin verin ve yeniden deneyin.",
@@ -6040,9 +6040,9 @@
       },
       "deletion": {
         "heading": "Hesabı sil",
-        "desc": "Bu Penoptes hesabını kalıcı olarak silin. Abonelikler hemen iptal edilir ve kalan ön ödemeli süre için iade yapılmaz. API anahtarları, gömme anahtarları ve MCP belirteçleri çalışmayı durdurur. Muhasebe, anlaşmazlıklar ve yasal talepler için gereken fatura kayıtları, içerdikleri müşteri iletişim bilgileriyle birlikte saklanır; bu kayıtlar artık giriş hesabınızı belirtmez, ancak silme işleminden önce yazılan ödeme sağlayıcısı webhook günlükleri teslim edildikleri tanımlayıcıları korur. Pano tercihleri ve masaüstü uygulamasının bu cihazdaki anahtar zincirinde saklanan gizli bilgileri uzaktan silinmez.",
+        "desc": "Bu Penoptes hesabını kalıcı olarak silin. Erişim hemen sona erer. API anahtarları, gömme anahtarları ve MCP belirteçleri çalışmayı durdurur. Muhasebe, anlaşmazlıklar ve yasal talepler için gereken fatura kayıtları, içerdikleri müşteri iletişim bilgileriyle birlikte saklanır; bu kayıtlar artık giriş hesabınızı belirtmez, ancak silme işleminden önce yazılan ödeme sağlayıcısı webhook günlükleri teslim edildikleri tanımlayıcıları korur. Pano tercihleri ve masaüstü uygulamasının bu cihazdaki anahtar zincirinde saklanan gizli bilgileri uzaktan silinmez.",
         "dialogTitle": "Bu hesap silinsin mi?",
-        "dialogCopy": "Bu geri alınamaz. Abonelikler iptal olur, anahtarlar hemen çalışmayı durdurur ve fatura kayıtları muhasebe, anlaşmazlık ve yasal taleplere yönelik olarak tutulur — taşıdıkları iletişim bilgileri de dahil. Diğer cihazlarda oturumu kapatın ve sonrasında bu cihazın site verilerini temizleyin — bunlar sunucu erişiminin dışındadır.",
+        "dialogCopy": "Bu geri alınamaz. Erişim sona erer, anahtarlar hemen çalışmayı durdurur ve fatura kayıtları muhasebe, anlaşmazlık ve yasal taleplere yönelik olarak tutulur — taşıdıkları iletişim bilgileri de dahil. Diğer cihazlarda oturumu kapatın ve sonrasında bu cihazın site verilerini temizleyin — bunlar sunucu erişiminin dışındadır.",
         "phraseLabel": "Onaylamak için {{phrase}} yazın",
         "deleted": "Hesap silindi. Diğer cihazlarda oturumu kapatın ve bu cihazın site verilerini temizleyin.",
         "failed": "Hesap silme işlemi başarısız oldu. Yeniden deneyin."

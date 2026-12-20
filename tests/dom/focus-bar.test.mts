@@ -231,7 +231,7 @@ describe('FocusBar', () => {
     const onAction = vi.fn();
     bar.showGate(focusGateCopy(PanelGateReason.FREE_TIER), onAction);
     const gate = q('.focus-bar-gate')!;
-    expect(gate.textContent).toContain('Pro Business');
+    expect(gate.textContent).toContain('access code');
     const cta = gate.querySelector<HTMLButtonElement>('.focus-bar-gate-cta')!;
     expect(document.activeElement).toBe(cta);
     cta.click();
@@ -429,7 +429,7 @@ describe('PanelTabBar Focus button', () => {
     const onAction = vi.fn();
     tabBar.showFocusGateNotice(focusGateCopy(PanelGateReason.FREE_TIER), onAction);
     const notice = document.querySelector('.tab-cap-notice');
-    expect(notice?.textContent).toContain('Pro Business');
+    expect(notice?.textContent).toContain('access code');
     expect(document.activeElement).toBe(notice?.querySelector('.tab-cap-notice-cta'));
 
     btn()!.click();

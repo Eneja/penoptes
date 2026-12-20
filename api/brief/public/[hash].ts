@@ -88,7 +88,7 @@ function renderErrorPage(heading: string, body: string): string {
     + '</head><body><div>'
     + `<h1>${heading}</h1>`
     + `<p>${body}</p>`
-    + '<p><a href="https://penoptes.space/pro">Start your own Penoptes Brief</a></p>'
+    + '<p><a href="https://app.penoptes.space/access">Start your own Penoptes Brief</a></p>'
     + '</div></body></html>'
   );
 }

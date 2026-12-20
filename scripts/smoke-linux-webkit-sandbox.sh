@@ -86,7 +86,7 @@ sleep "$SETTLE_SECONDS"
 if [ -n "$SCREENSHOT" ]; then
   import -window root "$SCREENSHOT" 2>/dev/null || echo "::warning::Could not capture $SCREENSHOT"
 fi
-session_procs | awk '$5 == "world-monitor"' | grep -q . || fail "The app is no longer running"
+session_procs | awk '$5 == "penoptes"' | grep -q . || fail "The app is no longer running"
 kill -0 "$WEB_PID" 2>/dev/null && [ "$(web_process)" = "$WEB_PID" ] ||
   fail "The WebKit web process $WEB_PID died after it started"
 
@@ -95,8 +95,8 @@ if has_bwrap_ancestor "$WEB_PID"; then ACTUAL=sandboxed; else ACTUAL=unsandboxed
 grep -qF "$LOG_LINE" "$LOG" || fail "The app log lacks '$LOG_LINE'"
 grep -qF 'Main window loaded a page' "$LOG" || fail "The main window never finished loading a page"
 # A sandboxed launch that loaded a page removes its own crash-loop record.
-APP_PID=$(session_procs | awk '$5 == "world-monitor" { print $1; exit }')
-RECORD="${XDG_DATA_HOME:-$HOME/.local/share}/app.worldmonitor.desktop/webkit-sandbox-pending.$APP_PID"
+APP_PID=$(session_procs | awk '$5 == "penoptes" { print $1; exit }')
+RECORD="${XDG_DATA_HOME:-$HOME/.local/share}/space.penoptes.desktop/webkit-sandbox-pending.$APP_PID"
 if [ "$EXPECT" = sandboxed ] && [ -e "$RECORD" ]; then
   fail "$RECORD is still present after the page loaded"
 fi

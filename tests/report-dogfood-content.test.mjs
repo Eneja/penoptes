@@ -8,7 +8,7 @@ import { planShards } from '../scripts/dogfood/plan-content-shards.mjs';
 import { MAX_ISSUE_BODY_CHARS } from '../scripts/report-dogfood-review.mjs';
 import { contentIssueBody, contentIssueTitle, mergeShards, readShardReport, renderContentBody } from '../scripts/report-dogfood-content.mjs';
 
-const catalog = (host, ids) => ({ host, target: `https://${host}.penoptes.space`, panels: ids.map((id) => ({ id, name: id.toUpperCase() })) });
+const catalog = (host, ids) => ({ host, target: host === 'www' ? 'https://app.penoptes.space' : `https://${host}.penoptes.space`, panels: ids.map((id) => ({ id, name: id.toUpperCase() })) });
 
 /** Markdown outside code spans: what GitHub would turn into mentions, links, images or HTML. */
 const outsideCode = (body) => body.replace(/`[^`]*`/g, '');

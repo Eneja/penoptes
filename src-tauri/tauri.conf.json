@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Penoptes",
-  "mainBinaryName": "world-monitor",
+  "mainBinaryName": "penoptes",
   "version": "2.11.11",
-  "identifier": "app.worldmonitor.desktop",
+  "identifier": "space.penoptes.desktop",
   "build": {
     "beforeDevCommand": "node scripts/build-sidecar-handlers.mjs && npm run dev",
     "beforeBuildCommand": "npm run build:desktop",

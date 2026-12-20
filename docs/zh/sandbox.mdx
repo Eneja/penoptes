@@ -55,7 +55,7 @@ curl https://app.penoptes.space/sandbox/get-resilience-score.json
 
 ## 切换到生产环境
 
-1. 在 [penoptes.space/pro](https://app.penoptes.space/pro) 申请密钥，并通过 `X-WorldMonitor-Key: wm_<40位十六进制>` 请求头发送(或使用 [OAuth 2.1](/zh/api-oauth)，`scope=mcp`)。
+1. 在 [penoptes.space/pro](https://app.penoptes.space/access) 申请密钥，并通过 `X-WorldMonitor-Key: wm_<40位十六进制>` 请求头发送(或使用 [OAuth 2.1](/zh/api-oauth)，`scope=mcp`)。
 2. 将 fixture URL 替换为沙盒索引中的 `productionUrl`——响应信封结构完全相同。
 3. 注意[速率限制](/zh/usage-rate-limits)，收到 429 时遵循 `Retry-After`。
 

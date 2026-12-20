@@ -9,25 +9,25 @@
   "propertyKind": "domain",
   "sitemaps": [
     {
-      "url": "https://app.penoptes.space/sitemap-main.xml",
+      "url": "https://www.worldmonitor.app/sitemap-main.xml",
       "kind": "urlset",
       "urlCount": 280,
       "childCount": 0
     },
     {
-      "url": "https://app.penoptes.space/blog/sitemap-index.xml",
+      "url": "https://www.worldmonitor.app/blog/sitemap-index.xml",
       "kind": "index",
       "urlCount": 0,
       "childCount": 1
     },
     {
-      "url": "https://app.penoptes.space/docs/sitemap.xml",
+      "url": "https://www.worldmonitor.app/docs/sitemap.xml",
       "kind": "urlset",
       "urlCount": 521,
       "childCount": 0
     },
     {
-      "url": "https://app.penoptes.space/blog/sitemap-0.xml",
+      "url": "https://www.worldmonitor.app/blog/sitemap-0.xml",
       "kind": "urlset",
       "urlCount": 99,
       "childCount": 0
@@ -56,13 +56,13 @@
       "html": 900
     },
     "byHost": {
-      "commodity.penoptes.space": 1,
-      "energy.penoptes.space": 1,
-      "finance.penoptes.space": 1,
-      "happy.penoptes.space": 1,
-      "tech.penoptes.space": 1,
-      "penoptes.space": 1,
-      "app.penoptes.space": 894
+      "commodity.worldmonitor.app": 1,
+      "energy.worldmonitor.app": 1,
+      "finance.worldmonitor.app": 1,
+      "happy.worldmonitor.app": 1,
+      "tech.worldmonitor.app": 1,
+      "worldmonitor.app": 1,
+      "www.worldmonitor.app": 894
     }
   },
   "indexation": {
@@ -419,7 +419,7 @@
       }
     },
     "byHost": {
-      "commodity.penoptes.space": {
+      "commodity.worldmonitor.app": {
         "declared": 1,
         "inspected": 1,
         "indexed": 1,
@@ -439,7 +439,7 @@
           "Submitted and indexed": 1
         }
       },
-      "energy.penoptes.space": {
+      "energy.worldmonitor.app": {
         "declared": 1,
         "inspected": 1,
         "indexed": 1,
@@ -459,7 +459,7 @@
           "Submitted and indexed": 1
         }
       },
-      "finance.penoptes.space": {
+      "finance.worldmonitor.app": {
         "declared": 1,
         "inspected": 1,
         "indexed": 1,
@@ -479,7 +479,7 @@
           "Submitted and indexed": 1
         }
       },
-      "happy.penoptes.space": {
+      "happy.worldmonitor.app": {
         "declared": 1,
         "inspected": 1,
         "indexed": 1,
@@ -499,7 +499,7 @@
           "Submitted and indexed": 1
         }
       },
-      "tech.penoptes.space": {
+      "tech.worldmonitor.app": {
         "declared": 1,
         "inspected": 1,
         "indexed": 1,
@@ -519,7 +519,7 @@
           "Submitted and indexed": 1
         }
       },
-      "penoptes.space": {
+      "worldmonitor.app": {
         "declared": 1,
         "inspected": 1,
         "indexed": 0,
@@ -539,7 +539,7 @@
           "Crawled - currently not indexed": 1
         }
       },
-      "app.penoptes.space": {
+      "www.worldmonitor.app": {
         "declared": 894,
         "inspected": 894,
         "indexed": 820,
@@ -600,33 +600,33 @@
       "actionable": 4,
       "actionableUrls": [
         {
-          "url": "https://app.penoptes.space/compare/travel-risk-intelligence-vs-assistance/",
+          "url": "https://www.worldmonitor.app/compare/travel-risk-intelligence-vs-assistance/",
           "family": "compare",
-          "host": "app.penoptes.space",
+          "host": "www.worldmonitor.app",
           "coverageState": "Crawled - currently not indexed",
           "liveStatus": 200,
           "liveContentType": "text/html; charset=utf-8"
         },
         {
-          "url": "https://app.penoptes.space/docs/zh/mcp-tools-reference",
+          "url": "https://www.worldmonitor.app/docs/zh/mcp-tools-reference",
           "family": "docs_zh",
-          "host": "app.penoptes.space",
+          "host": "www.worldmonitor.app",
           "coverageState": "Crawled - currently not indexed",
           "liveStatus": 200,
           "liveContentType": "text/html; charset=utf-8"
         },
         {
-          "url": "https://app.penoptes.space/docs/api-reference/marketservice/getsectorsummary",
+          "url": "https://www.worldmonitor.app/docs/api-reference/marketservice/getsectorsummary",
           "family": "documentation",
-          "host": "app.penoptes.space",
+          "host": "www.worldmonitor.app",
           "coverageState": "Crawled - currently not indexed",
           "liveStatus": 200,
           "liveContentType": "text/html; charset=utf-8"
         },
         {
-          "url": "https://app.penoptes.space/docs/mcp-tools-reference",
+          "url": "https://www.worldmonitor.app/docs/mcp-tools-reference",
           "family": "documentation",
-          "host": "app.penoptes.space",
+          "host": "www.worldmonitor.app",
           "coverageState": "Crawled - currently not indexed",
           "liveStatus": 200,
           "liveContentType": "text/html; charset=utf-8"
@@ -650,18 +650,18 @@
     "inspectionErrors": [],
     "canonicalMismatches": [
       {
-        "url": "https://app.penoptes.space/docs/zh/panels/telegram-intel",
+        "url": "https://www.worldmonitor.app/docs/zh/panels/telegram-intel",
         "family": "docs_zh",
-        "host": "app.penoptes.space",
+        "host": "www.worldmonitor.app",
         "googleCanonical": "https://ramongitau.uk/wm-proxy/docs/zh/panels/telegram-intel/",
-        "userCanonical": "https://app.penoptes.space/docs/zh/panels/telegram-intel",
+        "userCanonical": "https://www.worldmonitor.app/docs/zh/panels/telegram-intel",
         "coverageState": "Duplicate, Google chose different canonical than user"
       }
     ],
     "liveStateDisagreements": [],
     "kindDisagreements": [
       {
-        "url": "https://penoptes.space/mcp",
+        "url": "https://worldmonitor.app/mcp",
         "declaredKind": "html",
         "observedKind": "markdown-twin",
         "contentType": "text/markdown; charset=utf-8"
@@ -741,31 +741,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/",
+                "url": "https://www.worldmonitor.app/",
                 "clicks": 65971,
                 "impressions": 198979,
                 "position": 3.8712979761683393
               },
               {
-                "url": "https://app.penoptes.space/#first-five",
+                "url": "https://www.worldmonitor.app/#first-five",
                 "clicks": 0,
                 "impressions": 3563,
                 "position": 6.061465057535784
               },
               {
-                "url": "https://app.penoptes.space/#moments",
+                "url": "https://www.worldmonitor.app/#moments",
                 "clicks": 0,
                 "impressions": 3563,
                 "position": 6.061465057535784
               },
               {
-                "url": "https://app.penoptes.space/#depth",
+                "url": "https://www.worldmonitor.app/#depth",
                 "clicks": 0,
                 "impressions": 3455,
                 "position": 6.198263386396527
               },
               {
-                "url": "https://app.penoptes.space/#agents",
+                "url": "https://www.worldmonitor.app/#agents",
                 "clicks": 0,
                 "impressions": 3240,
                 "position": 6.483641975308642
@@ -773,31 +773,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/?utm_source=chatgpt.com",
+                "url": "https://www.worldmonitor.app/?utm_source=chatgpt.com",
                 "clicks": 1,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural%2CiranAttacks.",
+                "url": "https://www.worldmonitor.app/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural%2CiranAttacks.",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2CNatural%2CiranAttacks",
+                "url": "https://www.worldmonitor.app/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2CNatural%2CiranAttacks",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural%2CiranAttacks",
+                "url": "https://www.worldmonitor.app/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural%2CiranAttacks",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/?lang=fr",
+                "url": "https://www.worldmonitor.app/?lang=fr",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
@@ -818,31 +818,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/dashboard",
+                "url": "https://www.worldmonitor.app/dashboard",
                 "clicks": 1175,
                 "impressions": 52222,
                 "position": 2.263126651602773
               },
               {
-                "url": "https://finance.penoptes.space/dashboard",
+                "url": "https://finance.worldmonitor.app/dashboard",
                 "clicks": 331,
                 "impressions": 46592,
                 "position": 1.2676210508241759
               },
               {
-                "url": "https://tech.penoptes.space/dashboard",
+                "url": "https://tech.worldmonitor.app/dashboard",
                 "clicks": 107,
                 "impressions": 25224,
                 "position": 1.150174437044085
               },
               {
-                "url": "https://happy.penoptes.space/dashboard",
+                "url": "https://happy.worldmonitor.app/dashboard",
                 "clicks": 18,
                 "impressions": 5160,
                 "position": 1.2883720930232558
               },
               {
-                "url": "https://commodity.penoptes.space/dashboard",
+                "url": "https://commodity.worldmonitor.app/dashboard",
                 "clicks": 18,
                 "impressions": 991,
                 "position": 2.1866801210898084
@@ -850,31 +850,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/dashboard?zoom=2.50&view=africa&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+                "url": "https://www.worldmonitor.app/dashboard?zoom=2.50&view=africa&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/dashboard?lat=8.0000&lon=0.0000&zoom=2.50&view=eu&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+                "url": "https://www.worldmonitor.app/dashboard?lat=8.0000&lon=0.0000&zoom=2.50&view=eu&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/dashboard?lat=43.1815&lon=-9.2625&zoom=7.40&view=eu&timeRange=7d&layers=conflicts%2Cbases%2Chotspots%2Cnuclear%2Cirradiators%2Csanctions%2CcanadaAlerts%2Ceconomic%2Cwaterways%2CcyberThreats%2Cmilitary%2Cnatural",
+                "url": "https://www.worldmonitor.app/dashboard?lat=43.1815&lon=-9.2625&zoom=7.40&view=eu&timeRange=7d&layers=conflicts%2Cbases%2Chotspots%2Cnuclear%2Cirradiators%2Csanctions%2CcanadaAlerts%2Ceconomic%2Cwaterways%2CcyberThreats%2Cmilitary%2Cnatural",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/dashboard?lat=38.9869&lon=0.0000&zoom=1.31&view=global&timeRange=7d&layers=conflicts%2Cbases%2Chotspots%2Cnuclear%2Csanctions%2Cweather%2Ceconomic%2Cwaterways%2Coutages%2Cmilitary%2Cnatural&country=CA",
+                "url": "https://www.worldmonitor.app/dashboard?lat=38.9869&lon=0.0000&zoom=1.31&view=global&timeRange=7d&layers=conflicts%2Cbases%2Chotspots%2Cnuclear%2Csanctions%2Cweather%2Ceconomic%2Cwaterways%2Coutages%2Cmilitary%2Cnatural&country=CA",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/dashboard?lat=28.0000&lon=45.0000&zoom=3.60&view=mena&timeRange=6h&layers=conflicts%2Cbases%2Chotspots%2Cnuclear%2Cirradiators%2Coutages%2Cmilitary%2CucdpEvents%2CgpsJamming%2Csatellites.",
+                "url": "https://www.worldmonitor.app/dashboard?lat=28.0000&lon=45.0000&zoom=3.60&view=mena&timeRange=6h&layers=conflicts%2Cbases%2Chotspots%2Cnuclear%2Cirradiators%2Coutages%2Cmilitary%2CucdpEvents%2CgpsJamming%2Csatellites.",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
@@ -895,31 +895,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/",
+                "url": "https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/",
                 "clicks": 245,
                 "impressions": 56925,
                 "position": 1.1414844093104963
               },
               {
-                "url": "https://app.penoptes.space/blog/",
+                "url": "https://www.worldmonitor.app/blog/",
                 "clicks": 27,
                 "impressions": 40653,
                 "position": 1.2592428603055126
               },
               {
-                "url": "https://app.penoptes.space/blog/glossary/pentagon-pizza-index/",
+                "url": "https://www.worldmonitor.app/blog/glossary/pentagon-pizza-index/",
                 "clicks": 161,
                 "impressions": 25928,
                 "position": 8.697855600123418
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/",
+                "url": "https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/",
                 "clicks": 608,
                 "impressions": 7819,
                 "position": 6.008696764292109
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/track-global-conflicts-in-real-time/",
+                "url": "https://www.worldmonitor.app/blog/posts/track-global-conflicts-in-real-time/",
                 "clicks": 61,
                 "impressions": 1328,
                 "position": 10.64683734939759
@@ -927,31 +927,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/blog/posts/what-is-a-maritimt-chokepoint/",
+                "url": "https://www.worldmonitor.app/blog/posts/what-is-a-maritimt-chokepoint/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/track-conflicts-real-time/",
+                "url": "https://www.worldmonitor.app/blog/posts/track-conflicts-real-time/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/self-host-worldmonitor-open-source-intelligence-dashboard/",
+                "url": "https://www.worldmonitor.app/blog/posts/self-host-worldmonitor-open-source-intelligence-dashboard/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/self-host-open-source-intelligence-dashboard/",
+                "url": "https://www.worldmonitor.app/blog/posts/self-host-open-source-intelligence-dashboard/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/osint-for-everyone-freeweb-intelligence-dashboard/",
+                "url": "https://www.worldmonitor.app/blog/posts/osint-for-everyone-freeweb-intelligence-dashboard/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
@@ -972,31 +972,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/docs/documentation",
+                "url": "https://www.worldmonitor.app/docs/documentation",
                 "clicks": 47,
                 "impressions": 41570,
                 "position": 1.2185470291075295
               },
               {
-                "url": "https://app.penoptes.space/docs/getting-started",
+                "url": "https://www.worldmonitor.app/docs/getting-started",
                 "clicks": 89,
                 "impressions": 5206,
                 "position": 3.736842105263158
               },
               {
-                "url": "https://app.penoptes.space/docs/data-sources",
+                "url": "https://www.worldmonitor.app/docs/data-sources",
                 "clicks": 31,
                 "impressions": 4975,
                 "position": 2.7841206030150754
               },
               {
-                "url": "https://app.penoptes.space/docs/about",
+                "url": "https://www.worldmonitor.app/docs/about",
                 "clicks": 77,
                 "impressions": 1664,
                 "position": 3.4429086538461537
               },
               {
-                "url": "https://app.penoptes.space/docs/architecture",
+                "url": "https://www.worldmonitor.app/docs/architecture",
                 "clicks": 10,
                 "impressions": 1104,
                 "position": 5.7101449275362315
@@ -1004,31 +1004,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/docs/releasing-cli",
+                "url": "https://www.worldmonitor.app/docs/releasing-cli",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/docs/premium-finance-search",
+                "url": "https://www.worldmonitor.app/docs/premium-finance-search",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/docs/panels/tech-readiness",
+                "url": "https://www.worldmonitor.app/docs/panels/tech-readiness",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 6
               },
               {
-                "url": "https://app.penoptes.space/docs/panels/stock-backtest",
+                "url": "https://www.worldmonitor.app/docs/panels/stock-backtest",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 3
               },
               {
-                "url": "https://app.penoptes.space/docs/panels/sanctions-pressure",
+                "url": "https://www.worldmonitor.app/docs/panels/sanctions-pressure",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 3
@@ -1049,31 +1049,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/docs/zh/getting-started",
+                "url": "https://www.worldmonitor.app/docs/zh/getting-started",
                 "clicks": 3,
                 "impressions": 266,
                 "position": 5.966165413533835
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/overview",
+                "url": "https://www.worldmonitor.app/docs/zh/overview",
                 "clicks": 1,
                 "impressions": 203,
                 "position": 3.665024630541872
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/documentation",
+                "url": "https://www.worldmonitor.app/docs/zh/documentation",
                 "clicks": 9,
                 "impressions": 202,
                 "position": 3.400990099009901
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/country-instability-index",
+                "url": "https://www.worldmonitor.app/docs/zh/country-instability-index",
                 "clicks": 0,
                 "impressions": 164,
                 "position": 11.317073170731707
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/map-engine",
+                "url": "https://www.worldmonitor.app/docs/zh/map-engine",
                 "clicks": 0,
                 "impressions": 102,
                 "position": 4.068627450980392
@@ -1081,31 +1081,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/docs/zh/relay-parameters",
+                "url": "https://www.worldmonitor.app/docs/zh/relay-parameters",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 7
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/pricing",
+                "url": "https://www.worldmonitor.app/docs/zh/pricing",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/premium-finance-search",
+                "url": "https://www.worldmonitor.app/docs/zh/premium-finance-search",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/panels/tech-readiness",
+                "url": "https://www.worldmonitor.app/docs/zh/panels/tech-readiness",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/panels/latest-brief",
+                "url": "https://www.worldmonitor.app/docs/zh/panels/latest-brief",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
@@ -1126,31 +1126,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/countries/",
+                "url": "https://www.worldmonitor.app/countries/",
                 "clicks": 30,
                 "impressions": 1289,
                 "position": 11.176105508145849
               },
               {
-                "url": "https://app.penoptes.space/countries/turkey/",
+                "url": "https://www.worldmonitor.app/countries/turkey/",
                 "clicks": 4,
                 "impressions": 250,
                 "position": 6.568
               },
               {
-                "url": "https://app.penoptes.space/countries/indonesia/",
+                "url": "https://www.worldmonitor.app/countries/indonesia/",
                 "clicks": 5,
                 "impressions": 227,
                 "position": 4.775330396475771
               },
               {
-                "url": "https://app.penoptes.space/country-instability-index/",
+                "url": "https://www.worldmonitor.app/country-instability-index/",
                 "clicks": 7,
                 "impressions": 223,
                 "position": 11.22421524663677
               },
               {
-                "url": "https://app.penoptes.space/countries/saudi-arabia/",
+                "url": "https://www.worldmonitor.app/countries/saudi-arabia/",
                 "clicks": 8,
                 "impressions": 198,
                 "position": 7.762626262626263
@@ -1158,31 +1158,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/countries/democratic-peoples-republic-of-korea/",
+                "url": "https://www.worldmonitor.app/countries/democratic-peoples-republic-of-korea/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/countries/chad/",
+                "url": "https://www.worldmonitor.app/countries/chad/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/countries/cambodia",
+                "url": "https://www.worldmonitor.app/countries/cambodia",
                 "clicks": 1,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/countries/azerbaijan/energy",
+                "url": "https://www.worldmonitor.app/countries/azerbaijan/energy",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://tech.penoptes.space/countries/costa-rica/",
+                "url": "https://tech.worldmonitor.app/countries/costa-rica/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
@@ -1203,31 +1203,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/chokepoints/bab-el-mandeb/",
+                "url": "https://www.worldmonitor.app/chokepoints/bab-el-mandeb/",
                 "clicks": 73,
                 "impressions": 2226,
                 "position": 7.056154537286613
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/panama-canal/",
+                "url": "https://www.worldmonitor.app/chokepoints/panama-canal/",
                 "clicks": 27,
                 "impressions": 1201,
                 "position": 7.192339716902581
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/",
+                "url": "https://www.worldmonitor.app/chokepoints/",
                 "clicks": 9,
                 "impressions": 831,
                 "position": 6.405535499398315
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/kerch-strait/",
+                "url": "https://www.worldmonitor.app/chokepoints/kerch-strait/",
                 "clicks": 3,
                 "impressions": 263,
                 "position": 7.904942965779468
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/lombok-strait/",
+                "url": "https://www.worldmonitor.app/chokepoints/lombok-strait/",
                 "clicks": 2,
                 "impressions": 197,
                 "position": 7.644670050761421
@@ -1235,31 +1235,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/chokepoints/strait-of-gibraltar",
+                "url": "https://www.worldmonitor.app/chokepoints/strait-of-gibraltar",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/bab-el-mandeb",
+                "url": "https://www.worldmonitor.app/chokepoints/bab-el-mandeb",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/bab-el-mandab/",
+                "url": "https://www.worldmonitor.app/chokepoints/bab-el-mandab/",
                 "clicks": 1,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/taiwan-strait/",
+                "url": "https://www.worldmonitor.app/chokepoints/taiwan-strait/",
                 "clicks": 1,
                 "impressions": 37,
                 "position": 6.972972972972973
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/korea-strait/",
+                "url": "https://www.worldmonitor.app/chokepoints/korea-strait/",
                 "clicks": 2,
                 "impressions": 69,
                 "position": 5.855072463768116
@@ -1280,31 +1280,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/crises/",
+                "url": "https://www.worldmonitor.app/crises/",
                 "clicks": 24,
                 "impressions": 467,
                 "position": 8.687366167023555
               },
               {
-                "url": "https://app.penoptes.space/crises/ukraine-war/",
+                "url": "https://www.worldmonitor.app/crises/ukraine-war/",
                 "clicks": 4,
                 "impressions": 87,
                 "position": 10.045977011494253
               },
               {
-                "url": "https://app.penoptes.space/crises/myanmar-civil-war/",
+                "url": "https://www.worldmonitor.app/crises/myanmar-civil-war/",
                 "clicks": 5,
                 "impressions": 60,
                 "position": 6.683333333333334
               },
               {
-                "url": "https://app.penoptes.space/crises/sudan-conflict/",
+                "url": "https://www.worldmonitor.app/crises/sudan-conflict/",
                 "clicks": 0,
                 "impressions": 35,
                 "position": 6.285714285714286
               },
               {
-                "url": "https://app.penoptes.space/crises/hormuz-gulf-security/",
+                "url": "https://www.worldmonitor.app/crises/hormuz-gulf-security/",
                 "clicks": 0,
                 "impressions": 27,
                 "position": 5
@@ -1312,31 +1312,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/crises/iran-israel-escalation/",
+                "url": "https://www.worldmonitor.app/crises/iran-israel-escalation/",
                 "clicks": 0,
                 "impressions": 15,
                 "position": 11.266666666666667
               },
               {
-                "url": "https://app.penoptes.space/crises/lebanon-israel-escalation/",
+                "url": "https://www.worldmonitor.app/crises/lebanon-israel-escalation/",
                 "clicks": 0,
                 "impressions": 18,
                 "position": 12.666666666666666
               },
               {
-                "url": "https://app.penoptes.space/crises/red-sea-security/",
+                "url": "https://www.worldmonitor.app/crises/red-sea-security/",
                 "clicks": 2,
                 "impressions": 22,
                 "position": 6.2727272727272725
               },
               {
-                "url": "https://app.penoptes.space/crises/hormuz-gulf-security/",
+                "url": "https://www.worldmonitor.app/crises/hormuz-gulf-security/",
                 "clicks": 0,
                 "impressions": 27,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/crises/sudan-conflict/",
+                "url": "https://www.worldmonitor.app/crises/sudan-conflict/",
                 "clicks": 0,
                 "impressions": 35,
                 "position": 6.285714285714286
@@ -1357,25 +1357,25 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/tools/",
+                "url": "https://www.worldmonitor.app/tools/",
                 "clicks": 3,
                 "impressions": 182,
                 "position": 7.549450549450549
               },
               {
-                "url": "https://app.penoptes.space/tools/natural-hazard-pulse/",
+                "url": "https://www.worldmonitor.app/tools/natural-hazard-pulse/",
                 "clicks": 2,
                 "impressions": 135,
                 "position": 27.77037037037037
               },
               {
-                "url": "https://app.penoptes.space/tools/airspace-disruption-checker/",
+                "url": "https://www.worldmonitor.app/tools/airspace-disruption-checker/",
                 "clicks": 4,
                 "impressions": 68,
                 "position": 6.544117647058823
               },
               {
-                "url": "https://app.penoptes.space/tools/signal-convergence/",
+                "url": "https://www.worldmonitor.app/tools/signal-convergence/",
                 "clicks": 0,
                 "impressions": 7,
                 "position": 7.285714285714286
@@ -1383,25 +1383,25 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/tools/signal-convergence/",
+                "url": "https://www.worldmonitor.app/tools/signal-convergence/",
                 "clicks": 0,
                 "impressions": 7,
                 "position": 7.285714285714286
               },
               {
-                "url": "https://app.penoptes.space/tools/airspace-disruption-checker/",
+                "url": "https://www.worldmonitor.app/tools/airspace-disruption-checker/",
                 "clicks": 4,
                 "impressions": 68,
                 "position": 6.544117647058823
               },
               {
-                "url": "https://app.penoptes.space/tools/natural-hazard-pulse/",
+                "url": "https://www.worldmonitor.app/tools/natural-hazard-pulse/",
                 "clicks": 2,
                 "impressions": 135,
                 "position": 27.77037037037037
               },
               {
-                "url": "https://app.penoptes.space/tools/",
+                "url": "https://www.worldmonitor.app/tools/",
                 "clicks": 3,
                 "impressions": 182,
                 "position": 7.549450549450549
@@ -1422,31 +1422,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/pro",
+                "url": "https://www.worldmonitor.app/pro",
                 "clicks": 214,
                 "impressions": 63295,
                 "position": 1.3813097401058536
               },
               {
-                "url": "https://app.penoptes.space/pro#pricing",
+                "url": "https://www.worldmonitor.app/pro#pricing",
                 "clicks": 0,
                 "impressions": 2340,
                 "position": 6.866239316239316
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=tr",
+                "url": "https://www.worldmonitor.app/pro?lang=tr",
                 "clicks": 11,
                 "impressions": 1963,
                 "position": 1.380030565461029
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=ja",
+                "url": "https://www.worldmonitor.app/pro?lang=ja",
                 "clicks": 104,
                 "impressions": 1940,
                 "position": 2.1840206185567013
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=fr",
+                "url": "https://www.worldmonitor.app/pro?lang=fr",
                 "clicks": 19,
                 "impressions": 1715,
                 "position": 1.7341107871720116
@@ -1454,31 +1454,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/pro?lang=sv",
+                "url": "https://www.worldmonitor.app/pro?lang=sv",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 3.5
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=ar",
+                "url": "https://www.worldmonitor.app/pro?lang=ar",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 6.5
               },
               {
-                "url": "https://penoptes.space/pro",
+                "url": "https://worldmonitor.app/pro",
                 "clicks": 0,
                 "impressions": 4,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=it",
+                "url": "https://www.worldmonitor.app/pro?lang=it",
                 "clicks": 0,
                 "impressions": 5,
                 "position": 4.8
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=bg",
+                "url": "https://www.worldmonitor.app/pro?lang=bg",
                 "clicks": 0,
                 "impressions": 9,
                 "position": 5.777777777777778
@@ -1499,31 +1499,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/api/download?platform=macos-arm64",
+                "url": "https://www.worldmonitor.app/api/download?platform=macos-arm64",
                 "clicks": 5,
                 "impressions": 31,
                 "position": 4.935483870967742
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/3/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/3/",
                 "clicks": 0,
                 "impressions": 7,
                 "position": 5.428571428571429
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/",
+                "url": "https://www.worldmonitor.app/reference/changelog/",
                 "clicks": 0,
                 "impressions": 4,
                 "position": 3.75
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/6/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/6/",
                 "clicks": 0,
                 "impressions": 4,
                 "position": 6
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/8/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/8/",
                 "clicks": 0,
                 "impressions": 4,
                 "position": 2.25
@@ -1531,31 +1531,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/12/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/12/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://app.penoptes.space/mcp",
+                "url": "https://www.worldmonitor.app/mcp",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/api/climate/v1/list-air-quality-data",
+                "url": "https://www.worldmonitor.app/api/climate/v1/list-air-quality-data",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://penoptes.space/mcp",
+                "url": "https://worldmonitor.app/mcp",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/4/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/4/",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 2
@@ -1576,31 +1576,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/sources/?utm_source=welcome-nav",
+                "url": "https://www.worldmonitor.app/sources/?utm_source=welcome-nav",
                 "clicks": 0,
                 "impressions": 1703,
                 "position": 6.934233705226072
               },
               {
-                "url": "https://app.penoptes.space/sources/",
+                "url": "https://www.worldmonitor.app/sources/",
                 "clicks": 3,
                 "impressions": 951,
                 "position": 7.317560462670873
               },
               {
-                "url": "https://app.penoptes.space/sources/energy/",
+                "url": "https://www.worldmonitor.app/sources/energy/",
                 "clicks": 0,
                 "impressions": 696,
                 "position": 4.183908045977011
               },
               {
-                "url": "https://app.penoptes.space/sources/china/",
+                "url": "https://www.worldmonitor.app/sources/china/",
                 "clicks": 1,
                 "impressions": 511,
                 "position": 5.835616438356165
               },
               {
-                "url": "https://app.penoptes.space/sources/geopolitics/",
+                "url": "https://www.worldmonitor.app/sources/geopolitics/",
                 "clicks": 0,
                 "impressions": 55,
                 "position": 7.709090909090909
@@ -1608,31 +1608,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/sources/news/page/6/",
+                "url": "https://www.worldmonitor.app/sources/news/page/6/",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 6
               },
               {
-                "url": "https://app.penoptes.space/sources/news/page/7/",
+                "url": "https://www.worldmonitor.app/sources/news/page/7/",
                 "clicks": 0,
                 "impressions": 4,
                 "position": 6
               },
               {
-                "url": "https://app.penoptes.space/sources/news/page/5/",
+                "url": "https://www.worldmonitor.app/sources/news/page/5/",
                 "clicks": 0,
                 "impressions": 6,
                 "position": 9.833333333333334
               },
               {
-                "url": "https://app.penoptes.space/sources/news/page/3/",
+                "url": "https://www.worldmonitor.app/sources/news/page/3/",
                 "clicks": 0,
                 "impressions": 6,
                 "position": 9.166666666666666
               },
               {
-                "url": "https://app.penoptes.space/sources/technology/",
+                "url": "https://www.worldmonitor.app/sources/technology/",
                 "clicks": 0,
                 "impressions": 15,
                 "position": 9.866666666666667
@@ -1653,19 +1653,19 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/compare/liveuamap-alternatives/",
+                "url": "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
                 "clicks": 88,
                 "impressions": 1017,
                 "position": 4.165191740412979
               },
               {
-                "url": "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+                "url": "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
                 "clicks": 4,
                 "impressions": 210,
                 "position": 7.038095238095238
               },
               {
-                "url": "https://app.penoptes.space/compare/worldmonitor-vs-gdelt/",
+                "url": "https://www.worldmonitor.app/compare/worldmonitor-vs-gdelt/",
                 "clicks": 1,
                 "impressions": 72,
                 "position": 5.291666666666667
@@ -1673,19 +1673,19 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/compare/worldmonitor-vs-gdelt/",
+                "url": "https://www.worldmonitor.app/compare/worldmonitor-vs-gdelt/",
                 "clicks": 1,
                 "impressions": 72,
                 "position": 5.291666666666667
               },
               {
-                "url": "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+                "url": "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
                 "clicks": 4,
                 "impressions": 210,
                 "position": 7.038095238095238
               },
               {
-                "url": "https://app.penoptes.space/compare/liveuamap-alternatives/",
+                "url": "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
                 "clicks": 88,
                 "impressions": 1017,
                 "position": 4.165191740412979
@@ -1706,19 +1706,19 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/",
+                "url": "https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/",
                 "clicks": 1,
                 "impressions": 1195,
                 "position": 6.5514644351464435
               },
               {
-                "url": "https://app.penoptes.space/accuracy/",
+                "url": "https://www.worldmonitor.app/accuracy/",
                 "clicks": 0,
                 "impressions": 110,
                 "position": 6.3
               },
               {
-                "url": "https://app.penoptes.space/research/",
+                "url": "https://www.worldmonitor.app/research/",
                 "clicks": 1,
                 "impressions": 16,
                 "position": 7.25
@@ -1726,19 +1726,19 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/research/",
+                "url": "https://www.worldmonitor.app/research/",
                 "clicks": 1,
                 "impressions": 16,
                 "position": 7.25
               },
               {
-                "url": "https://app.penoptes.space/accuracy/",
+                "url": "https://www.worldmonitor.app/accuracy/",
                 "clicks": 0,
                 "impressions": 110,
                 "position": 6.3
               },
               {
-                "url": "https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/",
+                "url": "https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/",
                 "clicks": 1,
                 "impressions": 1195,
                 "position": 6.5514644351464435
@@ -1759,25 +1759,25 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/use-cases/monitor-supply-chain-disruptions/",
+                "url": "https://www.worldmonitor.app/use-cases/monitor-supply-chain-disruptions/",
                 "clicks": 0,
                 "impressions": 93,
                 "position": 13.021505376344086
               },
               {
-                "url": "https://app.penoptes.space/use-cases/monitor-country-risk/",
+                "url": "https://www.worldmonitor.app/use-cases/monitor-country-risk/",
                 "clicks": 2,
                 "impressions": 65,
                 "position": 17.815384615384616
               },
               {
-                "url": "https://app.penoptes.space/use-cases/verify-breaking-news/",
+                "url": "https://www.worldmonitor.app/use-cases/verify-breaking-news/",
                 "clicks": 0,
                 "impressions": 55,
                 "position": 5.636363636363637
               },
               {
-                "url": "https://app.penoptes.space/use-cases/",
+                "url": "https://www.worldmonitor.app/use-cases/",
                 "clicks": 2,
                 "impressions": 22,
                 "position": 5
@@ -1785,25 +1785,25 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/use-cases/",
+                "url": "https://www.worldmonitor.app/use-cases/",
                 "clicks": 2,
                 "impressions": 22,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/use-cases/verify-breaking-news/",
+                "url": "https://www.worldmonitor.app/use-cases/verify-breaking-news/",
                 "clicks": 0,
                 "impressions": 55,
                 "position": 5.636363636363637
               },
               {
-                "url": "https://app.penoptes.space/use-cases/monitor-country-risk/",
+                "url": "https://www.worldmonitor.app/use-cases/monitor-country-risk/",
                 "clicks": 2,
                 "impressions": 65,
                 "position": 17.815384615384616
               },
               {
-                "url": "https://app.penoptes.space/use-cases/monitor-supply-chain-disruptions/",
+                "url": "https://www.worldmonitor.app/use-cases/monitor-supply-chain-disruptions/",
                 "clicks": 0,
                 "impressions": 93,
                 "position": 13.021505376344086
@@ -1817,227 +1817,227 @@
           "impressions": 9736,
           "topUrls": [
             {
-              "url": "https://app.penoptes.space/zh/map-engine",
+              "url": "https://www.worldmonitor.app/zh/map-engine",
               "clicks": 20,
               "impressions": 9486,
               "position": 1.1816360952983345,
-              "reason": "https://app.penoptes.space/zh/map-engine does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/map-engine does not map to a page family"
             },
             {
-              "url": "https://status.penoptes.space/",
+              "url": "https://status.worldmonitor.app/",
               "clicks": 0,
               "impressions": 63,
               "position": 6.777777777777778,
-              "reason": "host status.penoptes.space has no page family in the penoptes.space property"
+              "reason": "host status.worldmonitor.app has no page family in the worldmonitor.app property"
             },
             {
-              "url": "https://app.penoptes.space/legal/terms.pdf",
+              "url": "https://www.worldmonitor.app/legal/terms.pdf",
               "clicks": 0,
               "impressions": 58,
               "position": 6.275862068965517,
-              "reason": "https://app.penoptes.space/legal/terms.pdf does not map to a page family"
+              "reason": "https://www.worldmonitor.app/legal/terms.pdf does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/d",
+              "url": "https://www.worldmonitor.app/d",
               "clicks": 1,
               "impressions": 45,
               "position": 1,
-              "reason": "https://app.penoptes.space/d does not map to a page family"
+              "reason": "https://www.worldmonitor.app/d does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/webmcp-maintenance",
+              "url": "https://www.worldmonitor.app/webmcp-maintenance",
               "clicks": 0,
               "impressions": 15,
               "position": 6.866666666666666,
-              "reason": "https://app.penoptes.space/webmcp-maintenance does not map to a page family"
+              "reason": "https://www.worldmonitor.app/webmcp-maintenance does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/china-data-coverage",
+              "url": "https://www.worldmonitor.app/china-data-coverage",
               "clicks": 0,
               "impressions": 11,
               "position": 2.8181818181818183,
-              "reason": "https://app.penoptes.space/china-data-coverage does not map to a page family"
+              "reason": "https://www.worldmonitor.app/china-data-coverage does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none",
+              "url": "https://happy.worldmonitor.app/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none",
               "clicks": 0,
               "impressions": 9,
               "position": 1.2222222222222223,
-              "reason": "https://happy.penoptes.space/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/zh/releasing-cli",
+              "url": "https://www.worldmonitor.app/zh/releasing-cli",
               "clicks": 0,
               "impressions": 9,
               "position": 3.2222222222222223,
-              "reason": "https://app.penoptes.space/zh/releasing-cli does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/releasing-cli does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/premium-finance-search",
+              "url": "https://api.worldmonitor.app/premium-finance-search",
               "clicks": 0,
               "impressions": 6,
               "position": 4.833333333333334,
-              "reason": "https://api.penoptes.space/premium-finance-search does not map to a page family"
+              "reason": "https://api.worldmonitor.app/premium-finance-search does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/methodology/food-stocks",
+              "url": "https://www.worldmonitor.app/methodology/food-stocks",
               "clicks": 0,
               "impressions": 4,
               "position": 7.75,
-              "reason": "https://app.penoptes.space/methodology/food-stocks does not map to a page family"
+              "reason": "https://www.worldmonitor.app/methodology/food-stocks does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/scenario-engine",
+              "url": "https://api.worldmonitor.app/scenario-engine",
               "clicks": 0,
               "impressions": 3,
               "position": 4.333333333333334,
-              "reason": "https://api.penoptes.space/scenario-engine does not map to a page family"
+              "reason": "https://api.worldmonitor.app/scenario-engine does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/zh/relay-parameters",
+              "url": "https://api.worldmonitor.app/zh/relay-parameters",
               "clicks": 0,
               "impressions": 3,
               "position": 1,
-              "reason": "https://api.penoptes.space/zh/relay-parameters does not map to a page family"
+              "reason": "https://api.worldmonitor.app/zh/relay-parameters does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/zh/route-explorer",
+              "url": "https://api.worldmonitor.app/zh/route-explorer",
               "clicks": 0,
               "impressions": 3,
               "position": 4.333333333333334,
-              "reason": "https://api.penoptes.space/zh/route-explorer does not map to a page family"
+              "reason": "https://api.worldmonitor.app/zh/route-explorer does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/panels/latest-brief",
+              "url": "https://commodity.worldmonitor.app/panels/latest-brief",
               "clicks": 0,
               "impressions": 2,
               "position": 8,
-              "reason": "https://commodity.penoptes.space/panels/latest-brief does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/panels/latest-brief does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/'to",
+              "url": "https://www.worldmonitor.app/'to",
               "clicks": 0,
               "impressions": 2,
               "position": 2,
-              "reason": "https://app.penoptes.space/'to does not map to a page family"
+              "reason": "https://www.worldmonitor.app/'to does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/fr",
+              "url": "https://www.worldmonitor.app/fr",
               "clicks": 0,
               "impressions": 2,
               "position": 1,
-              "reason": "https://app.penoptes.space/fr does not map to a page family"
+              "reason": "https://www.worldmonitor.app/fr does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/api-reference/aviationservice/listairportflights",
+              "url": "https://api.worldmonitor.app/api-reference/aviationservice/listairportflights",
               "clicks": 0,
               "impressions": 1,
               "position": 3,
-              "reason": "https://api.penoptes.space/api-reference/aviationservice/listairportflights does not map to a page family"
+              "reason": "https://api.worldmonitor.app/api-reference/aviationservice/listairportflights does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/zh/ai-intelligence",
+              "url": "https://api.worldmonitor.app/zh/ai-intelligence",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://api.penoptes.space/zh/ai-intelligence does not map to a page family"
+              "reason": "https://api.worldmonitor.app/zh/ai-intelligence does not map to a page family"
             },
             {
-              "url": "https://docs.penoptes.space/",
+              "url": "https://docs.worldmonitor.app/",
               "clicks": 0,
               "impressions": 1,
               "position": 7,
-              "reason": "host docs.penoptes.space has no page family in the penoptes.space property"
+              "reason": "host docs.worldmonitor.app has no page family in the worldmonitor.app property"
             },
             {
-              "url": "https://happy.penoptes.space/run",
+              "url": "https://happy.worldmonitor.app/run",
               "clicks": 0,
               "impressions": 1,
               "position": 6,
-              "reason": "https://happy.penoptes.space/run does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/run does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/zh/api-notifications",
+              "url": "https://happy.worldmonitor.app/zh/api-notifications",
               "clicks": 0,
               "impressions": 1,
               "position": 5,
-              "reason": "https://happy.penoptes.space/zh/api-notifications does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/zh/api-notifications does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/zh/premium-finance-search",
+              "url": "https://happy.worldmonitor.app/zh/premium-finance-search",
               "clicks": 0,
               "impressions": 1,
               "position": 8,
-              "reason": "https://happy.penoptes.space/zh/premium-finance-search does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/zh/premium-finance-search does not map to a page family"
             },
             {
-              "url": "https://www.happy.penoptes.space/dashboard",
+              "url": "https://www.happy.worldmonitor.app/dashboard",
               "clicks": 0,
               "impressions": 1,
               "position": 3,
-              "reason": "host www.happy.penoptes.space has no page family in the penoptes.space property"
+              "reason": "host www.happy.worldmonitor.app has no page family in the worldmonitor.app property"
             },
             {
-              "url": "https://app.penoptes.space/app/docs/getting-started",
+              "url": "https://www.worldmonitor.app/app/docs/getting-started",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/app/docs/getting-started does not map to a page family"
+              "reason": "https://www.worldmonitor.app/app/docs/getting-started does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/auth/",
+              "url": "https://www.worldmonitor.app/auth/",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/auth/ does not map to a page family"
+              "reason": "https://www.worldmonitor.app/auth/ does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/chokepoint/panama-canal/",
+              "url": "https://www.worldmonitor.app/chokepoint/panama-canal/",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/chokepoint/panama-canal/ does not map to a page family"
+              "reason": "https://www.worldmonitor.app/chokepoint/panama-canal/ does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/desktop-app",
+              "url": "https://www.worldmonitor.app/desktop-app",
               "clicks": 0,
               "impressions": 1,
               "position": 6,
-              "reason": "https://app.penoptes.space/desktop-app does not map to a page family"
+              "reason": "https://www.worldmonitor.app/desktop-app does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/map-engine",
+              "url": "https://www.worldmonitor.app/map-engine",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/map-engine does not map to a page family"
+              "reason": "https://www.worldmonitor.app/map-engine does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/panels/fsi",
+              "url": "https://www.worldmonitor.app/panels/fsi",
               "clicks": 0,
               "impressions": 1,
               "position": 5,
-              "reason": "https://app.penoptes.space/panels/fsi does not map to a page family"
+              "reason": "https://www.worldmonitor.app/panels/fsi does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/zh/military-tracking",
+              "url": "https://www.worldmonitor.app/zh/military-tracking",
               "clicks": 0,
               "impressions": 1,
               "position": 10,
-              "reason": "https://app.penoptes.space/zh/military-tracking does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/military-tracking does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+              "url": "https://www.worldmonitor.app/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
               "clicks": 0,
               "impressions": 1,
               "position": 2,
-              "reason": "https://app.penoptes.space/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural does not map to a page family"
             }
           ]
         },
         "topQueries": [
           {
-            "query": "penoptes",
+            "query": "world monitor",
             "brand": true,
             "clicks": 26365,
             "impressions": 36014,
@@ -2086,7 +2086,7 @@
             "position": 4.5192079878151965
           },
           {
-            "query": "penoptes app",
+            "query": "world monitor app",
             "brand": true,
             "clicks": 4167,
             "impressions": 5628,
@@ -2135,7 +2135,7 @@
             "position": 5.70261066969353
           },
           {
-            "query": "penoptes github",
+            "query": "world monitor github",
             "brand": true,
             "clicks": 219,
             "impressions": 1676,
@@ -2247,31 +2247,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/",
+                "url": "https://www.worldmonitor.app/",
                 "clicks": 316454,
                 "impressions": 900883,
                 "position": 3.7547339665639154
               },
               {
-                "url": "https://app.penoptes.space/#first-five",
+                "url": "https://www.worldmonitor.app/#first-five",
                 "clicks": 1,
                 "impressions": 11660,
                 "position": 5.1330188679245285
               },
               {
-                "url": "https://app.penoptes.space/#moments",
+                "url": "https://www.worldmonitor.app/#moments",
                 "clicks": 0,
                 "impressions": 11660,
                 "position": 5.1330188679245285
               },
               {
-                "url": "https://app.penoptes.space/#depth",
+                "url": "https://www.worldmonitor.app/#depth",
                 "clicks": 0,
                 "impressions": 11541,
                 "position": 5.16870288536522
               },
               {
-                "url": "https://app.penoptes.space/#agents",
+                "url": "https://www.worldmonitor.app/#agents",
                 "clicks": 1,
                 "impressions": 6933,
                 "position": 6.1038511466897445
@@ -2279,31 +2279,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/?utm_source=chatgpt.com",
+                "url": "https://www.worldmonitor.app/?utm_source=chatgpt.com",
                 "clicks": 1,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural%2CiranAttacks.",
+                "url": "https://www.worldmonitor.app/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural%2CiranAttacks.",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2CNatural%2CiranAttacks",
+                "url": "https://www.worldmonitor.app/?lat=58.5000&lon=21.0000&zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2CNatural%2CiranAttacks",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/?lang=ja",
+                "url": "https://www.worldmonitor.app/?lang=ja",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "http://app.penoptes.space/?",
+                "url": "http://www.worldmonitor.app/?",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
@@ -2324,31 +2324,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/dashboard",
+                "url": "https://www.worldmonitor.app/dashboard",
                 "clicks": 4324,
                 "impressions": 238372,
                 "position": 2.3073431443290318
               },
               {
-                "url": "https://finance.penoptes.space/dashboard",
+                "url": "https://finance.worldmonitor.app/dashboard",
                 "clicks": 1166,
                 "impressions": 169277,
                 "position": 1.2250098950241322
               },
               {
-                "url": "https://tech.penoptes.space/dashboard",
+                "url": "https://tech.worldmonitor.app/dashboard",
                 "clicks": 827,
                 "impressions": 147977,
                 "position": 1.1493340181244383
               },
               {
-                "url": "https://happy.penoptes.space/dashboard",
+                "url": "https://happy.worldmonitor.app/dashboard",
                 "clicks": 47,
                 "impressions": 9478,
                 "position": 1.8312935218400508
               },
               {
-                "url": "https://commodity.penoptes.space/dashboard",
+                "url": "https://commodity.worldmonitor.app/dashboard",
                 "clicks": 28,
                 "impressions": 1383,
                 "position": 2.968185104844541
@@ -2356,31 +2356,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/dashboard?zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+                "url": "https://www.worldmonitor.app/dashboard?zoom=2.50&view=mena&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://app.penoptes.space/dashboard?zoom=2.50&view=africa&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+                "url": "https://www.worldmonitor.app/dashboard?zoom=2.50&view=africa&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/dashboard?ref=welcome-hero",
+                "url": "https://www.worldmonitor.app/dashboard?ref=welcome-hero",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/dashboard?lat=NaN&lon=NaN&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+                "url": "https://www.worldmonitor.app/dashboard?lat=NaN&lon=NaN&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/dashboard?lat=8.0000&lon=0.0000&zoom=2.50&view=eu&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+                "url": "https://www.worldmonitor.app/dashboard?lat=8.0000&lon=0.0000&zoom=2.50&view=eu&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
@@ -2401,31 +2401,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/",
+                "url": "https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/",
                 "clicks": 1068,
                 "impressions": 247036,
                 "position": 1.2267928561019446
               },
               {
-                "url": "https://app.penoptes.space/blog/",
+                "url": "https://www.worldmonitor.app/blog/",
                 "clicks": 201,
                 "impressions": 197256,
                 "position": 1.4563308593908424
               },
               {
-                "url": "https://app.penoptes.space/blog/glossary/pentagon-pizza-index/",
+                "url": "https://www.worldmonitor.app/blog/glossary/pentagon-pizza-index/",
                 "clicks": 173,
                 "impressions": 32565,
                 "position": 8.825610317825888
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/",
+                "url": "https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/",
                 "clicks": 1536,
                 "impressions": 26605,
                 "position": 5.527983461755309
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/five-dashboards-one-platform-worldmonitor-variants/",
+                "url": "https://www.worldmonitor.app/blog/posts/five-dashboards-one-platform-worldmonitor-variants/",
                 "clicks": 51,
                 "impressions": 7494,
                 "position": 4.565519081932212
@@ -2433,31 +2433,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/blog/posts/what-is-a-maritimt-chokepoint/",
+                "url": "https://www.worldmonitor.app/blog/posts/what-is-a-maritimt-chokepoint/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/track-conflicts-real-time/",
+                "url": "https://www.worldmonitor.app/blog/posts/track-conflicts-real-time/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/self-host-worldmonitor-open-source-intelligence-dashboard/",
+                "url": "https://www.worldmonitor.app/blog/posts/self-host-worldmonitor-open-source-intelligence-dashboard/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/self-host-open-source-intelligence-dashboard/",
+                "url": "https://www.worldmonitor.app/blog/posts/self-host-open-source-intelligence-dashboard/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/blog/posts/osint-free-intelligence-dashboard",
+                "url": "https://www.worldmonitor.app/blog/posts/osint-free-intelligence-dashboard",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
@@ -2478,31 +2478,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/docs/documentation",
+                "url": "https://www.worldmonitor.app/docs/documentation",
                 "clicks": 271,
                 "impressions": 208465,
                 "position": 1.3350586429376634
               },
               {
-                "url": "https://app.penoptes.space/docs/getting-started",
+                "url": "https://www.worldmonitor.app/docs/getting-started",
                 "clicks": 419,
                 "impressions": 44352,
                 "position": 3.3221500721500723
               },
               {
-                "url": "https://app.penoptes.space/docs/data-sources",
+                "url": "https://www.worldmonitor.app/docs/data-sources",
                 "clicks": 108,
                 "impressions": 21362,
                 "position": 4.099709765003277
               },
               {
-                "url": "https://app.penoptes.space/docs/architecture",
+                "url": "https://www.worldmonitor.app/docs/architecture",
                 "clicks": 17,
                 "impressions": 7064,
                 "position": 7.670866364665912
               },
               {
-                "url": "https://app.penoptes.space/docs/api-reference",
+                "url": "https://www.worldmonitor.app/docs/api-reference",
                 "clicks": 255,
                 "impressions": 4027,
                 "position": 4.679910603426869
@@ -2510,31 +2510,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/docs/webcam-layer#storage",
+                "url": "https://www.worldmonitor.app/docs/webcam-layer#storage",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/docs/webcam-layer#expected-latency-behavior",
+                "url": "https://www.worldmonitor.app/docs/webcam-layer#expected-latency-behavior",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/docs/military-tracking#naval-chokepoint-monitoring",
+                "url": "https://www.worldmonitor.app/docs/military-tracking#naval-chokepoint-monitoring",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://app.penoptes.space/docs/military-tracking#baseline-based-surge-detection",
+                "url": "https://www.worldmonitor.app/docs/military-tracking#baseline-based-surge-detection",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://app.penoptes.space/docs/military-tracking#backed-by-endpoints",
+                "url": "https://www.worldmonitor.app/docs/military-tracking#backed-by-endpoints",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
@@ -2555,31 +2555,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/docs/zh/data-sources",
+                "url": "https://www.worldmonitor.app/docs/zh/data-sources",
                 "clicks": 6,
                 "impressions": 876,
                 "position": 9.844748858447488
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/getting-started",
+                "url": "https://www.worldmonitor.app/docs/zh/getting-started",
                 "clicks": 45,
                 "impressions": 784,
                 "position": 5.8979591836734695
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/documentation",
+                "url": "https://www.worldmonitor.app/docs/zh/documentation",
                 "clicks": 39,
                 "impressions": 556,
                 "position": 4.320143884892087
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/overview",
+                "url": "https://www.worldmonitor.app/docs/zh/overview",
                 "clicks": 7,
                 "impressions": 482,
                 "position": 6.730290456431535
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/methodology/country-resilience-index",
+                "url": "https://www.worldmonitor.app/docs/zh/methodology/country-resilience-index",
                 "clicks": 0,
                 "impressions": 419,
                 "position": 10.448687350835323
@@ -2587,31 +2587,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/docs/zh/panels/thermal-escalation",
+                "url": "https://www.worldmonitor.app/docs/zh/panels/thermal-escalation",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 76.5
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/methodology/thermal-escalation",
+                "url": "https://www.worldmonitor.app/docs/zh/methodology/thermal-escalation",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 82
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/methodology/demographics-capability",
+                "url": "https://www.worldmonitor.app/docs/zh/methodology/demographics-capability",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 12.5
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/china-corporate-disclosures",
+                "url": "https://www.worldmonitor.app/docs/zh/china-corporate-disclosures",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/docs/zh/source-attribution",
+                "url": "https://www.worldmonitor.app/docs/zh/source-attribution",
                 "clicks": 0,
                 "impressions": 3,
                 "position": 3.6666666666666665
@@ -2632,31 +2632,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/countries/",
+                "url": "https://www.worldmonitor.app/countries/",
                 "clicks": 33,
                 "impressions": 1715,
                 "position": 11.654810495626823
               },
               {
-                "url": "https://app.penoptes.space/countries/turkey/",
+                "url": "https://www.worldmonitor.app/countries/turkey/",
                 "clicks": 11,
                 "impressions": 432,
                 "position": 8.80324074074074
               },
               {
-                "url": "https://app.penoptes.space/countries/indonesia/",
+                "url": "https://www.worldmonitor.app/countries/indonesia/",
                 "clicks": 9,
                 "impressions": 362,
                 "position": 10.30939226519337
               },
               {
-                "url": "https://app.penoptes.space/countries/saudi-arabia/",
+                "url": "https://www.worldmonitor.app/countries/saudi-arabia/",
                 "clicks": 9,
                 "impressions": 331,
                 "position": 12.779456193353475
               },
               {
-                "url": "https://app.penoptes.space/countries/united-states/",
+                "url": "https://www.worldmonitor.app/countries/united-states/",
                 "clicks": 4,
                 "impressions": 287,
                 "position": 26.501742160278745
@@ -2664,31 +2664,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/countries/cambodia",
+                "url": "https://www.worldmonitor.app/countries/cambodia",
                 "clicks": 1,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/countries/azerbaijan/energy",
+                "url": "https://www.worldmonitor.app/countries/azerbaijan/energy",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://tech.penoptes.space/countries/venezuela/",
+                "url": "https://tech.worldmonitor.app/countries/venezuela/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://tech.penoptes.space/countries/tuvalu/",
+                "url": "https://tech.worldmonitor.app/countries/tuvalu/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 38
               },
               {
-                "url": "https://tech.penoptes.space/countries/tanzania/",
+                "url": "https://tech.worldmonitor.app/countries/tanzania/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 91
@@ -2709,31 +2709,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/chokepoints/bab-el-mandeb/",
+                "url": "https://www.worldmonitor.app/chokepoints/bab-el-mandeb/",
                 "clicks": 101,
                 "impressions": 2900,
                 "position": 7.713448275862069
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/panama-canal/",
+                "url": "https://www.worldmonitor.app/chokepoints/panama-canal/",
                 "clicks": 30,
                 "impressions": 1565,
                 "position": 7.590415335463259
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/",
+                "url": "https://www.worldmonitor.app/chokepoints/",
                 "clicks": 20,
                 "impressions": 1545,
                 "position": 8.673139158576053
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/korea-strait/",
+                "url": "https://www.worldmonitor.app/chokepoints/korea-strait/",
                 "clicks": 3,
                 "impressions": 884,
                 "position": 9.083710407239819
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/kerch-strait/",
+                "url": "https://www.worldmonitor.app/chokepoints/kerch-strait/",
                 "clicks": 10,
                 "impressions": 413,
                 "position": 8.26634382566586
@@ -2741,31 +2741,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/chokepoints/strait-of-gibraltar",
+                "url": "https://www.worldmonitor.app/chokepoints/strait-of-gibraltar",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/bab-el-mandeb",
+                "url": "https://www.worldmonitor.app/chokepoints/bab-el-mandeb",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://app.penoptes.space/chokepoints/bab-el-mandab/",
+                "url": "https://www.worldmonitor.app/chokepoints/bab-el-mandab/",
                 "clicks": 1,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://tech.penoptes.space/chokepoints/dover-strait/",
+                "url": "https://tech.worldmonitor.app/chokepoints/dover-strait/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://finance.penoptes.space/chokepoints/strait-of-malacca/",
+                "url": "https://finance.worldmonitor.app/chokepoints/strait-of-malacca/",
                 "clicks": 0,
                 "impressions": 5,
                 "position": 31.2
@@ -2786,31 +2786,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/crises/",
+                "url": "https://www.worldmonitor.app/crises/",
                 "clicks": 38,
                 "impressions": 943,
                 "position": 10.390243902439025
               },
               {
-                "url": "https://app.penoptes.space/crises/ukraine-war/",
+                "url": "https://www.worldmonitor.app/crises/ukraine-war/",
                 "clicks": 5,
                 "impressions": 271,
                 "position": 12.011070110701107
               },
               {
-                "url": "https://app.penoptes.space/crises/red-sea-security/",
+                "url": "https://www.worldmonitor.app/crises/red-sea-security/",
                 "clicks": 3,
                 "impressions": 92,
                 "position": 7.858695652173913
               },
               {
-                "url": "https://app.penoptes.space/crises/sudan-conflict/",
+                "url": "https://www.worldmonitor.app/crises/sudan-conflict/",
                 "clicks": 2,
                 "impressions": 84,
                 "position": 10.357142857142858
               },
               {
-                "url": "https://app.penoptes.space/crises/myanmar-civil-war/",
+                "url": "https://www.worldmonitor.app/crises/myanmar-civil-war/",
                 "clicks": 5,
                 "impressions": 60,
                 "position": 6.683333333333334
@@ -2818,31 +2818,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://tech.penoptes.space/crises/ukraine-war/",
+                "url": "https://tech.worldmonitor.app/crises/ukraine-war/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 30
               },
               {
-                "url": "https://app.penoptes.space/crises/lebanon-israel-escalation/",
+                "url": "https://www.worldmonitor.app/crises/lebanon-israel-escalation/",
                 "clicks": 0,
                 "impressions": 18,
                 "position": 12.666666666666666
               },
               {
-                "url": "https://app.penoptes.space/crises/hormuz-gulf-security/",
+                "url": "https://www.worldmonitor.app/crises/hormuz-gulf-security/",
                 "clicks": 0,
                 "impressions": 27,
                 "position": 5
               },
               {
-                "url": "https://app.penoptes.space/crises/iran-israel-escalation/",
+                "url": "https://www.worldmonitor.app/crises/iran-israel-escalation/",
                 "clicks": 0,
                 "impressions": 34,
                 "position": 16.647058823529413
               },
               {
-                "url": "https://app.penoptes.space/crises/myanmar-civil-war/",
+                "url": "https://www.worldmonitor.app/crises/myanmar-civil-war/",
                 "clicks": 5,
                 "impressions": 60,
                 "position": 6.683333333333334
@@ -2863,31 +2863,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/tools/natural-hazard-pulse/",
+                "url": "https://www.worldmonitor.app/tools/natural-hazard-pulse/",
                 "clicks": 21,
                 "impressions": 408,
                 "position": 19.698529411764707
               },
               {
-                "url": "https://app.penoptes.space/tools/",
+                "url": "https://www.worldmonitor.app/tools/",
                 "clicks": 4,
                 "impressions": 403,
                 "position": 8.300248138957816
               },
               {
-                "url": "https://app.penoptes.space/tools/airspace-disruption-checker/",
+                "url": "https://www.worldmonitor.app/tools/airspace-disruption-checker/",
                 "clicks": 7,
                 "impressions": 189,
                 "position": 7.5661375661375665
               },
               {
-                "url": "https://tech.penoptes.space/tools/",
+                "url": "https://tech.worldmonitor.app/tools/",
                 "clicks": 0,
                 "impressions": 11,
                 "position": 18.272727272727273
               },
               {
-                "url": "https://app.penoptes.space/tools/signal-convergence/",
+                "url": "https://www.worldmonitor.app/tools/signal-convergence/",
                 "clicks": 0,
                 "impressions": 7,
                 "position": 7.285714285714286
@@ -2895,31 +2895,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/tools/signal-convergence/",
+                "url": "https://www.worldmonitor.app/tools/signal-convergence/",
                 "clicks": 0,
                 "impressions": 7,
                 "position": 7.285714285714286
               },
               {
-                "url": "https://tech.penoptes.space/tools/",
+                "url": "https://tech.worldmonitor.app/tools/",
                 "clicks": 0,
                 "impressions": 11,
                 "position": 18.272727272727273
               },
               {
-                "url": "https://app.penoptes.space/tools/airspace-disruption-checker/",
+                "url": "https://www.worldmonitor.app/tools/airspace-disruption-checker/",
                 "clicks": 7,
                 "impressions": 189,
                 "position": 7.5661375661375665
               },
               {
-                "url": "https://app.penoptes.space/tools/",
+                "url": "https://www.worldmonitor.app/tools/",
                 "clicks": 4,
                 "impressions": 403,
                 "position": 8.300248138957816
               },
               {
-                "url": "https://app.penoptes.space/tools/natural-hazard-pulse/",
+                "url": "https://www.worldmonitor.app/tools/natural-hazard-pulse/",
                 "clicks": 21,
                 "impressions": 408,
                 "position": 19.698529411764707
@@ -2940,31 +2940,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/pro",
+                "url": "https://www.worldmonitor.app/pro",
                 "clicks": 1128,
                 "impressions": 302758,
                 "position": 1.757182304018391
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=fr",
+                "url": "https://www.worldmonitor.app/pro?lang=fr",
                 "clicks": 174,
                 "impressions": 11111,
                 "position": 2.4182341823418234
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=tr",
+                "url": "https://www.worldmonitor.app/pro?lang=tr",
                 "clicks": 47,
                 "impressions": 9582,
                 "position": 1.582759340429973
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=ja",
+                "url": "https://www.worldmonitor.app/pro?lang=ja",
                 "clicks": 390,
                 "impressions": 8666,
                 "position": 3.1444726517424417
               },
               {
-                "url": "https://app.penoptes.space/pro#pricing",
+                "url": "https://www.worldmonitor.app/pro#pricing",
                 "clicks": 1,
                 "impressions": 8445,
                 "position": 5.447483718176436
@@ -2972,31 +2972,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/pro?lang=th",
+                "url": "https://www.worldmonitor.app/pro?lang=th",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=pl",
+                "url": "https://www.worldmonitor.app/pro?lang=pl",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 9.5
               },
               {
-                "url": "https://commodity.penoptes.space/pro",
+                "url": "https://commodity.worldmonitor.app/pro",
                 "clicks": 0,
                 "impressions": 6,
                 "position": 3.5
               },
               {
-                "url": "https://app.penoptes.space/pro/assets/worldmonitor-7-mar-2026-CtI5YvxO.jpg",
+                "url": "https://www.worldmonitor.app/pro/assets/worldmonitor-7-mar-2026-CtI5YvxO.jpg",
                 "clicks": 0,
                 "impressions": 8,
                 "position": 3.625
               },
               {
-                "url": "https://app.penoptes.space/pro?lang=zh-Hant",
+                "url": "https://www.worldmonitor.app/pro?lang=zh-Hant",
                 "clicks": 0,
                 "impressions": 9,
                 "position": 13.777777777777779
@@ -3017,31 +3017,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/api/download?platform=macos-arm64",
+                "url": "https://www.worldmonitor.app/api/download?platform=macos-arm64",
                 "clicks": 26,
                 "impressions": 395,
                 "position": 8.270886075949367
               },
               {
-                "url": "https://app.penoptes.space/openapi.json",
+                "url": "https://www.worldmonitor.app/openapi.json",
                 "clicks": 0,
                 "impressions": 62,
                 "position": 8.467741935483872
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/5/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/5/",
                 "clicks": 0,
                 "impressions": 32,
                 "position": 7.71875
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/9/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/9/",
                 "clicks": 0,
                 "impressions": 27,
                 "position": 14.074074074074074
               },
               {
-                "url": "https://penoptes.space/api/download?platform=windows-exe",
+                "url": "https://worldmonitor.app/api/download?platform=windows-exe",
                 "clicks": 2,
                 "impressions": 26,
                 "position": 6.846153846153846
@@ -3049,31 +3049,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/12/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/12/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://app.penoptes.space/reference/changelog/page/10/",
+                "url": "https://www.worldmonitor.app/reference/changelog/page/10/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 8
               },
               {
-                "url": "https://app.penoptes.space/mcp",
+                "url": "https://www.worldmonitor.app/mcp",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
               },
               {
-                "url": "https://app.penoptes.space/api/climate/v1/list-air-quality-data",
+                "url": "https://www.worldmonitor.app/api/climate/v1/list-air-quality-data",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 9
               },
               {
-                "url": "https://penoptes.space/mcp",
+                "url": "https://worldmonitor.app/mcp",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 1
@@ -3094,31 +3094,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/sources/?utm_source=welcome-nav",
+                "url": "https://www.worldmonitor.app/sources/?utm_source=welcome-nav",
                 "clicks": 0,
                 "impressions": 4223,
                 "position": 6.64551266871892
               },
               {
-                "url": "https://app.penoptes.space/sources/",
+                "url": "https://www.worldmonitor.app/sources/",
                 "clicks": 6,
                 "impressions": 1731,
                 "position": 8.9526285384171
               },
               {
-                "url": "https://app.penoptes.space/sources/energy/",
+                "url": "https://www.worldmonitor.app/sources/energy/",
                 "clicks": 0,
                 "impressions": 696,
                 "position": 4.183908045977011
               },
               {
-                "url": "https://app.penoptes.space/sources/china/",
+                "url": "https://www.worldmonitor.app/sources/china/",
                 "clicks": 1,
                 "impressions": 511,
                 "position": 5.835616438356165
               },
               {
-                "url": "https://app.penoptes.space/sources/geopolitics/",
+                "url": "https://www.worldmonitor.app/sources/geopolitics/",
                 "clicks": 0,
                 "impressions": 55,
                 "position": 7.709090909090909
@@ -3126,31 +3126,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/sources/news/page/6/",
+                "url": "https://www.worldmonitor.app/sources/news/page/6/",
                 "clicks": 0,
                 "impressions": 2,
                 "position": 6
               },
               {
-                "url": "https://app.penoptes.space/sources/news/page/7/",
+                "url": "https://www.worldmonitor.app/sources/news/page/7/",
                 "clicks": 0,
                 "impressions": 4,
                 "position": 6
               },
               {
-                "url": "https://app.penoptes.space/sources/news/page/5/",
+                "url": "https://www.worldmonitor.app/sources/news/page/5/",
                 "clicks": 0,
                 "impressions": 6,
                 "position": 9.833333333333334
               },
               {
-                "url": "https://app.penoptes.space/sources/news/page/3/",
+                "url": "https://www.worldmonitor.app/sources/news/page/3/",
                 "clicks": 0,
                 "impressions": 6,
                 "position": 9.166666666666666
               },
               {
-                "url": "https://app.penoptes.space/sources/technology/",
+                "url": "https://www.worldmonitor.app/sources/technology/",
                 "clicks": 0,
                 "impressions": 15,
                 "position": 9.866666666666667
@@ -3171,19 +3171,19 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/compare/liveuamap-alternatives/",
+                "url": "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
                 "clicks": 93,
                 "impressions": 1078,
                 "position": 4.178107606679035
               },
               {
-                "url": "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+                "url": "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
                 "clicks": 4,
                 "impressions": 210,
                 "position": 7.038095238095238
               },
               {
-                "url": "https://app.penoptes.space/compare/worldmonitor-vs-gdelt/",
+                "url": "https://www.worldmonitor.app/compare/worldmonitor-vs-gdelt/",
                 "clicks": 1,
                 "impressions": 72,
                 "position": 5.291666666666667
@@ -3191,19 +3191,19 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/compare/worldmonitor-vs-gdelt/",
+                "url": "https://www.worldmonitor.app/compare/worldmonitor-vs-gdelt/",
                 "clicks": 1,
                 "impressions": 72,
                 "position": 5.291666666666667
               },
               {
-                "url": "https://app.penoptes.space/compare/best-geopolitical-risk-dashboards/",
+                "url": "https://www.worldmonitor.app/compare/best-geopolitical-risk-dashboards/",
                 "clicks": 4,
                 "impressions": 210,
                 "position": 7.038095238095238
               },
               {
-                "url": "https://app.penoptes.space/compare/liveuamap-alternatives/",
+                "url": "https://www.worldmonitor.app/compare/liveuamap-alternatives/",
                 "clicks": 93,
                 "impressions": 1078,
                 "position": 4.178107606679035
@@ -3224,19 +3224,19 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/",
+                "url": "https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/",
                 "clicks": 1,
                 "impressions": 1806,
                 "position": 6.480066445182724
               },
               {
-                "url": "https://app.penoptes.space/accuracy/",
+                "url": "https://www.worldmonitor.app/accuracy/",
                 "clicks": 0,
                 "impressions": 110,
                 "position": 6.3
               },
               {
-                "url": "https://app.penoptes.space/research/",
+                "url": "https://www.worldmonitor.app/research/",
                 "clicks": 1,
                 "impressions": 88,
                 "position": 11.738636363636363
@@ -3244,19 +3244,19 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/research/",
+                "url": "https://www.worldmonitor.app/research/",
                 "clicks": 1,
                 "impressions": 88,
                 "position": 11.738636363636363
               },
               {
-                "url": "https://app.penoptes.space/accuracy/",
+                "url": "https://www.worldmonitor.app/accuracy/",
                 "clicks": 0,
                 "impressions": 110,
                 "position": 6.3
               },
               {
-                "url": "https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/",
+                "url": "https://www.worldmonitor.app/research/strait-of-hormuz-transit-report-2026-07/",
                 "clicks": 1,
                 "impressions": 1806,
                 "position": 6.480066445182724
@@ -3277,31 +3277,31 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/use-cases/monitor-supply-chain-disruptions/",
+                "url": "https://www.worldmonitor.app/use-cases/monitor-supply-chain-disruptions/",
                 "clicks": 0,
                 "impressions": 191,
                 "position": 13.083769633507853
               },
               {
-                "url": "https://app.penoptes.space/use-cases/monitor-country-risk/",
+                "url": "https://www.worldmonitor.app/use-cases/monitor-country-risk/",
                 "clicks": 2,
                 "impressions": 107,
                 "position": 22.214953271028037
               },
               {
-                "url": "https://app.penoptes.space/use-cases/verify-breaking-news/",
+                "url": "https://www.worldmonitor.app/use-cases/verify-breaking-news/",
                 "clicks": 0,
                 "impressions": 82,
                 "position": 5.878048780487805
               },
               {
-                "url": "https://app.penoptes.space/use-cases/",
+                "url": "https://www.worldmonitor.app/use-cases/",
                 "clicks": 2,
                 "impressions": 26,
                 "position": 4.846153846153847
               },
               {
-                "url": "https://commodity.penoptes.space/use-cases/monitor-supply-chain-disruptions/",
+                "url": "https://commodity.worldmonitor.app/use-cases/monitor-supply-chain-disruptions/",
                 "clicks": 0,
                 "impressions": 3,
                 "position": 35.666666666666664
@@ -3309,31 +3309,31 @@
             ],
             "worstUrls": [
               {
-                "url": "https://commodity.penoptes.space/use-cases/verify-breaking-news/",
+                "url": "https://commodity.worldmonitor.app/use-cases/verify-breaking-news/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 7
               },
               {
-                "url": "https://commodity.penoptes.space/use-cases/",
+                "url": "https://commodity.worldmonitor.app/use-cases/",
                 "clicks": 0,
                 "impressions": 1,
                 "position": 2
               },
               {
-                "url": "https://commodity.penoptes.space/use-cases/monitor-supply-chain-disruptions/",
+                "url": "https://commodity.worldmonitor.app/use-cases/monitor-supply-chain-disruptions/",
                 "clicks": 0,
                 "impressions": 3,
                 "position": 35.666666666666664
               },
               {
-                "url": "https://app.penoptes.space/use-cases/",
+                "url": "https://www.worldmonitor.app/use-cases/",
                 "clicks": 2,
                 "impressions": 26,
                 "position": 4.846153846153847
               },
               {
-                "url": "https://app.penoptes.space/use-cases/verify-breaking-news/",
+                "url": "https://www.worldmonitor.app/use-cases/verify-breaking-news/",
                 "clicks": 0,
                 "impressions": 82,
                 "position": 5.878048780487805
@@ -3354,7 +3354,7 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://app.penoptes.space/story?c=UA&t=brief",
+                "url": "https://www.worldmonitor.app/story?c=UA&t=brief",
                 "clicks": 1,
                 "impressions": 103,
                 "position": 5.378640776699029
@@ -3362,7 +3362,7 @@
             ],
             "worstUrls": [
               {
-                "url": "https://app.penoptes.space/story?c=UA&t=brief",
+                "url": "https://www.worldmonitor.app/story?c=UA&t=brief",
                 "clicks": 1,
                 "impressions": 103,
                 "position": 5.378640776699029
@@ -3383,7 +3383,7 @@
             "impressionsPerIndexedUrlBasis": "sampled-indexed-count",
             "bestUrls": [
               {
-                "url": "https://penoptes.space/robots.txt",
+                "url": "https://worldmonitor.app/robots.txt",
                 "clicks": 0,
                 "impressions": 6,
                 "position": 9.833333333333334
@@ -3391,7 +3391,7 @@
             ],
             "worstUrls": [
               {
-                "url": "https://penoptes.space/robots.txt",
+                "url": "https://worldmonitor.app/robots.txt",
                 "clicks": 0,
                 "impressions": 6,
                 "position": 9.833333333333334
@@ -3405,535 +3405,535 @@
           "impressions": 12393,
           "topUrls": [
             {
-              "url": "https://app.penoptes.space/zh/map-engine",
+              "url": "https://www.worldmonitor.app/zh/map-engine",
               "clicks": 20,
               "impressions": 9486,
               "position": 1.1816360952983345,
-              "reason": "https://app.penoptes.space/zh/map-engine does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/map-engine does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/'to",
+              "url": "https://www.worldmonitor.app/'to",
               "clicks": 4,
               "impressions": 1178,
               "position": 1.4889643463497453,
-              "reason": "https://app.penoptes.space/'to does not map to a page family"
+              "reason": "https://www.worldmonitor.app/'to does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/download",
+              "url": "https://www.worldmonitor.app/download",
               "clicks": 2,
               "impressions": 669,
               "position": 1.1614349775784754,
-              "reason": "https://app.penoptes.space/download does not map to a page family"
+              "reason": "https://www.worldmonitor.app/download does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/dpa",
+              "url": "https://www.worldmonitor.app/dpa",
               "clicks": 0,
               "impressions": 126,
               "position": 4.722222222222222,
-              "reason": "https://app.penoptes.space/dpa does not map to a page family"
+              "reason": "https://www.worldmonitor.app/dpa does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/cli",
+              "url": "https://happy.worldmonitor.app/cli",
               "clicks": 0,
               "impressions": 119,
               "position": 10.025210084033613,
-              "reason": "https://happy.penoptes.space/cli does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/cli does not map to a page family"
             },
             {
-              "url": "https://status.penoptes.space/",
+              "url": "https://status.worldmonitor.app/",
               "clicks": 0,
               "impressions": 63,
               "position": 6.777777777777778,
-              "reason": "host status.penoptes.space has no page family in the penoptes.space property"
+              "reason": "host status.worldmonitor.app has no page family in the worldmonitor.app property"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/conflictservice/listucdpevents",
+              "url": "https://www.worldmonitor.app/api-reference/conflictservice/listucdpevents",
               "clicks": 0,
               "impressions": 59,
               "position": 2.915254237288136,
-              "reason": "https://app.penoptes.space/api-reference/conflictservice/listucdpevents does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/conflictservice/listucdpevents does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/webmcp-maintenance",
+              "url": "https://www.worldmonitor.app/webmcp-maintenance",
               "clicks": 0,
               "impressions": 59,
               "position": 7.135593220338983,
-              "reason": "https://app.penoptes.space/webmcp-maintenance does not map to a page family"
+              "reason": "https://www.worldmonitor.app/webmcp-maintenance does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/release-packaging?lat=257.2683&lon=144.0000&zoom=2.50&view=america&timeRange=7d&layers=none",
+              "url": "https://happy.worldmonitor.app/release-packaging?lat=257.2683&lon=144.0000&zoom=2.50&view=america&timeRange=7d&layers=none",
               "clicks": 0,
               "impressions": 58,
               "position": 6.206896551724138,
-              "reason": "https://happy.penoptes.space/release-packaging?lat=257.2683&lon=144.0000&zoom=2.50&view=america&timeRange=7d&layers=none does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/release-packaging?lat=257.2683&lon=144.0000&zoom=2.50&view=america&timeRange=7d&layers=none does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/legal/terms.pdf",
+              "url": "https://www.worldmonitor.app/legal/terms.pdf",
               "clicks": 0,
               "impressions": 58,
               "position": 6.275862068965517,
-              "reason": "https://app.penoptes.space/legal/terms.pdf does not map to a page family"
+              "reason": "https://www.worldmonitor.app/legal/terms.pdf does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/panels/disease-outbreaks",
+              "url": "https://www.worldmonitor.app/panels/disease-outbreaks",
               "clicks": 0,
               "impressions": 58,
               "position": 6.344827586206897,
-              "reason": "https://app.penoptes.space/panels/disease-outbreaks does not map to a page family"
+              "reason": "https://www.worldmonitor.app/panels/disease-outbreaks does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/privacy",
+              "url": "https://www.worldmonitor.app/privacy",
               "clicks": 0,
               "impressions": 47,
               "position": 3.978723404255319,
-              "reason": "https://app.penoptes.space/privacy does not map to a page family"
+              "reason": "https://www.worldmonitor.app/privacy does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/d",
+              "url": "https://www.worldmonitor.app/d",
               "clicks": 1,
               "impressions": 45,
               "position": 1,
-              "reason": "https://app.penoptes.space/d does not map to a page family"
+              "reason": "https://www.worldmonitor.app/d does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/forecastservice/triggersimulation",
+              "url": "https://www.worldmonitor.app/api-reference/forecastservice/triggersimulation",
               "clicks": 0,
               "impressions": 39,
               "position": 3.3333333333333335,
-              "reason": "https://app.penoptes.space/api-reference/forecastservice/triggersimulation does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/forecastservice/triggersimulation does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/panels/thermal-escalation",
+              "url": "https://www.worldmonitor.app/panels/thermal-escalation",
               "clicks": 0,
               "impressions": 25,
               "position": 4.32,
-              "reason": "https://app.penoptes.space/panels/thermal-escalation does not map to a page family"
+              "reason": "https://www.worldmonitor.app/panels/thermal-escalation does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/usage-quickstart",
+              "url": "https://happy.worldmonitor.app/usage-quickstart",
               "clicks": 0,
               "impressions": 22,
               "position": 7.954545454545454,
-              "reason": "https://happy.penoptes.space/usage-quickstart does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/usage-quickstart does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/intelligenceservice/listgpsinterference",
+              "url": "https://www.worldmonitor.app/api-reference/intelligenceservice/listgpsinterference",
               "clicks": 0,
               "impressions": 17,
               "position": 6.588235294117647,
-              "reason": "https://app.penoptes.space/api-reference/intelligenceservice/listgpsinterference does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/intelligenceservice/listgpsinterference does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/support",
+              "url": "https://www.worldmonitor.app/support",
               "clicks": 0,
               "impressions": 16,
               "position": 6.625,
-              "reason": "https://app.penoptes.space/support does not map to a page family"
+              "reason": "https://www.worldmonitor.app/support does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/scenarioservice/getscenariostatus",
+              "url": "https://www.worldmonitor.app/api-reference/scenarioservice/getscenariostatus",
               "clicks": 0,
               "impressions": 15,
               "position": 6.066666666666666,
-              "reason": "https://app.penoptes.space/api-reference/scenarioservice/getscenariostatus does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/scenarioservice/getscenariostatus does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/methodology/disease-alert-level",
+              "url": "https://www.worldmonitor.app/methodology/disease-alert-level",
               "clicks": 0,
               "impressions": 15,
               "position": 5.933333333333334,
-              "reason": "https://app.penoptes.space/methodology/disease-alert-level does not map to a page family"
+              "reason": "https://www.worldmonitor.app/methodology/disease-alert-level does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/scenarioservice/listscenariotemplates",
+              "url": "https://www.worldmonitor.app/api-reference/scenarioservice/listscenariotemplates",
               "clicks": 0,
               "impressions": 13,
               "position": 5.153846153846154,
-              "reason": "https://app.penoptes.space/api-reference/scenarioservice/listscenariotemplates does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/scenarioservice/listscenariotemplates does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/economicservice/getnatgasstorage",
+              "url": "https://www.worldmonitor.app/api-reference/economicservice/getnatgasstorage",
               "clicks": 0,
               "impressions": 12,
               "position": 5.75,
-              "reason": "https://app.penoptes.space/api-reference/economicservice/getnatgasstorage does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/economicservice/getnatgasstorage does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/scenarioservice/runscenario",
+              "url": "https://www.worldmonitor.app/api-reference/scenarioservice/runscenario",
               "clicks": 0,
               "impressions": 12,
               "position": 4.916666666666666,
-              "reason": "https://app.penoptes.space/api-reference/scenarioservice/runscenario does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/scenarioservice/runscenario does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/methodology/food-stocks",
+              "url": "https://www.worldmonitor.app/methodology/food-stocks",
               "clicks": 0,
               "impressions": 12,
               "position": 8.583333333333332,
-              "reason": "https://app.penoptes.space/methodology/food-stocks does not map to a page family"
+              "reason": "https://www.worldmonitor.app/methodology/food-stocks does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/aviationservice/getairportopssummary",
+              "url": "https://www.worldmonitor.app/api-reference/aviationservice/getairportopssummary",
               "clicks": 0,
               "impressions": 11,
               "position": 2.4545454545454546,
-              "reason": "https://app.penoptes.space/api-reference/aviationservice/getairportopssummary does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/aviationservice/getairportopssummary does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/china-data-coverage",
+              "url": "https://www.worldmonitor.app/china-data-coverage",
               "clicks": 0,
               "impressions": 11,
               "position": 2.8181818181818183,
-              "reason": "https://app.penoptes.space/china-data-coverage does not map to a page family"
+              "reason": "https://www.worldmonitor.app/china-data-coverage does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/zh/pricing",
+              "url": "https://api.worldmonitor.app/zh/pricing",
               "clicks": 0,
               "impressions": 10,
               "position": 33.6,
-              "reason": "https://api.penoptes.space/zh/pricing does not map to a page family"
+              "reason": "https://api.worldmonitor.app/zh/pricing does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/infrastructureservice/listinternetoutages",
+              "url": "https://www.worldmonitor.app/api-reference/infrastructureservice/listinternetoutages",
               "clicks": 0,
               "impressions": 10,
               "position": 3.9,
-              "reason": "https://app.penoptes.space/api-reference/infrastructureservice/listinternetoutages does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/infrastructureservice/listinternetoutages does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/premium-finance-search",
+              "url": "https://api.worldmonitor.app/premium-finance-search",
               "clicks": 0,
               "impressions": 9,
               "position": 4.444444444444445,
-              "reason": "https://api.penoptes.space/premium-finance-search does not map to a page family"
+              "reason": "https://api.worldmonitor.app/premium-finance-search does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none",
+              "url": "https://happy.worldmonitor.app/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none",
               "clicks": 0,
               "impressions": 9,
               "position": 1.2222222222222223,
-              "reason": "https://happy.penoptes.space/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/usage-quickstart?lat=0.1792&lon=-0.8062&zoom=1.00&view=america&timeRange=7d&layers=none does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/zh/releasing-cli",
+              "url": "https://www.worldmonitor.app/zh/releasing-cli",
               "clicks": 0,
               "impressions": 9,
               "position": 3.2222222222222223,
-              "reason": "https://app.penoptes.space/zh/releasing-cli does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/releasing-cli does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/privacy",
+              "url": "https://happy.worldmonitor.app/privacy",
               "clicks": 0,
               "impressions": 7,
               "position": 4,
-              "reason": "https://happy.penoptes.space/privacy does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/privacy does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/api-reference/webcamservice/listwebcams",
+              "url": "https://www.worldmonitor.app/api-reference/webcamservice/listwebcams",
               "clicks": 0,
               "impressions": 7,
               "position": 13.428571428571429,
-              "reason": "https://app.penoptes.space/api-reference/webcamservice/listwebcams does not map to a page family"
+              "reason": "https://www.worldmonitor.app/api-reference/webcamservice/listwebcams does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/api-reference/aviationservice/listairportflights",
+              "url": "https://api.worldmonitor.app/api-reference/aviationservice/listairportflights",
               "clicks": 0,
               "impressions": 6,
               "position": 2.333333333333333,
-              "reason": "https://api.penoptes.space/api-reference/aviationservice/listairportflights does not map to a page family"
+              "reason": "https://api.worldmonitor.app/api-reference/aviationservice/listairportflights does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/scenario-engine",
+              "url": "https://api.worldmonitor.app/scenario-engine",
               "clicks": 0,
               "impressions": 6,
               "position": 11.666666666666666,
-              "reason": "https://api.penoptes.space/scenario-engine does not map to a page family"
+              "reason": "https://api.worldmonitor.app/scenario-engine does not map to a page family"
             },
             {
-              "url": "https://finance.penoptes.space/api-reference/thermalservice/listthermalescalations",
+              "url": "https://finance.worldmonitor.app/api-reference/thermalservice/listthermalescalations",
               "clicks": 0,
               "impressions": 5,
               "position": 14,
-              "reason": "https://finance.penoptes.space/api-reference/thermalservice/listthermalescalations does not map to a page family"
+              "reason": "https://finance.worldmonitor.app/api-reference/thermalservice/listthermalescalations does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/intelligenceservice/getcountryintelbrief",
+              "url": "https://happy.worldmonitor.app/api-reference/intelligenceservice/getcountryintelbrief",
               "clicks": 0,
               "impressions": 5,
               "position": 9,
-              "reason": "https://happy.penoptes.space/api-reference/intelligenceservice/getcountryintelbrief does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/intelligenceservice/getcountryintelbrief does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/api-reference/newsservice/getsummarizearticlecache",
+              "url": "https://commodity.worldmonitor.app/api-reference/newsservice/getsummarizearticlecache",
               "clicks": 0,
               "impressions": 4,
               "position": 5.75,
-              "reason": "https://commodity.penoptes.space/api-reference/newsservice/getsummarizearticlecache does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/api-reference/newsservice/getsummarizearticlecache does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/panels/latest-brief",
+              "url": "https://commodity.worldmonitor.app/panels/latest-brief",
               "clicks": 0,
               "impressions": 4,
               "position": 5.5,
-              "reason": "https://commodity.penoptes.space/panels/latest-brief does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/panels/latest-brief does not map to a page family"
             },
             {
-              "url": "https://docs.penoptes.space/",
+              "url": "https://docs.worldmonitor.app/",
               "clicks": 0,
               "impressions": 4,
               "position": 3.5,
-              "reason": "host docs.penoptes.space has no page family in the penoptes.space property"
+              "reason": "host docs.worldmonitor.app has no page family in the worldmonitor.app property"
             },
             {
-              "url": "https://api.penoptes.space/zh/relay-parameters",
+              "url": "https://api.worldmonitor.app/zh/relay-parameters",
               "clicks": 0,
               "impressions": 3,
               "position": 1,
-              "reason": "https://api.penoptes.space/zh/relay-parameters does not map to a page family"
+              "reason": "https://api.worldmonitor.app/zh/relay-parameters does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/zh/route-explorer",
+              "url": "https://api.worldmonitor.app/zh/route-explorer",
               "clicks": 0,
               "impressions": 3,
               "position": 4.333333333333334,
-              "reason": "https://api.penoptes.space/zh/route-explorer does not map to a page family"
+              "reason": "https://api.worldmonitor.app/zh/route-explorer does not map to a page family"
             },
             {
-              "url": "https://clerk.penoptes.space/",
+              "url": "https://clerk.worldmonitor.app/",
               "clicks": 0,
               "impressions": 3,
               "position": 75,
-              "reason": "host clerk.penoptes.space has no page family in the penoptes.space property"
+              "reason": "host clerk.worldmonitor.app has no page family in the worldmonitor.app property"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/climateservice/listclimatedisasters",
+              "url": "https://happy.worldmonitor.app/api-reference/climateservice/listclimatedisasters",
               "clicks": 0,
               "impressions": 3,
               "position": 4.333333333333334,
-              "reason": "https://happy.penoptes.space/api-reference/climateservice/listclimatedisasters does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/climateservice/listclimatedisasters does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/healthservice/listairqualityalerts",
+              "url": "https://happy.worldmonitor.app/api-reference/healthservice/listairqualityalerts",
               "clicks": 0,
               "impressions": 3,
               "position": 1.6666666666666665,
-              "reason": "https://happy.penoptes.space/api-reference/healthservice/listairqualityalerts does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/healthservice/listairqualityalerts does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/infrastructureservice/listinternettrafficanomalies",
+              "url": "https://happy.worldmonitor.app/api-reference/infrastructureservice/listinternettrafficanomalies",
               "clicks": 0,
               "impressions": 3,
               "position": 7.333333333333333,
-              "reason": "https://happy.penoptes.space/api-reference/infrastructureservice/listinternettrafficanomalies does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/infrastructureservice/listinternettrafficanomalies does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/api-reference/aviationservice/getyoutubelivestreaminfo",
+              "url": "https://api.worldmonitor.app/api-reference/aviationservice/getyoutubelivestreaminfo",
               "clicks": 0,
               "impressions": 2,
               "position": 9.5,
-              "reason": "https://api.penoptes.space/api-reference/aviationservice/getyoutubelivestreaminfo does not map to a page family"
+              "reason": "https://api.worldmonitor.app/api-reference/aviationservice/getyoutubelivestreaminfo does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/api-reference/consumerpricesservice/getconsumerpricebasketseries",
+              "url": "https://api.worldmonitor.app/api-reference/consumerpricesservice/getconsumerpricebasketseries",
               "clicks": 0,
               "impressions": 2,
               "position": 4,
-              "reason": "https://api.penoptes.space/api-reference/consumerpricesservice/getconsumerpricebasketseries does not map to a page family"
+              "reason": "https://api.worldmonitor.app/api-reference/consumerpricesservice/getconsumerpricebasketseries does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/api-reference/resilienceservice/getresilienceruntimemanifest",
+              "url": "https://api.worldmonitor.app/api-reference/resilienceservice/getresilienceruntimemanifest",
               "clicks": 0,
               "impressions": 2,
               "position": 4.5,
-              "reason": "https://api.penoptes.space/api-reference/resilienceservice/getresilienceruntimemanifest does not map to a page family"
+              "reason": "https://api.worldmonitor.app/api-reference/resilienceservice/getresilienceruntimemanifest does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/consumerpricesservice/listconsumerpricecategories",
+              "url": "https://happy.worldmonitor.app/api-reference/consumerpricesservice/listconsumerpricecategories",
               "clicks": 0,
               "impressions": 2,
               "position": 6,
-              "reason": "https://happy.penoptes.space/api-reference/consumerpricesservice/listconsumerpricecategories does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/consumerpricesservice/listconsumerpricecategories does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/infrastructureservice/listinternetddosattacks",
+              "url": "https://happy.worldmonitor.app/api-reference/infrastructureservice/listinternetddosattacks",
               "clicks": 0,
               "impressions": 2,
               "position": 8.5,
-              "reason": "https://happy.penoptes.space/api-reference/infrastructureservice/listinternetddosattacks does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/infrastructureservice/listinternetddosattacks does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/fr",
+              "url": "https://www.worldmonitor.app/fr",
               "clicks": 0,
               "impressions": 2,
               "position": 1,
-              "reason": "https://app.penoptes.space/fr does not map to a page family"
+              "reason": "https://www.worldmonitor.app/fr does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/desktop-app",
+              "url": "https://api.worldmonitor.app/desktop-app",
               "clicks": 0,
               "impressions": 1,
               "position": 7,
-              "reason": "https://api.penoptes.space/desktop-app does not map to a page family"
+              "reason": "https://api.worldmonitor.app/desktop-app does not map to a page family"
             },
             {
-              "url": "https://api.penoptes.space/zh/ai-intelligence",
+              "url": "https://api.worldmonitor.app/zh/ai-intelligence",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://api.penoptes.space/zh/ai-intelligence does not map to a page family"
+              "reason": "https://api.worldmonitor.app/zh/ai-intelligence does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/api-reference/climateservice/listairqualitydata",
+              "url": "https://commodity.worldmonitor.app/api-reference/climateservice/listairqualitydata",
               "clicks": 0,
               "impressions": 1,
               "position": 9,
-              "reason": "https://commodity.penoptes.space/api-reference/climateservice/listairqualitydata does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/api-reference/climateservice/listairqualitydata does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/api-reference/marketservice/getgoldintelligence",
+              "url": "https://commodity.worldmonitor.app/api-reference/marketservice/getgoldintelligence",
               "clicks": 0,
               "impressions": 1,
               "position": 6,
-              "reason": "https://commodity.penoptes.space/api-reference/marketservice/getgoldintelligence does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/api-reference/marketservice/getgoldintelligence does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/api-reference/marketservice/getsectorsummary",
+              "url": "https://commodity.worldmonitor.app/api-reference/marketservice/getsectorsummary",
               "clicks": 0,
               "impressions": 1,
               "position": 3,
-              "reason": "https://commodity.penoptes.space/api-reference/marketservice/getsectorsummary does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/api-reference/marketservice/getsectorsummary does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/panels/deduction",
+              "url": "https://commodity.worldmonitor.app/panels/deduction",
               "clicks": 0,
               "impressions": 1,
               "position": 47,
-              "reason": "https://commodity.penoptes.space/panels/deduction does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/panels/deduction does not map to a page family"
             },
             {
-              "url": "https://commodity.penoptes.space/releasing-cli?lat=257.2683&lon=36.0000&zoom=2.50&view=america&timeRange=7d&layers=economic%2Coutages%2Cnatural%2Cminerals",
+              "url": "https://commodity.worldmonitor.app/releasing-cli?lat=257.2683&lon=36.0000&zoom=2.50&view=america&timeRange=7d&layers=economic%2Coutages%2Cnatural%2Cminerals",
               "clicks": 0,
               "impressions": 1,
               "position": 10,
-              "reason": "https://commodity.penoptes.space/releasing-cli?lat=257.2683&lon=36.0000&zoom=2.50&view=america&timeRange=7d&layers=economic%2Coutages%2Cnatural%2Cminerals does not map to a page family"
+              "reason": "https://commodity.worldmonitor.app/releasing-cli?lat=257.2683&lon=36.0000&zoom=2.50&view=america&timeRange=7d&layers=economic%2Coutages%2Cnatural%2Cminerals does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/forecastservice/getforecasts",
+              "url": "https://happy.worldmonitor.app/api-reference/forecastservice/getforecasts",
               "clicks": 0,
               "impressions": 1,
               "position": 4,
-              "reason": "https://happy.penoptes.space/api-reference/forecastservice/getforecasts does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/forecastservice/getforecasts does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/marketservice/listcommodityquotes",
+              "url": "https://happy.worldmonitor.app/api-reference/marketservice/listcommodityquotes",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://happy.penoptes.space/api-reference/marketservice/listcommodityquotes does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/marketservice/listcommodityquotes does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/api-reference/supplychainservice/getshippingrates",
+              "url": "https://happy.worldmonitor.app/api-reference/supplychainservice/getshippingrates",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://happy.penoptes.space/api-reference/supplychainservice/getshippingrates does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/api-reference/supplychainservice/getshippingrates does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/global-procurement-intelligence",
+              "url": "https://happy.worldmonitor.app/global-procurement-intelligence",
               "clicks": 0,
               "impressions": 1,
               "position": 4,
-              "reason": "https://happy.penoptes.space/global-procurement-intelligence does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/global-procurement-intelligence does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/run",
+              "url": "https://happy.worldmonitor.app/run",
               "clicks": 0,
               "impressions": 1,
               "position": 6,
-              "reason": "https://happy.penoptes.space/run does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/run does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/zh/api-notifications",
+              "url": "https://happy.worldmonitor.app/zh/api-notifications",
               "clicks": 0,
               "impressions": 1,
               "position": 5,
-              "reason": "https://happy.penoptes.space/zh/api-notifications does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/zh/api-notifications does not map to a page family"
             },
             {
-              "url": "https://happy.penoptes.space/zh/premium-finance-search",
+              "url": "https://happy.worldmonitor.app/zh/premium-finance-search",
               "clicks": 0,
               "impressions": 1,
               "position": 8,
-              "reason": "https://happy.penoptes.space/zh/premium-finance-search does not map to a page family"
+              "reason": "https://happy.worldmonitor.app/zh/premium-finance-search does not map to a page family"
             },
             {
-              "url": "https://www.happy.penoptes.space/dashboard",
+              "url": "https://www.happy.worldmonitor.app/dashboard",
               "clicks": 0,
               "impressions": 1,
               "position": 3,
-              "reason": "host www.happy.penoptes.space has no page family in the penoptes.space property"
+              "reason": "host www.happy.worldmonitor.app has no page family in the worldmonitor.app property"
             },
             {
-              "url": "https://app.penoptes.space/app/docs/getting-started",
+              "url": "https://www.worldmonitor.app/app/docs/getting-started",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/app/docs/getting-started does not map to a page family"
+              "reason": "https://www.worldmonitor.app/app/docs/getting-started does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/auth/",
+              "url": "https://www.worldmonitor.app/auth/",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/auth/ does not map to a page family"
+              "reason": "https://www.worldmonitor.app/auth/ does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/chokepoint/panama-canal/",
+              "url": "https://www.worldmonitor.app/chokepoint/panama-canal/",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/chokepoint/panama-canal/ does not map to a page family"
+              "reason": "https://www.worldmonitor.app/chokepoint/panama-canal/ does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/desktop-app",
+              "url": "https://www.worldmonitor.app/desktop-app",
               "clicks": 0,
               "impressions": 1,
               "position": 6,
-              "reason": "https://app.penoptes.space/desktop-app does not map to a page family"
+              "reason": "https://www.worldmonitor.app/desktop-app does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/map-engine",
+              "url": "https://www.worldmonitor.app/map-engine",
               "clicks": 0,
               "impressions": 1,
               "position": 1,
-              "reason": "https://app.penoptes.space/map-engine does not map to a page family"
+              "reason": "https://www.worldmonitor.app/map-engine does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/panels/fsi",
+              "url": "https://www.worldmonitor.app/panels/fsi",
               "clicks": 0,
               "impressions": 1,
               "position": 5,
-              "reason": "https://app.penoptes.space/panels/fsi does not map to a page family"
+              "reason": "https://www.worldmonitor.app/panels/fsi does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/zh/military-tracking",
+              "url": "https://www.worldmonitor.app/zh/military-tracking",
               "clicks": 0,
               "impressions": 1,
               "position": 10,
-              "reason": "https://app.penoptes.space/zh/military-tracking does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/military-tracking does not map to a page family"
             },
             {
-              "url": "https://app.penoptes.space/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
+              "url": "https://www.worldmonitor.app/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural",
               "clicks": 0,
               "impressions": 1,
               "position": 2,
-              "reason": "https://app.penoptes.space/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural does not map to a page family"
+              "reason": "https://www.worldmonitor.app/zh/releasing-cli?lat=175.2683&lon=-108.0000&zoom=2.50&view=america&timeRange=7d&layers=conflicts%2Chotspots%2Csanctions%2Cweather%2Coutages%2Cnatural does not map to a page family"
             }
           ]
         },
         "topQueries": [
           {
-            "query": "penoptes",
+            "query": "world monitor",
             "brand": true,
             "clicks": 116886,
             "impressions": 162379,
@@ -3961,7 +3961,7 @@
             "position": 4.604733131923464
           },
           {
-            "query": "penoptes app",
+            "query": "world monitor app",
             "brand": true,
             "clicks": 23021,
             "impressions": 29463,
@@ -4003,7 +4003,7 @@
             "position": 7.736766516208453
           },
           {
-            "query": "penoptes github",
+            "query": "world monitor github",
             "brand": true,
             "clicks": 1691,
             "impressions": 12617,
@@ -4052,7 +4052,7 @@
             "position": 5.321864951768489
           },
           {
-            "query": "penoptes.space",
+            "query": "worldmonitor.app",
             "brand": true,
             "clicks": 4064,
             "impressions": 5365,
@@ -4797,7 +4797,7 @@
         "pageWithRedirect": 1271,
         "notFound404": 512,
         "crawledNotIndexed": 1245,
-        "source": "https://github.com/Eneja/penoptes/issues/7660"
+        "source": "https://github.com/koala73/worldmonitor/issues/7660"
       },
       {
         "exportedOn": "2026-09-24",
@@ -4805,7 +4805,7 @@
         "pageWithRedirect": 1685,
         "notFound404": 666,
         "crawledNotIndexed": 1486,
-        "source": "https://github.com/Eneja/penoptes/issues/8602#issuecomment-5811647867"
+        "source": "https://github.com/koala73/worldmonitor/issues/8602#issuecomment-5811647867"
       }
     ],
     "maxAgeDays": 35,

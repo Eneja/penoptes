@@ -89,7 +89,7 @@ export const NEWS_DASHBOARD_TOOLS: ToolDef[] = [{
 }, {
   name: 'analyze_news_headlines',
   title: 'Summarize or translate headlines',
-  description: 'Summarize up to 8 supplied headlines (mode brief, the default) or translate exactly one headline (mode translate) with the dashboard\'s LLM route, returning {summary, provider, model, tokens, fallback} or an error with errorType. The text is generated per call from the headlines and optional bodies (article snippets, up to 400 characters each, that ground the summary); nothing is fetched from WorldMonitor\'s own feeds. lang is the target language code for a translation and the output language for a brief (default en); geoContext adds a short framing hint. Requires a paid plan; one live LLM request, weight 2 on API plans, up to 25 s. Read-only.',
+  description: 'Summarize up to 8 supplied headlines (mode brief, the default) or translate exactly one headline (mode translate) with the dashboard\'s LLM route, returning {summary, provider, model, tokens, fallback} or an error with errorType. The text is generated per call from the headlines and optional bodies (article snippets, up to 400 characters each, that ground the summary); nothing is fetched from Penoptes\'s own feeds. lang is the target language code for a translation and the output language for a brief (default en); geoContext adds a short framing hint. Requires a paid plan; one live LLM request, weight 2 on API plans, up to 25 s. Read-only.',
   _outputBudgetBytes: 32768,
   _apiPaths: ['POST /api/news/v1/summarize-article'],
   inputSchema: {

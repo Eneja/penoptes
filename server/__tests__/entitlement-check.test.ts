@@ -1143,7 +1143,7 @@ describe("classifyBillingVerification (#5622)", () => {
     });
     // api/_user-api-key.test.mjs pins the same text for that file's own copy.
     expect(PAYMENT_FAILED_MESSAGE).toBe(
-      "Payment failed. Update your payment method at https://app.penoptes.space/dashboard?billing=portal to restore access.",
+      "Your access is paused. Enter an access code at https://app.penoptes.space/access to restore access.",
     );
   });
 

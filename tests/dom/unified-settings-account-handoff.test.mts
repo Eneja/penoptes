@@ -444,11 +444,11 @@ describe('UnifiedSettings real auth-subscription handoff', () => {
 
     try {
       settings.open('account');
-      expect(internal.overlay.textContent).toContain('Checking your plan');
+      expect(internal.overlay.textContent).toContain('Checking your access');
 
       vi.advanceTimersByTime(12_000);
 
-      expect(internal.overlay.textContent).toContain('Checking your plan');
+      expect(internal.overlay.textContent).toContain('Checking your access');
       expect(internal.overlay.textContent).not.toContain('Plan status unavailable');
     } finally {
       vi.useRealTimers();
@@ -461,7 +461,7 @@ describe('UnifiedSettings real auth-subscription handoff', () => {
     entitlementMocks.verificationStatus = 'pending';
     settings.open('account');
 
-    expect(internal.overlay.textContent).toContain('Checking your plan');
+    expect(internal.overlay.textContent).toContain('Checking your access');
     expect(internal.overlay.querySelector('.retry-plan-status-btn')).toBeNull();
 
     emitEntitlementVerification('unavailable');

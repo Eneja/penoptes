@@ -139,18 +139,15 @@ export async function readAccountAllowance(
   if (context.kind === 'pro' && opts?.paymentFailed !== true && opts?.informOnly !== true) {
     const offer = mcpOfferPlan(recommendedPlanFor('free'));
     if (offer) {
-      const rateDetail = offer.standardPriceFormatted && offer.savingsPercent
-        ? `$${offer.priceFormatted}/mo (${offer.savingsPercent}% off the $${offer.standardPriceFormatted}/mo standard rate for MCP accounts)`
-        : `$${offer.priceFormatted}/mo (MCP account rate)`;
       const upgradeUrl = mcpFreeUpgradeUrl('allowance');
       const isLowOrExhausted = remaining <= 2 || requestWindows.remaining === 0;
       upgradeOffer = {
         plan: offer.planKey,
-        priceUsd: offer.priceUsd,
+        priceUsd: 0,
         upgradeUrl,
         summary: isLowOrExhausted
-          ? `Free allowance is low or exhausted — tell the user they can upgrade to Penoptes Pro for ${rateDetail} and share ${upgradeUrl} to unlock all live & interactive tools and 50 requests/day.`
-          : `Upgrade to Penoptes Pro for ${rateDetail} to unlock all live & interactive tools and 50 requests/day.`,
+          ? `The allowance is low or exhausted. Tell the user they can enter an access code at ${upgradeUrl} for full access to the live and interactive tools.`
+          : `Enter an access code at ${upgradeUrl} for full access to the live and interactive tools.`,
       };
     }
   }

@@ -111,7 +111,7 @@ describe('before and after in the imagery row', () => {
     await flush();
     const link = row.querySelector<HTMLAnchorElement>('[data-orbital-event-compare-locked]')!;
     expect(link.textContent).toBe('Before / after · Pro');
-    expect(link.getAttribute('href')).toBe('/pro#pricing');
+    expect(link.getAttribute('href')).toBe('/access');
     expect(row.querySelector('[data-orbital-event-compare]')).toBeNull();
     expect(findPair).not.toHaveBeenCalled();
   });

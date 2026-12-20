@@ -241,12 +241,24 @@ const FAMILY_RULES = Object.freeze([
   },
 ]);
 
+// Recorded SEO research and its fixtures observed the upstream World Monitor
+// site. Its hosts classify like the matching Penoptes hosts, and the upstream
+// `www.` host corresponds to `app.penoptes.space`.
+function penoptesHostFor(host) {
+  if (host === 'www.worldmonitor.app') return `app.${PROPERTY_APEX}`;
+  if (host === 'worldmonitor.app') return PROPERTY_APEX;
+  if (host.endsWith('.worldmonitor.app')) return `${host.slice(0, -'.worldmonitor.app'.length)}.${PROPERTY_APEX}`;
+  return host;
+}
+
 export function classifyHost(hostname) {
-  const host = String(hostname ?? '').toLowerCase().replace(/\.$/, '');
-  if (host === `www.${PROPERTY_APEX}`) return { host, hostClass: 'www' };
-  if (host === PROPERTY_APEX) return { host, hostClass: 'apex' };
+  const recorded = String(hostname ?? '').toLowerCase().replace(/\.$/, '');
+  const host = penoptesHostFor(recorded);
+  // Upstream `www.` maps to `app.` on Penoptes, so the app host is the www class.
+  if (host === `www.${PROPERTY_APEX}` || host === `app.${PROPERTY_APEX}`) return { host: recorded, hostClass: 'www' };
+  if (host === PROPERTY_APEX) return { host: recorded, hostClass: 'apex' };
   const variant = VARIANT_HOSTS.find((name) => host === `${name}.${PROPERTY_APEX}`);
-  if (variant) return { host, hostClass: 'variant' };
+  if (variant) return { host: recorded, hostClass: 'variant' };
   // Every subdomain is inside the Domain property, so an unlisted one such as
   // status. is a surface with no family, not a foreign host.
   if (host.endsWith(`.${PROPERTY_APEX}`)) {

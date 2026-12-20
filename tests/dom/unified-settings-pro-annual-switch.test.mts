@@ -206,128 +206,31 @@ async function renderSettled(): Promise<string> {
 describe('UnifiedSettings Pro Monthly -> Pro Yearly switch', () => {
   afterEach(() => { vi.useRealTimers(); startProAnnualSwitch.mockClear(); });
 
-  it('offers the switch with the offer line while the promotion runs', async () => {
-    vi.useFakeTimers({ toFake: ['Date'], now: DURING_OFFER });
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    const html = await renderSettled();
-    expect(html).toContain('<button type="button" class="switch-to-yearly-btn">Switch to yearly</button>');
-    // The 70% is against twelve monthly payments, so the monthly price sits beside it.
-    expect(html).toContain('Black Friday: $12.00 a month instead of $39.99, billed yearly. That is 70% less than paying monthly for your first year. Renews at $359.99 a year. Cancel anytime.');
-  });
-
-  it('keeps the switch at list price after the promotion, without the offer line', async () => {
-    vi.useFakeTimers({ toFake: ['Date'], now: AFTER_OFFER });
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    const html = await renderSettled();
-    expect(html).toContain('Switch to yearly');
-    expect(html).not.toContain('Black Friday');
-  });
-
   it.each([
+    ['pro_monthly', 'active'],
     ['pro_annual', 'active'],
     ['pro_business_monthly', 'active'],
     ['api_starter', 'active'],
     ['pro_monthly', 'on_hold'],
-  ] as const)('does not offer the switch to %s (%s)', async (planKey, status) => {
+  ] as const)('offers no yearly switch or price offer to %s (%s)', async (planKey, status) => {
     vi.useFakeTimers({ toFake: ['Date'], now: DURING_OFFER });
     subscriptionLoaded = true;
     mockSubscription = proSubscription(planKey, status);
     const html = await renderSettled();
     expect(html).not.toContain('switch-to-yearly-btn');
-    expect(html).not.toContain('Black Friday');
+    expect(html).not.toContain('upgrade-pro-offer-line');
+    expect(html).not.toMatch(/\$\d/);
   });
 
-  it('drops the offer line at the promotion end while Settings stays open, and keeps the switch', async () => {
+  it('starts no offer expiry timer while Settings is open', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'], now: PROMO.endsAtMs - 60_000 });
     subscriptionLoaded = true;
     mockSubscription = proSubscription('pro_monthly');
     settings.open('account');
     const internal = settings as unknown as SettingsInternals;
     await internal.switchPromoPricesLoad;
-    expect(internal.overlay.querySelector('.upgrade-pro-offer-line')).not.toBeNull();
-
-    vi.advanceTimersByTime(60_000);
-
+    expect(internal.switchPromoExpiryTimer ?? null).toBeNull();
     expect(internal.overlay.querySelector('.upgrade-pro-offer-line')).toBeNull();
-    expect(internal.overlay.querySelector('.switch-to-yearly-btn')).not.toBeNull();
-  });
-
-  // Settings can render before the full catalog arrives: the offer line then
-  // shows its raw key, and the catalog-loaded healer only knows the template.
-  // The line must be rebuilt with its prices, not left with {{placeholders}}.
-  it('rebuilds the offer line with its prices when the catalog finishes loading', async () => {
-    vi.useFakeTimers({ toFake: ['Date'], now: DURING_OFFER });
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    await internal.switchPromoPricesLoad;
-    internal.replaceUpgradeSection();
-    const line = internal.overlay.querySelector<HTMLElement>('.upgrade-pro-offer-line')!;
-    line.textContent = 'settings.account.switchYearly.offerLine';
-    window.dispatchEvent(new Event(I18N_RESOURCES_LOADED_EVENT));
-    const healed = internal.overlay.querySelector<HTMLElement>('.upgrade-pro-offer-line')!.textContent ?? '';
-    expect(healed).not.toContain('{{');
-    expect(healed).toContain('$12.00 a month instead of $39.99');
-  });
-
-  it('clears the offer expiry timer when Settings closes', async () => {
-    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'], now: PROMO.endsAtMs - 60_000 });
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    await internal.switchPromoPricesLoad;
-    expect(internal.switchPromoExpiryTimer).not.toBeNull();
-    settings.close();
-    expect(internal.switchPromoExpiryTimer).toBeNull();
-  });
-
-  it('opens the switch flow for the subscription plan on click', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.switch-to-yearly-btn')!.click();
-    await vi.waitFor(() => expect(startProAnnualSwitch).toHaveBeenCalledTimes(1));
-    expect(startProAnnualSwitch.mock.calls[0]?.[0]).toBe('pro_monthly');
-  });
-
-  // The dialog takes focus; a keyboard user who dismisses it lands back on
-  // the button that opened it, even after the section re-rendered.
-  it('returns focus to the switch button when the switch dialog is dismissed', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.switch-to-yearly-btn')!.click();
-    await vi.waitFor(() => expect(startProAnnualSwitch).toHaveBeenCalledTimes(1));
-    const onDismiss = startProAnnualSwitch.mock.calls[0]?.[2];
-    expect(typeof onDismiss).toBe('function');
-    const original = internal.overlay.querySelector<HTMLButtonElement>('.switch-to-yearly-btn');
-    (document.activeElement as HTMLElement | null)?.blur();
-    internal.replaceUpgradeSection();
-    onDismiss!();
-    const button = internal.overlay.querySelector<HTMLButtonElement>('.switch-to-yearly-btn');
-    expect(button).not.toBeNull();
-    expect(button).not.toBe(original);
-    expect(document.activeElement).toBe(button);
-  });
-
-  it('leaves focus alone when Settings has closed before the dialog is dismissed', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.switch-to-yearly-btn')!.click();
-    await vi.waitFor(() => expect(startProAnnualSwitch).toHaveBeenCalledTimes(1));
-    settings.close();
-    const outside = document.createElement('button');
-    document.body.appendChild(outside);
-    outside.focus();
-    startProAnnualSwitch.mock.calls[0]?.[2]?.();
-    expect(document.activeElement).toBe(outside);
+    expect(startProAnnualSwitch).not.toHaveBeenCalled();
   });
 });

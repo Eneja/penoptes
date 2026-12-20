@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Access — Penoptes</title>
+    <style>
+      *{box-sizing:border-box;margin:0;padding:0}
+      :root{--bg:#0a0a0a;--card:#111;--line:#242424;--text:#e8e8e8;--muted:#8a8a8a;--accent:#2d8a6e;--bad:#ef4444;--ok:#4ade80}
+      body{font-family:ui-monospace,'SF Mono','Cascadia Code','JetBrains Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+      .brand{display:flex;align-items:center;gap:.6rem;margin-bottom:1.75rem;color:var(--accent);font-weight:700;letter-spacing:.18em}
+      .brand span.mark{display:inline-grid;place-items:center;width:2rem;height:2rem;border:1px solid var(--accent);border-radius:50%}
+      .card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);padding:2rem}
+      h1{font-size:1.05rem;font-weight:600;margin-bottom:.6rem}
+      h2{font-size:.9rem;font-weight:600;margin-bottom:.5rem}
+      p{font-size:.82rem;color:var(--muted);line-height:1.6}
+      section+section{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+      label{display:block;font-size:.75rem;color:var(--muted);margin:.9rem 0 .35rem}
+      input{width:100%;padding:.7rem;background:#0b0b0b;border:1px solid var(--line);color:var(--text);font:inherit;font-size:.9rem}
+      input:focus{outline:1px solid var(--accent)}
+      button{width:100%;margin-top:.9rem;padding:.7rem;background:var(--accent);color:#fff;border:none;font:inherit;font-size:.88rem;cursor:pointer;font-weight:500}
+      button:disabled{opacity:.5;cursor:default}
+      button.secondary{background:none;border:1px solid var(--line);color:var(--text)}
+      .link{background:none;color:var(--muted);margin-top:.6rem;padding:.25rem;font-size:.78rem;text-decoration:underline}
+      .msg{font-size:.8rem;margin-top:.7rem;line-height:1.5;min-height:1em}
+      .msg.error{color:var(--bad)}
+      .msg.ok{color:var(--ok)}
+      .account{color:var(--text);overflow-wrap:anywhere}
+      [hidden]{display:none!important}
+    </style>
+  </head>
+  <body>
+    <div class="brand"><span class="mark">P</span>PENOPTES</div>
+    <main class="card">
+      <div id="loading"><p>Loading…</p></div>
+
+      <div id="granted" hidden>
+        <h1>You have access</h1>
+        <p>Your access to Penoptes is active.</p>
+        <button type="button" id="openDashboard">Open the dashboard</button>
+        <a href="/admin" id="adminLink" hidden><button type="button" class="secondary">Open the admin page</button></a>
+        <button type="button" class="link" id="signOutGranted">Sign out</button>
+      </div>
+
+      <div id="gate" hidden>
+        <h1>Penoptes is private</h1>
+        <p>Access is by invitation. Sign in with an invited account and enter your access code, or use a guest key.</p>
+
+        <section id="signedOut">
+          <h2>Account access</h2>
+          <p>Sign in with the email address that received your invitation.</p>
+          <button type="button" id="signIn">Sign in</button>
+        </section>
+
+        <section id="signedIn" hidden>
+          <h2>Enter your access code</h2>
+          <p>Signed in as <span class="account" id="account"></span>.</p>
+          <form id="codeForm">
+            <label for="code">Access code</label>
+            <input id="code" name="code" autocomplete="one-time-code" spellcheck="false" placeholder="PNX-XXXX-XXXX-XXXX-XXXX" required />
+            <button type="submit" id="redeem">Activate access code</button>
+          </form>
+          <p class="msg" id="codeMsg" role="status"></p>
+          <button type="button" class="link" id="signOut">Use a different account</button>
+        </section>
+
+        <section>
+          <h2>Guest key</h2>
+          <p>A guest key unlocks Pro panels and AI features in this browser. Alerts, digests, and saved dashboards need an account.</p>
+          <form id="guestForm">
+            <label for="guestKey">Guest key</label>
+            <input id="guestKey" name="guestKey" autocomplete="off" spellcheck="false" placeholder="pnx_…" required />
+            <button type="submit" class="secondary" id="useGuest">Use guest key</button>
+          </form>
+          <p class="msg" id="guestMsg" role="status"></p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/access-main.ts" nonce="wm-static-bootstrap"></script>
+  </body>
+</html>

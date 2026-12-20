@@ -6,7 +6,6 @@
  * panels, and drives map overlays via `MapContainer` primitives.
  */
 
-import { WEB_APP_ORIGIN } from '@/config/web-origin';
 import { openExternalUrl } from '@/services/external-navigation';
 import { CountryPicker } from './CountryPicker';
 import { Hs2Picker } from './Hs2Picker';
@@ -394,7 +393,7 @@ export class RouteExplorer {
         });
         void import('@/services/upgrade-flow')
           .then((m) => m.openUpgradePlans())
-          .catch(() => openExternalUrl(`${WEB_APP_ORIGIN}/pro`));
+          .catch(() => openExternalUrl('https://app.penoptes.space/access'));
       }, { once: true });
     }
   }

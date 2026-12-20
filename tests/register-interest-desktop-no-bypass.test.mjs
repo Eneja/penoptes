@@ -216,7 +216,7 @@ describe('LeadsService.registerInterest has no desktop bypass', () => {
       appVersion: '2.8.0',
     });
     assert.equal(calls.resend.length, 1);
-    assert.ok(calls.resend[0].html.includes('https://penoptes.space/pro?ref=ref123'));
+    assert.ok(calls.resend[0].html.includes('https://app.penoptes.space/access?ref=ref123'));
 
     const touched = [...redis.redis.keys(), ...redis.sortedSets.keys()];
     assert.deepEqual(touched.filter((key) => key.includes('#desktop')), [], 'no desktop-scoped rate-limit key may remain');

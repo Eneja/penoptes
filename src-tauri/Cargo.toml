@@ -1,5 +1,5 @@
 [package]
-name = "world-monitor"
+name = "penoptes"
 version = "2.11.11"
 description = "Penoptes desktop application"
 authors = ["Penoptes"]

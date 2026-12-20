@@ -80,11 +80,11 @@ describe('SERVER_INSTRUCTIONS — internal consistency (#6716)', () => {
     );
   });
 
-  it('advertises the free taste only alongside the cache-backed restriction', () => {
+  it('advertises the limited allowance only alongside the cache-backed restriction', () => {
     // The allowance covers cache-backed tools only; dispatch refuses anything
     // that fetches downstream with -32002 upgrade-required. Promising a free
     // taste without that qualifier sends agents at tools they cannot call.
-    const accessStanza = STANZAS.find((line) => /free taste/i.test(line));
+    const accessStanza = STANZAS.find((line) => /limited allowance of CACHED-data tools/i.test(line));
     assert.ok(accessStanza, 'the access stanza must exist');
     assert.match(accessStanza, /CACHED-data|cache-backed/i);
     assert.match(accessStanza, /live-fetch tools stay Pro-only|upgrade-required/i);

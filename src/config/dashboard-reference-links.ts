@@ -31,10 +31,7 @@ export function resolveDashboardSiteOrigin(options: {
 }
 
 export const DASHBOARD_EXTERNAL_SITE_LINKS = [
-  { label: 'Blog', href: 'https://app.penoptes.space/blog/' },
   { label: 'Docs', href: 'https://app.penoptes.space/docs/documentation' },
   { label: 'Status', href: 'https://status.penoptes.space/' },
   { label: 'GitHub', href: 'https://github.com/Eneja/penoptes' },
-  { label: 'X', href: 'https://x.com/worldmonitorai' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@WorldMonitorai' },
 ] as const;

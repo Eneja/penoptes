@@ -12,4 +12,4 @@
  * `components` and `utils`, and the checkout-return builders are unit-tested
  * without the browser service graph.
  */
-export const WEB_APP_ORIGIN = 'https://penoptes.space';
+export const WEB_APP_ORIGIN = 'https://app.penoptes.space';

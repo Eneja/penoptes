@@ -373,8 +373,6 @@ function noticeHtml(args: {
     </div>
     <div style="background: #0a0a0a; border-top: 1px solid #1a1a1a; padding: 20px 36px; text-align: center;">
       <div style="margin-bottom: 12px;">
-        <a href="https://x.com/worldmonitorai" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">X / Twitter</a>
-        <a href="https://www.youtube.com/@WorldMonitorai" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">YouTube</a>
         <a href="https://github.com/Eneja/penoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
       </div>
       <p style="font-size: 10px; color: #444; margin: 0; line-height: 1.5;">

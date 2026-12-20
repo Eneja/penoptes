@@ -213,9 +213,22 @@ async function restoreKeySessionHints(widgetKey: string, proKey: string): Promis
   if (status && generation === hintGeneration) applyHints(status);
 }
 
+/** A Penoptes guest key accepted by the server unlocks Pro panels in this browser. */
+async function restoreGuestKeyHint(): Promise<void> {
+  try {
+    const response = await fetch('/api/access/status', { credentials: 'same-origin', cache: 'no-store' });
+    if (!response.ok) return;
+    const status = await response.json() as { guest?: unknown };
+    if (status?.guest === true) applyHints({ pro: true });
+  } catch {
+    // The server still enforces access on every request.
+  }
+}
+
 function migrateLegacyKeyStorage(): void {
   if (migrationStarted || typeof window === 'undefined') return;
   migrationStarted = true;
+  void restoreGuestKeyHint();
   const widgetKey = readLegacySessionKey('wm-widget-key');
   const proKey = readLegacySessionKey('wm-pro-key');
   // Never awaited: auth and bootstrap init must not wait on this.

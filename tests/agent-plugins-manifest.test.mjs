@@ -130,7 +130,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
     assert.equal(typeof mcp.mcpServers, 'object');
     assert.ok(mcp.mcpServers);
     const expected = {
-      worldmonitor: serverCard.url ?? serverCard.serverUrl,
+      penoptes: serverCard.url ?? serverCard.serverUrl,
       'worldmonitor-docs': docsServerCard.url ?? docsServerCard.serverUrl,
     };
     assert.deepEqual(Object.keys(mcp.mcpServers).sort(), Object.keys(expected).sort());
@@ -147,7 +147,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
 
   it('Google client manifests name the same servers, transport keys and version', () => {
     const expected = {
-      worldmonitor: serverCard.url ?? serverCard.serverUrl,
+      penoptes: serverCard.url ?? serverCard.serverUrl,
       'worldmonitor-docs': docsServerCard.url ?? docsServerCard.serverUrl,
     };
     // Each client spells the Streamable HTTP URL key differently: Antigravity reads

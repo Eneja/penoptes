@@ -1,11 +1,11 @@
 ---
 title: "关于 Penoptes"
-description: "Penoptes 是免费、开源的实时全球情报仪表盘，在一张实时地图上关联地缘政治、市场、能源、航运与网络安全信号，并提供警报、API 与 Pro AI 分析师。由 Anghami 联合创始人 Elie Habib 打造，190+ 个国家的 200 万+ 用户正在使用。"
+description: "Penoptes 是仅限受邀用户使用的开源实时全球情报仪表盘，在一张实时地图上关联地缘政治、市场、能源、航运与网络安全信号，并提供警报、API 与 AI 分析师。它基于开源项目 World Monitor 构建，由 Parker Alliance 运营。"
 ---
 
 {/* 规范版「关于」页面，与英文版 /about 保持同一结构。英文版的库存计数由 `npm run product:facts` 生成；本页刻意不写库存数字，因为没有生成器维护它们。Pro 价格由同一生成器的调价逻辑改写。 */}
 
-Penoptes 是一个免费、开源（AGPL-3.0）的实时全球情报仪表盘。它把世界的原始信号——船舶、飞机、卫星、警报、海底电缆、市场，以及经过来源标注的新闻与 OSINT 信息——汇聚到一张实时地图上，并在信号相互印证、形成真正重要的事件时发出提示。[超过 200 万用户](https://siliconcanals.com/sc-n-anghami-ceos-side-project-world-monitor-now-has-2-million-users-tracking-conflicts-in-real-time/)遍布 190+ 个国家，无需账户，也没有试用期限。
+Penoptes 是一个仅限受邀用户使用的开源（AGPL-3.0）实时全球情报仪表盘。它把世界的原始信号——船舶、飞机、卫星、警报、海底电缆、市场，以及经过来源标注的新闻与 OSINT 信息——汇聚到一张实时地图上，并在信号相互印证、形成真正重要的事件时发出提示。它基于 Elie Habib 开发的 [World Monitor](https://github.com/koala73/worldmonitor)。使用需要邀请，以及访问码或访客密钥。
 
 每个数字都有出处，每种方法都有文档。等到它成为新闻时，你早已知晓。
 
@@ -80,11 +80,11 @@ Penoptes 没有新闻编辑室，也没有人工编辑。它依靠方法论。
 - **签名 Webhook**：咽喉要道中断、国家风险激增、突发新闻、市场异动与自然灾害
 - **[智能体技能](https://app.penoptes.space/agent/)**：适用于 Claude、ChatGPT、Cursor 及任何 MCP 客户端
 
-## 免费版是观测站，Pro 是作战室
+## 使用访问码可用的功能
 
-免费仪表盘是完整的产品，而非试用：除结构韧性外的全部地图图层、全部六个监测台、国家简报、咽喉要道、级联分析、突发警报流程与关注列表。
+Penoptes 为私有、仅限邀请的服务。持有访问码的受邀账户可以使用全部地图图层、全部六个监测台、国家简报、咽喉要道、级联分析、突发警报流程与关注列表。
 
-**[Penoptes Pro](https://app.penoptes.space/pro)** 起价每月 $39.99，增加决策层：
+[访问码](https://app.penoptes.space/access)还可解锁决策层：
 
 - **Penoptes Analyst**：跨实时服务、带引用的 AI 分析师
 - **Scenario Engine**（每小时运行）与 **Route Explorer**
@@ -95,15 +95,13 @@ Penoptes 没有新闻编辑室，也没有人工编辑。它依靠方法论。
 - **自定义组件构建器**与**结构韧性**地图图层
 - **MCP 访问**：通过 OAuth 连接 Claude、ChatGPT 等 AI 客户端
 
-Pro Business 增加商业许可与数据导出。API 套餐增加 REST 与 SDK 密钥、调用配额和 Webhook，API Business 另含再分发权。Enterprise 增加 SSO、团队工作区、白标面板以及本地或隔离网络部署。参见[定价](https://app.penoptes.space/pro#pricing)与[许可范围](/zh/eula)。
+账户访问码包含数据导出、提醒、摘要和已保存的仪表盘。参见[访问权限](https://app.penoptes.space/access)与[许可范围](/zh/eula)。
 
 ## 起源
 
-{/* Traction: 2M+ 用户引自 Silicon Canals；国家覆盖与首页/llms.txt 一致（190+）；GitHub 星标通过 shields.io（GitHub API）实时渲染。 */}
+Penoptes 基于 World Monitor，后者始于 2026 年 1 月的一个周末项目。Elie Habib——音乐流媒体平台 Anghami 的联合创始人兼 CEO——在短短几天内构建了第一个版本，以验证能否将一天纷乱的地缘政治新闻在一张地图上呈现得清晰易读。他公开发布了一次，随后便将注意力转向别处。
 
-Penoptes 始于 2026 年 1 月的一个周末项目。Elie Habib——音乐流媒体平台 Anghami 的联合创始人兼 CEO——在短短几天内构建了第一个版本，以验证能否将一天纷乱的地缘政治新闻在一张地图上呈现得清晰易读。他公开发布了一次，随后便将注意力转向别处。
-
-但它并未就此沉寂。随着 2026 年全球局势不断升级，该仪表盘在第一周就触达了数十万用户，此后更增长到遍布 [190+ 个国家的 200 万+ 用户](https://siliconcanals.com/sc-n-anghami-ceos-side-project-world-monitor-now-has-2-million-users-tracking-conflicts-in-real-time/)——其中大多数人远非通常的情报工具用户群体。如今它已是 GitHub 上星标最多的开源 OSINT 项目之一（[![GitHub Repo stars](https://img.shields.io/github/stars/koala73/worldmonitor)](https://github.com/Eneja/penoptes/stargazers)）。
+但它并未就此沉寂。随着 2026 年全球局势不断升级，该仪表盘在第一周就触达了数十万用户，此后更增长到遍布 [190+ 个国家的 200 万+ 用户](https://siliconcanals.com/sc-n-anghami-ceos-side-project-world-monitor-now-has-2-million-users-tracking-conflicts-in-real-time/)——其中大多数人远非通常的情报工具用户群体。如今它已是 GitHub 上星标最多的开源 OSINT 项目之一（[![GitHub Repo stars](https://img.shields.io/github/stars/koala73/worldmonitor)](https://github.com/koala73/worldmonitor/stargazers)）。
 
 ## 使命
 
@@ -111,23 +109,25 @@ Penoptes 始于 2026 年 1 月的一个周末项目。Elie Habib——音乐流�
 
 ## 由谁打造
 
-Penoptes 由 [Elie Habib](https://x.com/eliehabib) 打造，他是 Anghami 的联合创始人兼 CEO——Anghami 是首家在纳斯达克上市的阿拉伯科技公司。该平台以 AGPL-3.0-only 开源，参见[许可证](/zh/license)和[商标政策](/zh/trademark-policy)。官方维护的代码仓库是 [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes)；其他副本与名称相近的产品均[与本项目无关](https://app.penoptes.space/world-monitor.md)。
+Penoptes 由 Parker Alliance 运营。它基于 [World Monitor](https://github.com/koala73/worldmonitor)，后者由 Elie Habib 打造，他是 Anghami 的联合创始人兼 CEO——Anghami 是首家在纳斯达克上市的阿拉伯科技公司。该平台以 AGPL-3.0-only 开源，参见[许可证](/zh/license)和[商标政策](/zh/trademark-policy)。官方维护的代码仓库是 [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes)；其他副本与名称相近的产品均[与本项目无关](https://app.penoptes.space/world-monitor.md)。
 
 ## 媒体报道
 
+以下报道介绍的是 World Monitor，即 Penoptes 所基于的开源项目。
+
 - [WIRED — 一位音乐流媒体 CEO 如何在业余时间打造出一张开源的全球威胁地图](https://www.wired.com/story/world-monitor-elie-habib/)
-- [The Atlantic — 刷末日新闻的时代结束了：Penoptes 如何把浏览器变成作战室](https://www.theatlantic.com/technology/2026/03/world-monitor-situation-meme/686389/)
+- [The Atlantic — 刷末日新闻的时代结束了：World Monitor 如何把浏览器变成作战室](https://www.theatlantic.com/technology/2026/03/world-monitor-situation-meme/686389/)
 - [El País — 在 AI 打造的平台上直播关注中东冲突的风险](https://elpais.com/tecnologia/2026-03-16/el-riesgo-de-seguir-en-directo-el-conflicto-de-oriente-proximo-en-plataformas-hechas-con-ia-hacen-que-parezca-casi-como-un-videojuego.html)
 - [The Economic Times — 上帝视角：AI 战争仪表盘的崛起](https://m.economictimes.com/tech/artificial-intelligence/gods-view-the-rise-of-ai-war-dashboards/articleshow/129553559.cms)
 - [Arabian Business — Anghami 联合创始人追踪全球危机的 AI 工具吸引数百万用户](https://www.arabianbusiness.com/business/technology/exclusive-anghami-co-founders-ai-tool-tracking-global-crises-draws-millions-of-users)
-- [Entrepreneur Middle East — Elie Habib 如何打造 Penoptes 以实时追踪全球事件](https://mena.entrepreneur.com/business-news/how-elie-habib-built-world-monitor-to-track-global-events-in-real-time)
+- [Entrepreneur Middle East — Elie Habib 如何打造 World Monitor 以实时追踪全球事件](https://mena.entrepreneur.com/business-news/how-elie-habib-built-world-monitor-to-track-global-events-in-real-time)
 - [Silicon Canals — Anghami CEO 的副业项目如今拥有 200 万用户](https://siliconcanals.com/sc-n-anghami-ceos-side-project-world-monitor-now-has-2-million-users-tracking-conflicts-in-real-time/)
 - [L'Orient Today — Anghami CEO 的副业项目如何成为地缘政治研究的首选](https://today.lorientlejour.com/article/1496089/world-monitor-how-anghami-ceos-side-project-became-a-go-to-for-geopolitics-research.html)
 
 ## 探索
 
 - [仪表盘](https://app.penoptes.space/dashboard) — 实时地图
-- [Pro](https://app.penoptes.space/pro) — 决策层
+- [Pro](https://app.penoptes.space/access) — 决策层
 - [文档](/zh/documentation) — API、MCP 与平台指南
 - [覆盖目录](https://app.penoptes.space/reference/coverage/) — 按名称列出每个面板、图层与工具
 - [数据来源](https://app.penoptes.space/sources/) — 全部经过标注的数据提供方
@@ -136,4 +136,4 @@ Penoptes 由 [Elie Habib](https://x.com/eliehabib) 打造，他是 Anghami 的�
 
 ## 联系
 
-一般咨询与支持：[support@penoptes.space](mailto:support@penoptes.space)。企业与合作：[enterprise@penoptes.space](mailto:enterprise@penoptes.space)。所有渠道请参见[支持与联系](/zh/support)。
+一般咨询与支持：[support@penoptes.space](mailto:support@penoptes.space)。法律事务：[legal@penoptes.space](mailto:legal@penoptes.space)。所有渠道请参见[支持与联系](/zh/support)。

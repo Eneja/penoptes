@@ -272,7 +272,7 @@ describe('TripAssessmentDialog', () => {
     open({ fetcher: async () => fail(403, { error: 'UPGRADE_REQUIRED' }), deliver });
     click('.trip-assessment-markdown');
     await tick(); await tick();
-    expect(error().textContent).toBe('The trip assessment is included in the Pro Business, API Business and Enterprise plans.');
+    expect(error().textContent).toBe('The trip assessment requires an access code.');
     expect(deliver).not.toHaveBeenCalled();
     expect(q<HTMLButtonElement>('.trip-assessment-markdown').disabled).toBe(false);
   });

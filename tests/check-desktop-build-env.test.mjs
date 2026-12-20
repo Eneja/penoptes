@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -279,7 +280,7 @@ describe('check-desktop-build-env', () => {
   });
 
   it('exercises the CLI success and failure paths', () => {
-    const script = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../scripts/check-desktop-build-env.mjs');
+    const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../scripts/check-desktop-build-env.mjs');
     const validRoot = fixtureRoot();
     const output = execFileSync(process.execPath, [script, '--root', validRoot], { encoding: 'utf8' });
     assert.match(output, /desktop build env OK/);
@@ -292,7 +293,7 @@ describe('check-desktop-build-env', () => {
   });
 
   it('holds against the real workflows and SPA source', () => {
-    const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
     assert.deepEqual(checkDesktopBuildEnv(repoRoot), []);
   });
 });

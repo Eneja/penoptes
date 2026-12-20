@@ -30,8 +30,13 @@ async function appendedScriptSources(): Promise<string[]> {
 }
 
 describe('VITE_ANALYTICS_ENABLED', () => {
-  it('loads the Umami script when unset', async () => {
+  it('keeps the Umami script off when unset, because analytics is opt-in', async () => {
     vi.stubEnv('VITE_ANALYTICS_ENABLED', undefined);
+    expect(await appendedScriptSources()).not.toContain(UMAMI_SCRIPT_SRC);
+  });
+
+  it('loads the Umami script when set to true', async () => {
+    vi.stubEnv('VITE_ANALYTICS_ENABLED', 'true');
     expect(await appendedScriptSources()).toContain(UMAMI_SCRIPT_SRC);
   });
 
@@ -87,14 +92,18 @@ describe('VITE_COUNTRY_OVERRIDES_URL', () => {
     return urls;
   }
 
-  it('fetches overrides from the CDN when unset', async () => {
+  it('fetches the bundled overrides when unset', async () => {
     vi.stubEnv('VITE_COUNTRY_OVERRIDES_URL', undefined);
-    expect(await requestedUrls()).toContain(CDN_OVERRIDES_URL);
+    const urls = await requestedUrls();
+    expect(urls).toContain(BUNDLED_OVERRIDES_URL);
+    expect(urls).not.toContain(CDN_OVERRIDES_URL);
   });
 
-  it('keeps the CDN default when a build arg passes an empty value', async () => {
+  it('keeps the bundled default when a build arg passes an empty value', async () => {
     vi.stubEnv('VITE_COUNTRY_OVERRIDES_URL', '');
-    expect(await requestedUrls()).toContain(CDN_OVERRIDES_URL);
+    const urls = await requestedUrls();
+    expect(urls).toContain(BUNDLED_OVERRIDES_URL);
+    expect(urls).not.toContain(CDN_OVERRIDES_URL);
   });
 
   it('fetches the bundled same-origin copy instead of the CDN when set', async () => {

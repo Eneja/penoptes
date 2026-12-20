@@ -1,5 +1,4 @@
 import type { Monitor, PanelConfig, MapLayers } from '@/types';
-import { WEB_APP_ORIGIN } from '@/config/web-origin';
 import {
   isStockResearchPath,
   stockResearchSymbolFromPath,
@@ -4179,7 +4178,7 @@ export class App {
     const detail = document.createElement('div');
     detail.className = 'update-toast-detail';
     const countryWord = dropped === 1 ? 'country was' : 'countries were';
-    detail.textContent = `${kept} kept. ${dropped} ${countryWord} not added because the free plan supports ${FREE_TIER_FOLLOW_LIMIT} followed countries.`;
+    detail.textContent = `${kept} kept. ${dropped} ${countryWord} not added because accounts without an access code can follow ${FREE_TIER_FOLLOW_LIMIT} countries.`;
 
     body.append(title, detail);
 
@@ -4187,7 +4186,7 @@ export class App {
     action.type = 'button';
     action.className = 'update-toast-action';
     action.dataset.action = 'upgrade';
-    action.textContent = 'Upgrade';
+    action.textContent = 'Enter access code';
 
     const dismiss = document.createElement('button');
     dismiss.type = 'button';
@@ -4209,7 +4208,7 @@ export class App {
       if (clickedAction === 'upgrade') {
         // Absolute + routed: the relative form resolved against
         // tauri://localhost in the desktop WebView (#5911).
-        void openExternalUrl(`${WEB_APP_ORIGIN}/pro#pricing`);
+        void openExternalUrl(`https://app.penoptes.space/access`);
         if (this.followedCountriesCapDropToastTimer !== null) {
           window.clearTimeout(this.followedCountriesCapDropToastTimer);
           this.followedCountriesCapDropToastTimer = null;

@@ -203,6 +203,8 @@ const { __setClerkInstanceForTests } = await import('../src/services/clerk.ts');
 const { __setConvexClientForTests } = await import('../src/services/convex-client.ts');
 
 const PORTAL_URL = 'https://checkout.dodopayments.com/portal/session-abc';
+// Penoptes has no billing; billing links open the access page.
+const ACCESS_URL = 'https://app.penoptes.space/access';
 
 class FakePortalClient {
   authConfigs: Array<{ onChange: (ok: boolean) => void }> = [];
@@ -558,17 +560,17 @@ describe('prereserveExternalTab', () => {
 });
 
 describe('openBillingPortal — desktop', () => {
-  it('opens the personalized portal session in the OS browser', async () => {
+  it('opens the access page in the OS browser', async () => {
     installWindow('desktop');
     installSignedInPortalUser();
 
     assert.deepEqual(await openBillingPortal(prereserveBillingPortalTab()), {
       outcome: 'opened',
-      url: PORTAL_URL,
+      url: ACCESS_URL,
     });
 
     assert.deepEqual(probe.invocations, [
-      { command: 'open_url', payload: { url: PORTAL_URL } },
+      { command: 'open_url', payload: { url: ACCESS_URL } },
     ]);
     // Regression guard for the reported bug: the WebView itself became the
     // Dodo portal, with no way back to the app.
@@ -576,14 +578,14 @@ describe('openBillingPortal — desktop', () => {
     assert.deepEqual(probe.opened, []);
   });
 
-  it('routes the signed-out fallback portal the same way', async () => {
+  it('opens the access page for a signed-out user the same way', async () => {
     installWindow('desktop');
 
     const result = await openBillingPortal(prereserveBillingPortalTab());
 
-    assert.deepEqual(result, { outcome: 'opened', url: 'https://customer.dodopayments.com' });
+    assert.deepEqual(result, { outcome: 'opened', url: ACCESS_URL });
     assert.deepEqual(probe.invocations, [
-      { command: 'open_url', payload: { url: 'https://customer.dodopayments.com' } },
+      { command: 'open_url', payload: { url: ACCESS_URL } },
     ]);
     assert.deepEqual(probe.assigned, []);
   });
@@ -601,7 +603,7 @@ describe('openBillingPortal — desktop failure', () => {
 
     assert.deepEqual(await openBillingPortal(prereserveBillingPortalTab()), {
       outcome: 'open-failed',
-      url: PORTAL_URL,
+      url: ACCESS_URL,
     });
   });
 
@@ -611,7 +613,7 @@ describe('openBillingPortal — desktop failure', () => {
 
     assert.deepEqual(await openBillingPortal(prereserveBillingPortalTab()), {
       outcome: 'opened',
-      url: PORTAL_URL,
+      url: ACCESS_URL,
     });
   });
 });
@@ -624,10 +626,10 @@ describe('openBillingPortal — web', () => {
 
     assert.deepEqual(await openBillingPortal(reserved), {
       outcome: 'opened',
-      url: PORTAL_URL,
+      url: ACCESS_URL,
     });
 
-    assert.equal(reserved?.location.href, PORTAL_URL);
+    assert.equal(reserved?.location.href, ACCESS_URL);
     assert.deepEqual(probe.invocations, []);
   });
 
@@ -649,7 +651,7 @@ describe('openBillingPortal — web', () => {
     }
 
     assert.equal(result.outcome, 'opened');
-    if (result.outcome === 'opened') assert.equal(result.url, PORTAL_URL);
+    if (result.outcome === 'opened') assert.equal(result.url, ACCESS_URL);
     assert.equal(
       errors.some((line) => line.includes('Failed to get customer portal URL')),
       false,

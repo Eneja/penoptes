@@ -19,11 +19,14 @@ Goal: a private, rebranded copy of World Monitor (AGPL-3.0) called **Penoptes**,
 | Legal operator | Parker Alliance (unregistered business name), Nigerian law, `legal@penoptes.space`. Terms, EULA, Privacy Policy and DPA rewritten for a private, free, invite-only service; Chinese pages carry the English text (`scripts/penoptes/sync-zh-legal.mjs`) |
 | Telemetry | Opt-in only. Umami needs `VITE_ANALYTICS_ENABLED=true` (and `BRIEF_ANALYTICS_ENABLED=true` for email briefs); DebugBear needs `VITE_DEBUGBEAR_RUM_KEY`; Sentry and Axiom need their own keys. Nothing reports to upstream accounts |
 | Marketing and SEO pages | Set aside for the future marketing site at `penoptes.space`: `blog-site/`, the `/pro` landing in `pro-test/`, and the generated search pages stay in the repo but are not built into or served by the app |
+| Desktop apps | Include downloadable Penoptes desktop apps for macOS, Windows, and Linux, built from `Eneja/penoptes` releases. Bundle identifier `space.penoptes.desktop`; binary name `penoptes` |
+| Documentation | `/docs` no longer loads upstream World Monitor documentation. It uses a separate Penoptes Mintlify project named by `PENOPTES_DOCS_ORIGIN`. Until that project exists, `/docs` serves the Penoptes legal documents from the app |
+| Publishing | Push the finished changes directly to `main` |
 
 ## Phase 0: Preparation
 - Node 24, `npm ci`, baseline build and tests.
 - `penoptes` branch.
-- Upstream-only CI (releases, desktop, SDK publishing, monitors) stays in the repo but is disabled in the GitHub Actions settings; about 58 test files read those workflow files, so deleting them would break the suite. Keep enabled: `test`, `typecheck`, `lint-code`, `proto-check`, `convex-deploy`, `codeql`, `security-audit`.
+- Upstream-only CI (SDK publishing, monitors) stays in the repo but is disabled in the GitHub Actions settings; about 58 test files read those workflow files, so deleting them would break the suite. Keep enabled: `test`, `typecheck`, `lint-code`, `proto-check`, `convex-deploy`, `codeql`, `security-audit`, and the desktop build and release workflows (`build-desktop.yml`, `desktop-release-train.yml`).
 - About 10 GB more free disk space needed.
 
 ## Phase 1: Rebrand
@@ -41,7 +44,7 @@ Goal: a private, rebranded copy of World Monitor (AGPL-3.0) called **Penoptes**,
 - Hide pricing, Upgrade buttons, checkout, the `/pro` page and the billing portal. "Upgrade" prompts become "Enter access code".
 - Leave the Dodo Payments code unused and unconfigured.
 - Remove the blog, `/pro`, crawlable corpus and sitemap steps from the app build, and their routes; `robots.txt` disallows everything.
-- `/docs` currently reverse-proxies upstream's Mintlify site (`DOCS_UPSTREAM_ORIGIN` in `src/config/docs-locale-seo.ts`, plus `api/docs-mcp.ts`). Stop that: serve the legal pages from the app and either drop the rest of `/docs` or point it at a Penoptes Mintlify project.
+- `/docs` previously reverse-proxied upstream's Mintlify site. It now uses the separate Penoptes Mintlify project configured by `PENOPTES_DOCS_ORIGIN`, and serves the legal pages from the app while that setting is empty. The upstream documentation host is refused even if it is configured.
 
 ## Phase 3: Access system
 - `SUPERADMIN_USER_IDS` (Clerk user IDs) gives a permanent Enterprise plan and admin rights.
@@ -86,6 +89,9 @@ DNS on `penoptes.space` for `app.`, `api.` and the edition subdomains (`tech.`, 
 
 ## What's needed from you (Phase 4 onward)
 - **Required:** Vercel (`vercel login`), Upstash, Convex, Clerk, Railway, OpenRouter.
+- **Access:** `SUPERADMIN_USER_IDS` (comma-separated Clerk user IDs) on Convex and Vercel; `CONVEX_SITE_URL` and `CONVEX_SERVER_SHARED_SECRET` on Vercel; `CLERK_SECRET_KEY` on Convex for invitations; Clerk sign-up set to restricted mode. `PENOPTES_ACCESS_GATE=off` disables the private gate.
+- **Documentation:** `PENOPTES_DOCS_ORIGIN` set to the Penoptes Mintlify project's URL once that project is created.
+- **Desktop releases:** GitHub Actions secrets for macOS signing and notarization (`APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `KEYCHAIN_PASSWORD`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`) if signed macOS builds are wanted. Unsigned builds can still be produced.
 - **Alerts:** Resend, a Telegram bot (@BotFather), optional Slack, Discord and Notion apps. Web-push keys are generated locally.
 - **Free data keys:** FRED, EIA, NASA FIRMS, AISStream, Finnhub, Alpha Vantage, ACLED, Cloudflare Radar, UCDP, OpenSky.
 - **Optional paid:** X API, Telegram MTProto, AviationStack.

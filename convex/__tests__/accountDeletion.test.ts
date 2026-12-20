@@ -608,6 +608,24 @@ const PERSONAL_ROW_SEEDERS: Record<
     beats: ["energy"],
     updatedAt: now,
   }),
+  accessCodeRedemptions: async (ctx, userId, _email, now) => {
+    const codeId = await ctx.db.insert("accessCodes", {
+      codeHash: `hash-${userId}`.padEnd(64, "0").slice(0, 64),
+      codePrefix: "PNX-COVE",
+      label: "Coverage code",
+      planKey: "enterprise",
+      maxUses: 1,
+      useCount: 1,
+      createdAt: now,
+      createdBy: "user_superadmin",
+    });
+    return ctx.db.insert("accessCodeRedemptions", {
+      codeId,
+      userId,
+      planKey: "enterprise",
+      redeemedAt: now,
+    });
+  },
   dunningEmailPayloads: (ctx, userId, email, now) => ctx.db.insert("dunningEmailPayloads", {
     userId,
     dodoSubscriptionId: `sub_dunning_${userId}`,

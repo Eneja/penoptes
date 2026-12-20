@@ -49,9 +49,9 @@ describe('consentPage — ChatGPT sign-in carries no plan offer', () => {
 
   it('drops the Pro note and every /pro link for a ChatGPT redirect', async () => {
     const html = await renderHtml(CHATGPT, NONCE);
-    assert.match(html, /<p class="cta-note">A free account works\.<\/p>/);
+    assert.match(html, /<p class="cta-note">Sign-up is by invitation\.<\/p>/);
     assert.doesNotMatch(html, /\bPro\b/);
-    assert.doesNotMatch(html, /penoptes\.space\/pro/);
+    assert.doesNotMatch(html, /penoptes\.space\/access/);
     assert.match(html, /<a id="tk" role="button" tabindex="0">Use API key instead<\/a>/);
   });
 
@@ -63,10 +63,10 @@ describe('consentPage — ChatGPT sign-in carries no plan offer', () => {
     assert.deepEqual([...u.searchParams.entries()], [['nonce', NONCE], ['surface', 'chatgpt']]);
   });
 
-  it('keeps the Pro note and links for other clients', async () => {
+  it('keeps the access-code note and links for other clients', async () => {
     const html = await renderHtml(BASE_PARAMS, NONCE);
-    assert.match(html, /Pro raises the daily allowance/);
-    assert.match(html, /penoptes\.space\/pro/);
+    assert.match(html, /An access code unlocks the full toolset/);
+    assert.match(html, /penoptes\.space\/access/);
   });
 });
 
@@ -77,7 +77,7 @@ describe('consentPage — Pro CTA structure (U4)', () => {
     assert.match(html, /<a id="pc" class="pro-cta"[^>]*>Sign in to Penoptes<\/a>/);
     // The free-account note sits under the CTA in its own readable style
     // (#8a8a8a on the #111 card is about 5.5:1), not the dim .hint (#333).
-    assert.match(html, /<\/a>\n<p class="cta-note">A free account works\. Pro raises the daily allowance\.<\/p>/);
+    assert.match(html, /<\/a>\n<p class="cta-note">Sign-up is by invitation\. An access code unlocks the full toolset\.<\/p>/);
     assert.match(html, /\.cta-note\{[^}]*color:#8a8a8a/);
     // Brand green at the CSS layer (matches existing #2d8a6e for the Authorize
     // button family — keeps visual identity consistent with htmlError + logo).
@@ -242,7 +242,7 @@ describe('consentPage — preserved invariants (regression guard for U6+)', () =
 
   it('legacy "Get an API key" footer link is preserved', async () => {
     const html = await renderHtml(BASE_PARAMS, NONCE);
-    assert.match(html, /href="https:\/\/app\.penoptes\.space\/pro"/);
+    assert.match(html, /href="https:\/\/app\.penoptes\.space\/access"/);
   });
 
   it('PAGE_HEADERS contract preserved: text/html + DENY + no-store + Pragma', async () => {

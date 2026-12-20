@@ -1,89 +1,89 @@
 {
-  "https://tech.penoptes.space/dashboard": {
+  "https://tech.worldmonitor.app/dashboard": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://penoptes.space/mcp": {
+  "https://worldmonitor.app/mcp": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/": {
+  "https://www.worldmonitor.app/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/api/llms.txt": {
+  "https://www.worldmonitor.app/api/llms.txt": {
     "contentType": "text/plain; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/blog/osint-verification-workflow/": {
+  "https://www.worldmonitor.app/blog/osint-verification-workflow/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/compare/worldmonitor-vs-acled/": {
+  "https://www.worldmonitor.app/compare/worldmonitor-vs-acled/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/countries/france/": {
+  "https://www.worldmonitor.app/countries/france/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/crises/sudan-conflict/": {
+  "https://www.worldmonitor.app/crises/sudan-conflict/": {
     "contentType": "text/html; charset=utf-8",
-    "location": "https://app.penoptes.space/crises/sudan/",
+    "location": "https://www.worldmonitor.app/crises/sudan/",
     "status": 301,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/docs/_next/static/chunks/main-abc123.js": {
+  "https://www.worldmonitor.app/docs/_next/static/chunks/main-abc123.js": {
     "contentType": "application/javascript; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": "noindex"
   },
-  "https://app.penoptes.space/docs/zh/about": {
+  "https://www.worldmonitor.app/docs/zh/about": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/pricing.md": {
+  "https://www.worldmonitor.app/pricing.md": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": "noindex, nofollow"
   },
-  "https://app.penoptes.space/research/": {
+  "https://www.worldmonitor.app/research/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/sources/news/page/2/": {
+  "https://www.worldmonitor.app/sources/news/page/2/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/tools/signal-convergence/": {
+  "https://www.worldmonitor.app/tools/signal-convergence/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,
     "xRobotsTag": null
   },
-  "https://app.penoptes.space/use-cases/monitor-country-risk/": {
+  "https://www.worldmonitor.app/use-cases/monitor-country-risk/": {
     "contentType": "text/html; charset=utf-8",
     "location": null,
     "status": 200,

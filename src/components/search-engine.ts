@@ -265,7 +265,7 @@ function matchCommands(
 // severity tag that opens a Telegram, Slack or Discord message
 // (scripts/notification-relay.cjs formatSubject, formatMessage). A subject or
 // message line pasted whole searches for the headline it carries.
-const ALERT_WORDING_PREFIX = /^(?:worldmonitor alert:|\[(?:critical|high|medium|low|info)\])\s*/;
+const ALERT_WORDING_PREFIX = /^(?:(?:penoptes|worldmonitor) alert:|\[(?:critical|high|medium|low|info)\])\s*/;
 
 function withoutAlertWording(query: string): string {
   return query.replace(ALERT_WORDING_PREFIX, '') || query;

@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: (github.event_name != 'schedule' || github.repository == 'koala73/worldmonitor')
+    if: (github.event_name != 'schedule' || github.repository == 'Eneja/penoptes')
     runs-on: ubuntu-latest
     steps:
       - name: Require the default branch
@@ -195,7 +195,7 @@ jobs:
   # days, and closes it when a release ships the backlog. Only a broken monitor
   # fails the job; staleness is reported through the issue.
   freshness:
-    if: github.event_name != 'push' && (github.event_name != 'schedule' || github.repository == 'koala73/worldmonitor')
+    if: github.event_name != 'push' && (github.event_name != 'schedule' || github.repository == 'Eneja/penoptes')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

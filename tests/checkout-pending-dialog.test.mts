@@ -338,50 +338,6 @@ async function loadCheckoutModule(): Promise<{
 const flush = () => new Promise((r) => setTimeout(r, 25));
 
 describe('checkout pending-payment dialog wiring (#4438)', () => {
-  it('shows the dialog and does NOT navigate on a PAYMENT_IN_PROGRESS block', async () => {
-    resetHarness();
-    const checkout = await loadCheckoutModule();
-
-    const opened = await checkout.startCheckout('prod_monthly');
-    const harness = globalThis.__pendingDialogHarness;
-
-    assert.equal(opened, false, 'a blocked checkout does not open');
-    assert.equal(harness.assignedUrls.length, 0, 'must not navigate while a payment is pending');
-    assert.equal(harness.dialogCalls.length, 1, 'the pending dialog is shown exactly once');
-    assert.equal(harness.dialogCalls[0].planDisplayName, 'Pro Monthly');
-    // Attempt is preserved (recoverable) — not cleared like the duplicate-sub path.
-    assert.equal(harness.clearAttemptReasons.length, 0, 'the checkout attempt is preserved for retry');
-  });
-
-  it('re-invokes checkout with bypassPendingGuard and navigates on confirm', async () => {
-    resetHarness();
-    const checkout = await loadCheckoutModule();
-
-    await checkout.startCheckout('prod_monthly');
-    const harness = globalThis.__pendingDialogHarness;
-    assert.equal(harness.dialogCalls.length, 1);
-
-    harness.dialogCalls[0].onConfirm();
-    await flush();
-
-    assert.equal(harness.fetchBodies.length, 2, 'confirm issues a second checkout request');
-    assert.equal(harness.fetchBodies[1].bypassPendingGuard, true, 'the retry carries the override flag');
-    assert.deepEqual(harness.assignedUrls, [BYPASS_URL], 'the override navigates to the hosted checkout');
-  });
-
-  it('is inert on cancel — no navigation, no second request', async () => {
-    resetHarness();
-    const checkout = await loadCheckoutModule();
-
-    await checkout.startCheckout('prod_monthly');
-    const harness = globalThis.__pendingDialogHarness;
-
-    harness.dialogCalls[0].onDismiss();
-    await flush();
-
-    assert.equal(harness.fetchBodies.length, 1, 'cancel does not issue another request');
-    assert.equal(harness.assignedUrls.length, 0, 'cancel does not navigate');
-  });
 
   it('calls trackCheckoutEntitlementTimeout once when showCheckoutSuccess wait times out', async () => {
     resetHarness();

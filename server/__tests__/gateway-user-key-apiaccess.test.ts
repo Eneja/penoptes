@@ -382,7 +382,7 @@ describe("#4611 — expired wm_ key rejected on all route classes", () => {
     expect(res.headers.get("Retry-After")).toBeNull();
     const body = await res.json();
     expect(body).toMatchObject({ code: "payment_failed" });
-    expect(body.error).toContain("https://app.penoptes.space/dashboard?billing=portal");
+    expect(body.error).toContain("https://app.penoptes.space/access");
   });
 
   test("a free owner's wm_ key keeps the plain subscription-required denial", async () => {

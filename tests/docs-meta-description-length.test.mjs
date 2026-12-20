@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * Bing Webmaster Tools flags docs pages whose meta description is too short.
  * Mintlify uses an mdx page's frontmatter description as its meta description,
@@ -12,7 +13,7 @@ import { join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 import { parse as parseYaml } from 'yaml';
 
-const ROOT = new URL('../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DOCS_DIR = join(ROOT, 'docs');
 const OPENAPI_YAML = join(DOCS_DIR, 'api/worldmonitor.openapi.yaml');
 const HTTP_METHODS = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace']);

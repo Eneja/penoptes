@@ -3,7 +3,7 @@
   "version": "2.11.11",
   "description": "Live global intelligence: source-attributed news, country risk, conflicts, markets, energy and maritime chokepoints from the Penoptes MCP server.",
   "mcpServers": {
-    "worldmonitor": {
+    "penoptes": {
       "httpUrl": "https://penoptes.space/mcp"
     },
     "worldmonitor-docs": {

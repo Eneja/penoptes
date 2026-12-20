@@ -36,7 +36,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`list_tools`, `list_prompts`, and `list_resources` are public. `get_sources` is the only data tool that needs no key and consumes no daily quota. Anonymous source requests have a separate limit of 10 calls per minute per IP. Other data tools require a subscription API key from [Penoptes Pro](https://penoptes.space/pro).
+`list_tools`, `list_prompts`, and `list_resources` are public. `get_sources` is the only data tool that needs no key and consumes no daily quota. Anonymous source requests have a separate limit of 10 calls per minute per IP. Other data tools require a subscription API key from [Penoptes Pro](https://app.penoptes.space/access).
 
 Tool arguments must be a JSON object. `call_tool` returns the unwrapped JSON-RPC `result`, preserving MCP `content`, `structuredContent`, and `isError`. Inspect `isError` for tool-level failures. JSON-RPC failures return `Error::Mcp`, including code, message, and optional data. HTTP failures return `Error::Http`, including status and body. Network, JSON, and protocol failures have separate error variants.
 

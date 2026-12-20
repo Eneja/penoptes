@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -10,7 +11,7 @@ const require = createRequire(import.meta.url);
 const {
   WIDGET_DATA_CATALOG, buildWidgetDataUrl, BOOTSTRAP, RPCS, EXCLUDED_BOOTSTRAP_KEYS, EXCLUDED_RPC_ROUTES,
 } = require('../scripts/_widget-data-policy.cjs');
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
 
 const walk = dir => readdirSync(dir).flatMap(name => {

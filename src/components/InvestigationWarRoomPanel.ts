@@ -602,7 +602,7 @@ export class InvestigationWarRoomPanel extends Panel {
 
     this.inlineNotice = {
       kind: 'info',
-      text: `Upgrade to Pro to ${actionLabel}. Free accounts can inspect citations and tripwire status in read-only mode.`,
+      text: `Enter an access code to ${actionLabel}. Without access, you can inspect citations and tripwire status in read-only mode.`,
     };
     this.render();
     if (this.options.onRequestUpgrade) {
@@ -1126,7 +1126,7 @@ export class InvestigationWarRoomPanel extends Panel {
           'div',
           { className: 'iwr-banner iwr-banner--readonly', 'data-testid': 'iwr-readonly-banner' },
           ent.signedIn
-            ? 'Read-only War Room preview. Upgrade to Pro to pin investigations, follow tripwires, and vote Signal vs. Slop.'
+            ? 'Read-only War Room preview. Enter an access code to pin investigations, follow tripwires, and vote Signal vs. Slop.'
             : 'Read-only War Room preview. Sign in with a Pro account to pin investigations, follow tripwires, and vote Signal vs. Slop.',
         ),
       );

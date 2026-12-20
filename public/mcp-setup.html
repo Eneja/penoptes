@@ -20,7 +20,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Penoptes MCP server — live geopolitical, market, shipping and aviation tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@worldmonitorai">
   <meta name="twitter:title" content="Penoptes MCP Server: Connect Claude, ChatGPT &amp; Cursor">
   <meta name="twitter:description" content="Connect your AI assistant to Penoptes with the hosted MCP server. Copy the server URL, add it to your client, and sign in for live global intelligence.">
   <meta name="twitter:image" content="https://app.penoptes.space/favico/og-image.png">
@@ -54,18 +53,18 @@
     <pre><code class="endpoint">https://penoptes.space/mcp</code></pre>
     <ol>
       <li><strong>Add the server.</strong> Open your assistant’s MCP or custom connector settings and paste the URL above. Choose OAuth if asked.</li>
-      <li><strong>Sign in.</strong> Use your Penoptes account and authorize the connection. A free account includes up to 5 cached-data calls/day across at most 3 request windows per UTC day (a new window opens after 15 minutes idle; <code>get_sources</code> works with no account). Paid plans unlock additional tools by tier and raise daily limits: Pro ($39.99/mo, 50/day), Pro Business ($49.99/mo, 250/day), API Starter ($99.99/mo, 1,000 units/day shared with REST; live MCP calls cost 2–5 units, including 5 for <code>get_airspace</code>), and API Business ($299.99/mo, 10,000 units/day shared with REST). Some tools (such as <code>prepare_travel_risk_assessment</code>) require Pro Business, API Business, or Enterprise.</li>
+      <li><strong>Sign in.</strong> Use your invited Penoptes account and authorize the connection. Penoptes is private and invite-only. An account with an access code, or a guest key, unlocks the MCP tools. If you do not have access yet, <a href="https://app.penoptes.space/access">enter an access code</a>.</li>
       <li><strong>Ask a question.</strong> Try “What are the biggest global risks today?” or “What is the live disruption status of the Strait of Hormuz?”</li>
     </ol>
     <p><a href="https://app.penoptes.space/docs/mcp-quickstart">Setup guide for Claude, ChatGPT, Codex, and Cursor →</a> · <a href="https://app.penoptes.space/agent/">Per-client setup &amp; agent skills →</a></p>
     <h2>Terminal setup</h2>
     <p><strong>Codex</strong></p>
-    <pre><code>codex mcp add worldmonitor --url https://penoptes.space/mcp
-codex mcp login worldmonitor</code></pre>
+    <pre><code>codex mcp add penoptes --url https://penoptes.space/mcp
+codex mcp login penoptes</code></pre>
     <p><strong>Claude Code</strong></p>
-    <pre><code>claude mcp add --transport http worldmonitor https://penoptes.space/mcp</code></pre>
-    <p>Then run <code>/mcp</code>, select <strong>worldmonitor</strong>, and choose <strong>Authenticate</strong>.</p>
-    <p class="note">This address is also the live MCP endpoint using Streamable HTTP. MCP clients connect to the same URL. See the <a href="https://app.penoptes.space/docs/mcp-overview">MCP overview</a>, <a href="https://app.penoptes.space/mcp-server.md">Markdown server guide</a>, <a href="https://app.penoptes.space/compare/mcp-servers-for-geopolitical-data/">geopolitical MCP server comparison</a>, or <a href="https://app.penoptes.space/pricing.md">published plan limits</a> for more details.</p>
+    <pre><code>claude mcp add --transport http penoptes https://penoptes.space/mcp</code></pre>
+    <p>Then run <code>/mcp</code>, select <strong>penoptes</strong>, and choose <strong>Authenticate</strong>.</p>
+    <p class="note">This address is also the live MCP endpoint using Streamable HTTP. MCP clients connect to the same URL. See the <a href="https://app.penoptes.space/docs/mcp-overview">MCP overview</a>, <a href="https://app.penoptes.space/mcp-server.md">Markdown server guide</a>, <a href="https://app.penoptes.space/compare/mcp-servers-for-geopolitical-data/">geopolitical MCP server comparison</a>, or <a href="https://app.penoptes.space/access">access page</a> for more details.</p>
   </main>
 </body>
 </html>

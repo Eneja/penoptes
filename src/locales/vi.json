@@ -198,7 +198,7 @@
     "foodStocksHelp": "Hàng tồn kho nông sản theo tỷ lệ sử dụng của USDA Production, Supply and Distribution theo năm tiếp thị, kèm tỷ lệ toàn cầu để tham khảo. FAOSTAT Food Balances cung cấp dữ liệu sản xuất và cung cấp trong nước khi Production, Supply and Distribution không có bảng cân đối hoàn chỉnh của quốc gia.",
     "loadingFoodStocks": "Đang tải dữ liệu dự trữ lương thực…",
     "foodStocksUnavailable": "Dự trữ lương thực không khả dụng.",
-    "foodStocksProLocked": "Nâng cấp lên PRO để xem tỷ lệ tồn kho trên tiêu thụ hàng hóa",
+    "foodStocksProLocked": "Nhập mã truy cập để xem tỷ lệ tồn kho trên tiêu thụ hàng hóa",
     "foodStocksCommodity": "Hàng hóa",
     "foodStocksMarketingYear": "Niên vụ",
     "foodStocksRatio": "Tồn kho/tiêu thụ",
@@ -216,7 +216,7 @@
       "help": "Cấu trúc tuổi, quy trình đào tạo, và khả năng lực lượng công nghiệp từ UN World Population Prospects, UNESCO Institute for Statistics và World Bank World Development Indicators, cùng ILOSTAT.",
       "loading": "Đang tải dữ liệu nhân khẩu học và lực lượng lao động…",
       "unavailable": "Dữ liệu nhân khẩu học và lực lượng lao động không khả dụng.",
-      "proLocked": "Nâng cấp lên PRO để xem dữ liệu nhân khẩu học và lực lượng lao động",
+      "proLocked": "Nhập mã truy cập để xem dữ liệu nhân khẩu học và lực lượng lao động",
       "notAvailable": "Không có sẵn",
       "ageStructure": "Cơ cấu tuổi",
       "education": "Nguồn nhân lực giáo dục",
@@ -299,13 +299,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Nâng cấp lên PRO để xem phụ thuộc nhà cung cấp vũ khí và năng lực quân sự"
+      "proLocked": "Nhập mã truy cập để xem phụ thuộc nhà cung cấp vũ khí và năng lực quân sự"
     },
     "intelMemory": {
       "title": "Bộ Nhớ Tình Báo Lịch Sử",
       "help": "Kho lưu trữ 180 ngày các sự kiện đáng chú ý về xung đột, quân sự, năng lượng, bất ổn, an ninh mạng, hàng hải, thảm họa thiên nhiên và hàng không, với tìm kiếm tiền lệ ngữ nghĩa theo yêu cầu.",
       "loading": "Đang tải bộ nhớ tình báo lịch sử…",
-      "proLocked": "Nâng cấp lên PRO để có bộ nhớ tình báo lịch sử 180 ngày và tìm kiếm tiền lệ",
+      "proLocked": "Nhập mã truy cập để có bộ nhớ tình báo lịch sử 180 ngày và tìm kiếm tiền lệ",
       "unavailable": "Bộ nhớ tình báo lịch sử hiện không khả dụng.",
       "retry": "Thử lại",
       "empty": "Không có sự kiện tình báo được lưu trữ nào khớp với quốc gia và lĩnh vực này trong cửa sổ 180 ngày.",
@@ -834,8 +834,8 @@
       "shellSearchPlaceholder": "Tìm kiếm cài đặt...",
       "shellCancel": "Hủy",
       "shellSaveClose": "Lưu & Đóng",
-      "freePanelLimit": "Gói miễn phí: tối đa {{max}} bảng. Nâng cấp lên PRO để không giới hạn.",
-      "freeSourceLimit": "Gói miễn phí: tối đa {{max}} nguồn. Nâng cấp lên PRO để không giới hạn."
+      "freePanelLimit": "Gói miễn phí: tối đa {{max}} bảng. Nhập mã truy cập để không giới hạn.",
+      "freeSourceLimit": "Gói miễn phí: tối đa {{max}} nguồn. Nhập mã truy cập để không giới hạn."
     },
     "countryBrief": {
       "infra": {
@@ -986,7 +986,7 @@
       "stageUnavailable": "Không có số liệu công bố cho giai đoạn này",
       "withheldNote": "W bị giữ kín",
       "productionCaption": "Tỷ trọng sản lượng thực tế của các quốc gia. Lớp mỏ trên bản đồ cho thấy tài nguyên nằm ở đâu; bảng này cho thấy ai khai thác hoặc tinh chế chúng.",
-      "productionProLocked": "Nâng cấp lên PRO để xem tỷ lệ mỏ và nhà máy lọc theo quốc gia với tập trung (chỉ số tập trung nhà sản xuất) theo giai đoạn.",
+      "productionProLocked": "Nhập mã truy cập để xem tỷ lệ mỏ và nhà máy lọc theo quốc gia với mức tập trung (chỉ số tập trung nhà sản xuất) theo giai đoạn.",
       "navigationWarningsUnavailable": "Không có dữ liệu cảnh báo hàng hải. Có dữ liệu AIS và lưu thông cho {{total}}/{{total}} điểm, 0 điểm có đủ dữ liệu. Điểm có thể giảm do thiếu cảnh báo.",
       "partialTransitCoverage": "Dữ liệu quá cảnh không khả dụng: {{names}}",
       "oilPipelinesUnavailable": "Dữ liệu đường ống dầu không có sẵn",
@@ -2477,7 +2477,7 @@
       "stateOk": "Hiện tại",
       "stateStale": "Đầu vào cũ",
       "stateInsufficient": "Không đủ dữ liệu",
-      "proLocked": "Nâng cấp lên PRO để xem điểm số lỗ hổng hàng hóa"
+      "proLocked": "Nhập mã truy cập để xem điểm số lỗ hổng hàng hóa"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Theo dõi Thương mại Hormuz</strong> chỉ số lưu lượng hàng ngày từ WTO DataLab cho Eo biển Hormuz: dầu thô, LNG và phân bón rời khỏi Vịnh, hàng nông sản đến. Theo khối lượng, trung bình tháng 1–3 năm 2025 = 100, chỉ các tàu có tín hiệu AIS. Biểu đồ là hàng ngày; trạng thái được lấy từ bình luận của WTO.",
@@ -2748,25 +2748,25 @@
       "badge": "PRO",
       "headline": "Tóm tắt AI hàng ngày qua email hoặc Slack",
       "tagline": "cộng với Penoptes Analyst, quy tắc cảnh báo và MCP cho Claude",
-      "cta": "Nâng cấp lên Pro →",
+      "cta": "Nhập mã truy cập →",
       "dismiss": "Bỏ qua",
-      "promoBadge": "Gia hạn Black Friday",
-      "promoHeadline": "Giảm {{savings}}% cho Pro năm đầu tiên",
-      "promoTagline": "{{perMonth}}/tháng thay vì {{monthly}}, tính phí hàng năm. Hủy bất kỳ lúc nào. Kết thúc {{date}}.",
-      "promoHeadlineYearlyOnly": "Giảm {{percent}}% cho Pro Yearly năm đầu tiên",
-      "promoTaglineYearlyOnly": "Hủy bất cứ lúc nào. Kết thúc {{date}}.",
-      "promoCta": "Nhận ưu đãi"
+      "promoBadge": "TRUY CẬP",
+      "promoHeadline": "Truy cập đầy đủ bằng mã truy cập",
+      "promoTagline": "Nhập mã truy cập do quản trị viên cấp cao cấp.",
+      "promoHeadlineYearlyOnly": "Truy cập đầy đủ bằng mã truy cập",
+      "promoTaglineYearlyOnly": "Nhập mã truy cập do quản trị viên cấp cao cấp.",
+      "promoCta": "Nhập mã truy cập"
     },
     "billingState": {
-      "onHoldDesc": "Thanh toán không thành công. Cập nhật phương thức thanh toán của bạn để khôi phục quyền truy cập cao cấp.",
-      "onHoldBannerMessage": "Thanh toán không thành công. Cập nhật phương thức thanh toán của bạn để duy trì gói đăng ký.",
-      "updatePayment": "Cập nhật thanh toán",
-      "renewalPendingDesc": "Chúng tôi đang xác minh việc gia hạn gói đăng ký của bạn. Quyền truy cập cao cấp sẽ tự động được khôi phục sau khi xác nhận.",
+      "onHoldDesc": "Quyền truy cập của bạn đang tạm dừng. Nhập mã truy cập để khôi phục quyền truy cập.",
+      "onHoldBannerMessage": "Quyền truy cập của bạn đang tạm dừng. Nhập mã truy cập để khôi phục quyền truy cập.",
+      "updatePayment": "Nhập mã truy cập",
+      "renewalPendingDesc": "Chúng tôi đang kiểm tra quyền truy cập của bạn. Quyền truy cập sẽ tự động được khôi phục sau khi xác nhận.",
       "refreshStatus": "Làm mới trạng thái",
-      "renewalFailedDesc": "Chúng tôi không thể xác minh việc gia hạn gói đăng ký của bạn. Quản lý thanh toán hoặc liên hệ hỗ trợ nếu sự cố vẫn tiếp diễn.",
-      "manageBilling": "Quản lý thanh toán",
-      "lapsedDesc": "Gói đăng ký Pro của bạn đã kết thúc. Đăng ký lại để lấy lại quyền truy cập cao cấp.",
-      "resubscribe": "Đăng ký lại",
+      "renewalFailedDesc": "Chúng tôi không thể xác minh quyền truy cập của bạn. Nhập mã truy cập hoặc liên hệ bộ phận hỗ trợ nếu sự cố vẫn tiếp diễn.",
+      "manageBilling": "Nhập mã truy cập",
+      "lapsedDesc": "Quyền truy cập Penoptes của bạn đã kết thúc. Nhập mã truy cập để lấy lại quyền truy cập.",
+      "resubscribe": "Nhập mã truy cập",
       "billingEmailBouncedMessage": "Email thanh toán gửi tới {{email}} đang bị trả lại. Hãy cập nhật email thanh toán để nhận biên lai và cảnh báo thanh toán.",
       "fixBillingEmail": "Sửa email thanh toán",
       "billingEmailLabel": "Email thanh toán mới",
@@ -2777,13 +2777,13 @@
       "billingEmailUpdateFailed": "Chúng tôi không thể cập nhật email thanh toán của bạn. Hãy thử lại, hoặc liên hệ bộ phận hỗ trợ nếu vẫn không thành công."
     },
     "checkoutFailureBanner": {
-      "message": "Không thể hoàn tất thanh toán. Không có khoản phí nào được tính.",
+      "message": "Không thể cập nhật quyền truy cập.",
       "retry": "Thử lại",
       "retrying": "Đang thử lại…",
       "dismiss": "Bỏ qua"
     },
     "checkoutPendingBanner": {
-      "message": "Chúng tôi không thể xác nhận thanh toán của bạn. Nếu bạn đã chấp thuận, gói của bạn sẽ tự động bắt đầu. Nếu chưa, hãy thử lại."
+      "message": "Chúng tôi không thể xác nhận quyền truy cập của bạn. Tải lại trang để kiểm tra lại."
     },
     "proActivation": {
       "badge": "PRO",
@@ -3112,8 +3112,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Đăng nhập để xuất dữ liệu bảng điều khiển dưới dạng CSV, JSON hoặc PDF.",
-      "upgradeDesc": "Xuất dữ liệu (CSV, JSON, PDF) được bao gồm trong Pro Business.",
-      "upgradeCta": "Nâng cấp lên Pro Business",
+      "upgradeDesc": "Xuất dữ liệu (CSV, JSON, PDF) yêu cầu mã truy cập.",
+      "upgradeCta": "Nhập mã truy cập",
       "lockedAriaLabel": "Xuất dữ liệu — đã khóa. {{reason}}",
       "unlockedAnnouncement": "Xuất dữ liệu đã được mở khóa.",
       "preparingPdf": "Đang chuẩn bị PDF…",
@@ -3122,7 +3122,7 @@
     "tabCap": {
       "signedOutDesc": "Không gian làm việc chưa đăng nhập bị giới hạn ở {{cap}} tab. Đăng nhập để thêm.",
       "upgradeDesc": "Bạn đã đạt giới hạn {{cap}} tab bảng điều khiển.",
-      "upgradeCta": "Nâng cấp để có thêm",
+      "upgradeCta": "Nhập mã truy cập",
       "lockedAriaLabel": "Thêm tab — đã khóa. {{reason}}",
       "unlockedAnnouncement": "Giới hạn tab bảng điều khiển đã được dỡ bỏ."
     },
@@ -3509,7 +3509,7 @@
       "countryMethodLabels": "Nhãn cách đưa tin: {{method}}.",
       "countryMethodNoLabels": "Nhãn cách đưa tin: chưa có.",
       "howBuilt": "Cách tạo chế độ xem này",
-      "upgrade": "Nâng cấp lên Pro",
+      "upgrade": "Nhập mã truy cập",
       "gateDescription": "Tin theo quốc gia là một phần của Pro. Xem báo chí ở mỗi nước đã đưa tin về bất kỳ nước nào ra sao, và nơi nào không có tin.",
       "noOutletFromRegion": "Không cơ quan báo chí nào từ {{region}} đưa tin về {{country}} trong khoảng thời gian này.",
       "intlOrganisations": "Tổ chức quốc tế",
@@ -4899,8 +4899,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Đại lý tiện ích PRO không khả dụng. Kiểm tra PRO_WIDGET_KEY trên máy chủ.",
     "preflightInvalidProKey": "Khóa PRO bị từ chối. Cập nhật wm-pro-key và tải lại.",
-    "preflightProSubscriptionRequired": "Yêu cầu đăng ký Pro. Nếu bạn vừa nâng cấp, hãy làm mới trang; nếu không, hãy liên hệ hỗ trợ.",
-    "preflightProRequired": "Yêu cầu gói Pro để sử dụng Widget Builder. Nâng cấp để mở khóa.",
+    "preflightProSubscriptionRequired": "Cần có quyền truy cập. Nếu bạn vừa nhập mã truy cập, hãy làm mới trang; nếu không, hãy liên hệ hỗ trợ.",
+    "preflightProRequired": "Widget Builder cần quyền truy cập. Nhập mã truy cập để mở khóa.",
     "examples": {
       "oilGold": "Hiển thị giá dầu thô so với vàng hôm nay",
       "cryptoMovers": "Tạo widget cho những tiền điện tử tăng giảm hàng đầu trong 24 giờ qua",
@@ -4924,8 +4924,8 @@
     "lockedDesc": "Yêu cầu khóa giấy phép Penoptes",
     "signInToUnlock": "Đăng nhập để mở khóa các tính năng cao cấp",
     "signIn": "Đăng nhập để mở khóa",
-    "upgradeDesc": "Nâng cấp lên Pro để có quyền truy cập đầy đủ vào phân tích cao cấp",
-    "upgradeToPro": "Nâng cấp lên Pro",
+    "upgradeDesc": "Nhập mã truy cập để có quyền truy cập đầy đủ vào phân tích cao cấp",
+    "upgradeToPro": "Nhập mã truy cập",
     "features": {
       "orefSirens1": "Cảnh báo tên lửa và rocket Israel theo thời gian thực",
       "orefSirens2": "Lập bản đồ vùng còi với phân loại mối đe dọa",
@@ -4940,7 +4940,7 @@
     "createAccount": "Tạo tài khoản",
     "freeReason": "Miễn phí: lưu bố cục và cảnh báo",
     "settings": "Cài đặt",
-    "planBilling": "Gói & thanh toán",
+    "planBilling": "Truy cập",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5454,8 +5454,8 @@
     "notFilteredGlobal": "Dữ liệu toàn cầu: không được lọc theo quốc gia",
     "notFilteredYet": "Chưa được lọc theo quốc gia",
     "gateSignedOutDesc": "Đăng nhập để tập trung một tab dashboard vào các quốc gia bạn theo dõi.",
-    "gateUpgradeDesc": "Tập trung một tab vào các quốc gia được chọn có sẵn với Pro Business, API Business và Enterprise.",
-    "gateUpgradeCta": "Nâng cấp",
+    "gateUpgradeDesc": "Tập trung một thẻ vào các quốc gia đã chọn yêu cầu mã truy cập.",
+    "gateUpgradeCta": "Nhập mã truy cập",
     "tabButton": "Tiêu điểm",
     "tabButtonTitle": "Tập trung tab này vào các quốc gia được chọn",
     "tabButtonTitleActive": "Chỉnh sửa tiêu điểm của tab này",
@@ -5570,7 +5570,7 @@
     "errOutsideWindow": "{{name}}: ngày tháng phải nằm trong cửa sổ chuyến đi.",
     "errInvalid": "Không thể xây dựng dự thảo từ chuyến đi này:",
     "errAuth": "Đăng nhập lại để xây dựng dự thảo.",
-    "errUpgrade": "Đánh giá chuyến đi được bao gồm trong các kế hoạch Pro Business, API Business và Enterprise.",
+    "errUpgrade": "Đánh giá chuyến đi yêu cầu mã truy cập.",
     "errBusy": "Quá nhiều yêu cầu. Thử lại trong một phút.",
     "errUnavailable": "Dữ liệu đằng sau dự thảo hiện không khả dụng. Thử lại trong một phút.",
     "errGeneric": "Không thể xây dựng dự thảo. Thử lại.",
@@ -6005,34 +6005,34 @@
       "empty": "Không có cài đặt phù hợp"
     },
     "account": {
-      "intro": "Xem gói hiện tại của bạn và quản lý chi tiết thanh toán, hóa đơn hoặc hủy.",
+      "intro": "Xem quyền truy cập hiện tại của bạn và nhập mã truy cập.",
       "planFree": "Miễn phí",
       "planPremium": "Premium",
       "external": {
         "heading": "Truy cập Premium",
-        "desc": "Truy cập này không được tính phí qua tài khoản Penoptes của bạn. Không có phương thức thanh toán hoặc hóa đơn nào có sẵn tại đây."
+        "desc": "Quyền truy cập này đến từ mã truy cập hoặc khóa khách."
       },
       "checking": {
-        "heading": "Đang kiểm tra gói của bạn…",
+        "heading": "Đang kiểm tra quyền truy cập của bạn…",
         "desc": "Điều này thường chỉ mất một lát."
       },
       "status": {
         "cancelScheduled": "Đã lên lịch hủy -- truy cập đến {{date}}",
         "renews": "Gia hạn: {{date}}",
-        "onHold": "Tạm ngưng -- vui lòng cập nhật phương thức thanh toán",
+        "onHold": "Quyền truy cập của bạn đang tạm dừng. Nhập mã truy cập để khôi phục quyền truy cập",
         "cancelled": "Đã hủy -- truy cập cho đến {{date}}",
         "expired": "Hết hạn",
-        "unknown": "Xem Quản lý Thanh toán để biết chi tiết gói hiện tại của bạn.",
-        "ownerManaged": "Thanh toán được quản lý bởi chủ sở hữu gói của bạn."
+        "unknown": "Xem mục Truy cập để biết chi tiết quyền truy cập hiện tại của bạn.",
+        "ownerManaged": "Quyền truy cập do chủ sở hữu tài khoản của bạn quản lý."
       },
-      "upgradeToBusiness": "Nâng cấp lên Business",
+      "upgradeToBusiness": "Nhập mã truy cập",
       "unavailable": {
         "heading": "Trạng thái gói không có sẵn",
         "desc": "Chúng tôi không thể xác minh gói hiện tại của bạn. Thử lại hoặc xem các gói trong tab mới."
       },
       "free": {
         "heading": "Penoptes Miễn phí",
-        "desc": "Gói hiện tại của bạn là Miễn phí. Nâng cấp để có tất cả các panel, phân tích AI và làm mới dữ liệu ưu tiên."
+        "desc": "Gói hiện tại của bạn là Miễn phí. Nhập mã truy cập để có tất cả các panel, phân tích AI và làm mới dữ liệu ưu tiên."
       },
       "portal": {
         "openFailed": "Không thể mở cổng thông tin thanh toán. Vui lòng cho phép cửa sổ bật lên và thử lại.",
@@ -6040,9 +6040,9 @@
       },
       "deletion": {
         "heading": "Xóa tài khoản",
-        "desc": "Xóa vĩnh viễn tài khoản Penoptes này. Các gói đăng ký bị hủy ngay lập tức và không hoàn tiền cho thời gian còn lại đã trả trước. Khóa API, khóa nhúng và token MCP sẽ ngừng hoạt động. Hồ sơ thanh toán cần cho kế toán, tranh chấp và yêu cầu theo pháp luật được lưu giữ cùng thông tin liên hệ khách hàng có trong đó; các hồ sơ này không còn gắn với tài khoản đăng nhập của bạn, tuy nhiên nhật ký webhook của nhà cung cấp thanh toán được ghi trước khi xóa vẫn giữ các mã định danh đi kèm lúc được gửi. Tùy chọn dashboard và các bí mật lưu trong keychain của hệ điều hành máy tính trên thiết bị này sẽ không bị xóa từ xa.",
+        "desc": "Xóa vĩnh viễn tài khoản Penoptes này. Quyền truy cập kết thúc ngay lập tức. Khóa API, khóa nhúng và token MCP sẽ ngừng hoạt động. Hồ sơ thanh toán cần cho kế toán, tranh chấp và yêu cầu theo pháp luật được lưu giữ cùng thông tin liên hệ khách hàng có trong đó; các hồ sơ này không còn gắn với tài khoản đăng nhập của bạn, tuy nhiên nhật ký webhook của nhà cung cấp thanh toán được ghi trước khi xóa vẫn giữ các mã định danh đi kèm lúc được gửi. Tùy chọn dashboard và các bí mật lưu trong keychain của hệ điều hành máy tính trên thiết bị này sẽ không bị xóa từ xa.",
         "dialogTitle": "Xóa tài khoản này?",
-        "dialogCopy": "Không thể hoàn tác thao tác này. Các gói đăng ký bị hủy, khóa ngừng hoạt động ngay lập tức và hồ sơ thanh toán được lưu giữ cho kế toán, tranh chấp và yêu cầu theo pháp luật — bao gồm cả thông tin liên hệ có trong đó. Sau đó, hãy đăng xuất trên các thiết bị khác và xóa dữ liệu trang web trên thiết bị này — máy chủ không thể làm những việc đó.",
+        "dialogCopy": "Không thể hoàn tác thao tác này. Quyền truy cập kết thúc, khóa ngừng hoạt động ngay lập tức và hồ sơ thanh toán được lưu giữ cho kế toán, tranh chấp và yêu cầu theo pháp luật — bao gồm cả thông tin liên hệ có trong đó. Sau đó, hãy đăng xuất trên các thiết bị khác và xóa dữ liệu trang web trên thiết bị này — máy chủ không thể làm những việc đó.",
         "phraseLabel": "Nhập {{phrase}} để xác nhận",
         "deleted": "Tài khoản đã bị xóa. Đăng xuất trên các thiết bị khác và xóa dữ liệu trang web trên thiết bị này.",
         "failed": "Xóa tài khoản không thành công. Thử lại."

@@ -24,7 +24,7 @@ export function getPanelToggleA11yState(
     return {
       role: null,
       ariaChecked: null,
-      ariaLabel: `Upgrade to Pro to use ${displayName}`,
+      ariaLabel: `Enter an access code to use ${displayName}`,
     };
   }
   return {

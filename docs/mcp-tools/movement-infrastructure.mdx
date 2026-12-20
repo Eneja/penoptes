@@ -22,7 +22,7 @@ Return the seeded airport disruption snapshot: one alert row per monitored airpo
 | `limit` | number | Cap the alert list to at most this many items (default 30, pass 0 for no cap). |
 
 - **API endpoints:** none directly — reads from a bootstrap-aggregate cache key (no 1:1 REST endpoint).
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **1.5 h** before `stale: true` is flagged (set by the seeder cron's expected interval).
 
@@ -53,7 +53,7 @@ Live ADS-B aircraft over a country. Returns Wingbits-backed civilian flights and
 | `type` | string (all / civilian / military) | no | Which aircraft lists to fetch; all when omitted. civilian or military skips the other source and omits its list. |
 
 - **API endpoints:** `GET /api/aviation/v1/track-aircraft`, `GET /api/military/v1/list-military-flights`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **8.0s**.
 
 <CodeGroup>
@@ -73,7 +73,7 @@ curl -s https://penoptes.space/mcp \
 
 ### `get_maritime_activity`
 
-Return country-scoped maritime activity. view=traffic (default) returns live AIS density_zones (intensity, ships_per_day, delta_pct), disruptions (dark-ship events and chokepoint congestion), snapshot_at and bounding_box, filtered to the country box with a 3-degree pad. A missing traffic bounding box returns an error. view=ports returns port activity with a 25-result cap, including 30-day tanker calls, import/export tanker deadweight tonnage and change against the prior 30 days; trend_delta_pct is null when prior calls are zero or unknown. PortWatch port data is scheduled, can lag real time, and returns available=false for uncovered or expired data. fetched_at is the retrieval time. Requires a paid plan; one downstream fetch for either view, weight 2 on API plans. Read-only.
+Return country-scoped maritime activity. view=traffic (default) returns live AIS density_zones (intensity, ships_per_day, delta_pct), disruptions (dark-ship events and chokepoint congestion), snapshot_at and bounding_box, filtered to the country box with a 3-degree pad. A missing traffic bounding box returns an error. view=ports returns port activity with a 25-result cap, including 30-day tanker calls, import/export tanker deadweight tonnage and change against the prior 30 days; trend_delta_pct is null when prior calls are zero or unknown. PortWatch port data is scheduled, can lag real time, and returns available=false for uncovered or expired data. fetched_at is the retrieval time. Requires an access code; one downstream fetch for either view, weight 2 on API plans. Read-only.
 
 **Parameters:**
 
@@ -83,7 +83,7 @@ Return country-scoped maritime activity. view=traffic (default) returns live AIS
 | `view` | `traffic / ports` | no | Defaults to `traffic`; `ports` returns scheduled tanker activity by port. |
 
 - **API endpoints:** `GET /api/maritime/v1/get-vessel-snapshot`, `GET /api/intelligence/v1/get-country-port-activity`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **8.0s**.
 
 <CodeGroup>
@@ -127,7 +127,7 @@ Each mode rejects the other mode's arguments (`return_date` and `max_stops` appl
 | `sort_by` | string | no | Sort order: "price" (cheapest), "duration", "departure", or "arrival" (optional). A date range accepts only "price"; it is sorted by date otherwise. |
 
 - **API endpoints:** `GET /api/aviation/v1/search-google-flights`, `GET /api/aviation/v1/search-google-dates`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **25.0s**.
 
 <CodeGroup>
@@ -228,7 +228,7 @@ Traffic anomalies carry epoch-millisecond `startDate` and `endDate`; `endDate: 0
 Each `connectivity` country has an `activeProbing` and a `bgp` signal: the share of the country's /24 address blocks that answer pings or are announced in global routing, as a `ratio` of the latest readings to the 28-day median. Bands are `normal`, `degraded` (below 0.95), `outage` (below 0.80) and `blackout` (below 0.50). A signal whose newest reading is over 6 hours old reads `unknown` with reason `stale`, and the country `band` is the worse of the signals still current, or `unknown` when none is. Credit IODA, Internet Intelligence Lab, Georgia Tech when redistributing.
 
 - **API endpoints:** `GET /api/infrastructure/v1/list-internet-outages`, `GET /api/infrastructure/v1/list-internet-traffic-anomalies`, `GET /api/infrastructure/v1/list-internet-ddos-attacks`, `GET /api/infrastructure/v1/list-internet-connectivity`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** **30 min** for outages, **60 min** for traffic anomalies and DDoS, and **120 min** for connectivity. A call that names datasets is judged only on theirs. The single `stale` flag ORs every check.
 
@@ -249,4 +249,4 @@ curl -s https://penoptes.space/mcp \
 
 ### `get_internet_activity`
 
-Retired. Cloudflare Radar traffic anomalies and the global DDoS summary are the `traffic` and `ddos` datasets of [`get_infrastructure_status`](#get_infrastructure_status), now read from the seeded cache at weight 1 and open to signed-in free accounts. Calls to the old name still work: they run `get_infrastructure_status` with that dataset (both when `dataset` is omitted) and return a `deprecation` notice. The response is the cache envelope rather than `{dataset, data, truncated}`, and `limit` follows the replacement tool (default 30, 0 for no cap). A dataset the old tool never served is rejected.
+Retired. Cloudflare Radar traffic anomalies and the global DDoS summary are the `traffic` and `ddos` datasets of [`get_infrastructure_status`](#get_infrastructure_status), now read from the seeded cache at weight 1 and open to signed-in accounts without an access code. Calls to the old name still work: they run `get_infrastructure_status` with that dataset (both when `dataset` is omitted) and return a `deprecation` notice. The response is the cache envelope rather than `{dataset, data, truncated}`, and `limit` follows the replacement tool (default 30, 0 for no cap). A dataset the old tool never served is rejected.

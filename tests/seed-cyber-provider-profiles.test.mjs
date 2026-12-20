@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -25,7 +26,7 @@ async function producerHarness(context, options = {}) {
   const text = readFileSync(new URL('../scripts/seed-cyber-threats.mjs', import.meta.url), 'utf8');
   const built = await build({
     stdin: { contents: `${text}\nexport { fetchAllThreats, validate, runSeed, fetchFeodo, fetchUrlhaus, fetchC2Intel, fetchOtx, fetchAbuseIpDb, hydrateCoordinates };`,
-      resolveDir: new URL('../scripts/', import.meta.url).pathname, loader: 'js' },
+      resolveDir: fileURLToPath(new URL('../scripts/', import.meta.url)), loader: 'js' },
     bundle: true, write: false, platform: 'node', format: 'esm', logLevel: 'silent',
     define: { 'import.meta.url': JSON.stringify(new URL('../scripts/seed-cyber-threats.mjs', import.meta.url).href) },
   });

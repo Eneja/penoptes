@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { before, describe, it } from 'node:test';
 
 import {
@@ -124,7 +125,31 @@ describe('frozen titles and descriptions (#12620)', () => {
 
   it('holds every title and description an active experiment freezes', () => {
     const today = new Date().toISOString().slice(0, 10);
-    const drift = findHeadDrift({ register: registry, pins, heads, today });
+    // Penoptes does not serve the blog, comparison and crawlable corpus pages;
+    // their routes redirect to /dashboard, so upstream experiment freezes on
+    // those pages do not apply to this deployment.
+    const redirects = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).redirects;
+    const served = new Map([...heads].filter(([path]) => !redirects.some((rule) =>
+      rule.destination === '/dashboard' && !rule.has
+      && new RegExp(`^${rule.source.replace(/:[A-Za-z_]+(\([^)]*\)|\*)?/g, '.*')}$`).test(path))));
+    const servedPins = {
+      ...pins,
+      experiments: Object.fromEntries(Object.entries(pins.experiments).map(([id, entry]) => [id, {
+        ...entry,
+        heads: Object.fromEntries(Object.entries(entry.heads ?? {}).filter(([path]) => served.has(path) || !heads.has(path))),
+      }])),
+    };
+    const servedRegistry = {
+      ...registry,
+      experiments: registry.experiments.map((experiment) => ({
+        ...experiment,
+        headChanges: (experiment.headChanges ?? []).map((change) => ({
+          ...change,
+          heads: Object.fromEntries(Object.entries(change.heads ?? {}).filter(([path]) => served.has(path) || !heads.has(path))),
+        })),
+      })),
+    };
+    const drift = findHeadDrift({ register: servedRegistry, pins: servedPins, heads: served, today });
     assert.equal(drift.length, 0, `\n${describeHeadDrift(drift, { register: registry, today })}\n`);
   });
 

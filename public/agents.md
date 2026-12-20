@@ -17,7 +17,7 @@ Penoptes is a real-time global intelligence dashboard: curated news feeds, a sha
 - **Docs MCP server:** `https://app.penoptes.space/docs/mcp` — Streamable HTTP, public (no auth); search-and-retrieval tools over the documentation. Use it for "how do I…" questions; use the product MCP server at `https://penoptes.space/mcp` for live data.
 - **REST API:** base `https://api.penoptes.space` — OpenAPI spec: https://app.penoptes.space/openapi.yaml (JSON: /openapi.json) · API catalog: https://penoptes.space/.well-known/api-catalog
 - **NLWeb:** `POST https://app.penoptes.space/ask` (supports SSE) for natural-language questions; machine-readable dashboard view at `https://app.penoptes.space/?mode=agent`
-- **Agent Skills:** discovery index at https://penoptes.space/.well-known/agent-skills/index.json · install via `npx skills add koala73/worldmonitor` (https://skills.sh/koala73/worldmonitor)
+- **Agent Skills:** discovery index at https://penoptes.space/.well-known/agent-skills/index.json · install via `npx skills add Eneja/penoptes` (https://skills.sh/Eneja/penoptes)
 - **Agent setup page:** https://app.penoptes.space/agent/ — per-client MCP setup for Claude, ChatGPT, Cursor, Gemini CLI, Grok Bot and generic MCP clients, plus skill install commands
 - **Agent Plugin metadata:** https://app.penoptes.space/plugin.json — public metadata for the Agent Plugins 1.0.0 repository package. Install the package from https://github.com/Eneja/penoptes (root `plugin.json`, `mcp.json`, and `skills/*/SKILL.md` live in the repository, not as sibling HTTP files)
 - **CLI:** `npx worldmonitor tools` lists every tool (public, no key) — https://www.npmjs.com/package/worldmonitor
@@ -33,7 +33,7 @@ Penoptes is a real-time global intelligence dashboard: curated news feeds, a sha
 ## Authentication
 
 - **Anonymous** works for discovery endpoints, `tools/list`, and public data (world brief, product catalog, story pages). For MCP data tools, `get_sources` is the sole credential-free, daily-quota-free exception and has a separate fail-closed limit of 10 anonymous calls/minute/IP.
-- **API key:** header `X-WorldMonitor-Key: wm_<40-hex>` for REST API calls and paid MCP tools; API keys are a paid feature — issue one at https://app.penoptes.space/pro. `get_sources` needs no account. A free Penoptes account can call the cached-data tools (marked `free-account` in the server card) within a daily allowance; the remaining tools need a paid plan. Sign in with OAuth — no API key needed. Full agent walkthrough: https://app.penoptes.space/auth.md
+- **API key:** header `X-WorldMonitor-Key: wm_<40-hex>` for REST API calls and MCP tools that need access; API keys require an account with an access code — issue one at https://app.penoptes.space/access. Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access). Full agent walkthrough: https://app.penoptes.space/auth.md
 - **OAuth2** for MCP (`scope=mcp`), with dynamic client registration at `/oauth/register`. Details in auth.md.
 
 ## Crawl & content-usage policy
@@ -44,12 +44,12 @@ Penoptes is a real-time global intelligence dashboard: curated news feeds, a sha
 
 ## Rate limits & plans
 
-- Machine-readable pricing and plan limits: https://app.penoptes.space/pricing.md · live JSON catalog: `GET https://app.penoptes.space/api/product-catalog` (public, no key)
+- Access: https://app.penoptes.space/access · live JSON catalog: `GET https://app.penoptes.space/api/product-catalog` (public, no key)
 - Rate-limit documentation: https://app.penoptes.space/docs/usage-rate-limits.md · auth matrix: https://app.penoptes.space/docs/usage-auth
-- Plan-limit responses include upgrade guidance; back off on 429 and honor `Retry-After`.
+- Plan-limit responses include access-code guidance; back off on 429 and honor `Retry-After`.
 
 ## Support & escalation
 
-- https://app.penoptes.space/support.md — support@penoptes.space (general) · enterprise@penoptes.space (sales)
+- https://app.penoptes.space/support.md — support@penoptes.space (general) · legal@penoptes.space (legal)
 - Status: https://status.penoptes.space · Issues: https://github.com/Eneja/penoptes/issues
 - Source (AGPL-3.0): https://github.com/Eneja/penoptes

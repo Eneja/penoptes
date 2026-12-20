@@ -1,254 +1,254 @@
 {
-  "https://tech.penoptes.space/dashboard": {
+  "https://tech.worldmonitor.app/dashboard": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://tech.penoptes.space/dashboard",
+        "googleCanonical": "https://tech.worldmonitor.app/dashboard",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://tech.penoptes.space/dashboard",
+        "userCanonical": "https://tech.worldmonitor.app/dashboard",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://penoptes.space/mcp": {
+  "https://worldmonitor.app/mcp": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://penoptes.space/mcp",
+        "googleCanonical": "https://worldmonitor.app/mcp",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://penoptes.space/mcp",
+        "userCanonical": "https://worldmonitor.app/mcp",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/": {
+  "https://www.worldmonitor.app/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://app.penoptes.space/",
+        "googleCanonical": "https://www.worldmonitor.app/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/",
+        "userCanonical": "https://www.worldmonitor.app/",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/api/llms.txt": {
+  "https://www.worldmonitor.app/api/llms.txt": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://app.penoptes.space/api/llms.txt",
+        "googleCanonical": "https://www.worldmonitor.app/api/llms.txt",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/api/llms.txt",
+        "userCanonical": "https://www.worldmonitor.app/api/llms.txt",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/compare/worldmonitor-vs-acled/": {
+  "https://www.worldmonitor.app/compare/worldmonitor-vs-acled/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Duplicate, Google chose different canonical than user",
-        "googleCanonical": "https://app.penoptes.space/compare/",
+        "googleCanonical": "https://www.worldmonitor.app/compare/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/compare/worldmonitor-vs-acled/",
+        "userCanonical": "https://www.worldmonitor.app/compare/worldmonitor-vs-acled/",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/countries/france/": {
+  "https://www.worldmonitor.app/countries/france/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Crawled - currently not indexed",
-        "googleCanonical": "https://app.penoptes.space/countries/france/",
+        "googleCanonical": "https://www.worldmonitor.app/countries/france/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/countries/france/",
+        "userCanonical": "https://www.worldmonitor.app/countries/france/",
         "verdict": "NEUTRAL"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/crises/sudan-conflict/": {
+  "https://www.worldmonitor.app/crises/sudan-conflict/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Not found (404)",
-        "googleCanonical": "https://app.penoptes.space/crises/sudan-conflict/",
+        "googleCanonical": "https://www.worldmonitor.app/crises/sudan-conflict/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "NOT_FOUND",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/crises/sudan-conflict/",
+        "userCanonical": "https://www.worldmonitor.app/crises/sudan-conflict/",
         "verdict": "FAIL"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/docs/_next/static/chunks/main-abc123.js": {
+  "https://www.worldmonitor.app/docs/_next/static/chunks/main-abc123.js": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Crawled - currently not indexed",
-        "googleCanonical": "https://app.penoptes.space/docs/_next/static/chunks/main-abc123.js",
+        "googleCanonical": "https://www.worldmonitor.app/docs/_next/static/chunks/main-abc123.js",
         "indexingState": "BLOCKED_BY_META_TAG",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/docs/_next/static/chunks/main-abc123.js",
+        "userCanonical": "https://www.worldmonitor.app/docs/_next/static/chunks/main-abc123.js",
         "verdict": "NEUTRAL"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/docs/zh/about": {
+  "https://www.worldmonitor.app/docs/zh/about": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Alternate page with proper canonical tag",
-        "googleCanonical": "https://app.penoptes.space/docs/about",
+        "googleCanonical": "https://www.worldmonitor.app/docs/about",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/docs/about",
+        "userCanonical": "https://www.worldmonitor.app/docs/about",
         "verdict": "NEUTRAL"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/pricing.md": {
+  "https://www.worldmonitor.app/pricing.md": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Crawled - currently not indexed",
-        "googleCanonical": "https://app.penoptes.space/pricing.md",
+        "googleCanonical": "https://www.worldmonitor.app/pricing.md",
         "indexingState": "BLOCKED_BY_META_TAG",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/pricing.md",
+        "userCanonical": "https://www.worldmonitor.app/pricing.md",
         "verdict": "NEUTRAL"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/research/": {
+  "https://www.worldmonitor.app/research/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://app.penoptes.space/research/",
+        "googleCanonical": "https://www.worldmonitor.app/research/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/research/",
+        "userCanonical": "https://www.worldmonitor.app/research/",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/sources/news/page/2/": {
+  "https://www.worldmonitor.app/sources/news/page/2/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://app.penoptes.space/sources/news/page/2/",
+        "googleCanonical": "https://www.worldmonitor.app/sources/news/page/2/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/sources/news/page/2/",
+        "userCanonical": "https://www.worldmonitor.app/sources/news/page/2/",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/tools/signal-convergence/": {
+  "https://www.worldmonitor.app/tools/signal-convergence/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://app.penoptes.space/tools/signal-convergence/",
+        "googleCanonical": "https://www.worldmonitor.app/tools/signal-convergence/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/tools/signal-convergence/",
+        "userCanonical": "https://www.worldmonitor.app/tools/signal-convergence/",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/use-cases/monitor-country-risk/": {
+  "https://www.worldmonitor.app/use-cases/monitor-country-risk/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Submitted and indexed",
-        "googleCanonical": "https://app.penoptes.space/use-cases/monitor-country-risk/",
+        "googleCanonical": "https://www.worldmonitor.app/use-cases/monitor-country-risk/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/use-cases/monitor-country-risk/",
+        "userCanonical": "https://www.worldmonitor.app/use-cases/monitor-country-risk/",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   }
 }

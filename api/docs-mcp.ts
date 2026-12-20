@@ -22,10 +22,15 @@ import { readBoundedRequestBody, RequestBodyTooLargeError } from './mcp/bounded-
 import { MAX_JSON_RPC_BODY_BYTES } from './mcp/body-limits';
 import { safeJsonRpcId } from './mcp/utils';
 import { anyAbortSignal } from './_abort-signal.js';
+import { penoptesDocsOrigin } from '../server/_shared/penoptes-docs';
 
 export const config = { runtime: 'edge' };
 
-const UPSTREAM_URL = 'https://worldmonitor.mintlify.dev/docs/mcp';
+
+function docsMcpUpstreamUrl(): string | null {
+  const origin = penoptesDocsOrigin();
+  return origin ? `${origin}/docs/mcp` : null;
+}
 const UPSTREAM_TIMEOUT_MS = 30_000;
 const BROWSER_DOCS_PATH = '/docs/mcp-quickstart';
 const RATE_LIMIT_ERROR_CODE = -32029; // JSON-RPC code mirrored from api/mcp.ts
@@ -324,9 +329,12 @@ export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'POST') {
     const limited = await docsMcpRateLimitResponse(req, null);
     if (limited) return limited;
+    if (!docsMcpUpstreamUrl()) {
+      return jsonRpcErrorResponse(503, null, -32603, 'Penoptes documentation MCP is not configured');
+    }
     // GET opens the SSE listening stream, DELETE terminates a session — both
     // stream through untouched.
-    const upstream = await fetch(UPSTREAM_URL, {
+    const upstream = await fetch(docsMcpUpstreamUrl() ?? '', {
       // SSE clients reconnect; cap one listening session without applying the
       // short JSON-RPC budget to an otherwise healthy stream.
       signal: anyAbortSignal([req.signal, AbortSignal.timeout(req.method === 'GET' ? 300_000 : 15_000)]),
@@ -358,6 +366,9 @@ export default async function handler(req: Request): Promise<Response> {
     : null;
   const limited = await docsMcpRateLimitResponse(req, requestId);
   if (limited) return limited;
+  if (!docsMcpUpstreamUrl()) {
+    return jsonRpcErrorResponse(503, requestId, -32603, 'Penoptes documentation MCP is not configured');
+  }
   if (classified.kind === 'invalid-json') {
     return jsonRpcErrorResponse(400, null, -32700, 'Parse error: request body is not valid JSON');
   }
@@ -367,7 +378,7 @@ export default async function handler(req: Request): Promise<Response> {
 
   let upstream: Response;
   try {
-    upstream = await fetch(UPSTREAM_URL, {
+    upstream = await fetch(docsMcpUpstreamUrl() ?? '', {
       method: 'POST',
       headers: upstreamRequestHeaders(req),
       body: bodyText,

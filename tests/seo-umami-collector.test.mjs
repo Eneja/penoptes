@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -21,7 +22,7 @@ import {
   utmSourceFamily,
 } from '../scripts/seo-umami-collect.mjs';
 
-const repoPath = (relativePath) => new URL(`../${relativePath}`, import.meta.url).pathname;
+const repoPath = (relativePath) => fileURLToPath(new URL(`../${relativePath}`, import.meta.url));
 const FIXTURES = 'tests/fixtures/umami/';
 const OBSERVED_AT = '2026-11-02T06:00:00Z';
 const silent = () => {};

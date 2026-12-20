@@ -1,6 +1,6 @@
 ---
 title: "Penoptes"
-description: "Penoptes: real-time geopolitical intelligence dashboard. A free live map of conflicts, shipping, flights, markets and cyber, with an API and MCP server."
+description: "Penoptes: private, invite-only real-time geopolitical intelligence dashboard. A live map of conflicts, shipping, flights, markets and cyber, with an API and MCP server."
 canonical: "https://app.penoptes.space/home.md"
 ---
 
@@ -10,11 +10,11 @@ By the time it's news, you already knew.
 
 As of 2026-12-14.
 
-Penoptes is a free real-time global intelligence dashboard. It brings ships, aircraft, conflict events, alerts, infrastructure, markets, weather, cyber signals, and curated news onto one live map. Its analysis layer helps users see when separate signals begin to converge into one event that matters.
+Penoptes is a private, invite-only real-time global intelligence dashboard. It brings ships, aircraft, conflict events, alerts, infrastructure, markets, weather, cyber signals, and curated news onto one live map. Its analysis layer helps users see when separate signals begin to converge into one event that matters.
 
 Best for analysts, journalists, traders and builders who need live geopolitical signals.
 
-The core dashboard is open source under AGPL-3.0 and needs no signup. It runs in the browser, as an installable PWA, and as a desktop app for macOS, Windows, and Linux. Penoptes has also been [featured in WIRED](https://www.wired.com/story/world-monitor-elie-habib/).
+The dashboard is open source under AGPL-3.0 and is based on [World Monitor](https://github.com/koala73/worldmonitor). It runs in the browser, as an installable PWA, and as a desktop app for macOS, Windows, and Linux. Access requires an account access code or a guest key issued by a superadmin.
 
 ## What Penoptes answers
 
@@ -51,15 +51,15 @@ Users can compare these parts on one map and then open the underlying panels for
 
 ## Sources, provenance, and freshness
 
-Penoptes exposes the providers behind the product instead of asking users to trust a hidden source list. The [Data source catalog](https://app.penoptes.space/sources/) lists the current provider inventory by intelligence domain. The [data-source methodology](https://app.penoptes.space/docs/data-sources) explains coverage and provenance in more detail.
+Penoptes exposes the providers behind the product instead of asking users to trust a hidden source list. The [data-source methodology](https://app.penoptes.space/docs/data-sources) explains coverage and provenance in more detail.
 
 Data surfaces include source identity, timestamps, methodology, or related context when the upstream provider makes that information available. Update intervals differ by source and domain. Cached data, delayed providers, and temporary source degradation can affect freshness. Check the timestamp and source information in a returned record before you use it in a time-sensitive decision. Operational availability is published on the [status page](https://status.penoptes.space).
 
-## Access and plans
+## Access
 
-The public dashboard is free and does not require an account. Pro adds advanced analysis, research, customization, and higher-value workflows. API plans cover programmatic and business use. Current features, limits, prices, and licensing terms are in the [machine-readable pricing guide](https://app.penoptes.space/pricing.md) and on the [visual pricing page](https://app.penoptes.space/pro#pricing).
+Penoptes is private and invite-only, and it has no paid plans. A superadmin issues account access codes, which unlock the full feature set including alerts, digests, and saved dashboards, and guest keys, which unlock Pro panels and AI in one browser. Enter an access code or guest key on the [access page](https://app.penoptes.space/access).
 
-Public discovery endpoints do not make every data operation anonymous. An MCP or REST call can require OAuth or a Penoptes API key. Read the [authentication guide](https://app.penoptes.space/docs/usage-auth) and [rate-limit guide](https://app.penoptes.space/docs/usage-rate-limits.md) before building an integration.
+Discovery endpoints do not make every data operation anonymous. An MCP or REST call can require OAuth or a Penoptes API key. Read the [authentication guide](https://app.penoptes.space/docs/usage-auth) and [rate-limit guide](https://app.penoptes.space/docs/usage-rate-limits.md) before building an integration.
 
 ## Live instances
 
@@ -79,12 +79,12 @@ Start with the short [llms.txt briefing](https://app.penoptes.space/llms.txt), t
 - [Agent-mode homepage](https://app.penoptes.space/?mode=agent): a compact JSON summary of endpoints, authentication, capabilities, and discovery files.
 - [Agent Skills](https://penoptes.space/.well-known/agent-skills/index.json): task-focused instructions for common country, resilience, and intelligence workflows.
 - [Agent Plugin metadata](https://app.penoptes.space/plugin.json): public metadata for the Agent Plugins 1.0.0 repository package. Install from https://github.com/Eneja/penoptes (root `plugin.json`, `mcp.json`, and `skills/*/SKILL.md` live in the repository, not as sibling HTTP files).
-- [ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba): the Penoptes app in the ChatGPT app directory, with the news and country views.
-- [Claude MCP connector](https://claude.ai/directory/world-monitor) for live data and prompts, or the [Claude plugin](https://claude.ai/plugins/id/5c3272eb-b95f-45f5-ae17-8bfe98582990%40anthropic-plugin-directory) for guided workflows such as country briefings and market snapshots.
+- [MCP setup](https://app.penoptes.space/mcp-setup): add `https://penoptes.space/mcp` to ChatGPT as a custom MCP server.
+- [Claude custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp): add Penoptes to Claude with the address `https://penoptes.space/mcp`.
 - [A2A agent card](https://penoptes.space/.well-known/agent-card.json): service identity and protocol discovery for agent-to-agent clients.
-- [SDK guide](https://app.penoptes.space/docs/sdks) and [worldmonitor CLI](https://www.npmjs.com/package/worldmonitor): supported clients for applications and shell workflows.
+- [SDK guide](https://app.penoptes.space/docs/sdks) and [CLI](https://github.com/Eneja/penoptes/tree/main/cli): supported clients for applications and shell workflows.
 
-Use a descriptive `User-Agent` for HTTP requests. Preserve source names, timestamps, and confidence information when you summarize a result. If a data-bearing call returns an authentication error, do not infer that the public discovery endpoint grants access to that operation.
+Use a descriptive `User-Agent` for HTTP requests. Preserve source names, timestamps, and confidence information when you summarize a result. If a data-bearing call returns an authentication error, do not infer that a discovery endpoint grants access to that operation.
 
 ## Trust boundaries
 
@@ -92,9 +92,7 @@ Penoptes is not a general web-search engine, a complete historical archive, a cl
 
 ## Documentation
 
-- [Brand identity](https://app.penoptes.space/world-monitor.md) — official name, canonical domain, NAP, and press mentions
+- [Brand identity](https://app.penoptes.space/world-monitor.md) — official name, canonical domain, and contact details
 - [Product and API documentation](https://app.penoptes.space/docs/documentation)
-- [Competitor comparisons](https://app.penoptes.space/compare/) — Penoptes against Liveuamap, ACLED, GDELT, Dataminr, Recorded Future, Deep State Map, chokepoint trackers and MCP servers, with the cells each competitor wins
-- [Source catalog](https://app.penoptes.space/sources/)
 - [Support and contact](https://app.penoptes.space/support.md)
 - [GitHub repository](https://github.com/Eneja/penoptes)

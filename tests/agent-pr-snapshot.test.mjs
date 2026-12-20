@@ -84,11 +84,11 @@ describe('agent PR snapshot', () => {
   it('parses HTTPS and SSH GitHub origins', () => {
     assert.equal(
       parseGitHubRemote('https://github.com/Eneja/penoptes.git').nameWithOwner,
-      'koala73/worldmonitor',
+      'Eneja/penoptes',
     );
     assert.equal(
-      parseGitHubRemote('git@github.com:koala73/worldmonitor.git').nameWithOwner,
-      'koala73/worldmonitor',
+      parseGitHubRemote('git@github.com:Eneja/penoptes.git').nameWithOwner,
+      'Eneja/penoptes',
     );
     const tokenized = parseGitHubRemote('https://secret-token@github.com/Eneja/penoptes.git');
     assert.equal(tokenized.canonicalUrl, 'https://github.com/Eneja/penoptes');

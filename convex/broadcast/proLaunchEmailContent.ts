@@ -16,7 +16,7 @@ export const PRO_LAUNCH_SUBJECT = "You waitlisted Penoptes PRO. It's now live.";
 // Primary CTA destination. UTMs scoped to this campaign so we can attribute
 // conversions in analytics. Update if the upgrade page moves.
 export const PRO_LAUNCH_UPGRADE_URL =
-  "https://penoptes.space/pro?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email";
+  "https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email";
 
 // CAN-SPAM physical address. Required in every commercial email footer.
 // Update if the company physical address changes.
@@ -31,7 +31,7 @@ const UNSUBSCRIBE_TOKEN = "{{{RESEND_UNSUBSCRIBE_URL}}}";
  * deliverability spam-filter input. Should communicate the same value
  * as the HTML version, not be a stripped-down preview of it.
  */
-export const PRO_LAUNCH_TEXT = `I'm Elie, founder of Penoptes. PRO launched today (https://penoptes.space/pro). I'm writing because you signed up a month ago, when the product was smaller and different.
+export const PRO_LAUNCH_TEXT = `I'm Elie, author of World Monitor. PRO launched today (https://app.penoptes.space/access). I'm writing because you signed up a month ago, when the product was smaller and different.
 
 Here's what it is now.
 
@@ -62,7 +62,7 @@ Also included:
 
 Code EARLYWM30: 30% off any PRO plan, 30 days. If anything above made you think "I'd check this every morning," that's your nudge.
 
-→ Upgrade to PRO: https://penoptes.space/pro?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email
+→ Upgrade to PRO: https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email
 
 If not, reply and tell me what was missing. That's the one I'll act on.
 
@@ -81,7 +81,7 @@ ${PRO_LAUNCH_PHYSICAL_ADDRESS}
  */
 export const PRO_LAUNCH_HTML = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff;color:#111;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;">
 <div style="max-width:620px;margin:0 auto;padding:32px 24px;">
-<p>I'm Elie, founder of Penoptes. <a href="https://penoptes.space/pro?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=opener" style="color:#0066cc;">PRO launched today</a>. I'm writing because you signed up a month ago, when the product was smaller and different.</p>
+<p>I'm Elie, author of World Monitor. <a href="https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=opener" style="color:#0066cc;">PRO launched today</a>. I'm writing because you signed up a month ago, when the product was smaller and different.</p>
 <p>Here's what it is now.</p>
 <p>Penoptes stopped being only a real-time monitoring dashboard, though it still excels at that. It's also a research tool now. It tracks what's happening, and it forecasts what happens next: scenario probabilities on conflicts, market reactions to headlines, supply-chain shock paths, country stability trajectories. You read the present and stress-test the future in the same place.</p>
 <p><strong>The dashboard grew sideways.</strong> Conflicts stream live alongside sanctions, regime shifts, GPS jamming, displacement, climate anomalies. Bilateral trade flows, tariff trends, chokepoint indices, route disruption, cost-shock simulations, stability scoring across 137 countries with deep coverage on 40+ indicators. AI stock analysis with price targets, backtesting, a scanner for tickers trending on Reddit. Live aircraft tracking, civilian and military: fighter scrambles over the Taiwan Strait, carrier strike groups in the Persian Gulf, special-ops by callsign, 100+ airports for delays and cascades. Useful when something breaks at 3 a.m. and a price chart won't tell you why.</p>
@@ -102,7 +102,7 @@ export const PRO_LAUNCH_HTML = `<!DOCTYPE html><html><body style="margin:0;paddi
 </ul>
 <p>Code <strong>EARLYWM30</strong>: 30% off any PRO plan, 30 days. If anything above made you think <em>"I'd check this every morning,"</em> that's your nudge.</p>
 <p style="margin:24px 0;text-align:center;">
-<a href="https://penoptes.space/pro?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=cta-button" style="display:inline-block;background:#111;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Upgrade to PRO with EARLYWM30 →</a>
+<a href="https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=cta-button" style="display:inline-block;background:#111;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Upgrade to PRO with EARLYWM30 →</a>
 </p>
 <p>If not, reply and tell me what was missing. That's the one I'll act on.</p>
 <p>Elie</p>

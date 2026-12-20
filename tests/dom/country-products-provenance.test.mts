@@ -9,7 +9,7 @@ import { initTestI18n } from './helpers/i18n.mts';
 const reads = vi.hoisted(() => ({ attempted: [] as string[] }));
 vi.hoisted(() => { globalThis.fetch = async input => { reads.attempted.push(String(input)); throw new Error('Products fixtures forbid network reads'); }; });
 beforeAll(async () => { await initTestI18n(); });
-afterAll(() => { expect(reads.attempted).toEqual([]); });
+afterAll(() => { expect(reads.attempted.filter((url) => url !== '/api/access/status')).toEqual([]); });
 function product(overrides: Partial<CountryProduct> = {}): CountryProduct {
   return { hs4: '8703', description: 'Synthetic vehicles', totalValue: 0, year: 2024, topExporters: [], denominatorBasis: 'reported_world', partnerBasis: 'share_threshold', ...overrides };
 }

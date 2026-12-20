@@ -1,48 +1,48 @@
 {
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-  "instructions": "Penoptes is a live, machine-readable global-intelligence API and MCP server. Reach for it when a task needs fresh, correlated, structured data about the state of the world — JSON to reason over, not prose to re-parse.\n\nWhen to use these skills:\n- Use `fetch-news-digest` when the user asks what’s in the news right now — the aggregated, categorized, threat-classified output of the curated feed catalog in one call.\n- Use `fetch-country-brief` when the user asks for a strategic read on one country’s geopolitical, economic, or security situation (a source-attributed narrative brief).\n- Use `fetch-resilience-score` when the user asks how resilient a country is, or wants its composite 0–100 resilience score, 30-day trend, or per-domain/pillar breakdown.\n- Use `check-chokepoint-status` when the user asks whether a maritime chokepoint (Suez, Hormuz, Malacca…) is disrupted, congested, or safe right now.\n- Outside Claude, use `research-stocks` for stock research, technical backtests or saved watchlist research. Preserve model and simulation limitations.\n- Use `compare-macro-history` when the user asks for inflation, interest-rate or sovereign-yield trends; preserve dates, source definitions and missing readings.\n- Use `get-market-quotes` when the user asks for current equity/index/ETF prices or a quick market snapshot.\n- Use `track-conflict-events` when the user asks about recent fighting or attacks — geolocated UCDP events with parties and fatality bands.\n- Use `scan-cyber-threats` when the user asks about active malware IOCs, C2 infrastructure, or CISA known-exploited vulnerabilities.\n- Use `check-sanctions-pressure` when the user asks which countries/programs face OFAC sanctions pressure or what was recently designated (Pro-gated).\n- Use `check-country-risk` when the user asks how risky or unstable a country is right now — CII stress score, advisory level, sanctions exposure.\n- Use `prepare-travel-risk-assessment` when the user wants a sourced first draft of a travel risk assessment for a trip across up to 6 countries. It runs on the MCP server for Pro Business, API Business and Enterprise plans.\n- Use `check-airport-delays` when the user asks whether an airport is delayed or disrupted, with quantified delay/cancellation impact.\n- Use `track-military-flights` when the user asks about military air activity in a region — tracked aircraft plus activity clusters.\n- Use `monitor-internet-outages` when the user asks whether a country’s internet is down, shut down, or throttled.\n- Use `track-earthquakes` when the user asks about recent seismic activity, including test-site proximity concern scoring.\n- Use `get-prediction-markets` when the user asks what the market odds are on a geopolitical, economic, or election outcome.\n- Use `track-tariff-trends` when the user asks how a country's average MFN applied tariff changed over time (Pro-gated). It is not bilateral or product-level.\n- Use `lookup-bilateral-tariff` when the user asks what tariff one HS6 product pays between two specific countries, or whether a trade agreement lowers it (Pro-gated).\n- Use `lookup-us-import-duty` when the user asks what the US charges today on a product from a specific country, including Section 301 China tariffs and other additional duties (Pro-gated).\n- Use `track-vessel-traffic` when the user asks what ships are in an area or whether maritime traffic is disrupted (AIS snapshot).\n- Use `assess-energy-shock` when the user asks how a chokepoint disruption could affect a country's oil, gas, fuel products, or strategic cover.\n- Use `monitor-energy-disruptions` when the user asks which pipelines, storage facilities, LNG terminals, or fuel assets are disrupted, sanctioned, offline, or under watch.\n- Use `monitor-supply-chain-stress` when the user asks whether container shipping or carrier-market indicators show current supply-chain pressure.\n- Use `trace-trade-flows` when the user asks who trades a strategic commodity, whether flows changed sharply, or which reporter/partner pairs look anomalous (Pro-gated).\n- Use `track-unrest-events` when the user asks about protests, riots, strikes, demonstrations, or civil unrest in a country or time window.\n- Use `monitor-webcams` when the user asks for recent visual context near a location, route, border, port, airport, or city.\n- Use `track-climate-hazards` when the user asks about floods, cyclones, droughts, heatwaves, wildfires, climate anomalies, or climate disruption headlines.\n- Use `monitor-health-alerts` when the user asks about disease outbreaks or PM2.5 air-quality health warnings.\n- Use `check-forecast-signals` when the user asks what Penoptes is forecasting, how probabilities shifted, or how calibrated the forecasts are.\n\nBeyond these skills the MCP server exposes a broad catalog of tools — displacement, natural disasters, research, imagery, and more. Use them together to check whether a live event (a conflict, sanction, climate hazard, or chokepoint disruption) has a plausible market, health, energy, or supply-chain transmission path.\n\nWhen NOT to use: Penoptes is not a general web-search engine, a historical archive, or a trading-execution venue — it places no orders and stores no user documents. For a one-off narrative that needs no correlation across live layers, a plain LLM is cheaper and faster.\n\nHow an agent should call it:\n- MCP server (recommended): https://penoptes.space/mcp — Streamable HTTP; issue `tools/list` for the live inventory.\n- REST API: base https://api.penoptes.space — OpenAPI spec at https://app.penoptes.space/openapi.yaml.\n- CLI (shell/scripts): the `worldmonitor` npm package wraps these tools — `npx worldmonitor tools` (public, no key) or `npm i -g worldmonitor`, then pass `--api-key` for data calls. https://www.npmjs.com/package/worldmonitor\n- Auth: OAuth2 (`scope=mcp`) or an API-key header `X-WorldMonitor-Key: wm_<40-hex>`. Issue a key at https://app.penoptes.space/pro.",
+  "instructions": "Penoptes is a live, machine-readable global-intelligence API and MCP server. Reach for it when a task needs fresh, correlated, structured data about the state of the world — JSON to reason over, not prose to re-parse.\n\nWhen to use these skills:\n- Use `fetch-news-digest` when the user asks what’s in the news right now — the aggregated, categorized, threat-classified output of the curated feed catalog in one call.\n- Use `fetch-country-brief` when the user asks for a strategic read on one country’s geopolitical, economic, or security situation (a source-attributed narrative brief).\n- Use `fetch-resilience-score` when the user asks how resilient a country is, or wants its composite 0–100 resilience score, 30-day trend, or per-domain/pillar breakdown.\n- Use `check-chokepoint-status` when the user asks whether a maritime chokepoint (Suez, Hormuz, Malacca…) is disrupted, congested, or safe right now.\n- Outside Claude, use `research-stocks` for stock research, technical backtests or saved watchlist research. Preserve model and simulation limitations.\n- Use `compare-macro-history` when the user asks for inflation, interest-rate or sovereign-yield trends; preserve dates, source definitions and missing readings.\n- Use `get-market-quotes` when the user asks for current equity/index/ETF prices or a quick market snapshot.\n- Use `track-conflict-events` when the user asks about recent fighting or attacks — geolocated UCDP events with parties and fatality bands.\n- Use `scan-cyber-threats` when the user asks about active malware IOCs, C2 infrastructure, or CISA known-exploited vulnerabilities.\n- Use `check-sanctions-pressure` when the user asks which countries/programs face OFAC sanctions pressure or what was recently designated (Pro-gated).\n- Use `check-country-risk` when the user asks how risky or unstable a country is right now — CII stress score, advisory level, sanctions exposure.\n- Use `prepare-travel-risk-assessment` when the user wants a sourced first draft of a travel risk assessment for a trip across up to 6 countries. It runs on the MCP server for Pro Business, API Business and Enterprise plans.\n- Use `check-airport-delays` when the user asks whether an airport is delayed or disrupted, with quantified delay/cancellation impact.\n- Use `track-military-flights` when the user asks about military air activity in a region — tracked aircraft plus activity clusters.\n- Use `monitor-internet-outages` when the user asks whether a country’s internet is down, shut down, or throttled.\n- Use `track-earthquakes` when the user asks about recent seismic activity, including test-site proximity concern scoring.\n- Use `get-prediction-markets` when the user asks what the market odds are on a geopolitical, economic, or election outcome.\n- Use `track-tariff-trends` when the user asks how a country's average MFN applied tariff changed over time (Pro-gated). It is not bilateral or product-level.\n- Use `lookup-bilateral-tariff` when the user asks what tariff one HS6 product pays between two specific countries, or whether a trade agreement lowers it (Pro-gated).\n- Use `lookup-us-import-duty` when the user asks what the US charges today on a product from a specific country, including Section 301 China tariffs and other additional duties (Pro-gated).\n- Use `track-vessel-traffic` when the user asks what ships are in an area or whether maritime traffic is disrupted (AIS snapshot).\n- Use `assess-energy-shock` when the user asks how a chokepoint disruption could affect a country's oil, gas, fuel products, or strategic cover.\n- Use `monitor-energy-disruptions` when the user asks which pipelines, storage facilities, LNG terminals, or fuel assets are disrupted, sanctioned, offline, or under watch.\n- Use `monitor-supply-chain-stress` when the user asks whether container shipping or carrier-market indicators show current supply-chain pressure.\n- Use `trace-trade-flows` when the user asks who trades a strategic commodity, whether flows changed sharply, or which reporter/partner pairs look anomalous (Pro-gated).\n- Use `track-unrest-events` when the user asks about protests, riots, strikes, demonstrations, or civil unrest in a country or time window.\n- Use `monitor-webcams` when the user asks for recent visual context near a location, route, border, port, airport, or city.\n- Use `track-climate-hazards` when the user asks about floods, cyclones, droughts, heatwaves, wildfires, climate anomalies, or climate disruption headlines.\n- Use `monitor-health-alerts` when the user asks about disease outbreaks or PM2.5 air-quality health warnings.\n- Use `check-forecast-signals` when the user asks what Penoptes is forecasting, how probabilities shifted, or how calibrated the forecasts are.\n\nBeyond these skills the MCP server exposes a broad catalog of tools — displacement, natural disasters, research, imagery, and more. Use them together to check whether a live event (a conflict, sanction, climate hazard, or chokepoint disruption) has a plausible market, health, energy, or supply-chain transmission path.\n\nWhen NOT to use: Penoptes is not a general web-search engine, a historical archive, or a trading-execution venue — it places no orders and stores no user documents. For a one-off narrative that needs no correlation across live layers, a plain LLM is cheaper and faster.\n\nHow an agent should call it:\n- MCP server (recommended): https://penoptes.space/mcp — Streamable HTTP; issue `tools/list` for the live inventory.\n- REST API: base https://api.penoptes.space — OpenAPI spec at https://app.penoptes.space/openapi.yaml.\n- CLI (shell/scripts): the `worldmonitor` npm package wraps these tools — `npx worldmonitor tools` (public, no key) or `npm i -g worldmonitor`, then pass `--api-key` for data calls. https://www.npmjs.com/package/worldmonitor\n- Auth: OAuth2 (`scope=mcp`) or an API-key header `X-WorldMonitor-Key: wm_<40-hex>`. Issue a key at https://app.penoptes.space/access.",
   "skills": [
     {
       "name": "assess-energy-shock",
       "type": "skill-md",
       "description": "Model oil or gas supply shock exposure for a country and chokepoint. Use when the user asks how an energy disruption could affect fuel supply, strategic cover, or product deficits.",
       "url": "https://penoptes.space/.well-known/agent-skills/assess-energy-shock/SKILL.md",
-      "digest": "sha256:dec7b7f2f2dfbc842d5e9b77a22623aafba9de2543404776d3637761a1444328"
+      "digest": "sha256:f1e8bb61ea635879ca9a2904628ee5fb432b86306c7350cc3730aff44ffa5ce0"
     },
     {
       "name": "check-airport-delays",
       "type": "skill-md",
       "description": "Retrieve current airport delay and cancellation alerts worldwide — delay type, severity, average delay minutes, and affected-flight percentages per airport. Use when the user asks whether an airport is delayed, disrupted, or experiencing cancellations.",
       "url": "https://penoptes.space/.well-known/agent-skills/check-airport-delays/SKILL.md",
-      "digest": "sha256:89fe4d00172fe749695cc5d69f343013907faf6f4a8ea68dd288eb9fc5871540"
+      "digest": "sha256:b03eeaedf5b2e6d3b5b7b3a7b5dcbe41dc6bde56116560dbf0a80b06ca85eaa5"
     },
     {
       "name": "check-chokepoint-status",
       "type": "skill-md",
       "description": "Retrieve live disruption status for the 13 monitored maritime chokepoints (Suez, Hormuz, Malacca, Bab el-Mandeb, Panama, and more). Use when the user asks whether a strait or canal is disrupted, congested, or safe for shipping right now.",
       "url": "https://penoptes.space/.well-known/agent-skills/check-chokepoint-status/SKILL.md",
-      "digest": "sha256:9bf68440d5dd348569423110205caf0e9051986bbe72de80e697a2bc31d4fe17"
+      "digest": "sha256:2fce30d31283e26b60a685b0e1a77aaff7b0c1db897603d2c9f60c46dbe5e11b"
     },
     {
       "name": "check-country-risk",
       "type": "skill-md",
       "description": "Retrieve composite country risk intelligence — Country Instability Index (CII), travel advisory level, and active sanctions exposure — for one country by ISO code. Use when the user asks how risky or unstable a country is right now.",
       "url": "https://penoptes.space/.well-known/agent-skills/check-country-risk/SKILL.md",
-      "digest": "sha256:4ad59d7230ddde5c5d26acb6892eada65bcb4e1d20b21485dbb46204e538fb0e"
+      "digest": "sha256:a2ea2311aace9670d8fb2ff496647769bc603f3f8d0d86afdc6221e2447b9e86"
     },
     {
       "name": "check-forecast-signals",
       "type": "skill-md",
       "description": "Retrieve probabilistic forecasts and their scorecard context. Use when the user asks what Penoptes is forecasting, how probabilities shifted, or how calibrated the forecasts are.",
       "url": "https://penoptes.space/.well-known/agent-skills/check-forecast-signals/SKILL.md",
-      "digest": "sha256:f1ccf423fa3b9b98f1528261c8085b525944d4d03a6396b97c4437de1b98a8e2"
+      "digest": "sha256:b24a8594a5121221abe8d5baf00f4598d33007239c4b26e7aab1575d66edf882"
     },
     {
       "name": "check-sanctions-pressure",
       "type": "skill-md",
       "description": "Retrieve normalized OFAC sanctions pressure — designation summaries, recent additions, and per-country/per-program aggregates including sanctioned vessels and aircraft. Use when the user asks which countries or programs face sanctions pressure, or what was recently designated.",
       "url": "https://penoptes.space/.well-known/agent-skills/check-sanctions-pressure/SKILL.md",
-      "digest": "sha256:a2f346ddbeaa297c3f7ccfe764ea69b4fa52a5912ac3e43d13e2cd6695750b84"
+      "digest": "sha256:c09c2de08dbacac520ee81017263a6d39448a40aac73aada9c69714c015159c2"
     },
     {
       "name": "compare-macro-history",
@@ -56,91 +56,91 @@
       "type": "skill-md",
       "description": "Open the Penoptes country interface in a UI-capable MCP host. Use the text assessment endpoint for explicit text-only requests or clients without embedded UI.",
       "url": "https://penoptes.space/.well-known/agent-skills/fetch-country-brief/SKILL.md",
-      "digest": "sha256:10f98051f6cf3eefaffc9c3a7d173354d2c3408e51d92d87f70a2518b97c9ed0"
+      "digest": "sha256:f68d96d4a47bfe2c0fc03df840831ace8051ad66f75efd155c6738ef89270869"
     },
     {
       "name": "fetch-news-digest",
       "type": "skill-md",
       "description": "Retrieve the pre-aggregated digest of Penoptes's curated news feeds, bucketed by category, with per-article threat classification and alert flags. Use when the user asks what's in the news right now, wants headlines by topic, or needs a current-events sweep.",
       "url": "https://penoptes.space/.well-known/agent-skills/fetch-news-digest/SKILL.md",
-      "digest": "sha256:71aa6be387b22b51b03265091d6369a4f93f3a5b064768a903d2bdc14d2fb0ca"
+      "digest": "sha256:d24d1672638a5b273fafe752c979b29ac52612972804dee1b4b246ace4277eac"
     },
     {
       "name": "fetch-resilience-score",
       "type": "skill-md",
       "description": "Retrieve the composite country resilience score (0-100) and its domain/pillar breakdown for a single country. Use when the user asks how resilient a country is, or wants its numeric resilience score, trend, or per-domain breakdown.",
       "url": "https://penoptes.space/.well-known/agent-skills/fetch-resilience-score/SKILL.md",
-      "digest": "sha256:eec5394e937a3419dfc77d76cf51091b330936304a8b9380f18ed9d463e83639"
+      "digest": "sha256:60c874064c884c8003cee09cf6a8fa73b9a16105f5cf9f66d2ecdaeafab753e5"
     },
     {
       "name": "get-market-quotes",
       "type": "skill-md",
       "description": "Retrieve real-time equity, index, and ETF quotes with price, change, and sparkline history. Use when the user asks for current market prices, how a ticker is doing, or a quick market snapshot.",
       "url": "https://penoptes.space/.well-known/agent-skills/get-market-quotes/SKILL.md",
-      "digest": "sha256:ac90ef8e62aa766e6dadfa3018423353012edc7ed03cc08ed376904d975aa51d"
+      "digest": "sha256:4d9a1a251e37ccc8cc79b9527c27ddbeaf9bfb5a6e841ab42372ac6b7d815b7b"
     },
     {
       "name": "get-prediction-markets",
       "type": "skill-md",
       "description": "Retrieve active prediction-market contracts (Polymarket) with live yes-price probabilities, volume, and close dates, filterable by category or keyword. Use when the user asks what the market odds are on a geopolitical, economic, or election outcome.",
       "url": "https://penoptes.space/.well-known/agent-skills/get-prediction-markets/SKILL.md",
-      "digest": "sha256:658f2784c1be6e3e6eaf4928e8614932b5d758b23139f35ea3bcafc720d13a44"
+      "digest": "sha256:efb82a83e3ae72815b431b7e77930622b9fb5d2f7e557b88ef6a456c8f41c497"
     },
     {
       "name": "lookup-bilateral-tariff",
       "type": "skill-md",
       "description": "Look up the applied tariff on one HS6 product imported by one country from another (MFN, partner-specific preferential, and the best available applied rate), from UNCTAD TRAINS via World Bank WITS. Use when the user asks what duty a specific product pays between two specific countries.",
       "url": "https://penoptes.space/.well-known/agent-skills/lookup-bilateral-tariff/SKILL.md",
-      "digest": "sha256:aabbb16c5f7ad4b237c7fc25a94d7895584451403f9d42d80471ad981e80c220"
+      "digest": "sha256:ae552e1545d275a6790bca083fa63131a71e3ca708ae3cc7a26bbc63325571ab"
     },
     {
       "name": "lookup-us-import-duty",
       "type": "skill-md",
       "description": "Look up the current US import duty on one HTS product from one country — the HTS column rate (MFN, trade-agreement or column 2) plus the Section 301 and 232 duties in chapter 99 — from the live USITC Harmonized Tariff Schedule. Use when the user asks what the US charges today on a product from a specific country, including China tariffs and other additional duties.",
       "url": "https://penoptes.space/.well-known/agent-skills/lookup-us-import-duty/SKILL.md",
-      "digest": "sha256:a3be7e0b58c28fb405071af1f434df109549900e157ebdbb98f059774bf5077f"
+      "digest": "sha256:6d7c0fde21611d99e770eb24aa0969fd517b4be10a0b54ed94bf10e8eb184079"
     },
     {
       "name": "monitor-energy-disruptions",
       "type": "skill-md",
       "description": "Retrieve the curated energy disruption event log for pipelines and storage facilities. Use when the user asks what energy assets are disrupted, sanctioned, offline, or under watch.",
       "url": "https://penoptes.space/.well-known/agent-skills/monitor-energy-disruptions/SKILL.md",
-      "digest": "sha256:9d0fc6fe574628a71029632ed5bc0ed93abaaedc1dba9920a285975f1569c9d9"
+      "digest": "sha256:efad63e3fd966cf0b52e7a51e10276936c79e9761ac7ff4a7adc561fe3d8e4bf"
     },
     {
       "name": "monitor-health-alerts",
       "type": "skill-md",
       "description": "Retrieve disease outbreak alerts and PM2.5 air-quality health warnings. Use when the user asks about current public-health risks in a country, city, or region.",
       "url": "https://penoptes.space/.well-known/agent-skills/monitor-health-alerts/SKILL.md",
-      "digest": "sha256:7bda0dfb3873e40de63fc7de1efbacd73763681a8d6a91287acda1945332e519"
+      "digest": "sha256:b5c1fe074b59078deac87a5e5e26a97b8c8d222255580e43e7dd73a492a42e8d"
     },
     {
       "name": "monitor-internet-outages",
       "type": "skill-md",
       "description": "Retrieve detected internet outages (Cloudflare Radar) with country, cause, severity, and time bounds. Use when the user asks whether a country's internet is down, throttled, or experiencing a shutdown.",
       "url": "https://penoptes.space/.well-known/agent-skills/monitor-internet-outages/SKILL.md",
-      "digest": "sha256:ca1a75f7a1af208bc261da5f7168e350e031836dbd7e3884775fb89b749e2b0a"
+      "digest": "sha256:a4326a9ef11ed9702dcccd51dd9ffdd9109f2676ea32b3ff02eb9d3cf2c31e3c"
     },
     {
       "name": "monitor-supply-chain-stress",
       "type": "skill-md",
       "description": "Retrieve current shipping market stress from carrier and freight indicators. Use when the user asks whether supply chains or container shipping are under pressure right now.",
       "url": "https://penoptes.space/.well-known/agent-skills/monitor-supply-chain-stress/SKILL.md",
-      "digest": "sha256:d5371a5287901293c58b271b8d01e0466cf99a8e16b707bf14725763aa97aad1"
+      "digest": "sha256:14262f9424729beec57e88117ab3de26a191cb8ff3453710c7d022b763ad4532"
     },
     {
       "name": "monitor-webcams",
       "type": "skill-md",
       "description": "Discover webcams and recent visual context in a map viewport and resolve thumbnails or player URLs. Use when the user asks for visual context near a location, route, border, port, or city.",
       "url": "https://penoptes.space/.well-known/agent-skills/monitor-webcams/SKILL.md",
-      "digest": "sha256:6fd09a311af23f49ff56f2320e1166145bd3cc28ad99aec189a4b7a538013426"
+      "digest": "sha256:9dd63c6d6a8c2a8d213756f80aa028f334db0d80b259f992a73f2a47178a6487"
     },
     {
       "name": "prepare-travel-risk-assessment",
       "type": "skill-md",
       "description": "Draft a sourced travel risk assessment for an itinerary of up to 6 countries, for an analyst to review and finish. Use when the user is planning a trip or a duty-of-care review and needs government advice, security, hazards, health, airport and outage findings with a source and date on each.",
       "url": "https://penoptes.space/.well-known/agent-skills/prepare-travel-risk-assessment/SKILL.md",
-      "digest": "sha256:c4d2355a816704cc5f7135125b6b2db65c41fcfb0d771b82c8ddc64a2bec87a3"
+      "digest": "sha256:efb57c858f90c1e64aa89ec4a1f0c112c8d27ce26861ab2101c2af669c0bc7fc"
     },
     {
       "name": "research-stocks",
@@ -154,63 +154,63 @@
       "type": "skill-md",
       "description": "Retrieve active cyber-threat intelligence — malware IOCs, C2 infrastructure, and CISA known-exploited vulnerabilities — filterable by type, source, and severity. Use when the user asks about current cyber threats, IOCs, or actively exploited CVEs.",
       "url": "https://penoptes.space/.well-known/agent-skills/scan-cyber-threats/SKILL.md",
-      "digest": "sha256:3ef61ea201eebc65dfdd42d8ecf013d9e6c9c842618ed26e0e82bbf0b4776322"
+      "digest": "sha256:3f19c9707234fe3a1af2cc224a2d415037abcf423dc163fff4a51425d5c6e0b6"
     },
     {
       "name": "trace-trade-flows",
       "type": "skill-md",
       "description": "Retrieve strategic UN Comtrade commodity flows with anomaly flags. Use when the user asks who trades a critical commodity, which flows changed sharply, or how trade exposure is shifting.",
       "url": "https://penoptes.space/.well-known/agent-skills/trace-trade-flows/SKILL.md",
-      "digest": "sha256:d6cf0712a1eeeef640092e0af0f52d2b57cb0d66ea2cf95fc289458be4a96c75"
+      "digest": "sha256:8492ecec9c1f22e38b690e7437469d999f71dd021d4d928cb715e9b50d5f688e"
     },
     {
       "name": "track-climate-hazards",
       "type": "skill-md",
       "description": "Retrieve climate-relevant disaster events, anomalies, and climate news. Use when the user asks about floods, cyclones, droughts, heatwaves, wildfires, or climate disruption.",
       "url": "https://penoptes.space/.well-known/agent-skills/track-climate-hazards/SKILL.md",
-      "digest": "sha256:acab8a5dd6fe6ab3d33978f96723f6b07569d7e2d4dd17fa4973920264b8f0f2"
+      "digest": "sha256:4497e9f0db10a8c9fc7b9dc621b1301c920743cd4cf49b0871be43a07e929a15"
     },
     {
       "name": "track-conflict-events",
       "type": "skill-md",
       "description": "Retrieve geolocated armed-conflict events (UCDP) with parties, fatality estimates, and violence type, filterable by country and date range. Use when the user asks about recent fighting, attacks, or conflict activity in a country or region.",
       "url": "https://penoptes.space/.well-known/agent-skills/track-conflict-events/SKILL.md",
-      "digest": "sha256:e26ba6ad384e7cd333935437b9181301ecdf6112d45e012633adea7fd55af5bb"
+      "digest": "sha256:9306b4970c43105482e9e2162c770e98a4c22438caccbda73765b03754bbe19b"
     },
     {
       "name": "track-earthquakes",
       "type": "skill-md",
       "description": "Retrieve recent earthquakes (USGS, NRCan, EMSC) with magnitude, depth, location, and a concern score that flags proximity to nuclear test sites. Use when the user asks about recent seismic activity or whether an earthquake was natural.",
       "url": "https://penoptes.space/.well-known/agent-skills/track-earthquakes/SKILL.md",
-      "digest": "sha256:c074becbf6eb9be801207349a2faa29513c331b3837db8b5d3c77482a9287a9f"
+      "digest": "sha256:b564511c87532355abd1429503c21396ff4765c2ce68a62dc537af98b2171346"
     },
     {
       "name": "track-military-flights",
       "type": "skill-md",
       "description": "Retrieve tracked military aircraft positions (adsb.lol + Wingbits) with callsign, type, operator, altitude, and activity clusters, filterable by bounding box, operator, and aircraft type. Use when the user asks about military air activity in a region.",
       "url": "https://penoptes.space/.well-known/agent-skills/track-military-flights/SKILL.md",
-      "digest": "sha256:412ab8793f7f5a5030f5c7a910a9dc64129661424be4d23518fac9005b7405b9"
+      "digest": "sha256:5b254f6e270c9020128e54c2c7ac75eb782488cc2a6838860987379882d4dee0"
     },
     {
       "name": "track-tariff-trends",
       "type": "skill-md",
       "description": "Retrieve a country's average applied tariff over time — the MFN rate on all products, or the rate it applies on goods from one partner and/or in one product group — plus the optional US effective tariff rate. Use when the user asks how a country's tariffs have changed, or what it charges another country on average. For one product between two countries, use lookup-bilateral-tariff.",
       "url": "https://penoptes.space/.well-known/agent-skills/track-tariff-trends/SKILL.md",
-      "digest": "sha256:2e449588eb0aefb6cf37f45fa14df0535b4db28e10f9ce2e51f0262108bdef4d"
+      "digest": "sha256:3356e885975ccffce153d3561095a93ef6f324a2cfdafd34fabe4e1721596526"
     },
     {
       "name": "track-unrest-events",
       "type": "skill-md",
       "description": "Retrieve seeded protest, riot, strike, and civil unrest events. Use when the user asks whether social unrest is occurring in a country or over a recent time window.",
       "url": "https://penoptes.space/.well-known/agent-skills/track-unrest-events/SKILL.md",
-      "digest": "sha256:19cf51b755e1bb153c4b77e15c2f12e306ad34d3fb399be6570bd4c19abfdf0e"
+      "digest": "sha256:e200447c0332d971964758b93431a977db7c2314c2fc5d0c2c03fb73159a4686"
     },
     {
       "name": "track-vessel-traffic",
       "type": "skill-md",
       "description": "Retrieve a point-in-time AIS vessel-traffic snapshot with disruption candidates and optional tanker overlay, filterable by bounding box. Use when the user asks what ships are in an area, or whether maritime traffic is disrupted.",
       "url": "https://penoptes.space/.well-known/agent-skills/track-vessel-traffic/SKILL.md",
-      "digest": "sha256:5193d5f3a11d5d30373faabfa3a23e8a3484cebdc67028e2f91df8981a457bf9"
+      "digest": "sha256:d8f96e7d68c5ee9aa5f770c8bad0bd8fb3227dd9b15e7329e9503a83d0cdc2b3"
     }
   ]
 }

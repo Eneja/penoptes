@@ -41,7 +41,7 @@ export function renderVariantNoscriptMainHtml(variant: VariantSeoKey, meta: Vari
             <li><a href="${CANONICAL_ORIGIN}research/">Research reports</a></li>
             <li><a href="${CANONICAL_ORIGIN}blog/">Blog</a></li>
             <li><a href="${CANONICAL_ORIGIN}docs/documentation">Documentation</a></li>
-            <li><a href="${CANONICAL_ORIGIN}pro#pricing">Pricing</a></li>
+            <li><a href="https://app.penoptes.space/access">Enter access code</a></li>
             <li><a href="https://github.com/Eneja/penoptes">GitHub</a></li>
           </ul>
         </nav>

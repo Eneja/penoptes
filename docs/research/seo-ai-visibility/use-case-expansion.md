@@ -2,7 +2,7 @@
 
 ## Goal and execution prompt
 
-Expand Penoptes's use case library around distinct monitoring tasks supported by the product. Map each page to an audience, search intent, decision, and practical workflow. Include relevant data sources, a worked example, coverage limits, related pages, and a direct product link. Reuse the publishing system, prevent overlap with existing pages, verify crawlability and rendered output, and deliver a PR with screenshots. Prioritize product fit. Do not invent search volumes or promise rankings.
+Expand WorldMonitor's use case library around distinct monitoring tasks supported by the product. Map each page to an audience, search intent, decision, and practical workflow. Include relevant data sources, a worked example, coverage limits, related pages, and a direct product link. Reuse the publishing system, prevent overlap with existing pages, verify crawlability and rendered output, and deliver a PR with screenshots. Prioritize product fit. Do not invent search volumes or promise rankings.
 
 ## Page selection
 

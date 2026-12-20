@@ -705,7 +705,7 @@ test('confirmed subscription lapse is distinct from verification failure', async
 });
 
 const PAYMENT_FAILED_ERROR =
-  'Payment failed. Update your payment method at https://app.penoptes.space/dashboard?billing=portal to restore access.';
+  'Your access is paused. Enter an access code at https://app.penoptes.space/access to restore access.';
 
 test('a paused subscription is a terminal 403 that names the billing portal', async () => {
   await withMockedEntitlement({

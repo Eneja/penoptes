@@ -89,22 +89,22 @@ describe('promo copy', () => {
   const en = JSON.parse(readFileSync(new URL('../pro-test/src/locales/en.json', import.meta.url), 'utf8'));
   const app = JSON.parse(readFileSync(new URL('../src/locales/en.json', import.meta.url), 'utf8'));
 
-  it('names its monthly reference or the first year wherever the monthly saving appears', () => {
+  it('uses access-code wording for the dashboard banner and keeps retained promotion copy consistent', () => {
     const promo = en.pricing.promo as Record<string, string>;
     assert.match(promo.stripHeadline, /\{\{perMonth\}\} a month, billed yearly/);
     assert.match(promo.stripDetail, /\{\{monthlyTotal\}\} paying monthly/);
     assert.match(promo.monthlyNote, /with yearly/);
-    assert.match(app.components.proBanner.promoHeadline, /first year/);
+    assert.equal(app.components.proBanner.promoHeadline, 'Full access with an access code');
     // The dashboard strip's monthly-comparison variant names the monthly price
     // its saving is measured against, in every locale and in the shell copy.
     const appLocales = readdirSync(new URL('../src/locales/', import.meta.url))
       .filter((file) => file.endsWith('.json'));
     for (const file of appLocales) {
       const locale = JSON.parse(readFileSync(new URL(`../src/locales/${file}`, import.meta.url), 'utf8'));
-      const tagline = locale.components?.proBanner?.promoTagline;
-      if (typeof tagline !== 'string') continue;
-      assert.match(tagline, /\{\{monthly\}\}/, `${file} promoTagline`);
-      assert.match(tagline, /\{\{perMonth\}\}/, `${file} promoTagline`);
+      for (const [key, value] of Object.entries(locale.components?.proBanner ?? {})) {
+        if (!key.startsWith('promo') || typeof value !== 'string') continue;
+        assert.doesNotMatch(value, /\{\{(?:monthly|perMonth|listPrice|percent)\}\}/, `${file} ${key}`);
+      }
     }
   });
 
@@ -121,7 +121,7 @@ describe('promo copy', () => {
     assert.match(promo.cancelNote, /^Cancel anytime\./);
     // Cancelling stops the renewal; nothing promises money back.
     for (const value of Object.values(promo)) assert.doesNotMatch(value, /refund/i, value);
-    assert.match(app.components.proBanner.promoTagline, /Cancel anytime/);
+    assert.equal(app.components.proBanner.promoTagline, 'Enter an access code issued by a superadmin.');
   });
 
   it('carries no hardcoded price or percentage', () => {

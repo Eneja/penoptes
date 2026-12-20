@@ -116,11 +116,11 @@ Content-Type: application/json
   "id": 7,
   "error": {
     "code": -32001,
-    "message": "Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; a free account works) or send an API key in the X-WorldMonitor-Key header.",
+    "message": "Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) or send an API key in the X-WorldMonitor-Key header.",
     "data": {
       "reason": "no-account",
-      "nextStep": "Connect via OAuth (see the WWW-Authenticate header) to sign in with a free account, or call get_sources, which needs no credential. Subscribe to Pro at the upgrade URL for the full daily allowance.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "nextStep": "Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Penoptes account, or call get_sources, which needs no credential. Enter an access code at the access URL for full access.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
       "setupUrl": "https://app.penoptes.space/docs/mcp-quickstart"
     }
   }
@@ -140,7 +140,7 @@ Content-Type: application/json
 权益拒绝通常为 HTTP **403**，带 `Cache-Control: no-store`，且**不带** `WWW-Authenticate`：凭证仍有效，但当前权益不允许该调用，重新鉴权无法改变结果。`error.data.reason` 区分三种情况：
 
 - **`lapsed-subscription`**：这是一个罕见的执行中竞态：订阅在权益预检查通过之后、Pro 工具的下游抓取之前失效。如果权益预检查时已有服务方确认的失效结果，账户会被重新分类到受限免费账户路径，不会在预检查中发出此拒绝。较晚出现的下游 `BillingDenialError` 会由 `api/mcp/dispatch.ts` 重新发出，并带 `X-Billing-Verification: subscription_lapsed`，因为该次执行中的 Pro 操作已无法完成。
-- **`payment-failed`**：订阅的续费扣款失败，且访问宽限期已结束，支付服务方仍在重试扣款。账户处于暂停状态而非已取消：它保留免费额度，调用 Pro-only 工具、套餐功能工具或 Pro-only 资源时，`api/mcp/dispatch.ts` 返回此拒绝而不是 `upgrade-required`。`upgradeUrl` 为账单门户 `https://app.penoptes.space/dashboard?billing=portal`，且不带 `recommendedPlan`，因为扣款重试期间无法发起新结账。若扣款失败发生在 Pro 调用执行中，则走上面的执行中形式，带 `data.code: "payment_failed"` 和 `X-Billing-Verification: payment_failed`。`message` 不含 URL，ChatGPT 收到的仅作说明的 `nextStep` 也不含 URL。
+- **`payment-failed`**：订阅的续费扣款失败，且访问宽限期已结束，支付服务方仍在重试扣款。账户处于暂停状态而非已取消：它保留免费额度，调用 Pro-only 工具、套餐功能工具或 Pro-only 资源时，`api/mcp/dispatch.ts` 返回此拒绝而不是 `upgrade-required`。`upgradeUrl` 为账单门户 `https://app.penoptes.space/access`，且不带 `recommendedPlan`，因为扣款重试期间无法发起新结账。若扣款失败发生在 Pro 调用执行中，则走上面的执行中形式，带 `data.code: "payment_failed"` 和 `X-Billing-Verification: payment_failed`。`message` 不含 URL，ChatGPT 收到的仅作说明的 `nextStep` 也不含 URL。
 - **`upgrade-required`**：免费额度账户调用了 `subscription` 工具，或经确认的非免费权益不足（例如已过期或停用的付费权益行）。这类拒绝发生在额度预留之前，不消耗调用槽位。
 
 ```json
@@ -149,11 +149,11 @@ Content-Type: application/json
   "id": 7,
   "error": {
     "code": -32002,
-    "message": "This tool requires a Penoptes Pro subscription.",
+    "message": "This tool requires Penoptes access.",
     "data": {
       "reason": "upgrade-required",
       "nextStep": "Call a free-account tool or subscribe to Pro.",
-      "upgradeUrl": "https://penoptes.space/pro"
+      "upgradeUrl": "https://app.penoptes.space/access"
     }
   }
 }
@@ -176,8 +176,8 @@ Content-Type: application/json
     "message": "Travel risk assessment drafts are included in the Pro Business, API Business and Enterprise plans. The current plan does not include them.",
     "data": {
       "reason": "upgrade-required",
-      "nextStep": "Upgrade to Pro Business or API Business at the upgrade URL to use this tool. Every other tool the current plan includes still works.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness",
+      "nextStep": "Enter an access code at the access URL to use this tool. Every other tool the current plan includes still works.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness",
       "planFeature": "travelRiskAssessment",
       "recommendedPlan": "pro_business_monthly"
     }
@@ -266,8 +266,8 @@ Content-Type: application/json
     "message": "Daily MCP quota exceeded (50/day). Resets at next UTC midnight.",
     "data": {
       "reason": "quota-exceeded",
-      "nextStep": "Wait for the next UTC day, or upgrade at the upgrade URL for a higher daily limit.",
-      "upgradeUrl": "https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "nextStep": "Wait for the next UTC day, or enter an access code at the access URL.",
+      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
       "limit": 50,
       "sharedWithRestApi": false
     }

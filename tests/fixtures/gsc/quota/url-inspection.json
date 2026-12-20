@@ -1,23 +1,23 @@
 {
-  "https://app.penoptes.space/compare/worldmonitor-vs-acled/": {
+  "https://www.worldmonitor.app/compare/worldmonitor-vs-acled/": {
     "inspectionResult": {
       "indexStatusResult": {
         "coverageState": "Duplicate, Google chose different canonical than user",
-        "googleCanonical": "https://app.penoptes.space/compare/",
+        "googleCanonical": "https://www.worldmonitor.app/compare/",
         "indexingState": "INDEXING_ALLOWED",
         "lastCrawlTime": "2026-09-20T04:11:23Z",
         "pageFetchState": "SUCCESSFUL",
         "robotsTxtState": "ALLOWED",
         "sitemap": [
-          "https://app.penoptes.space/sitemap-main.xml"
+          "https://www.worldmonitor.app/sitemap-main.xml"
         ],
-        "userCanonical": "https://app.penoptes.space/compare/worldmonitor-vs-acled/",
+        "userCanonical": "https://www.worldmonitor.app/compare/worldmonitor-vs-acled/",
         "verdict": "PASS"
       },
-      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:penoptes.space&id=RECORDED"
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:worldmonitor.app&id=RECORDED"
     }
   },
-  "https://app.penoptes.space/countries/france/": {
+  "https://www.worldmonitor.app/countries/france/": {
     "error": {
       "code": 429,
       "message": "Quota exceeded for quota metric inspections",

@@ -101,7 +101,7 @@ function cargoCrates() {
   }
 
   return (metadata.packages ?? [])
-    .filter((pkg) => pkg.name !== 'world-monitor')
+    .filter((pkg) => pkg.name !== 'penoptes')
     .map((pkg) => ({
       name: pkg.name,
       version: pkg.version,

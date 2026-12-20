@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * Preview / test-deliver a composite all-states daily readout digest without
  * writing to Convex `readoutRuns`.
@@ -377,7 +378,7 @@ async function main() {
   );
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname);
+const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   main().catch((err) => {
     console.error(err instanceof Error ? err.message : String(err));

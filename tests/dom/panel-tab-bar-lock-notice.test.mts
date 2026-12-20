@@ -281,12 +281,12 @@ describe('tabCapGateCopy — per-reason copy', () => {
     [PanelGateReason.RENEWAL_PENDING, 'components.billingState.renewalPendingDesc', 'components.billingState.refreshStatus'],
     [PanelGateReason.RENEWAL_FAILED, 'components.billingState.renewalFailedDesc', 'components.billingState.manageBilling'],
     [PanelGateReason.LAPSED, 'components.billingState.lapsedDesc', 'components.billingState.resubscribe'],
-  ])('%s reuses the shared billing copy — a paying customer never sees an upsell', (reason, desc, cta) => {
+  ])('%s uses the access-code copy', (reason, desc, cta) => {
     const copy = tabCapGateCopy(reason, FREE_CAP);
 
     expect(copy.desc).toBe(tt(desc));
     expect(copy.cta).toBe(tt(cta));
-    expect(copy.cta).not.toBe(tt('components.tabCap.upgradeCta'));
+    if (reason !== PanelGateReason.RENEWAL_PENDING) expect(copy.cta).toBe('Enter access code');
   });
 
   it('interpolates the live cap into the signed-out and upgrade copy', () => {

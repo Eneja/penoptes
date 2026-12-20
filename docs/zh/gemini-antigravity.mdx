@@ -9,7 +9,7 @@ Penoptes 为所有客户端提供同一个托管 MCP 服务器：`https://penopt
 
 ### 安装插件
 
-Antigravity 插件以 MIT 许可从 [koala73/worldmonitor-antigravity](https://github.com/Eneja/penoptes-antigravity) 发布，该仓库是本仓库 `antigravity-plugin/` 文件夹的副本。插件捆绑 `mcp_config.json` 中的两个 MCP 服务器，以及调用 Penoptes MCP 工具的技能：`world-brief`、`country-briefing`、`conflict-pulse`、`chokepoint-check`、`hazard-watch` 和 `market-snapshot`。在 Antigravity App 中，`worldmonitor` 服务器还会渲染全部 12 个交互式 [MCP Apps](/zh/mcp-apps)（`io.modelcontextprotocol/ui`），并在右侧边面板（`aux_pane`）或全屏 **Plugins** 视图（`global`）中打开 `open_news_dashboard`（实时新闻与 2D/3D 地图）和 `open_country_brief`（国家深度视图）。
+Antigravity 插件以 MIT 许可从 [Eneja/penoptes-antigravity](https://github.com/Eneja/penoptes-antigravity) 发布，该仓库是本仓库 `antigravity-plugin/` 文件夹的副本。插件捆绑 `mcp_config.json` 中的两个 MCP 服务器，以及调用 Penoptes MCP 工具的技能：`world-brief`、`country-briefing`、`conflict-pulse`、`chokepoint-check`、`hazard-watch` 和 `market-snapshot`。在 Antigravity App 中，`worldmonitor` 服务器还会渲染全部 12 个交互式 [MCP Apps](/zh/mcp-apps)（`io.modelcontextprotocol/ui`），并在右侧边面板（`aux_pane`）或全屏 **Plugins** 视图（`global`）中打开 `open_news_dashboard`（实时新闻与 2D/3D 地图）和 `open_country_brief`（国家深度视图）。
 
 ```bash
 agy plugin install https://github.com/Eneja/penoptes-antigravity
@@ -29,7 +29,7 @@ Marketplace 上架后，可使用 `agy plugin install worldmonitor@antigravity-p
 ```json
 {
   "mcpServers": {
-    "worldmonitor": { "serverUrl": "https://penoptes.space/mcp" }
+    "penoptes": { "serverUrl": "https://penoptes.space/mcp" }
   }
 }
 ```
@@ -79,7 +79,7 @@ gemini extensions install https://github.com/Eneja/penoptes --ref main
 
 不加 `--ref` 时，Gemini CLI 会从最新 GitHub 发布版的源码归档安装，而 v2.11.6 及更早的发布版尚不包含该清单。加上 `--ref main` 后，Gemini CLI 找不到名为 `main` 的发布版，会询问是否改用 `git clone` 安装；请选择是。自 v2.11.6 之后的第一个发布版起，不加 `--ref` 也可安装。
 
-启动 Gemini CLI，并在浏览器打开时登录：WorldMonitor 在连接时返回 OAuth 质询，因此登录发生在启动时，早于任何工具调用。Gemini CLI 使用 `localhost` 回调进行注册，[重定向 URI 允许列表](/zh/mcp-overview#redirect-uri-允许列表)接受该回调。运行 `/mcp auth worldmonitor` 可重新登录。
+启动 Gemini CLI，并在浏览器打开时登录：WorldMonitor 在连接时返回 OAuth 质询，因此登录发生在启动时，早于任何工具调用。Gemini CLI 使用 `localhost` 回调进行注册，[重定向 URI 允许列表](/zh/mcp-overview#redirect-uri-允许列表)接受该回调。运行 `/mcp auth penoptes` 可重新登录。
 
 ## 相关链接
 

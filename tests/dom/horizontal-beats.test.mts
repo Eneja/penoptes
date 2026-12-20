@@ -126,7 +126,7 @@ describe('Horizontal beats (D0 overlay + anonymous storage)', () => {
     expect(followBtn.hidden).toBe(true);
     const cyber = handle.element.querySelector<HTMLButtonElement>('[data-lifecycle-beat="cyber"]')!;
     cyber.click();
-    await vi.waitFor(() => expect(handle.element.textContent).toContain('Free accounts can follow 1 beat'));
+    await vi.waitFor(() => expect(handle.element.textContent).toContain('Without an access code, you can follow 1 beat'));
     expect(cyber.getAttribute('aria-pressed')).toBe('false');
     expect(followBtn.hidden).toBe(true);
 

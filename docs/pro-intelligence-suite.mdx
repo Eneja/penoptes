@@ -21,10 +21,10 @@ this page.
 | REST / SDK | `Authorization: Bearer <token>`, or `X-WorldMonitor-Key: <api key>` |
 | MCP | Connect with a Pro account; every tool below reports `_meta["worldmonitor/access"]: "subscription"` |
 
-REST and SDK callers use the HTTP envelope. An unauthenticated call returns `401` with `{"error":"Pro authentication required"}`. A signed-in free account returns `403` with a top-level payload such as `{"error":"Upgrade required","requiredTier":1,"currentTier":0,"planKey":"pro"}`. MCP callers use the JSON-RPC envelope instead: the same entitlement denial appears under `error.data.reason = "upgrade-required"` and can include an `upgradeUrl`. Both denial types are final answers, not transient failures — do not retry them. A `503` carrying `X-Billing-Verification` *is* retryable; honor `Retry-After`. See [Usage errors](/usage-errors).
+REST and SDK callers use the HTTP envelope. An unauthenticated call returns `401` with `{"error":"Pro authentication required"}`. A signed-in account without an access code returns `403` with a top-level payload such as `{"error":"Upgrade required","requiredTier":1,"currentTier":0,"planKey":"pro"}`. MCP callers use the JSON-RPC envelope instead: the same entitlement denial appears under `error.data.reason = "upgrade-required"` and can include an `upgradeUrl`. Both denial types are final answers, not transient failures — do not retry them. A `503` carrying `X-Billing-Verification` *is* retryable; honor `Retry-After`. See [Usage errors](/usage-errors).
 
 <Note>
-The `get_market_data` MCP tool is a cache-backed bundle open to signed-in free accounts within their small daily allowance. Two of its datasets (`physical-premium`, `physical-divergence`) are the metals data below, so a free account receives them as `locked`, with an `upgradeUrl`, and only subscribers receive the data. The dedicated REST routes and every tool in this page's tables stay Pro-only.
+The `get_market_data` MCP tool is a cache-backed bundle open to signed-in accounts without an access code within their small daily allowance. Two of its datasets (`physical-premium`, `physical-divergence`) are the metals data below, so a account without an access code receives them as `locked`, with an `upgradeUrl`, and only subscribers receive the data. The dedicated REST routes and every tool in this page's tables stay Pro-only.
 </Note>
 
 ## Physical vs paper precious metals
@@ -210,4 +210,4 @@ Four habits carry across the whole suite.
 - [MCP tools reference](/mcp-tools-reference) — full schemas for every tool named here
 - [Authentication](/authentication) — how to obtain and send a token
 - [Usage errors](/usage-errors) — the structured error envelope
-- [Pricing](/pricing) — what each plan includes
+- [Access](https://app.penoptes.space/access) — what each plan includes

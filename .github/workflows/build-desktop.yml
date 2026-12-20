@@ -346,7 +346,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
           VITE_VARIANT: full
           VITE_DESKTOP_RUNTIME: '1'
-          VITE_WS_API_URL: https://penoptes.space
+          VITE_WS_API_URL: https://app.penoptes.space
           # Client env parity (#5905): a key missing here silently disables the
           # capability in every shipped build — checked by
           # scripts/check-desktop-build-env.mjs (desktop-config CI job).
@@ -388,7 +388,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
           VITE_VARIANT: full
           VITE_DESKTOP_RUNTIME: '1'
-          VITE_WS_API_URL: https://penoptes.space
+          VITE_WS_API_URL: https://app.penoptes.space
           # Client env parity (#5905): a key missing here silently disables the
           # capability in every shipped build — checked by
           # scripts/check-desktop-build-env.mjs (desktop-config CI job).
@@ -605,7 +605,7 @@ jobs:
 
           # Keep only assets that carry the Penoptes identity, applying the
           # same canonicalisation `/api/download` uses (lowercase, strip
-          # non-alphanumerics, require `worldmonitor`). Checking the platform
+          # non-alphanumerics, require `penoptes`). Checking the platform
           # suffix alone would let a stray branded artifact satisfy this gate for
           # a platform the endpoint would then refuse to serve — the publisher
           # and the endpoint have to mean the same thing by "an asset exists".
@@ -614,7 +614,7 @@ jobs:
             canon=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9')
             # Prefix-strip test rather than `case`: older bash refuses to parse a
             # `case` nested inside this command substitution.
-            if [ "${canon#*worldmonitor}" != "$canon" ]; then
+            if [ "${canon#*penoptes}" != "$canon" ]; then
               printf '%s\n' "$name"
             fi
           done)

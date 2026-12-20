@@ -35,10 +35,11 @@ const STATIC_PAGES: Array<[string, string]> = [
 ];
 
 describe('VITE_ANALYTICS_ENABLED build switch', () => {
-  it('stays on unless the value is exactly false', () => {
-    assert.equal(isAnalyticsBuildEnabled({}), true);
-    assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: undefined }), true);
-    assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: '' }), true);
+  it('stays off unless the value is exactly true', () => {
+    // Penoptes telemetry is opt-in.
+    assert.equal(isAnalyticsBuildEnabled({}), false);
+    assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: undefined }), false);
+    assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: '' }), false);
     assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: 'true' }), true);
     assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: 'false' }), false);
   });
@@ -49,12 +50,12 @@ describe('Dockerfile build args for the self-hosting switches', () => {
   for (const dockerfile of ['Dockerfile', 'docker/Dockerfile']) {
     it(`${dockerfile} declares every switch before the first frontend build`, () => {
       const source = read(dockerfile);
-      const firstBuild = source.indexOf('RUN npm run build:pro');
-      assert.ok(firstBuild > 0, `${dockerfile} builds /pro`);
-      assert.ok(firstBuild < source.indexOf('npx vite build'), `${dockerfile} builds /pro before the dashboard`);
+      // Penoptes does not build /pro, so the dashboard build is the first frontend build.
+      const firstBuild = source.indexOf('npx vite build');
+      assert.ok(firstBuild > 0, `${dockerfile} builds the dashboard`);
       for (const name of SWITCH_ARGS) {
         const declared = source.search(new RegExp(`^ARG ${name}(?:=|$)`, 'm'));
-        assert.ok(declared >= 0 && declared < firstBuild, `${dockerfile} declares ${name} before build:pro`);
+        assert.ok(declared >= 0 && declared < firstBuild, `${dockerfile} declares ${name} before the dashboard build`);
       }
     });
   }

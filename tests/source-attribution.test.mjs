@@ -402,7 +402,7 @@ test('GTA Update records permission but stays inactive pending activation gates'
   assert.ok(entry, 'gtaupdate.com must have a generated attribution row');
   assert.equal(entry.status, 'reviewed');
   assert.equal(entry.provider, 'GTA Update');
-  assert.match(entry.license, /Reuse permission held by WorldMonitor/);
+  assert.match(entry.license, /Reuse permission held by Penoptes/);
   assert.match(entry.license, /upstream provenance/);
   assert.equal(entry.catalogActive, false);
   assert.equal(activeSourceAttributionEntries(manifest).some((row) => row.host === 'gtaupdate.com'), false);

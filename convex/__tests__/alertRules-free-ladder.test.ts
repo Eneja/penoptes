@@ -114,7 +114,7 @@ describe("resolveAlertCapabilities — by-tier fallback", () => {
     );
     expect(violation?.code).toBe("ALERT_CHANNEL_UPGRADE_REQUIRED");
     expect(violation?.value).toBe("slack");
-    expect(violation?.upgradeUrl).toContain("/pro");
+    expect(violation?.upgradeUrl).toBe("https://app.penoptes.space/access");
   });
 });
 

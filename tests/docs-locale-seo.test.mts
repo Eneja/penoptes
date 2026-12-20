@@ -412,8 +412,8 @@ describe('docs entity-graph rewrite (#7459d)', () => {
   // this attribution must never produce.
   it('names the maintainer on every page it attributes to the Person (#7980)', () => {
     const families = [
-      { dir: 'docs/methodology', prefix: '/docs/methodology', byline: 'Methodology maintained by [Elie Habib]' },
-      { dir: 'docs/zh/methodology', prefix: '/docs/zh/methodology', byline: '本方法论由 Penoptes 创始人 [Elie Habib]' },
+      { dir: 'docs/methodology', prefix: '/docs/methodology', byline: 'Methodology based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib.' },
+      { dir: 'docs/zh/methodology', prefix: '/docs/zh/methodology', byline: '本方法论基于 Elie Habib 开发的 [World Monitor](https://github.com/koala73/worldmonitor)。' },
     ];
     let checked = 0;
     for (const { dir, prefix, byline } of families) {

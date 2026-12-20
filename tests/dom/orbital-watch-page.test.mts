@@ -162,7 +162,7 @@ describe('imagery evidence sheet', () => {
     more.click();
     expect(more.getAttribute('aria-expanded')).toBe('true');
     expect(body.hidden).toBe(false);
-    for (const name of ['Earth Search', 'Planetary Computer', 'NASA GIBS', 'EUMETSAT', 'WorldMonitor', 'OpenStreetMap']) expect(body.textContent).toContain(name);
+    for (const name of ['Earth Search', 'Planetary Computer', 'NASA GIBS', 'EUMETSAT', 'Penoptes', 'OpenStreetMap']) expect(body.textContent).toContain(name);
     expect(text()).toContain('Loading the satellite catalogue');
   });
 

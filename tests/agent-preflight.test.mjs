@@ -76,7 +76,7 @@ function localRunner(root, { offline = true, status = '', detached = false, behi
       if (command === 'worktree list --porcelain') return result(`worktree ${root}\nHEAD ${headOid}\n\nworktree /other/issue-123\nHEAD ${headOid}\nbranch refs/heads/codex/agent-tools\n`);
     }
     if (args[0] === 'auth') return result('', offline ? 1 : 0);
-    if (args[0] === 'api' && args.includes(`repos/koala73/worldmonitor/commits/${headOid}/pulls`)) return result('[]');
+    if (args[0] === 'api' && args.includes(`repos/Eneja/penoptes/commits/${headOid}/pulls`)) return result('[]');
     if (args[0] === 'pr' && args[1] === 'list') return result('[]', offline ? 1 : 0);
     throw new Error(`Unexpected command: ${file} ${command}`);
   };
@@ -589,7 +589,7 @@ describe('agent preflight', () => {
         return { status: 0, stderr: '', stdout: '' };
       }
       if (args[0] === 'auth') return { status: 0, stderr: '', stdout: '' };
-      if (args[0] === 'api' && args.includes(`repos/koala73/worldmonitor/commits/${headOid}/pulls`)) {
+      if (args[0] === 'api' && args.includes(`repos/Eneja/penoptes/commits/${headOid}/pulls`)) {
         return { status: 0, stderr: '', stdout: '[]' };
       }
       throw new Error(`Unexpected command: ${file} ${args.join(' ')}`);
@@ -648,7 +648,7 @@ describe('agent preflight', () => {
         return { status: 0, stderr: '', stdout: '' };
       }
       if (args[0] === 'auth') return { status: 0, stderr: '', stdout: '' };
-      if (args[0] === 'api' && args.includes(`repos/koala73/worldmonitor/commits/${headOid}/pulls`)) {
+      if (args[0] === 'api' && args.includes(`repos/Eneja/penoptes/commits/${headOid}/pulls`)) {
         return { status: 0, stderr: '', stdout: '[]' };
       }
       throw new Error(`Unexpected command: ${file} ${command}`);

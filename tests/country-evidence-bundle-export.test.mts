@@ -603,7 +603,7 @@ describe('country evidence bundle export', () => {
 
       assert.equal(harness.getEvidenceExports().length, 0);
       assert.deepEqual(harness.getGateHits(), ['evidence-export']);
-      assert.deepEqual(harness.getToasts(), ['Evidence export is available on Pro.']);
+      assert.deepEqual(harness.getToasts(), ['Evidence export requires an access code.']);
     } finally {
       harness.cleanup();
     }

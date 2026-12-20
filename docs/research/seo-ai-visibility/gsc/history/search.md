@@ -46,16 +46,16 @@ AI columns before 2026-05 read n/a because Google did not measure them, not beca
 
 | Page | Family | AI impressions | AI clicks |
 |---|---|---:|---:|
-| https://app.penoptes.space/ | homepage | 5162 | 682 |
-| https://app.penoptes.space/docs/documentation | documentation | 368 | 16 |
-| https://app.penoptes.space/pro | pricing | 236 | 15 |
-| https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 158 | 8 |
-| https://finance.penoptes.space/ | homepage | 147 | 11 |
-| https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 138 | 2 |
-| https://tech.penoptes.space/ | homepage | 125 | 5 |
-| https://app.penoptes.space/blog/posts/build-on-worldmonitor-developer-api-open-source/ | blog | 98 | 5 |
-| https://app.penoptes.space/blog/posts/track-global-conflicts-in-real-time/ | blog | 82 | 1 |
-| https://app.penoptes.space/blog/ | blog | 78 | 0 |
+| https://www.worldmonitor.app/ | homepage | 5162 | 682 |
+| https://www.worldmonitor.app/docs/documentation | documentation | 368 | 16 |
+| https://www.worldmonitor.app/pro | pricing | 236 | 15 |
+| https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 158 | 8 |
+| https://finance.worldmonitor.app/ | homepage | 147 | 11 |
+| https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 138 | 2 |
+| https://tech.worldmonitor.app/ | homepage | 125 | 5 |
+| https://www.worldmonitor.app/blog/posts/build-on-worldmonitor-developer-api-open-source/ | blog | 98 | 5 |
+| https://www.worldmonitor.app/blog/posts/track-global-conflicts-in-real-time/ | blog | 82 | 1 |
+| https://www.worldmonitor.app/blog/ | blog | 78 | 0 |
 
 ### 2026-06 (2026-06-01 to 2026-06-30)
 
@@ -63,16 +63,16 @@ AI columns before 2026-05 read n/a because Google did not measure them, not beca
 
 | Page | Family | AI impressions | AI clicks |
 |---|---|---:|---:|
-| https://app.penoptes.space/ | homepage | 20137 | 1644 |
-| https://app.penoptes.space/docs/documentation | documentation | 1397 | 32 |
-| https://app.penoptes.space/dashboard | dashboard | 1113 | 97 |
-| https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 695 | 8 |
-| https://app.penoptes.space/pro | pricing | 680 | 18 |
-| https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 518 | 26 |
-| https://app.penoptes.space/docs/getting-started | documentation | 302 | 16 |
-| https://finance.penoptes.space/ | homepage | 275 | 7 |
-| https://app.penoptes.space/blog/posts/track-global-conflicts-in-real-time/ | blog | 272 | 11 |
-| https://app.penoptes.space/blog/posts/build-on-worldmonitor-developer-api-open-source/ | blog | 267 | 10 |
+| https://www.worldmonitor.app/ | homepage | 20137 | 1644 |
+| https://www.worldmonitor.app/docs/documentation | documentation | 1397 | 32 |
+| https://www.worldmonitor.app/dashboard | dashboard | 1113 | 97 |
+| https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 695 | 8 |
+| https://www.worldmonitor.app/pro | pricing | 680 | 18 |
+| https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 518 | 26 |
+| https://www.worldmonitor.app/docs/getting-started | documentation | 302 | 16 |
+| https://finance.worldmonitor.app/ | homepage | 275 | 7 |
+| https://www.worldmonitor.app/blog/posts/track-global-conflicts-in-real-time/ | blog | 272 | 11 |
+| https://www.worldmonitor.app/blog/posts/build-on-worldmonitor-developer-api-open-source/ | blog | 267 | 10 |
 
 ### 2026-07 (2026-07-01 to 2026-07-31)
 
@@ -80,16 +80,16 @@ AI columns before 2026-05 read n/a because Google did not measure them, not beca
 
 | Page | Family | AI impressions | AI clicks |
 |---|---|---:|---:|
-| https://app.penoptes.space/ | homepage | 44978 | 2733 |
-| https://app.penoptes.space/dashboard | dashboard | 4085 | 258 |
-| https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 1183 | 15 |
-| https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 1132 | 49 |
-| https://app.penoptes.space/pro | pricing | 690 | 34 |
-| https://app.penoptes.space/blog/posts/track-global-conflicts-in-real-time/ | blog | 670 | 22 |
-| https://app.penoptes.space/docs/documentation | documentation | 598 | 10 |
-| https://app.penoptes.space/docs/getting-started | documentation | 539 | 6 |
-| https://app.penoptes.space/blog/ | blog | 367 | 6 |
-| https://app.penoptes.space/blog/posts/live-webcams-from-geopolitical-hotspots/ | blog | 318 | 10 |
+| https://www.worldmonitor.app/ | homepage | 44978 | 2733 |
+| https://www.worldmonitor.app/dashboard | dashboard | 4085 | 258 |
+| https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 1183 | 15 |
+| https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 1132 | 49 |
+| https://www.worldmonitor.app/pro | pricing | 690 | 34 |
+| https://www.worldmonitor.app/blog/posts/track-global-conflicts-in-real-time/ | blog | 670 | 22 |
+| https://www.worldmonitor.app/docs/documentation | documentation | 598 | 10 |
+| https://www.worldmonitor.app/docs/getting-started | documentation | 539 | 6 |
+| https://www.worldmonitor.app/blog/ | blog | 367 | 6 |
+| https://www.worldmonitor.app/blog/posts/live-webcams-from-geopolitical-hotspots/ | blog | 318 | 10 |
 
 ### 2026-08 (2026-08-01 to 2026-08-31)
 
@@ -97,16 +97,16 @@ AI columns before 2026-05 read n/a because Google did not measure them, not beca
 
 | Page | Family | AI impressions | AI clicks |
 |---|---|---:|---:|
-| https://app.penoptes.space/ | homepage | 48882 | 3541 |
-| https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 2068 | 102 |
-| https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 1248 | 8 |
-| https://app.penoptes.space/pro | pricing | 963 | 31 |
-| https://app.penoptes.space/dashboard | dashboard | 943 | 63 |
-| https://app.penoptes.space/blog/posts/track-global-conflicts-in-real-time/ | blog | 917 | 29 |
-| https://app.penoptes.space/blog/posts/live-webcams-from-geopolitical-hotspots/ | blog | 540 | 22 |
-| https://app.penoptes.space/docs/documentation | documentation | 529 | 14 |
-| https://app.penoptes.space/blog/ | blog | 476 | 1 |
-| https://app.penoptes.space/docs/getting-started | documentation | 457 | 9 |
+| https://www.worldmonitor.app/ | homepage | 48882 | 3541 |
+| https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 2068 | 102 |
+| https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 1248 | 8 |
+| https://www.worldmonitor.app/pro | pricing | 963 | 31 |
+| https://www.worldmonitor.app/dashboard | dashboard | 943 | 63 |
+| https://www.worldmonitor.app/blog/posts/track-global-conflicts-in-real-time/ | blog | 917 | 29 |
+| https://www.worldmonitor.app/blog/posts/live-webcams-from-geopolitical-hotspots/ | blog | 540 | 22 |
+| https://www.worldmonitor.app/docs/documentation | documentation | 529 | 14 |
+| https://www.worldmonitor.app/blog/ | blog | 476 | 1 |
+| https://www.worldmonitor.app/docs/getting-started | documentation | 457 | 9 |
 
 ### 2026-09 (2026-09-01 to 2026-09-30)
 
@@ -114,16 +114,16 @@ AI columns before 2026-05 read n/a because Google did not measure them, not beca
 
 | Page | Family | AI impressions | AI clicks |
 |---|---|---:|---:|
-| https://app.penoptes.space/ | homepage | 61514 | 5259 |
-| https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 3974 | 411 |
-| https://app.penoptes.space/dashboard | dashboard | 2645 | 242 |
-| https://app.penoptes.space/docs/about | documentation | 1010 | 73 |
-| https://app.penoptes.space/blog/posts/track-global-conflicts-in-real-time/ | blog | 783 | 47 |
-| https://penoptes.space/ | homepage | 728 | 142 |
-| https://app.penoptes.space/docs/documentation | documentation | 666 | 8 |
-| https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 658 | 10 |
-| https://app.penoptes.space/blog/glossary/pentagon-pizza-index/ | blog | 525 | 3 |
-| https://app.penoptes.space/blog/posts/satellite-imagery-orbital-surveillance/ | blog | 519 | 50 |
+| https://www.worldmonitor.app/ | homepage | 61514 | 5259 |
+| https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 3974 | 411 |
+| https://www.worldmonitor.app/dashboard | dashboard | 2645 | 242 |
+| https://www.worldmonitor.app/docs/about | documentation | 1010 | 73 |
+| https://www.worldmonitor.app/blog/posts/track-global-conflicts-in-real-time/ | blog | 783 | 47 |
+| https://worldmonitor.app/ | homepage | 728 | 142 |
+| https://www.worldmonitor.app/docs/documentation | documentation | 666 | 8 |
+| https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 658 | 10 |
+| https://www.worldmonitor.app/blog/glossary/pentagon-pizza-index/ | blog | 525 | 3 |
+| https://www.worldmonitor.app/blog/posts/satellite-imagery-orbital-surveillance/ | blog | 519 | 50 |
 
 ### 2026-10 (2026-10-01 to 2026-10-31)
 
@@ -131,16 +131,16 @@ AI columns before 2026-05 read n/a because Google did not measure them, not beca
 
 | Page | Family | AI impressions | AI clicks |
 |---|---|---:|---:|
-| https://app.penoptes.space/ | homepage | 81516 | 5146 |
-| https://app.penoptes.space/dashboard | dashboard | 4777 | 268 |
-| https://app.penoptes.space/blog/glossary/pentagon-pizza-index/ | blog | 3789 | 71 |
-| https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 3049 | 200 |
-| https://app.penoptes.space/docs/documentation | documentation | 1547 | 8 |
-| https://penoptes.space/ | homepage | 1421 | 240 |
-| https://app.penoptes.space/blog/ | blog | 1253 | 7 |
-| https://app.penoptes.space/blog/posts/best-global-conflict-trackers-2026/ | blog | 1038 | 34 |
-| https://app.penoptes.space/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 1034 | 2 |
-| https://app.penoptes.space/chokepoints/kerch-strait/ | chokepoints | 971 | 2 |
+| https://www.worldmonitor.app/ | homepage | 81516 | 5146 |
+| https://www.worldmonitor.app/dashboard | dashboard | 4777 | 268 |
+| https://www.worldmonitor.app/blog/glossary/pentagon-pizza-index/ | blog | 3789 | 71 |
+| https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 3049 | 200 |
+| https://www.worldmonitor.app/docs/documentation | documentation | 1547 | 8 |
+| https://worldmonitor.app/ | homepage | 1421 | 240 |
+| https://www.worldmonitor.app/blog/ | blog | 1253 | 7 |
+| https://www.worldmonitor.app/blog/posts/best-global-conflict-trackers-2026/ | blog | 1038 | 34 |
+| https://www.worldmonitor.app/blog/posts/what-is-worldmonitor-real-time-global-intelligence/ | blog | 1034 | 2 |
+| https://www.worldmonitor.app/chokepoints/kerch-strait/ | chokepoints | 971 | 2 |
 
 ### 2026-11 (2026-11-01 to 2026-11-30)
 
@@ -148,13 +148,13 @@ AI columns before 2026-05 read n/a because Google did not measure them, not beca
 
 | Page | Family | AI impressions | AI clicks |
 |---|---|---:|---:|
-| https://app.penoptes.space/ | homepage | 55471 | 4028 |
-| https://app.penoptes.space/tools/fear-and-greed-index/ | tools | 30581 | 212 |
-| https://app.penoptes.space/crises/ | crises | 26132 | 313 |
-| https://app.penoptes.space/tools/internet-outages/ | tools | 16207 | 509 |
-| https://app.penoptes.space/blog/glossary/pentagon-pizza-index/ | blog | 14253 | 332 |
-| https://app.penoptes.space/dashboard | dashboard | 4872 | 450 |
-| https://app.penoptes.space/tools/national-debt-clock/ | tools | 2914 | 62 |
-| https://app.penoptes.space/blog/ | blog | 2460 | 7 |
-| https://app.penoptes.space/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 2374 | 237 |
-| https://app.penoptes.space/crises/myanmar-civil-war/ | crises | 2259 | 14 |
+| https://www.worldmonitor.app/ | homepage | 55471 | 4028 |
+| https://www.worldmonitor.app/tools/fear-and-greed-index/ | tools | 30581 | 212 |
+| https://www.worldmonitor.app/crises/ | crises | 26132 | 313 |
+| https://www.worldmonitor.app/tools/internet-outages/ | tools | 16207 | 509 |
+| https://www.worldmonitor.app/blog/glossary/pentagon-pizza-index/ | blog | 14253 | 332 |
+| https://www.worldmonitor.app/dashboard | dashboard | 4872 | 450 |
+| https://www.worldmonitor.app/tools/national-debt-clock/ | tools | 2914 | 62 |
+| https://www.worldmonitor.app/blog/ | blog | 2460 | 7 |
+| https://www.worldmonitor.app/blog/posts/osint-for-everyone-open-source-intelligence-democratized/ | blog | 2374 | 237 |
+| https://www.worldmonitor.app/crises/myanmar-civil-war/ | crises | 2259 | 14 |

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * The category explainer's answer-first contract (#6217).
  *
@@ -25,7 +26,7 @@ import {
   DOC_VALIDATORS,
 } from '../scripts/docs-stats.mjs';
 
-const ROOT = new URL('../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 const REAL_STATS = computeStats();
 

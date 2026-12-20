@@ -222,7 +222,7 @@ const RENDER = `
 `;
 
 export const CHOKEPOINT_MONITOR_APP_HTML = buildAppHtml({
-  title: 'Chokepoint Monitor — WorldMonitor',
+  title: 'Chokepoint Monitor — Penoptes',
   appName: 'worldmonitor-chokepoint-monitor',
   styles: STYLES,
   body: BODY,

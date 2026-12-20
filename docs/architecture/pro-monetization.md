@@ -93,7 +93,7 @@ Both surfaces take the same path since #4449: a top-level redirect to Dodo's hos
 ## Referral attribution
 
 - **Code generation**: `/api/referral/me.ts` (edge, Clerk-auth'd) returns `{ code, shareUrl }` where `code` is a deterministic 8-char HMAC of the Clerk userId using `BRIEF_URL_SIGNING_SECRET`. Background binding into Convex via `ctx.waitUntil` — non-blocking on purpose (see module docstring for rationale).
-- **Share link**: `https://penoptes.space/pro?ref=<code>`.
+- **Share link**: `https://app.penoptes.space/access?ref=<code>`.
 - **Attribution point**: recipient's checkout metadata carries `affonso_referral: <code>` (vendor contract — Dodo → Affonso referral tool; **do not rename**). On first `subscription.active` webhook, `subscriptionHelpers.ts:299` looks up the code in `userReferralCodes` and inserts a `userReferralCredits` row crediting the sharer.
 - **Known gap**: referral code propagation from the dashboard-origin checkout path is incomplete.
 

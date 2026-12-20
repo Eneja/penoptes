@@ -1,4 +1,3 @@
-import { WEB_APP_ORIGIN } from '@/config/web-origin';
 import { isWebPushConfigured } from '@/config/push';
 import { needsIosInstall, openIosInstallSheet } from '@/services/pwa-install';
 import { openExternalUrl } from '@/services/external-navigation';
@@ -340,9 +339,9 @@ function showWebPushUnsupportedState(rowEl: HTMLElement): void {
 
 function getTelegramBotUsername(): string {
   try {
-    return import.meta.env.VITE_TELEGRAM_BOT_USERNAME || 'WorldMonitorBot';
+    return String(import.meta.env.VITE_TELEGRAM_BOT_USERNAME || '').trim();
   } catch {
-    return 'WorldMonitorBot';
+    return '';
   }
 }
 
@@ -396,8 +395,8 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
       html += `<div class="us-notif-ladder-banner">`;
       html += `<div class="us-notif-ladder-banner-text">${activeDigestTrial
         ? `7-day Pro digest trial active: daily AI digest is unlocked alongside critical alerts for up to ${caps.maxCountries} countries.${entState?.digestTrialPausedRealtime === true ? ' Your real-time alerts are paused while the trial digest runs and switch back on when it ends.' : ''} Upgrade to keep digests after the trial and unlock Slack, Discord, Telegram, Teams, webhooks, all sensitivities and worldwide scope.`
-        : `Free plan: critical alerts for up to ${caps.maxCountries} countries over browser push and email. Pro unlocks Slack, Discord, Telegram, Teams and webhooks, all sensitivities, digests and worldwide scope.`}</div>`;
-      html += `<button type="button" class="panel-locked-cta us-notif-ladder-cta" data-ladder-upgrade>Upgrade</button>`;
+        : `Without an access code: critical alerts for up to ${caps.maxCountries} countries over browser push and email. An access code unlocks Slack, Discord, Telegram, Teams and webhooks, all sensitivities, digests and worldwide scope.`}</div>`;
+      html += `<button type="button" class="panel-locked-cta us-notif-ladder-cta" data-ladder-upgrade>Enter access code</button>`;
       html += `</div>`;
       if (!activeDigestTrial && trialEndsAt === null && DIGEST_CRON_ENABLED) {
         html += `<div class="us-notif-trial-banner" id="usNotifDigestTrialBanner" style="display:none">`;
@@ -418,7 +417,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
     html += `<div class="wm-pref-group-content wm-notif-tab-content panel-locked-state settings-access-gate">`;
     html += `<h3>Intelligence alerts</h3>`;
     html += `<p class="panel-locked-desc">Get alerts in Telegram, Slack, Discord or email. Choose your sensitivity, quiet hours and digest schedule.</p>`;
-    html += `<p class="panel-locked-desc">Sign in to configure notifications. Free accounts get critical alerts for up to 3 countries over browser push and email.</p>`;
+    html += `<p class="panel-locked-desc">Sign in to configure notifications. Accounts without an access code get critical alerts for up to 3 countries over browser push and email.</p>`;
     html += `<button type="button" class="panel-locked-cta" id="usNotifUpgradeBtn">Sign In</button>`;
     html += `</div>`;
   }
@@ -450,7 +449,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
         if (upgradeBtn) {
           upgradeBtn.addEventListener('click', () => {
             import('@/services/clerk').then(m => m.openSignIn()).catch(() => {
-              void openExternalUrl(`${WEB_APP_ORIGIN}/pro`);
+              void openExternalUrl('https://app.penoptes.space/access');
             });
           }, { signal });
         }
@@ -549,7 +548,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
       container.addEventListener('click', (e) => {
         if (!(e.target as HTMLElement).closest('[data-ladder-upgrade]')) return;
         import('@/services/upgrade-flow').then(m => m.openUpgradePlans()).catch(() => {
-          void openExternalUrl(`${WEB_APP_ORIGIN}/pro`);
+          void openExternalUrl('https://app.penoptes.space/access');
         });
       }, { signal });
 
@@ -676,7 +675,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
               <div class="us-notif-ch-sub">Available on Pro</div>
             </div>
             <div class="us-notif-ch-actions">
-              <button type="button" class="us-notif-ch-btn us-notif-ladder-chip" data-ladder-upgrade>Upgrade</button>
+              <button type="button" class="us-notif-ch-btn us-notif-ladder-chip" data-ladder-upgrade>Enter access code</button>
             </div>
           </div>`;
         }
@@ -947,7 +946,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
         // #4273: watched-site, reservoir and finding alerts are Pro-only; free renders
         // their toggles off and disabled whatever a downgraded row stores.
         const proOnlyLock = isPro ? '' : ' disabled';
-        const proOnlyMark = isPro ? '' : ' (Pro)';
+        const proOnlyMark = isPro ? '' : ' (access code)';
         const orbitalWindowsOn = isPro && (alertRule?.eventTypes?.includes(ORBITAL_WINDOW_EVENT_TYPE) ?? false);
         const orbitalChangesOn = isPro && (alertRule?.eventTypes?.includes(ORBITAL_CHANGE_EVENT_TYPE) ?? false);
         const orbitalSites = alertRule?.orbitalSites ?? [];
@@ -1012,11 +1011,11 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
           ${!DIGEST_CRON_ENABLED ? '<div class="ai-flow-toggle-desc" style="margin-bottom:4px">Digest delivery is not yet active.</div>' : ''}
           <select class="unified-settings-select" id="usDigestMode" aria-label="Delivery mode"${!DIGEST_CRON_ENABLED ? ' disabled' : ''}>
             <option value="realtime"${isRealtime ? ' selected' : ''}>Real-time (immediate)</option>
-            ${DIGEST_CRON_ENABLED ? `<option value="daily"${dailyLocked ? ' disabled' : ''}${!dailyLocked && digestMode === 'daily' ? ' selected' : ''}>Daily digest${dailyLocked ? ' (Pro)' : ''}</option>
-            <option value="twice_daily"${twiceDailyLocked ? ' disabled' : ''}${!twiceDailyLocked && digestMode === 'twice_daily' ? ' selected' : ''}>Twice daily${twiceDailyLocked ? ' (Pro)' : ''}</option>
-            <option value="weekly"${weeklyLocked ? ' disabled' : ''}${!weeklyLocked && digestMode === 'weekly' ? ' selected' : ''}>Weekly digest${weeklyLocked ? ' (Pro)' : ''}</option>` : ''}
+            ${DIGEST_CRON_ENABLED ? `<option value="daily"${dailyLocked ? ' disabled' : ''}${!dailyLocked && digestMode === 'daily' ? ' selected' : ''}>Daily digest${dailyLocked ? ' (access code)' : ''}</option>
+            <option value="twice_daily"${twiceDailyLocked ? ' disabled' : ''}${!twiceDailyLocked && digestMode === 'twice_daily' ? ' selected' : ''}>Twice daily${twiceDailyLocked ? ' (access code)' : ''}</option>
+            <option value="weekly"${weeklyLocked ? ' disabled' : ''}${!weeklyLocked && digestMode === 'weekly' ? ' selected' : ''}>Weekly digest${weeklyLocked ? ' (access code)' : ''}</option>` : ''}
           </select>
-          ${digestLocked && DIGEST_CRON_ENABLED ? `<div class="ai-flow-toggle-desc" style="margin-top:4px">Digest delivery is available on Pro. <button type="button" class="us-notif-ch-btn us-notif-ladder-chip" data-ladder-upgrade>Upgrade</button></div>` : ''}
+          ${digestLocked && DIGEST_CRON_ENABLED ? `<div class="ai-flow-toggle-desc" style="margin-top:4px">Digest delivery requires an access code. <button type="button" class="us-notif-ch-btn us-notif-ladder-chip" data-ladder-upgrade>Enter access code</button></div>` : ''}
           <!--
             Sensitivity lives OUTSIDE usRealtimeSection so digest-mode users can
             see and change it. The 'all' option is disabled when delivery mode is
@@ -1025,11 +1024,11 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
           -->
           <div class="ai-flow-section-label" style="margin-top:8px">Sensitivity</div>
           <select class="unified-settings-select" id="usNotifSensitivity" aria-label="Notification sensitivity">
-            <option value="all"${isRealtime || sensitivityLocked ? ' disabled' : ''}${sensitivity === 'all' && !isRealtime ? ' selected' : ''}>All events${sensitivityLocked ? ' (Pro)' : isRealtime ? ' (digest only)' : ''}</option>
-            <option value="high"${isRealtime || sensitivityLocked ? ' disabled' : ''}${sensitivity === 'high' && !isRealtime ? ' selected' : ''}>High &amp; critical${sensitivityLocked ? ' (Pro)' : isRealtime ? ' (digest only)' : ''}</option>
+            <option value="all"${isRealtime || sensitivityLocked ? ' disabled' : ''}${sensitivity === 'all' && !isRealtime ? ' selected' : ''}>All events${sensitivityLocked ? ' (access code)' : isRealtime ? ' (digest only)' : ''}</option>
+            <option value="high"${isRealtime || sensitivityLocked ? ' disabled' : ''}${sensitivity === 'high' && !isRealtime ? ' selected' : ''}>High &amp; critical${sensitivityLocked ? ' (access code)' : isRealtime ? ' (digest only)' : ''}</option>
             <option value="critical"${sensitivity === 'critical' || ((sensitivity === 'all' || sensitivity === 'high') && isRealtime) ? ' selected' : ''}>Critical only</option>
           </select>
-          <div class="ai-flow-toggle-desc" id="usSensitivityHint" style="margin-top:4px;${isRealtime ? '' : 'display:none'}">${sensitivityLocked ? 'The free plan alerts on Critical events. Upgrade to Pro for High or All events. ' : 'Real-time delivery is for Critical events only. To receive High or All events, switch to a digest cadence.'}</div>
+          <div class="ai-flow-toggle-desc" id="usSensitivityHint" style="margin-top:4px;${isRealtime ? '' : 'display:none'}">${sensitivityLocked ? 'Without an access code, alerts cover Critical events. Enter an access code for High or All events. ' : 'Real-time delivery is for Critical events only. To receive High or All events, switch to a digest cadence.'}</div>
           <div id="usRealtimeSection" style="${isRealtime ? '' : 'display:none'}">
             <div class="ai-flow-section-label" style="margin-top:8px">Alert Rules</div>
             <div class="ai-flow-toggle-row">
@@ -1185,7 +1184,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
             <div id="usTwiceDailyHint" class="ai-flow-toggle-desc" style="margin-top:4px;${digestMode === 'twice_daily' ? '' : 'display:none'}">Also sends at ${((digestHour + 12) % 24) === 0 ? '12 AM' : ((digestHour + 12) % 24) < 12 ? `${(digestHour + 12) % 24} AM` : ((digestHour + 12) % 24) === 12 ? '12 PM' : `${((digestHour + 12) % 24) - 12} PM`}</div>
             <div class="ai-flow-toggle-row" style="margin-top:8px">
               <div class="ai-flow-toggle-label-wrap">
-                <div class="ai-flow-toggle-label">AI executive summary${caps.aiDigestAccess ? '' : ' (Pro)'}</div>
+                <div class="ai-flow-toggle-label">AI executive summary${caps.aiDigestAccess ? '' : ' (access code)'}</div>
                 <div class="ai-flow-toggle-desc">Prepend a personalized intelligence brief tailored to your watchlist and interests</div>
               </div>
               <label class="ai-flow-switch">
@@ -1205,14 +1204,14 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
           <div class="ai-flow-section-label" style="margin-top:8px">Global beats</div>
           <div class="ai-flow-toggle-desc" style="margin-bottom:6px">${isPro
             ? 'Prioritize daily intelligence briefs and real-time alerts across any of the 6 global beats you monitor.'
-            : `Follow ${FREE_TIER_BEAT_LIMIT} global intelligence beat free alongside up to ${caps.maxCountries} countries to prioritize your daily briefs and critical alerts. Pro unlocks all ${FLAGSHIP_BEATS.length} beats.`}</div>
+            : `Follow ${FREE_TIER_BEAT_LIMIT} global intelligence beat alongside up to ${caps.maxCountries} countries to prioritize your daily briefs and critical alerts. An access code unlocks all ${FLAGSHIP_BEATS.length} beats.`}</div>
           <div class="us-notif-beats-chips" id="usNotifBeatChips">
             ${FLAGSHIP_BEATS.map((beat) => `<button type="button" class="us-notif-beat-chip" data-notif-beat="${escapeHtml(beat.id)}" aria-pressed="false" title="${escapeHtml(beat.tagline)}" disabled>${escapeHtml(beat.label)}</button>`).join('')}
           </div>
           <div id="usNotifBeatStatus" class="ai-flow-toggle-desc us-notif-beat-status" aria-live="polite"></div>
           <div class="ai-flow-section-label" style="margin-top:8px">Country scope</div>
           <div class="ai-flow-toggle-desc" style="margin-bottom:6px">${scopeRequired
-            ? `Pick 1–${caps.maxCountries} countries (ISO-3166 alpha-2) or follow a global beat above — the free plan needs a country or beat scope. Worldwide alerts are available on Pro.`
+            ? `Pick 1–${caps.maxCountries} countries (ISO-3166 alpha-2) or follow a global beat above — an account without an access code needs a country or beat scope. Worldwide alerts are available on Pro.`
             : 'Real-time alerts: local events (severe weather, airport disruption, sirens, conflict) reach you only for the countries you pick. Leave countries empty to receive beat-matched alerts for your followed beats, plus global critical events.'}</div>
           <div id="usNotifCountryPicker"></div>
           ${scopeRequired
@@ -1630,7 +1629,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
             // the user clicks instead of as a 402 after the save.
             max: caps.maxCountries,
             maxMessage: caps.requireCountryScope
-              ? `Your plan follows up to ${caps.maxCountries} countries for alerts — upgrade to Pro for up to 50.`
+              ? `Without an access code, alerts follow up to ${caps.maxCountries} countries. Enter an access code for up to 50.`
               : undefined,
             onChange: () => {
               refreshScopeWarn();
@@ -1770,13 +1769,13 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
                     } else if (res.reason === 'FREE_CAP') {
                       beatStatusEl.textContent = '';
                       beatStatusEl.append(
-                        document.createTextNode(`Free plan includes ${FREE_TIER_BEAT_LIMIT} global beat — unselect your current beat to switch, or `),
+                        document.createTextNode(`Without an access code, you can follow ${FREE_TIER_BEAT_LIMIT} global beat — unselect your current beat to switch, or `),
                       );
                       const upg = document.createElement('button');
                       upg.type = 'button';
                       upg.className = 'us-notif-ch-btn us-notif-ladder-chip';
                       upg.setAttribute('data-ladder-upgrade', '');
-                      upg.textContent = 'Upgrade';
+                      upg.textContent = 'Enter access code';
                       beatStatusEl.append(upg);
                     } else {
                       beatStatusEl.textContent = 'Could not update your beats right now. Try again in a moment.';
@@ -2531,13 +2530,13 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
           if (allOption) {
             allOption.disabled = allLocked;
             allOption.textContent = !caps.sensitivities.has('all')
-              ? 'All events (Pro)'
+              ? 'All events (access code)'
               : isRt ? 'All events (digest only)' : 'All events';
           }
           if (highOption) {
             highOption.disabled = highLocked;
             highOption.textContent = !caps.sensitivities.has('high')
-              ? 'High & critical (Pro)'
+              ? 'High & critical (access code)'
               : isRt ? 'High & critical (digest only)' : 'High & critical';
           }
           // Refresh the empty-country scope warning when switching between
@@ -2749,6 +2748,11 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
         }
 
         const startTelegramPairing = (rowEl: HTMLElement) => {
+          if (!getTelegramBotUsername()) {
+            // No Penoptes Telegram bot is configured, so there is no bot to pair with.
+            setTrustedHtml(rowEl, trustedHtml(`<div class="us-notif-ch-icon">${channelIcon('telegram')}</div><div class="us-notif-ch-body"><div class="us-notif-ch-name">Telegram</div><div class="us-notif-ch-sub">Telegram alerts are not available on this deployment.</div></div>`, "legacy direct innerHTML migration"));
+            return;
+          }
           setTrustedHtml(rowEl, trustedHtml(`<div class="us-notif-ch-icon">${channelIcon('telegram')}</div><div class="us-notif-ch-body"><div class="us-notif-ch-name">Telegram</div><div class="us-notif-ch-sub">Generating code…</div></div>`, "legacy direct innerHTML migration"));
           createPairingToken(signal).then(({ token, expiresAt }) => {
             if (signal.aborted) return;

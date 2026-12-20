@@ -56,30 +56,13 @@ export const SOFTWARE_SHARED_PROPERTIES = {
   name: 'Penoptes',
   url: CANONICAL_ORIGIN,
   description:
-    'Free real-time global intelligence dashboard. Curated news feeds, conflict tracking, market data, shipping chokepoints, satellite passes and cyber signals fused into one live map of the world, with AI analysis layered on top.',
+    'Private, invite-only real-time global intelligence dashboard. Curated news feeds, conflict tracking, market data, shipping chokepoints, satellite passes and cyber signals fused into one live map of the world, with AI analysis layered on top.',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Windows, macOS, Linux, Android TV',
   // The product's own profiles. https://x.com/eliehabib is the founder's
   // account and stays on the Organization node.
   sameAs: [
     'https://github.com/Eneja/penoptes',
-    'https://www.npmjs.com/package/worldmonitor',
-    'https://www.wikidata.org/wiki/Q141237754',
-    'https://claude.ai/directory/world-monitor',
-    'https://claude.ai/plugins/id/5c3272eb-b95f-45f5-ae17-8bfe98582990%40anthropic-plugin-directory',
-    'https://x.com/worldmonitorai',
-    'https://www.youtube.com/@WorldMonitorai',
-    'https://www.wired.com/story/world-monitor-elie-habib/',
-    // Product review and directory listings. Trustpilot reviews the company
-    // and stays on the Organization node.
-    'https://www.g2.com/products/world-monitor/reviews',
-    'https://www.capterra.com/p/10304558/World-Monitor/',
-    'https://www.getapp.com/all-software/a/world-monitor/',
-    'https://www.softwareadvice.com/product/811884-World-Monitor/',
-    'https://alternativeto.net/software/worldmonitor/about/',
-    'https://www.producthunt.com/products/world-monitor',
-    'https://sourceforge.net/software/product/World-Monitor/',
-    'https://slashdot.org/software/p/World-Monitor/',
   ],
 } as const;
 
@@ -92,7 +75,7 @@ export const WEBSITE_SHARED_PROPERTIES = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   name: 'Penoptes',
-  alternateName: 'WorldMonitor',
+  alternateName: 'Penoptes',
   url: CANONICAL_ORIGIN,
   description:
     'Real-time global intelligence dashboard — live news, markets, military tracking, infrastructure monitoring, and geopolitical data.',

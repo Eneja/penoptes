@@ -313,7 +313,7 @@ export function mcpAnonymousRefusalResponse(
   const nextStep = connectInstruction(req)
     ?? (opts?.handshake ? HANDSHAKE_NO_ACCOUNT_NEXT_STEP : undefined);
   return mcpStructuredDenialResponse('no-account', resourceMetadataUrl, corsHeaders, id, {
-    message: 'Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; a free account works) '
+    message: 'Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) '
       + 'or send an API key in the X-WorldMonitor-Key header.',
     nextStep,
     extraData: { setupUrl: MCP_SETUP_URL },

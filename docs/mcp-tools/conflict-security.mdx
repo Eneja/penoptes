@@ -30,7 +30,7 @@ Active armed conflict events (UCDP, Iran), unrest events with geo-coordinates, a
 
 - **API endpoints:** `GET /api/conflict/v1/list-iran-events`, `GET /api/conflict/v1/list-ucdp-events`, `GET /api/unrest/v1/list-unrest-events`
 - **Area and age filters:** `bbox` takes `sw_lat`, `sw_lon`, `ne_lat` and `ne_lon` (all required). Pass either `bbox` or all three of `lat`, `lon` and `radius_km`; mixing them or passing part of the radius returns Invalid params before any allowance is spent. The filters apply to UCDP, Iran and unrest events after `country` and `min_fatalities` and before `limit`; country risk scores are not geolocated and are returned unfiltered. An event without valid coordinates (or, with `since_days`, without a date) is dropped, and `data.geo_filter.excluded` counts those rows per list so an empty result is not mistaken for no nearby events. When `since_days` reaches further back than a list's oldest dated row, `data.geo_filter.oldest_held` gives that row's time in epoch milliseconds, so a wide window is not mistaken for full coverage. Without these arguments the response has no `geo_filter` key.
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Paid panel accounting:** Pro and Pro Business spend one allocation for an opening. Canonical filters and repeated opens share the Conflict Events admission within five minutes. Each admission permits up to 64 uncached tool executions, with separate 64-per-minute uncached and successful cached-replay limits. Each execution reads five fixed Redis keys, or six with Iran enabled; these reads do not each spend an allocation.
 - **Reuse and refresh:** Successful filtered originals replay before summary or JMESPath presentation. Explicit refresh with a new UUID spends one new allocation; the same UUID retries it. An authorized receipt read queries current usage without reserving another unit. Unknown counters preserve data and omit the numeric notice. Paid calls reject unknown arguments and non-finite numeric filters before reservation. Ordinary API and free calls retain existing filter coercion and reject paid receipts or refresh controls.
 - **Source observation and recovery:** Optional `conflict_source.ucdp` preserves only correctly typed `fetchedAt`, `candidateVersion`, `candidateComplete` and `annualFailedPages` from already-read metadata. Missing fields stay absent. Known partial, missing, malformed, stale or incompatible observations remain retryable. Usable collections still honor their filters. Data and metadata are not an atomic snapshot; the observation does not prove complete unrest-provider coverage or independent CII/Iran freshness.
@@ -66,7 +66,7 @@ Return the seeded cyber-threat snapshot: indicators of compromise (IPs, domains,
 | `limit` | number | Cap the threat list to at most this many items (default 30, pass 0 for no cap). |
 
 - **API endpoints:** none directly — reads from a bootstrap-aggregate cache key (no 1:1 REST endpoint).
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **4 h** before `stale: true` is flagged (set by the seeder cron's expected interval).
 
@@ -110,7 +110,7 @@ An OFAC designation takes its country from its address. `pressure.flagRegistries
 | `limit` | number | List cap, default 30; 0 removes the cap except in history mode, where pages contain at most 100 events and may be smaller to fit the response budget. |
 
 - **API endpoints:** `GET /api/sanctions/v1/list-sanctions-pressure`, `GET /api/sanctions/v1/lookup-sanction-entity`
-- **Access:** `subscription` — Pro/API subscription required. Accepts the universal `summary` argument.
+- **Access:** `subscription` — access code required. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **12 h** before `stale: true` is flagged (set by the seeder cron's expected interval).
 
@@ -146,7 +146,7 @@ Nuclear test-site seismic monitor: earthquakes near known test sites scored for 
 | `limit` | number | Cap the event list to at most this many items (default 30, pass 0 for no cap). |
 
 - **API endpoints:** none (MCP-only; the underlying earthquake list is covered by `get_natural_disasters`).
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **30 min** before `stale: true` is flagged (set by the seeder cron's expected interval).
 
@@ -180,7 +180,7 @@ dependency?” TIV is a transfer-volume indicator, not a financial value.
 | `country_code` | string | **yes** | ISO 3166-1 alpha-2 country code, for example `UA`, `DE`, or `IN`. |
 
 - **API endpoint:** `GET /api/military/v1/get-defense-industrial-base`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC backed by two annual Redis snapshots.
 - **Freshness:** `industrialFetchedAt` and `supplierFetchedAt` report the two source clocks separately. `supplierRetained` identifies an importer row that was previously published and not refreshed in this tick (chunk carry-forward, or a failed importer request); `fetchedAt` is the older clock among the values served. Seeder liveness alarms after 28 days, and source observation years are checked separately against the annual content-age budget.
 - **Mapping:** `supplierMappingCoverage` reports the share of positive supplier TIV mapped to ISO2 suppliers. Supplier shares and HHI keep unmapped positive TIV in the denominator.
@@ -212,7 +212,7 @@ Returns the imaging-satellite passes whose footprint covers a point over the las
 
 - **Pass list:** `passCounts` counts every tier, listed or not. `listedTiers` and `passLimit` say which tiers and limit produced `passes`, and `omittedPasses` counts the in-footprint passes left out. A busy point can return more than 10,000 passes, so the default leaves out the geometry-only tiers. If an answer would still exceed the response budget, the limit is lowered until it fits and `passLimit` reports the value used.
 - **API endpoint:** `GET /api/orbital/v1/get-point-passes` (returns every pass; `tiers` and `limit` apply to the MCP tool only)
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Point used:** the point is rounded to 0.01 degrees before anything is computed or cached, and `point` in the response names the rounded point. Two points in one 0.01-degree cell get the same answer.
 - **Kind:** live RPC. Passes are computed on the edge from the seeded imaging catalog; the two STAC archives are searched on each uncached point, and answers are cached for 10 minutes.
 - **Freshness:** `stale: true` when the orbit catalog is missing or older than its 9-hour limit. `archiveStatus: "partial"` with `failedSources` means an archive did not answer; the passes it serves keep their geometry tiers and the mission is listed in `unansweredProfiles`. Passes whose footprint misses the point are counted in `outOfFootprintPasses`, not listed.
@@ -242,7 +242,7 @@ Returns the watched sites in one country with each site's newest archive scene, 
 | `country_code` | string | **yes** | ISO 3166-1 alpha-2 or alpha-3 code or a country name, for example `UA`, `UKR` or `Ukraine`. |
 
 - **API endpoint:** `GET /api/orbital/v1/get-country-imagery-evidence` (takes the alpha-2 code as `country_code`)
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Flags:** only confirmed flags are returned. Raised and retracted changes never appear, and while the change signal is unreleased no flag appears at all. See the [change-signal methodology](/methodology/orbital-change-signal).
 - **Freshness:** `stale: true` with an empty `sites` list when the country's evidence is missing, its watched sites have not been evaluated yet, or its least recently evaluated site is older than 3 days. `siteCount: 0` with `stale: false` means the country has no watched sites.
 - **Not in the OpenAPI JSON:** the operation is documented in the OrbitalService spec and the YAML bundle; the scanner JSON bundle leaves it out for size.
@@ -272,7 +272,7 @@ Returns the watched sites in one country, newest image first. Each site carries 
 | `site` | string | no | Part of a site name or id, at most 80 characters, for example `Bandar Abbas`. Keeps only the sites that match. |
 
 - **API endpoint:** reads `GET /api/orbital/v1/get-country-imagery-evidence` and keeps the image and next pass per site.
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Freshness:** `stale: true` with an empty `sites` list when the country's site evidence is missing or older than 3 days. `siteCount` counts the country's watched sites before the `site` filter.
 
 ```bash curl

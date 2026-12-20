@@ -118,7 +118,7 @@ export default async function handler(req: Request): Promise<Response> {
     // window is bounded by NOT_APPLICABLE_VERIFICATION_TTL_SECONDS instead.
     const { billingDenial } = proAccess;
     if (billingDenial) return billingDenial;
-    return jsonResponse({ error: 'pro_required', message: 'Event publishing is available on the Pro plan.', upgradeUrl: 'https://penoptes.space/pro' }, 403, cors);
+    return jsonResponse({ error: 'pro_required', message: 'Event publishing is available on the Pro plan.', upgradeUrl: 'https://app.penoptes.space/access' }, 403, cors);
   }
 
   const idempotencyKey = getIdempotencyKey(req);

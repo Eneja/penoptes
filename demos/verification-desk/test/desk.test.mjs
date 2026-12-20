@@ -292,7 +292,7 @@ test('an outage is reported as an outage, never as "nobody carried it"', async (
   const mcp = { async callTool() { throw new Error('fetch failed'); } };
   const r = await gradeToResult('Trump strikes diesel deal', { source: new CombinedSource(new LiveSource(mcp), null), anchor });
   assert.equal(r.verdict.key, 'unreachable');
-  assert.match(r.script, /can't reach WorldMonitor/);
+  assert.match(r.script, /can't reach Penoptes/);
 });
 
 test('MCP client: initialize, session header, SSE tool result', async () => {

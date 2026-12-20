@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import {
-  CHATGPT_PLUGIN_URL,
   CLAUDE_CONNECTOR_URL,
   CURSOR_INSTALL_URL,
   MCP_AGENT_CLIENTS,
@@ -33,12 +32,12 @@ describe('MCP agent client catalog', () => {
   it('encodes the Cursor and VS Code install configs their redirects expect', () => {
     const cursor = new URL(CURSOR_INSTALL_URL);
     assert.equal(cursor.origin + cursor.pathname, 'https://cursor.com/install-mcp');
-    assert.equal(cursor.searchParams.get('name'), 'worldmonitor');
+    assert.equal(cursor.searchParams.get('name'), 'penoptes');
     assert.deepEqual(JSON.parse(atob(cursor.searchParams.get('config')!)), { url: MCP_SERVER_URL });
 
     const vscode = new URL(VSCODE_INSTALL_URL);
     assert.equal(vscode.origin + vscode.pathname, 'https://vscode.dev/redirect/mcp/install');
-    assert.equal(vscode.searchParams.get('name'), 'worldmonitor');
+    assert.equal(vscode.searchParams.get('name'), 'penoptes');
     assert.deepEqual(JSON.parse(vscode.searchParams.get('config')!), { type: 'http', url: MCP_SERVER_URL });
   });
 
@@ -57,7 +56,7 @@ describe('MCP quickstart docs stay in step with the catalog', () => {
   for (const path of ['docs/mcp-quickstart.mdx', 'docs/zh/mcp-quickstart.mdx']) {
     it(`${path} carries every one-click link and command`, () => {
       const doc = read(path);
-      for (const link of [CLAUDE_CONNECTOR_URL, CHATGPT_PLUGIN_URL, CURSOR_INSTALL_URL, VSCODE_INSTALL_URL]) {
+      for (const link of [CLAUDE_CONNECTOR_URL, CURSOR_INSTALL_URL, VSCODE_INSTALL_URL]) {
         assert.ok(doc.includes(`](${link})`), `${path} is missing ${link}`);
       }
       for (const client of MCP_AGENT_CLIENTS) {

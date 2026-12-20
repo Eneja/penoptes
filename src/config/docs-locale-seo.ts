@@ -19,7 +19,12 @@ import { DOCS_PAGE_DATES } from './docs-page-dates.generated';
 export const DOCS_PUBLIC_ORIGIN = 'https://app.penoptes.space';
 export const DOCS_ZH_HREFLANG = 'zh-Hans';
 export const DOCS_EN_HREFLANG = 'en';
-export const DOCS_UPSTREAM_ORIGIN = 'https://worldmonitor.mintlify.dev';
+/**
+ * Legacy constant kept for callers that describe the documentation origin.
+ * The proxy reads PENOPTES_DOCS_ORIGIN and never contacts the upstream
+ * World Monitor documentation.
+ */
+export const DOCS_UPSTREAM_ORIGIN = '';
 
 /**
  * Vercel Routing Middleware's default maxDuration is 25s. Bound the Mintlify

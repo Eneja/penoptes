@@ -356,7 +356,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://app.penoptes.space/access',
     });
   });
 
@@ -381,7 +381,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://app.penoptes.space/access',
     });
   });
 
@@ -417,7 +417,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'teams',
       message: 'The teams channel is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://app.penoptes.space/access',
     });
   });
 
@@ -499,7 +499,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://app.penoptes.space/access',
     });
   });
 
@@ -556,7 +556,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       return new Response(JSON.stringify({
         error: 'ALERT_CHANNEL_UPGRADE_REQUIRED',
         message: 'The email channel is available on the Pro plan.',
-        upgradeUrl: 'https://penoptes.space/pro',
+        upgradeUrl: 'https://app.penoptes.space/access',
         value: 'email',
       }), { status: 402, headers: { 'Content-Type': 'application/json' } });
     });
@@ -581,7 +581,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
     assert.deepEqual(await res.json(), {
       error: 'ALERT_CHANNEL_UPGRADE_REQUIRED',
       message: 'The email channel is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://app.penoptes.space/access',
       value: 'email',
     });
   });
@@ -699,7 +699,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://app.penoptes.space/access',
     });
   });
 });

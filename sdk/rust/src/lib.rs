@@ -96,7 +96,7 @@ impl fmt::Display for Error {
                 if *code == -32001 {
                     write!(
                         f,
-                        " (set WORLDMONITOR_API_KEY; get a key at https://penoptes.space/pro)"
+                        " (set WORLDMONITOR_API_KEY; get a key at https://app.penoptes.space/access)"
                     )?;
                 }
                 Ok(())

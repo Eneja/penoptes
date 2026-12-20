@@ -78,7 +78,7 @@ export default function handler(req: Request): Response {
     scopes_supported: [],
     resource_documentation: 'https://app.penoptes.space/docs/usage-auth#api-key-mode',
     api_key_header: 'X-WorldMonitor-Key',
-    api_key_registration_uri: 'https://app.penoptes.space/pro',
+    api_key_registration_uri: 'https://app.penoptes.space/access',
   } : {
     resource: `${origin}${resourcePath}`,
     authorization_servers: [origin],

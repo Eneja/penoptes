@@ -1,4 +1,4 @@
-import { describe, it, mock } from 'node:test';
+import { beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
 import middleware from '../middleware';
@@ -15,6 +15,11 @@ function docsHtmlRequest(): Request {
     },
   });
 }
+
+beforeEach(() => {
+  // The proxy forwards to the separate Penoptes Mintlify project.
+  process.env.PENOPTES_DOCS_ORIGIN = 'https://penoptes.mintlify.app';
+});
 
 describe('middleware docs locale SEO proxy', () => {
   it('replaces canonical Organization bodies with references throughout upstream JSON-LD (#7861)', async () => {
@@ -165,7 +170,7 @@ describe('middleware docs locale SEO proxy', () => {
       assert.match(body, /hreflang="x-default" href="https:\/\/app\.penoptes\.space\/docs\/about"/);
       assert.match(
         String(globalThis.fetch.mock.calls[0].arguments[0]),
-        /^https:\/\/worldmonitor\.mintlify\.dev\/docs\/zh\/about$/,
+        /^https:\/\/penoptes\.mintlify\.app\/docs\/zh\/about$/,
       );
     } finally {
       globalThis.fetch = originalFetch;
@@ -227,7 +232,7 @@ describe('middleware docs locale SEO proxy', () => {
       for (const { path, header, value, type, body } of cases) {
         const method = body ? 'POST' : 'GET';
         mock.method(globalThis, 'fetch', async (url: string, init: RequestInit) => {
-          assert.equal(url, `https://worldmonitor.mintlify.dev${path}`);
+          assert.equal(url, `https://penoptes.mintlify.app${path}`);
           assert.equal(init.method, method);
           assert.equal(new Headers(init.headers).get(header), value);
           assert.equal(new Headers(init.headers).has('cookie'), false);
@@ -258,9 +263,9 @@ describe('middleware docs locale SEO proxy', () => {
     }
   });
 
-  it('leaves the two first-party MCP routes to Vercel', () => {
+  it('leaves the two first-party MCP routes to Vercel', async () => {
     for (const path of ['/docs/mcp', '/docs/mcp/server-card']) {
-      assert.equal(middleware(new Request(`https://app.penoptes.space${path}`)), undefined);
+      assert.equal(await middleware(new Request(`https://app.penoptes.space${path}`)), undefined);
     }
   });
 

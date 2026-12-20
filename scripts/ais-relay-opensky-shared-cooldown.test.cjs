@@ -60,7 +60,7 @@ function spawnRelay(extraEnv) {
       OPENSKY_CLIENT_ID: 'test-client',
       OPENSKY_CLIENT_SECRET: 'test-secret',
       OPENSKY_LEGACY_COOLDOWN_COMPAT_UNTIL: '2099-01-01T00:00:00.000Z',
-      NODE_OPTIONS: `--require=${preload}`,
+      NODE_OPTIONS: `--require="${preload}"`,
       ...extraEnv,
     },
     stdio: ['ignore', 'pipe', 'pipe'],

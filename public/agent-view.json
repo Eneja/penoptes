@@ -9,7 +9,7 @@
       "url": "https://penoptes.space/mcp",
       "transport": "streamable-http",
       "serverCard": "https://penoptes.space/.well-known/mcp/server-card.json",
-      "note": "Call tools/list or read the server card for the live tool inventory. tools/list, prompts/list and resources/list are anonymous. get_sources is daily-quota-free and has a separate fail-closed 10/min/IP anonymous limit. `get_sources` needs no account. A free Penoptes account can call the cached-data tools (marked `free-account` in the server card) within a daily allowance; the remaining tools need a paid plan. Sign in with OAuth — no API key needed. describe_tool is quota-exempt and needs a signed-in account."
+      "note": "Call tools/list or read the server card for the live tool inventory. tools/list, prompts/list and resources/list are anonymous. get_sources is daily-quota-free and has a separate fail-closed 10/min/IP anonymous limit. Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access). describe_tool is quota-exempt and needs a signed-in account."
     },
     "rest": {
       "base": "https://api.penoptes.space",
@@ -65,7 +65,7 @@
         "source": "https://github.com/Eneja/penoptes/tree/main/sdk/go"
       },
       "guide": "https://app.penoptes.space/docs/sdks",
-      "note": "Use the exact package names above. npm, PyPI and RubyGems link to penoptes.space in their project metadata. Go modules have no homepage field: verify the module path in the official koala73/worldmonitor repository and its product links on pkg.go.dev. The Python package is worldmonitor-sdk; the PyPI package named worldmonitor is unrelated."
+      "note": "Use the exact package names above. npm, PyPI and RubyGems link to penoptes.space in their project metadata. Go modules have no homepage field: verify the module path in the official Eneja/penoptes repository and its product links on pkg.go.dev. The Python package is worldmonitor-sdk; the PyPI package named worldmonitor is unrelated."
     },
     "docsMcp": {
       "url": "https://app.penoptes.space/docs/mcp",
@@ -85,7 +85,7 @@
     "mcp": "curl -X POST https://penoptes.space/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
   },
   "authentication": {
-    "summary": "Authentication: OAuth2 (scope=mcp) or an API key header for subscription data. Discovery surfaces (tools/list, prompts/list, resources/list, /a2a, /ask) are anonymous. get_sources is daily-quota-free. `get_sources` needs no account. A free Penoptes account can call the cached-data tools (marked `free-account` in the server card) within a daily allowance; the remaining tools need a paid plan. Sign in with OAuth — no API key needed. describe_tool is quota-exempt and needs a signed-in account.",
+    "summary": "Authentication: OAuth2 (scope=mcp) or an API key header for data that requires access. Discovery surfaces (tools/list, prompts/list, resources/list, /a2a, /ask) are anonymous. get_sources is daily-quota-free. Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access). describe_tool is quota-exempt and needs a signed-in account.",
     "freeDataTool": {
       "name": "get_sources",
       "dailyQuota": false,
@@ -99,14 +99,14 @@
     "apiKey": {
       "header": "X-WorldMonitor-Key",
       "format": "wm_<40 hex>",
-      "issueAt": "https://app.penoptes.space/pro"
+      "issueAt": "https://app.penoptes.space/access"
     },
     "guide": "https://app.penoptes.space/auth.md",
-    "plansAndLimits": "https://app.penoptes.space/pricing.md"
+    "plansAndLimits": "https://app.penoptes.space/access"
   },
   "rateLimits": {
     "anonymous": "60 requests/min per IP on public MCP metadata methods, /a2a and /ask; get_sources uses a separate fail-closed 10 requests/min per IP ceiling",
-    "authenticated": "Per-minute burst is plan-resolved and shared per user across OAuth tokens and dashboard-issued wm_ keys: 60/minute on Pro, Pro Business and API Starter, 300 on API Business and Enterprise. Subscription data calls reserve a per-user daily quota on the same plan-resolved budget through either door: Pro 50/day and Pro Business 250/day at one unit per call, API Starter 1000/day, API Business 10000/day and Enterprise 10000/day by default drawn from the same allowance as their REST requests and charged at a per-tool weight of 1, 2, 3 or 5. Members of an Enterprise contract account share one account-wide daily allowance and one per-minute burst, both set by the contract and shared with their REST requests; calls past the allowance are billed as overage up to the account's daily safety limit. get_sources and metadata calls are daily-quota-free — see https://app.penoptes.space/pricing.md"
+    "authenticated": "Per-minute burst is plan-resolved and shared per user across OAuth tokens and dashboard-issued wm_ keys: 60/minute on Pro, Pro Business and API Starter, 300 on API Business and Enterprise. Subscription data calls reserve a per-user daily quota on the same plan-resolved budget through either door: Pro 50/day and Pro Business 250/day at one unit per call, API Starter 1000/day, API Business 10000/day and Enterprise 10000/day by default drawn from the same allowance as their REST requests and charged at a per-tool weight of 1, 2, 3 or 5. Members of an Enterprise contract account share one account-wide daily allowance and one per-minute burst, both set by the contract and shared with their REST requests; calls past the allowance are billed as overage up to the account's daily safety limit. get_sources and metadata calls are daily-quota-free — see https://app.penoptes.space/access"
   },
   "documentation": "https://app.penoptes.space/docs/documentation",
   "capabilities": [

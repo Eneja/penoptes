@@ -217,11 +217,6 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
   });
 
   it('describes the rendered comparison matrix headers in both llms files', () => {
-    const hub = new Window().document;
-    hub.write(__test.renderCompareHub({ tpl, baseUrl: BASE_URL, lastmod: LASTMOD, snapshotDate: SNAPSHOT_DATE }));
-    const common = [...hub.querySelectorAll('table thead th')].map(text);
-    const shortlist = [...main.querySelectorAll('table[data-shortlist-matrix] thead th')].map(text);
-    const extra = shortlist.slice(common.length);
     const outputs = {
       'llms.txt': withComparisonsSection(readFileSync(join(repoRoot, 'public/llms.txt'), 'utf8')),
       'llms-full.txt': buildLlmsFullText({ rootDir: repoRoot }),
@@ -229,9 +224,8 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
 
     for (const [name, output] of Object.entries(outputs)) {
       const summary = output.match(/^## Comparisons\n\n([^\n]+)$/m)?.[1];
-      assert.ok(summary, `${name} must describe the comparison matrices`);
-      assert.ok(summary.includes(`${common.length} common columns (${common.join(', ')})`), `${name} must describe the ${common.length} common headers`);
-      assert.ok(summary.includes(`The shortlist adds ${extra.length} columns (${extra.join(', ')})`), `${name} must describe the ${extra.length} extra shortlist headers`);
+      // Penoptes does not serve the comparison pages, so neither file advertises them.
+      assert.equal(summary, undefined, `${name} must not describe unserved comparison matrices`);
     }
   });
 

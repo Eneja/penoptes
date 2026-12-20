@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,7 +23,7 @@ import {
   variantLabels,
 } from '../scripts/seo-answerrank-collect.mjs';
 
-const repoPath = (relativePath) => new URL(`../${relativePath}`, import.meta.url).pathname;
+const repoPath = (relativePath) => fileURLToPath(new URL(`../${relativePath}`, import.meta.url));
 const INPUTS = repoPath('docs/research/seo-ai-visibility/answerrank/inputs');
 const silent = () => {};
 const CONFIG = YAML.parse(readFileSync(join(INPUTS, 'config.yaml'), 'utf8'));

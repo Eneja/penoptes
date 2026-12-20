@@ -22,8 +22,8 @@ Citation-grounded world intelligence brief from the same precomputed `news:insig
 | `panel_request` | string | no | The panelRequest.token returned by an earlier paid call of this tool (or supplied by the embedded view). Rereads the brief inside that allocation without opening a new one. When omitted, the call opens or joins an allocation. Do not combine with refresh. |
 
 - **API endpoints:** `GET /api/infrastructure/v1/get-bootstrap-data` (called with `?keys=insights`) — authenticated gateway read of the same `news:insights:v1` payload used by the dashboard.
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
-- **Kind:** cache-backed RPC. A paid opening uses one World Brief allocation; healthy repeat and JMESPath calls reuse the accepted original within its source and admission deadlines. Valid last-known-good content under three hours remains serveable with its stale notice, but stale content is retryable rather than cached for fresh replay. Missing, broken or older content is unavailable. No request-time LLM call. API allowances retain ordinary per-tool billing; free accounts retain the subscription denial.
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Kind:** cache-backed RPC. A paid opening uses one World Brief allocation; healthy repeat and JMESPath calls reuse the accepted original within its source and admission deadlines. Valid last-known-good content under three hours remains serveable with its stale notice, but stale content is retryable rather than cached for fresh replay. Missing, broken or older content is unavailable. No request-time LLM call. API allowances retain ordinary per-tool billing; accounts without an access code retain the subscription denial.
 - **Sources:** returns the bounded `worldBriefSources` array published with the seeded payload in producer order. URLs are copied from explicit source records, not generated at MCP execution time; empty URL fallbacks are retained so citation indexes cannot shift.
 - **Corroboration:** each entry in `headlines` has an index-aligned entry in `topStories` (`topStories[i]` describes `headlines[i]`) carrying `sourceCount`, `uniqueSourceCount`, `corroborationSourceCount`, `entityCorroboration`, `sourceTier`, and the contributing outlet names in `sources` (capped at 12). All of it is published by the insights seeder, so nothing is computed per request. Note that this per-story `sources` is a list of outlet names, unlike the tool's top-level `sources`, which carries citation records. `memberTitles` is deliberately not returned here — it is available on `get_news_intelligence`, which has a larger output budget.
 - **Source provenance:** each `topStories[i]` also carries `sourceProvenance`, index-aligned with its `sources` (`sourceProvenance[j]` describes `sources[j]`). Each entry gives the outlet's declared `tier` (1–4, or `null` when unregistered), `risk`, `type`, whether each was declared and reviewed (`riskDeclared`, `typeDeclared`, `riskReviewed`, `typeReviewed`), `stateAffiliated` when the registry records an affiliation, `knownBiases` (curated perspective labels; an empty array means no label is recorded, not that the outlet is neutral), an optional `note`, and the outlet profile: `homeCountry`, `audience` (`domestic`, `international` or `diaspora`), `language` and `ownershipClass`, each `null` when no profile is recorded. This is the same per-outlet record `get_news_clusters` returns, without `summary`, and it shows a story that mixes a tier-1 wire with a high-risk or state-affiliated outlet, which `sourceTier` alone hides. Stories without an outlet list carry no provenance. If a response would exceed the output budget, every `note` is dropped first, then the four outlet profile fields, and only if that is not enough, every `sourceProvenance` list; `transportCoverage` then names the trimmed field with `omission_reason: "output_budget"`. Outlet names and `sourceTier` are always returned.
@@ -46,7 +46,7 @@ curl -s https://penoptes.space/mcp \
 
 ### `analyze_situation`
 
-Run an LLM analytical deduction on a free-text geopolitical question and return `{analysis, provider, model}`: a narrative assessment and the LLM that wrote it. Text is generated from the query, optional context and optional framework (non-deterministic, up to 25 s; identical requests reuse it for an hour); it does not read a cached brief or a fixed country dataset. An empty provider result returns a source-unavailable error rather than empty text. Requires a paid plan; one live LLM request, weight 2 on API plans. Read-only; nothing is stored.
+Run an LLM analytical deduction on a free-text geopolitical question and return `{analysis, provider, model}`: a narrative assessment and the LLM that wrote it. Text is generated from the query, optional context and optional framework (non-deterministic, up to 25 s; identical requests reuse it for an hour); it does not read a cached brief or a fixed country dataset. An empty provider result returns a source-unavailable error rather than empty text. Requires an access code; one live LLM request, weight 2 on API plans. Read-only; nothing is stored.
 
 **Parameters:**
 
@@ -57,7 +57,7 @@ Run an LLM analytical deduction on a free-text geopolitical question and return 
 | `framework` | string | no | Optional analytical framework instructions to shape the analysis lens (e.g. Ray Dalio debt cycle, PMESII-PT, Porter's Five Forces) |
 
 - **API endpoints:** `POST /api/intelligence/v1/deduct-situation`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **25.0s**.
 
 <CodeGroup>
@@ -94,7 +94,7 @@ AI-generated geopolitical and economic forecasts from Penoptes's predictive mode
 Rows also carry `firstSeenAt` (ISO time), `firstSeenProbability`, `change24h` and `change7d` (absolute probability changes). Missing or short trails return null. A region change starts a new segment; the first seed backfills only the retained history, so firstSeenAt can postdate the original publication. History points are `[isoTime, probability]` and can have sampling gaps.
 
 - **API endpoints:** `GET /api/forecast/v1/get-forecasts`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **1.5 h** before `stale: true` is flagged (set by the seeder cron's expected interval).
 - **Spoken mode:** `response_mode: "spoken"` returns 2-3 sentences: the number of published forecasts and their age, then the two highest-probability forecasts as percentages with domain, region and the 24-hour move (omitted while the probability trail it comes from is stale). A caveat follows only when the predictions themselves are stale. Citations carry the forecast titles and `generatedAt`.
@@ -165,7 +165,7 @@ Forecast resolution scorecard with calibration, Brier/log score, domain and gene
 Archive responses carry `underAudit` from the stored scorecard, `archive.stale` from the archive seed-meta (36-hour budget), and `nextBefore` (null at the end). Summary responses retain their original shape. Trajectories appear only with `forecast_id`; missing trajectories are not reconstructed from other subjects. Rows use the public receipt whitelist, with no raw ledger, judge rationale, news archive items or metric paths. Most historical resolutions may be VOID. The archive does not establish forecast skill.
 
 - **API endpoints:** `GET /api/forecast/v1/get-forecast-scorecard`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **36 h** before `stale: true` is flagged (daily resolver cadence with missed-cron tolerance).
 
@@ -199,7 +199,7 @@ List public living investigations with verified evidence claims, two-sided thesi
 | `limit` | integer | Maximum investigations to return (1–100, default 25). |
 
 - **API endpoint:** `GET /api/investigations/v1/list-investigations`
-- **Access:** `subscription` — requires a Pro or API plan.
+- **Access:** `subscription` — requires an access code.
 
 ### `get_investigation`
 
@@ -214,7 +214,7 @@ Fetch the full public dossier for one living investigation by `investigation_id`
 | `investigation_id` | string | Required public investigation identifier (e.g. `inv-suez-ais-2026`). |
 
 - **API endpoint:** `GET /api/investigations/v1/get-investigation`
-- **Access:** `subscription` — requires a Pro or API plan.
+- **Access:** `subscription` — requires an access code.
 
 ### `list_zero_day_sensors`
 
@@ -230,7 +230,7 @@ List sanitized operational health summaries for declarative zero-day sensors, ex
 | `limit` | integer | Maximum sensors to return (1–100, default 25). |
 
 - **API endpoint:** `GET /api/investigations/v1/list-zero-day-sensors`
-- **Access:** `subscription` — requires a Pro or API plan.
+- **Access:** `subscription` — requires an access code.
 
 ### `get_sensor_health`
 
@@ -245,7 +245,7 @@ Fetch sanitized operational health telemetry for a single declarative zero-day s
 | `sensor_id` | string | Required public declarative sensor identifier. |
 
 - **API endpoint:** `GET /api/investigations/v1/get-sensor-health`
-- **Access:** `subscription` — requires a Pro or API plan.
+- **Access:** `subscription` — requires an access code.
 
 ### `pin_investigation`
 

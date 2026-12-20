@@ -291,7 +291,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
       }).deps,
     )).json();
     assert.equal(paused.status, 'payment_failed');
-    assert.match(paused.billingPortalUrl, /billing=portal/);
+    assert.match(paused.billingPortalUrl, /\/access/);
 
     const verifying = await mcpUpgradeContextHandler(
       new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context'),
@@ -517,7 +517,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
     assert.equal(rFailedPay.status, 409);
     const failedPayBody = await rFailedPay.json();
     assert.equal(failedPayBody.error, 'PAYMENT_FAILED');
-    assert.match(failedPayBody.billingPortalUrl, /billing=portal/);
+    assert.match(failedPayBody.billingPortalUrl, /\/access/);
     assert.equal(failedPay.relayCalls.length, 0);
   });
 

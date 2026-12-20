@@ -423,7 +423,7 @@ function clampRetryAfterSeconds(rawRetryAfter) {
 // Mirrors PAYMENT_FAILED_MESSAGE in server/_shared/entitlement-check.ts, which
 // this self-contained entry cannot import. Both test suites pin the same text.
 const PAYMENT_FAILED_ERROR =
-  'Payment failed. Update your payment method at https://app.penoptes.space/dashboard?billing=portal to restore access.';
+  'Your access is paused. Enter an access code at https://app.penoptes.space/access to restore access.';
 
 function isTerminalBillingStatus(status) {
   return status === 'subscription_lapsed' || status === 'payment_failed';

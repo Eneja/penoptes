@@ -50,8 +50,8 @@ describe("customer emails use the Penoptes frame", () => {
     const html = teamAccessEndedEmailHtml();
     expectWorldMonitorFrame(html, "Team access");
     expect(html).toContain("Team access ended");
-    expect(html).toContain('href="https://penoptes.space/pro"');
-    expect(html).toContain(">View plans</a>");
+    expect(html).toContain('href="https://app.penoptes.space/access"');
+    expect(html).toContain(">Enter access code</a>");
   });
 
   test("stuck checkout", () => {

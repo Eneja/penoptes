@@ -109,22 +109,13 @@ test('GET fallback publishes generated lifecycle, pricing, and capability facts'
 
   const body = await response.json();
   assert.equal(body.product.lifecycle, 'launched');
-  assert.equal(body.product.pricingUrl, 'https://app.penoptes.space/pro#pricing');
+  assert.equal(body.product.pricingUrl, 'https://app.penoptes.space/access');
   assert.equal(body.currency, 'USD');
   assert.equal(body.capabilities.mcpTools, PUBLIC_INVENTORY_FACTS.capabilities.mcpTools);
   assert.equal(body._generated, PUBLIC_PRODUCT_FACTS._generated);
-  const proMonthly = PUBLIC_PRODUCT_FACTS.plans.find((plan) => plan.planKey === 'pro_monthly');
-  const proAnnual = PUBLIC_PRODUCT_FACTS.plans.find((plan) => plan.planKey === 'pro_annual');
-  assert.ok(body.plans.some((plan) => (
-    plan.planKey === 'pro_monthly'
-    && plan.price === proMonthly.price
-    && plan.billingDuration === 'P1M'
-  )));
-  assert.ok(body.tiers.some((tier) => (
-    tier.name === 'Pro'
-    && tier.monthlyPrice === proMonthly.price
-    && tier.annualPrice === proAnnual.price
-  )));
+  assert.deepEqual(body.plans.map((plan) => [plan.planKey, plan.price]), [['access', null]]);
+  assert.deepEqual(body.tiers.map((tier) => tier.id), ['access']);
+  assert.ok(body.tiers.every((tier) => tier.monthlyPrice === undefined && tier.annualPrice === undefined));
 });
 
 test('GET cache cannot override generated public lifecycle and capability facts', async () => {
@@ -153,10 +144,10 @@ test('GET cache cannot override generated public lifecycle and capability facts'
   assert.equal(body.product.lifecycle, PUBLIC_PRODUCT_FACTS.product.lifecycle);
   assert.equal(body.product.pricingUrl, PUBLIC_PRODUCT_FACTS.product.pricingUrl);
   assert.equal(body.currency, PUBLIC_PRODUCT_FACTS.currency);
-  assert.deepEqual(body.plans, PUBLIC_PRODUCT_FACTS.plans);
+  assert.deepEqual(body.plans.map((plan) => [plan.planKey, plan.price]), [['access', null]]);
   assert.equal(body.capabilities.mcpTools, PUBLIC_INVENTORY_FACTS.capabilities.mcpTools);
   assert.equal(body._generated, PUBLIC_PRODUCT_FACTS._generated);
-  assert.deepEqual(body.tiers, [{ name: 'Cached tier' }]);
+  assert.deepEqual(body.tiers.map((tier) => tier.id), ['access']);
 });
 
 test('DELETE purge targets the relay-owned product-catalog:v3 key', async () => {

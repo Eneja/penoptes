@@ -145,7 +145,11 @@ export function initPaymentFailureBanner(): () => void {
   const render = (): void => {
     const sub = getSubscription();
     const state = deriveBillingUxState(sub, getEntitlementState(), Date.now());
-    const variant = getBillingBannerVariant(state, sub?.billingEmailBounced === true);
+    // Penoptes has no payments, so billing-state banners stay hidden.
+    const billingBannersHidden: boolean = true;
+    const variant = billingBannersHidden
+      ? null
+      : getBillingBannerVariant(state, sub?.billingEmailBounced === true);
     const billingEmail = sub?.billingEmail ?? '';
     const existing = document.getElementById(BANNER_ID);
     // Which variant the current DOM banner renders, tagged on the element

@@ -19,7 +19,7 @@ Classify a supplied news headline or short text into a threat category and sever
 | `text` | string (required) | Headline or short excerpt to classify, 1-500 characters. Longer input is rejected with an `error`, not truncated. |
 
 - **API endpoint:** `GET /api/intelligence/v1/classify-event`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** bounded canonical-route proxy over an LLM classifier. This op was previously parity-excluded as `llm-passthrough`; the 24h per-title cache absorbs repeats and the classifier is capped at 50 output tokens.
 - **Quota:** standard — every call consumes the MCP daily reservation for OAuth and dashboard-issued `wm_…` key contexts (50/UTC day by default). Only legacy operator keys explicitly allowlisted by the deployment skip that daily reservation; every authenticated context remains bounded by the 60 requests/minute limiter.
 
@@ -56,7 +56,7 @@ Deterministic named-entity extraction shared with the dashboard: registry entiti
 | `limit` | integer | Maximum entities per list (1-50). Defaults to 20. |
 
 - **API endpoints:** `GET /api/news/v1/list-feed-digest` for one English edition, `GET /api/news/v1/list-news-pool` for anything wider (headlines mode only; text mode performs no fetch). A wider read echoes `languages` and `editions` and adds `poolCoverage` (see `get_news_clusters`). Registry names match as written, so untranslated non-English headlines match fewer entities.
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** deterministic local compute over the shared extraction cores. In headlines mode, entities aggregate to `mentionCount`/`avgConfidence`; in text mode each match reports `matchType`, `matchedText`, and `confidence`.
 - **Quota:** standard — every call consumes the MCP daily reservation.
 
@@ -106,7 +106,7 @@ Set `include_physical: true` to run [Cross-Modal Physical Verification](/methodo
 | `media_urls` | string[] | Optional public HTTPS media URLs attached to the claim (up to `5` URLs, max `2048` characters each) canonicalized for read-only origin collapse and prior-window sighting lookup (`media:sighting:v1:url:<sha256>`; never fetched over HTTP) when `include_physical` is `true`. |
 
 - **API endpoints:** `GET /api/news/v1/list-feed-digest`, `GET /api/news/v1/search-fact-checks`, `GET /api/news/v1/search-claim-headlines`, `POST /api/news/v1/verify-claim-physical` (when `include_physical` is `true`)
-- **Access:** `subscription` — requires a Pro subscription.
+- **Access:** `subscription` — requires an access code.
 - **Kind:** deterministic local compute over the fresh-headline window (the last 96 hours), not a historical index, plus deterministic spacetime resolution and sensor-feed aggregation when `include_physical` is `true`. No LLM.
 - **Quota:** standard — every call consumes the MCP daily reservation.
 
@@ -158,7 +158,7 @@ Trending keyword, CVE, and APT/FIN threat-group spikes versus baseline, using th
 | `limit` | integer | Maximum spikes returned (1-25). Defaults to 10. |
 
 - **API endpoint:** none — reads the story accumulator and story-track keys from Redis directly; no HTTP endpoint is proxied.
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** deterministic local compute with a 10-minute Redis result cache. `note` is present when the accumulator is unavailable/empty or the story store was only partially readable — a partial read is never cached, so a transient Redis fault cannot serve wrong spikes for the rest of the TTL.
 - **Quota:** standard — every call consumes the MCP daily reservation.
 
@@ -189,7 +189,7 @@ The 30 posts from r/worldnews and r/geopolitics with the highest `velocityScore`
 | `limit` | number | Maximum posts to return, highest velocityScore first. Omitted keeps 30; 0 keeps every post in the snapshot. |
 
 - **API endpoints:** `GET /api/intelligence/v1/get-social-velocity`
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache read — sub-second response from Redis bootstrap cache.
 - **Freshness budget:** up to **9 h** before `stale: true` is flagged (the relay refreshes about every 3 h; same budget as `/api/health`).
 
@@ -221,7 +221,7 @@ Curated public news-account posts from monitored X accounts. Returns permalink p
 | `account` | string | no | Handle of one monitored account; a leading @ is removed. Omit for every account. |
 
 - **API endpoints:** `GET /api/intelligence/v1/list-x-feed`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **10.0s**.
 - **Content policy:** post text is R4. MCP/embed partners receive facts + permalink only.
 
@@ -254,7 +254,7 @@ Temporal anomaly watch: current event counts vs day-of-week and seasonal baselin
 | `limit` | number | Cap the anomaly list to at most this many items (default 30, pass 0 for no cap). |
 
 - **API endpoints:** none (MCP-only; the REST baseline endpoints are write-through and excluded from parity).
-- **Access:** `free-account` — callable by any signed-in account; free accounts spend the daily free allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
+- **Access:** `free-account` — callable by any signed-in account; accounts without an access code spend the limited daily allowance, Pro calls spend the daily quota. Accepts the universal `summary` argument.
 - **Kind:** cache-only read — sub-second response from Redis bootstrap cache. MCP calls do not invoke the producer or trigger a rebuild.
 - **Freshness budget:** up to **45 min** before `stale: true` is flagged. Only traffic to the underlying producer route/RPC (`GET /api/infrastructure/v1/list-temporal-anomalies`) triggers an on-demand rebuild once the snapshot is older than 20 min. `cached_at` records that rebuild — not the time of the MCP call — so it advances only when the producer route rebuilds the snapshot. With no traffic to that route, the request-driven stamp can age past the budget.
 

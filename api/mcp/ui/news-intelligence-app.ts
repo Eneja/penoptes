@@ -180,7 +180,7 @@ const RENDER = `
 `;
 
 export const NEWS_INTELLIGENCE_APP_HTML = buildAppHtml({
-  title: 'News Intelligence — WorldMonitor',
+  title: 'News Intelligence — Penoptes',
   appName: 'worldmonitor-news-intelligence',
   styles: STYLES,
   body: BODY,

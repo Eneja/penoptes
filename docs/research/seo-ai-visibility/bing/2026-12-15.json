@@ -177,7 +177,7 @@
         },
         "topQueries": [
           {
-            "query": "penoptes",
+            "query": "world monitor",
             "brand": true,
             "impressions": 6491,
             "clicks": 2625,
@@ -195,7 +195,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "penoptes app",
+            "query": "world monitor app",
             "brand": true,
             "impressions": 2024,
             "clicks": 651,
@@ -231,7 +231,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "penoptes.space",
+            "query": "worldmonitor.app",
             "brand": true,
             "impressions": 651,
             "clicks": 161,
@@ -240,7 +240,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "app.penoptes.space",
+            "query": "www.worldmonitor.app",
             "brand": true,
             "impressions": 503,
             "clicks": 69,
@@ -391,7 +391,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "penoptes",
+            "query": "world monitor",
             "brand": true,
             "impressions": 28553,
             "clicks": 10098,
@@ -400,7 +400,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "penoptes app",
+            "query": "world monitor app",
             "brand": true,
             "impressions": 5814,
             "clicks": 1871,
@@ -481,7 +481,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "penoptes.space",
+            "query": "worldmonitor.app",
             "brand": true,
             "impressions": 1302,
             "clicks": 338,
@@ -490,7 +490,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "app.penoptes.space",
+            "query": "www.worldmonitor.app",
             "brand": true,
             "impressions": 875,
             "clicks": 129,
@@ -526,7 +526,7 @@
             "avgClickPosition": null
           },
           {
-            "query": "penoptes github",
+            "query": "world monitor github",
             "brand": true,
             "impressions": 408,
             "clicks": 16,

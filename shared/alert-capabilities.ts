@@ -16,7 +16,7 @@
  * customer for a stale cache), a free row fails closed to the free ladder.
  */
 
-export const ALERT_UPGRADE_URL = "https://penoptes.space/pro";
+export const ALERT_UPGRADE_URL = "https://app.penoptes.space/access";
 
 export const ALL_ALERT_CHANNELS = [
   "telegram",

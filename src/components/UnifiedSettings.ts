@@ -107,16 +107,8 @@ import { dashboardSiteLinksHtml } from '@/utils/dashboard-site-links';
 import { resolveDashboardSiteOrigin } from '@/config/dashboard-reference-links';
 import {
   API_STARTER_SWITCH_SOURCE_PLANS,
-  API_SWITCH_ENTRY_LABEL,
   API_SWITCH_UNAVAILABLE_BODY,
 } from '@/services/api-starter-switch-copy';
-import {
-  CORPORATE_TEAM_SEATS_LINK_LABEL,
-  CORPORATE_TEAM_SEATS_PREFIX,
-  CORPORATE_UPGRADE_DESC,
-  corporateUpgradeHeading,
-  getCorporateUpgradeNudge,
-} from '@/services/corporate-domain-nudge';
 import { createFocusTrap, type FocusTrap } from '@/utils/focus-trap';
 import {
   overlayHistory,
@@ -133,14 +125,9 @@ import {
 } from '@/services/font-scale-settings';
 import { showToast } from '@/utils/toast';
 import {
-  IN_PLACE_UPGRADE_SOURCE_PLANS,
-  PRO_ANNUAL_SWITCH_SOURCE_PLAN,
-  UPGRADE_ENTRY_LABEL,
   UPGRADE_UNAVAILABLE_BODY,
-  buildSwitchPromoLine,
   switchCopy,
 } from '@/services/pro-business-upgrade-copy';
-import { activePromo, promoDisplayPrices, type PromoCampaign, type PromoDisplayPrices } from '../../shared/promo-campaign';
 import { declareOverlay } from '@/utils/open-modal';
 
 export interface UnifiedSettingsConfig {
@@ -175,9 +162,6 @@ export interface UnifiedSettingsConfig {
 /** What the self-host Desktop key section shows (plan 2026-11-04-001, U6). */
 /** What the user types to confirm account deletion. Not translated: it is a token, not prose. */
 const DELETION_PHRASE = 'DELETE';
-/** setTimeout's largest delay; a longer one fires at once. */
-const MAX_TIMER_MS = 2_147_483_647;
-
 const SELF_HOST_KEY_TONE: Record<SelfHostKeyStatus, 'ok' | 'warn' | 'bad' | 'neutral'> = {
   none: 'neutral',
   active: 'ok',
@@ -375,7 +359,7 @@ export class UnifiedSettings {
 
       if (this.config.isDesktopApp && target.closest('.upgrade-corporate-team-link')) {
         e.preventDefault();
-        void openExternalUrl(`${WEB_APP_ORIGIN}/pro#pricing`);
+        void openExternalUrl(`https://app.penoptes.space/access`);
         return;
       }
 
@@ -525,7 +509,7 @@ export class UnifiedSettings {
         if (panelItem.dataset.proLocked) {
           // Absolute + routed: a relative /pro resolves against tauri://localhost
           // in the desktop WebView, where no such route is served (#5911).
-          void openExternalUrl(`${WEB_APP_ORIGIN}/pro`);
+          void openExternalUrl('https://app.penoptes.space/access');
           return;
         }
         const panelKey = panelItem.dataset.panel;
@@ -1754,26 +1738,10 @@ export class UnifiedSettings {
    * have loaded.
    */
   private renderProAnnualSwitch(sub: SubscriptionInfo | null, now: number): string {
-    if (sub?.planKey !== PRO_ANNUAL_SWITCH_SOURCE_PLAN || sub.status !== 'active') return '';
-    const promo = activePromo(now);
-    let offerLine = '';
-    if (promo) {
-      this.scheduleSwitchPromoExpiry(promo);
-      if (this.switchPromoPrices === undefined) this.loadSwitchPromoPrices(promo);
-      const prices = this.switchPromoPrices;
-      // Both go null together when the monthly comparison is unknown or weaker
-      // than the direct discount; the line is then left out.
-      if (prices && prices.savingsVsMonthlyPct !== null && prices.monthlyTotalCents !== null) {
-        const line = buildSwitchPromoLine({
-          listCents: prices.listCents,
-          perMonthCents: prices.perMonthCents,
-          monthlyTotalCents: prices.monthlyTotalCents,
-          savingsVsMonthlyPct: prices.savingsVsMonthlyPct,
-        }, t);
-        offerLine = `<div class="upgrade-pro-offer-line">${escapeHtml(line)}</div>`;
-      }
-    }
-    return `${offerLine}<button type="button" class="switch-to-yearly-btn">${escapeHtml(switchCopy(t).entryLabel)}</button>`;
+    // Penoptes has no payments, so plan switches are not offered.
+    void sub;
+    void now;
+    return '';
   }
 
   // The switch dialog takes focus. When it is dismissed, focus goes back to
@@ -1784,46 +1752,8 @@ export class UnifiedSettings {
     if (button?.isConnected) button.focus();
   }
 
-  // The switch stops applying the code at the end instant, so an open Settings
-  // re-renders then and drops the offer line. Same timer as ProBanner's:
-  // setTimeout clamps at 2^31-1 ms, so an early wake re-schedules.
-  private switchPromoExpiryTimer: ReturnType<typeof setTimeout> | null = null;
-
-  private scheduleSwitchPromoExpiry(promo: PromoCampaign): void {
-    this.clearSwitchPromoExpiry();
-    const delay = Math.min(Math.max(0, promo.endsAtMs - Date.now()), MAX_TIMER_MS);
-    this.switchPromoExpiryTimer = setTimeout(() => {
-      this.switchPromoExpiryTimer = null;
-      if (!this.overlay.classList.contains('active')) return;
-      if (Date.now() < promo.endsAtMs) {
-        this.scheduleSwitchPromoExpiry(promo);
-        return;
-      }
-      this.replaceUpgradeSection();
-    }, delay);
-  }
-
   private clearSwitchPromoExpiry(): void {
-    if (this.switchPromoExpiryTimer !== null) clearTimeout(this.switchPromoExpiryTimer);
-    this.switchPromoExpiryTimer = null;
-  }
-
-  // Catalog figures for the offer line, loaded on demand like ProBanner's so
-  // the product facts stay out of this chunk; undefined until settled.
-  private switchPromoPrices: PromoDisplayPrices | null | undefined;
-  private switchPromoPricesLoad: Promise<void> | null = null;
-
-  private loadSwitchPromoPrices(promo: PromoCampaign): void {
-    this.switchPromoPricesLoad ??= import('../../shared/product-facts.generated.json')
-      .then((module) => {
-        const plans = (module.default ?? module).plans as Array<{ planKey: string; price: number | null }>;
-        const priceOf = (planKey: string) => plans.find((plan) => plan.planKey === planKey)?.price ?? null;
-        this.switchPromoPrices = promoDisplayPrices(promo, priceOf(promo.planKey), priceOf(promo.monthlyPlanKey));
-      })
-      .catch(() => {
-        this.switchPromoPrices = null;
-      })
-      .then(() => this.replaceUpgradeSection());
+    // Penoptes offers no plan switches, so no promotion timer is scheduled.
   }
 
   /**
@@ -1833,18 +1763,9 @@ export class UnifiedSettings {
    * Business checkout while already on Pro. English only, like its dialog.
    */
   private renderProBusinessUpgrade(sub: SubscriptionInfo | null): string {
-    if (sub === null || !IN_PLACE_UPGRADE_SOURCE_PLANS.has(sub.planKey) || sub.status !== 'active') return '';
-    const button = `<button type="button" class="upgrade-to-pro-business-btn">${escapeHtml(UPGRADE_ENTRY_LABEL)}</button>`;
-    const nudge = getCorporateUpgradeNudge(sub, getAuthState().user?.email);
-    if (!nudge) return button;
-    return `
-      <div class="upgrade-corporate-callout" data-corporate-upgrade-nudge="${escapeHtml(nudge.domain)}">
-        <div class="upgrade-corporate-callout-title">${escapeHtml(corporateUpgradeHeading(nudge.domain))}</div>
-        <div class="upgrade-corporate-callout-desc">${escapeHtml(CORPORATE_UPGRADE_DESC)}</div>
-        ${button}
-        <div class="upgrade-corporate-callout-team">${escapeHtml(CORPORATE_TEAM_SEATS_PREFIX)} <a class="upgrade-corporate-team-link" href="${WEB_APP_ORIGIN}/pro#pricing" target="_blank" rel="noopener">${escapeHtml(CORPORATE_TEAM_SEATS_LINK_LABEL)}</a></div>
-      </div>
-    `;
+    // Penoptes has no payments, so plan upgrades are not offered.
+    void sub;
+    return '';
   }
 
   // The upgrade dialog takes focus; on dismissal it goes back to the button,
@@ -1861,8 +1782,9 @@ export class UnifiedSettings {
    * "resume first" answer). English only, like the switch dialog it opens.
    */
   private renderApiStarterSwitch(sub: SubscriptionInfo | null): string {
-    if (!this.ownsApiStarterSwitchSource(sub)) return '';
-    return `<button type="button" class="switch-to-api-starter-btn">${escapeHtml(API_SWITCH_ENTRY_LABEL)}</button>`;
+    // Penoptes has no payments, so plan switches are not offered.
+    void sub;
+    return '';
   }
 
   private ownsApiStarterSwitchSource(sub: SubscriptionInfo | null = getSubscription()): boolean {
@@ -1896,9 +1818,9 @@ export class UnifiedSettings {
       const planName = sub?.displayName ?? 'Pro';
       return `
         <div class="upgrade-pro-section upgrade-pro-lapsed" data-billing-state="lapsed">
-          <div class="upgrade-pro-title">${escapeHtml(t('components.billingState.resubscribe'))}: ${escapeHtml(planName)}</div>
-          <div class="upgrade-pro-desc">${escapeHtml(t('components.billingState.lapsedDesc'))}</div>
-          <a class="upgrade-pro-cta-link" href="${WEB_APP_ORIGIN}${getReactivationHref(sub?.planKey)}" target="_blank" rel="noopener">${escapeHtml(t('components.billingState.resubscribe'))} →</a>
+          <div class="upgrade-pro-title">${escapeHtml(planName)}</div>
+          <div class="upgrade-pro-desc">${escapeHtml(t('premium.upgradeDesc'))}</div>
+          <a class="upgrade-pro-cta-link" href="${getReactivationHref(sub?.planKey)}" target="_blank" rel="noopener">${escapeHtml(t('premium.upgradeToPro'))} →</a>
         </div>
       `;
     }
@@ -1913,8 +1835,8 @@ export class UnifiedSettings {
             <span class="upgrade-pro-tone-dot"></span>
             <span class="upgrade-pro-plan-name">${escapeHtml(sub.displayName ?? 'Pro')}</span>
           </div>
-          <div class="upgrade-pro-desc">${escapeHtml(t('components.billingState.onHoldDesc'))}</div>
-          <button class="manage-billing-btn manage-billing-btn-primary">${escapeHtml(t('components.billingState.updatePayment'))}</button>
+          <div class="upgrade-pro-desc">${escapeHtml(t('premium.upgradeDesc'))}</div>
+          <button class="manage-billing-btn manage-billing-btn-primary">${escapeHtml(t('premium.upgradeToPro'))}</button>
         </div>
       `;
     }
@@ -1963,11 +1885,9 @@ export class UnifiedSettings {
             <span class="upgrade-pro-plan-name">${escapeHtml(planName)}</span>
           </div>
           ${statusLine ? `<div class="upgrade-pro-status-line">${escapeHtml(statusLine)}</div>` : ''}
-          ${sub?.planKey === 'api_starter' ? `<button class="upgrade-to-business-btn" style="margin-right:8px;">${escapeHtml(t('settings.account.upgradeToBusiness'))}</button>` : ''}
           ${this.renderProAnnualSwitch(sub, now)}
           ${this.renderProBusinessUpgrade(sub)}
           ${this.renderApiStarterSwitch(sub)}
-          ${hasOwnSubscription ? `<button class="manage-billing-btn">${escapeHtml(t('components.billingState.manageBilling'))}</button>` : ''}
         </div>
         ${hasOwnSubscription ? `<div id="usBusinessSeats">${this.businessSeatsSection.renderContent()}</div>` : ''}
       `;
@@ -1982,7 +1902,7 @@ export class UnifiedSettings {
           <div class="upgrade-pro-title">${escapeHtml(t('settings.account.unavailable.heading'))}</div>
           <div class="upgrade-pro-desc">${escapeHtml(t('settings.account.unavailable.desc'))}</div>
           <button class="manage-billing-btn retry-plan-status-btn" style="margin-bottom:8px;">${escapeHtml(t('components.checkoutFailureBanner.retry'))}</button>
-          <a class="upgrade-pro-cta-link" href="${WEB_APP_ORIGIN}/pro" target="_blank" rel="noopener">${escapeHtml(t('modals.settingsWindow.worldMonitor.register.submitBtn'))} →</a>
+          <a class="upgrade-pro-cta-link" href="https://app.penoptes.space/access" target="_blank" rel="noopener">${escapeHtml(t('modals.settingsWindow.worldMonitor.register.submitBtn'))} →</a>
         </div>
       `;
     }
@@ -2231,7 +2151,7 @@ export class UnifiedSettings {
     }
     this.close();
     import('@/services/upgrade-flow').then(m => m.openUpgradePlans()).catch(() => {
-      void openExternalUrl(`${WEB_APP_ORIGIN}/pro`);
+      void openExternalUrl('https://app.penoptes.space/access');
     });
   }
 
@@ -2653,9 +2573,9 @@ export class UnifiedSettings {
           const cta = notice.ctaKind === 'contact_support'
             ? 'Contact support'
             : notice.ctaKind === 'billing_portal'
-            ? 'Manage billing'
+            ? 'Enter access code'
             : notice.ctaKind === 'checkout'
-            ? 'Upgrade'
+            ? 'Enter access code'
             : '';
           return `
             <div class="api-plan-limit-notice ${escapeHtml(notice.state)}">
@@ -2663,7 +2583,7 @@ export class UnifiedSettings {
                 <div class="api-plan-limit-notice-title">${escapeHtml(this.planLimitStateLabel(notice.state))}</div>
                 <div class="api-plan-limit-notice-body">
                   ${escapeHtml(this.planLimitDimensionLabel(notice.dimension))}: ${escapeHtml(usage)} used / ${escapeHtml(limit)} included${escapeHtml(ratio)} in ${escapeHtml(notice.windowKey)}.
-                  You can upgrade for more room or reduce traffic to stay on this plan.
+                  Enter an access code for more room, or reduce traffic to stay within the limit.
                 </div>
               </div>
               <div class="api-plan-limit-notice-actions">
@@ -2753,7 +2673,7 @@ export class UnifiedSettings {
           : p.DODO_PRODUCTS.PRO_MONTHLY;
         return m.startCheckout(product);
       })).catch(() => {
-        void openExternalUrl(`${WEB_APP_ORIGIN}/pro`);
+        void openExternalUrl('https://app.penoptes.space/access');
       });
       return;
     }
@@ -2785,7 +2705,7 @@ export class UnifiedSettings {
         } else {
           this.close();
           import('@/services/checkout').then(m => import('@/config/products').then(p => m.startCheckout(p.DODO_PRODUCTS.API_STARTER_MONTHLY))).catch(() => {
-            void openExternalUrl(`${WEB_APP_ORIGIN}/pro`);
+            void openExternalUrl('https://app.penoptes.space/access');
           });
         }
       });
@@ -2852,7 +2772,7 @@ export class UnifiedSettings {
       return 'Maximum of 5 active keys reached. Revoke an existing key first.';
     }
     if (raw.includes('API_ACCESS_REQUIRED')) {
-      return 'API keys require an API access subscription (API Starter or higher).';
+      return 'API keys require an access code.';
     }
     return raw || 'Failed to create key';
   }
@@ -3060,9 +2980,9 @@ export class UnifiedSettings {
           <div class="api-keys-loading">Loading...</div>
         </div>
         <div class="api-starter-offer" data-api-starter-offer>
-          <p class="api-keys-desc">Need the REST API, SDKs or webhooks for your organization's internal tools? API Starter adds them to your dashboard. Customer-facing products need API Business.</p>
+          <p class="api-keys-desc">The REST API, SDKs and webhooks require an access code.</p>
           ${checkoutConsentHtml(WEB_APP_ORIGIN)}
-          <button class="btn btn-secondary api-keys-gate-btn">Upgrade to API Starter</button>
+          <button class="btn btn-secondary api-keys-gate-btn">Enter access code</button>
         </div>
       </div>`;
   }
@@ -3120,12 +3040,12 @@ export class UnifiedSettings {
       return `
         <div class="panel-locked-state settings-access-gate">
           <div class="panel-locked-icon" aria-hidden="true">${upgradeIcon}</div>
-          <h3>Choose the access you need</h3>
-          <div class="panel-locked-desc">Desktop keys come with Pro. Use one to get your Pro data in your own desktop app.</div>
-          <button class="panel-locked-cta upgrade-pro-cta" data-dashboard-interaction="upgrade">Upgrade to Pro</button>
-          <div class="panel-locked-desc">Need the REST API, SDKs or webhooks for your organization's internal tools? API Starter adds them to the full Pro dashboard. Customer-facing products need API Business.</div>
+          <h3>Access required</h3>
+          <div class="panel-locked-desc">Desktop keys require an access code. Use one to get your data in your own desktop app.</div>
+          <button class="panel-locked-cta upgrade-pro-cta" data-dashboard-interaction="upgrade">Enter access code</button>
+          <div class="panel-locked-desc">The REST API, SDKs and webhooks require an access code.</div>
           ${checkoutConsentHtml(WEB_APP_ORIGIN)}
-          <button class="panel-locked-cta api-keys-gate-btn" data-dashboard-interaction="upgrade">Upgrade to API Starter</button>
+          <button class="panel-locked-cta api-keys-gate-btn" data-dashboard-interaction="upgrade">Enter access code</button>
         </div>`;
     }
 
@@ -3603,10 +3523,10 @@ export class UnifiedSettings {
       : `
         <p class="mcp-agents-plan-note">
           ${signedIn
-            ? 'Your free account includes source listings and a few cached datasets: up to 5 calls a day, in up to 3 sessions.'
-            : 'Your agent asks you to sign in with your Penoptes account. A free account includes a few cached datasets: up to 5 calls a day, in up to 3 sessions.'}
-          Pro unlocks every tool.
-          <a ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/pro`)}" target="_blank" rel="noopener noreferrer">Compare plans</a>
+            ? 'An invited account with an access code, or a guest key, unlocks the MCP tools.'
+            : 'Your agent asks you to sign in with your invited Penoptes account.'}
+          An access code unlocks every tool.
+          <a ${LEGAL_LINK_ATTR} href="https://app.penoptes.space/access" target="_blank" rel="noopener noreferrer">Enter access code</a>
         </p>`;
 
     return `

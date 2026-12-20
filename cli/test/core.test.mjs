@@ -372,7 +372,7 @@ describe('run', () => {
       id: 1,
       error: {
         code: -32001,
-        message: 'Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; a free account works) or send an API key in the X-WorldMonitor-Key header.',
+        message: 'Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) or send an API key in the X-WorldMonitor-Key header.',
         data: {
           reason: 'no-account',
           nextStep: 'Connect via OAuth (see the WWW-Authenticate header) to sign in with a free account, or call get_sources, which needs no credential.',

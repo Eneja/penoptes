@@ -125,7 +125,7 @@ describe('App followed-countries cap-drop toast', () => {
     expect(toast.getAttribute('aria-live')).toBe('polite');
     expect(toast.querySelector('.update-toast-title')?.textContent).toBe('Follow limit reached');
     expect(toast.querySelector('.update-toast-detail')?.textContent)
-      .toMatch(/^1 kept\. 2 countries were not added because the free plan supports \d+ followed countries\.$/);
+      .toMatch(/^1 kept\. 2 countries were not added because accounts without an access code can follow \d+ countries\.$/);
   });
 
   it('auto-dismisses after its timer and clears the handle', () => {
@@ -146,7 +146,7 @@ describe('App followed-countries cap-drop toast', () => {
     currentToast()!.querySelector<HTMLButtonElement>('[data-action="upgrade"]')!.click();
 
     expect(openExternalUrl).toHaveBeenCalledTimes(1);
-    expect(openExternalUrl).toHaveBeenCalledWith(`${WEB_APP_ORIGIN}/pro#pricing`);
+    expect(openExternalUrl).toHaveBeenCalledWith('https://app.penoptes.space/access');
     expect(new URL(openExternalUrl.mock.calls[0]![0]).protocol).toBe('https:');
     expect(currentToast()).toBeNull();
     expect(Reflect.get(app, 'followedCountriesCapDropToastTimer')).toBeNull();

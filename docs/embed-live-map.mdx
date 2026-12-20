@@ -1,11 +1,11 @@
 ---
 title: "Embed Penoptes Panels"
-description: "Add a free live map or paid Penoptes panels to your website. Start with a snippet, then use the developer reference for layers, keys, and options."
+description: "Add a keyless live map or embed-key panels from Penoptes to your website. Start with a snippet, then use the developer reference for layers, keys, and options."
 ---
 
 You can put a Penoptes map, Chokepoint Monitor, or Fear & Greed gauge on your website. Copy a snippet into your page's HTML. Your visitors do not need a Penoptes account.
 
-The free map needs no account or key. A paid plan adds more map layers and access to the other supported panels through an embed key. Every embed includes a visible link back to Penoptes.
+The keyless map needs no account or key. An embed key from an account with an access code adds more map layers and access to the other supported panels. Every embed includes a visible link back to Penoptes.
 
 ## Allowlisted panels
 
@@ -13,22 +13,22 @@ These are the supported embeds. The full dashboard and its other panels are not 
 
 | Panel | What visitors see | Access |
 | --- | --- | --- |
-| Live Map | An interactive map with your selected layers and starting view. | Free, or paid with more layers and faster refresh. |
+| Live Map | An interactive map with your selected layers and starting view. | Keyless, or with an embed key for more layers and faster refresh. |
 | Chokepoint Monitor | A compact strip of maritime chokepoint status and flow information. | Embed key from an account with embed access. |
 | Fear & Greed | The composite market sentiment score, label, and gauge. | Embed key from an account with embed access. |
 
 ### Live map tiers
 
-| | Free map | Paid map |
+| | Keyless map | Map with embed key |
 | --- | --- | --- |
 | Key | None. | A `wme_…` embed key. |
 | Available layers | Conflicts, earthquakes, and weather. | All 14 [supported map layers](#supported-map-layers). |
 | Map refresh | Every hour. | Every 10 minutes. |
 | Attribution link | Required. | Required. |
 
-The paid map displays the layers you select. Adding a key does not turn on every available layer. Both tiers start with conflicts, earthquakes, and weather if you omit the layer setting.
+The map with an embed key displays the layers you select. Adding a key does not turn on every available layer. Both tiers start with conflicts, earthquakes, and weather if you omit the layer setting.
 
-Map refresh pauses while the page is hidden and resumes when it becomes visible. Source data has its own update schedule. Static infrastructure layers do not become live feeds on the paid tier.
+Map refresh pauses while the page is hidden and resumes when it becomes visible. Source data has its own update schedule. Static infrastructure layers do not become live feeds on the embed-key tier.
 
 The Chokepoint Monitor and Fear & Greed panels load data when the iframe opens. They do not refresh on the map's schedule. Reload the iframe to fetch data again.
 
@@ -42,9 +42,9 @@ Yes. Use the dedicated `/embed` route, which permits framing on other websites. 
 
 ### Does the screen need to stay signed in?
 
-No. The free map needs no login or key. For a paid map, configure a `wme_…` embed key in the [loader snippet](#copy-paste-loader). The screen does not use a viewer's signed-in session or cookies.
+No. The keyless map needs no login or key. For a map with an embed key, configure a `wme_…` embed key in the [loader snippet](#copy-paste-loader). The screen does not use a viewer's signed-in session or cookies.
 
-The paid map obtains a grant that lasts 30 minutes and renews it automatically while the key and the account's embed access remain valid. An operator does not need to sign in at each renewal. Reloading the host page runs the snippet again and requests a new grant with the configured key.
+The map with an embed key obtains a grant that lasts 30 minutes and renews it automatically while the key and the account's embed access remain valid. An operator does not need to sign in at each renewal. Reloading the host page runs the snippet again and requests a new grant with the configured key.
 
 There is no supported token URL for this setup. Keep the key in the snippet's `data-key` attribute, not in the URL. A revoked key, a change in account access, or a service failure can affect the display; see [failure behavior](#failure-behavior).
 
@@ -64,15 +64,15 @@ Configure the display player to open your host page at startup, prevent sleep, a
 4. Click **Copy snippet** under **Free — no key needed** or **With your embed key**.
 5. Paste the snippet into your website's HTML.
 
-The paid option appears for accounts with embed access. Replace `YOUR_WME_EMBED_KEY` with a key from **Settings → Embeds** before you publish it.
+The embed-key option appears for accounts with embed access. Replace `YOUR_WME_EMBED_KEY` with a key from **Settings → Embeds** before you publish it.
 
 <Note>
-The dialog preview uses the free map, even for a paid account. The snippets preserve the starting view and supported layer selection. Dashboard layers outside the embed list are omitted, and the free snippet displays only free layers.
+The dialog preview uses the keyless map, even for a account with embed access. The snippets preserve the starting view and supported layer selection. Dashboard layers outside the embed list are omitted, and the keyless snippet displays only keyless layers.
 </Note>
 
 ## Create and manage an embed key
 
-Skip this section for the free map. Embed access is available on every [paid plan](/pricing), including plans without REST API access.
+Skip this section for the keyless map. Embed access is available to accounts with an [access code](https://app.penoptes.space/access).
 
 1. Sign in to the account that will provide the embed.
 2. Open **Settings → Embeds**. You can also click **Manage embed keys** in the map's Embed dialog.
@@ -88,17 +88,17 @@ You can have up to five active embed keys. The Embeds tab lists their names, pre
 An embed key is visible in your page's HTML. Use a scoped `wme_…` key there. Do not publish a user API key that starts with `wm_` or an enterprise key. Those credentials can authorize requests beyond embeds.
 </Warning>
 
-Revocation stops new key validation within about a minute. It does not erase content that a visitor has already loaded. Paid panels can remain visible until reload. A paid map grant remains valid for up to 30 minutes; a denied renewal returns the map to its free tier. Temporary failures can leave the last map frame visible for longer. See [failure behavior](#failure-behavior).
+Revocation stops new key validation within about a minute. It does not erase content that a visitor has already loaded. Panels with an embed key can remain visible until reload. A map with an embed key grant remains valid for up to 30 minutes; a denied renewal returns the map to its keyless tier. Temporary failures can leave the last map frame visible for longer. See [failure behavior](#failure-behavior).
 
 ## Copy-paste loader
 
 Choose a snippet below. Paste it into a custom HTML block or your page template. Each script creates one iframe at that position, with the full width of its container.
 
-For a paid embed, replace `YOUR_WME_EMBED_KEY` with your embed key. Change `data-layers`, `data-center`, and `data-zoom` to set a map's starting view.
+For a embed with a key, replace `YOUR_WME_EMBED_KEY` with your embed key. Change `data-layers`, `data-center`, and `data-zoom` to set a map's starting view.
 
 <CodeGroup>
 
-```html Free map
+```html Keyless map
 <script
   src="https://app.penoptes.space/embed.js"
   data-panel="map"
@@ -109,7 +109,7 @@ For a paid embed, replace `YOUR_WME_EMBED_KEY` with your embed key. Change `data
 ></script>
 ```
 
-```html Paid map
+```html Map with an embed key
 <script
   src="https://app.penoptes.space/embed.js"
   data-panel="map"
@@ -147,18 +147,18 @@ For a paid embed, replace `YOUR_WME_EMBED_KEY` with your embed key. Change `data
 
 </CodeGroup>
 
-If your editor removes script tags, use the [free iframe](#iframe-live-map). Paid embeds need JavaScript on the host page to send the key. An iframe URL alone cannot supply it.
+If your editor removes script tags, use the [keyless iframe](#iframe-live-map). Embeds with a key need JavaScript on the host page to send the key. An iframe URL alone cannot supply it.
 
 ## Troubleshoot an embed
 
 | What you see | What to check |
 | --- | --- |
 | No embed appears. | Confirm that your editor kept the script or iframe. If your site sets a Content Security Policy, allow `https://app.penoptes.space` in `frame-src` and, for the loader, `script-src`. |
-| A paid map shows only free layers. | Check the `wme_` key, the account's embed access, and `data-layers`. The placeholder does not activate paid access. The dashboard preview is always free. |
-| A paid panel asks for an embedding API key. | Supply a `wme_` embed key through `data-key`. The error uses the older term "API key." Signing in as a visitor does not authorize the embed. |
-| The account is not entitled. | Check the plan on the account that created the key. After you restore access, reload the iframe. |
-| A layer is missing. | Use an ID from the supported layer table. A source can also be unavailable. A paid key does not add unsupported dashboard layers. |
-| Data looks unchanged. | Check the refresh behavior above. The two paid panels need a reload, and map sources can update less often than the frame. |
+| A map with an embed key shows only keyless layers. | Check the `wme_` key, the account's embed access, and `data-layers`. The placeholder does not activate embed access. The dashboard preview is always free. |
+| A panel with an embed key asks for an embedding API key. | Supply a `wme_` embed key through `data-key`. The error uses the older term "API key." Signing in as a visitor does not authorize the embed. |
+| The account is not entitled. | Check the access code on the account that created the key. After you restore access, reload the iframe. |
+| A layer is missing. | Use an ID from the supported layer table. A source can also be unavailable. A embed key does not add unsupported dashboard layers. |
+| Data looks unchanged. | Check the refresh behavior above. Both embed-key panels need a reload, and map sources can update less often than the frame. |
 | The embed could not load. | Inspect the iframe's browser console and network requests. Reload after the source or service recovers. |
 
 ## Developer reference
@@ -209,7 +209,7 @@ Supported panel aliases are retained for existing integrations. Use the canonica
 
 Use these IDs in `layers` or `data-layers`. The `waterways` map layer marks chokepoints on the map. The separate `chokepoint-strip` panel displays status and flow information.
 
-| Layer ID | Content | Free map | Paid map |
+| Layer ID | Content | Keyless map | Map with an embed key |
 | --- | --- | --- | --- |
 | `conflicts` | Conflict events. | Yes | Yes |
 | `earthquakes` | Earthquakes and natural events. | Yes | Yes |
@@ -230,7 +230,7 @@ The infrastructure and market layers, from `cables` through `gulfInvestments`, u
 
 ### Iframe (live map)
 
-A direct iframe is sufficient for the free map. Omitting `panel` selects the map.
+A direct iframe is sufficient for the keyless map. Omitting `panel` selects the map.
 
 ```html
 <iframe
@@ -278,28 +278,28 @@ The frame sends `{ source: "worldmonitor-embed", type: "ready" }`. Check both th
 </script>
 ```
 
-Set the panel to `map` and add map query parameters to use the same exchange for a paid map. Keep the key out of `frame.src`. In a component-based application, remove the frame and message listener when the component unmounts.
+Set the panel to `map` and add map query parameters to use the same exchange for a map with an embed key. Keep the key out of `frame.src`. In a component-based application, remove the frame and message listener when the component unmounts.
 
 </Accordion>
 
 ### Entitlement
 
-Paid embeds check the account that owns the key. Viewer cookies and anonymous `wms_` session tokens do not provide embed access. Embed requests omit cookies.
+Embeds with a key check the account that owns the key. Viewer cookies and anonymous `wms_` session tokens do not provide embed access. Embed requests omit cookies.
 
 | Embed | Request flow |
 | --- | --- |
-| Free map | Reads `GET /api/embed/map-frame` without a key or grant. |
-| Paid map | Sends the `wme_` key in `X-WorldMonitor-Key` to `POST /api/embed/session?panel=map`. Uses the returned `wmg_` grant in `X-WorldMonitor-Grant` for map-frame reads. Renews the grant as it nears expiry. |
+| Keyless map | Reads `GET /api/embed/map-frame` without a key or grant. |
+| Map with an embed key | Sends the `wme_` key in `X-WorldMonitor-Key` to `POST /api/embed/session?panel=map`. Uses the returned `wmg_` grant in `X-WorldMonitor-Grant` for map-frame reads. Renews the grant as it nears expiry. |
 | Chokepoint Monitor | Checks `GET /api/embed/entitlement?panel=chokepoint-strip`, then reads `/api/supply-chain/v1/get-chokepoint-status` with the same `X-WorldMonitor-Key`. |
 | Fear & Greed | Checks `GET /api/embed/entitlement?panel=fear-greed`, then reads `/api/market/v1/get-fear-greed-index` with the same `X-WorldMonitor-Key`. |
 
-Map grants last 30 minutes and are scoped to the account and panel. The map's entitlement endpoint answers `public` for its free tier; that response does not prove paid access. The paid map session accepts `wme_` keys, not user API keys or enterprise keys.
+Map grants last 30 minutes and are scoped to the account and panel. The map's entitlement endpoint answers `public` for its keyless tier; that response does not prove embed access. The map with an embed key session accepts `wme_` keys, not user API keys or enterprise keys.
 
-An embed key authorizes the embed session, entitlement check, and the two panel data routes above. It does not unlock the general REST API. The free map uses the composed map-frame endpoint; it does not grant anonymous access to the underlying conflict, earthquake, natural-event, or unrest REST routes. See [API authentication](/usage-auth) for direct data access.
+An embed key authorizes the embed session, entitlement check, and the two panel data routes above. It does not unlock the general REST API. The keyless map uses the composed map-frame endpoint; it does not grant anonymous access to the underlying conflict, earthquake, natural-event, or unrest REST routes. See [API authentication](/usage-auth) for direct data access.
 
 ### Allowed websites
 
-A key created with a list of websites works only on those websites. The frame reads the origin of the page that posts the key, and Penoptes checks it when the frame exchanges the key for a map grant, checks a paid panel's entitlement, or reads a paid panel's data. On any other website the paid map stays on its free tier, and a paid-only panel shows that the key is not enabled for the site. The check compares the scheme, host, and port exactly. It has no wildcards.
+A key created with a list of websites works only on those websites. The frame reads the origin of the page that posts the key, and Penoptes checks it when the frame exchanges the key for a map grant, checks a paid panel's entitlement, or reads a paid panel's data. On any other website the map with an embed key stays on its keyless tier, and a paid-only panel shows that the key is not enabled for the site. The check compares the scheme, host, and port exactly. It has no wildcards.
 
 A key created without a list works on any website. Keys created before this option existed have no list.
 
@@ -309,26 +309,26 @@ The list stops someone from copying your key out of your page HTML and using it 
 
 ### Failure behavior
 
-The map starts at the free tier and upgrades after a successful key exchange. Only selected, available, entitled layers draw.
+The map starts at the keyless tier and upgrades after a successful key exchange. Only selected, available, entitled layers draw.
 
 | Condition | Map behavior |
 | --- | --- |
-| No key, placeholder, or denied initial exchange. | Continues at the free tier. Paid layers do not draw. |
-| Key or plan is denied at renewal. | Drops the grant and requests a free frame. |
-| Initial exchange is temporarily unavailable or rate limited. | Keeps the free map and retries. |
+| No key, placeholder, or denied initial exchange. | Continues at the keyless tier. Embed-key layers do not draw. |
+| Key or plan is denied at renewal. | Drops the grant and requests a keyless frame. |
+| Initial exchange is temporarily unavailable or rate limited. | Keeps the keyless map and retries. |
 | Renewal is temporarily unavailable. | Keeps the last frame. After grant expiry, holds map reads until verification can succeed or return a definite denial. |
 | A frame request fails. | Keeps the previous frame. Temporary server failures and rate limits trigger retries. |
 | One layer's source fails. | Other layers can render. The affected layer can be partial or unavailable. |
 
-The map-frame response reports `tier`, `refreshMs`, `generatedAt`, `layers`, and `data`. Layer states are `ok`, `partial`, `unavailable`, or `not-entitled`. A free request can omit paid layers before the request is sent, so a missing layer is not always an explicit `not-entitled` result. A visible frame after an outage can contain older data.
+The map-frame response reports `tier`, `refreshMs`, `generatedAt`, `layers`, and `data`. Layer states are `ok`, `partial`, `unavailable`, or `not-entitled`. A keyless request can omit embed-key layers before the request is sent, so a missing layer is not always an explicit `not-entitled` result. A visible frame after an outage can contain older data.
 
-The two paid panels have no free fallback or automatic refresh loop. They show an error if the initial key check or data load fails. Reload them after you correct the key, restore access, or wait for service recovery.
+Both embed-key panels have no keyless fallback or automatic refresh loop. They show an error if the initial key check or data load fails. Reload them after you correct the key, restore access, or wait for service recovery.
 
 ### Migrate an older embed
 
-Existing keyless map URLs still select `map` by default. The free layer set is conflicts, earthquakes, and weather. Protests and static infrastructure layers need paid embed access.
+Existing keyless map URLs still select `map` by default. The keyless layer set is conflicts, earthquakes, and weather. Protests and static infrastructure layers need embed access.
 
-The two paid panels still accept eligible `wm_` user keys and configured enterprise keys for compatibility. They log a browser console warning. These credentials are deprecated for embeds, with no removal date set. Replace them with `wme_` keys from **Settings → Embeds**. A `wm_` key cannot upgrade the map.
+Both embed-key panels still accept eligible `wm_` user keys and configured enterprise keys for compatibility. They log a browser console warning. These credentials are deprecated for embeds, with no removal date set. Replace them with `wme_` keys from **Settings → Embeds**. A `wm_` key cannot upgrade the map.
 
 ### Other integrations
 

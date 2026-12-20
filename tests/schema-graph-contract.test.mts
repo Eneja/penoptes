@@ -269,7 +269,8 @@ describe('canonical schema graph', () => {
     assert.equal(organizations.length, 1, 'the canonical welcome page must declare Organization once');
     assert.equal(organizations[0]['@id'], ORGANIZATION_ID);
     assert.equal(organizations[0].url, CANONICAL_ORIGIN);
-    assert.deepEqual(organizations[0].founder, PERSON_ROLE);
+    assert.equal(organizations[0].founder, undefined);
+    assert.equal(organizations[0].legalName, 'Parker Alliance');
     assert.equal(organizations[0].foundingDate, '2026-01');
     assert.equal(blocksOfType(proBlocks, 'Organization').length, 0, '/pro must reference the canonical Organization');
     assert.equal(blocksOfType(dashboardBlocks, 'Organization').length, 0, '/dashboard must reference the canonical Organization');
@@ -281,8 +282,8 @@ describe('canonical schema graph', () => {
     assert.deepEqual(dashboardApp.publisher, { '@id': ORGANIZATION_ID });
     assert.deepEqual(dashboardSite.publisher, { '@id': ORGANIZATION_ID });
     assert.deepEqual(proApp.publisher, { '@id': ORGANIZATION_ID });
-    assert.ok(proApp.sameAs.includes(PRODUCT_WIKIDATA_URL));
-    assert.ok(welcomeApp.sameAs.includes(PRODUCT_WIKIDATA_URL));
+    assert.ok(proApp.sameAs.includes('https://github.com/Eneja/penoptes'));
+    assert.ok(welcomeApp.sameAs.includes('https://github.com/Eneja/penoptes'));
     assert.doesNotMatch(read('pro-test/prerender.mjs'), /ORGANIZATION_JSONLD|inject Organization JSON-LD/);
   });
 
@@ -352,9 +353,13 @@ describe('canonical schema graph', () => {
     for (const [surface, product] of productNodes) {
       assert.ok(product, `${surface} must declare its product node`);
       assert.deepEqual(
-        product.sameAs?.filter((url: string) => url === PRODUCT_WIKIDATA_URL),
-        [PRODUCT_WIKIDATA_URL],
-        `${surface} must identify the product with Q141237754 exactly once`,
+        product.sameAs?.filter((url: string) => url === 'https://github.com/Eneja/penoptes'),
+        ['https://github.com/Eneja/penoptes'],
+        `${surface} must identify the product with the Penoptes repository exactly once`,
+      );
+      assert.ok(
+        !product.sameAs?.some((url: string) => /wikidata\.org|worldmonitor|world-monitor/i.test(url)),
+        `${surface} must not identify the product with upstream profiles`,
       );
     }
 
@@ -560,8 +565,8 @@ describe('canonical schema graph', () => {
       assert.equal(blocksOfType(renderedBlocks, 'WebSite').length, 0, `${variant} must not claim the canonical WebSite`);
       assert.deepEqual(application.publisher, { '@id': ORGANIZATION_ID });
       assert.deepEqual(application.isPartOf, { '@id': WEBSITE_ID });
-      assert.deepEqual(application.author, PERSON_ROLE);
-      assert.ok(application.sameAs.includes(PRODUCT_WIKIDATA_URL));
+      assert.equal(application.author, undefined);
+      assert.ok(application.sameAs.includes('https://github.com/Eneja/penoptes'));
 
       const webPage = blocksOfType(renderedBlocks, 'WebPage')[0];
       const crumbs = blocksOfType(renderedBlocks, 'BreadcrumbList')[0];
@@ -644,11 +649,6 @@ describe('canonical schema graph', () => {
       logo: 'https://app.penoptes.space/favico/apple-touch-icon.png',
       sameAs: [
         'https://github.com/Eneja/penoptes',
-        'https://www.npmjs.com/package/worldmonitor',
-        'https://x.com/worldmonitorai',
-        'https://x.com/eliehabib',
-        'https://www.youtube.com/@WorldMonitorai',
-        'https://www.wired.com/story/world-monitor-elie-habib/',
       ],
     });
   });
@@ -661,13 +661,13 @@ describe('canonical schema graph', () => {
       assert.ok(personMatch[1].includes(url), `canonical #person must include ${url}`);
     }
 
+    assert.doesNotMatch(
+      read('index.html'),
+      /"author": \{\s*"@id": "https:\/\/app\.penoptes\.space\/blog\/authors\/elie-habib\/#person"/,
+      'index.html must not present the upstream author as the Penoptes author',
+    );
     for (const path of ['index.html', 'pro-test/index.html', 'pro-test/welcome.html']) {
       const html = read(path);
-      assert.match(
-        html,
-        /"author": \{\s*"@id": "https:\/\/app\.penoptes\.space\/blog\/authors\/elie-habib\/#person"/,
-        `${path} must anchor the author on the canonical @id`,
-      );
       // Every Person node must carry the canonical @id. Banning the literal
       // '"@type": "Person"' outright would also forbid the anchored typed stub
       // that makes the @id resolve within this document — the shape
@@ -723,36 +723,24 @@ describe('canonical schema graph', () => {
         `${path} disambiguation must name the canonical domain, since the collision is on the name`,
       );
       assert.ok(
-        disambiguation.includes('Q141237754'),
-        `${path} disambiguation must name the Penoptes product Wikidata item`,
+        disambiguation.includes('Parker Alliance'),
+        `${path} disambiguation must name the Penoptes operator`,
       );
+      assert.doesNotMatch(disambiguation, /Q141237754|Q141437464|Elie Habib/);
       assert.ok(
         disambiguation !== organization.description,
         `${path} disambiguatingDescription must distinguish, not restate description`,
       );
-      assert.ok(
-        /worldmonitor\.io/.test(disambiguation) && /world-monitor\.app/.test(disambiguation)
-          && /world-monitor\.com/.test(disambiguation) && /worldmonitorintel\.com/.test(disambiguation),
-        `${path} disambiguation must name the colliding domains it is disclaiming`,
-      );
-      assert.match(
-        disambiguation,
-        /Penoptes Pro/,
-        `${path} disambiguation must disclaim the similarly named repository`,
-      );
-      assert.match(
-        disambiguation,
-        /unrelated mobile applications/,
-        `${path} disambiguation must disclaim the similarly named mobile applications`,
-      );
-      assert.equal(organization.alternateName, 'WorldMonitor');
+      assert.match(disambiguation, /github\.com\/Eneja\/penoptes/, `${path} disambiguation must name the source repository`);
+      assert.equal(organization.alternateName, 'Penoptes');
       assert.equal(organization.interactionStatistic, undefined);
     }
   });
 
-  it('grounds the source Organization with founder and foundingDate (#7459e)', () => {
+  it('grounds the source Organization with its operator', () => {
     const welcome = blocksOfType(jsonLdBlocks(read('pro-test/welcome.html')), 'Organization')[0];
-    assert.deepEqual(welcome.founder, PERSON_ROLE);
+    assert.equal(welcome.founder, undefined);
+    assert.equal(welcome.legalName, 'Parker Alliance');
     assert.equal(welcome.foundingDate, '2026-01');
   });
 });

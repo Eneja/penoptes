@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 // Sprint 1 — Content-age contract tests (2026-05-04 health-readiness plan).
 //
 // Verifies the runSeed API surface for the new contentMeta / maxContentAgeMin
@@ -495,7 +496,7 @@ test('food-price first failure records health metadata without publishing or act
   const originalArgv = process.argv[1];
   const originalExitCode = process.exitCode;
   try {
-    process.argv[1] = new URL(import.meta.url).pathname;
+    process.argv[1] = fileURLToPath(import.meta.url);
     await runFoodPriceSource('twmoa', import.meta.url);
     const commands = recordedCalls.flatMap(c => Array.isArray(c.body?.[0]) ? c.body : [c.body]);
     const receipt = commands.find(c => c?.[0] === 'SET' && c[1] === 'seed-meta:economic:food-prices-twmoa');

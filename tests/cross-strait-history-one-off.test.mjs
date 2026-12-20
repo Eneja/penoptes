@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
@@ -39,7 +40,7 @@ function runPreflight(env) {
 
 function runCli(args) {
   return spawnSync(process.execPath, [
-    new URL('../scripts/run-cross-strait-history-one-off.mjs', import.meta.url).pathname,
+    fileURLToPath(new URL('../scripts/run-cross-strait-history-one-off.mjs', import.meta.url)),
     ...args,
   ], { encoding: 'utf8' });
 }
@@ -823,7 +824,7 @@ if (args[0] === 'sandbox' && args[1] === 'create') {
 
     try {
       const child = spawn(process.execPath, [
-        new URL('../scripts/run-cross-strait-history-one-off.mjs', import.meta.url).pathname,
+        fileURLToPath(new URL('../scripts/run-cross-strait-history-one-off.mjs', import.meta.url)),
         '--project', 'project-1',
         '--environment', 'production',
         '--confirm-production',

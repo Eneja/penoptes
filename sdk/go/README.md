@@ -45,7 +45,7 @@ func main() {
 }
 ```
 
-`get_sources` is the sole credential-free, daily-quota-free data tool; anonymous calls use a separate fail-closed 10/minute/IP ceiling. Every other data-bearing `tools/call` needs a subscription API key — get one at [penoptes.space/pro](https://app.penoptes.space/pro). Listing tools, prompts, and resources is public.
+`get_sources` is the sole credential-free, daily-quota-free data tool; anonymous calls use a separate fail-closed 10/minute/IP ceiling. Every other data-bearing `tools/call` needs an API key — get one at [app.penoptes.space/access](https://app.penoptes.space/access). Listing tools, prompts, and resources is public.
 
 ## Server-side projection
 

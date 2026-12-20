@@ -56,7 +56,7 @@ describe('mcp registry publication artifacts', () => {
   });
 
   it('server.json stays in the app.worldmonitor namespace with the canonical remote', () => {
-    assert.equal(serverJson.name, 'app.worldmonitor/mcp');
+    assert.equal(serverJson.name, 'space.penoptes/mcp');
     assert.equal(serverJson.remotes.length, 1);
     assert.equal(serverJson.remotes[0].type, 'streamable-http');
     assert.equal(

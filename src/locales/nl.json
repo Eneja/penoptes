@@ -424,8 +424,8 @@
       "shellSearchPlaceholder": "Instellingen doorzoeken...",
       "shellCancel": "Annuleren",
       "shellSaveClose": "Opslaan & Sluiten",
-      "freePanelLimit": "Gratis plan: max {{max}} panelen. Upgrade naar PRO voor onbeperkt.",
-      "freeSourceLimit": "Gratis plan: max {{max}} bronnen. Upgrade naar PRO voor onbeperkt."
+      "freePanelLimit": "Gratis plan: max {{max}} panelen. Voer de toegangscode in voor onbeperkt.",
+      "freeSourceLimit": "Gratis plan: max {{max}} bronnen. Voer de toegangscode in voor onbeperkt."
     }
   },
   "components": {
@@ -1769,7 +1769,7 @@
       "stageUnavailable": "Geen gepubliceerde cijfers voor deze fase",
       "withheldNote": "W achtergehouden",
       "productionCaption": "Landaandelen in de werkelijke productie. De kaartlaag met afzettingen toont waar grondstoffen liggen; deze tabel toont wie ze delft of raffineert.",
-      "productionProLocked": "Upgrade naar PRO voor aandelen mijn- en raffinaderijen per land met concentratie (producentenconcentratie-index) per fase.",
+      "productionProLocked": "Voer de toegangscode in voor aandelen van mijnen en raffinaderijen per land met concentratie (producentenconcentratie-index) per fase.",
       "navigationWarningsUnavailable": "Navigatiewaarschuwingen niet beschikbaar. AIS- en doorvaartgegevens voor {{total}}/{{total}}, volledige dekking voor 0. Ontbrekende waarschuwingen kunnen de scores verlagen.",
       "partialTransitCoverage": "{{names}} transitgegevens niet beschikbaar",
       "oilPipelinesUnavailable": "Oliepijplijngegevens niet beschikbaar",
@@ -1935,7 +1935,7 @@
       "tripDays": "Reisdagen"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Penoptes Analist</strong> AI-analist met live context over geopolitieke, markt-, militaire en economische domeinen. Aangedreven door Claude met realtime data uit actieve WorldMonitor-feeds."
+      "infoTooltip": "<strong>Penoptes Analist</strong> AI-analist met live context over geopolitieke, markt-, militaire en economische domeinen. Aangedreven door Claude met realtime data uit actieve Penoptes-feeds."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Wekelijkse nettoposities voor commerciële handelaren, grote speculanten en kleine handelaren in grondstof- en financiële futures. Bron: Commitments of Traders-rapport van de Commodity Futures Trading Commission, gepubliceerd op vrijdagen."
@@ -1998,7 +1998,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Geplande macro-economische releases: consumentenprijsindex, loonlijsten buiten landbouw, bruto binnenlands product, inkoopmanagersindex en besluiten van centrale banken. Toont prognose versus werkelijk versus vorig. Belangrijke gebeurtenissen zijn gemarkeerd. Bron: economische gegevensleveranciers."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> WorldMonitor-verhouding van high-yield-krediet tot lange Treasuries, gecorrigeerd voor aandelenvolatiliteit en de high-yield-spread: (HYG / TLT) / (VIX × High-yield-spread / 100). Dit is niet de Kansas City Fed Financial Stress Index. Een waarde van 1,5 of hoger duidt op lage stress; onder de 0,3 is hoge stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes-verhouding van high-yield-krediet tot lange Treasuries, gecorrigeerd voor aandelenvolatiliteit en de high-yield-spread: (HYG / TLT) / (VIX × High-yield-spread / 100). Dit is niet de Kansas City Fed Financial Stress Index. Een waarde van 1,5 of hoger duidt op lage stress; onder de 0,3 is hoge stress.",
       "title": "Financiële stressindicator",
       "usFsiValue": "Waarde van de US Financial Stress Indicator",
       "asOf": "Per {{date}}",
@@ -2058,7 +2058,7 @@
       "stateOk": "Actueel",
       "stateStale": "Verouderde invoer",
       "stateInsufficient": "Onvoldoende gegevens",
-      "proLocked": "Upgrade naar PRO voor scorebepaling van grondstofgevoeligheid"
+      "proLocked": "Voer de toegangscode in voor scorebepaling van grondstofkwetsbaarheid"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz-handelstracker</strong> WTO DataLab dagelijkse verzendingsindexen voor de Straat van Hormuz: ruwe olie, LNG en kunstmest die de Golf verlaten, landbouwproducten die aankomen. Op volume, gemiddelde januari–maart 2025 = 100, alleen AIS-zichtbare vaartuigen. Grafieken zijn dagelijks; status komt uit WTO-commentaar.",
@@ -2086,7 +2086,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> VS, eurozone en China prijs-, activiteits-, beleid- en valuta-indicatoren. China vereist huidige berichtgeving. Elk vak toont zijn bron en observatiedatum."
     },
     "monitors": {
-      "infoTooltip": "<strong>Zoekwoordmonitoren</strong> Voeg een willekeurige term toe om live nieuwsvermeldingen over alle WorldMonitor-bronnen te volgen. Resultaten worden in realtime bijgewerkt naarmate overeenkomende artikelen worden opgenomen."
+      "infoTooltip": "<strong>Zoekwoordmonitoren</strong> Voeg een willekeurige term toe om live nieuwsvermeldingen over alle Penoptes-bronnen te volgen. Resultaten worden in realtime bijgewerkt naarmate overeenkomende artikelen worden opgenomen."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Aandeel hernieuwbare energie in elektriciteitsproductie per regio en jaar, plus US-installaties voor zonne-, wind- en kolenenergie (MW). Bronnen: World Bank (EG.ELC.RNEW.ZS) en US Energy Information Administration."
@@ -2329,25 +2329,25 @@
       "badge": "PRO",
       "headline": "Dagelijkse AI-briefings per e-mail of Slack",
       "tagline": "plus Penoptes Analyst, waarschuwingsregels en MCP voor Claude",
-      "cta": "Upgrade naar Pro →",
+      "cta": "Toegangscode invoeren →",
       "dismiss": "Verwijderen",
-      "promoBadge": "Black Friday verlengd",
-      "promoHeadline": "{{savings}}% korting op Pro voor je eerste jaar",
-      "promoTagline": "{{perMonth}} per maand in plaats van {{monthly}}, jaarlijks gefactureerd. Opzeggen op elk moment. Eindigt {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% korting op Pro Jaarlijks voor je eerste jaar",
-      "promoTaglineYearlyOnly": "Je kunt altijd annuleren. Eindigt {{date}}.",
-      "promoCta": "Pak de aanbieding"
+      "promoBadge": "TOEGANG",
+      "promoHeadline": "Volledige toegang met een toegangscode",
+      "promoTagline": "Voer een toegangscode in die door een superbeheerder is uitgegeven.",
+      "promoHeadlineYearlyOnly": "Volledige toegang met een toegangscode",
+      "promoTaglineYearlyOnly": "Voer een toegangscode in die door een superbeheerder is uitgegeven.",
+      "promoCta": "Toegangscode invoeren"
     },
     "billingState": {
-      "onHoldDesc": "Betaling mislukt. Werk je betaalmethode bij om premium toegang te herstellen.",
-      "onHoldBannerMessage": "Betaling mislukt. Werk je betaalmethode bij om je abonnement actief te houden.",
-      "updatePayment": "Betaling bijwerken",
-      "renewalPendingDesc": "We controleren de verlenging van je abonnement. Premium toegang wordt automatisch hersteld zodra deze is bevestigd.",
+      "onHoldDesc": "Je toegang is gepauzeerd. Voer een toegangscode in om de toegang te herstellen.",
+      "onHoldBannerMessage": "Je toegang is gepauzeerd. Voer een toegangscode in om de toegang te herstellen.",
+      "updatePayment": "Toegangscode invoeren",
+      "renewalPendingDesc": "We controleren je toegang. Na bevestiging wordt de toegang automatisch hersteld.",
       "refreshStatus": "Status vernieuwen",
-      "renewalFailedDesc": "We konden de verlenging van je abonnement niet verifiëren. Beheer je facturering of neem contact op met support als het probleem aanhoudt.",
-      "manageBilling": "Facturering beheren",
-      "lapsedDesc": "Je Pro-abonnement is beëindigd. Abonneer je opnieuw om premium toegang terug te krijgen.",
-      "resubscribe": "Opnieuw abonneren",
+      "renewalFailedDesc": "We konden je toegang niet verifiëren. Voer een toegangscode in of neem contact op met support als het probleem aanhoudt.",
+      "manageBilling": "Toegangscode invoeren",
+      "lapsedDesc": "Je Penoptes-toegang is beëindigd. Voer een toegangscode in om weer toegang te krijgen.",
+      "resubscribe": "Toegangscode invoeren",
       "billingEmailBouncedMessage": "Factuur-e-mails naar {{email}} komen terug als onbestelbaar. Werk je factuur-e-mailadres bij zodat je bonnetjes en betaalmeldingen ontvangt.",
       "fixBillingEmail": "Factuur-e-mail corrigeren",
       "billingEmailLabel": "Nieuw factuur-e-mailadres",
@@ -2358,13 +2358,13 @@
       "billingEmailUpdateFailed": "We konden je factuur-e-mailadres niet bijwerken. Probeer het opnieuw of neem contact op met support als het blijft mislukken."
     },
     "checkoutFailureBanner": {
-      "message": "Betaling kon niet worden voltooid. Er is geen bedrag in rekening gebracht.",
+      "message": "De toegang kon niet worden bijgewerkt.",
       "retry": "Opnieuw proberen",
       "retrying": "Opnieuw proberen…",
       "dismiss": "Verwijderen"
     },
     "checkoutPendingBanner": {
-      "message": "We konden je betaling niet bevestigen. Als je die hebt goedgekeurd, start je abonnement automatisch. Zo niet, probeer het opnieuw."
+      "message": "We konden je toegang niet bevestigen. Vernieuw de pagina om opnieuw te controleren."
     },
     "proActivation": {
       "badge": "PRO",
@@ -2693,8 +2693,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Meld u aan om dashboardgegevens te exporteren als CSV, JSON of PDF.",
-      "upgradeDesc": "Gegevensexport (CSV, JSON, PDF) is inbegrepen bij Pro Business.",
-      "upgradeCta": "Upgraden naar Pro Business",
+      "upgradeDesc": "Gegevensexport (CSV, JSON, PDF) vereist een toegangscode.",
+      "upgradeCta": "Toegangscode invoeren",
       "lockedAriaLabel": "Gegevens exporteren — vergrendeld. {{reason}}",
       "unlockedAnnouncement": "Gegevensexport ontgrendeld.",
       "preparingPdf": "PDF voorbereiden…",
@@ -2703,7 +2703,7 @@
     "tabCap": {
       "signedOutDesc": "Werkruimten zonder aanmelding zijn beperkt tot {{cap}} dashboardtabbladen. Meld u aan om meer toe te voegen.",
       "upgradeDesc": "U heeft uw limiet van {{cap}} dashboardtabbladen bereikt.",
-      "upgradeCta": "Upgraden voor meer",
+      "upgradeCta": "Toegangscode invoeren",
       "lockedAriaLabel": "Tabblad toevoegen — vergrendeld. {{reason}}",
       "unlockedAnnouncement": "Limiet voor dashboardtabbladen opgeheven."
     },
@@ -3090,7 +3090,7 @@
       "countryMethodLabels": "Framinglabels: {{method}}.",
       "countryMethodNoLabels": "Framinglabels: nog geen.",
       "howBuilt": "Zo is deze weergave opgebouwd",
-      "upgrade": "Upgraden naar Pro",
+      "upgrade": "Toegangscode invoeren",
       "gateDescription": "Landenberichtgeving is onderdeel van Pro. Zie hoe media uit elk land over elk land berichtten, en waar geen berichtgeving vandaan kwam.",
       "noOutletFromRegion": "Geen enkel medium uit {{region}} berichtte in deze periode over {{country}}.",
       "intlOrganisations": "Internationale organisaties",
@@ -4638,7 +4638,7 @@
     "foodStocksHelp": "USDA-productie, -aanbod en -distributie voorraden-naar-gebruik per marketingjaar, met wereldratio ter referentie. FAOSTAT Food Balances levert productie en binnenlands aanbod wanneer Productie, Aanbod en Distributie geen volledige landensaldo heeft.",
     "loadingFoodStocks": "Voedselvoorraden laden…",
     "foodStocksUnavailable": "Voedselvoorraden niet beschikbaar.",
-    "foodStocksProLocked": "Upgrade naar PRO voor voorraad-verbruikverhouding van grondstoffen",
+    "foodStocksProLocked": "Voer de toegangscode in voor de voorraad-verbruikverhouding van grondstoffen",
     "foodStocksCommodity": "Grondstof",
     "foodStocksMarketingYear": "Handelsjaar",
     "foodStocksRatio": "Voorraad/verbruik",
@@ -4656,7 +4656,7 @@
       "help": "Leeftijdsstructuur, onderwijspijplijn en capaciteit van industrieel arbeidskrachten uit UN World Population Prospects, UNESCO Institute for Statistics en World Bank World Development Indicators, en ILOSTAT.",
       "loading": "Demografische en arbeidsgegevens laden…",
       "unavailable": "Demografische en arbeidsgegevens niet beschikbaar.",
-      "proLocked": "Upgrade naar PRO voor demografische en arbeidsgegevens",
+      "proLocked": "Voer de toegangscode in voor demografische en arbeidsgegevens",
       "notAvailable": "Niet beschikbaar",
       "ageStructure": "Leeftijdsopbouw",
       "education": "Onderwijspijplijn",
@@ -4739,13 +4739,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Upgrade naar PRO voor afhankelijkheid van wapenleveranciers en militaire capaciteit"
+      "proLocked": "Voer de toegangscode in voor afhankelijkheid van wapenleveranciers en militaire capaciteit"
     },
     "intelMemory": {
       "title": "Historisch inlichtingengeheugen",
       "help": "180-daags archief van opvallende conflicten, militaire acties, energie-, onrust-, cyber-, maritieme- en natuurrampengebeurtenissen en vliegtuigincidenten, met on-demand semantische precedentmatching.",
       "loading": "Historisch inlichtingengeheugen laden…",
-      "proLocked": "Upgrade naar PRO voor 180-daagse historisch inlichtingengeheugen en precedentzoeking",
+      "proLocked": "Voer de toegangscode in voor 180 dagen historisch inlichtingengeheugen en precedentzoeken",
       "unavailable": "Historisch inlichtingengeheugen is tijdelijk niet beschikbaar.",
       "retry": "Opnieuw proberen",
       "empty": "Geen gearchiveerde inlichtingengebeurtenissen komen overeen met dit land en domein in het 180-daagse venster.",
@@ -4887,20 +4887,20 @@
     "phaseError": "Fout",
     "previewCheckingHeading": "Widget builder wordt verbonden",
     "previewReadyHeading": "Beschrijf het gewenste widget",
-    "previewFetchingHeading": "Live WorldMonitor-gegevens ophalen",
+    "previewFetchingHeading": "Live Penoptes-gegevens ophalen",
     "previewComposingHeading": "Widget-indeling wordt samengesteld",
     "previewErrorHeading": "Het voorbeeld vereist aandacht",
     "previewCheckingCopy": "We valideren je widget-sleutel en backend-beschikbaarheid voordat genereren wordt ingeschakeld.",
     "previewReadyCopy": "Gebruik een promptvoorbeeld of beschrijf de exacte live-weergave die je wilt. Het voorbeeld wordt hier bijgewerkt voordat je het opslaat.",
-    "previewFetchingCopy": "De agent roept goedgekeurde WorldMonitor-eindpunten aan en vorm de dataset voor het widget.",
+    "previewFetchingCopy": "De agent roept goedgekeurde Penoptes-eindpunten aan en vorm de dataset voor het widget.",
     "previewComposingCopy": "Het voorbeeld wordt weergegeven met de nieuwste live-gegevens en dashboard-opmaak.",
     "previewErrorCopy": "Los het probleem op en probeer opnieuw. Je bestaande widgets worden niet beïnvloed.",
     "createInteractive": "Interactief Widget maken",
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO widget-agent niet beschikbaar. Controleer PRO_WIDGET_KEY op de server.",
     "preflightInvalidProKey": "PRO-sleutel afgewezen. Werk wm-pro-key bij en herlaad.",
-    "preflightProSubscriptionRequired": "Pro-abonnement vereist. Als je zojuist hebt geüpgraded, vernieuw de pagina; anders neem contact op met support.",
-    "preflightProRequired": "Pro-abonnement vereist om Widget Builder te gebruiken. Upgrade om toegang te krijgen.",
+    "preflightProSubscriptionRequired": "Toegang is vereist. Als je zojuist een toegangscode hebt ingevoerd, vernieuw de pagina; neem anders contact op met support.",
+    "preflightProRequired": "Widget Builder vereist toegang. Voer een toegangscode in om deze te ontgrendelen.",
     "examples": {
       "oilGold": "Toon mij de prijs van ruwe olie versus goud vandaag",
       "cryptoMovers": "Maak een widget voor de belangrijkste crypto-bewegingen in de laatste 24 uur",
@@ -4924,8 +4924,8 @@
     "lockedDesc": "Vereist een Penoptes-licentiesleutel",
     "signInToUnlock": "Meld u aan om premium-functies te ontgrendelen",
     "signIn": "Aanmelden om te ontgrendelen",
-    "upgradeDesc": "Upgrade naar Pro voor volledige toegang tot premium-analyses",
-    "upgradeToPro": "Upgrade naar Pro",
+    "upgradeDesc": "Voer de toegangscode in voor volledige toegang tot premium-analyses",
+    "upgradeToPro": "Toegangscode invoeren",
     "features": {
       "orefSirens1": "Waarschuwingen voor Israëlische raketaanvallen in realtime",
       "orefSirens2": "Sirènezone-mapping met dreiging classificatie",
@@ -4940,7 +4940,7 @@
     "createAccount": "Account aanmaken",
     "freeReason": "Gratis: sla lay-out en meldingen op",
     "settings": "Instellingen",
-    "planBilling": "Plan & facturering",
+    "planBilling": "Toegang",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5454,8 +5454,8 @@
     "notFilteredGlobal": "Wereldgegevens: niet gefilterd op land",
     "notFilteredYet": "Nog niet gefilterd op land",
     "gateSignedOutDesc": "Meld u aan om een dashboardtabblad te richten op de landen waar u verslag van doet.",
-    "gateUpgradeDesc": "Het richten van een tabblad op geselecteerde landen is beschikbaar voor Pro Business, API Business en Enterprise.",
-    "gateUpgradeCta": "Upgrade",
+    "gateUpgradeDesc": "Een tabblad op gekozen landen richten vereist een toegangscode.",
+    "gateUpgradeCta": "Toegangscode invoeren",
     "tabButton": "Focus",
     "tabButtonTitle": "Richt dit tabblad op geselecteerde landen",
     "tabButtonTitleActive": "Bewerk de focus van dit tabblad",
@@ -5570,7 +5570,7 @@
     "errOutsideWindow": "{{name}}: data moeten binnen het reisroutevenster vallen.",
     "errInvalid": "De versie kon niet uit deze reisroute worden samengesteld:",
     "errAuth": "Meld u opnieuw aan om de versie op te stellen.",
-    "errUpgrade": "De reisbeoordeling is inbegrepen in de plannen Pro Business, API Business en Enterprise.",
+    "errUpgrade": "De reisbeoordeling vereist een toegangscode.",
     "errBusy": "Te veel verzoeken. Probeer het over een minuut opnieuw.",
     "errUnavailable": "De data achter de versie zijn momenteel niet beschikbaar. Probeer het over een minuut opnieuw.",
     "errGeneric": "De versie kon niet worden samengesteld. Probeer het opnieuw.",
@@ -6005,34 +6005,34 @@
       "empty": "Geen instellingen gevonden"
     },
     "account": {
-      "intro": "Bekijk uw huidige plan en beheer betalingsgegevens, facturen of annulering.",
+      "intro": "Bekijk je huidige toegang en voer een toegangscode in.",
       "planFree": "Gratis",
       "planPremium": "Premium",
       "external": {
         "heading": "Premium-toegang",
-        "desc": "Deze toegang wordt niet via uw WorldMonitor-account gefactureerd. Er zijn hier geen betaalmethode of facturen beschikbaar."
+        "desc": "Deze toegang komt van een toegangscode of een gastsleutel."
       },
       "checking": {
-        "heading": "Plan controleren…",
+        "heading": "Je toegang wordt gecontroleerd…",
         "desc": "Dit duurt meestal maar even."
       },
       "status": {
         "cancelScheduled": "Annulering gepland -- toegang tot {{date}}",
         "renews": "Verlenging: {{date}}",
-        "onHold": "Opgeschort -- werk uw betaalmethode bij",
+        "onHold": "Je toegang is gepauzeerd. Voer een toegangscode in om de toegang te herstellen",
         "cancelled": "Geannuleerd -- toegang tot {{date}}",
         "expired": "Verlopen",
-        "unknown": "Zie Facturering beheren voor details van uw huidige plan.",
-        "ownerManaged": "Facturering wordt beheerd door uw planeigenaar."
+        "unknown": "Bekijk Toegang voor details over je huidige toegang.",
+        "ownerManaged": "De toegang wordt beheerd door de eigenaar van je account."
       },
-      "upgradeToBusiness": "Upgrade naar Business",
+      "upgradeToBusiness": "Toegangscode invoeren",
       "unavailable": {
         "heading": "Planstatus niet beschikbaar",
         "desc": "We konden uw huidige plan niet verifiëren. Probeer opnieuw of bekijk plannen in een nieuw tabblad."
       },
       "free": {
         "heading": "Penoptes Gratis",
-        "desc": "Uw huidige plan is Gratis. Upgrade voor alle panelen, AI-analyse en prioritaire gegevensverversing."
+        "desc": "Uw huidige plan is Gratis. Voer een toegangscode in voor alle panelen, AI-analyse en prioritaire gegevensverversing."
       },
       "portal": {
         "openFailed": "Kon de factureringsportal niet openen. Sta pop-ups toe en probeer opnieuw.",
@@ -6040,9 +6040,9 @@
       },
       "deletion": {
         "heading": "Account verwijderen",
-        "desc": "Dit Penoptes-account permanent verwijderen. Abonnementen worden onmiddellijk opgezegd zonder terugbetaling van de resterende vooruitbetaalde periode. API-sleutels, insluitsleutels en MCP-tokens werken niet meer. Factureringsgegevens die nodig zijn voor de boekhouding, geschillen en wettelijke verzoeken worden bewaard met de klantcontactgegevens die ze bevatten; ze verwijzen niet langer naar uw inlogaccount, maar webhooklogboeken van de betaalprovider die vóór de verwijdering zijn geschreven, behouden de identificatoren waarmee ze zijn afgeleverd. Dashboardvoorkeuren en geheimen van de desktop-app in de sleutelhanger van dit apparaat worden niet op afstand gewist.",
+        "desc": "Dit Penoptes-account permanent verwijderen. De toegang eindigt onmiddellijk. API-sleutels, insluitsleutels en MCP-tokens werken niet meer. Factureringsgegevens die nodig zijn voor de boekhouding, geschillen en wettelijke verzoeken worden bewaard met de klantcontactgegevens die ze bevatten; ze verwijzen niet langer naar uw inlogaccount, maar webhooklogboeken van de betaalprovider die vóór de verwijdering zijn geschreven, behouden de identificatoren waarmee ze zijn afgeleverd. Dashboardvoorkeuren en geheimen van de desktop-app in de sleutelhanger van dit apparaat worden niet op afstand gewist.",
         "dialogTitle": "Dit account verwijderen?",
-        "dialogCopy": "Dit kan niet ongedaan gemaakt worden. Abonnementen worden geannuleerd, sleutels stoppen onmiddellijk met werken, en factureringsgegevens worden bewaard voor boekhoudkundige doeleinden, geschillen en wettelijke verzoeken -- inclusief de contactgegevens die ermee gepaard gaan. Meld u af op andere apparaten en wis daarna de sitegegevens op dit apparaat -- deze zijn buiten het bereik van de server.",
+        "dialogCopy": "Dit kan niet ongedaan gemaakt worden. De toegang eindigt, sleutels stoppen onmiddellijk met werken, en factureringsgegevens worden bewaard voor boekhoudkundige doeleinden, geschillen en wettelijke verzoeken -- inclusief de contactgegevens die ermee gepaard gaan. Meld u af op andere apparaten en wis daarna de sitegegevens op dit apparaat -- deze zijn buiten het bereik van de server.",
         "phraseLabel": "Typ {{phrase}} ter bevestiging",
         "deleted": "Account verwijderd. Meld u af op andere apparaten en wis de sitegegevens op dit apparaat.",
         "failed": "Account verwijderen mislukt. Probeer opnieuw."

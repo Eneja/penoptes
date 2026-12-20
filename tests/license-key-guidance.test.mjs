@@ -14,8 +14,8 @@ test('license-key help documents the real creation and recovery flow', () => {
 
   assert.match(guide, /Select \*\*Settings\*\*/);
   assert.match(guide, /Open \*\*API keys\*\*\./);
-  assert.match(guide, /API Starter[^\n]+API Business/);
-  assert.match(guide, /Dashboard Pro and Pro Business do not include API keys/);
+  assert.match(guide, /invited account with an access code creates its own keys/);
+  assert.match(guide, /It can create API keys and \[desktop keys\]/);
   assert.match(guide, /select \*\*Create desktop key\*\*/);
   assert.match(guide, /full key is shown only once/i);
   assert.match(guide, /Revoke the key whose full value you lost/);

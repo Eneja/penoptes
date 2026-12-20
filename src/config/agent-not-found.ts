@@ -167,6 +167,8 @@ export const AGENT_NOT_FOUND_PASSTHROUGH_PREFIXES = [
   '/mcp-upgrade',
   '/monitor-the-situation',
   '/desktop-sign-in',
+  '/access',
+  '/admin',
   '/oauth',
   '/pricing',
   '/privacy',

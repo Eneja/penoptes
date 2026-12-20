@@ -27,10 +27,11 @@ const FILES = [
 
 const STALE_CLAIM = /other than `get_sources` require|every other data call needs subscription/i;
 
-describe('agent files state the free-account MCP tier', () => {
+describe('agent files state the invite-only MCP access', () => {
   it('defines the sentence in the generator', () => {
     assert.ok(sentence, 'FREE_TIER_SENTENCE must be a double-quoted literal in generate-public-product-facts.mjs');
-    assert.match(sentence, /free-account/);
+    assert.match(sentence, /invite-only/);
+    assert.match(sentence, /access code/);
   });
 
   for (const path of FILES) {

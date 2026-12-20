@@ -3,7 +3,7 @@ import { trackDashboardFirstInteraction, type DashboardInteractionTarget } from 
 /** Most specific controls win over their surrounding panel or map. */
 export function dashboardInteractionTarget(target: Element): DashboardInteractionTarget | undefined {
   if (target.closest('.auth-signin-btn, .auth-signup-link, [data-dashboard-interaction="signin"]')) return 'signin';
-  if (target.closest('.pro-banner-cta, [data-dashboard-interaction="upgrade"], a[href*="/pro#pricing"]')) return 'upgrade';
+  if (target.closest('.pro-banner-cta, [data-dashboard-interaction="upgrade"], a[href*="/access"]')) return 'upgrade';
   if (target.closest('.variant-option, .mobile-menu-variant')) return 'switcher';
   if (target.closest('#searchBtn, #mobileSearchBtn, [data-mobile-tab="search"], .search-modal')) return 'search';
   if (target.closest('[data-panel="live-news"]')) return 'live-news';

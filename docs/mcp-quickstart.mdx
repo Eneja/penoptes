@@ -20,13 +20,13 @@ There is no API key to copy and nothing to install. You sign in with the same em
 Choose your app, confirm the connection and sign in with your Penoptes account.
 
 <CardGroup cols={3}>
-  <Card title="Add to Claude" icon="plug" href="https://claude.ai/directory/world-monitor">
-    Open the Penoptes MCP connector in the Claude Directory.
+  <Card title="Add to Claude" icon="plug" href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp">
+    Open Claude with the Penoptes connector filled in.
   </Card>
-  <Card title="Add to Cursor" icon="plug" href="https://cursor.com/install-mcp?name=worldmonitor&config=eyJ1cmwiOiJodHRwczovL3dvcmxkbW9uaXRvci5hcHAvbWNwIn0%3D">
+  <Card title="Add to Cursor" icon="plug" href="https://cursor.com/install-mcp?name=penoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9">
     Installs the server. Click **Needs login** to sign in.
   </Card>
-  <Card title="Add to VS Code" icon="plug" href="https://vscode.dev/redirect/mcp/install?name=worldmonitor&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D">
+  <Card title="Add to VS Code" icon="plug" href="https://vscode.dev/redirect/mcp/install?name=penoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D">
     Installs for GitHub Copilot. Sign in when asked.
   </Card>
 </CardGroup>
@@ -35,19 +35,19 @@ Terminal agents take one command:
 
 <CodeGroup>
 ```bash Claude Code
-claude mcp add --transport http worldmonitor https://penoptes.space/mcp
+claude mcp add --transport http penoptes https://penoptes.space/mcp
 ```
 
 ```bash Codex
-codex mcp add worldmonitor --url https://penoptes.space/mcp && codex mcp login worldmonitor
+codex mcp add penoptes --url https://penoptes.space/mcp && codex mcp login penoptes
 ```
 
 ```bash Gemini CLI
-gemini mcp add --scope user --transport http worldmonitor https://penoptes.space/mcp
+gemini mcp add --scope user --transport http penoptes https://penoptes.space/mcp
 ```
 </CodeGroup>
 
-Claude and ChatGPT also list Penoptes in their directories. Grok, Perplexity and other apps take `https://penoptes.space/mcp` as a custom connector. See the setup steps below.
+Claude, ChatGPT, Grok, Perplexity and other apps take `https://penoptes.space/mcp` as a custom connector. See the setup steps below.
 
 <Tip>
 Signed in on the [dashboard](https://app.penoptes.space/dashboard)? **Settings → AI Agents** lists your connected agents and setup options.
@@ -55,20 +55,11 @@ Signed in on the [dashboard](https://app.penoptes.space/dashboard)? **Settings �
 
 ## Claude
 
-Choose one Penoptes listing in the Claude Directory. You only need to add it once.
-
-- **[MCP connector](https://claude.ai/directory/world-monitor)** — Use this to ask your own questions about live data or start with a prompt like `country-briefing`. It connects to `/mcp/claude` and excludes checkout.
-- **[Plugin](https://claude.ai/plugins/id/5c3272eb-b95f-45f5-ae17-8bfe98582990%40anthropic-plugin-directory)** — Use this for guided workflows. It bundles the standard `/mcp` connector with skills for world news, country briefings, conflicts, shipping chokepoints, natural hazards and markets.
-
-Open the listing, select **Add**, then connect Penoptes and sign in when prompted. In a new chat, ask “Which shipping chokepoints are disrupted today? Include sources and observation times.”
-
-### Optional custom connection
-
-If you prefer to enter the server address yourself, follow these steps instead. Your connection works across Claude desktop, web and mobile.
+Add Penoptes to Claude as a custom connector with the steps below. Your connection works across Claude desktop, web and mobile. In a new chat, ask “Which shipping chokepoints are disrupted today? Include sources and observation times.”
 
 <Steps>
   <Step title="Open Claude with Penoptes filled in">
-    Click **[Add Penoptes to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=World%20Monitor&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp)**. Claude opens the **Add custom connector** dialog with the name and address already in place. Claude notes that the link came from outside; check that the address reads `https://penoptes.space/mcp`, click **Continue**, then **Add**.
+    Click **[Add Penoptes to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp)**. Claude opens the **Add custom connector** dialog with the name and address already in place. Claude notes that the link came from outside; check that the address reads `https://penoptes.space/mcp`, click **Continue**, then **Add**.
 
     <Frame>
       <img width="520" src="/images/mcp/claude-add-dialog.webp" alt="Add custom connector dialog with the name Penoptes and the URL https://penoptes.space/mcp filled in" />
@@ -83,7 +74,7 @@ If you prefer to enter the server address yourself, follow these steps instead. 
     </Accordion>
   </Step>
   <Step title="Sign in with Penoptes">
-    A Penoptes window opens and names the app asking for access. Sign in with your email code or passkey, then click **Authorize**. A free account works.
+    A Penoptes window opens and names the app asking for access. Sign in with your email code or passkey, then click **Authorize**. Sign-up is by invitation, and an access code unlocks the tools.
 
     <Columns cols={2}>
       <Frame>
@@ -120,14 +111,10 @@ On Claude Team and Enterprise, an owner adds the connector first. On the older l
 ## ChatGPT
 
 <Steps>
-  <Step title="Add the plugin">
-    Open [Penoptes in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba) and add it.
+  <Step title="Add a custom server">
+    Open **Plugins**, click **+**, and choose **Add custom MCP server**. Name it `Penoptes`, paste `https://penoptes.space/mcp`, choose **OAuth** for authentication, and confirm.
 
-    <Accordion title="Add it as a custom server instead">
-      Use this when your plan or workspace does not offer the plugin. Open **Plugins**, click **+**, and choose **Add custom MCP server**. Name it `Penoptes`, paste `https://penoptes.space/mcp`, choose **OAuth** for authentication, and confirm.
-
-      ChatGPT moves this menu between releases and some plans or workspaces turn custom servers off. If you don't see it, follow [OpenAI's guide to custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
-    </Accordion>
+    ChatGPT moves this menu between releases and some plans or workspaces turn custom servers off. If you don't see it, follow [OpenAI's guide to custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
   </Step>
   <Step title="Sign in and ask">
     Sign in with your Penoptes account in the window that opens, then pick Penoptes from the **+** menu in a chat.
@@ -139,8 +126,8 @@ On Claude Team and Enterprise, an owner adds the connector first. On the older l
 Run two commands. The second opens your browser to sign in.
 
 ```bash
-codex mcp add worldmonitor --url https://penoptes.space/mcp
-codex mcp login worldmonitor
+codex mcp add penoptes --url https://penoptes.space/mcp
+codex mcp login penoptes
 ```
 
 The Codex app, the CLI and the IDE extension share this setup.
@@ -148,19 +135,19 @@ The Codex app, the CLI and the IDE extension share this setup.
 ## Claude Code
 
 ```bash
-claude mcp add --transport http worldmonitor https://penoptes.space/mcp
+claude mcp add --transport http penoptes https://penoptes.space/mcp
 ```
 
-Then type `/mcp` in Claude Code, pick `worldmonitor`, and choose **Authenticate**.
+Then type `/mcp` in Claude Code, pick `penoptes`, and choose **Authenticate**.
 
 ## Cursor
 
-[Add Penoptes to Cursor](https://cursor.com/install-mcp?name=worldmonitor&config=eyJ1cmwiOiJodHRwczovL3dvcmxkbW9uaXRvci5hcHAvbWNwIn0%3D) with one click, or put this in `~/.cursor/mcp.json`:
+[Add Penoptes to Cursor](https://cursor.com/install-mcp?name=penoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9) with one click, or put this in `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
-    "worldmonitor": { "url": "https://penoptes.space/mcp" }
+    "penoptes": { "url": "https://penoptes.space/mcp" }
   }
 }
 ```
@@ -169,15 +156,15 @@ Cursor shows **Needs login** next to the server under **Settings → MCP**. Clic
 
 ## VS Code
 
-[Add Penoptes to VS Code](https://vscode.dev/redirect/mcp/install?name=worldmonitor&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D) with one click. VS Code opens, installs the server for GitHub Copilot, and asks you to sign in.
+[Add Penoptes to VS Code](https://vscode.dev/redirect/mcp/install?name=penoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D) with one click. VS Code opens, installs the server for GitHub Copilot, and asks you to sign in.
 
 ## Gemini CLI
 
 ```bash
-gemini mcp add --scope user --transport http worldmonitor https://penoptes.space/mcp
+gemini mcp add --scope user --transport http penoptes https://penoptes.space/mcp
 ```
 
-Then start `gemini`, trust the folder when asked, and run `/mcp auth worldmonitor` to sign in.
+Then start `gemini`, trust the folder when asked, and run `/mcp auth penoptes` to sign in.
 
 ## Other apps
 
@@ -197,13 +184,13 @@ The assistant picks the right Penoptes tools on its own. Answers carry timestamp
 
 | Plan | What the assistant can use | Daily allowance |
 | --- | --- | --- |
-| Free account | Source listing and a small set of cached datasets | 5 calls |
+| Account without an access code | Source listing and a small set of cached datasets | 5 calls |
 | Pro | Every tool | 50 calls |
 | Pro Business | Every tool | 250 calls |
 | API Starter, API Business | Every tool, shared with your REST budget | 1,000 or 10,000 units (most calls cost 1–2) |
 | Enterprise | Every tool, shared with your REST budget | 10,000 units by default, more by contract |
 
-A call is one request from the assistant to Penoptes. Allowances reset at 00:00 UTC. Upgrade at [penoptes.space/pro](https://app.penoptes.space/pro). Full limits are in [plans and limits](/mcp-overview#plans-&-limits).
+A call is one request from the assistant to Penoptes. Allowances reset at 00:00 UTC. Upgrade at [penoptes.space/pro](https://app.penoptes.space/access). Full limits are in [plans and limits](/mcp-overview#plans-&-limits).
 
 ## If something goes wrong
 

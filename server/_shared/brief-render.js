@@ -817,7 +817,7 @@ function renderStoryPage({ story, rank, palette, pageIndex, totalPages, issueDat
  */
 function renderBackCover({ tz, pageIndex, totalPages, publicMode, refCode, lang = 'en' }) {
   const ctaHref = publicMode
-    ? `https://penoptes.space/pro${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`
+    ? `https://app.penoptes.space/access${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`
     : 'https://penoptes.space';
   const kicker = publicMode
     ? 'You\u2019re reading a shared brief'
@@ -826,7 +826,7 @@ function renderBackCover({ tz, pageIndex, totalPages, publicMode, refCode, lang 
     ? 'Get your own<br/>daily brief.'
     : `${escapeHtml(briefT(lang, 'mag.backHeadline1'))}<br/>${escapeHtml(briefT(lang, 'mag.backHeadline2'))}`;
   const metaLeft = publicMode
-    ? `<a href="${escapeHtml(ctaHref)}" class="mono back-cta" target="_blank" rel="noopener">Subscribe \u2192</a>`
+    ? `<a href="${escapeHtml(ctaHref)}" class="mono back-cta" target="_blank" rel="noopener">Enter access code \u2192</a>`
     : '<span class="mono">penoptes.space</span>';
   const metaRight = publicMode
     ? '<span class="mono">penoptes.space</span>'
@@ -1608,7 +1608,7 @@ function redactForPublic(data) {
     },
     stories: data.stories.map((s) => ({
       ...s,
-      whyMatters: 'Subscribe to Penoptes Brief to see the full editorial on this story.',
+      whyMatters: 'Enter a Penoptes access code to see the full editorial on this story.',
     })),
   };
 }
@@ -1809,7 +1809,7 @@ export function renderBriefMagazine(envelope, options = {}) {
   // In public view: the per-hash mirror is noindexed via the HTTP
   // header AND a meta tag, and we prepend a subscribe strip pointing
   // at /pro (with optional referral attribution).
-  const publicStripHref = `https://penoptes.space/pro${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`;
+  const publicStripHref = `https://app.penoptes.space/access${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`;
   const publicStripHtml = publicMode
     ? '<div class="wm-public-strip">'
       + '<span>Penoptes Brief \u00b7 shared issue</span>'
@@ -1818,7 +1818,7 @@ export function renderBriefMagazine(envelope, options = {}) {
       // chars inside refCode — consistency for anyone auditing XSS
       // hygiene, and a safety net if the route boundary loosens.
       + `<a href="${escapeHtml(publicStripHref)}" target="_blank" rel="noopener">`
-      + 'Subscribe \u2192</a>'
+      + 'Enter access code \u2192</a>'
       + '</div>'
     : '';
 

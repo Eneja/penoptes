@@ -47,6 +47,7 @@ const OUTPUT_PATH = 'public/llms-full.txt';
 export const LLMS_TXT_PATH = 'public/llms.txt';
 export const LLMS_FULL_GENERATED_HEADING = '## Generated corpus';
 export const COMPARISONS_HEADING = '## Comparisons';
+const SERVE_COMPARISON_PAGES = false;
 const COMPARISONS_ANCHOR_HEADING = '## Live Instances';
 export const CURRENT_FIGURES_HEADING = '## Current figures';
 export const COMMON_QUESTIONS_HEADING = '## Common questions this site answers';
@@ -312,6 +313,9 @@ function renderSnapshotTable(rootDir) {
  * ship without an entry and a renamed one cannot leave a stale link.
  */
 export function renderComparisons() {
+  // Penoptes does not serve the marketing comparison pages, so discovery
+  // files do not link to them.
+  if (!SERVE_COMPARISON_PAGES) return '';
   const entries = comparisonDiscoveryEntries(SITE_ORIGIN);
   const [hub, ...pages] = entries;
   const common = hub.matrixColumns;
@@ -372,8 +376,10 @@ export function withComparisonsSection(llmsTxt) {
     const start = headings[0].index;
     const nextHeading = text.indexOf('\n## ', start + COMPARISONS_HEADING.length);
     const end = nextHeading === -1 ? text.length : nextHeading;
+    if (!block) return `${text.slice(0, start)}${text.slice(end).replace(/^\n+/, '')}`;
     return `${text.slice(0, start)}${block}\n${text.slice(end)}`;
   }
+  if (!block) return text;
   const anchor = `\n${COMPARISONS_ANCHOR_HEADING}\n`;
   const at = text.indexOf(anchor);
   if (at === -1) {

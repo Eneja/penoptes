@@ -3,7 +3,7 @@ title: "事件流 API"
 description: "把全球事件和风险信号接入你自己的应用：Penoptes 的冲突、动荡、新闻聚类和事件历史端点，各自返回的字段、筛选条件、保留期限、签名 webhook、SDK 和自助订阅方案。数据通过 REST API 与 MCP 服务器提供，在 penoptes.space/pro 注册并创建密钥即可，无需联系销售。"
 ---
 
-本页回答一个问题：如何把全球事件和风险信号拉取到内部应用中？Penoptes 通过 REST API、MCP 服务器、官方 SDK 和签名告警 webhook 提供这些数据。方案均为自助订阅：在 [penoptes.space/pro](https://app.penoptes.space/pro) 注册并创建密钥，无需联系销售。
+本页回答一个问题：如何把全球事件和风险信号拉取到内部应用中？Penoptes 通过 REST API、MCP 服务器、官方 SDK 和签名告警 webhook 提供这些数据。方案均为自助订阅：在 [penoptes.space/pro](https://app.penoptes.space/access) 注册并创建密钥，无需联系销售。
 
 目前没有单一的“事件”端点。事件来自下列数据流，每个数据流有各自的记录结构和保留期限。按任务选择数据流：
 
@@ -159,7 +159,7 @@ npx worldmonitor call get_intel_timeline --args '{"domain":"conflict","country":
 | API Starter、API Business | 用于 REST 和 SDK 的 `wm_` 密钥、共享同一每日额度的 MCP 调用、告警 webhook、商业许可（API Starter 面向你的组织，API Business 也覆盖面向客户的产品） |
 | Pro、Pro Business | MCP 服务器和 SDK 工具调用、历史搜索和时间线、告警 webhook。不含 REST 密钥。 |
 
-这些方案均为自助订阅，价格公布在[定价页](https://app.penoptes.space/pro#pricing)。结账在浏览器中完成，无需联系销售。
+这些方案均为自助订阅，价格公布在[定价页](https://app.penoptes.space/access)。结账在浏览器中完成，无需联系销售。
 
 ## 构建前须知
 

@@ -29,7 +29,7 @@ In the Antigravity IDE, open **... > MCP Servers** in the agent side panel and e
 ```json
 {
   "mcpServers": {
-    "worldmonitor": { "serverUrl": "https://penoptes.space/mcp" }
+    "penoptes": { "serverUrl": "https://penoptes.space/mcp" }
   }
 }
 ```
@@ -92,7 +92,7 @@ gemini extensions install https://github.com/Eneja/penoptes --ref main
 
 Without `--ref`, Gemini CLI installs from the latest GitHub release's source archive, and releases up to v2.11.6 predate the manifest. With `--ref main`, Gemini CLI finds no release tagged `main` and asks whether to install with `git clone` instead; answer yes. From the first release after v2.11.6, the command also works without `--ref`.
 
-Start Gemini CLI and sign in when the browser opens: Penoptes answers the connection with an OAuth challenge, so sign-in happens at startup, before any tool call. Gemini CLI registers with a `localhost` callback, which the [redirect URI allowlist](/mcp-overview#redirect-uri-allowlist) accepts. Run `/mcp auth worldmonitor` to sign in again.
+Start Gemini CLI and sign in when the browser opens: Penoptes answers the connection with an OAuth challenge, so sign-in happens at startup, before any tool call. Gemini CLI registers with a `localhost` callback, which the [redirect URI allowlist](/mcp-overview#redirect-uri-allowlist) accepts. Run `/mcp auth penoptes` to sign in again.
 
 ## Related
 

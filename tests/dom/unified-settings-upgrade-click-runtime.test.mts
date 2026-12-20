@@ -130,8 +130,8 @@ vi.mock('@/services/billing-state', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/billing-state')>()),
   deriveBillingUxState: () => billingUxState,
   getReactivationHref: (planKey: string | null | undefined) => planKey
-    ? `/pro?wm_reactivate_plan=${planKey}#pricing`
-    : '/pro#pricing',
+    ? '/access'
+    : '/access',
 }));
 
 vi.mock('@/services/api-keys', () => ({
@@ -162,9 +162,9 @@ type SettingsInternals = {
   overlay: HTMLElement;
 };
 
-const PRO_URL = 'https://penoptes.space/pro';
-const PLANS_URL = 'https://penoptes.space/pro#pricing';
-const DESKTOP_PLANS_URL = 'https://penoptes.space/pro?wm_checkout_handoff=desktop#pricing';
+const PRO_URL = 'https://app.penoptes.space/access';
+const PLANS_URL = 'https://app.penoptes.space/access';
+const DESKTOP_PLANS_URL = 'https://app.penoptes.space/access';
 const RUNTIMES = [
   ['web', false],
   ['desktop', true],
@@ -273,7 +273,7 @@ describe('UnifiedSettings desktop Plan & billing parity (#6108)', () => {
     settings.open('account');
 
     expect(internal.overlay.querySelector<HTMLAnchorElement>('.upgrade-pro-cta-link')?.href)
-      .toBe(`${PRO_URL}?wm_reactivate_plan=pro_annual#pricing`);
+      .toBe('http://localhost:3000/access');
   });
 
   it('offers sign-in instead of the account page for a signed-out desktop session', () => {

@@ -58,7 +58,7 @@ The clients share the MCP protocol and use language-native APIs:
 - **Any MCP tool** via `call_tool` / `CallTool` with named arguments; the result is the unwrapped JSON-RPC `result`.
 - **Curated helpers** vary by SDK. Rust includes `country_risk`; use `call_tool` for other tools and optional arguments.
 - **Public listings** — `list_tools`, `list_prompts`, `list_resources` — need no key.
-- **Free source inventory & free-account MCP** — `get_sources` is the sole credential-free, daily-quota-free data tool (separate fail-closed ceiling of 10 anonymous calls/minute/IP). Over OAuth, a free Penoptes account can call the `free-account` cached-data MCP tools (up to 5 calls/day across at most 3 request windows per UTC day; a new window opens after 15 minutes idle); API-key (`wm_`) access via the SDKs and all remaining data tools require a paid plan (see [pricing.md](https://app.penoptes.space/pricing.md)).
+- **Source inventory & limited MCP access** — `get_sources` is the sole credential-free, daily-quota-free data tool (separate fail-closed ceiling of 10 anonymous calls/minute/IP). Over OAuth, a Penoptes account without an access code can call the `free-account` cached-data MCP tools (up to 5 calls/day across at most 3 request windows per UTC day; a new window opens after 15 minutes idle); API-key (`wm_`) access via the SDKs and all remaining data tools require an access code (see [access](https://app.penoptes.space/access)).
 - **REST escape hatch** — `get("/api/…")` and `health()` against `https://api.penoptes.space`.
 - **Configuration** via constructor arguments or the `WORLDMONITOR_API_KEY` (alias `WM_API_KEY`), `WORLDMONITOR_BASE_URL`, and `WORLDMONITOR_MCP_URL` environment variables.
 - Every tool accepts an optional `jmespath` argument for [server-side projection](https://app.penoptes.space/docs/mcp-jmespath) — typically an 80–95% response-size cut.
@@ -74,7 +74,7 @@ client.country_risk("IR")
 client.call_tool("get_market_data", asset_class="crypto")
 ```
 
-Get an API key at https://app.penoptes.space/pro. The full per-language guide — Ruby, Go, JavaScript, and Rust examples included — is at https://app.penoptes.space/docs/sdks.
+Get an API key at https://app.penoptes.space/access. The full per-language guide — Ruby, Go, JavaScript, and Rust examples included — is at https://app.penoptes.space/docs/sdks.
 
 ## Learn more
 

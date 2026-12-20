@@ -197,7 +197,7 @@ export function getRemoteApiBaseUrl(): string {
   if (fromHosts) return fromHosts;
 
   // Desktop builds may not set VITE_WS_API_URL; default to production.
-  if (isDesktopRuntime()) return 'https://penoptes.space';
+  if (isDesktopRuntime()) return 'https://app.penoptes.space';
   return '';
 }
 

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
@@ -15,7 +16,7 @@ test('macro retains each displayed metric period without executing the live seed
   globalThis.__imfPeriodIndicators = indicators;
   t.after(() => { delete globalThis.__imfPeriodIndicators; });
   const result = await build({
-    entryPoints: [new URL('../scripts/seed-imf-macro.mjs', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false,
+    entryPoints: [fileURLToPath(new URL('../scripts/seed-imf-macro.mjs', import.meta.url))], bundle: true, platform: 'node', format: 'esm', write: false,
     plugins: [{ name: 'fixture-only-seed-boundary', setup(builder) {
       builder.onResolve({ filter: /_seed-utils\.mjs$/ }, () => ({ path: 'fixture-utils', namespace: 'fixture' }));
       builder.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: `

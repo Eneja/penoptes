@@ -216,7 +216,7 @@ export function consentPage(params, nonce, errorMsg = '', { apiKeyMode = false }
   const proCtaHref = grantPageUrl(nonce, redirect_uri, params.prompt_create === true);
   const ctaNote = emaSetup
     ? 'Only an admin of your Penoptes Enterprise account can approve.'
-    : chatgpt ? 'A free account works.' : 'A free account works. Pro raises the daily allowance.';
+    : chatgpt ? 'Sign-up is by invitation.' : 'Sign-up is by invitation. An access code unlocks the full toolset.';
   const headline = emaSetup ? `${client_name} wants to set up Enterprise Managed Auth` : `${client_name} wants access`;
   const scopeItems = emaSetup
     ? `<li>Turn on Enterprise Managed Auth for your Enterprise account</li>
@@ -228,8 +228,8 @@ export function consentPage(params, nonce, errorMsg = '', { apiKeyMode = false }
 <li>Weather alerts, earthquakes &amp; natural disasters</li>
 <li>Geopolitical risk indicators &amp; conflict data</li>
 <li>Markets: stocks, commodities, crypto &amp; FX</li>`;
-  const keyHint = chatgpt ? '' : '\n<p class="hint">No key? <a href="https://app.penoptes.space/pro" target="_blank" rel="noopener">Get one at penoptes.space/pro &#x2192;</a></p>';
-  const footerKeyLink = chatgpt ? '' : ' &middot; <a href="https://app.penoptes.space/pro" target="_blank" rel="noopener">Get an API key &#x2192;</a>';
+  const keyHint = chatgpt ? '' : '\n<p class="hint">No key? <a href="https://app.penoptes.space/access" target="_blank" rel="noopener">Enter one at app.penoptes.space/access &#x2192;</a></p>';
+  const footerKeyLink = chatgpt ? '' : ' &middot; <a href="https://app.penoptes.space/access" target="_blank" rel="noopener">Get an API key &#x2192;</a>';
   return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Authorize &#x2014; Penoptes MCP</title>

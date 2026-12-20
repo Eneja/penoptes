@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import { fileURLToPath } from 'node:url';
 /**
  * Validates that every `new <ServiceClient>(...)` instantiation in src/ which
  * calls a method whose generated path is in PREMIUM_RPC_PATHS is constructed
@@ -35,7 +36,7 @@ import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { isMainModule } from './lib/main-module.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PREMIUM_PATHS_SRC = join(ROOT, 'src/shared/premium-paths.ts');
 const GEN_CLIENT_DIR = join(ROOT, 'src/generated/client');
 const SRC_DIR = join(ROOT, 'src');

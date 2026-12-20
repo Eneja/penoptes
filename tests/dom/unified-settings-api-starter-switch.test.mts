@@ -204,101 +204,33 @@ async function renderSettled(): Promise<string> {
   return internal.renderUpgradeSection();
 }
 
-const BUTTON = '<button type="button" class="switch-to-api-starter-btn">Switch to API Starter</button>';
-
 describe('UnifiedSettings Pro -> API Starter switch', () => {
   afterEach(() => { startApiStarterSwitch.mockClear(); showToast.mockClear(); openBillingPortal.mockClear(); });
 
-  it.each(['pro_monthly', 'pro_monthly_mcp', 'pro_annual'])('offers the switch to an active %s owner', async (planKey) => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription(planKey);
-    expect(await renderSettled()).toContain(BUTTON);
-  });
+  it.each(['pro_monthly', 'pro_monthly_mcp', 'pro_annual', 'api_starter', 'pro_business_monthly', 'enterprise'])(
+    'offers no API Starter switch to %s because Penoptes has no payments',
+    async (planKey) => {
+      subscriptionLoaded = true;
+      mockSubscription = proSubscription(planKey);
+      const html = await renderSettled();
+      expect(html).not.toContain('switch-to-api-starter-btn');
+      expect(html).not.toContain('Switch to API Starter');
+    },
+  );
 
-  it.each([
-    ['api_starter', 'active'],
-    ['api_starter_annual', 'active'],
-    ['api_business_monthly', 'active'],
-    ['pro_business_monthly', 'active'],
-    ['enterprise', 'active'],
-    ['pro_monthly', 'on_hold'],
-    ['pro_annual', 'cancelled'],
-  ] as const)('does not offer the switch to %s (%s)', async (planKey, status) => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription(planKey, status);
-    expect(await renderSettled()).not.toContain('switch-to-api-starter-btn');
-  });
-
-  it('does not offer the switch to a Pro Business invitee with no own subscription', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = null;
-    expect(await renderSettled()).not.toContain('switch-to-api-starter-btn');
-  });
-
-  it('opens the switch flow on click', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_annual');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.switch-to-api-starter-btn')!.click();
-    await vi.waitFor(() => expect(startApiStarterSwitch).toHaveBeenCalledTimes(1));
-    expect(typeof startApiStarterSwitch.mock.calls[0]?.[0]).toBe('function');
-    expect(showToast).not.toHaveBeenCalled();
-  });
-
-  it('says the switch is unavailable when no quote comes back', async () => {
-    startApiStarterSwitch.mockResolvedValueOnce('not-switchable');
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.switch-to-api-starter-btn')!.click();
-    await vi.waitFor(() => expect(showToast).toHaveBeenCalledTimes(1));
-    expect(showToast.mock.calls[0]?.[0]).toMatch(/^We could not price the switch right now\./);
-  });
-
-  it('returns focus to the switch button when the switch dialog is dismissed', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_monthly');
-    settings.open('account');
-    const internal = settings as unknown as SettingsInternals;
-    internal.overlay.querySelector<HTMLButtonElement>('.switch-to-api-starter-btn')!.click();
-    await vi.waitFor(() => expect(startApiStarterSwitch).toHaveBeenCalledTimes(1));
-    const onDismiss = startApiStarterSwitch.mock.calls[0]?.[0];
-    const original = internal.overlay.querySelector<HTMLButtonElement>('.switch-to-api-starter-btn');
-    (document.activeElement as HTMLElement | null)?.blur();
-    internal.replaceUpgradeSection();
-    onDismiss!();
-    const button = internal.overlay.querySelector<HTMLButtonElement>('.switch-to-api-starter-btn');
-    expect(button).not.toBeNull();
-    expect(button).not.toBe(original);
-    expect(document.activeElement).toBe(button);
-  });
-
-  // A capped Pro caller is told to buy API Starter; the billing portal cannot
-  // move Pro to API Starter, so an individual Pro owner gets the switch.
   const CAPPED = {
     _id: 'n1', userId: 'A', planKey: 'pro_monthly', dimension: 'mcpCallsPerDay', state: 'limit',
     windowKey: 'w', usage: 50, limit: 50, usageRatio: 1, upgradeTargetPlanKey: 'api_starter', ctaKind: 'checkout',
   };
 
-  it('opens the switch from a capped plan-limit notice for an individual Pro owner', async () => {
+  it('sends a capped plan-limit notice to the access page through the plan-change entry point', async () => {
     subscriptionLoaded = true;
     mockSubscription = proSubscription('pro_annual');
     const internal = settings as unknown as SettingsInternals;
     internal.planLimitNotices = [CAPPED];
     internal.handlePlanLimitNoticeCta('n1');
-    await vi.waitFor(() => expect(startApiStarterSwitch).toHaveBeenCalledTimes(1));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(startApiStarterSwitch).toHaveBeenCalledTimes(1);
     expect(openBillingPortal).not.toHaveBeenCalled();
-  });
-
-  it('keeps the billing portal for an entitled caller the server would not switch', async () => {
-    subscriptionLoaded = true;
-    mockSubscription = proSubscription('pro_business_monthly');
-    const internal = settings as unknown as SettingsInternals;
-    internal.planLimitNotices = [{ ...CAPPED, planKey: 'pro_business_monthly' }];
-    internal.handlePlanLimitNoticeCta('n1');
-    await vi.waitFor(() => expect(openBillingPortal).toHaveBeenCalledTimes(1));
-    expect(startApiStarterSwitch).not.toHaveBeenCalled();
   });
 });

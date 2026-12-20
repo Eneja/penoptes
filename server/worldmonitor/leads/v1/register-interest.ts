@@ -49,7 +49,7 @@ function isConvexRegisterResult(value: unknown): value is ConvexRegisterResult {
 }
 
 async function sendConfirmationEmail(email: string, referralCode: string): Promise<void> {
-  const referralLink = `https://penoptes.space/pro?ref=${referralCode}`;
+  const referralLink = `https://app.penoptes.space/access?ref=${referralCode}`;
   const shareText = encodeURIComponent("I just joined the Penoptes Pro waitlist \u2014 real-time global intelligence powered by AI. Join me:");
   const shareUrl = encodeURIComponent(referralLink);
   const twitterShare = `https://x.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
@@ -182,7 +182,7 @@ async function sendConfirmationEmail(email: string, referralCode: string): Promi
               <div style="margin-bottom: 16px;">
                 <a href="https://x.com/eliehabib" style="color: #8a8a8a; text-decoration: none; font-size: 12px; margin: 0 12px;">X / Twitter</a>
                 <a href="https://github.com/Eneja/penoptes" style="color: #8a8a8a; text-decoration: none; font-size: 12px; margin: 0 12px;">GitHub</a>
-                <a href="https://penoptes.space/pro" style="color: #8a8a8a; text-decoration: none; font-size: 12px; margin: 0 12px;">Pro Waitlist</a>
+                <a href="https://app.penoptes.space/access" style="color: #8a8a8a; text-decoration: none; font-size: 12px; margin: 0 12px;">Pro Waitlist</a>
               </div>
               <p style="font-size: 11px; color: #444; margin: 0; line-height: 1.6;">
                 Penoptes \u2014 Real-time intelligence for a connected world.<br />

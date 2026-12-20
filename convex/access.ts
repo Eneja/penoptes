@@ -15,9 +15,6 @@ import {
   type MutationCtx,
 } from "./_generated/server";
 import { anyApi } from "convex/server";
-
-// Referenced loosely so this module does not depend on regenerated API types.
-const internal = anyApi;
 import type { Doc, Id } from "./_generated/dataModel";
 import { isSuperadmin } from "./lib/superadmin";
 import { assertAccountWritable } from "./accountDeletion/guard";
@@ -190,7 +187,7 @@ export const redeemAccessCode = internalMutation({
 
 export const myAccess = internalQuery({
   args: { userId: v.optional(v.string()) },
-  handler: async (ctx, args) => {
+  handler: async (_ctx, args) => {
     const userId = args.userId ?? null;
     if (!userId) return { signedIn: false, superadmin: false };
     return { signedIn: true, superadmin: isSuperadmin(userId), userId };
@@ -455,7 +452,7 @@ export const userHasAccess = internalQuery({
   args: { userId: v.string() },
   handler: async (ctx, args) => {
     if (isSuperadmin(args.userId)) return { allowed: true, superadmin: true, planKey: "enterprise" };
-    const entitlement = await ctx.runQuery(internal.entitlements.getEntitlementsByUserId, { userId: args.userId });
+    const entitlement = await ctx.runQuery(anyApi.entitlements!.getEntitlementsByUserId as any, { userId: args.userId });
     const tier = entitlement?.features?.tier ?? 0;
     const active = (entitlement?.validUntil ?? 0) > Date.now();
     return {

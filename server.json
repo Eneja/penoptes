@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "app.worldmonitor/mcp",
+  "name": "space.penoptes/mcp",
   "title": "Penoptes",
   "description": "Real-time global intelligence on conflict, markets, energy, trade, shipping and cyber.",
   "websiteUrl": "https://app.penoptes.space",
@@ -8,7 +8,7 @@
     "url": "https://github.com/Eneja/penoptes",
     "source": "github"
   },
-  "version": "1.64.0",
+  "version": "1.65.0",
   "remotes": [
     {
       "type": "streamable-http",

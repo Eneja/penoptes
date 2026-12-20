@@ -2138,6 +2138,9 @@
           "path": "api/oauth/_ema-assertion.ts"
         },
         {
+          "path": "api/product-catalog.js"
+        },
+        {
           "path": "api/story.js"
         },
         {
@@ -2204,7 +2207,13 @@
           "path": "scripts/freeze-resilience-ranking.mjs"
         },
         {
+          "path": "scripts/generate-inventory-facts.mjs"
+        },
+        {
           "path": "scripts/generate-orbital-mission-coverage.mjs"
+        },
+        {
+          "path": "scripts/generate-public-product-facts.mjs"
         },
         {
           "path": "scripts/generate-sandbox-fixtures.mjs"
@@ -2312,10 +2321,16 @@
           "path": "src/config/docs-locale-seo.ts"
         },
         {
+          "path": "src/config/docs-root-redirects.ts"
+        },
+        {
           "path": "src/config/schema-graph-ids.ts"
         },
         {
           "path": "src/config/variant-meta.ts"
+        },
+        {
+          "path": "src/config/web-origin.ts"
         },
         {
           "path": "src/embed/embed-url.ts"
@@ -2330,6 +2345,12 @@
           "path": "src/plugin-country-main.ts"
         },
         {
+          "path": "src/services/access-page.ts"
+        },
+        {
+          "path": "src/services/checkout-no-user-policy.ts"
+        },
+        {
           "path": "src/services/country-brief-host-transport.ts"
         },
         {
@@ -2337,6 +2358,12 @@
         },
         {
           "path": "src/services/orbital/credits.ts"
+        },
+        {
+          "path": "src/services/runtime.ts"
+        },
+        {
+          "path": "src/settings-main.ts"
         }
       ]
     },
@@ -3484,9 +3511,6 @@
       "references": [
         {
           "path": "api/oauth/_client-metadata.js"
-        },
-        {
-          "path": "src/config/mcp-agent-clients.ts"
         }
       ]
     },
@@ -4168,15 +4192,10 @@
       "host": "customer.dodopayments.com",
       "provider": "customer.dodopayments.com",
       "kind": "structured",
-      "observed": true,
+      "observed": false,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
       "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "src/services/billing.ts"
-        }
-      ]
+      "status": "excluded"
     },
     {
       "host": "cyprus-mail.com",
@@ -11593,19 +11612,10 @@
           "path": "src/config/mcp-agent-clients.ts"
         },
         {
-          "path": "src/config/web-origin.ts"
-        },
-        {
           "path": "src/mcp-upgrade-main.ts"
         },
         {
           "path": "src/services/premium-fetch.ts"
-        },
-        {
-          "path": "src/services/runtime.ts"
-        },
-        {
-          "path": "src/settings-main.ts"
         }
       ]
     },
@@ -16533,18 +16543,10 @@
       "host": "worldmonitor.mintlify.dev",
       "provider": "worldmonitor.mintlify.dev",
       "kind": "structured",
-      "observed": true,
+      "observed": false,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
       "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
-      "status": "excluded",
-      "references": [
-        {
-          "path": "api/docs-mcp.ts"
-        },
-        {
-          "path": "src/config/docs-locale-seo.ts"
-        }
-      ]
+      "status": "excluded"
     },
     {
       "host": "ws.cso.ie",
@@ -23803,6 +23805,20 @@
       "references": [
         {
           "path": "server/worldmonitor/resilience/v1/_indicator-source-policy.ts"
+        }
+      ]
+    },
+    {
+      "host": "www.worldmonitor.app",
+      "provider": "www.worldmonitor.app",
+      "kind": "structured",
+      "observed": true,
+      "license": "Excluded: first-party, control-plane, UI, or rendering transport",
+      "attribution": "Excluded from the external-provider count: not an ingested upstream dataset.",
+      "status": "excluded",
+      "references": [
+        {
+          "path": "scripts/seo-gsc-collect.mjs"
         }
       ]
     },

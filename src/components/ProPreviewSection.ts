@@ -258,7 +258,7 @@ export class ProPreviewSection {
       type: 'button',
       className: 'panel-locked-cta pro-preview__cta',
       onclick: () => void this.onCtaClick(anonymous, arm),
-    }, anonymous ? 'Sign In' : 'Upgrade to Pro') as HTMLButtonElement;
+    }, anonymous ? 'Sign In' : 'Enter access code') as HTMLButtonElement;
     cta.dataset.dashboardInteraction = anonymous ? 'signin' : 'upgrade';
 
     const body = h('div', { className: 'pro-preview__body' }, badge, sampleEl, copy, cta);
@@ -320,7 +320,7 @@ export class ProPreviewSection {
         panelKey: this.props.panelKey,
       });
     } catch {
-      window.open('https://penoptes.space/pro', '_blank', 'noopener,noreferrer');
+      window.open('https://app.penoptes.space/access', '_blank', 'noopener,noreferrer');
     }
   }
 }

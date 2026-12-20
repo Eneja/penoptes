@@ -3694,7 +3694,7 @@ describe('api/mcp.ts — PRO MCP Server', () => {
       const u = url.toString();
       if (u.includes('/api/aviation/v1/track-aircraft')) {
         return new Response(
-          JSON.stringify({ error: 'Payment failed. Update your payment method at https://app.penoptes.space/dashboard?billing=portal to restore access.', code: 'payment_failed' }),
+          JSON.stringify({ error: 'Your access is paused. Enter an access code at https://app.penoptes.space/access to restore access.', code: 'payment_failed' }),
           {
             status: 403,
             headers: {
@@ -3719,7 +3719,7 @@ describe('api/mcp.ts — PRO MCP Server', () => {
     assert.equal(body.error?.code, -32002);
     assert.equal(body.error?.data?.code, 'payment_failed');
     assert.equal(body.error?.data?.reason, 'payment-failed');
-    assert.equal(body.error?.data?.upgradeUrl, 'https://app.penoptes.space/dashboard?billing=portal');
+    assert.equal(body.error?.data?.upgradeUrl, 'https://app.penoptes.space/access');
   });
 
   it('get_airspace type=civilian skips military fetch', async () => {

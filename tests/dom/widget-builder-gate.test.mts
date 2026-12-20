@@ -160,7 +160,7 @@ describe('launchWidgetBuilder', () => {
     await launchWidgetBuilder(options, openAuthModal);
 
     expect(openExternalUrl).toHaveBeenCalledOnce();
-    expect(openExternalUrl.mock.calls[0]![0]).toMatch(/\/pro\?wm_reactivate_plan=pro_monthly#pricing$/);
+    expect(openExternalUrl.mock.calls[0]![0]).toMatch(/\/access$/);
     expect(openUpgradePlans).not.toHaveBeenCalled();
     expect(openWidgetChatModal).not.toHaveBeenCalled();
   });

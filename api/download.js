@@ -33,7 +33,7 @@ export const SUPPORTED_VARIANTS = new Set([
   'happy',
 ]);
 
-const DESKTOP_ASSET_IDENTIFIER = 'worldmonitor';
+const DESKTOP_ASSET_IDENTIFIER = 'penoptes';
 
 function canonicalAssetName(name) {
   return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '');

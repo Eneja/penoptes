@@ -169,7 +169,7 @@ curl -s https://penoptes.space/mcp \
 | `limit` | number | 排名最多返回的国家数(默认 30,传 0 表示不限)。传入 country 时忽略。 |
 
 - **API 端点:** `GET /api/economic/v1/get-capital-flows`
-- **访问:** `free-account` — 任何已登录账户均可调用;免费账户消耗每日免费额度,Pro 调用消耗每日配额。支持通用 `summary` 参数。
+- **访问:** `free-account` — 任何已登录账户均可调用;没有访问码的账户消耗每日免费额度,Pro 调用消耗每日配额。支持通用 `summary` 参数。
 - **类型:** 缓存读取 — 从 Redis 亚秒级响应。
 - **新鲜度预算:** 距上次每周种子 **10 天**,另有内容时效检查:最新 IMF 国际收支季度超过 12 个月时 `stale` 变为 true。
 

@@ -52,7 +52,7 @@ Preserve units and dates. Do not compare a weekly total directly with a daily ob
 
 ## Monitoring versus planning a response
 
-Public monitoring and paid planning tools are separate. Route Explorer and Scenario Engine have their own access requirements; check [current plans](/docs/pricing). A hypothetical closure model should not be shown as today's observed closure.
+Monitoring and planning tools are available to accounts with an access code. Route Explorer and Scenario Engine have their own access requirements; see [access](/access). A hypothetical closure model should not be shown as today's observed closure.
 
 For planning, continue with the [supply-chain stress-test workflow](/blog/posts/stress-test-supply-chain-scenario-engine-worldmonitor/). It explains why relative exposure scores are not monetary losses. For basic terminology, use [What is a maritime chokepoint?](/blog/posts/what-is-a-maritime-chokepoint/).
 
@@ -74,8 +74,8 @@ No. Coverage, transmission and provider availability affect the display. Look fo
 
 The dashboard provides available benchmarks with their own publication periods. Use carrier or broker quotes for a specific shipment, route and date.
 
-**Is every monitoring and planning action free?**
+**Who can use the monitoring and planning actions?**
 
-The public dashboard provides monitoring context. Planning, integration and export capabilities have separate plan requirements.
+Penoptes is private and invite-only. Monitoring, planning, integration and export capabilities are available to invited users with an access code.
 
 Choose one [waterway](/chokepoints/suez-canal/) and record its evidence dates before drawing a conclusion.

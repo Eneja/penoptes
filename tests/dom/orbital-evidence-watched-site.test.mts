@@ -182,7 +182,7 @@ describe('evidence sheet on a watched site', () => {
       const alert = alertSection();
       expect(alert).not.toBeNull();
       expect(alert!.textContent).toContain('Alert on imaging windows and confirmed changes.');
-      expect(alert!.querySelector('a')?.getAttribute('href')).toBe('/pro#pricing');
+      expect(alert!.querySelector('a')?.getAttribute('href')).toBe('/access');
       const order = bodyOrder();
       expect(order.indexOf('alert')).toBe(order.indexOf('satellites') + 1);
     }

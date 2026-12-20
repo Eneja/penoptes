@@ -202,7 +202,7 @@
     "foodStocksHelp": "Produkcja USDA, podaż i dystrybucja zapasów towarów w stosunku do zużycia według roku handlowego, z globalnym wskaźnikiem dla kontekstu. FAOSTAT Food Balances dostarcza dane dotyczące produkcji i podaży krajowej, gdy Production, Supply and Distribution nie ma kompletnego bilansu krajowego.",
     "loadingFoodStocks": "Ładowanie zapasów żywności…",
     "foodStocksUnavailable": "Zapasy żywności niedostępne.",
-    "foodStocksProLocked": "Przejdź na PRO, aby zobaczyć wskaźnik zapasów do zużycia",
+    "foodStocksProLocked": "Wpisz kod dostępu, aby zobaczyć wskaźnik zapasów do zużycia",
     "foodStocksCommodity": "Surowiec",
     "foodStocksMarketingYear": "Rok gospodarczy",
     "foodStocksRatio": "Zapasy do zużycia",
@@ -220,7 +220,7 @@
       "help": "Struktura wieku, potencjał edukacji i zdolności siły roboczej przemysłowej z UN World Population Prospects, UNESCO Institute for Statistics i World Bank World Development Indicators, oraz ILOSTAT.",
       "loading": "Ładowanie danych demograficznych i o sile roboczej…",
       "unavailable": "Dane demograficzne i o sile roboczej są niedostępne.",
-      "proLocked": "Przejdź na PRO, aby uzyskać dane demograficzne i o sile roboczej",
+      "proLocked": "Wpisz kod dostępu, aby uzyskać dane demograficzne i o sile roboczej",
       "notAvailable": "Niedostępne",
       "ageStructure": "Struktura wieku",
       "education": "Ścieżka edukacyjna",
@@ -303,13 +303,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Uaktualnij do PRO, aby zobaczyć zależność od dostawców broni i potencjał militarny"
+      "proLocked": "Wpisz kod dostępu, aby zobaczyć zależność od dostawców broni i potencjał militarny"
     },
     "intelMemory": {
       "title": "Historyczna pamięć wywiadu",
       "help": "180-dniowe archiwum znaczących zdarzeń konfliktowych, militarnych, energetycznych, niepokojów społecznych, cyber, morskich, zagrożeń naturalnych i lotniczych, z wyszukiwaniem na żądanie podobnych przypadków w historii.",
       "loading": "Ładowanie historycznej pamięci wywiadu…",
-      "proLocked": "Uaktualnij do PRO, aby uzyskać dostęp do 180-dniowej historycznej pamięci wywiadu i wyszukiwania precedensów",
+      "proLocked": "Wpisz kod dostępu, aby uzyskać dostęp do 180-dniowej historycznej pamięci wywiadu i wyszukiwania precedensów",
       "unavailable": "Historyczna pamięć wywiadu jest czasowo niedostępna.",
       "retry": "Ponów",
       "empty": "Brak zarchiwizowanych zdarzeń wywiadu dopasowanych do tego kraju i dziedziny w oknie 180 dni.",
@@ -849,8 +849,8 @@
       "shellSearchPlaceholder": "Przeszukaj ustawienia…",
       "shellCancel": "Anuluj",
       "shellSaveClose": "Zapisz i zamknij",
-      "freePanelLimit": "Plan bezpłatny: maks. {{max}} paneli. Uaktualnij do PRO, aby uzyskać nieograniczoną liczbę.",
-      "freeSourceLimit": "Plan bezpłatny: maks. {{max}} źródeł. Uaktualnij do PRO, aby uzyskać nieograniczoną liczbę."
+      "freePanelLimit": "Plan bezpłatny: maks. {{max}} paneli. Wpisz kod dostępu, aby uzyskać nieograniczoną liczbę.",
+      "freeSourceLimit": "Plan bezpłatny: maks. {{max}} źródeł. Wpisz kod dostępu, aby uzyskać nieograniczoną liczbę."
     }
   },
   "components": {
@@ -2214,7 +2214,7 @@
       "stageUnavailable": "Brak opublikowanych danych dla tego etapu",
       "withheldNote": "W utajnione",
       "productionCaption": "Udziały krajów w rzeczywistej produkcji. Warstwa złóż na mapie pokazuje, gdzie znajdują się zasoby; ta tabela pokazuje, kto je wydobywa lub rafinuje.",
-      "productionProLocked": "Uaktualnij do PRO, aby uzyskać udziały krajów górnictwwa i rafinacji z koncentracją (indeks koncentracji producenta) według etapu.",
+      "productionProLocked": "Wpisz kod dostępu, aby uzyskać udziały krajów w górnictwie i rafinacji z koncentracją (indeks koncentracji producenta) według etapu.",
       "navigationWarningsUnavailable": "Ostrzeżenia nawigacyjne są niedostępne. Dane AIS i tranzytowe dla {{total}}/{{total}}, pełne dane dla 0. Brak ostrzeżeń może obniżyć wyniki.",
       "partialTransitCoverage": "Dane tranzytu niedostępne: {{names}}",
       "oilPipelinesUnavailable": "Dane dotyczące rurociągów naftowych są niedostępne",
@@ -2513,7 +2513,7 @@
       "stateOk": "Aktualne",
       "stateStale": "Nieaktualne dane wejściowe",
       "stateInsufficient": "Niewystarczające dane",
-      "proLocked": "Uaktualnij do PRO, aby zobaczyć ocenę podatności surowców"
+      "proLocked": "Wpisz kod dostępu, aby zobaczyć ocenę podatności surowców"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Tracker Handlu przez Hormuz</strong> — codzienne indeksy wysyłek WTO DataLab dla Cieśniny Hormuz: ropa naftowa, LNG i nawozy opuszczające Zatokę, towary rolne przybywające. Według objętości, średnia ze stycznia–marca 2025 = 100, tylko statki widoczne w AIS. Wykresy są dzienne; status pochodzi z komentarzy WTO.",
@@ -2786,25 +2786,25 @@
       "badge": "PRO",
       "headline": "Codzienne raporty AI e-mailem lub na Slacku",
       "tagline": "plus Penoptes Analyst, reguły alertów i MCP dla Claude",
-      "cta": "Przejdź na Pro →",
+      "cta": "Wpisz kod dostępu →",
       "dismiss": "Odrzuć",
-      "promoBadge": "Przedłużony Black Friday",
-      "promoHeadline": "{{savings}}% taniej Pro przez pierwszy rok",
-      "promoTagline": "{{perMonth}} miesięcznie zamiast {{monthly}}, rozliczane rocznie. Możesz anulować w każdej chwili. Oferta kończy się {{date}}.",
-      "promoHeadlineYearlyOnly": "{{percent}}% taniej Pro Yearly przez pierwszy rok",
-      "promoTaglineYearlyOnly": "Anuluj w dowolnym momencie. Wygasa {{date}}.",
-      "promoCta": "Skorzystaj z oferty"
+      "promoBadge": "DOSTĘP",
+      "promoHeadline": "Pełny dostęp z kodem dostępu",
+      "promoTagline": "Wpisz kod dostępu wydany przez superadministratora.",
+      "promoHeadlineYearlyOnly": "Pełny dostęp z kodem dostępu",
+      "promoTaglineYearlyOnly": "Wpisz kod dostępu wydany przez superadministratora.",
+      "promoCta": "Wpisz kod dostępu"
     },
     "billingState": {
-      "onHoldDesc": "Płatność nie powiodła się. Zaktualizuj metodę płatności, aby przywrócić dostęp premium.",
-      "onHoldBannerMessage": "Płatność nie powiodła się. Zaktualizuj metodę płatności, aby zachować aktywną subskrypcję.",
-      "updatePayment": "Zaktualizuj płatność",
-      "renewalPendingDesc": "Weryfikujemy odnowienie Twojej subskrypcji. Dostęp premium zostanie automatycznie przywrócony po potwierdzeniu.",
+      "onHoldDesc": "Twój dostęp jest wstrzymany. Wpisz kod dostępu, aby go przywrócić.",
+      "onHoldBannerMessage": "Twój dostęp jest wstrzymany. Wpisz kod dostępu, aby go przywrócić.",
+      "updatePayment": "Wpisz kod dostępu",
+      "renewalPendingDesc": "Sprawdzamy Twój dostęp. Po potwierdzeniu dostęp zostanie automatycznie przywrócony.",
       "refreshStatus": "Odśwież status",
-      "renewalFailedDesc": "Nie udało się zweryfikować odnowienia Twojej subskrypcji. Zarządzaj rozliczeniami lub skontaktuj się z pomocą techniczną, jeśli problem będzie się powtarzał.",
-      "manageBilling": "Zarządzaj rozliczeniami",
-      "lapsedDesc": "Twoja subskrypcja Pro wygasła. Subskrybuj ponownie, aby odzyskać dostęp premium.",
-      "resubscribe": "Subskrybuj ponownie",
+      "renewalFailedDesc": "Nie udało się zweryfikować Twojego dostępu. Wpisz kod dostępu lub skontaktuj się z pomocą techniczną, jeśli problem nadal występuje.",
+      "manageBilling": "Wpisz kod dostępu",
+      "lapsedDesc": "Twój dostęp do Penoptes zakończył się. Wpisz kod dostępu, aby odzyskać dostęp.",
+      "resubscribe": "Wpisz kod dostępu",
       "billingEmailBouncedMessage": "E-maile rozliczeniowe wysyłane na {{email}} są odrzucane. Zaktualizuj adres e-mail do rozliczeń, aby otrzymywać paragony i powiadomienia o płatnościach.",
       "fixBillingEmail": "Popraw e-mail rozliczeniowy",
       "billingEmailLabel": "Nowy e-mail rozliczeniowy",
@@ -2815,13 +2815,13 @@
       "billingEmailUpdateFailed": "Nie udało się zaktualizować adresu e-mail do rozliczeń. Spróbuj ponownie lub skontaktuj się z pomocą techniczną, jeśli problem się powtarza."
     },
     "checkoutFailureBanner": {
-      "message": "Nie można ukończyć płatności. Nie dokonano opłaty.",
+      "message": "Nie udało się zaktualizować dostępu.",
       "retry": "Spróbuj ponownie",
       "retrying": "Ponawianie…",
       "dismiss": "Odrzuć"
     },
     "checkoutPendingBanner": {
-      "message": "Nie udało się potwierdzić płatności. Jeśli została przez Ciebie zatwierdzona, plan uruchomi się automatycznie. Jeśli nie, spróbuj ponownie."
+      "message": "Nie udało się potwierdzić Twojego dostępu. Odśwież stronę, aby sprawdzić ponownie."
     },
     "proActivation": {
       "badge": "PRO",
@@ -3168,8 +3168,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Zaloguj się, aby wyeksportować dane pulpitu jako CSV, JSON lub PDF.",
-      "upgradeDesc": "Eksport danych (CSV, JSON, PDF) jest zawarty w Pro Business.",
-      "upgradeCta": "Przejdź na Pro Business",
+      "upgradeDesc": "Eksport danych (CSV, JSON, PDF) wymaga kodu dostępu.",
+      "upgradeCta": "Wpisz kod dostępu",
       "lockedAriaLabel": "Eksportuj dane — zablokowane. {{reason}}",
       "unlockedAnnouncement": "Eksport danych odblokowany.",
       "preparingPdf": "Przygotowywanie PDF…",
@@ -3178,7 +3178,7 @@
     "tabCap": {
       "signedOutDesc": "Obszary robocze bez logowania są ograniczone do {{cap}} kart pulpitu. Zaloguj się, aby dodać więcej.",
       "upgradeDesc": "Osiągnąłeś limit {{cap}} kart pulpitu.",
-      "upgradeCta": "Uaktualnij, aby uzyskać więcej",
+      "upgradeCta": "Wpisz kod dostępu",
       "lockedAriaLabel": "Dodaj kartę — zablokowane. {{reason}}",
       "unlockedAnnouncement": "Limit kart pulpitu zniesiony."
     },
@@ -3567,7 +3567,7 @@
       "countryMethodLabels": "Oznaczenia wydźwięku: {{method}}.",
       "countryMethodNoLabels": "Oznaczenia wydźwięku: jeszcze brak.",
       "howBuilt": "Jak powstaje ten widok",
-      "upgrade": "Przejdź na Pro",
+      "upgrade": "Wpisz kod dostępu",
       "gateDescription": "Relacje według krajów są częścią Pro. Zobacz, jak media z każdego kraju relacjonowały dowolny kraj i skąd zabrakło relacji.",
       "noOutletFromRegion": "Żadne medium z regionu {{region}} nie relacjonowało kraju {{country}} w tym okresie.",
       "intlOrganisations": "Organizacje międzynarodowe",
@@ -4959,8 +4959,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Agent widgetu PRO niedostępny. Sprawdź PRO_WIDGET_KEY na serwerze.",
     "preflightInvalidProKey": "Klucz PRO odrzucony. Zaktualizuj wm-pro-key i przeładuj.",
-    "preflightProSubscriptionRequired": "Wymagana subskrypcja Pro. Jeśli właśnie dokonałeś aktualizacji, odśwież stronę; w innym razie skontaktuj się z pomocą techniczną.",
-    "preflightProRequired": "Wymagana subskrypcja Pro, aby korzystać z Konstruktora Widgetów. Uaktualnij, aby odblokować.",
+    "preflightProSubscriptionRequired": "Wymagany jest dostęp. Jeśli właśnie wpisano kod dostępu, odśwież stronę; w innym razie skontaktuj się z pomocą techniczną.",
+    "preflightProRequired": "Konstruktor Widgetów wymaga dostępu. Wpisz kod dostępu, aby go odblokować.",
     "examples": {
       "oilGold": "Pokaż mi dzisiejszą cenę ropy naftowej w stosunku do złota",
       "cryptoMovers": "Utwórz widget dla głównych zmian kryptowalut w ciągu ostatnich 24 godzin",
@@ -4984,8 +4984,8 @@
     "lockedDesc": "Wymaga klucza licencji Penoptes",
     "signInToUnlock": "Zaloguj się, aby odblokować funkcje premium",
     "signIn": "Zaloguj się, aby odblokować",
-    "upgradeDesc": "Przejdź na Pro, aby uzyskać pełny dostęp do analityki premium",
-    "upgradeToPro": "Przejdź na Pro",
+    "upgradeDesc": "Wpisz kod dostępu, aby uzyskać pełny dostęp do analityki premium",
+    "upgradeToPro": "Wpisz kod dostępu",
     "features": {
       "orefSirens1": "Alerty rakietowe i rakietowe Izraela w czasie rzeczywistym",
       "orefSirens2": "Mapowanie stref syren z klasyfikacją zagrożeń",
@@ -5000,7 +5000,7 @@
     "createAccount": "Utwórz konto",
     "freeReason": "Za darmo: zapisz układ i alerty",
     "settings": "Ustawienia",
-    "planBilling": "Plan i rozliczenia",
+    "planBilling": "Dostęp",
     "passkeyOffer": {}
   },
   "mcp": {
@@ -5514,8 +5514,8 @@
     "notFilteredGlobal": "Dane globalne: nie filtrowane według kraju",
     "notFilteredYet": "Nie filtrowane jeszcze według kraju",
     "gateSignedOutDesc": "Zaloguj się, aby skoncentrować kartę tablicy na krajach, które monitorujesz.",
-    "gateUpgradeDesc": "Skoncentrowanie karty na wybranych krajach dostępne jest w planach Pro Business, API Business i Enterprise.",
-    "gateUpgradeCta": "Uaktualnij",
+    "gateUpgradeDesc": "Skupienie karty na wybranych krajach wymaga kodu dostępu.",
+    "gateUpgradeCta": "Wpisz kod dostępu",
     "tabButton": "Fokus",
     "tabButtonTitle": "Skoncentruj tę kartę na wybranych krajach",
     "tabButtonTitleActive": "Edytuj fokus tej karty",
@@ -5642,7 +5642,7 @@
     "errOutsideWindow": "{{name}}: daty muszą przypadać w oknie podróży.",
     "errInvalid": "Nie można było zbudować szkicu z tej podróży:",
     "errAuth": "Zaloguj się ponownie, aby zbudować szkic.",
-    "errUpgrade": "Ocena podróży jest dostępna w planach Pro Business, API Business i Enterprise.",
+    "errUpgrade": "Ocena podróży wymaga kodu dostępu.",
     "errBusy": "Zbyt wiele żądań. Spróbuj ponownie za minutę.",
     "errUnavailable": "Dane na potrzeby szkicu są niedostępne. Spróbuj ponownie za minutę.",
     "errGeneric": "Nie można było zbudować szkicu. Spróbuj ponownie.",
@@ -6093,34 +6093,34 @@
       "empty": "Brak pasujących ustawień"
     },
     "account": {
-      "intro": "Sprawdź bieżący plan i zarządzaj szczegółami płatności, fakturami lub anulowaniem.",
+      "intro": "Sprawdź swój obecny dostęp i wpisz kod dostępu.",
       "planFree": "Bezpłatny",
       "planPremium": "Premium",
       "external": {
         "heading": "Dostęp Premium",
-        "desc": "Ten dostęp nie jest rozliczany przez konto Penoptes. Brak dostępnych metod płatności ani faktur."
+        "desc": "Ten dostęp pochodzi z kodu dostępu lub klucza gościa."
       },
       "checking": {
-        "heading": "Sprawdzanie planu…",
+        "heading": "Sprawdzanie dostępu…",
         "desc": "To zwykle zajmuje tylko chwilę."
       },
       "status": {
         "cancelScheduled": "Anulowanie zaplanowane — dostęp do {{date}}",
         "renews": "Odnowienie: {{date}}",
-        "onHold": "Wstrzymane — zaktualizuj metodę płatności",
+        "onHold": "Twój dostęp jest wstrzymany. Wpisz kod dostępu, aby go przywrócić",
         "cancelled": "Anulowano — dostęp do {{date}}",
         "expired": "Wygasło",
-        "unknown": "Szczegóły bieżącego planu znajdziesz w sekcji Zarządzaj rozliczeniami.",
-        "ownerManaged": "Rozliczeniami zarządza właściciel Twojego planu."
+        "unknown": "Szczegóły obecnego dostępu znajdziesz w sekcji Dostęp.",
+        "ownerManaged": "Dostępem zarządza właściciel Twojego konta."
       },
-      "upgradeToBusiness": "Uaktualnij do Business",
+      "upgradeToBusiness": "Wpisz kod dostępu",
       "unavailable": {
         "heading": "Status planu niedostępny",
         "desc": "Nie mogliśmy zweryfikować bieżącego planu. Spróbuj ponownie lub wyświetl plany w nowej karcie."
       },
       "free": {
         "heading": "Penoptes Bezpłatny",
-        "desc": "Twój obecny plan to Bezpłatny. Uaktualnij, aby uzyskać dostęp do wszystkich paneli, analizy AI i priorytetowego odświeżania danych."
+        "desc": "Twój obecny plan to Bezpłatny. Wpisz kod dostępu, aby uzyskać dostęp do wszystkich paneli, analizy AI i priorytetowego odświeżania danych."
       },
       "portal": {
         "openFailed": "Nie udało się otworzyć portalu rozliczeń. Zezwól na wyskakujące okienka i spróbuj ponownie.",
@@ -6128,9 +6128,9 @@
       },
       "deletion": {
         "heading": "Usuń konto",
-        "desc": "Trwale usuń to konto Penoptes. Subskrypcje są anulowane natychmiast, bez zwrotu środków za pozostały opłacony z góry okres. Klucze API, klucze osadzania i tokeny MCP przestają działać. Dokumentacja rozliczeniowa potrzebna do celów księgowych, sporów i żądań wynikających z przepisów prawa jest przechowywana wraz z zawartymi w niej danymi kontaktowymi klienta; nie wskazuje już Twojego konta logowania, choć dzienniki webhooków dostawcy płatności zapisane przed usunięciem zachowują identyfikatory, z którymi zostały dostarczone. Preferencje pulpitu nawigacyjnego i sekrety aplikacji desktopowej w systemowym pęku kluczy (Keychain) na tym urządzeniu nie są usuwane zdalnie.",
+        "desc": "Trwale usuń to konto Penoptes. Dostęp kończy się natychmiast. Klucze API, klucze osadzania i tokeny MCP przestają działać. Dokumentacja rozliczeniowa potrzebna do celów księgowych, sporów i żądań wynikających z przepisów prawa jest przechowywana wraz z zawartymi w niej danymi kontaktowymi klienta; nie wskazuje już Twojego konta logowania, choć dzienniki webhooków dostawcy płatności zapisane przed usunięciem zachowują identyfikatory, z którymi zostały dostarczone. Preferencje pulpitu nawigacyjnego i sekrety aplikacji desktopowej w systemowym pęku kluczy (Keychain) na tym urządzeniu nie są usuwane zdalnie.",
         "dialogTitle": "Usunąć to konto?",
-        "dialogCopy": "Tej operacji nie można cofnąć. Subskrypcje zostaną anulowane, klucze natychmiast przestaną działać, a dokumentacja rozliczeniowa zostanie zachowana do celów księgowych, sporów i żądań wynikających z przepisów prawa — wraz z zawartymi w niej danymi kontaktowymi. Następnie wyloguj się na innych urządzeniach i wyczyść dane witryny na tym urządzeniu — serwer nie ma do nich dostępu.",
+        "dialogCopy": "Tej operacji nie można cofnąć. Dostęp się zakończy, klucze natychmiast przestaną działać, a dokumentacja rozliczeniowa zostanie zachowana do celów księgowych, sporów i żądań wynikających z przepisów prawa — wraz z zawartymi w niej danymi kontaktowymi. Następnie wyloguj się na innych urządzeniach i wyczyść dane witryny na tym urządzeniu — serwer nie ma do nich dostępu.",
         "phraseLabel": "Wpisz {{phrase}}, aby potwierdzić",
         "deleted": "Konto usunięte. Wyloguj się na innych urządzeniach i wyczyść dane witryny tego urządzenia.",
         "failed": "Usunięcie konta nie powiodło się. Spróbuj ponownie."

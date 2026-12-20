@@ -305,7 +305,7 @@ function showSignInView(message: string | null): void {
     'signInSubtitle',
     isCheckoutReturn
       ? 'Sign in with the Penoptes account you used for checkout to verify your Pro activation.'
-      : 'Sign in with the Penoptes account connected to your MCP client to view your eligible Pro plan options and activate instant access.',
+      : 'Sign in with the invited Penoptes account connected to your MCP client, then enter an access code.',
   );
   showOnly('signInView');
   const msgEl = $('signInMessage');
@@ -376,7 +376,7 @@ function renderEligibleView(payload: Extract<UpgradeContextPayload, { status: 'e
     );
   }
   const btn = $('checkoutBtn') as HTMLButtonElement;
-  btn.textContent = `Upgrade to Pro ($${offer.priceFormatted}${periodSuffix})`;
+  btn.textContent = 'Enter access code';
   btn.disabled = false;
   $('checkoutError').hidden = true;
   showOnly('eligibleView');
@@ -474,7 +474,7 @@ function applyContextVerdict(
       return;
     case 'ineligible_chatgpt':
       renderIneligibleView(
-        'Manage your account on WorldMonitor',
+        'Manage your account on Penoptes',
         'This upgrade link is not available for ChatGPT connections.',
         { label: 'Open Penoptes Dashboard', href: 'https://app.penoptes.space/dashboard' },
       );
@@ -484,7 +484,7 @@ function applyContextVerdict(
         'Connect an MCP client first',
         'This upgrade route is only available for accounts connected through a supported MCP client (such as Claude, Codex, or Cursor). Connect your MCP client first, or view public plans on our pricing page.',
         { label: 'Connect an MCP client', href: 'https://app.penoptes.space/docs/mcp-quickstart' },
-        { label: 'View public plans', href: 'https://app.penoptes.space/pro' },
+        { label: 'Enter access code', href: 'https://app.penoptes.space/access' },
       );
       return;
     case 'ineligible_billing_state':

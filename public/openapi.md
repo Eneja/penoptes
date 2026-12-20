@@ -25,13 +25,13 @@ The YAML and JSON forms describe the same API: identical paths, operations, para
 
 ## Related descriptors
 
-- **Commerce / pricing endpoints** live in a separate spec (kept out of the root bundle for size): https://app.penoptes.space/docs/openapi/CommerceService.openapi.yaml
-- **API catalog (RFC 9727):** https://penoptes.space/.well-known/api-catalog — a linkset that enumerates the REST API, MCP server, OpenAPI spec, pricing, support, and status surfaces.
+- **Unused commerce endpoints** live in a separate spec (kept out of the root bundle for size): https://app.penoptes.space/docs/openapi/CommerceService.openapi.yaml
+- **API catalog (RFC 9727):** https://penoptes.space/.well-known/api-catalog — a linkset that enumerates the REST API, MCP server, OpenAPI spec, access, support, and status surfaces.
 - **Human documentation:** https://app.penoptes.space/docs/documentation
 
 ## Authentication
 
-Send the header `X-WorldMonitor-Key: wm_<40-hex>` on protected REST data calls (requires an API plan; issue a key at https://app.penoptes.space/pro); discovery routes are public. Always send a descriptive `User-Agent` — the edge firewall challenges generic library agents (`curl/*`, `python-requests/*`), and a 403 means "retry with a real UA", not "endpoint missing". Protected REST endpoints require API Starter (60 requests/minute, 1,000 units/day), API Business (300 requests/minute, 10,000 units/day), or Enterprise (300 requests/minute default, custom contract limits); live MCP calls drawn from an API plan's daily pool cost 2–5 units (5 for `get_airspace`). A user's API keys share that user's REST rate-limit bucket and daily meter, while OAuth MCP sessions use a separate per-user MCP limiter (Pro and Pro Business include 60 requests/minute for MCP only, with no REST API access); Enterprise account pools share a single budget across members and MCP. Honor `Retry-After` on 429. Full matrix: https://app.penoptes.space/docs/usage-auth · pricing: [pricing.md](https://app.penoptes.space/pricing.md) · walkthrough: [auth.md](https://app.penoptes.space/auth.md)
+Send the header `X-WorldMonitor-Key: wm_<40-hex>` on protected REST data calls (requires an access code; issue a key at https://app.penoptes.space/access); discovery routes are public. Always send a descriptive `User-Agent` — the edge firewall challenges generic library agents (`curl/*`, `python-requests/*`), and a 403 means "retry with a real UA", not "endpoint missing". Protected REST endpoints require API Starter (60 requests/minute, 1,000 units/day), API Business (300 requests/minute, 10,000 units/day), or Enterprise (300 requests/minute default, custom contract limits); live MCP calls drawn from an API plan's daily pool cost 2–5 units (5 for `get_airspace`). A user's API keys share that user's REST rate-limit bucket and daily meter, while OAuth MCP sessions use a separate per-user MCP limiter (Pro and Pro Business include 60 requests/minute for MCP only, with no REST API access); Enterprise account pools share a single budget across members and MCP. Honor `Retry-After` on 429. Full matrix: https://app.penoptes.space/docs/usage-auth · pricing: [access](https://app.penoptes.space/access) · walkthrough: [auth.md](https://app.penoptes.space/auth.md)
 
 ## Use it
 

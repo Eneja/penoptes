@@ -98,9 +98,9 @@ describe('MCP upgrade attribution constants', () => {
     // otherwise find only in the AS metadata or auth.md.
     const { nextStep } = buildMcpStructuredDenial({ reason: 'no-account' }).data;
     assert.match(nextStep, /OAuth/);
-    assert.match(nextStep, /free account/);
+    assert.match(nextStep, /invited Penoptes account/);
     assert.match(nextStep, /get_sources/);
-    assert.ok(nextStep.indexOf('get_sources') < nextStep.indexOf('Pro'), 'free paths come first');
+    assert.ok(nextStep.indexOf('get_sources') < nextStep.indexOf('access code'), 'free paths come first');
   });
 
   it('the four constant-copy reasons emit exactly the three original fields', () => {

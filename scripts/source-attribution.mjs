@@ -1594,6 +1594,13 @@ const EXCLUDED_HOSTS = new Set([
   'live.dodopayments.com',
   'customer.dodopayments.com',
   'worldmonitor.mintlify.dev',
+  // Upstream World Monitor hosts appear only in recorded SEO research and in
+  // the collectors that read it (scripts/seo-gsc-collect.mjs). They are not
+  // ingested datasets.
+  'worldmonitor.app',
+  'www.worldmonitor.app',
+  'tech.worldmonitor.app',
+  'status.worldmonitor.app',
   'discord.com',
   'slack.com',
   'api.notion.com',

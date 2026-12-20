@@ -25,19 +25,6 @@ RUN --mount=type=bind,source=package.json,target=package.json \
     --mount=type=bind,source=scripts/vendor,target=scripts/vendor \
     npm ci --include=dev --ignore-scripts
 
-# pro-test's own lockfile, which `npm run build:pro` below would otherwise
-# install after every source change. Its install key hashes every file under
-# vendor/ and every npm_config_* setting; npm exec sets the same npm_config_*
-# values as npm run, so build:pro logs "reusing node_modules installed from
-# the same inputs" instead of running npm ci again.
-RUN --mount=type=bind,source=package.json,target=package.json \
-    --mount=type=bind,source=vendor,target=vendor \
-    --mount=type=bind,source=scripts/install-nested-deps.mjs,target=scripts/install-nested-deps.mjs \
-    --mount=type=bind,source=pro-test/package.json,target=pro-test/package.json \
-    --mount=type=bind,source=pro-test/package-lock.json,target=pro-test/package-lock.json \
-    --mount=type=bind,source=pro-test/.npmrc,target=pro-test/.npmrc \
-    npm exec -c 'node scripts/install-nested-deps.mjs pro-test'
-
 # Copy source and build.
 COPY . .
 
@@ -49,25 +36,19 @@ ARG VITE_WS_API_URL=https://api.penoptes.space
 ENV VITE_VARIANT=${VITE_VARIANT}
 ENV VITE_WS_API_URL=${VITE_WS_API_URL}
 
-# The crawlable-corpus step runs the source-attribution drift gate. Inventory
-# facts write untracked .js into api/, so the gate must see the pristine
-# checkout first (#7435). tsc + vite stay later so they copy the generated
-# assets into dist/.
-RUN npm run build:crawlable-corpus && npm run build:sitemap
+# Penoptes does not build the marketing and search pages into the app.
+# The source-attribution drift gate still runs against the pristine checkout,
+# before generate-inventory-facts writes untracked .js into api/.
+RUN npm run sources:check
 
 # Generated inventory assets are intentionally untracked. Recreate them in the
 # clean release image before Vite copies public/ into dist/.
 RUN node scripts/generate-inventory-facts.mjs
 
-# public/pro/ is a build product, not committed bytes (#6898), and
-# docker/nginx.conf.template routes `location ^~ /pro` + `/pro/assets/` — so
-# unlike /blog (deliberately skipped here) the image must build pro-test or it
-# serves a 404 behind a live route. build:pro installs pro-test's own lockfile.
 ARG VITE_ANALYTICS_ENABLED=false
 ARG VITE_LIVE_MEDIA_PANELS_ENABLED=true
 ARG VITE_COUNTRY_OVERRIDES_URL
 ARG VITE_PMTILES_URL
-RUN npm run build:pro
 
 # tsc + vite build directly like the sidecar image's builder. `npm run build`
 # would chain build:blog (blog-site has its own lockfile, not installed here)
@@ -79,11 +60,8 @@ RUN test -s dist/product-facts.json
 # and falls back to it from `location /` — so if the rename ever changes, every
 # route in the image serves a 404 while every other assertion here still passes.
 RUN test -s dist/dashboard.html
-# Assert the /pro pages survived the public/ -> dist/ copy. build:pro succeeding
-# proves public/pro/ exists; it does NOT prove Vite copied it, and nginx routes
-# `location ^~ /pro` regardless (#6898). Without this an outDir/publicDir change
-# ships a green image that 404s behind a live route.
-RUN test -s dist/pro/index.html && test -s dist/pro/welcome.html
+# Penoptes redirects /pro to the access page and does not ship the /pro pages.
+RUN test ! -e dist/pro/index.html
 # nginx.conf.template's error_page points 5xx at /500.html; if the copy ever
 # breaks, nginx silently falls back to its stock error page.
 RUN test -s dist/500.html

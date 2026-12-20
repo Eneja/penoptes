@@ -70,7 +70,7 @@ Without an Enterprise contract account, the REST and MCP halves today reserve ag
 
 `get_mcp_allowance({})` reads the current verified account counters without spending daily allowance, even at the daily cap. It uses the shared 192/minute protocol bucket and requires user-bound OAuth or `wm_…` credentials. The same snapshot is available at `worldmonitor://account/mcp-allowance`. Account selectors and `panel_request` are rejected. Unreadable counters return an error, never a zero snapshot. `sharedWithRestApi` states whether `used` also includes REST traffic; account totals do not identify individual callers.
 
-`allowance-exhausted` and `upgrade-required` denials name the next plan in `recommendedPlan` when a self-serve plan sits one step up: in `error.data` on clients before protocol `2025-11-25`, and in `result._meta["worldmonitor/refusal"]` on the HTTP 200 `isError` tool result from `2025-11-25` on. `quota-exceeded` denials are HTTP 429 JSON-RPC errors at every protocol version and carry `recommendedPlan` in `error.data` when a self-serve plan sits one step up. A free account calling through a `wm_` key gets an API-plan `upgradeUrl` and no `recommendedPlan`. ChatGPT and the Claude Directory URL (`/mcp/claude`) get neither field. No MCP tool creates a checkout: the user opens the `upgradeUrl` from the denial and pays in a browser. Afterwards `get_mcp_allowance` reports the paid limit without re-authorization.
+`allowance-exhausted` and `upgrade-required` denials name the next plan in `recommendedPlan` when a self-serve plan sits one step up: in `error.data` on clients before protocol `2025-11-25`, and in `result._meta["worldmonitor/refusal"]` on the HTTP 200 `isError` tool result from `2025-11-25` on. `quota-exceeded` denials are HTTP 429 JSON-RPC errors at every protocol version and carry `recommendedPlan` in `error.data` when a self-serve plan sits one step up. A account without an access code calling through a `wm_` key gets an API-plan `upgradeUrl` and no `recommendedPlan`. ChatGPT and the Claude Directory URL (`/mcp/claude`) get neither field. No MCP tool creates a checkout: the user opens the `upgradeUrl` from the denial and pays in a browser. Afterwards `get_mcp_allowance` reports the paid limit without re-authorization.
 
 ## Enterprise contract accounts
 
@@ -122,7 +122,7 @@ Dashboard and direct REST AI operations use a separate daily budget from MCP. Th
 
 Free and signed-out dashboard users keep the normal keyword/cache fallback for feed enrichment; they do not consume the paid direct-AI budget. These limits are independent of the MCP allowances above.
 
-Signed-out callers are rejected outright, and Pro-gated AI routes deny free accounts before any spend. Separately from these plan allowances, a small non-plan safety floor of **50 requests/day** applies to any caller whose paid entitlement cannot be confirmed at request time — a lapsed subscription, or a transient entitlement-lookup outage. It exists so an outage degrades gracefully instead of rejecting paying customers; it is not an allowance any plan includes, and it is never larger than the smallest paid allowance.
+Signed-out callers are rejected outright, and Pro-gated AI routes deny accounts without an access code before any spend. Separately from these plan allowances, a small non-plan safety floor of **50 requests/day** applies to any caller whose paid entitlement cannot be confirmed at request time — a lapsed subscription, or a transient entitlement-lookup outage. It exists so an outage degrades gracefully instead of rejecting paying customers; it is not an allowance any plan includes, and it is never larger than the smallest paid allowance.
 
 ## Stock backtest provider-work quota
 
@@ -253,7 +253,7 @@ When a paid user approaches or exceeds one of these limits, Penoptes records a c
 
 If the notice is still current, a Resend-backed lifecycle sends an email at a bounded cadence. The email and dashboard notice explain the current usage, the relevant plan limit, and the available options: reduce traffic, wait for reset, upgrade when a self-serve path exists, or contact support when the next tier is not self-serve.
 
-Penoptes does **not** automatically upgrade a user, charge for overages, or move a customer into API Business because they crossed a cap. Any future hard enforcement for paid plans must first pass the internal `apiPlanLimitNotices.getEnforcementReadiness` gate: no stale usage source, no pending/failed email, and no blocked self-serve upgrade path.
+Penoptes does **not** automatically upgrade a user, charge for overages, or move a customer into API Business because they crossed a cap. Any future hard enforcement for access codes must first pass the internal `apiPlanLimitNotices.getEnforcementReadiness` gate: no stale usage source, no pending/failed email, and no blocked self-serve upgrade path.
 
 ## Hard caps (not soft limits)
 

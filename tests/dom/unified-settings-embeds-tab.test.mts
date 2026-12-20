@@ -123,7 +123,7 @@ vi.mock('@/services/billing', () => ({
 vi.mock('@/services/billing-state', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/billing-state')>()),
   deriveBillingUxState: () => 'active',
-  getReactivationHref: () => '/pro#pricing',
+  getReactivationHref: () => '/access',
 }));
 
 vi.mock('@/services/api-keys', () => ({
@@ -247,7 +247,7 @@ describe('Settings -> Embeds page gating', () => {
     expect(panel('embeds')).not.toBeNull();
     expect(panel('embeds')?.textContent).toContain('Create Embed Key');
     openPage('api-keys');
-    expect(panel('api-keys')?.textContent).toContain('Upgrade to API Starter');
+    expect(panel('api-keys')?.textContent).toContain('Enter access code');
   });
 
   it('shows the page for a verified Clerk PRO role before Convex entitlement hydration', () => {

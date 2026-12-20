@@ -338,9 +338,8 @@ export function getBillingGateOverride(state: BillingUxState): BillingGateOverri
  * controls the pricing page's monthly/annual preference; checkout still
  * resolves the product from the live pricing catalog.
  */
-export function getReactivationHref(planKey?: string | null): string {
-  const planParam = planKey
-    ? `?wm_reactivate_plan=${encodeURIComponent(planKey)}`
-    : '';
-  return `/pro${planParam}#pricing`;
+export function getReactivationHref(_planKey?: string | null): string {
+  // Penoptes has no paid plans; returning users enter an access code.
+  // Relative, because gate actions prefix this path with the web app origin.
+  return '/access';
 }

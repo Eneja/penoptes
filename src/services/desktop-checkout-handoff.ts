@@ -7,7 +7,12 @@ import {
   type DesktopCheckoutHandoff,
 } from '../../shared/desktop-checkout-handoff';
 
-const PRO_HOSTS = new Set([new URL(WEB_APP_ORIGIN).hostname, `www.${new URL(WEB_APP_ORIGIN).hostname}`]);
+// The Penoptes app is served from app.penoptes.space; the apex and www hosts also belong to it.
+const PRO_HOSTS = new Set([
+  new URL(WEB_APP_ORIGIN).hostname,
+  'penoptes.space',
+  'www.penoptes.space',
+]);
 const CLERK_READY_TIMEOUT_MS = 3_000;
 
 async function currentDesktopAccount(): Promise<DesktopCheckoutHandoff> {

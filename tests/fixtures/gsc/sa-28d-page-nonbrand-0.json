@@ -2,7 +2,7 @@
   "rows": [
     {
       "keys": [
-        "https://app.penoptes.space/"
+        "https://www.worldmonitor.app/"
       ],
       "clicks": 2,
       "impressions": 150,
@@ -11,7 +11,7 @@
     },
     {
       "keys": [
-        "https://tech.penoptes.space/dashboard"
+        "https://tech.worldmonitor.app/dashboard"
       ],
       "clicks": 1,
       "impressions": 40,
@@ -20,7 +20,7 @@
     },
     {
       "keys": [
-        "https://app.penoptes.space/countries/france/"
+        "https://www.worldmonitor.app/countries/france/"
       ],
       "clicks": 0,
       "impressions": 44,

@@ -651,7 +651,7 @@ const RENDER = `
 `;
 
 export const NATURAL_DISASTERS_APP_HTML = buildAppHtml({
-  title: 'Natural Disasters — WorldMonitor',
+  title: 'Natural Disasters — Penoptes',
   appName: 'worldmonitor-natural-disasters',
   styles: STYLES,
   body: BODY,

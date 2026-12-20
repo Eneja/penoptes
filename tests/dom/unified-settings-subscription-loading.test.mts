@@ -182,15 +182,15 @@ describe('UnifiedSettings subscription loaded-vs-absent (#6772)', () => {
   it('shows the pending state (not invitee copy) while the subscription watch is unresolved', () => {
     subscriptionLoaded = false;
     const html = (settings as unknown as SettingsInternals).renderUpgradeSection();
-    expect(html).toContain('Checking your plan');
+    expect(html).toContain('Checking your access');
     expect(html).not.toContain('managed by your plan owner');
   });
 
   it('shows the Business-invitee copy once the watch settles to a null subscription', () => {
     subscriptionLoaded = true;
     const html = (settings as unknown as SettingsInternals).renderUpgradeSection();
-    expect(html).toContain('Billing is managed by your plan owner');
-    expect(html).not.toContain('Checking your plan');
+    expect(html).toContain('Access is managed by your account owner');
+    expect(html).not.toContain('Checking your access');
   });
 
   it('shows the active plan and Manage Billing when the watch settles to a present subscription', () => {
@@ -206,8 +206,9 @@ describe('UnifiedSettings subscription loaded-vs-absent (#6772)', () => {
       renewalVerificationState: null,
     };
     const html = (settings as unknown as SettingsInternals).renderUpgradeSection();
-    expect(html).toContain('Manage Billing');
-    expect(html).not.toContain('Checking your plan');
+    expect(html).not.toContain('Manage Billing');
+    expect(html).not.toMatch(/switch-to-|upgrade-to-pro-business-btn/);
+    expect(html).not.toContain('Checking your access');
     expect(html).not.toContain('managed by your plan owner');
   });
 });

@@ -538,6 +538,10 @@ export function isWorldMonitorUrl(value) {
       && (
         url.hostname === 'penoptes.space'
         || url.hostname.endsWith('.penoptes.space')
+        // Committed research under docs/research/seo-ai-visibility records
+        // observations of the upstream World Monitor site.
+        || url.hostname === 'worldmonitor.app'
+        || url.hostname.endsWith('.worldmonitor.app')
       );
   } catch {
     return false;
@@ -1756,7 +1760,7 @@ export function formatScorecardMarkdown(scorecard) {
     '2. Record UTC date/time, country-level geography, locale, device, and whether the',
     '   surface was signed-out or signed-in. Do not record account identifiers or prompts',
     '   unrelated to this reviewed query set.',
-    '3. Count a direct citation only when the answer links to a `penoptes.space` URL.',
+    `3. Count a direct citation only when the answer links to a \`${(scorecard.querySet?.queries ?? []).some((query) => /\bworld monitor\b/i.test(query.query ?? '')) ? 'worldmonitor.app' : 'penoptes.space'}\` URL.`,
     '   A mention supported only by a directory, review, or social post is not a direct citation.',
     '4. Export Search Console/Bing data through supported product exports or APIs. Do not',
     '   scrape search-result pages or commit property IDs, tokens, or credentials.',

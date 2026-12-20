@@ -59,7 +59,7 @@ Semantic search over the stored history, ranked by similarity to a free-text que
 | `limit` | integer | no | Maximum matches. MCP returns 16 when omitted and caps at 16 to stay within its output budget |
 
 - **API endpoint:** `POST /api/intelligence/v1/search-intel-history`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — embeds the query, then ranks the history store. Edge-runtime timeout: **12.0s**.
 - **Cost note:** every call spends one embeddings round-trip, so the route is rate-limited fail-closed. Prefer one well-phrased query over several near-duplicates.
 
@@ -100,7 +100,7 @@ A `region` reads each member country and merges them into one newest-first page.
 | `limit` | integer | no | Maximum events. Returns 40 when omitted and caps at 40 — the schema declares `maximum: 40`, and larger values are rejected |
 
 - **API endpoint:** `GET /api/intelligence/v1/get-intel-timeline`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — one store read, no embedding. Edge-runtime timeout: **8.0s**.
 
 <CodeGroup>
@@ -136,7 +136,7 @@ Leaving `country` unset is usually the right choice — a precedent elsewhere is
 | `limit` | integer | no | Maximum precedents. MCP returns 8 when omitted and caps at 8 to stay within its output budget |
 
 - **API endpoint:** `POST /api/intelligence/v1/get-similar-events`
-- **Access:** `subscription` — requires a Pro subscription. RPC tool: no `summary` argument (use `jmespath` to trim the response).
+- **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
 - **Kind:** live RPC — embeds the situation text, then ranks the history store. Edge-runtime timeout: **12.0s**.
 - **Cost note:** embeddings-backed like `search_intel_history`, so the same fail-closed rate policy applies.
 
