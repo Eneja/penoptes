@@ -79,6 +79,19 @@ describe('docs-stats api endpoint inventory', () => {
     assertRealTreeUntouched(probeName);
   });
 
+  it('still computes inventory stats when .github/workflows is absent from the checkout', async () => {
+    const baseline = computeStats();
+    assert.ok(baseline.workflowCount > 0, 'the repository checkout should contain workflow files');
+    await withStatsRoot(async (sandbox) => {
+      rmSync(resolve(sandbox, '.github', 'workflows'), { recursive: true, force: true });
+      const stats = computeStats();
+      assert.deepEqual(stats.workflows, []);
+      assert.equal(stats.workflowCount, 0);
+      assert.equal(stats.apiEndpointEntries, baseline.apiEndpointEntries);
+    }, { copyEntries: ['api', 'public', '.github'] });
+    assert.equal(computeStats().workflowCount, baseline.workflowCount);
+  });
+
   it('restores the real root when the sandbox callback throws', async () => {
     const before = computeStats().apiEndpointEntries;
     await assert.rejects(

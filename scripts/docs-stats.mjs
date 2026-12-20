@@ -1084,7 +1084,13 @@ function computeStats({ sourceAttribution: suppliedAttribution } = {}) {
   const locales = localeCodes.length;
 
   // ---- CI workflows (.github/workflows/*.yml) ----
-  const workflows = filesIn('.github/workflows').filter((f) => f.endsWith('.yml') || f.endsWith('.yaml')).sort();
+  // A deployment checkout can lack .github/workflows. The workflow list only
+  // feeds documentation checks, and postinstall generates inventory facts from
+  // these stats, so a missing directory must not fail dependency installation.
+  const workflows = readdirPresentSync(join(rootOf(), '.github/workflows'))
+    .filter((e) => e.isFile() && (e.name.endsWith('.yml') || e.name.endsWith('.yaml')))
+    .map((e) => e.name)
+    .sort();
 
   // ---- Freshness-tracked sources (src/services/data-freshness.ts) ----
   const dfs = read('src/services/data-freshness.ts');
