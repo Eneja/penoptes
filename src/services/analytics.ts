@@ -883,11 +883,13 @@ export function trackContentHandoff(): void {
 }
 
 /**
- * Self-hosted builds set VITE_ANALYTICS_ENABLED=false to keep the Umami
- * script off the page (#11477). Read per call so tests can stub the env.
+ * Umami is opt-in: a Vite build loads the script only with
+ * VITE_ANALYTICS_ENABLED=true, so a deployment without its own collector never
+ * beacons anywhere. Outside Vite (node tests) there is no env and the loader
+ * stays exercisable. Read per call so tests can stub the env.
  */
 function isAnalyticsBuildEnabled(): boolean {
-  return typeof import.meta.env === 'undefined' || import.meta.env.VITE_ANALYTICS_ENABLED !== 'false';
+  return typeof import.meta.env === 'undefined' || import.meta.env.VITE_ANALYTICS_ENABLED === 'true';
 }
 
 // ---------------------------------------------------------------------------

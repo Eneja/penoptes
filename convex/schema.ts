@@ -3008,4 +3008,47 @@ export default defineSchema({
     .index("by_resolvedAt", ["resolvedAt"])
     .index("by_domain_resolvedAt", ["domain", "resolvedAt"])
     .index("by_investigationId", ["investigationId"]),
+
+  // Penoptes invite access. Codes are stored only as SHA-256 hashes.
+  accessCodes: defineTable({
+    codeHash: v.string(),
+    codePrefix: v.string(),
+    label: v.string(),
+    planKey: v.string(),
+    expiresAt: v.optional(v.number()),
+    maxUses: v.number(),
+    useCount: v.number(),
+    createdAt: v.number(),
+    createdBy: v.string(),
+    revokedAt: v.optional(v.number()),
+  })
+    .index("by_codeHash", ["codeHash"])
+    .index("by_createdAt", ["createdAt"]),
+
+  accessCodeRedemptions: defineTable({
+    codeId: v.id("accessCodes"),
+    userId: v.string(),
+    planKey: v.string(),
+    expiresAt: v.optional(v.number()),
+    redeemedAt: v.number(),
+    revokedAt: v.optional(v.number()),
+  })
+    .index("by_codeId", ["codeId"])
+    .index("by_userId", ["userId"])
+    .index("by_codeId_userId", ["codeId", "userId"]),
+
+  // Bare guest keys (`pnx_…`) unlock one browser. Stored as SHA-256 hashes.
+  guestKeys: defineTable({
+    keyHash: v.string(),
+    keyPrefix: v.string(),
+    label: v.string(),
+    planKey: v.string(),
+    expiresAt: v.optional(v.number()),
+    createdAt: v.number(),
+    createdBy: v.string(),
+    lastUsedAt: v.optional(v.number()),
+    revokedAt: v.optional(v.number()),
+  })
+    .index("by_keyHash", ["keyHash"])
+    .index("by_createdAt", ["createdAt"]),
 });

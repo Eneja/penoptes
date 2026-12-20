@@ -299,7 +299,36 @@ export async function requirePremiumRpcAccess<T extends RpcApiErrorLike>(
 /**
  * Resolves premium status and the user-bound identity for spend controls.
  */
+async function guestKeyPremiumIdentity(request: Request): Promise<PremiumCallerIdentity | null> {
+  const { guestGrantForRequest, GUEST_PRINCIPAL_PREFIX } = await import('./penoptes-access');
+  const grant = await guestGrantForRequest(request);
+  if (!grant?.id || (grant.tier ?? 0) < 1) return null;
+  if (isApiOnlyPath(new URL(request.url).pathname) && (grant.features as { apiAccess?: boolean } | undefined)?.apiAccess !== true) {
+    return DENIED;
+  }
+  return {
+    isPremium: true,
+    userId: `${GUEST_PRINCIPAL_PREFIX}${grant.id}`,
+    kind: 'bearer',
+    quotaExempt: false,
+    directLlmDailyLimit: resolveActiveDirectLlmLimit({
+      planKey: grant.planKey ?? 'free',
+      features: grant.features,
+      validUntil: grant.expiresAt ?? Number.MAX_SAFE_INTEGER,
+    } as unknown as Parameters<typeof resolveActiveDirectLlmLimit>[0]),
+    enterprisePlan: (grant.tier ?? 0) >= 3,
+  };
+}
+
 export async function resolvePremiumCallerIdentity(request: Request): Promise<PremiumCallerIdentity> {
+  const identity = await resolvePremiumCallerIdentityWithoutGuest(request);
+  if (identity.isPremium) return identity;
+  const { presentedGuestKey } = await import('./penoptes-access');
+  if (!presentedGuestKey(request)) return identity;
+  return (await guestKeyPremiumIdentity(request)) ?? identity;
+}
+
+async function resolvePremiumCallerIdentityWithoutGuest(request: Request): Promise<PremiumCallerIdentity> {
   // Internal-MCP context: trusted markers are set by the gateway AFTER an
   // HMAC verification on `X-WM-MCP-Internal` succeeds. Inbound copies of
   // these headers are stripped at the gateway entry (defense-in-depth) so

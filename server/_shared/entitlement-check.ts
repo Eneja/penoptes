@@ -696,6 +696,17 @@ async function _getEntitlementsImpl(
   userId: string,
   options: GetEntitlementsOptions,
 ): Promise<CachedEntitlements | null> {
+  // Penoptes guest keys act as a principal with only their own plan's features.
+  if (userId.startsWith('guestkey:')) {
+    const { guestPrincipalEntitlements } = await import('./penoptes-access');
+    const guest = await guestPrincipalEntitlements(userId);
+    if (!guest) return null;
+    return {
+      planKey: guest.planKey,
+      features: guest.features as unknown as CachedEntitlements['features'],
+      validUntil: guest.validUntil,
+    };
+  }
   try {
     // Redis cache check (raw=true: entitlements use user-scoped keys, no deployment prefix)
     const cached = options.bypassCache

@@ -20,7 +20,7 @@ export const PRO_LAUNCH_UPGRADE_URL =
 
 // CAN-SPAM physical address. Required in every commercial email footer.
 // Update if the company physical address changes.
-export const PRO_LAUNCH_PHYSICAL_ADDRESS = "Penoptes FZ LLC, Dubai - United Arab Emirates";
+export const PRO_LAUNCH_PHYSICAL_ADDRESS = "Parker Alliance, Nigeria";
 
 // Token Resend auto-fills with the per-recipient unsubscribe URL.
 const UNSUBSCRIBE_TOKEN = "{{{RESEND_UNSUBSCRIBE_URL}}}";

@@ -1,14 +1,27 @@
 import { whenUrlFreeOfSensitiveParams } from '../../shared/sensitive-url-params';
 
 // Versioned collector pinned by subresource integrity. The unversioned
-// per-project URL (cdn.debugbear.com/lpMwA9KpC6pf.js) served attacker code on
+// per-project URL (cdn.debugbear.com/<snippet-key>.js) served attacker code on
 // 2026-10-29 after DebugBear's registrar account was hijacked; an SRI pin makes
 // the browser refuse any byte change. Bumping the version means taking the new
 // URL and hash from the DebugBear RUM embed snippet and updating both loaders.
 export const DEBUGBEAR_RUM_SCRIPT_SRC = 'https://cdn.debugbear.com/rum-1.1.2.js';
 export const DEBUGBEAR_RUM_SCRIPT_INTEGRITY = 'sha384-8uZB5Im5AGW6nfv8sNNYXyMW8Cu+ENZElwP0SUZKqBBQay51uLwrG4cVeQfwHGD9';
-/** The collector reads this attribute off its own tag to fetch the project config. */
-export const DEBUGBEAR_RUM_SNIPPET_KEY = 'lpMwA9KpC6pf';
+/**
+ * The collector reads this attribute off its own tag to fetch the project
+ * config. It comes from VITE_DEBUGBEAR_RUM_KEY; without one the collector
+ * never loads, so a build cannot report into somebody else's project.
+ */
+let debugBearRumSnippetKey: string =
+  (typeof import.meta.env !== 'undefined' ? import.meta.env.VITE_DEBUGBEAR_RUM_KEY ?? '' : '').trim();
+
+export function getDebugBearRumSnippetKey(): string {
+  return debugBearRumSnippetKey;
+}
+
+export function setDebugBearRumSnippetKeyForTesting(key: string): void {
+  debugBearRumSnippetKey = key;
+}
 // 10% sampling. 100% overran the DebugBear RUM monthly quota (~529k/500k, 2026-07). The R2-origin
 // experiment that justified full sampling is a no-go (KTD7 feasibility failure); ongoing web-vitals
 // RUM needs only a fraction. Keep in sync with src/bootstrap/debugbear-rum.ts (asserted by the test).
@@ -37,7 +50,7 @@ let removeErrorListeners: (() => void) | undefined;
 const MAX_BUFFERED_ERRORS = 50;
 
 export function shouldEnableDebugBearRum(hostname: string): boolean {
-  return DEBUGBEAR_RUM_HOSTS.has(hostname.toLowerCase());
+  return debugBearRumSnippetKey !== '' && DEBUGBEAR_RUM_HOSTS.has(hostname.toLowerCase());
 }
 
 /** WebDriver and CDP-driven browsers expose navigator.webdriver === true. */
@@ -54,7 +67,7 @@ function loadDebugBearRumScript(): void {
   // SRI on a cross-origin script requires a CORS fetch; the CDN answers ACAO: *.
   script.crossOrigin = 'anonymous';
   script.integrity = DEBUGBEAR_RUM_SCRIPT_INTEGRITY;
-  script.setAttribute('snippetKey', DEBUGBEAR_RUM_SNIPPET_KEY);
+  script.setAttribute('snippetKey', debugBearRumSnippetKey);
   script.src = DEBUGBEAR_RUM_SCRIPT_SRC;
   if ('fetchPriority' in script) {
     script.fetchPriority = 'low';

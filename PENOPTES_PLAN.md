@@ -16,6 +16,9 @@ Goal: a private, rebranded copy of World Monitor (AGPL-3.0) called **Penoptes**,
 | Logo | Neutral text placeholder ("P") for now |
 | Domain | `penoptes.space` (owned). App at `app.penoptes.space`; the apex is reserved for a separate marketing site. Upstream `www.` maps to `app.`; every other subdomain keeps its label (`api.`, `tech.`, `finance.`, `commodity.`, `happy.`, `energy.`, `clerk.`, `mail.`) |
 | Upstream sync | No |
+| Legal operator | Parker Alliance (unregistered business name), Nigerian law, `legal@penoptes.space`. Terms, EULA, Privacy Policy and DPA rewritten for a private, free, invite-only service; Chinese pages carry the English text (`scripts/penoptes/sync-zh-legal.mjs`) |
+| Telemetry | Opt-in only. Umami needs `VITE_ANALYTICS_ENABLED=true` (and `BRIEF_ANALYTICS_ENABLED=true` for email briefs); DebugBear needs `VITE_DEBUGBEAR_RUM_KEY`; Sentry and Axiom need their own keys. Nothing reports to upstream accounts |
+| Marketing and SEO pages | Set aside for the future marketing site at `penoptes.space`: `blog-site/`, the `/pro` landing in `pro-test/`, and the generated search pages stay in the repo but are not built into or served by the app |
 
 ## Phase 0: Preparation
 - Node 24, `npm ci`, baseline build and tests.
@@ -37,6 +40,8 @@ Goal: a private, rebranded copy of World Monitor (AGPL-3.0) called **Penoptes**,
 ## Phase 2: Remove payments
 - Hide pricing, Upgrade buttons, checkout, the `/pro` page and the billing portal. "Upgrade" prompts become "Enter access code".
 - Leave the Dodo Payments code unused and unconfigured.
+- Remove the blog, `/pro`, crawlable corpus and sitemap steps from the app build, and their routes; `robots.txt` disallows everything.
+- `/docs` currently reverse-proxies upstream's Mintlify site (`DOCS_UPSTREAM_ORIGIN` in `src/config/docs-locale-seo.ts`, plus `api/docs-mcp.ts`). Stop that: serve the legal pages from the app and either drop the rest of `/docs` or point it at a Penoptes Mintlify project.
 
 ## Phase 3: Access system
 - `SUPERADMIN_USER_IDS` (Clerk user IDs) gives a permanent Enterprise plan and admin rights.

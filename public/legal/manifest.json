@@ -1,25 +1,25 @@
 {
-  "version": "2026-12-04",
+  "version": "2026-12-20",
   "documents": [
     {
       "source": "docs/eula.mdx",
       "pdf": "/legal/eula.pdf",
-      "sourceDigest": "86042bab1ff12e67ff77b49320451431df8c64a318783d73530ccf3da41a93d0"
+      "sourceDigest": "7d051a4e19c908bbe71c823436a88ebc5c224d1f814547b20ac02568b174a079"
     },
     {
       "source": "docs/terms.mdx",
       "pdf": "/legal/terms.pdf",
-      "sourceDigest": "7c8ab50cf54cd2a12f673a571565099032dec0dd800553392ce32a105de8e880"
+      "sourceDigest": "6e38dd76a5bb413b318eaff266edf61bcb3e535d76ffda06520243acb82f206f"
     },
     {
       "source": "docs/dpa.mdx",
       "pdf": "/legal/dpa.pdf",
-      "sourceDigest": "6a4bf7013112451115008c56850e4c0e90c9d56ba5df375c858a8b31f7daa150"
+      "sourceDigest": "22a6e02a9e5b3d1d68c1d181eb823baa2d2e0a2ad73838039c6b5c0799f61b69"
     },
     {
       "source": "docs/privacy.mdx",
       "pdf": "/legal/privacy.pdf",
-      "sourceDigest": "f65ffe62cfae747d7719a1913484061172e25b9933d67b2cea9dfe646ec44968"
+      "sourceDigest": "1c59d70753ab2339778bed6d629c0b878ae2579b7b231834a82a4c41e4fa89e7"
     }
   ]
 }

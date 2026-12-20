@@ -32,9 +32,9 @@ npx convex run --prod broadcast/batchRunner:startBatchBroadcast '{
   "waveId": "q2_2026_canary",
   "source": "registrations",
   "subject": "Penoptes Q2 Update",
-  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>Penoptes FZ LLC, Dubai - United Arab Emirates</p>",
-  "textTemplate": "...\nUnsubscribe: {{UNSUBSCRIBE_URL}}\nWorldMonitor FZ LLC, Dubai - United Arab Emirates",
-  "physicalAddress": "Penoptes FZ LLC, Dubai - United Arab Emirates",
+  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>Parker Alliance, Nigeria</p>",
+  "textTemplate": "...\nUnsubscribe: {{UNSUBSCRIBE_URL}}\nParker Alliance, Nigeria",
+  "physicalAddress": "Parker Alliance, Nigeria",
   "maxRecipients": 250
 }'
 ```
@@ -55,9 +55,9 @@ npx convex run --prod broadcast/batchRunner:startBatchBroadcast '{
   "waveId": "q2_2026_canary",
   "source": "registrations",
   "subject": "Penoptes Q2 Update",
-  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>Penoptes FZ LLC, Dubai - United Arab Emirates</p>",
-  "textTemplate": "...\nUnsubscribe: {{UNSUBSCRIBE_URL}}\nWorldMonitor FZ LLC, Dubai - United Arab Emirates",
-  "physicalAddress": "Penoptes FZ LLC, Dubai - United Arab Emirates",
+  "htmlTemplate": "<p>...</p><p><a href=\"{{UNSUBSCRIBE_URL}}\">Unsubscribe</a></p><p>Parker Alliance, Nigeria</p>",
+  "textTemplate": "...\nUnsubscribe: {{UNSUBSCRIBE_URL}}\nParker Alliance, Nigeria",
+  "physicalAddress": "Parker Alliance, Nigeria",
   "maxRecipients": 250,
   "dryRun": false
 }'

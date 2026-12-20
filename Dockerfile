@@ -64,7 +64,7 @@ RUN node docker/build-handlers.mjs
 # Declared here so changing one does not invalidate the npm ci layer, and
 # before build:pro because VITE_ANALYTICS_ENABLED also strips the Umami tag
 # from the /pro pages. See SELF_HOSTING.md "Privacy switches".
-ARG VITE_ANALYTICS_ENABLED=true
+ARG VITE_ANALYTICS_ENABLED=false
 ARG VITE_LIVE_MEDIA_PANELS_ENABLED=true
 ARG VITE_COUNTRY_OVERRIDES_URL
 ARG VITE_PMTILES_URL

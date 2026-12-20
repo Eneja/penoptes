@@ -43,7 +43,7 @@ import {
 import { extractConvexErrorCode, parseConvexErrorData } from "./lib/convexErrorData";
 
 // App-serving hosts only, aligned with api/_cors.js and server/cors.ts.
-const APP_ORIGIN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
+const APP_ORIGIN = /^https:\/\/(?:(?:www|app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
 const TRUSTED_ORIGINS = [
   APP_ORIGIN,
   /^https:\/\/worldmonitor-[a-z0-9-]+-eliewm\.vercel\.app$/,
@@ -4615,6 +4615,120 @@ http.route({
     const accountId = await ctx.runQuery(internal.enterpriseSeats.normalizeEmaAccountId, { accountId: accountIdRaw });
     if (!accountId) return Response.json({ ok: false, error: "access_denied" });
     const result = await ctx.runMutation(internal.enterpriseSeats.applyEmaSetup, { userId, accountId, issuer });
+    return Response.json(result);
+  }),
+});
+
+// Penoptes private access checks for the Vercel API and middleware.
+http.route({
+  path: "/api/internal-penoptes-guest-key",
+  method: "POST",
+  handler: httpAction(async (ctx, request) => {
+    if (!(await requireConvexSharedSecret(request))) {
+      return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
+    }
+    const body = await parseJsonObjectBody<{ keyHash?: unknown }>(request);
+    if (!body || typeof body.keyHash !== "string" || !/^[a-f0-9]{64}$/.test(body.keyHash)) {
+      return Response.json({ error: "INVALID_KEY_HASH" }, { status: 400 });
+    }
+    const result = await ctx.runQuery(anyApi.access.validateGuestKeyByHash, { keyHash: body.keyHash });
+    if (result && (result.lastUsedAt === null || result.lastUsedAt < Date.now() - 5 * 60_000)) {
+      try {
+        await ctx.scheduler.runAfter(0, anyApi.access.touchGuestKey, { keyId: result.id });
+      } catch {
+        // Last-used time is informational.
+      }
+    }
+    return Response.json(result ? { valid: true, ...result } : { valid: false });
+  }),
+});
+
+http.route({
+  path: "/api/internal-penoptes-guest-key-id",
+  method: "POST",
+  handler: httpAction(async (ctx, request) => {
+    if (!(await requireConvexSharedSecret(request))) {
+      return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
+    }
+    const body = await parseJsonObjectBody<{ keyId?: unknown }>(request);
+    if (!body || typeof body.keyId !== "string" || body.keyId.length > 64) {
+      return Response.json({ error: "INVALID_KEY_ID" }, { status: 400 });
+    }
+    const result = await ctx.runQuery(anyApi.access.guestKeyById, { keyId: body.keyId });
+    return Response.json(result ? { valid: true, ...result } : { valid: false });
+  }),
+});
+
+// Access-code redemption and superadmin management. The Vercel API verifies
+// the caller's Clerk session before it forwards the user ID with the shared secret.
+http.route({
+  path: "/api/internal-penoptes-access",
+  method: "POST",
+  handler: httpAction(async (ctx, request) => {
+    if (!(await requireConvexSharedSecret(request))) {
+      return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
+    }
+    const body = await parseJsonObjectBody<Record<string, unknown>>(request);
+    if (!body || typeof body.op !== "string") return Response.json({ error: "INVALID_REQUEST" }, { status: 400 });
+    const userId = typeof body.userId === "string" ? body.userId : "";
+    const str = (key: string) => (typeof body[key] === "string" ? (body[key] as string) : "");
+    const expiresAt = typeof body.expiresAt === "number" && Number.isFinite(body.expiresAt) ? body.expiresAt : undefined;
+    try {
+      switch (body.op) {
+        case "status":
+          return Response.json(await ctx.runQuery(anyApi.access.myAccess, { userId: userId || undefined }));
+        case "redeem":
+          if (!userId) return Response.json({ error: "AUTH_REQUIRED" }, { status: 401 });
+          return Response.json(await ctx.runMutation(anyApi.access.redeemAccessCode, { code: str("code"), userId }));
+        case "list":
+          return Response.json(await ctx.runQuery(anyApi.access.adminListAccess, { callerId: userId }));
+        case "create-code":
+          return Response.json(await ctx.runMutation(anyApi.access.adminCreateAccessCode, {
+            callerId: userId,
+            label: str("label"),
+            planKey: str("planKey") || "enterprise",
+            expiresAt,
+            maxUses: typeof body.maxUses === "number" ? body.maxUses : 1,
+          }));
+        case "create-key":
+          return Response.json(await ctx.runMutation(anyApi.access.adminCreateGuestKey, {
+            callerId: userId,
+            label: str("label"),
+            planKey: str("planKey") || "enterprise",
+            expiresAt,
+          }));
+        case "revoke-code":
+          return Response.json(await ctx.runMutation(anyApi.access.adminRevokeAccessCode, { callerId: userId, codeId: str("id") }));
+        case "revoke-key":
+          return Response.json(await ctx.runMutation(anyApi.access.adminRevokeGuestKey, { callerId: userId, keyId: str("id") }));
+        case "revoke-user":
+          return Response.json(await ctx.runMutation(anyApi.access.adminRevokeUserAccess, { callerId: userId, userId: str("targetUserId") }));
+        case "invite":
+          return Response.json(await ctx.runAction(anyApi.access.adminInvite, { callerId: userId, email: str("email") }));
+        default:
+          return Response.json({ error: "UNKNOWN_OPERATION" }, { status: 400 });
+      }
+    } catch (error) {
+      const data = (error as { data?: unknown })?.data;
+      const kind = data && typeof data === "object" && "kind" in data ? String((data as { kind: unknown }).kind) : "REQUEST_FAILED";
+      const status = kind === "FORBIDDEN" ? 403 : 400;
+      return Response.json({ error: kind }, { status });
+    }
+  }),
+});
+
+http.route({
+  path: "/api/internal-penoptes-user-access",
+  method: "POST",
+  handler: httpAction(async (ctx, request) => {
+    if (!(await requireConvexSharedSecret(request))) {
+      return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
+    }
+    const body = await parseJsonObjectBody<{ userId?: unknown }>(request);
+    if (!body || typeof body.userId !== "string" || !body.userId || body.userId.length > 256) {
+      return Response.json({ error: "MISSING_USER_ID" }, { status: 400 });
+    }
+    const result = await ctx.runQuery(anyApi.access.userHasAccess, { userId: body.userId });
     return Response.json(result);
   }),
 });

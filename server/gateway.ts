@@ -1932,6 +1932,33 @@ export function createDomainGateway(
       }
     }
 
+    // ── Penoptes guest keys (`pnx_…`) ───────────────────────────────────────
+    // A valid guest key becomes a principal that holds only its own plan.
+    // It never receives the operator bypass, and account-private routes stay
+    // closed to it because a guest key belongs to no account.
+    if (!isUserApiKey && !(keyCheck.valid && keyCheck.kind === 'enterprise') && !isAccountPrivateRpc) {
+      const { presentedGuestKey, validateGuestKey, GUEST_PRINCIPAL_PREFIX } = await import('./_shared/penoptes-access');
+      const guestKey = presentedGuestKey(request);
+      if (guestKey) {
+        let signedInHasAccess = false;
+        if (sessionUserId && !sessionUserId.startsWith(GUEST_PRINCIPAL_PREFIX)) {
+          const { getEntitlements: readEntitlements } = await import('./_shared/entitlement-check');
+          const ent = await readEntitlements(sessionUserId);
+          signedInHasAccess = !!ent && ent.features.tier >= 1 && ent.validUntil > Date.now();
+        }
+        if (!signedInHasAccess) {
+          const grant = await validateGuestKey(guestKey);
+          if (grant.valid && grant.id) {
+            sessionUserId = `${GUEST_PRINCIPAL_PREFIX}${grant.id}`;
+            sessionRole = null;
+            keyCheck = { valid: true, required: false, kind: 'session' };
+            usage.sessionUserId = sessionUserId;
+            request = withAuthenticatedUserId(request, sessionUserId);
+          }
+        }
+      }
+    }
+
     // ── Partner-embed keys (`wme_`) ─────────────────────────────────────────
     // Accepted ONLY on the RPC paths a paid embed panel declares in the panel
     // registry, and nowhere else. `EMBED_KEY_RPC_PATHS` is derived from those

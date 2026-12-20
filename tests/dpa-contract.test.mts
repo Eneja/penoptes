@@ -42,7 +42,7 @@ describe('the DPA keeps one subprocessor list, in the Privacy Policy', () => {
 
   it('the list it points at is actually there', () => {
     assert.match(privacy, /\| Provider \| Purpose \|/);
-    for (const provider of [/Clerk/, /Convex/, /Dodo Payments/, /Anthropic/, /Upstash/, /Railway/, /Mintlify/]) {
+    for (const provider of [/Clerk/, /Convex/, /OpenRouter/, /Anthropic/, /Upstash/, /Railway/, /Mintlify/]) {
       assert.match(privacy, provider, `the Privacy Policy table must still name ${provider}`);
     }
   });
@@ -104,7 +104,7 @@ describe('the DPA is obtainable', () => {
   });
 
   it('gives a data protection contact', () => {
-    assert.match(dpa, /privacy@penoptes\.space/);
+    assert.match(dpa, /legal@penoptes\.space/);
   });
 
   it('is reachable from the documents a customer starts at', () => {

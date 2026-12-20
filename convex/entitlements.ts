@@ -17,6 +17,7 @@ import { getFeaturesForPlan, rowFeatures } from "./lib/entitlements";
 import { resolveUserId } from "./lib/auth";
 import { liveAccountBlockForUser, resolveAiRoutingPolicy } from "./lib/enterpriseAccounts";
 import { pausesRealtime } from "./digestTrials";
+import { isSuperadmin, SUPERADMIN_VALID_UNTIL } from "./lib/superadmin";
 
 const FREE_TIER_DEFAULTS = {
   planKey: "free" as const,
@@ -29,6 +30,13 @@ async function getEntitlementsHandler(
   ctx: QueryCtx,
   userId: string,
 ) {
+  if (isSuperadmin(userId)) {
+    return {
+      planKey: "enterprise",
+      features: getFeaturesForPlan("enterprise"),
+      validUntil: SUPERADMIN_VALID_UNTIL,
+    };
+  }
   const entitlement = await ctx.db
     .query("entitlements")
     .withIndex("by_userId", (q) => q.eq("userId", userId))

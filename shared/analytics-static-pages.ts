@@ -8,11 +8,11 @@ interface AnalyticsEnv {
 const UMAMI_SCRIPT_TAG_RE = /[ \t]*<script\b[^>]*\bsrc="https:\/\/abacus\.penoptes\.space\/script\.js"[^>]*><\/script>[ \t]*\r?\n?/g;
 
 /**
- * Same rule as src/services/analytics.ts: only the literal 'false' turns
- * Umami off, so an unset or empty build arg keeps the hosted behaviour.
+ * Same rule as src/services/analytics.ts: Umami is opt-in, so only the
+ * literal 'true' keeps the tags; an unset or empty build arg strips them.
  */
 export function isAnalyticsBuildEnabled(env: AnalyticsEnv): boolean {
-  return env.VITE_ANALYTICS_ENABLED !== 'false';
+  return env.VITE_ANALYTICS_ENABLED === 'true';
 }
 
 /**

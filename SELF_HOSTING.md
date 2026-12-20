@@ -467,9 +467,10 @@ images keep the defaults.
 
 | Variable | Default | Effect |
 |---|---|---|
-| `VITE_ANALYTICS_ENABLED` | `true` | `false` never loads the Umami script, and the build removes its tag from the static pages (`/pro`, `/agent` and the generated pages under `public/`). |
+| `VITE_ANALYTICS_ENABLED` | `false` | Only `true` loads the Umami script; otherwise the build removes its tag from the static pages (`/pro`, `/agent` and the generated pages under `public/`). |
 | `VITE_LIVE_MEDIA_PANELS_ENABLED` | `true` | `false` ships Live News and Live Webcams turned off. A visitor can still turn them on in Settings, and a browser that already saved its panel layout keeps it. |
-| `VITE_COUNTRY_OVERRIDES_URL` | `https://maps.penoptes.space/country-boundary-overrides.geojson` | `/data/country-boundary-overrides.geojson` serves the copy bundled in the image from your own origin. |
+| `VITE_DEBUGBEAR_RUM_KEY` | unset | Your DebugBear RUM snippet key. Unset, the page-performance collector never loads. |
+| `VITE_COUNTRY_OVERRIDES_URL` | `/data/country-boundary-overrides.geojson` | The copy bundled in the image, served from your own origin; point it at your own CDN to serve it elsewhere. |
 | `VITE_PMTILES_URL` | unset (OpenFreeMap tiles) | URL of your own PMTiles basemap. |
 
 Put them in `.env` and build: `docker compose up -d --build`. Compose passes
@@ -489,10 +490,8 @@ labels and icons still load from `protomaps.github.io`. Panels and map layers
 a visitor turns on, such as weather radar, can also fetch from their providers.
 
 `VITE_ANALYTICS_ENABLED` is a build setting, so it does not reach the brief
-magazine pages under `/api/brief/`, which the API renders per request with the
-Umami tag. They render only a brief that
-`scripts/seed-digest-notifications.mjs` stored in Redis, and the Compose stack
-does not run that script, so a default self-hosted install serves none.
+magazine pages under `/api/brief/`, which the API renders per request. Those
+carry the Umami tag only when the server runs with `BRIEF_ANALYTICS_ENABLED=true`.
 
 ## 🔨 Building from Source
 

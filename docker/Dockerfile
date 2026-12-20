@@ -63,7 +63,7 @@ RUN node scripts/generate-inventory-facts.mjs
 # docker/nginx.conf.template routes `location ^~ /pro` + `/pro/assets/` — so
 # unlike /blog (deliberately skipped here) the image must build pro-test or it
 # serves a 404 behind a live route. build:pro installs pro-test's own lockfile.
-ARG VITE_ANALYTICS_ENABLED=true
+ARG VITE_ANALYTICS_ENABLED=false
 ARG VITE_LIVE_MEDIA_PANELS_ENABLED=true
 ARG VITE_COUNTRY_OVERRIDES_URL
 ARG VITE_PMTILES_URL

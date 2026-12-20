@@ -99,20 +99,11 @@ describe('project license docs', () => {
     );
   });
 
-  const PLAN_LABELS = [
-    'Personal license (Pro)',
-    'Commercial license (Pro Business)',
-    'Commercial license — for your organization (API Starter)',
-    'Commercial license — for your customers (API Business)',
-  ];
-
-  it('defines each hosted-service plan license in the EULA without conflating it with the code license', () => {
+  it('defines access levels in the EULA without conflating them with the code license', () => {
     const eula = readFileSync(join(root, 'docs/eula.mdx'), 'utf8');
 
-    for (const label of PLAN_LABELS) {
-      assert.match(eula, new RegExp(label.replace(/[()]/g, '\\$&'), 'i'));
-    }
-    assert.match(eula, /customer-facing product/i);
+    assert.match(eula, /### 4\.1 Access levels \{#41-access-levels\}/);
+    assert.match(eula, /No access level is sold, and none creates a right to continued access/i);
     assert.match(eula, /standalone database or substantially similar feed/i);
     assert.match(
       eula,
@@ -121,24 +112,13 @@ describe('project license docs', () => {
     );
   });
 
-  it('keeps the Terms pointing at the EULA instead of re-deciding plan scope', () => {
+  it('keeps the Terms pointing at the EULA instead of re-deciding access scope', () => {
     const terms = readFileSync(join(root, 'docs/terms.mdx'), 'utf8');
 
     assert.match(terms, /\[End User License Agreement\]\(\/eula\)/, 'Terms must link the EULA');
-    assert.match(terms, /\/eula#41-plan-license-scopes/, 'Terms must deep-link the plan scopes in the EULA');
-    for (const label of PLAN_LABELS) {
-      assert.match(terms, new RegExp(label.replace(/[()]/g, '\\$&'), 'i'));
-    }
+    assert.match(terms, /\/eula#41-access-levels/, 'Terms must deep-link the access levels in the EULA');
     assert.match(terms, /source code remains subject to AGPL-3\.0-only/i);
     assert.match(terms, /official thin client packages remain subject to MIT/i);
-
-    // The Terms may summarise the plans, never restate the normative table —
-    // two tables drift, and the EULA is the one that controls.
-    assert.equal(
-      /\|\s*Plan license\s*\|/i.test(terms),
-      false,
-      'the plan-scope table belongs in docs/eula.mdx only',
-    );
   });
 
   it('licenses every access surface in one agreement, not one per surface', () => {
@@ -166,26 +146,13 @@ describe('project license docs', () => {
       /the same license, not two/i,
       'desktop and web must be stated as one license',
     );
-
-    for (const cls of [/R1 — Derived facts and scores/i, /R2 — Structured events/i, /R3 — Headline and snippet/i, /R4 — Full source content/i]) {
-      assert.match(eula, cls, `EULA output-rights schedule must define ${cls}`);
-    }
-    assert.match(eula, /Retention and caching are granted, not merely tolerated/i);
   });
 
-  it('keeps hosted-service attribution guidance consistent across legal and pricing docs', () => {
+  it('keeps hosted-service attribution guidance in the EULA', () => {
     const documents = [
       {
         relativePath: 'docs/eula.mdx',
         sourceNoticePattern: /must still preserve any source-specific citation/i,
-      },
-      {
-        relativePath: 'docs/pricing.mdx',
-        sourceNoticePattern: /Source-specific notices supplied with an output still apply/i,
-      },
-      {
-        relativePath: 'public/pricing.md',
-        sourceNoticePattern: /Source-specific notices supplied with an output still apply/i,
       },
     ];
 

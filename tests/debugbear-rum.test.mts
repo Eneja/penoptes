@@ -11,24 +11,43 @@ import {
   DEBUGBEAR_RUM_SAMPLE_RATE,
   DEBUGBEAR_RUM_SCRIPT_INTEGRITY,
   DEBUGBEAR_RUM_SCRIPT_SRC,
-  DEBUGBEAR_RUM_SNIPPET_KEY,
+  getDebugBearRumSnippetKey,
   initDebugBearRum,
   isDebugBearRumScriptFrame,
   reportBootstrapTransferRum,
   reportFirstDataRum,
   resetDebugBearRumForTesting,
+  setDebugBearRumSnippetKeyForTesting,
   shouldEnableDebugBearRum,
 } from '../src/bootstrap/debugbear-rum.ts';
 import {
   DEBUGBEAR_RUM_SAMPLE_RATE as MARKETING_DEBUGBEAR_RUM_SAMPLE_RATE,
   DEBUGBEAR_RUM_SCRIPT_INTEGRITY as MARKETING_DEBUGBEAR_RUM_SCRIPT_INTEGRITY,
   DEBUGBEAR_RUM_SCRIPT_SRC as MARKETING_DEBUGBEAR_RUM_SCRIPT_SRC,
-  DEBUGBEAR_RUM_SNIPPET_KEY as MARKETING_DEBUGBEAR_RUM_SNIPPET_KEY,
+  getDebugBearRumSnippetKey as getMarketingDebugBearRumSnippetKey,
   initDebugBearRum as initMarketingDebugBearRum,
   resetDebugBearRumForTesting as resetMarketingDebugBearRumForTesting,
+  setDebugBearRumSnippetKeyForTesting as setMarketingDebugBearRumSnippetKeyForTesting,
   shouldEnableDebugBearRum as shouldEnableMarketingDebugBearRum,
 } from '../pro-test/src/debugbear-rum.ts';
 import { resetDeviceTierForTesting } from '../src/utils/device-tier.ts';
+
+const TEST_SNIPPET_KEY = 'testSnippetKey';
+const DEBUGBEAR_RUM_SNIPPET_KEY = TEST_SNIPPET_KEY;
+const MARKETING_DEBUGBEAR_RUM_SNIPPET_KEY = TEST_SNIPPET_KEY;
+
+describe('DebugBear RUM without a project key', () => {
+  it('never enables either loader, so no build reports into a foreign project', () => {
+    assert.equal(getDebugBearRumSnippetKey(), '');
+    assert.equal(getMarketingDebugBearRumSnippetKey(), '');
+    for (const host of ['penoptes.space', 'app.penoptes.space', 'happy.penoptes.space']) {
+      assert.equal(shouldEnableDebugBearRum(host), false);
+      assert.equal(shouldEnableMarketingDebugBearRum(host), false);
+    }
+    setDebugBearRumSnippetKeyForTesting(TEST_SNIPPET_KEY);
+    setMarketingDebugBearRumSnippetKeyForTesting(TEST_SNIPPET_KEY);
+  });
+});
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
@@ -153,7 +172,7 @@ describe('DebugBear RUM loader', () => {
     // 2026-10-29: the unversioned cdn.debugbear.com/<key>.js served attacker code.
     assert.match(DEBUGBEAR_RUM_SCRIPT_SRC, /^https:\/\/cdn\.debugbear\.com\/rum-\d+\.\d+\.\d+\.js$/);
     assert.match(DEBUGBEAR_RUM_SCRIPT_INTEGRITY, /^sha384-[A-Za-z0-9+/]{64}$/);
-    assert.equal(DEBUGBEAR_RUM_SNIPPET_KEY, 'lpMwA9KpC6pf');
+    assert.equal(getDebugBearRumSnippetKey(), TEST_SNIPPET_KEY);
   });
 
   it('attributes Sentry frames from the pinned and the legacy collector paths', () => {
@@ -475,7 +494,7 @@ describe('DebugBear RUM marketing loader', () => {
   it('uses the same script endpoint and sample rate as the dashboard loader', () => {
     assert.equal(MARKETING_DEBUGBEAR_RUM_SCRIPT_SRC, DEBUGBEAR_RUM_SCRIPT_SRC);
     assert.equal(MARKETING_DEBUGBEAR_RUM_SCRIPT_INTEGRITY, DEBUGBEAR_RUM_SCRIPT_INTEGRITY);
-    assert.equal(MARKETING_DEBUGBEAR_RUM_SNIPPET_KEY, DEBUGBEAR_RUM_SNIPPET_KEY);
+    assert.equal(getMarketingDebugBearRumSnippetKey(), getDebugBearRumSnippetKey());
     assert.equal(MARKETING_DEBUGBEAR_RUM_SAMPLE_RATE, DEBUGBEAR_RUM_SAMPLE_RATE);
     assert.equal(MARKETING_DEBUGBEAR_RUM_SAMPLE_RATE, 10);
   });

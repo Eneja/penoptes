@@ -1397,8 +1397,9 @@ const SHARE_SCRIPT = `<script>
 // `data-exclude-search` keeps the query out of the reported URL. On the
 // auth'd route the query carries the sole reader credential (`?t=`, see
 // api/brief/[userId]/[issueDate].ts). Without the attribute the tracker
-// stores that credential with every pageview.
-const UMAMI_LOADER = '<script async src="https://abacus.penoptes.space/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-exclude-search="true" data-domains="penoptes.space,tech.penoptes.space,finance.penoptes.space,commodity.penoptes.space,happy.penoptes.space"></script>';
+// stores that credential with every pageview. Opt-in like the dashboard:
+// only BRIEF_ANALYTICS_ENABLED=true emits it.
+const UMAMI_LOADER = (typeof process !== 'undefined' && process.env?.BRIEF_ANALYTICS_ENABLED === 'true') ? '<script async src="https://abacus.penoptes.space/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-exclude-search="true" data-domains="penoptes.space,tech.penoptes.space,finance.penoptes.space,commodity.penoptes.space,happy.penoptes.space"></script>' : '';
 
 /**
  * U11 telemetry: emit a `brief-thread-open` event whenever a story

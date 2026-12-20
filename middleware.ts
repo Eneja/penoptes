@@ -55,6 +55,92 @@ import {
 import { firstTouchSetCookie } from './shared/acquisition-source';
 import { DASHBOARD_SEARCH_HEADER } from './shared/shell-brief';
 import { next, rewrite } from '@vercel/functions/middleware';
+import { accessGateEnabled, decideAccess } from './server/_shared/penoptes-access';
+
+// Paths a visitor without access may still reach: the access page, the
+// endpoints that establish access, sign-in hand-offs, and callbacks whose
+// handlers verify their own signatures or secrets.
+const ACCESS_GATE_PUBLIC_PATHS = new Set([
+  '/access',
+  '/access.html',
+  '/admin',
+  '/admin.html',
+  '/desktop-sign-in',
+  '/desktop-sign-in.html',
+  '/api/health',
+  '/api/version',
+  '/api/wm-session',
+  '/robots.txt',
+  '/favicon.ico',
+]);
+
+const ACCESS_GATE_PUBLIC_PREFIXES = [
+  '/api/access/',
+  '/api/desktop-auth/',
+  '/api/slack/oauth/',
+  '/api/discord/oauth/',
+  '/api/notion/oauth/',
+  '/api/webhooks/',
+  '/.well-known/',
+  '/favico/',
+];
+
+function isAccessGatePublicPath(path: string): boolean {
+  if (ACCESS_GATE_PUBLIC_PATHS.has(path)) return true;
+  return ACCESS_GATE_PUBLIC_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
+
+function accessDeniedResponse(request: Request, url: URL, signedIn: boolean): Response {
+  const headers = {
+    'Cache-Control': 'private, no-store',
+    'X-Robots-Tag': 'noindex, nofollow',
+  };
+  const isApi = url.pathname.startsWith('/api/') || url.pathname.startsWith('/mcp');
+  if (isApi || request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(JSON.stringify({
+      error: 'Penoptes is private. Sign in with an invited account and an access code, or use a guest key.',
+      code: 'access_required',
+    }), {
+      status: 401,
+      headers: { ...headers, 'Content-Type': 'application/json' },
+    });
+  }
+  const accept = request.headers.get('accept') ?? '';
+  if (!accept.includes('text/html') && url.pathname !== '/') {
+    return new Response('Access required', { status: 401, headers });
+  }
+  const target = new URL('/access', url);
+  if (url.pathname !== '/') target.searchParams.set('next', `${url.pathname}${url.search}`);
+  if (signedIn) target.searchParams.set('state', 'code');
+  return new Response(null, {
+    status: 302,
+    headers: { ...headers, Location: target.toString() },
+  });
+}
+
+function privateResponse(response: Response | undefined): Response | undefined {
+  if (!response) {
+    return next({ headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+  }
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('CDN-Cache-Control', 'no-store');
+  headers.set('Vercel-CDN-Cache-Control', 'no-store');
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+export default async function middleware(request: Request) {
+  const url = new URL(request.url);
+  if (accessGateEnabled() && request.method !== 'OPTIONS' && !isAccessGatePublicPath(url.pathname)) {
+    const decision = await decideAccess(request);
+    if (!decision.allowed) return accessDeniedResponse(request, url, decision.signedIn === true);
+    const response = await routeWithFirstTouch(request);
+    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/mcp')) return response;
+    return privateResponse(response);
+  }
+  return routeWithFirstTouch(request);
+}
 
 type LiveTopicPage = NonNullable<ReturnType<typeof liveTopicPageForPath>>;
 
@@ -289,7 +375,7 @@ function withSetCookie(response: Response, setCookie: string): Response {
 // an internal referrer as the first touch. Page-script captures remain as
 // the fallback for desktop and self-hosted builds, which have no middleware.
 // A synchronous routing result stays synchronous.
-export default function middleware(request: Request) {
+function routeWithFirstTouch(request: Request) {
   const response = route(request);
   return response instanceof Promise
     ? response.then((resolved) => withFirstTouch(request, resolved))
@@ -842,5 +928,9 @@ export const config = {
     '/api/:path*',
     '/docs/:path*',
     '/((?!api(?:/|$)|mcp(?:/|$)|.*\\.[^/]+$).*)',
+    // HTML files have an extension and would otherwise skip the private gate.
+    '/:path*.html',
+    '/blog/:path*',
+    '/pro/:path*',
   ],
 };
