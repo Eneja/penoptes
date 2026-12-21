@@ -6,6 +6,7 @@
  * tool returns, in the browser. It works signed out. The claim lives in
  * `?claim=` so a result can be shared as a link.
  */
+import './bootstrap/fonts-ubuntu.css';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
 import {

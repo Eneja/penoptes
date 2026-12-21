@@ -11,7 +11,7 @@ const SCREEN_ID = 'wm-boot-failure';
 
 // system-ui covers the -apple-system/"Segoe UI" fallbacks of the static error
 // pages' longer stack on every browser this bundle supports.
-const FONT_STACK = 'Inter,ui-sans-serif,system-ui,sans-serif';
+const FONT_STACK = "'Ubuntu',Inter,ui-sans-serif,system-ui,sans-serif";
 
 /** Readable one-line summary of the boot error for the detail strip. */
 function describeBootError(error: unknown): string {
@@ -50,7 +50,7 @@ export function renderBootFailureScreen(error: unknown): void {
   const overlay = styled(
     'div',
     'position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-items:center;' +
-      'padding:24px 20px;background:#050807;color:#eef8f0;color-scheme:dark;' +
+      'padding:24px 20px;background:#05070a;color:#eef4fb;color-scheme:dark;' +
       `font-family:${FONT_STACK};line-height:1.55;`,
   );
   overlay.id = SCREEN_ID;
@@ -64,13 +64,13 @@ export function renderBootFailureScreen(error: unknown): void {
     'Panoptes',
   );
   brand.prepend(
-    styled('span', 'width:10px;height:10px;border-radius:2px;background:#4ade80;flex:none;'),
+    styled('span', 'width:10px;height:10px;border-radius:2px;background:#4da6ff;flex:none;'),
   );
   brand.firstElementChild?.setAttribute('aria-hidden', 'true');
 
   const eyebrow = styled(
     'p',
-    'margin:0 0 12px;color:#4ade80;text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:700;',
+    'margin:0 0 12px;color:#4da6ff;text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:700;',
     'Startup error',
   );
 
@@ -82,14 +82,14 @@ export function renderBootFailureScreen(error: unknown): void {
 
   const lede = styled(
     'p',
-    'margin:0;color:#a8b8ad;font-size:17px;',
+    'margin:0;color:#a8b4c0;font-size:17px;',
     'Something went wrong while Panoptes was loading. This is usually temporary — reloading fixes most cases.',
   );
 
   const detail = styled(
     'p',
-    'margin:20px 0 0;padding:10px 14px;border:1px solid #1b2b22;border-radius:8px;background:#0c1210;' +
-      'color:#a8b8ad;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow-wrap:anywhere;',
+    'margin:20px 0 0;padding:10px 14px;border:1px solid #1c2633;border-radius:8px;background:#0c1118;' +
+      'color:#a8b4c0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow-wrap:anywhere;',
     describeBootError(error),
   );
 
@@ -114,7 +114,7 @@ export function renderBootFailureScreen(error: unknown): void {
 
   const home = styled(
     'a',
-    'display:inline-flex;align-items:center;min-height:44px;color:#4ade80;font-size:15px;text-decoration:none;outline-offset:3px;',
+    'display:inline-flex;align-items:center;min-height:44px;color:#4da6ff;font-size:15px;text-decoration:none;outline-offset:3px;',
     'Panoptes homepage',
   );
   home.href = '/';

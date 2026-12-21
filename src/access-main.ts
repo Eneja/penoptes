@@ -1,5 +1,6 @@
 /** Panoptes access page: sign-in, access-code redemption, and guest keys. */
 
+import './bootstrap/fonts-ubuntu.css';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
 import {

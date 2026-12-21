@@ -171,7 +171,7 @@ function grantPageCanRedeem(req) {
 
 function htmlError(title, detail) {
   return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Error &#x2014; Panoptes MCP</title>
-<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:ui-monospace,'SF Mono','Cascadia Code',monospace;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}.wm-logo{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem;text-decoration:none}.wm-logo svg{color:#2d8a6e}.wm-logo-text{font-size:.75rem;color:#555;letter-spacing:.1em;text-transform:uppercase}.card{width:100%;max-width:420px;background:#111;border:1px solid #1e1e1e;padding:2rem}h1{font-size:.95rem;font-weight:600;color:#ef4444;margin-bottom:.75rem;letter-spacing:.02em}p{font-size:.85rem;color:#666;line-height:1.6}.back{display:inline-block;margin-top:1.5rem;font-size:.75rem;color:#444;text-decoration:none;letter-spacing:.03em}.back:hover{color:#888}.footer{margin-top:1.5rem;font-size:.7rem;color:#2a2a2a;text-align:center}.footer a{color:#333;text-decoration:none}.footer a:hover{color:#555}</style></head>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Ubuntu','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}.wm-logo{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem;text-decoration:none}.wm-logo svg{color:#4da6ff}.wm-logo-text{font-size:.75rem;color:#555;letter-spacing:.1em;text-transform:uppercase}.card{width:100%;max-width:420px;background:#111;border:1px solid #1e1e1e;padding:2rem}h1{font-size:.95rem;font-weight:600;color:#ef4444;margin-bottom:.75rem;letter-spacing:.02em}p{font-size:.85rem;color:#666;line-height:1.6}.back{display:inline-block;margin-top:1.5rem;font-size:.75rem;color:#444;text-decoration:none;letter-spacing:.03em}.back:hover{color:#888}.footer{margin-top:1.5rem;font-size:.7rem;color:#2a2a2a;text-align:center}.footer a{color:#333;text-decoration:none}.footer a:hover{color:#555}</style></head>
 <body><a href="https://app.panoptes.space" class="wm-logo" target="_blank" rel="noopener">${GLOBE_SVG}<span class="wm-logo-text">Panoptes MCP</span></a>
 <div class="card"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(detail)}</p><a href="#" id="back" class="back">&#8592; go back</a></div>
 <script>document.getElementById('back').addEventListener('click',function(e){e.preventDefault();history.back();});</script>
@@ -235,9 +235,9 @@ export function consentPage(params, nonce, errorMsg = '', { apiKeyMode = false }
 <title>Authorize &#x2014; Panoptes MCP</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:ui-monospace,'SF Mono','Cascadia Code',monospace;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+body{font-family:'Ubuntu','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
 .wm-logo{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem;text-decoration:none}
-.wm-logo svg{color:#2d8a6e}
+.wm-logo svg{color:#4da6ff}
 .wm-logo-text{font-size:.75rem;color:#555;letter-spacing:.1em;text-transform:uppercase}
 .card{width:100%;max-width:440px;background:#111;border:1px solid #1e1e1e;padding:2rem}
 .client-hd{margin-bottom:1.25rem}
@@ -247,22 +247,22 @@ hr{border:none;border-top:1px solid #1e1e1e;margin:1.25rem 0}
 .scope-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:#444;margin-bottom:.6rem}
 .scope-list{list-style:none}
 .scope-list li{font-size:.8rem;color:#666;padding:.2rem 0;display:flex;align-items:flex-start;gap:.5rem}
-.scope-list li::before{content:'→';color:#2d8a6e;flex-shrink:0;margin-top:.05em}
+.scope-list li::before{content:'→';color:#4da6ff;flex-shrink:0;margin-top:.05em}
 label{display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:#444;margin-bottom:.4rem}
 input[type=password]{width:100%;padding:.65rem .75rem;background:#0a0a0a;border:1px solid #2a2a2a;color:#e8e8e8;font-family:inherit;font-size:.9rem;outline:none;border-radius:0}
-input[type=password]:focus{border-color:#2d8a6e}
+input[type=password]:focus{border-color:#4da6ff}
 .hint{font-size:.72rem;color:#333;margin-top:.4rem}
-.hint a{color:#2d8a6e;text-decoration:none}
+.hint a{color:#4da6ff;text-decoration:none}
 .hint a:hover{text-decoration:underline}
 .error{color:#ef4444;font-size:.8rem;margin:.5rem 0 0}
 button{width:100%;margin-top:1.25rem;padding:.75rem;background:#2563eb;color:#fff;border:none;font-family:inherit;font-size:.9rem;cursor:pointer;font-weight:500;letter-spacing:.02em;border-radius:0}
 button:hover{background:#1d4ed8}
 button:disabled{opacity:.5;cursor:default}
-.pro-cta{display:block;width:100%;padding:.75rem;background:#2d8a6e;color:#fff;border:none;font-family:inherit;font-size:.9rem;font-weight:500;letter-spacing:.02em;text-align:center;text-decoration:none;cursor:pointer;border-radius:0}
+.pro-cta{display:block;width:100%;padding:.75rem;background:#4da6ff;color:#fff;border:none;font-family:inherit;font-size:.9rem;font-weight:500;letter-spacing:.02em;text-align:center;text-decoration:none;cursor:pointer;border-radius:0}
 .pro-cta:hover{background:#246e58}
 .cta-note{font-size:.75rem;color:#8a8a8a;margin-top:.5rem;text-align:center}
 .write-optin{display:flex;align-items:flex-start;gap:.5rem;margin-top:1rem;font-size:.75rem;color:#888;line-height:1.5;cursor:pointer;text-transform:none;letter-spacing:0}
-.write-optin input{margin-top:.2rem;flex-shrink:0;accent-color:#2d8a6e;color-scheme:dark}
+.write-optin input{margin-top:.2rem;flex-shrink:0;accent-color:#4da6ff;color-scheme:dark}
 .write-optin strong{color:#e8e8e8;font-weight:500}
 .disclosure{margin-top:1rem;text-align:center}
 .disclosure a{font-size:.75rem;color:#555;text-decoration:none;letter-spacing:.02em;cursor:pointer}

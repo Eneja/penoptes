@@ -1,3 +1,4 @@
+import './bootstrap/fonts-ubuntu.css';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
 import { createRequestTimeoutSignal } from '@/services/timeout-signal';

@@ -3,6 +3,7 @@
  * services/desktop-sign-in-page.ts; this file wires it to the DOM and Clerk.
  */
 
+import './bootstrap/fonts-ubuntu.css';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
 import { getClerk, getClerkSessionToken, getCurrentClerkUser, initClerk, openSignIn, subscribeClerk } from '@/services/clerk';

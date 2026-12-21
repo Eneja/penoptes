@@ -79,9 +79,9 @@ describe('consentPage — Pro CTA structure (U4)', () => {
     // (#8a8a8a on the #111 card is about 5.5:1), not the dim .hint (#333).
     assert.match(html, /<\/a>\n<p class="cta-note">Sign-up is by invitation\. An access code unlocks the full toolset\.<\/p>/);
     assert.match(html, /\.cta-note\{[^}]*color:#8a8a8a/);
-    // Brand green at the CSS layer (matches existing #2d8a6e for the Authorize
+    // Brand blue at the CSS layer (matches existing #4da6ff for the Authorize
     // button family — keeps visual identity consistent with htmlError + logo).
-    assert.match(html, /\.pro-cta\{[^}]*background:#2d8a6e/);
+    assert.match(html, /\.pro-cta\{[^}]*background:#4da6ff/);
   });
 
   it('Pro CTA href is exactly https://panoptes.space/mcp-grant?nonce=<n> — no www, no return_to, no extra params', async () => {

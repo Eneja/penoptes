@@ -34,7 +34,7 @@ describe('renderBootFailureScreen', () => {
     // Full-viewport cover over the dead skeleton, opaque and dark.
     expect(overlay!.style.position).toBe('fixed');
     expect(overlay!.style.inset).toMatch(/^0(px)?$/);
-    expect(overlay!.style.background).toContain('#050807');
+    expect(overlay!.style.background).toContain('#05070a');
 
     expect(overlay!.textContent).toContain('The dashboard couldn’t start');
     expect(overlay!.textContent).toContain('bootstrap fetch failed');

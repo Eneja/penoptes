@@ -1,5 +1,6 @@
 /** Panoptes superadmin page: invitations, access codes, and guest keys. */
 
+import './bootstrap/fonts-ubuntu.css';
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';
 import { getClerkSessionToken, initClerk } from '@/services/clerk';
