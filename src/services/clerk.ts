@@ -109,7 +109,7 @@ const pendingSubscriberDetachers = new WeakMap<() => void, { detached: boolean }
  */
 export const CLERK_MODAL_Z_INDEX = 10500;
 
-const MONO_FONT = "'SF Mono', Monaco, 'Cascadia Code', 'Fira Code', 'DejaVu Sans Mono', monospace";
+const UBUNTU_FONT = "'Ubuntu', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 export function getAppearance() {
   const isDark = typeof document !== 'undefined'
@@ -150,13 +150,13 @@ export function getAppearance() {
           colorForeground: '#e8e8e8',
           colorTextSecondary: '#aaaaaa',
           colorMutedForeground: '#aaaaaa',
-          colorPrimary: '#44ff88',
+          colorPrimary: '#4da6ff',
           colorPrimaryForeground: '#000000',
           colorNeutral: '#e8e8e8',
           colorDanger: '#ff4444',
           borderRadius: '4px',
-          fontFamily: MONO_FONT,
-          fontFamilyButtons: MONO_FONT,
+          fontFamily: UBUNTU_FONT,
+          fontFamilyButtons: UBUNTU_FONT,
         },
         elements: {
           card: { backgroundColor: '#111111', border: '1px solid #2a2a2a', boxShadow: '0 8px 32px rgba(0,0,0,0.6)' },
@@ -165,8 +165,8 @@ export function getAppearance() {
           dividerLine: { backgroundColor: '#2a2a2a' },
           dividerText: { color: '#666666' },
           formButtonPrimary: { color: '#000000', fontWeight: '600' },
-          footerActionLink: { color: '#44ff88' },
-          identityPreviewEditButton: { color: '#44ff88' },
+          footerActionLink: { color: '#4da6ff' },
+          identityPreviewEditButton: { color: '#4da6ff' },
           formFieldLabel: { color: '#cccccc' },
           formFieldInput: { borderColor: '#2a2a2a' },
           socialButtonsBlockButton: { borderColor: '#2a2a2a', color: '#e8e8e8', backgroundColor: '#141414' },
@@ -187,19 +187,19 @@ export function getAppearance() {
           colorForeground: '#1a1a1a',
           colorTextSecondary: '#555555',
           colorMutedForeground: '#555555',
-          colorPrimary: '#16a34a',
+          colorPrimary: '#2563eb',
           colorPrimaryForeground: '#ffffff',
           colorNeutral: '#1a1a1a',
           colorDanger: '#dc2626',
           borderRadius: '4px',
-          fontFamily: MONO_FONT,
-          fontFamilyButtons: MONO_FONT,
+          fontFamily: UBUNTU_FONT,
+          fontFamilyButtons: UBUNTU_FONT,
         },
         elements: {
           card: { backgroundColor: '#ffffff', border: '1px solid #d4d4d4', boxShadow: '0 4px 24px rgba(0,0,0,0.12)' },
           formButtonPrimary: { color: '#ffffff', fontWeight: '600' },
-          footerActionLink: { color: '#16a34a' },
-          identityPreviewEditButton: { color: '#16a34a' },
+          footerActionLink: { color: '#2563eb' },
+          identityPreviewEditButton: { color: '#2563eb' },
           socialButtonsBlockButton: { borderColor: '#d4d4d4' },
           modalBackdrop: { zIndex: CLERK_MODAL_Z_INDEX },
         },
