@@ -4867,7 +4867,12 @@
       }
     },
     "productAnalytics": "Analiză de produs",
-    "productAnalyticsDesc": "Înregistrează vizualizări de pagini și utilizare de funcții pentru a vedea ce funcționează. Când ești conectat, evenimentele conțin ID-ul contului și planul tău. Dezactivează pentru a opri toată analiza de produs; un cont conectat păstrează această alegere pe fiecare dispozitiv."
+    "productAnalyticsDesc": "Înregistrează vizualizări de pagini și utilizare de funcții pentru a vedea ce funcționează. Când ești conectat, evenimentele conțin ID-ul contului și planul tău. Dezactivează pentru a opri toată analiza de produs; un cont conectat păstrează această alegere pe fiecare dispozitiv.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Deschide prezentarea țării",

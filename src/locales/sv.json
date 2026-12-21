@@ -4837,7 +4837,12 @@
       }
     },
     "productAnalytics": "Produktanalys",
-    "productAnalyticsDesc": "Registrera sidvisningar och funktionsanvändning så att vi kan se vad som fungerar. När du är inloggad innehåller händelser ditt konto-ID och plan. Stäng av detta för att stoppa all produktanalys; ett inloggat konto behåller valet på varje enhet."
+    "productAnalyticsDesc": "Registrera sidvisningar och funktionsanvändning så att vi kan se vad som fungerar. När du är inloggad innehåller händelser ditt konto-ID och plan. Stäng av detta för att stoppa all produktanalys; ett inloggat konto behåller valet på varje enhet.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Öppna landsöversikt",

@@ -4911,7 +4911,12 @@
       }
     },
     "productAnalytics": "تحلیل محصول",
-    "productAnalyticsDesc": "ثبت بازدیدهای صفحه و استفاده از ویژگی‌ها تا بتوانیم ببینیم چه چیزی کار می‌کند. هنگام ورود، رویدادها شناسه حساب و طرح شما را شامل می‌شوند. این را خاموش کنید تا تمام تحلیل محصول متوقف شود؛ حساب وارد شده انتخاب را در هر دستگاه نگاه می‌دارد."
+    "productAnalyticsDesc": "ثبت بازدیدهای صفحه و استفاده از ویژگی‌ها تا بتوانیم ببینیم چه چیزی کار می‌کند. هنگام ورود، رویدادها شناسه حساب و طرح شما را شامل می‌شوند. این را خاموش کنید تا تمام تحلیل محصول متوقف شود؛ حساب وارد شده انتخاب را در هر دستگاه نگاه می‌دارد.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "premium": {
     "pro": "PRO",

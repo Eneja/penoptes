@@ -4951,7 +4951,12 @@
       }
     },
     "productAnalytics": "Analitika proizvoda",
-    "productAnalyticsDesc": "Bilježimo prikaze stranica i korištenje funkcija kako bismo vidjeli što funkcionira. Kada ste prijavljeni, događaji sadrže vaš ID računa i plan. Isključite ovo da zaustavite sve analitike proizvoda; prijavljeni račun čuva izbor na svakom uređaju."
+    "productAnalyticsDesc": "Bilježimo prikaze stranica i korištenje funkcija kako bismo vidjeli što funkcionira. Kada ste prijavljeni, događaji sadrže vaš ID računa i plan. Isključite ovo da zaustavite sve analitike proizvoda; prijavljeni račun čuva izbor na svakom uređaju.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "premium": {
     "pro": "PRO",

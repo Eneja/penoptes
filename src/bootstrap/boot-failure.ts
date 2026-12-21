@@ -101,7 +101,7 @@ export function renderBootFailureScreen(error: unknown): void {
   const reload = styled(
     'button',
     'display:inline-flex;align-items:center;min-height:44px;padding:12px 18px;border:0;border-radius:8px;' +
-      `background:#4ade80;color:#04170c;font-family:${FONT_STACK};font-weight:700;font-size:15px;cursor:pointer;outline-offset:3px;`,
+      `background:#4da6ff;color:#04101c;font-family:${FONT_STACK};font-weight:700;font-size:15px;cursor:pointer;outline-offset:3px;`,
     'Reload the dashboard',
   );
   reload.type = 'button';

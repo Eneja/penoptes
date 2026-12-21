@@ -4807,7 +4807,12 @@
       }
     },
     "productAnalytics": "제품 분석",
-    "productAnalyticsDesc": "페이지 뷰와 기능 사용을 기록하여 무엇이 효과적인지 파악합니다. 로그인 시 이벤트에는 계정 ID와 플랜이 포함됩니다. 이를 끄면 모든 제품 분석이 중지되며, 로그인한 계정은 모든 기기에서 선택 사항을 유지합니다."
+    "productAnalyticsDesc": "페이지 뷰와 기능 사용을 기록하여 무엇이 효과적인지 파악합니다. 로그인 시 이벤트에는 계정 ID와 플랜이 포함됩니다. 이를 끄면 모든 제품 분석이 중지되며, 로그인한 계정은 모든 기기에서 선택 사항을 유지합니다.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "국가 개요 열기",

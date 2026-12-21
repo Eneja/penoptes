@@ -4837,7 +4837,12 @@
       }
     },
     "productAnalytics": "Produktanalysen",
-    "productAnalyticsDesc": "Erfasst Seitenaufrufe und Funktionsnutzung, damit wir sehen können, was funktioniert. Bei angemeldeten Konten enthalten Events Ihre Konto-ID und Plan. Deaktivieren Sie dies, um alle Produktanalysen zu stoppen. Ein angemeldetes Konto behält die Einstellung auf allen Geräten bei."
+    "productAnalyticsDesc": "Erfasst Seitenaufrufe und Funktionsnutzung, damit wir sehen können, was funktioniert. Bei angemeldeten Konten enthalten Events Ihre Konto-ID und Plan. Deaktivieren Sie dies, um alle Produktanalysen zu stoppen. Ein angemeldetes Konto behält die Einstellung auf allen Geräten bei.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Länderübersicht öffnen",

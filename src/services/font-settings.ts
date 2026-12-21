@@ -1,9 +1,9 @@
-export type FontFamily = 'mono' | 'system';
+export type FontFamily = 'ubuntu' | 'mono' | 'system';
 
 const STORAGE_KEY = 'wm-font-family';
 const EVENT_NAME = 'wm-font-changed';
 
-const ALLOWED: FontFamily[] = ['mono', 'system'];
+const ALLOWED: FontFamily[] = ['ubuntu', 'mono', 'system'];
 
 export function getFontFamily(): FontFamily {
   try {
@@ -12,11 +12,11 @@ export function getFontFamily(): FontFamily {
   } catch {
     // ignore
   }
-  return 'mono';
+  return 'ubuntu';
 }
 
 export function setFontFamily(font: FontFamily): void {
-  const safe = ALLOWED.includes(font) ? font : 'mono';
+  const safe = ALLOWED.includes(font) ? font : 'ubuntu';
   try {
     localStorage.setItem(STORAGE_KEY, safe);
   } catch {
@@ -28,9 +28,12 @@ export function setFontFamily(font: FontFamily): void {
 
 export function applyFont(font?: FontFamily): void {
   const resolved = font ?? getFontFamily();
-  if (resolved === 'system') {
+  if (resolved === 'mono') {
+    document.documentElement.dataset.font = 'mono';
+  } else if (resolved === 'system') {
     document.documentElement.dataset.font = 'system';
   } else {
+    // Ubuntu is the stylesheet default; drop the attribute so the :root stack applies.
     delete document.documentElement.dataset.font;
   }
 }

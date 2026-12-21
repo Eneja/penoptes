@@ -4761,8 +4761,13 @@
     "globePresetDesc": "在經典和增強的地球視覺之間切換。",
     "fontFamily": "字型",
     "fontFamilyDesc": "等寬字型用於技術外觀，系統預設字型便於閱讀。",
+    "fontUbuntu": "Ubuntu",
     "fontMono": "等寬字型",
     "fontSystem": "系統預設",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact",
     "panelFontScale": "文字大小",
     "followGlobalFontScale": "使用全域性設定",
     "selfHostKey": {

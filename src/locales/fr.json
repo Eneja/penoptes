@@ -4867,7 +4867,12 @@
       }
     },
     "productAnalytics": "Analytique produit",
-    "productAnalyticsDesc": "Enregistrer les pages consultées et l'utilisation des fonctionnalités pour voir ce qui fonctionne. Lorsque vous êtes connecté, les événements incluent votre ID de compte et votre forfait. Désactivez cette option pour arrêter toute analytique produit ; un compte connecté conserve ce choix sur chaque appareil."
+    "productAnalyticsDesc": "Enregistrer les pages consultées et l'utilisation des fonctionnalités pour voir ce qui fonctionne. Lorsque vous êtes connecté, les événements incluent votre ID de compte et votre forfait. Désactivez cette option pour arrêter toute analytique produit ; un compte connecté conserve ce choix sur chaque appareil.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Ouvrir la fiche pays",

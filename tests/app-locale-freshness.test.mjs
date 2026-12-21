@@ -64,12 +64,16 @@ const ENGLISH_CEILING = {
   // "Marker", the German terms the catalogue already uses for both.
   // de 177 -> 178: the NOTAM tooltip adds the aviation unit "{{value}} ft",
   // which German aviation writes as is.
-  ar: 359, bg: 250, cs: 292, de: 178, el: 359, es: 433,
+  // +1 all: the Display font-family segment adds "Ubuntu" (the font name is
+  // identical in every catalogue), a legitimate English-identical brand term.
+  // +4 all: the Display panel-density segment adds "Panel density", "Compact",
+  // "Comfortable" and its description, English placeholders until translated.
+  ar: 364, bg: 255, cs: 297, de: 183, el: 364, es: 438,
   // fr 425 -> 426: "Concentration" (supply vulnerability) and "Normal"
   // (divergence regime) are spelled identically in French. Both are correct
   // translations, not placeholder copies.
-  fa: 2576, fr: 426, hi: 141, hr: 281, hu: 255, it: 242,
-  ja: 390, ko: 239, nl: 513, pl: 460, pt: 466, ro: 391,
+  fa: 2581, fr: 431, hi: 146, hr: 286, hu: 260, it: 247,
+  ja: 395, ko: 244, nl: 518, pl: 465, pt: 471, ro: 396,
   // ru 61 -> 64, uk 95 -> 98: Settings adds the plan name "Premium" and the
   // search keywords "webhook" and "iframe", which both catalogues keep in English.
   // de 166 -> 167, uk 98 -> 99: the imagery evidence sheet adds the "UTC" time
@@ -80,8 +84,8 @@ const ENGLISH_CEILING = {
   // and German keeps the "SIGINT" type label.
   // de 170 -> 173, ru 66 -> 67: the fire popup adds the brand "NASA FIRMS" (both),
   // the unit "{{value}} MW" and "Region", which is also the German word.
-  ru: 68, sv: 490, sw: 393, th: 307, tr: 404, uk: 102,
-  vi: 185, zh: 358, 'zh-TW': 358,
+  ru: 73, sv: 495, sw: 398, th: 312, tr: 409, uk: 107,
+  vi: 190, zh: 363, 'zh-TW': 363,
 };
 
 function lookup(value, dotted) {

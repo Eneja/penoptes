@@ -19,9 +19,9 @@ const css = readFileSync(new URL('../src/styles/main.css', import.meta.url), 'ut
 function rulesFor(selectors) {
   const want = [...selectors].sort().join(',');
   const out = [];
-  for (const m of css.matchAll(/(^|\})\s*([^{}@]+)\{([^{}]*)\}/g)) {
-    const sel = m[2].split(',').map((s) => s.trim()).filter(Boolean).sort().join(',');
-    if (sel === want) out.push(m[3]);
+  for (const m of css.matchAll(/(?<=^|})\s*([^{}@]+)\{([^{}]*)\}/g)) {
+    const sel = m[1].split(',').map((s) => s.trim()).filter(Boolean).sort().join(',');
+    if (sel === want) out.push(m[2]);
   }
   return out;
 }
@@ -41,7 +41,8 @@ describe('panel design foundation', () => {
       '--fs-2xs': '9px', '--fs-xs': '10px', '--fs-sm': '11px', '--fs-md': '12px',
       '--fs-lg': '14px', '--fs-xl': '18px', '--fs-2xl': '24px', '--fs-3xl': '32px',
       '--fw-regular': '400', '--fw-strong': '600', '--fw-numeral': '700',
-      '--tracking-caps': '0.5px', '--radius-none': '0', '--radius-sm': '3px',
+      '--tracking-caps': '0.5px', '--radius-none': '0', '--radius-sm': '6px',
+      '--radius-md': '10px', '--radius-lg': '16px', '--panel-radius': '8px',
       '--tint-weak': '6%', '--tint': '12%', '--tint-line': '40%',
     };
     for (const [token, value] of Object.entries(expected)) {

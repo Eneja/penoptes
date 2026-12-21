@@ -4911,7 +4911,12 @@
       }
     },
     "productAnalytics": "Uchambuzi wa bidhaa",
-    "productAnalyticsDesc": "Rekodi mwonekano wa ukurasa na matumizi ya vipengele ili tuone kile kinachofanya kazi. Wakati umeingia, matukio hubeba kitambulisho cha akaunti yako na mpango. Zima hii kusimamisha uchambuzi wa bidhaa; akaunti inayoingia husanya chaguo hili kila kila kifaa."
+    "productAnalyticsDesc": "Rekodi mwonekano wa ukurasa na matumizi ya vipengele ili tuone kile kinachofanya kazi. Wakati umeingia, matukio hubeba kitambulisho cha akaunti yako na mpango. Zima hii kusimamisha uchambuzi wa bidhaa; akaunti inayoingia husanya chaguo hili kila kila kifaa.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "premium": {
     "pro": "PRO",

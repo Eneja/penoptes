@@ -4897,7 +4897,12 @@
       }
     },
     "productAnalytics": "Analityka produktu",
-    "productAnalyticsDesc": "Rejestruj wyświetlenia stron i użycie funkcji, aby widzieć, co działa. Gdy jesteś zalogowany, zdarzenia zawierają ID konta i plan. Wyłącz, aby zatrzymać całą analitykę produktu; zalogowane konto utrzymuje wybór na każdym urządzeniu."
+    "productAnalyticsDesc": "Rejestruj wyświetlenia stron i użycie funkcji, aby widzieć, co działa. Gdy jesteś zalogowany, zdarzenia zawierają ID konta i plan. Wyłącz, aby zatrzymać całą analitykę produktu; zalogowane konto utrzymuje wybór na każdym urządzeniu.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Otwórz przegląd kraju",

@@ -4837,7 +4837,12 @@
       }
     },
     "productAnalytics": "Productanalytics",
-    "productAnalyticsDesc": "Registreer paginaweergaven en functigebruik zodat we kunnen zien wat werkt. Als je bent ingelogd, bevatten gebeurtenissen je account-ID en plan. Zet dit uit om alle productanalytics te stoppen; een ingelogd account behoudt de keuze op elk apparaat."
+    "productAnalyticsDesc": "Registreer paginaweergaven en functigebruik zodat we kunnen zien wat werkt. Als je bent ingelogd, bevatten gebeurtenissen je account-ID en plan. Zet dit uit om alle productanalytics te stoppen; een ingelogd account behoudt de keuze op elk apparaat.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Landenoverzicht openen",

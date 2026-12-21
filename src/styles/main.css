@@ -1,3 +1,4 @@
+@import '../bootstrap/fonts-ubuntu.css';
 @import './rtl-overrides.css';
 @import './panels.css';
 @import './route-explorer.css';
@@ -41,8 +42,8 @@
   --darken-heavy: rgba(0, 0, 0, 0.3);
 
   /* Scrollbar */
-  --scrollbar-thumb: #333;
-  --scrollbar-thumb-hover: #555;
+  --scrollbar-thumb: #2b4f73;
+  --scrollbar-thumb-hover: #3a6591;
 
   /* Input */
   --input-bg: #1a1a1a;
@@ -52,15 +53,15 @@
   --panel-border: #2a2a2a;
 
   /* Map */
-  --map-bg: #020a08;
-  --map-grid: #0a2a20;
-  --map-country: #0a2018;
-  --map-stroke: #0f5040;
+  --map-bg: #020812;
+  --map-grid: #0a2138;
+  --map-country: #0a1a30;
+  --map-stroke: #0f4066;
 
   /* Font stack */
   --font-mono: 'SF Mono', 'Monaco', 'Cascadia Code', 'Fira Code', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
-  /* Base body font, controlled by font preference (mono vs system) */
-  --font-body-base: var(--font-mono);
+  /* Base body font, controlled by font preference (ubuntu vs mono vs system) */
+  --font-body-base: 'Ubuntu', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* Effective body font used throughout the app */
   --font-body: var(--font-body-base);
 
@@ -83,15 +84,29 @@
   --fw-strong: 600;
   --fw-numeral: 700;
   --tracking-caps: 0.5px;
+  --lh-tight: 1.2;
+  --lh-body: 1.45;
+  --lh-heading: 1.15;
   --radius-none: 0;
-  --radius-sm: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --panel-radius: 8px;
+  /* Keyboard focus ring (brand accent) shared by the global :focus-visible fallback. */
+  --focus-ring: var(--green, #4da6ff);
+  --focus-ring-offset: 1px;
   /* Tint levels for color-mix(in srgb, <tone> var(--tint), transparent) */
   --tint-weak: 6%;
   --tint: 12%;
   --tint-line: 40%;
 }
 
-/* System font selection via data-font attribute (avoids inline style specificity issues with RTL) */
+/* Font selection via data-font attribute (avoids inline style specificity issues with RTL).
+   Ubuntu is the :root default; "mono" and "system" are explicit opt-outs. */
+[data-font="mono"] {
+  --font-body-base: var(--font-mono);
+}
+
 [data-font="system"] {
   --font-body-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -152,7 +167,7 @@
      3.4:1, on --red-strong it clears WCAG AA (≈5:1). Theme-independent (the
      pill is red in both themes). */
   --red-strong: #d62b2b;
-  --green: #44ff88;
+  --green: #4da6ff;
   --yellow: #ffaa00;
 }
 
@@ -196,8 +211,8 @@
   /* Tailwind amber-600 (was #ffaa00, 1.81:1) */
   --status-unavailable: #dc2626;
   /* Tailwind red-600 (was #ff4444, better contrast on light bg) */
-  --green: #16a34a;
-  /* Tailwind green-600 (was #44ff88) */
+  --green: #2563eb;
+  /* Tailwind blue-600 (was #44ff88) */
   --yellow: #d97706;
   /* Tailwind amber-600 (was #ffaa00) */
 
@@ -215,7 +230,7 @@
   --yellow-text: #92400e;
   --semantic-elevated-text: #92400e;
   --status-cached-text: #92400e;
-  --green-text: #166534;
+  --green-text: #1e40af;
   --semantic-positive-text: #166534;
   --status-live-text: #166534;
   --semantic-low-text: #1e40af;
@@ -252,8 +267,8 @@
   --darken-heavy: rgba(0, 0, 0, 0.2);
 
   /* Scrollbar */
-  --scrollbar-thumb: #c0c0c0;
-  --scrollbar-thumb-hover: #999;
+  --scrollbar-thumb: #b0c7e0;
+  --scrollbar-thumb-hover: #8ba8ca;
 
   /* Input */
   --input-bg: #f0f0f0;
@@ -336,6 +351,127 @@ canvas,
 .maplibregl-canvas,
 .deck-canvas {
   transition: none !important;
+}
+
+/* ============================================================
+   UI polish — focus, scrollbars, density, motion, typography
+   ============================================================ */
+
+/* Keyboard focus ring fallback. Any focusable element without its own
+   :focus-visible rule gets a brand-accent ring; elements with a specific
+   rule (or a later `outline: none` + curated focus rule) keep theirs. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Themed scrollbars. Individual components that set their own
+   ::-webkit-scrollbar (or scrollbar-width: none) override these defaults. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-sm);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Reading rhythm. Zero-specificity so any panel rule still wins. */
+:where(.panel-content) :where(p, li, dd) {
+  line-height: var(--lh-body);
+}
+
+:where(.panel-content) :where(h1, h2, h3, h4, h5, h6) {
+  line-height: var(--lh-heading);
+}
+
+/* Panel density. Comfortable is the :root default; compact tightens the
+   shared spacing of the highest-traffic panel surfaces. */
+[data-density="compact"] .panel-header {
+  padding: 4px 8px;
+}
+
+[data-density="compact"] .panel-content {
+  padding: 6px;
+}
+
+[data-density="compact"] .panel-tabs {
+  padding: 6px 8px 0;
+}
+
+[data-density="compact"] .panel-tab {
+  padding: 5px 8px;
+}
+
+[data-density="compact"] .panel-filter {
+  padding: 2px 7px;
+}
+
+[data-density="compact"] :where(.wm-table) th {
+  padding: 3px 6px;
+}
+
+[data-density="compact"] :where(.wm-table) td {
+  padding: 4px 6px;
+}
+
+/* Micro-interactions: a subtle lift on hoverable cards, gated to
+   hover-capable devices and to users who have not requested reduced motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .panel-stat,
+  .market-item {
+    transition: transform 120ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .panel-stat:hover,
+  .market-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 12px var(--shadow-color);
+  }
+}
+
+/* Skeleton shimmer for deferred panels. Reuses the skeleton-shimmer keyframe
+   (previously defined but unused) as a sweeping highlight over the static
+   placeholder bar. */
+.panel-deferred-skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-deferred-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--overlay-light), transparent);
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Respect the user's reduced-motion preference everywhere: collapse every
+   animation and transition to its end state rather than animating. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 #app {
@@ -463,7 +599,7 @@ canvas,
 
 .variant-option.active {
   color: var(--green-text, var(--green));
-  background: rgba(68, 255, 136, 0.1);
+  background: rgba(77, 166, 255, 0.1);
   pointer-events: none;
 }
 
@@ -515,7 +651,7 @@ canvas,
 .mission-preset-button[aria-expanded="true"] {
   color: var(--text);
   border-color: var(--accent);
-  background: rgba(68, 255, 136, 0.08);
+  background: rgba(77, 166, 255, 0.08);
 }
 
 .mission-preset-button--active {
@@ -524,8 +660,8 @@ canvas,
 
 .mission-preset-button--suggested {
   color: var(--text);
-  border-color: rgba(68, 255, 136, 0.55);
-  background: rgba(68, 255, 136, 0.08);
+  border-color: rgba(77, 166, 255, 0.55);
+  background: rgba(77, 166, 255, 0.08);
 }
 
 .mission-preset-button__icon {
@@ -535,7 +671,7 @@ canvas,
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: rgba(68, 255, 136, 0.12);
+  background: rgba(77, 166, 255, 0.12);
   color: var(--green-text, var(--green));
   font-size: calc(9px * var(--wm-panel-effective-scale, 1));
 }
@@ -727,7 +863,7 @@ canvas,
 .mission-preset-card:hover,
 .mission-preset-card.selected {
   border-color: var(--accent);
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .mission-preset-card:hover {
@@ -741,7 +877,7 @@ canvas,
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(68, 255, 136, 0.12);
+  background: rgba(77, 166, 255, 0.12);
   color: var(--green-text, var(--green));
   font-size: calc(11px * var(--wm-panel-effective-scale, 1));
   font-weight: 800;
@@ -836,7 +972,7 @@ canvas,
 
 .mission-country-jump__chip:hover {
   border-color: var(--accent);
-  background: rgba(68, 255, 136, 0.08);
+  background: rgba(77, 166, 255, 0.08);
 }
 
 .mission-preset-more {
@@ -991,9 +1127,9 @@ canvas,
   gap: 12px;
   padding: 12px 14px;
   background: linear-gradient(135deg, #1a2332 0%, #0f1923 100%);
-  border: 1px solid rgba(68, 255, 136, 0.25);
+  border: 1px solid rgba(77, 166, 255, 0.25);
   border-radius: 10px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(68, 255, 136, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(77, 166, 255, 0.08);
   z-index: 10003;
   opacity: 0;
   transform: translateY(-20px);
@@ -1016,7 +1152,7 @@ canvas,
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: rgba(68, 255, 136, 0.12);
+  background: rgba(77, 166, 255, 0.12);
   color: var(--green-text, var(--green));
 }
 
@@ -2196,6 +2332,7 @@ canvas,
   --wm-panel-effective-scale: var(--wm-panel-font-scale, var(--wm-font-scale, 1));
   background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2994,7 +3131,7 @@ body.panel-resize-active iframe {
 .add-panel-block:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(0, 255, 136, 0.04);
+  background: rgba(77, 166, 255, 0.04);
 }
 
 .add-panel-block-icon {
@@ -4107,8 +4244,8 @@ body.panel-resize-active iframe {
 }
 
 .live-news-manage-card.added {
-  border-color: rgba(68, 255, 136, 0.3);
-  background: rgba(68, 255, 136, 0.05);
+  border-color: rgba(77, 166, 255, 0.3);
+  background: rgba(77, 166, 255, 0.05);
   cursor: pointer;
 }
 
@@ -9477,7 +9614,7 @@ a.prediction-link:hover {
   height: 64px;
   margin-bottom: 16px;
   position: relative;
-  border: 2px solid rgba(68, 255, 136, 0.3);
+  border: 2px solid rgba(77, 166, 255, 0.3);
   border-radius: 50%;
   overflow: hidden;
 }
@@ -10311,7 +10448,7 @@ a.prediction-link:hover {
 }
 
 .unified-settings-modal .panel-toggle-item.changed {
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .unified-settings-modal .panel-toggle-item:focus-visible {
@@ -10431,8 +10568,8 @@ a.prediction-link:hover {
 }
 
 .panel-toggle-item.changed {
-  background: rgba(68, 255, 136, 0.06);
-  border-color: rgba(68, 255, 136, 0.35);
+  background: rgba(77, 166, 255, 0.06);
+  border-color: rgba(77, 166, 255, 0.35);
 }
 
 .panel-toggle-checkbox {
@@ -10610,11 +10747,11 @@ a.prediction-link:hover {
 
 .panels-save-layout {
   color: var(--green-text, var(--green));
-  border-color: rgba(68, 255, 136, 0.35);
+  border-color: rgba(77, 166, 255, 0.35);
 }
 
 .panels-save-layout:hover:not(:disabled) {
-  background: rgba(68, 255, 136, 0.08);
+  background: rgba(77, 166, 255, 0.08);
   border-color: var(--green);
 }
 
@@ -10765,7 +10902,7 @@ a.prediction-link:hover {
 }
 
 .popup-header.hotspot-popup {
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .popup-header.earthquake {
@@ -11692,7 +11829,7 @@ button.popup-link {
 
 /* Map grid lines */
 .map-grid-line {
-  stroke: rgba(0, 255, 136, 0.15);
+  stroke: rgba(77, 166, 255, 0.15);
   stroke-width: 0.5;
   fill: none;
 }
@@ -12316,7 +12453,7 @@ button.popup-link {
 }
 
 .popup-header.spaceport.active {
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .popup-header.spaceport.planned {
@@ -12390,7 +12527,7 @@ button.popup-link {
 }
 
 .popup-header.mineral.producing {
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .popup-header.mineral.developing {
@@ -12677,7 +12814,7 @@ button.popup-link {
 }
 
 .popup-header.tech-hq.faang {
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .popup-header.tech-hq.unicorn {
@@ -12948,7 +13085,7 @@ button.popup-link {
 }
 
 .popup-header.accelerator.incubator {
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .popup-header.accelerator.studio {
@@ -15902,7 +16039,7 @@ button.popup-link {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 0 20px rgba(68, 255, 136, 0.4);
+  box-shadow: 0 0 20px rgba(77, 166, 255, 0.4);
   opacity: 0;
   pointer-events: none;
   animation: panel-flash 0.5s ease-out;
@@ -16583,7 +16720,7 @@ button.popup-link {
 
 .mobile-menu-item.active {
   color: var(--green-text, var(--green));
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .mobile-menu-footer-links {
@@ -20551,7 +20688,7 @@ button.popup-link {
 }
 
 .deckgl-layer-toggles .layer-toggle.has-data {
-  border-color: rgba(68, 255, 136, 0.2);
+  border-color: rgba(77, 166, 255, 0.2);
 }
 
 .deckgl-layer-toggles .layer-explain-btn {
@@ -20656,7 +20793,7 @@ button.popup-link {
   width: fit-content;
   margin-bottom: 8px;
   padding: 2px 6px;
-  border: 1px solid rgba(68, 255, 136, 0.35);
+  border: 1px solid rgba(77, 166, 255, 0.35);
   border-radius: 3px;
   color: var(--green-text, var(--green));
   font-size: calc(9px * var(--wm-panel-effective-scale, 1));
@@ -22537,8 +22674,8 @@ button.popup-link {
 }
 
 .unified-settings-region-pill.active {
-  background: rgba(68, 255, 136, 0.08);
-  border-color: rgba(68, 255, 136, 0.4);
+  background: rgba(77, 166, 255, 0.08);
+  border-color: rgba(77, 166, 255, 0.4);
   color: var(--green-text, var(--green));
 }
 
@@ -22567,9 +22704,9 @@ button.popup-link {
 
 .unified-settings-preset-chip:hover,
 .unified-settings-preset-chip:focus-visible {
-  border-color: rgba(68, 255, 136, 0.4);
+  border-color: rgba(77, 166, 255, 0.4);
   color: var(--green-text, var(--green));
-  background: rgba(68, 255, 136, 0.06);
+  background: rgba(77, 166, 255, 0.06);
 }
 
 .unified-settings-preset-chip:focus-visible {
@@ -32336,10 +32473,10 @@ body.map-width-resizing {
   width: min(400px, calc(100vw - 32px));
   box-sizing: border-box;
   padding: 14px 16px;
-  border: 1px solid rgba(68, 255, 136, 0.25);
+  border: 1px solid rgba(77, 166, 255, 0.25);
   border-radius: 10px;
   background: linear-gradient(135deg, #1a2332 0%, #0f1923 100%);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(68, 255, 136, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(77, 166, 255, 0.08);
 }
 
 .passkey-offer-prompt[hidden] {
@@ -32865,12 +33002,12 @@ a.media-perspective-headline:hover { color: var(--accent); text-decoration: unde
 .analyst-hud-dock.is-pro,
 .analyst-mobile-strip.is-pro,
 .analyst-floating-window.is-pro {
-  --analyst-accent: var(--green, #44ff88);
-  --analyst-accent-text: var(--green-text, var(--green, #44ff88));
-  --analyst-accent-soft: rgba(68, 255, 136, 0.12);
-  --analyst-accent-line: rgba(68, 255, 136, 0.36);
-  --analyst-cta-bg: var(--green, #44ff88);
-  --analyst-cta-fg: #08120c;
+  --analyst-accent: var(--green, #4da6ff);
+  --analyst-accent-text: var(--green-text, var(--green, #4da6ff));
+  --analyst-accent-soft: rgba(77, 166, 255, 0.12);
+  --analyst-accent-line: rgba(77, 166, 255, 0.36);
+  --analyst-cta-bg: var(--green, #4da6ff);
+  --analyst-cta-fg: #081320;
 }
 
 [data-theme="light"] .analyst-hud-dock,
@@ -32888,11 +33025,11 @@ a.media-perspective-headline:hover { color: var(--accent); text-decoration: unde
 [data-theme="light"] .analyst-hud-dock.is-pro,
 [data-theme="light"] .analyst-mobile-strip.is-pro,
 [data-theme="light"] .analyst-floating-window.is-pro {
-  --analyst-accent: #15803d;
-  --analyst-accent-text: #15803d;
-  --analyst-accent-soft: rgba(21, 128, 61, 0.09);
-  --analyst-accent-line: rgba(21, 128, 61, 0.38);
-  --analyst-cta-bg: #15803d;
+  --analyst-accent: #2563eb;
+  --analyst-accent-text: #1e40af;
+  --analyst-accent-soft: rgba(37, 99, 235, 0.09);
+  --analyst-accent-line: rgba(37, 99, 235, 0.38);
+  --analyst-cta-bg: #2563eb;
   --analyst-cta-fg: #ffffff;
 }
 

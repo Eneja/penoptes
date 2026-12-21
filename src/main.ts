@@ -583,6 +583,7 @@ import { applyStoredTheme } from '@/utils/theme-manager';
 import { applyDeviceTierClass } from '@/utils/device-tier';
 import { applyFont } from '@/services/font-settings';
 import { applyFontScale, FONT_SCALE_STORAGE_KEY } from '@/services/font-scale-settings';
+import { applyDensity } from '@/services/density-settings';
 import { rememberLandingUtm } from '@/services/landing-utm';
 import { installChunkReloadGuard, readChunkModule, stripChunkReloadParamFromUrl } from '@/bootstrap/chunk-reload';
 import { initDebugBearRum } from '@/bootstrap/debugbear-rum';
@@ -660,6 +661,7 @@ applyStoredTheme();
 applyDeviceTierClass(document.documentElement);
 applyFont();
 applyFontScale();
+applyDensity();
 window.addEventListener('storage', (event) => {
   if (event.key === FONT_SCALE_STORAGE_KEY) applyFontScale();
 });

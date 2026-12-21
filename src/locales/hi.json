@@ -4911,7 +4911,12 @@
       }
     },
     "productAnalytics": "उत्पाद विश्लेषण",
-    "productAnalyticsDesc": "पृष्ठ दृश्य और सुविधा उपयोग रिकॉर्ड करें ताकि हम देख सकें कि क्या काम करता है। साइन इन करने पर, ईवेंट आपके खाता ID और योजना को ले जाते हैं। इसे बंद करें सभी उत्पाद विश्लेषण रोकने के लिए; एक साइन-इन खाता हर डिवाइस पर पसंद को बनाए रखता है।"
+    "productAnalyticsDesc": "पृष्ठ दृश्य और सुविधा उपयोग रिकॉर्ड करें ताकि हम देख सकें कि क्या काम करता है। साइन इन करने पर, ईवेंट आपके खाता ID और योजना को ले जाते हैं। इसे बंद करें सभी उत्पाद विश्लेषण रोकने के लिए; एक साइन-इन खाता हर डिवाइस पर पसंद को बनाए रखता है।",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "premium": {
     "pro": "PRO",

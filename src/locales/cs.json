@@ -4897,7 +4897,12 @@
       }
     },
     "productAnalytics": "Analytika produktu",
-    "productAnalyticsDesc": "Zaznamenávání zobrazení stránek a používání funkcí nám pomáhá vidět, co funguje. Když jste přihlášeni, události obsahují ID vašeho účtu a plán. Vypnutím zastavíte veškerou analytiku produktu; přihlášený účet si tuto volbu zachovává na všech zařízeních."
+    "productAnalyticsDesc": "Zaznamenávání zobrazení stránek a používání funkcí nám pomáhá vidět, co funguje. Když jste přihlášeni, události obsahují ID vašeho účtu a plán. Vypnutím zastavíte veškerou analytiku produktu; přihlášený účet si tuto volbu zachovává na všech zařízeních.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Otevřít přehled země",

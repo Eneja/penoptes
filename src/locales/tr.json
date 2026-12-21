@@ -4837,7 +4837,12 @@
       }
     },
     "productAnalytics": "Ürün analitikleri",
-    "productAnalyticsDesc": "Sayfa görüntülemelerini ve özellik kullanımını kaydettiğimizde nelerin işe yaradığını görebiliriz. Oturum açtığında, etkinlikler hesap kimliğinizi ve planınızı içerir. Tüm ürün analitiğini durdurmak için bunu kapatın; oturum açmış bir hesap seçimi her cihazda tutar."
+    "productAnalyticsDesc": "Sayfa görüntülemelerini ve özellik kullanımını kaydettiğimizde nelerin işe yaradığını görebiliriz. Oturum açtığında, etkinlikler hesap kimliğinizi ve planınızı içerir. Tüm ürün analitiğini durdurmak için bunu kapatın; oturum açmış bir hesap seçimi her cihazda tutar.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Ülke özetini aç",

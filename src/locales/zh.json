@@ -4807,7 +4807,12 @@
       }
     },
     "productAnalytics": "产品分析",
-    "productAnalyticsDesc": "记录页面浏览和功能使用情况，以便我们了解什么有效。登录后，事件会包含您的账户 ID 和套餐信息。关闭此选项可停止所有产品分析；已登录的账户会在每台设备上保留此选择。"
+    "productAnalyticsDesc": "记录页面浏览和功能使用情况，以便我们了解什么有效。登录后，事件会包含您的账户 ID 和套餐信息。关闭此选项可停止所有产品分析；已登录的账户会在每台设备上保留此选择。",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "打开国家简报",

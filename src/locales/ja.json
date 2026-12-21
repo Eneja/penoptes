@@ -4807,7 +4807,12 @@
       }
     },
     "productAnalytics": "プロダクト分析",
-    "productAnalyticsDesc": "ページビューと機能使用状況を記録して、何が機能しているかを把握できるようにします。サインイン時、イベントにはアカウントIDとプランが含まれます。これをオフにするとすべてのプロダクト分析が停止します。サインイン済みアカウントはすべてのデバイスでこの設定を保持します。"
+    "productAnalyticsDesc": "ページビューと機能使用状況を記録して、何が機能しているかを把握できるようにします。サインイン時、イベントにはアカウントIDとプランが含まれます。これをオフにするとすべてのプロダクト分析が停止します。サインイン済みアカウントはすべてのデバイスでこの設定を保持します。",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "国の概要を開く",

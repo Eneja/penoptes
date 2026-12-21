@@ -37,6 +37,7 @@ import { escapeHtml } from '@/utils/sanitize';
 import { initI18n, t } from '@/services/i18n';
 import { applyStoredTheme } from '@/utils/theme-manager';
 import { applyFont } from '@/services/font-settings';
+import { applyDensity } from '@/services/density-settings';
 import { trackFeatureToggle } from '@/services/analytics';
 import { setTrustedHtml, trustedHtml } from '@/utils/dom-utils';
 
@@ -873,6 +874,7 @@ async function initSettingsWindow(): Promise<void> {
   await initI18n();
   applyStoredTheme();
   applyFont();
+  applyDensity();
 
   // Localize the static HTML shell (settings.html) — labels are baked in
   // English so the page paints something before this script runs; once

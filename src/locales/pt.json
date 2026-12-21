@@ -4867,7 +4867,12 @@
       }
     },
     "productAnalytics": "Análise de produtos",
-    "productAnalyticsDesc": "Registre visualizações de página e uso de recursos para que possamos ver o que funciona. Quando conectado, os eventos carregam seu ID de conta e plano. Desative isso para parar toda análise de produtos; uma conta conectada mantém a escolha em todos os dispositivos."
+    "productAnalyticsDesc": "Registre visualizações de página e uso de recursos para que possamos ver o que funciona. Quando conectado, os eventos carregam seu ID de conta e plano. Desative isso para parar toda análise de produtos; uma conta conectada mantém a escolha em todos os dispositivos.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "Abrir resumo do país",

@@ -4957,7 +4957,12 @@
       }
     },
     "productAnalytics": "تحليلات المنتج",
-    "productAnalyticsDesc": "تسجيل مشاهدات الصفحات واستخدام الميزات حتى نتمكن من رؤية ما ينجح. عند تسجيل الدخول، تحمل الأحداث معرّف حسابك والخطة. أوقف هذا لإيقاف جميع تحليلات المنتج؛ الحساب المسجل يحتفظ بالخيار على كل الأجهزة."
+    "productAnalyticsDesc": "تسجيل مشاهدات الصفحات واستخدام الميزات حتى نتمكن من رؤية ما ينجح. عند تسجيل الدخول، تحمل الأحداث معرّف حسابك والخطة. أوقف هذا لإيقاف جميع تحليلات المنتج؛ الحساب المسجل يحتفظ بالخيار على كل الأجهزة.",
+    "fontUbuntu": "Ubuntu",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact"
   },
   "contextMenu": {
     "openCountryBrief": "فتح ملخص البلد",

@@ -4939,8 +4939,13 @@
     "globePresetDesc": "Switch between classic and enhanced globe visuals to compare.",
     "fontFamily": "Font Family",
     "fontFamilyDesc": "Monospace for a technical look, system default for easier reading.",
+    "fontUbuntu": "Ubuntu",
     "fontMono": "Monospace",
     "fontSystem": "System Default",
+    "density": "Panel density",
+    "densityDesc": "Comfortable keeps more breathing room; compact fits more data on screen.",
+    "densityComfortable": "Comfortable",
+    "densityCompact": "Compact",
     "selfHostKey": {
       "heading": "Desktop key",
       "description": "Unlock Pro on this dashboard with your own desktop key. Create one on panoptes.space under Settings → API Keys → Create desktop key.",

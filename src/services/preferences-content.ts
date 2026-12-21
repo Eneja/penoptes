@@ -16,6 +16,7 @@ import { getGlobeVisualPreset, setGlobeVisualPreset, GLOBE_VISUAL_PRESET_OPTIONS
 import type { StreamQuality } from '@/services/ai-flow-settings';
 import { getThemePreference, setThemePreference, type ThemePreference } from '@/utils/theme-manager';
 import { getFontFamily, setFontFamily, type FontFamily } from '@/services/font-settings';
+import { getDensity, setDensity, type Density } from '@/services/density-settings';
 import {
   FONT_SCALE_CHANGED_EVENT,
   FONT_SCALE_STEPS,
@@ -206,9 +207,14 @@ const displaySection: PreferenceSectionSpec = {
       { value: 'auto', label: t('settings.summary.themeAuto') },
     ] satisfies Array<{ value: ThemePreference; label: string }>, getThemePreference());
     html += segmentedHtml('us-font-family', t('preferences.fontFamily'), t('preferences.fontFamilyDesc'), [
+      { value: 'ubuntu', label: t('preferences.fontUbuntu') },
       { value: 'mono', label: t('preferences.fontMono') },
       { value: 'system', label: t('preferences.fontSystem') },
     ] satisfies Array<{ value: FontFamily; label: string }>, getFontFamily());
+    html += segmentedHtml('us-density', t('preferences.density'), t('preferences.densityDesc'), [
+      { value: 'comfortable', label: t('preferences.densityComfortable') },
+      { value: 'compact', label: t('preferences.densityCompact') },
+    ] satisfies Array<{ value: Density; label: string }>, getDensity());
     // Panel font scale. Fixed-geometry map chrome deliberately does not inherit
     // this value; individual panel overrides live in Settings -> Panels.
     html += selectHtml(
@@ -237,6 +243,10 @@ const displaySection: PreferenceSectionSpec = {
     },
     'us-font-family': (target) => {
       setFontFamily(target.value as FontFamily);
+      return true;
+    },
+    'us-density': (target) => {
+      setDensity(target.value as Density);
       return true;
     },
     'us-font-scale': (target) => {
