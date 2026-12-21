@@ -1,0 +1,10 @@
+# Railway builds this proxy with the repository root as its context.
+# docker/Dockerfile.redis-rest is the same image built with docker/ as its context.
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+WORKDIR /app
+COPY docker/redis-rest/package.json docker/redis-rest/package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
+COPY docker/redis-rest-proxy.mjs .
+USER node
+EXPOSE 80
+CMD ["node", "redis-rest-proxy.mjs"]
