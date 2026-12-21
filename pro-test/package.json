@@ -31,7 +31,7 @@
     "vite": "^7.3.8"
   },
   "devDependencies": {
-    "@clerk/clerk-js": "6.13.0",
+    "@clerk/clerk-js": "6.50.6",
     "@sentry/vite-plugin": "^5.4.0",
     "@types/node": "^22.14.0",
     "tailwindcss": "^4.1.14",

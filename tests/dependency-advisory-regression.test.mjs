@@ -103,14 +103,7 @@ it('deepmerge preserves nested objects, arrays, symbols, and custom merge behavi
   assert.equal(nullTarget.session.isAdmin, undefined);
 });
 
-it('uuid consumers retain v4 generation and reject undersized v3/v5 output buffers', () => {
-  for (const name of ['jayson']) {
-    const consumer = createRequire(require.resolve(name));
-    const uuid = consumer('uuid');
-    assert.ok(uuid.validate(uuid.v4()));
-    for (const version of ['v3', 'v5']) {
-      assert.throws(() => uuid[version]('test', uuid[version].DNS, new Uint8Array(8), 4), RangeError);
-    }
-  }
-  assert.match(require('jayson').Utils.generateId(), /^[0-9a-f-]{36}$/);
-});
+// `jayson` (and its `uuid` dependency) left the tree with the Clerk Core 3
+// upgrade, so there is no in-tree consumer left to exercise the v3/v5 buffer
+// bounds. The vulnerable-`uuid` lockfile exclusion above still guards against
+// a reintroduction.

@@ -29,7 +29,7 @@ const MONO_FONT = "'SF Mono', Monaco, 'Cascadia Code', 'Fira Code', monospace";
 // Exact runtime versions loaded from the Clerk Frontend API, matching
 // src/services/clerk.ts (#7352). Kept in lockstep by clerk-runtime-version-pin.
 const CLERK_JS_VERSION = typeof __CLERK_JS_VERSION__ !== 'undefined' ? __CLERK_JS_VERSION__ : '';
-const CLERK_UI_VERSION = '1.42.4';
+const CLERK_UI_VERSION = '1.48.0';
 
 let clerk: LoadedClerk | null = null;
 let clerkLoadPromise: Promise<LoadedClerk> | null = null;

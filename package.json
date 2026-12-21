@@ -304,7 +304,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
-    "@clerk/clerk-js": "6.13.0",
+    "@clerk/clerk-js": "6.50.6",
     "@deck.gl/core": "^9.4.0",
     "@deck.gl/layers": "^9.4.0",
     "@deck.gl/maplibre": "^9.4.0",

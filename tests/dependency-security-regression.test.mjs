@@ -6,7 +6,6 @@ import { pipeline } from 'node:stream/promises';
 import { it } from 'node:test';
 
 const require = createRequire(import.meta.url);
-const jayson = require('jayson');
 const StreamValues = require('stream-json/streamers/StreamValues');
 const katex = require('katex');
 const { load } = require('js-yaml');
@@ -21,20 +20,9 @@ const inputs = [
 ];
 
 for (const input of inputs) {
-  it(`jayson preserves JSON.parse semantics for ${input}`, async () => {
-    const value = await new Promise((resolve, reject) => {
-      jayson.Utils.parseStream(Readable.from([...input]), {}, (error, value) => {
-        if (error) reject(error);
-        else resolve(value);
-      });
-    });
-    assert.deepEqual(value, JSON.parse(input));
-    const object = value.user ?? value;
-    assert.equal(Object.getPrototypeOf(object), Object.prototype);
-    assert.equal(Object.hasOwn(object, '__proto__'), true);
-    assert.equal(object.isAdmin, undefined);
-  });
-
+  // `jayson` (a @solana/web3.js consumer) left the tree with the Clerk Core 3
+  // upgrade; its stream-json parseStream path is no longer installed. The
+  // direct stream-json consumer below remains the in-tree surface to guard.
   it(`stream-json preserves own keys with a reviver for ${input}`, async () => {
     const values = [];
     await pipeline(
@@ -90,8 +78,9 @@ const patchedLocks = [
   ['sharp', '0.35.5', npmLockVersions, '../package-lock.json'],
   ['sharp', '0.35.5', npmLockVersions, '../blog-site/package-lock.json'],
   ['sharp', '0.35.5', npmLockVersions, '../workers/railway-reconcile-control/package-lock.json'],
-  ['shell-quote', '1.11.0', npmLockVersions, '../package-lock.json'],
-  ['shell-quote', '1.11.0', npmLockVersions, '../pro-test/package-lock.json'],
+  // shell-quote left the root/pro-test trees with react-native's
+  // react-devtools-core (Clerk dropped its web3/RN wallet chain); it remains in
+  // the Umami runtime below.
   ['shell-quote', '1.11.0', pnpmLockVersions, '../docker/umami/runtime/pnpm-lock.yaml'],
   ['hono', '4.13.11', pnpmLockVersions, '../docker/umami/runtime/pnpm-lock.yaml'],
   ['effect', '3.22.1', pnpmLockVersions, '../docker/umami/runtime/pnpm-lock.yaml'],
@@ -127,7 +116,8 @@ for (const [name, patched, versionsOf, path] of patchedLocks) {
 const vulnerableRanges = [
   // GHSA-ghv9-86vm-4v8m and GHSA-w3gc-668g-rf8f: Windows batch-file command injection.
   ['cross-spawn', '<6.0.8 || >=7.0.0 <7.1.1', npmLockVersions, '../package-lock.json'],
-  ['cross-spawn', '<6.0.8 || >=7.0.0 <7.1.1', npmLockVersions, '../pro-test/package-lock.json'],
+  // cross-spawn left pro-test with @react-native/debugger-shell (Clerk dropped
+  // its RN wallet chain); it remains guarded for root, Zapier, and Umami below.
   ['cross-spawn', '<6.0.8 || >=7.0.0 <7.1.1', npmLockVersions, '../integrations/zapier/package-lock.json'],
   ['cross-spawn', '<6.0.8 || >=7.0.0 <7.1.1', pnpmLockVersions, '../docker/umami/runtime/pnpm-lock.yaml'],
   // GHSA-qxr8-q827-836c: unbounded brace expansion in `ignore` patterns.
@@ -162,8 +152,6 @@ for (const [name, vulnerable, versionsOf, path] of vulnerableRanges) {
   });
 }
 
-it('shell-quote rejects a line terminator after a comment token', () => {
-  const { quote } = require('shell-quote');
-  assert.throws(() => quote(['echo', 'ok', { comment: 'x' }, 'a\nid;#']), TypeError);
-  assert.equal(quote(['echo', 'a b']), "echo 'a b'");
-});
+// shell-quote left the root/pro-test trees with react-native's
+// react-devtools-core (Clerk dropped its web3/RN wallet chain). The patched
+// version remains guarded only for the Umami runtime lockfile above.

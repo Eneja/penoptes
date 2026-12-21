@@ -58,7 +58,7 @@ async function buildClerkModule(publishableKey: string): Promise<string> {
     write: false,
     define: {
       'import.meta.env.VITE_CLERK_PUBLISHABLE_KEY': JSON.stringify(publishableKey),
-      __CLERK_JS_VERSION__: '"6.13.0"',
+      __CLERK_JS_VERSION__: '"6.50.6"',
     },
     plugins: [plugin],
   });
@@ -158,8 +158,8 @@ it('loads Clerk UMD bundles when localStorage is readable', async () => {
   const loaded = await ensureClerk();
   assert.equal(globalThis.__proClerkSiteDataHarness.loadCalls, 1);
   assert.equal(globalThis.__proClerkSiteDataHarness.scriptsInjected.length, 2);
-  assert.ok(globalThis.__proClerkSiteDataHarness.scriptsInjected.some((s) => s.includes('/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js')));
-  assert.ok(globalThis.__proClerkSiteDataHarness.scriptsInjected.some((s) => s.includes('/npm/@clerk/ui@1.42.4/dist/ui.browser.js')));
+  assert.ok(globalThis.__proClerkSiteDataHarness.scriptsInjected.some((s) => s.includes('/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js')));
+  assert.ok(globalThis.__proClerkSiteDataHarness.scriptsInjected.some((s) => s.includes('/npm/@clerk/ui@1.48.0/dist/ui.browser.js')));
   assert.equal(loaded, globalThis.__proClerkSiteDataHarness.instance);
 });
 
@@ -176,7 +176,7 @@ it('passes the v6 UI constructor and the /pro sign-out destination to clerk.load
 it('rejects with the script URL when a Clerk UMD script is blocked, then retries cleanly', async () => {
   const { ensureClerk } = await loadClerkService(() => ({}), { failOnce: ['ui.browser.js'] });
 
-  await assert.rejects(ensureClerk(), /^Error: \[clerk\] failed to load https:\/\/clerk\.example\.test\/npm\/@clerk\/ui@1\.42\.4\/dist\/ui\.browser\.js$/);
+  await assert.rejects(ensureClerk(), /^Error: \[clerk\] failed to load https:\/\/clerk\.example\.test\/npm\/@clerk\/ui@1\.48\.0\/dist\/ui\.browser\.js$/);
   assert.equal(globalThis.__proClerkSiteDataHarness.loadCalls, 0, 'load() must not run without the UI constructor');
 
   // A failed load must not wedge the loader: the next attempt re-injects only
@@ -191,8 +191,8 @@ it('rejects with the script URL when a Clerk UMD script is blocked, then retries
 
 it('injects only the missing UMD script when the other global is already present', async () => {
   for (const [preset, expected] of [
-    [{ clerk: true }, 'https://clerk.example.test/npm/@clerk/ui@1.42.4/dist/ui.browser.js'],
-    [{ ui: true }, 'https://clerk.example.test/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js'],
+    [{ clerk: true }, 'https://clerk.example.test/npm/@clerk/ui@1.48.0/dist/ui.browser.js'],
+    [{ ui: true }, 'https://clerk.example.test/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js'],
   ] as const) {
     const { ensureClerk } = await loadClerkService(() => ({}), { preset });
 

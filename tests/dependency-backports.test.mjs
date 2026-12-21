@@ -45,13 +45,10 @@ describe('installed dependency backports', () => {
     }
   });
 
-  it('installs the patched assembler for jayson without install scripts', () => {
-    const consumer = createRequire(require.resolve('jayson'));
-    assert.deepEqual(readFileSync(consumer.resolve('stream-json/Assembler')), readFileSync(new URL('../vendor/stream-json/Assembler.js', import.meta.url)));
-    assert.equal(consumer('stream-json/package.json').private, true);
-    assert.equal(consumer('stream-json/package.json').scripts, undefined);
-  });
-
+  // `jayson` left the tree with the Clerk Core 3 upgrade (Clerk dropped its
+  // Solana wallet adapters, so @solana/web3.js and its jayson consumer are no
+  // longer installed). The stream-json backport it consumed remains a direct
+  // dependency and is still guarded by the lockfile assertion above.
   it('installs the patched merge implementation for the Rollup resolver', () => {
     const consumer = createRequire(require.resolve('@rollup/plugin-node-resolve'));
     assert.deepEqual(readFileSync(consumer.resolve('deepmerge')), readFileSync(new URL('../scripts/vendor/deepmerge/index.js', import.meta.url)));

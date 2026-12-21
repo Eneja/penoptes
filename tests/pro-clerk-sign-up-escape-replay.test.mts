@@ -40,7 +40,7 @@ before(async () => {
     platform: 'browser',
     target: 'es2022',
     write: false,
-    define: { 'import.meta.env.VITE_CLERK_PUBLISHABLE_KEY': '"pk_test"', __CLERK_JS_VERSION__: '"6.13.0"' },
+    define: { 'import.meta.env.VITE_CLERK_PUBLISHABLE_KEY': '"pk_test"', __CLERK_JS_VERSION__: '"6.50.6"' },
     plugins: [plugin],
   });
   moduleUrl = `data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`;
