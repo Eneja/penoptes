@@ -146,10 +146,10 @@ export const CHOKEPOINT_LIVE_RULE = Object.freeze({
 export const RISK_SURGE_COUNTRY_NAMES = Object.freeze({ ...RISK_SURGE.countries });
 
 export const CHOKEPOINT_STATUS_KEY = 'supply_chain:chokepoints:v4';
-export const CHOKEPOINT_STATUS_RPC_URL = 'https://api.panoptes.space/api/supply-chain/v1/get-chokepoint-status';
+export const CHOKEPOINT_STATUS_RPC_URL = 'https://app.panoptes.space/api/supply-chain/v1/get-chokepoint-status';
 export const RISK_SCORES_KEY = CII_RISK_SCORE_CACHE_KEYS.live;
 export const RISK_SCORES_STALE_KEY = CII_RISK_SCORE_CACHE_KEYS.stale;
-export const RISK_SCORES_RPC_URL = 'https://api.panoptes.space/api/intelligence/v1/get-risk-scores';
+export const RISK_SCORES_RPC_URL = 'https://app.panoptes.space/api/intelligence/v1/get-risk-scores';
 export const WORKER_STATUS_KEY = 'shipping:webhook-worker:v1';
 export const WORKER_META_KEY = 'seed-meta:shipping:webhook-worker';
 export const WORKER_ACTIVATION_KEY = 'seed-activated:shipping:webhook-worker';

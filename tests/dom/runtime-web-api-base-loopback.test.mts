@@ -115,6 +115,13 @@ describe('getConfiguredWebApiBaseUrl on a loopback page', () => {
     expect(runtime.getConfiguredWebApiBaseUrl()).toBe(REMOTE_API);
   });
 
+  it('keeps a deployed Panoptes page on its own origin when no base is configured', async () => {
+    const runtime = await loadRuntimeWith({ hostname: 'app.panoptes.space', protocol: 'https:' });
+
+    expect(runtime.getConfiguredWebApiBaseUrl()).toBe('https://app.panoptes.space');
+    expect(runtime.toApiUrl('/api/bootstrap')).toBe('https://app.panoptes.space/api/bootstrap');
+  });
+
   it('keeps returning nothing on loopback when no base is configured', async () => {
     const runtime = await loadRuntimeWith({ hostname: '127.0.0.1' });
 

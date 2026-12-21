@@ -90,6 +90,46 @@ describe('Panoptes private gate', () => {
     assert.deepEqual(decision, { allowed: true, kind: 'operator' });
   });
 
+  it('lets internal warm-up keys through only on their own routes', async () => {
+    enableGate();
+    globalThis.fetch = (async () => Response.json({ valid: false })) as typeof fetch;
+    const relayKey = 'relay-warmup-key-for-tests';
+    const refreshKey = 'refresh-warmup-key-for-tests';
+    process.env.WORLDMONITOR_RELAY_KEY = relayKey;
+    process.env.WORLDMONITOR_SEED_REFRESH_KEY = refreshKey;
+    try {
+      const call = (path: string, key: string) => decideAccess(new Request(`https://app.panoptes.space${path}`, {
+        headers: { 'x-worldmonitor-key': key },
+      }));
+      for (const path of [
+        '/api/intelligence/v1/get-risk-scores',
+        '/api/news/v1/list-feed-digest?variant=full&lang=en',
+        '/api/supply-chain/v1/get-chokepoint-status',
+        '/api/maritime/v1/list-navigational-warnings',
+        '/api/intelligence/v1/get-china-decision-signals',
+      ]) {
+        assert.equal((await call(path, relayKey)).allowed, true, path);
+      }
+      assert.equal((await call('/api/resilience/v1/get-resilience-ranking?refresh=1', refreshKey)).allowed, true);
+      assert.equal((await call('/api/resilience/v1/get-runtime-manifest', refreshKey)).allowed, true);
+
+      assert.equal((await call('/api/bootstrap', relayKey)).allowed, false);
+      assert.equal((await call('/api/intelligence/v1/get-risk-scores', 'wrong-key-that-is-long')).allowed, false);
+      assert.equal((await call('/api/intelligence/v1/get-risk-scores', refreshKey)).allowed, false);
+      assert.equal((await call('/dashboard', relayKey)).allowed, false);
+
+      const blocked = await middleware(new Request('https://app.panoptes.space/api/intelligence/v1/get-risk-scores'));
+      assert.equal(blocked?.status, 401);
+      const admitted = await middleware(new Request('https://app.panoptes.space/api/intelligence/v1/get-risk-scores', {
+        headers: { 'x-worldmonitor-key': relayKey },
+      }));
+      assert.notEqual(admitted?.status, 401);
+    } finally {
+      delete process.env.WORLDMONITOR_RELAY_KEY;
+      delete process.env.WORLDMONITOR_SEED_REFRESH_KEY;
+    }
+  });
+
   it('accepts a valid guest key and rejects malformed keys without a lookup', async () => {
     enableGate();
     let lookups = 0;

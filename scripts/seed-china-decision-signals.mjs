@@ -65,13 +65,17 @@ export function validateChinaDecisionSignalSnapshot(value) {
 
 export async function fetchChinaDecisionSignals({
   fetchImpl = fetch,
-  apiBaseUrl = process.env.API_BASE_URL || 'https://api.panoptes.space',
+  apiBaseUrl = process.env.API_BASE_URL || 'https://app.panoptes.space',
 } = {}) {
+  const headers = {
+    Accept: 'application/json',
+    'User-Agent': 'worldmonitor-china-decision-signals-seed/1.0',
+  };
+  // The private access gate admits this internal read only with the relay key.
+  const relayKey = (process.env.WORLDMONITOR_RELAY_KEY ?? '').trim();
+  if (relayKey) headers['X-WorldMonitor-Key'] = relayKey;
   const response = await fetchImpl(`${apiBaseUrl}${CHINA_DECISION_SIGNALS_ROUTE}`, {
-    headers: {
-      Accept: 'application/json',
-      'User-Agent': 'worldmonitor-china-decision-signals-seed/1.0',
-    },
+    headers,
     signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) {

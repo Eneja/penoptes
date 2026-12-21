@@ -7180,7 +7180,7 @@ function startMiddleEastStrikesV2Loop() {
 // so service statuses are always cached (TTL is 30 min).
 // ─────────────────────────────────────────────────────────────
 const SERVICE_STATUSES_SEED_INTERVAL_MS = 15 * 60 * 1000; // 15 min (TTL/2)
-const SERVICE_STATUSES_RPC_URL = 'https://api.panoptes.space/api/infrastructure/v1/list-service-statuses';
+const SERVICE_STATUSES_RPC_URL = 'https://app.panoptes.space/api/infrastructure/v1/list-service-statuses';
 
 async function seedServiceStatuses() {
   try {
@@ -8268,9 +8268,9 @@ function startTheaterPostureSeedLoop() {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Warm-ping shared auth — relay → api.panoptes.space
+// Warm-ping shared auth — relay → app.panoptes.space
 //
-// All warm-pings call api.panoptes.space/api/* edge functions. These are
+// All warm-pings call app.panoptes.space/api/* edge functions. These are
 // non-premium but NOT anonymous: in normal traffic they require a browser
 // session token or an API key. Origin-trust used to satisfy them, but the
 // gateway dropped all Origin/Referer trust in the #3541 hardening — Origin
@@ -8318,7 +8318,7 @@ function warmPingHeaders(extra = {}) {
 // keeps CDN caching from hiding the handler from the warm-ping loop.
 // ─────────────────────────────────────────────────────────────
 const CII_WARM_PING_INTERVAL_MS = 8 * 60 * 1000; // 8 min (live cache TTL is 10 min)
-const CII_RPC_URL = 'https://api.panoptes.space/api/intelligence/v1/get-risk-scores';
+const CII_RPC_URL = 'https://app.panoptes.space/api/intelligence/v1/get-risk-scores';
 
 function ciiWarmPingUrl() {
   return `${CII_RPC_URL}?_wm_warm_ping=${Date.now()}`;
@@ -8358,7 +8358,7 @@ function startCiiWarmPingLoop() {
 // seconds after the interval starts, so a 5-minute tick could land just before
 // expiry and re-read the cached reading on every other tick.
 const CHOKEPOINT_WARM_PING_INTERVAL_MS = 6 * 60 * 1000;
-const CHOKEPOINT_RPC_URL = 'https://api.panoptes.space/api/supply-chain/v1/get-chokepoint-status';
+const CHOKEPOINT_RPC_URL = 'https://app.panoptes.space/api/supply-chain/v1/get-chokepoint-status';
 
 async function seedChokepointWarmPing() {
   try {
@@ -8409,7 +8409,7 @@ function startChokepointWarmPingLoop() {
 // seed-meta on every live fetch; we just need to call it regularly.
 // ─────────────────────────────────────────────────────────────
 const CABLE_HEALTH_WARM_PING_INTERVAL_MS = 30 * 60 * 1000; // 30 min
-const CABLE_HEALTH_RPC_URL = 'https://api.panoptes.space/api/infrastructure/v1/get-cable-health';
+const CABLE_HEALTH_RPC_URL = 'https://app.panoptes.space/api/infrastructure/v1/get-cable-health';
 
 async function seedCableHealthWarmPing() {
   try {
@@ -16151,7 +16151,7 @@ async function getWidgetDataSessionToken() {
   if (widgetDataSession && widgetDataSession.exp - Date.now() > 5 * 60_000) return widgetDataSession.token;
   widgetDataSessionPending ??= (async () => {
     try {
-      const res = await fetch('https://api.panoptes.space/api/wm-session', {
+      const res = await fetch('https://app.panoptes.space/api/wm-session', {
         method: 'POST',
         headers: { 'User-Agent': 'WorldMonitor-WidgetAgent/1.0' },
         signal: AbortSignal.timeout(10_000),

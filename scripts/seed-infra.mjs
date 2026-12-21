@@ -22,7 +22,7 @@ import { loadEnvFile, CHROME_UA } from './_seed-utils.mjs';
 
 loadEnvFile(import.meta.url);
 
-const API_BASE = 'https://api.panoptes.space';
+const API_BASE = 'https://app.panoptes.space';
 const TIMEOUT = 30_000;
 
 // Defense-in-depth auth — Origin-trust alone broke globally on 2026-05-02

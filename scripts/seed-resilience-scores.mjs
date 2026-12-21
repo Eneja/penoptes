@@ -18,7 +18,7 @@ import {
 
 loadEnvFile(import.meta.url);
 
-const API_BASE = process.env.API_BASE_URL || 'https://api.panoptes.space';
+const API_BASE = process.env.API_BASE_URL || 'https://app.panoptes.space';
 // Normal premium reads/warmups use the standard API key allowlist.
 const WM_KEY = process.env.WORLDMONITOR_API_KEY
   || (process.env.WORLDMONITOR_VALID_KEYS ?? '').split(',').map((k) => k.trim()).filter(Boolean)[0]
@@ -178,8 +178,10 @@ async function redisTransaction(url, token, commands) {
 
 export async function fetchRuntimeCacheState(fetchFn = globalThis.fetch) {
   try {
+    const manifestHeaders = { 'User-Agent': SEED_UA, 'Accept': 'application/json' };
+    if (WM_REFRESH_KEY) manifestHeaders['X-WorldMonitor-Key'] = WM_REFRESH_KEY;
     const resp = await fetchFn(`${API_BASE}/api/resilience/v1/get-runtime-manifest`, {
-      headers: { 'User-Agent': SEED_UA, 'Accept': 'application/json' },
+      headers: manifestHeaders,
       signal: AbortSignal.timeout(10_000),
     });
     if (!resp.ok) {

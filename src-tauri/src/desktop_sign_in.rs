@@ -20,7 +20,7 @@ use reqwest::Url;
 use sha2::{Digest, Sha256};
 
 pub const SIGN_IN_PAGE: &str = "https://app.panoptes.space/desktop-sign-in";
-pub const TOKEN_ENDPOINT: &str = "https://api.panoptes.space/api/desktop-auth/token";
+pub const TOKEN_ENDPOINT: &str = "https://app.panoptes.space/api/desktop-auth/token";
 pub const FLOW_TIMEOUT: Duration = Duration::from_secs(5 * 60);
 pub const START_COOLDOWN: Duration = Duration::from_secs(3);
 const MAX_REQUEST_BYTES: usize = 8 * 1024;

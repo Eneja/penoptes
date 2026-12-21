@@ -38,7 +38,9 @@ const ENV = (() => {
 })();
 
 const WS_API_URL = ENV.VITE_WS_API_URL || '';
-const DEFAULT_WEB_API_URL = 'https://api.panoptes.space';
+// api.panoptes.space has no DNS record on this deployment, so browser and
+// desktop calls use the app host, which serves the same /api/ routes.
+const DEFAULT_WEB_API_URL = 'https://app.panoptes.space';
 
 const DEFAULT_REMOTE_HOSTS: Record<string, string> = {
   tech: WS_API_URL,
@@ -175,7 +177,9 @@ export function getConfiguredWebApiBaseUrl(): string {
     return '';
   }
 
-  return DEFAULT_WEB_API_URL;
+  // The page's own origin serves /api/, and same-origin requests carry the
+  // access cookies. A separate api.* host is not deployed here.
+  return window.location.origin;
 }
 
 export function getCanonicalApiOrigin(): string {

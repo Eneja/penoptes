@@ -781,7 +781,7 @@ function buildImportanceObservability(clusters, topStories) {
 }
 
 export async function warmDigestCache(language = 'en') {
-  const apiBase = process.env.API_BASE_URL || 'https://api.panoptes.space';
+  const apiBase = process.env.API_BASE_URL || 'https://app.panoptes.space';
   const headers = {
     'User-Agent': CHROME_UA,
     Origin: 'https://panoptes.space',

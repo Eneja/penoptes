@@ -1481,9 +1481,6 @@
           "path": "scripts/_widget-data-policy.cjs"
         },
         {
-          "path": "scripts/ais-relay.cjs"
-        },
-        {
           "path": "scripts/audit-resilience-cohorts.mjs"
         },
         {
@@ -1496,28 +1493,7 @@
           "path": "scripts/openapi-inject-servers.mjs"
         },
         {
-          "path": "scripts/seed-china-decision-signals.mjs"
-        },
-        {
-          "path": "scripts/seed-infra.mjs"
-        },
-        {
-          "path": "scripts/seed-insights.mjs"
-        },
-        {
-          "path": "scripts/seed-military-maritime-news.mjs"
-        },
-        {
-          "path": "scripts/seed-resilience-scores.mjs"
-        },
-        {
-          "path": "scripts/seed-service-statuses.mjs"
-        },
-        {
           "path": "scripts/shared/news-catalog.json"
-        },
-        {
-          "path": "scripts/shipping-webhook-worker.mjs"
         },
         {
           "path": "scripts/validate-rss-feeds.mjs"
@@ -1527,9 +1503,6 @@
         },
         {
           "path": "scripts/verify-import-hhi-coverage.mjs"
-        },
-        {
-          "path": "src/app/desktop-updater.ts"
         },
         {
           "path": "src/mcp-grant-main.ts"
@@ -2264,7 +2237,25 @@
           "path": "scripts/replay-orbital-change.mjs"
         },
         {
+          "path": "scripts/seed-china-decision-signals.mjs"
+        },
+        {
+          "path": "scripts/seed-infra.mjs"
+        },
+        {
+          "path": "scripts/seed-insights.mjs"
+        },
+        {
+          "path": "scripts/seed-military-maritime-news.mjs"
+        },
+        {
           "path": "scripts/seed-no2-activity.mjs"
+        },
+        {
+          "path": "scripts/seed-resilience-scores.mjs"
+        },
+        {
+          "path": "scripts/seed-service-statuses.mjs"
         },
         {
           "path": "scripts/seo-aeo-fanout-audit.mjs"
@@ -2274,6 +2265,9 @@
         },
         {
           "path": "scripts/shared/rss-host-headers.cjs"
+        },
+        {
+          "path": "scripts/shipping-webhook-worker.mjs"
         },
         {
           "path": "scripts/syndication-candidates.mjs"
@@ -2298,6 +2292,9 @@
         },
         {
           "path": "server/worldmonitor/intelligence/v1/_country-brief-evidence.ts"
+        },
+        {
+          "path": "src/app/desktop-updater.ts"
         },
         {
           "path": "src/app/panel-layout.ts"

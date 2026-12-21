@@ -236,6 +236,43 @@ const SERVICE_SECRET_ENV = [
   'INTERNAL_MCP_SECRET',
 ];
 
+// Internal cache warm-ups send their dedicated key in X-WorldMonitor-Key.
+// The gateway checks the same key again and limits each key to its own routes,
+// so passing the private gate here grants nothing beyond those warm-ups.
+const INTERNAL_WARMUP_KEYS: ReadonlyArray<{ env: string; paths: ReadonlySet<string>; refreshOnly?: boolean }> = [
+  {
+    env: 'WORLDMONITOR_RELAY_KEY',
+    paths: new Set([
+      '/api/infrastructure/v1/list-service-statuses',
+      '/api/infrastructure/v1/get-cable-health',
+      '/api/infrastructure/v1/list-temporal-anomalies',
+      '/api/intelligence/v1/get-risk-scores',
+      '/api/supply-chain/v1/get-chokepoint-status',
+      '/api/news/v1/list-feed-digest',
+      '/api/maritime/v1/list-navigational-warnings',
+      '/api/intelligence/v1/get-china-decision-signals',
+    ]),
+  },
+  {
+    env: 'WORLDMONITOR_SEED_REFRESH_KEY',
+    paths: new Set([
+      '/api/resilience/v1/get-resilience-ranking',
+      '/api/resilience/v1/get-runtime-manifest',
+    ]),
+  },
+];
+
+export function hasInternalWarmupKey(request: Request): boolean {
+  const candidate = (request.headers.get('x-worldmonitor-key') ?? '').trim();
+  if (!candidate) return false;
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith('/api/')) return false;
+  return INTERNAL_WARMUP_KEYS.some(({ env, paths }) => {
+    const expected = (process.env[env] ?? '').trim();
+    return expected.length >= 16 && paths.has(url.pathname) && timingSafeEqual(candidate, expected);
+  });
+}
+
 /** Service-to-service callers present a shared secret; the route checks it again. */
 export function hasServiceCredential(request: Request): boolean {
   const presented: string[] = [];
@@ -265,6 +302,7 @@ export async function decideAccess(request: Request): Promise<AccessDecision> {
     if (isOperatorKey(readCookie(request, cookieName))) return { allowed: true, kind: 'operator' };
   }
   if (hasServiceCredential(request)) return { allowed: true, kind: 'service' };
+  if (hasInternalWarmupKey(request)) return { allowed: true, kind: 'service' };
 
   const guestKey = presentedGuestKey(request);
   let guest: GuestKeyGrant | undefined;
