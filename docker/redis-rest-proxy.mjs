@@ -1242,10 +1242,163 @@ const LEGACY_EVAL_REPLACEMENTS = new Map([
   [LEGACY_X_POST_BUDGET_STATUS_SCRIPT, X_POST_BUDGET_STATUS_SCRIPT],
 ]);
 
+
+// SHA-256 of further scripts that Panoptes and @upstash/ratelimit send through
+// EVAL. Upstash runs them, but the text pins above did not include them, so on
+// this proxy each one failed with "Command not allowed: EVAL". That stopped
+// forecast, health snapshot, country-history, bundle-turn, webhook, OAuth
+// refresh, and rate-limit writes. A hash pins the exact bytes the same way the
+// text pins do: any edit to a script changes its hash and needs a new entry.
+// tests/redis-rest-proxy-app-scripts.test.mjs checks every EVAL script in the
+// source tree against this gate.
+const APPLICATION_EVAL_SCRIPT_HASHES = new Set([
+  // api/analytics-health.js:ATOMIC_BREACH_STREAK_CLAIM_SCRIPT
+  'dd1bd830edd3789a3de436ea6a0e1dd08324a7da5189f9d157b0d00a0ea4eaa5',
+  // api/health.js:HEALTH_VERDICT_MUTATION_SCRIPT
+  '71e55de6fd6ff73ed685d26b55e35e6ac78f9f03e230e7dc2b8275337cfdd23b',
+  // api/health.js:HEALTH_VERDICT_RELEASE_LOCK_SCRIPT
+  'efc4b8420dcbab241d66a112f7a9e1062a2f18c16f8bc8c649a127b1694dd82f',
+  // api/health.js:RELAY_GATEWAY_GATE_FALLBACK_PUBLISH_SCRIPT
+  'e0bfa9fb8379d974bc4f655573cac235a9758b6980a232e4e2362442fb0e6bde',
+  // api/health.js:RELAY_GATEWAY_GATE_OWNER_PUBLISH_SCRIPT
+  '7f035c18c20c18b396c8d47ee83083884cfc89d88e69ff3efbcd85f967fe4568',
+  // api/health.js:HEALTH_VERDICT_WRITE_SNAPSHOT_SCRIPT
+  '8d7b2ab72d8667f74c3cbc4f00873bd7867e33d80e79ba1327b66e8998483fc3',
+  // api/oauth/_refresh-recovery.ts:script
+  '6283543da9230febeefcda54c7c0fbec11d28966b7ea0ee789c7a2bac1295491',
+  // api/v2/shipping/webhooks/[subscriberId]/[action].ts:PERSIST_SCRIPT
+  'de8ff923c8e7b33002af8df8d850335d034f56c9d34237352ba01ab8321b29a7',
+  // api/v2/shipping/webhooks/[subscriberId].ts:DELETE_SCRIPT
+  '009ad47fee7db7cf131124e64db4fdad38af5477c0b004b4f88a07a4a051c728',
+  // server/worldmonitor/shipping/v2/register-webhook.ts:REGISTER_WEBHOOK_SCRIPT
+  '8bb865d62e66d96b49b49e77c549cbce604aca084100a722ade02566aa4e5402',
+  // scripts/_bundle-turn.mjs:CLAIM_TURN_LUA
+  'cd2804fcd3445725e966fc859f034d66e459ea777af27d35ed082974da33d951',
+  // scripts/_bundle-turn.mjs:ACK_TURN_LUA
+  '66b4c3d0e8935be7951b9236df2b587a2017e0aa7726125283b72f7c7384c7bb',
+  // scripts/_forecast-evidence-archive.mjs:FORECAST_EVIDENCE_KEEP_LINK_SCRIPT
+  '029c88de268e1972dedb2cbb90ce34ac780bff69f1f476012e4b6dcbfd648a39',
+  // scripts/_opensky-account-cooldown.cjs:OPENSKY_MAX_DEADLINE_SET_LUA
+  'c9164f643fe2da4b307eea9fc92e05e6266f0d15bee35559cd0836eda18e46cc',
+  // scripts/_opensky-account-cooldown.cjs:OPENSKY_COMPARE_AND_DEL_LUA
+  '93ab3dd554869dd10587cd76aeef019c7cd92e1a377adaa5d0fe3e96a5e05997',
+  // scripts/ais-relay.cjs:script
+  '8066513da81315cf8e9ea27155bc523de9b9d2d305fb11bec882bbeb2ae6681a',
+  // scripts/audit-static-page-contamination.mjs:HASH_FIELDS_WITH_LENGTH_SCRIPT, scripts/backfill-forecast-evidence-archive.mjs:HASH_FIELDS_WITH_LENGTH_SCRIPT, scripts/lib/story-track-batch-reader.mjs:HASH_FIELDS_WITH_LENGTH_SCRIPT
+  '4ff6e90d315a71c18660eab80da9361cd913eaf1ce7cec251fe04047b49af0e9',
+  // scripts/lib/news-alert-coverage.mjs:MERGE_STORY_COVERAGE_SCRIPT
+  '85a59e0c03bb5ac6bebadba1e2a7b4d2d4f0a45afa6b0d2cec62b0c4d1df1e2c',
+  // scripts/prune-digest-accumulator.mjs:PRUNE_PAGE_SCRIPT
+  'd9ec1d2f71c98dc11275f409b7a1b10514d8fd5f48f59df4a0ecf329f9699f3c',
+  // scripts/regional-snapshot/alert-emitter.mjs:ENQUEUE_ONCE_SCRIPT
+  '27fe831c4e43caa469efc3db56e3fb9d422fc5336bdaf0990047d41008674f5d',
+  // scripts/seed-country-history.mjs:COUNTRY_HISTORY_WRITE_LUA
+  '15dade6e3fe9b0113d874c80eae4d834ff83729b84e51cbcb78de67b542181aa',
+  // scripts/seed-economy.mjs:PUBLISH_WEEKLY
+  '0794a9ab5e2e44f242cbcb3acf61b46faf6ad00852b3dc0bf983f1ba9e12e725',
+  // scripts/seed-five-factor-scorecard.mjs:StringLiteral
+  '84fb5d31618e78f62ca94a3b298d0ef955b5e31773b7e5db184ed4046804ec83',
+  // scripts/seed-forecast-resolutions.mjs:StringLiteral
+  '2ef7a62e1404a0cacc1e7fd3ff353c56ff7ac1c14e9a8437a4efc576ac399eb2',
+  // scripts/seed-forecasts.mjs:_DEEP_TASK_COMPLETE_LUA, scripts/seed-forecasts.mjs:_SIM_TASK_COMPLETE_LUA
+  '7baa45d87fb30176fca9df7776fea6b514d99cfd1cc13e97f6c9fb86209febc3',
+  // scripts/seed-forecasts.mjs:_DEEP_LOCK_RELEASE_LUA, scripts/seed-forecasts.mjs:_SIM_LOCK_RELEASE_LUA
+  '084638c5b964073b2fe624423cdc397404a8a57d417dbde1bfa68cb23f3e0d4e',
+  // scripts/seed-forecasts.mjs:_REDIS_WRITE_IF_NEWER_LUA
+  'f21655eb77be1ec463b929612b2758ee3521b4d6e0d84dc0d9b2bd8855c852c7',
+  // scripts/seed-forecasts.mjs:_LOCK_EXPIRE_IF_OWNED_LUA
+  'a2fa5c0e70e37b84b6a7687a97e496375c5af5f01dd7a6ab3f88215f75873cc0',
+  // scripts/seed-forecasts.mjs:_SIM_PATCH_LUA
+  '3ec7f44ce5764b347387a68dea70722cfa1207a34d5efc8bee3908dba4dd10fb',
+  // scripts/seed-supply-vulnerability.mjs:script
+  '617a7b79ebb9222a5e3a6c6832294835c8150957d1de93843326a77cc6ba8341',
+  // scripts/shipping-webhook-worker.mjs:STATE_WRITE_SCRIPT
+  '8dd8d78ca9b6dee9c5b46f29199d40d499703f5314ecaabffedfe6d68bcc699b',
+  // scripts/shipping-webhook-worker.mjs:STATUS_WRITE_SCRIPT
+  '21a193572c8467bd69f0c2fcc33c6ca5a97e6d16319962af310f414beec0e182',
+  // scripts/shipping-webhook-worker.mjs:LOCK_RENEW_SCRIPT
+  '538af8d5cb7b32ef4c0c18bdcbefce49ede5ada14fd1f1ce54f8e067f33aabe2',
+  // scripts/shipping-webhook-worker.mjs:DAILY_CAP_RESERVE_SCRIPT
+  '3d8e31e8756468700e9088ec60e76a2a1aa7e51c72849570c0b04b5f791b7b38',
+  // scripts/shipping-webhook-worker.mjs:PRUNE_SCRIPT
+  '8cea514d951e3f72d3f52acd0d4f38b96d0547860007e689b7155cfa43a16603',
+  // scripts/shipping-webhook-worker.mjs:STATE_HDEL_SCRIPT
+  'b95ff210ba2b0ec936af8048a4b9e785c81a65ba241dc2f979a3096d4c32b58b',
+  // scripts/shipping-webhook-worker.mjs:SEEN_ADD_SCRIPT
+  '9184f8bc855b916404602ec2b3f08471722ba05deab1492e63b9efed87167631',
+  // scripts/shipping-webhook-worker.mjs:FANOUT_TRIM_SCRIPT
+  'ff704fcba47e96176d6c8d3f07bd4d7a115d8b854e316d41d6df1725440662a9',
+  // scripts/shipping-webhook-worker.mjs:HAZARD_SEEN_SCRIPT
+  '31c4a324ea16157337ef11580b42baf3f0ddec251a99b062ff08c193375102e4',
+  // scripts/shipping-webhook-worker.mjs:HAZARD_INIT_SCRIPT
+  'b38bd2b2e09850b0ab888dc54027e0df589665f6f570865c25cfde05ca6a44a1',
+  // scripts/shipping-webhook-worker.mjs:RECORD_CAS_SCRIPT
+  '5c928d3467742b522b8456a882f8936c25cc4200d1bb576fd8bfd28d7c90a7ce',
+  // convex/notificationChannels.ts:ENQUEUE_WELCOME_SCRIPT
+  'c1b85d47380a71529589c245a1a944dd28dcdfc9991b430b377deb2d739a9be4',
+  // api/oauth/_refresh-recovery.ts:script
+  '74a6498b64061696890bbc5563162f2df9f1c63372f6e17b6bcbf49c3fd54f51',
+  // api/oauth/_refresh-recovery.ts:script
+  '0ef44db62c47e1662b218c172c8e0c2ca74e45cae595ad0aa37817d3279b1251',
+  // api/oauth/_refresh-recovery.ts:script
+  '3fe6f5c852215d89379b44f27baa026804b85369ed47dd6bf9a9ed8caebc75cb',
+  // scripts/ais-relay.cjs:JEV_SHADOW_PUSH_SCRIPT
+  '1aa7461d49daef77ff7ce9765f3701a96f94510fd95ce122e295ef7ec0afa049',
+  // scripts/ais-relay.cjs:<activation marker>
+  '93bf662fa0589671184f66b769bce8bd5c4887a6eac84e82dbdb9422aca8e4a5',
+  // scripts/lib/france-jev-shadow.mjs:CLAIM
+  'b1c413d9a7b9dce9f1facbfba9483ca45ce0e4598535a498c0ab64d4b0b933b0',
+  // scripts/lib/france-jev-shadow.mjs:SAVE
+  'bb404090b44bb612f370ed24a73af230d1c544f0770637b4fd92cf81d022bc7f',
+  // scripts/lib/france-jev-shadow.mjs:SAVE_FIRST
+  'af4d86b9cb1ed8360e0dc9d4f0458a4ff8ecf0fb65e1500282a5024ce8ecabef',
+  // scripts/lib/occurrence-events.cjs:API_FANOUT_TEE_SCRIPT
+  '5cc58efd8323bf79dcd1a98755725ff84b2c46b1bfeefd7a0e5c867e91b77472',
+  // scripts/lib/webhook-delivery-quota.cjs:RESERVE_WEBHOOK_DAILY_SLOT_SCRIPT
+  '344086865c6852917dfae34c2438b33da8d146cea3e328323648b18e00c19d9f',
+  // scripts/notification-relay.cjs:RELEASE_WEBHOOK_DAILY_SLOT_SCRIPT
+  'f0363e3c583f50ba37bb2c30c8561f5d841f6550c69200eaf5eae90184445a9a',
+  // scripts/seed-investigations.mjs:ENQUEUE_TRIPWIRE_SCRIPT
+  '055bc562403a99dfa20e9dd8fe29822cd7fd22d9581831a7a0af8f8f84ea881a',
+  // convex/readouts/dispatch.ts:CONDITIONAL_ERROR_HEALTH_LUA
+  'ef3b90f07e3346e7f4509d2ff70f54b476b9ad24ca8a67f801cf405230684c91',
+  // convex/readouts/dispatch.ts:CONDITIONAL_OK_HEALTH_LUA
+  '40907b96ad1f96611ba23cd84efbae9595242ba2f090013c1d534be1d4ae05aa',
+  // @upstash/ratelimit/dist/index.mjs:fixedWindowLimitScript
+  'a6a7be6b1fdec7485182dbfed42c0482c9d2ea005e1481f2f210c08ecba057fb',
+  // @upstash/ratelimit/dist/index.mjs:fixedWindowRemainingTokensScript
+  'e1bc32bbac90b3cc19e31ba841f428369c8a4397f0089fe7a6de189a0fdf59db',
+  // @upstash/ratelimit/dist/index.mjs:slidingWindowLimitScript
+  'e99f6c2f7b44c114f00dd1c2e120e03b96c580d8be7d13c8fa517ee15ea00b60',
+  // @upstash/ratelimit/dist/index.mjs:slidingWindowRemainingTokensScript
+  'c8afb019546c6faa3ef6afdd9c47f19b84b90edfe0f03c0d33e10918bf5163a0',
+  // @upstash/ratelimit/dist/index.mjs:tokenBucketLimitScript
+  '7b575226ff7999605c19ce74ad7844ab3f468a6d37af21b7c7ff64fe85a56f2c',
+  // @upstash/ratelimit/dist/index.mjs:cachedFixedWindowLimitScript
+  '60661a29d92da388362576e5ea17c0ffe7f8f0f26109c176ac4b8bc4a5d6f35e',
+  // @upstash/ratelimit/dist/index.mjs:cachedFixedWindowRemainingTokenScript
+  'f97a543690789b591a0160730cd04b88c59ce7420cf11fe8f176def02fc75b4d',
+  // @upstash/ratelimit/dist/index.mjs:fixedWindowLimitScript2
+  '08a5eea557b3e4b610caf7b3ab2285eba9ec2e1f295fa3a3d27a6d4bd47f9c55',
+  // @upstash/ratelimit/dist/index.mjs:fixedWindowRemainingTokensScript2
+  '026ce08e998b7563213e0819fd60cefbc4ba58b208168e1d614462f4c34fde91',
+  // @upstash/ratelimit/dist/index.mjs:slidingWindowLimitScript2
+  'bf807b1ad1979668fb527ea4ce8acae1149a21eb3f255a8418dfde64ce3d08f3',
+  // @upstash/ratelimit/dist/index.mjs:slidingWindowRemainingTokensScript2
+  '753c44e1ea14cd832f2bb4875884a46f9a01a0907df72bd78dc13bdb3085a112',
+  // @upstash/ratelimit/dist/index.mjs:resetScript
+  '87a066958339a4382cc18b3015984127fff4811440f08822430d7746c70cf4d6',
+  // @upstash/ratelimit/dist/index.mjs:checkDenyListScript
+  '80edfc2754c6ef4cec9fc29e93abd07c8f0430f7708f023f00f211b770590293',
+]);
+
 // Exact-text pin, not a pattern: any change to the script — including
 // whitespace — must land in both copies deliberately.
 function isAllowedEval(args) {
-  return args.length >= 2 && ALLOWED_EVAL_SCRIPTS.has(String(args[1]));
+  if (args.length < 2) return false;
+  const script = String(args[1]);
+  return ALLOWED_EVAL_SCRIPTS.has(script)
+    || APPLICATION_EVAL_SCRIPT_HASHES.has(crypto.createHash('sha256').update(script).digest('hex'));
 }
 
 // THE authorization decision, in one place. /multi-exec used to carry its own

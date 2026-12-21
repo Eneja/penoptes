@@ -19,6 +19,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import * as createHashModule from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -75,16 +76,18 @@ const scriptConstsSrc = [...proxySrc.matchAll(/const [A-Z0-9_]+_SCRIPT = \[[\s\S
 const allowedEvalSrc = extract(/const ALLOWED_EVAL_SCRIPTS = new Set\(\[[\s\S]*?\]\);/, 'ALLOWED_EVAL_SCRIPTS');
 const legacyReplacementsSrc = extract(/const LEGACY_EVAL_REPLACEMENTS = new Map\(\[[\s\S]*?\]\);/, 'LEGACY_EVAL_REPLACEMENTS');
 const isAllowedEvalSrc = extract(/function isAllowedEval\([\s\S]*?\n\}/, 'isAllowedEval');
+const applicationHashesSrc = extract(/const APPLICATION_EVAL_SCRIPT_HASHES = new Set\(\[[\s\S]*?\]\);/, 'APPLICATION_EVAL_SCRIPT_HASHES');
 const assertAllowedSrc = extract(/function assertCommandAllowed\([\s\S]*?\n\}/, 'assertCommandAllowed');
 const commandForExecutionSrc = extract(/function commandForExecution\([\s\S]*?\n\}/, 'commandForExecution');
 
 function buildGate() {
   // eslint-disable-next-line no-new-func
-  return new Function(`
+  return new Function('crypto', `
     const console = { error() {}, warn() {}, log() {} };
     ${allowedCommandsSrc}
     ${scriptConstsSrc.join('\n')}
     ${allowedEvalSrc}
+    ${applicationHashesSrc}
     ${legacyReplacementsSrc}
     ${isAllowedEvalSrc}
     ${assertAllowedSrc}
@@ -99,7 +102,7 @@ function buildGate() {
       LEGACY_X_POST_BUDGET_RESERVE_SCRIPT,
       LEGACY_X_POST_BUDGET_STATUS_SCRIPT,
     };
-  `)();
+  `)(createHashModule);
 }
 
 const accepts = (gate, args) => {
