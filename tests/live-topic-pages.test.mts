@@ -1102,10 +1102,10 @@ ${topic.renderSection(null, { live: false })}
 });
 
 describe('live topic modules in the middleware bundle', () => {
-  // Vercel's middleware bundler rejects import attributes
-  // (`with { type: 'json' }`): "Expected ";" but found "with"" failed the
-  // #9367 preview build, while Node and tsx load them fine.
-  it('uses no import attributes anywhere in the middleware import graph', () => {
+  // Vercel runs Routing Middleware on Node.js as native ESM. Node requires
+  // `with { type: 'json' }` to load a JSON module, so JSON imports may use
+  // that attribute. Other import attributes remain excluded.
+  it('uses import attributes only for JSON modules in the middleware import graph', () => {
     const root = resolve(import.meta.dirname, '..');
     const seen = new Set<string>();
     const pending = [join(root, 'middleware.ts')];
@@ -1114,7 +1114,8 @@ describe('live topic modules in the middleware bundle', () => {
       if (seen.has(file)) continue;
       seen.add(file);
       const source = readFileSync(file, 'utf8');
-      assert.doesNotMatch(source, /\bfrom\s+['"][^'"]+['"]\s+(?:with|assert)\s*\{/, `${file.slice(root.length + 1)} uses an import attribute`);
+      const withoutJsonAttributes = source.replace(/\bfrom\s+['"][^'"]+\.json['"]\s+with\s*\{\s*type\s*:\s*['"]json['"]\s*\}/g, '');
+      assert.doesNotMatch(withoutJsonAttributes, /\bfrom\s+['"][^'"]+['"]\s+(?:with|assert)\s*\{/, `${file.slice(root.length + 1)} uses an import attribute`);
       for (const [, specifier] of source.matchAll(/\bfrom\s+['"](\.{1,2}\/[^'"]+)['"]/g)) {
         const target = [specifier, `${specifier}.ts`, `${specifier}/index.ts`]
           .map((candidate) => join(dirname(file), candidate))

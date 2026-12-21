@@ -1,4 +1,4 @@
-import { acceptQuality, isKnownPublicPagePath, originNotFoundResponse } from './src/config/agent-not-found';
+import { acceptQuality, isKnownPublicPagePath, originNotFoundResponse } from './src/config/agent-not-found.js';
 import {
   DOCS_PUBLIC_ORIGIN,
   DOCS_UPSTREAM_TIMEOUT_MS,
@@ -8,10 +8,12 @@ import {
   isDocsHtmlDocumentPath,
   rewriteDocsLocaleHtml,
   shouldTransformDocsUpstreamHtml,
-} from './src/config/docs-locale-seo';
-import { getRootlessDocsDestination } from './src/config/docs-root-redirects';
-import agentRequestPolicy from './shared/agent-request-policy.json';
-import { isMcpProductionAliasPath, normalizeMcpHost } from './shared/mcp-host-policy';
+} from './src/config/docs-locale-seo.js';
+import { getRootlessDocsDestination } from './src/config/docs-root-redirects.js';
+import { isMcpProductionAliasPath, normalizeMcpHost } from './shared/mcp-host-policy.js';
+// Vercel runs Routing Middleware on Node.js as native ESM, which requires
+// the import attribute to load a JSON module and includes that file.
+import agentRequestPolicy from './shared/agent-request-policy.json' with { type: 'json' };
 import { chokepointStatusViewModel } from './scripts/crawlable-live-tools.mjs';
 import {
   CHOKEPOINT_ANSWER_HEAD_ATTRIBUTE,
@@ -38,7 +40,7 @@ import {
   situationReading,
   situationSections,
 } from './scripts/situation-page/sections.mjs';
-import { CHOKEPOINT_REGISTRY } from './src/config/chokepoint-registry';
+import { CHOKEPOINT_REGISTRY } from './src/config/chokepoint-registry.js';
 import {
   CHOKEPOINT_HUB_LIVE_SLUG,
   CHOKEPOINT_HUB_SOURCE_SLUG,
@@ -51,19 +53,21 @@ import {
   replaceChokepointHubHead,
   replaceChokepointHubLd,
 } from './scripts/chokepoint-hub-live.mjs';
-import { firstTouchSetCookie } from './shared/acquisition-source';
-import { DASHBOARD_SEARCH_HEADER } from './shared/shell-brief';
+import { firstTouchSetCookie } from './shared/acquisition-source.js';
+import { DASHBOARD_SEARCH_HEADER } from './shared/shell-brief.js';
 import { next, rewrite } from '@vercel/functions/middleware';
-import { accessGateEnabled, decideAccess } from './server/_shared/penoptes-access';
-import { legalDocumentForDocsPath, localDocsPage, penoptesDocsOrigin } from './server/_shared/penoptes-docs';
+import { accessGateEnabled, decideAccess } from './server/_shared/penoptes-access.js';
+import { legalDocumentForDocsPath, localDocsPage, penoptesDocsOrigin } from './server/_shared/penoptes-docs.js';
 
 // Paths a visitor without access may still reach: the access page, the
 // endpoints that establish access, sign-in hand-offs, and callbacks whose
 // handlers verify their own signatures or secrets.
 const ACCESS_GATE_PUBLIC_PATHS = new Set([
   '/access',
+  '/access/',
   '/access.html',
   '/admin',
+  '/admin/',
   '/admin.html',
   '/desktop-sign-in',
   '/desktop-sign-in.html',
@@ -511,9 +515,11 @@ function route(request: Request) {
   if (request.method === 'GET' || request.method === 'HEAD') {
     // Real HTTP 404 for unknown pages. Agents get markdown (orank
     // `agent-friendly-404`); browsers that send Accept: text/html get HTML.
-    // A rewrite to a static file would 200. Files with extensions skip this
-    // matcher and fall through to public/404.html.
-    if (!isKnownPublicPagePath(path)) {
+    // A rewrite to a static file would 200. The matcher includes every path so
+    // the private gate can check files with extensions, and those requests must
+    // continue to the static file instead of receiving this page 404.
+    const hasFileExtension = /\/[^/]+\.[A-Za-z0-9]+$/.test(path);
+    if (!hasFileExtension && !isKnownPublicPagePath(path)) {
       return originNotFoundResponse(path, request);
     }
 

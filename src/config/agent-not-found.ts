@@ -13,7 +13,7 @@
  * skip the middleware matcher and fall through to public/404.html.
  */
 
-import { indexableLandingPassthroughPrefixes } from '../../shared/indexable-landing-locales';
+import { indexableLandingPassthroughPrefixes } from '../../shared/indexable-landing-locales.js';
 import { stripTrailingSlashes } from '../../shared/strip-trailing-slashes.js';
 
 export const AGENT_NOT_FOUND_STATUS = 404 as const;

@@ -148,7 +148,9 @@ describe('Node-runtime routes load as native ESM', () => {
     assert.ok(nodeRuntimeRoutes.includes('api/mcp-proxy.ts'), `found: ${nodeRuntimeRoutes.join(', ')}`);
   });
 
-  for (const route of nodeRuntimeRoutes) {
+  // Vercel runs Routing Middleware on Node.js by default, so middleware.ts
+  // has the same native ESM requirement as the Node-runtime API routes.
+  for (const route of [...nodeRuntimeRoutes, 'middleware.ts']) {
     it(`${route} names the file of every relative import in its graph`, async () => {
       const { build } = await import('esbuild');
       const { metafile } = await build({
@@ -165,7 +167,7 @@ describe('Node-runtime routes load as native ESM', () => {
       const unresolvable = [];
       for (const [file, input] of Object.entries(metafile.inputs)) {
         for (const { original, external } of input.imports) {
-          if (!external && original?.startsWith('.') && !/\.(?:m?js|cjs)$/.test(original)) {
+          if (!external && original?.startsWith('.') && !/\.(?:m?js|cjs|json)$/.test(original)) {
             unresolvable.push(`${file}: '${original}'`);
           }
         }
