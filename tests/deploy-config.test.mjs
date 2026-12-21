@@ -881,6 +881,56 @@ describe('crawlable content corpus deployment contracts', () => {
     }
   });
 
+  it('builds Vercel on main and preview when a standalone root HTML page changes', () => {
+    const fixture = mkdtempSync(join(tmpdir(), 'wm-vercel-html-'));
+    try {
+      const fixtureEnv = { ...process.env };
+      for (const key of ['GIT_COMMON_DIR', 'GIT_DIR', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_WORK_TREE']) {
+        delete fixtureEnv[key];
+      }
+      const git = (...args) => execFileSync('git', args, { cwd: fixture, env: fixtureEnv, encoding: 'utf8' });
+      git('init', '-q');
+      git('config', 'user.email', 'test@example.com');
+      git('config', 'user.name', 'Test');
+      writeFileSync(join(fixture, 'README.md'), 'base\n');
+      git('add', 'README.md');
+      git('commit', '-qm', 'base');
+
+      for (const path of [
+        'access.html',
+        'admin.html',
+        'country.html',
+        'desktop-sign-in.html',
+        'embed.html',
+        'index.html',
+        'live-channels.html',
+        'market.html',
+        'mcp-grant.html',
+        'mcp-upgrade.html',
+        'plugin.html',
+        'settings.html',
+        'verify.html',
+      ]) {
+        const previous = git('rev-parse', 'HEAD').trim();
+        writeFileSync(join(fixture, path), `${path} changed\n`);
+        git('add', path);
+        git('commit', '-qm', path);
+        git('update-ref', 'refs/remotes/origin/main', previous);
+        for (const ref of ['main', 'feature/access-page']) {
+          const result = spawnSync('/bin/bash', [resolve(__dirname, '../scripts/vercel-ignore.sh')], {
+            cwd: fixture,
+            env: { ...fixtureEnv, VERCEL_GIT_COMMIT_REF: ref, VERCEL_GIT_PREVIOUS_SHA: previous },
+            encoding: 'utf8',
+          });
+          assert.ifError(result.error);
+          assert.equal(result.status, 1, `${path} must request a Vercel build on ${ref}: ${result.stdout}`);
+        }
+      }
+    } finally {
+      rmSync(fixture, { recursive: true, force: true });
+    }
+  });
+
   it('builds a deliberate same-commit redeploy on main so rotated env vars reach production (#8216)', () => {
     const fixture = mkdtempSync(join(tmpdir(), 'wm-vercel-redeploy-'));
     try {
