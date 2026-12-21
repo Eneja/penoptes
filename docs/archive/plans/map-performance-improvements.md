@@ -2,7 +2,7 @@
 
 ## Context
 
-penoptes.space renders a real-time geopolitical map using three engines:
+panoptes.space renders a real-time geopolitical map using three engines:
 
 - **DeckGLMap** (WebGL, deck.gl over MapLibre) — primary desktop map
 - **GlobeMap** (globe.gl / Three.js) — 3D globe mode

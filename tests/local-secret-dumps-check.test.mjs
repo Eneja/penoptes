@@ -37,8 +37,8 @@ function git(rootDir, ...args) {
 function makeTempGitRepo() {
   const root = makeTempRepo();
   git(root, 'init', '--quiet');
-  git(root, 'config', 'user.name', 'Penoptes Test');
-  git(root, 'config', 'user.email', 'test@penoptes.space');
+  git(root, 'config', 'user.name', 'Panoptes Test');
+  git(root, 'config', 'user.email', 'test@panoptes.space');
   writeFileSync(join(root, '.gitignore'), '.env*.backup*\n');
   writeFileSync(join(root, '.env.example'), 'PLACEHOLDER=value\n');
   git(root, 'add', '.gitignore', '.env.example');

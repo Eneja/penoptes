@@ -122,7 +122,7 @@ async function queryWindow(window, { token, fetchImpl = fetch }) {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'Penoptes deploy-error-canary (+https://app.penoptes.space)',
+      'User-Agent': 'Panoptes deploy-error-canary (+https://app.panoptes.space)',
     },
     body: JSON.stringify({
       apl: buildCanaryApl(window),

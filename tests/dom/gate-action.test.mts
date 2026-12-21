@@ -44,7 +44,7 @@ vi.mock('@/services/billing', async (importOriginal) => ({
 
 const { PanelGateReason, resolveGateAction } = await import('@/services/panel-gating');
 
-const PRO_ORIGIN = 'https://app.penoptes.space';
+const PRO_ORIGIN = 'https://app.panoptes.space';
 
 let openSpy: MockInstance<typeof window.open>;
 let reloadSpy: MockInstance<() => void>;
@@ -110,9 +110,9 @@ describe('resolveGateAction — FREE_TIER', () => {
   it('opens the pricing section on an absolute origin without a panel key', async () => {
     act(PanelGateReason.FREE_TIER)();
 
-    // Absolute, because the desktop webview has no penoptes.space origin —
+    // Absolute, because the desktop webview has no panoptes.space origin —
     // a relative href there resolves against tauri://localhost.
-    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith('https://app.penoptes.space/access', '_blank'));
+    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith('https://app.panoptes.space/access', '_blank'));
     expect(openAuthModal).not.toHaveBeenCalled();
   });
 });
@@ -166,7 +166,7 @@ describe('resolveGateAction — LAPSED', () => {
     act(PanelGateReason.LAPSED, 'pro_business_yearly')();
 
     expect(openSpy).toHaveBeenCalledWith(
-      'https://app.penoptes.space/access',
+      'https://app.panoptes.space/access',
       '_blank',
     );
   });
@@ -177,7 +177,7 @@ describe('resolveGateAction — LAPSED', () => {
     act(PanelGateReason.LAPSED)();
 
     expect(openSpy).toHaveBeenCalledWith(
-      'https://app.penoptes.space/access',
+      'https://app.panoptes.space/access',
       '_blank',
     );
   });
@@ -187,14 +187,14 @@ describe('resolveGateAction — LAPSED', () => {
     // param — the bare /pro redirect this replaced dropped both.
     act(PanelGateReason.LAPSED, null)();
 
-    expect(openSpy).toHaveBeenCalledWith('https://app.penoptes.space/access', '_blank');
+    expect(openSpy).toHaveBeenCalledWith('https://app.panoptes.space/access', '_blank');
   });
 
   it('percent-encodes a plan key so it cannot break out of the query param', () => {
     act(PanelGateReason.LAPSED, 'pro&plan=evil#x')();
 
     expect(openSpy).toHaveBeenCalledWith(
-      'https://app.penoptes.space/access',
+      'https://app.panoptes.space/access',
       '_blank',
     );
   });
@@ -210,7 +210,7 @@ describe('resolveGateAction — desktop runtime (#5911)', () => {
     expect(tauriInvocations[0]).toEqual({
       command: 'open_url',
       // #10342: the desktop opener marks /pro as a desktop checkout handoff.
-      payload: { url: 'https://app.penoptes.space/access' },
+      payload: { url: 'https://app.panoptes.space/access' },
     });
     expect(openSpy).not.toHaveBeenCalled();
   });
@@ -223,7 +223,7 @@ describe('resolveGateAction — desktop runtime (#5911)', () => {
 
     expect(tauriInvocations[0]).toEqual({
       command: 'open_url',
-      payload: { url: 'https://app.penoptes.space/access' },
+      payload: { url: 'https://app.panoptes.space/access' },
     });
     expect(openSpy).not.toHaveBeenCalled();
   });

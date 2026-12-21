@@ -80,7 +80,7 @@ export interface CheckoutReportFingerprintInput {
  * unrelated generic issues.
  *
  * Without an explicit fingerprint, stackless `TimeoutError: signal timed out`
- * and `TypeError: Failed to fetch (api.penoptes.space)` thrown during
+ * and `TypeError: Failed to fetch (api.panoptes.space)` thrown during
  * checkout collapse into noisy, archived non-checkout buckets
  * (e.g. country-deep-dive scorecard timeouts in WORLDMONITOR-11Y / -11J),
  * silencing revenue-blocking alerts.

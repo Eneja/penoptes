@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-# Multi-stage build for the Penoptes web app (frontend only).
+# Multi-stage build for the Panoptes web app (frontend only).
 
 # Stage 1: Build the frontend with TypeScript + Vite.
 # Only static assets reach nginx. Keep Node native to avoid QEMU crashes during npm ci.
@@ -31,12 +31,12 @@ COPY . .
 # Build-time configuration. Pass via --build-arg. Other VITE_* vars can be
 # added here for custom builds; see .env.example for the full list.
 ARG VITE_VARIANT=full
-ARG VITE_WS_API_URL=https://api.penoptes.space
+ARG VITE_WS_API_URL=https://api.panoptes.space
 
 ENV VITE_VARIANT=${VITE_VARIANT}
 ENV VITE_WS_API_URL=${VITE_WS_API_URL}
 
-# Penoptes does not build the marketing and search pages into the app.
+# Panoptes does not build the marketing and search pages into the app.
 # The source-attribution drift gate still runs against the pristine checkout,
 # before generate-inventory-facts writes untracked .js into api/.
 RUN npm run sources:check
@@ -60,7 +60,7 @@ RUN test -s dist/product-facts.json
 # and falls back to it from `location /` — so if the rename ever changes, every
 # route in the image serves a 404 while every other assertion here still passes.
 RUN test -s dist/dashboard.html
-# Penoptes redirects /pro to the access page and does not ship the /pro pages.
+# Panoptes redirects /pro to the access page and does not ship the /pro pages.
 RUN test ! -e dist/pro/index.html
 # nginx.conf.template's error_page points 5xx at /500.html; if the copy ever
 # breaks, nginx silently falls back to its stock error page.
@@ -72,7 +72,7 @@ FROM nginx:alpine@sha256:72ba65eb42c10344912a84ff42408db7d34f2feb642204570ab8fc5
 
 WORKDIR /usr/share/nginx/html
 
-ENV API_UPSTREAM=https://api.penoptes.space
+ENV API_UPSTREAM=https://api.panoptes.space
 
 # Copy built assets, nginx template (API_UPSTREAM substituted at startup), and entrypoint.
 COPY --from=builder /app/dist/ ./

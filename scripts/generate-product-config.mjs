@@ -185,10 +185,10 @@ for (const [tierGroup, entries] of tierGroups) {
     }
   } else if (!primary.selfServe && primary.priceCents === 0) {
     tier.cta = 'Get Started';
-    tier.href = 'https://app.penoptes.space/dashboard';
+    tier.href = 'https://app.panoptes.space/dashboard';
   } else if (!primary.selfServe && primary.priceCents === null) {
     tier.cta = 'Contact Sales';
-    tier.href = 'mailto:enterprise@penoptes.space';
+    tier.href = 'mailto:enterprise@panoptes.space';
   }
 
   tier.highlighted = primary.highlighted;
@@ -249,7 +249,7 @@ function getDescription(tierGroup) {
     pro: 'Full intelligence dashboard',
     pro_business: 'The Pro dashboard, licensed for work',
     api_starter: 'Build internal tools on live intelligence data',
-    api_business: 'Launch your own product on Penoptes data',
+    api_business: 'Launch your own product on Panoptes data',
     enterprise: 'Custom solutions for organizations',
   };
   return descriptions[tierGroup] || '';

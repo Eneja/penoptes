@@ -1,7 +1,7 @@
 {
-  "$comment": "Verifiable sample of a signed Penoptes webhook delivery. Verify signatureV2 over the timestamp, delivery id, event and exact body bytes before you register a live webhook. Use the fixed timestamp as the test clock. The secret here is a public fixture. Each live subscription gets its own secret once from POST /api/v2/shipping/webhooks.",
+  "$comment": "Verifiable sample of a signed Panoptes webhook delivery. Verify signatureV2 over the timestamp, delivery id, event and exact body bytes before you register a live webhook. Use the fixed timestamp as the test clock. The secret here is a public fixture. Each live subscription gets its own secret once from POST /api/v2/shipping/webhooks.",
   "description": "Signed webhook delivery verification fixture (HMAC-SHA256, legacy and V2 signatures).",
-  "documentation": "https://app.penoptes.space/docs/api-shipping-v2",
+  "documentation": "https://app.panoptes.space/docs/api-shipping-v2",
   "event": "chokepoint.disruption",
   "algorithm": "HMAC-SHA256",
   "signatureHeader": "X-WM-Signature",

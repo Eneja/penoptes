@@ -221,19 +221,19 @@ describe('first-touch capture', () => {
 describe('cookie storage', () => {
   const NOW = 1_800_000_000_000;
 
-  it('shares the ref across penoptes.space hosts', () => {
+  it('shares the ref across panoptes.space hosts', () => {
     const doc = fakeCookieJar();
-    const www = agentRefCookieStorage(doc, { hostname: 'app.penoptes.space', protocol: 'https:' });
+    const www = agentRefCookieStorage(doc, { hostname: 'app.panoptes.space', protocol: 'https:' });
     assert.equal(captureAgentRefFromSearch('?ref=agent-claude', www, NOW), 'agent-claude');
-    assert.match(doc.writes[0], /^wm-agent-ref=[^;]+; max-age=2592000; path=\/; domain=\.penoptes\.space; SameSite=Lax; Secure$/);
-    const tech = agentRefCookieStorage(doc, { hostname: 'tech.penoptes.space', protocol: 'https:' });
+    assert.match(doc.writes[0], /^wm-agent-ref=[^;]+; max-age=2592000; path=\/; domain=\.panoptes\.space; SameSite=Lax; Secure$/);
+    const tech = agentRefCookieStorage(doc, { hostname: 'tech.panoptes.space', protocol: 'https:' });
     assert.equal(loadAgentRef(tech, NOW + 1000), 'agent-claude');
     clearAgentRef(tech);
     assert.equal(loadAgentRef(www, NOW + 2000), null);
-    assert.match(doc.writes.at(-1), /max-age=0; path=\/; domain=\.penoptes\.space/);
+    assert.match(doc.writes.at(-1), /max-age=0; path=\/; domain=\.panoptes\.space/);
   });
 
-  it('is host-only off penoptes.space and only handles its own key', () => {
+  it('is host-only off panoptes.space and only handles its own key', () => {
     const doc = fakeCookieJar();
     const local = agentRefCookieStorage(doc, { hostname: 'localhost', protocol: 'http:' });
     local.setItem(AGENT_REF_STORAGE_KEY, 'x');
@@ -241,13 +241,13 @@ describe('cookie storage', () => {
     local.setItem('other-key', 'y');
     assert.equal(doc.writes.length, 1);
     assert.equal(local.getItem('other-key'), null);
-    const lookalike = agentRefCookieStorage(fakeCookieJar(), { hostname: 'evilpenoptes.space', protocol: 'https:' });
+    const lookalike = agentRefCookieStorage(fakeCookieJar(), { hostname: 'evilpanoptes.space', protocol: 'https:' });
     assert.equal(lookalike.getItem(AGENT_REF_STORAGE_KEY), null);
   });
 
   it('degrades to no attribution when cookies throw', () => {
     const blocked = { get cookie() { throw new Error('blocked'); }, set cookie(_) { throw new Error('blocked'); } };
-    const storage = agentRefCookieStorage(blocked, { hostname: 'app.penoptes.space', protocol: 'https:' });
+    const storage = agentRefCookieStorage(blocked, { hostname: 'app.panoptes.space', protocol: 'https:' });
     assert.equal(captureAgentRefFromSearch('?ref=agent-claude', storage, NOW), null);
     assert.equal(loadAgentRef(storage, NOW), null);
   });

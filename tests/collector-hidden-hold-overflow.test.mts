@@ -25,7 +25,7 @@ import assert from 'node:assert/strict';
  * page — the incident WORLDMONITOR-YD exists to page on.
  */
 
-const UMAMI_SEND_URL = 'https://abacus.penoptes.space/api/send';
+const UMAMI_SEND_URL = 'https://abacus.panoptes.space/api/send';
 
 before(() => mock.timers.enable({ apis: ['setTimeout'] }));
 after(() => mock.timers.reset());

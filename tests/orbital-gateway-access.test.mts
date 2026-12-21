@@ -54,7 +54,7 @@ after(() => {
 });
 
 const call = (path: string, headers: Record<string, string>) =>
-  gateway(new Request(`https://api.penoptes.space${path}`, { headers: { Origin: 'https://app.penoptes.space', ...headers } }));
+  gateway(new Request(`https://api.panoptes.space${path}`, { headers: { Origin: 'https://app.panoptes.space', ...headers } }));
 
 describe('orbital Pro RPCs through the gateway', () => {
   it('refuse an anonymous caller, with or without a browser session token', async () => {

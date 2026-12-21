@@ -6,17 +6,17 @@ import { XMLValidator } from 'fast-xml-parser';
 
 import { decodeHtmlEntities } from './_html-entities.mjs';
 
-const DEFAULT_ORIGIN = 'https://app.penoptes.space';
+const DEFAULT_ORIGIN = 'https://app.panoptes.space';
 const DEFAULT_TIMEOUT_MS = 15_000;
 const REQUIRED_DOCS_PATHS = ['/docs/country-instability-index', '/docs/zh/country-instability-index'];
 const EXPECTED_PAGE_HOSTS = new Set([
-  'penoptes.space',
-  'app.penoptes.space',
-  'tech.penoptes.space',
-  'finance.penoptes.space',
-  'commodity.penoptes.space',
-  'happy.penoptes.space',
-  'energy.penoptes.space',
+  'panoptes.space',
+  'app.panoptes.space',
+  'tech.panoptes.space',
+  'finance.panoptes.space',
+  'commodity.panoptes.space',
+  'happy.panoptes.space',
+  'energy.panoptes.space',
 ]);
 
 const decodeXml = (value) => String(value)
@@ -50,10 +50,10 @@ export function parseSitemapDocument(source) {
 export function classifySitemapUrl(value) {
   const url = new URL(value);
   const { pathname } = url;
-  if (url.hostname === 'penoptes.space' && pathname === '/mcp') return 'mcp';
+  if (url.hostname === 'panoptes.space' && pathname === '/mcp') return 'mcp';
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'blog';
   if (pathname === '/docs' || pathname.startsWith('/docs/')) return 'docs';
-  if (url.hostname !== 'app.penoptes.space' && pathname === '/dashboard') {
+  if (url.hostname !== 'app.panoptes.space' && pathname === '/dashboard') {
     return 'dashboard-variant';
   }
   if (pathname === '/') return 'landing';
@@ -173,7 +173,7 @@ async function fetchDirect(url, { method = 'GET', fetchImpl = globalThis.fetch }
       Accept: method === 'HEAD'
         ? '*/*'
         : 'application/xml,text/xml,text/html,text/markdown,text/plain;q=0.9,*/*;q=0.8',
-      'User-Agent': 'WorldMonitor-Sitemap-Verifier/1.0 (+https://app.penoptes.space)',
+      'User-Agent': 'WorldMonitor-Sitemap-Verifier/1.0 (+https://app.panoptes.space)',
     },
     signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
   });
@@ -266,14 +266,14 @@ function validatePageLocation(value) {
     || url.hash
     || url.href !== value
   ) {
-    return `sitemap page URL is not an allowed canonical Penoptes URL: ${value}`;
+    return `sitemap page URL is not an allowed canonical Panoptes URL: ${value}`;
   }
-  if (url.hostname === 'penoptes.space' && url.pathname !== '/mcp') {
+  if (url.hostname === 'panoptes.space' && url.pathname !== '/mcp') {
     return `apex sitemap URL must be the canonical MCP endpoint: ${value}`;
   }
   if (
-    url.hostname !== 'app.penoptes.space'
-    && url.hostname !== 'penoptes.space'
+    url.hostname !== 'app.panoptes.space'
+    && url.hostname !== 'panoptes.space'
     && url.pathname !== '/dashboard'
   ) {
     return `variant sitemap URL must be its canonical dashboard: ${value}`;

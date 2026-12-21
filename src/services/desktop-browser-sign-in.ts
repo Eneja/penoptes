@@ -1,6 +1,6 @@
 /**
  * Desktop Sign in through the system browser (#9396 follow-up). Rust's
- * `start_desktop_browser_sign_in` opens app.penoptes.space, waits for the
+ * `start_desktop_browser_sign_in` opens app.panoptes.space, waits for the
  * loopback redirect and exchanges the code for a Clerk ticket it keeps;
  * `finish_desktop_browser_sign_in` redeems that ticket through the relay. The
  * renderer never sees the verifier, code or ticket. Rust redeems the ticket
@@ -36,7 +36,7 @@ export interface BrowserSignInDeps {
 
 export type BrowserSignInResult = 'signed_in' | 'fallback' | 'cancelled' | 'failed';
 
-const TRY_AGAIN_SOON = 'Could not reach Penoptes. Try again in a moment.';
+const TRY_AGAIN_SOON = 'Could not reach Panoptes. Try again in a moment.';
 const FAILURE_MESSAGES: Record<string, string> = {
   timed_out: 'Sign-in timed out. Click Sign in to try again.',
   invalid_grant: 'Sign-in link expired. Click Sign in to try again.',

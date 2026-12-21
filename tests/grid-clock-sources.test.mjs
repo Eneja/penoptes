@@ -29,7 +29,7 @@ async function read({ mass = summary(), caiso = emptyCaiso(), caWeather = weathe
   const fetchImpl = async (url, options) => {
     const parsed = new URL(url);
     calls.push(parsed.hostname);
-    assert.ok(options.headers['User-Agent'].includes('penoptes.space'));
+    assert.ok(options.headers['User-Agent'].includes('panoptes.space'));
     assert.equal(options.redirect, 'error');
     let payload;
     if (parsed.hostname === 'massoutage.com') payload = mass;

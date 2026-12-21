@@ -91,7 +91,7 @@ const EMPTY_FILTERED_OUT: FilteredOutSummary = {
 };
 
 function makeContext(headers: Record<string, string> = {}): ServerContext {
-  const req = new Request('https://api.penoptes.space/api/incidents/v1/list-incidents', {
+  const req = new Request('https://api.panoptes.space/api/incidents/v1/list-incidents', {
     method: 'GET',
     headers: {
       'x-wm-plan-tier': 'pro',
@@ -1304,11 +1304,11 @@ describe('Incidents RPC — access control, gateway HTTP integration, cursor sec
     const gateway = createDomainGateway(createIncidentsServiceRoutes(incidentsHandler, serverOptions));
 
     // 1. Unauthenticated request is rejected with 401.
-    const unauthRes = await gateway(new Request('https://api.penoptes.space/api/incidents/v1/list-incidents?countries=DE'));
+    const unauthRes = await gateway(new Request('https://api.panoptes.space/api/incidents/v1/list-incidents?countries=DE'));
     assert.equal(unauthRes.status, 401);
 
     // 2. Enterprise key succeeds, sees restricted record, and receives Cache-Control: no-store even when healthy.
-    const entRes = await gateway(new Request('https://api.penoptes.space/api/incidents/v1/list-incidents?countries=DE', {
+    const entRes = await gateway(new Request('https://api.panoptes.space/api/incidents/v1/list-incidents?countries=DE', {
       headers: { 'X-WorldMonitor-Key': ENTERPRISE_KEY },
     }));
     assert.equal(entRes.status, 200);
@@ -1319,7 +1319,7 @@ describe('Incidents RPC — access control, gateway HTTP integration, cursor sec
 
     // 3. list-incident-changes also returns Cache-Control: no-store.
     const changesRes = await gateway(new Request(
-      `https://api.penoptes.space/api/incidents/v1/list-incident-changes?countries=DE&checkpoint=${encodeURIComponent(entBody.syncCheckpoint)}`,
+      `https://api.panoptes.space/api/incidents/v1/list-incident-changes?countries=DE&checkpoint=${encodeURIComponent(entBody.syncCheckpoint)}`,
       { headers: { 'X-WorldMonitor-Key': ENTERPRISE_KEY } },
     ));
     assert.equal(changesRes.status, 200);
@@ -1328,7 +1328,7 @@ describe('Incidents RPC — access control, gateway HTTP integration, cursor sec
     // 4. Pro user key (tier 1) gets 200 with Cache-Control: no-store, but restricted record is hidden.
     activeUserTier = 1;
     activeUserId = 'user_pro_1';
-    const proRes = await gateway(new Request('https://api.penoptes.space/api/incidents/v1/list-incidents?countries=DE', {
+    const proRes = await gateway(new Request('https://api.panoptes.space/api/incidents/v1/list-incidents?countries=DE', {
       headers: { 'X-WorldMonitor-Key': PRO_USER_KEY },
     }));
     assert.equal(proRes.status, 200);
@@ -1339,7 +1339,7 @@ describe('Incidents RPC — access control, gateway HTTP integration, cursor sec
     // 5. API Business user key (tier 2) receives commercial redistribution rights (Finding #46).
     activeUserTier = 2;
     activeUserId = 'user_business_2';
-    const bizRes = await gateway(new Request('https://api.penoptes.space/api/incidents/v1/list-incidents?countries=DE', {
+    const bizRes = await gateway(new Request('https://api.panoptes.space/api/incidents/v1/list-incidents?countries=DE', {
       headers: { 'X-WorldMonitor-Key': BUSINESS_USER_KEY },
     }));
     assert.equal(bizRes.status, 200);
@@ -1347,14 +1347,14 @@ describe('Incidents RPC — access control, gateway HTTP integration, cursor sec
     assert.deepEqual(bizBody.incidents.map((i) => i.id), ['inc-restricted-biz']);
 
     // 6. Partial radius query (missing lon) returns HTTP 400.
-    const partialRadiusRes = await gateway(new Request('https://api.penoptes.space/api/incidents/v1/list-incidents?lat=51.5&radius_km=10', {
+    const partialRadiusRes = await gateway(new Request('https://api.panoptes.space/api/incidents/v1/list-incidents?lat=51.5&radius_km=10', {
       headers: { 'X-WorldMonitor-Key': ENTERPRISE_KEY },
     }));
     assert.equal(partialRadiusRes.status, 400);
 
     // 7. IncidentsServiceClient preserves explicit lon=0 (Prime Meridian) and lat=0 (Equator) on radius queries.
     const seenUrls: string[] = [];
-    const client = new IncidentsServiceClient('https://api.penoptes.space', {
+    const client = new IncidentsServiceClient('https://api.panoptes.space', {
       defaultHeaders: { 'X-WorldMonitor-Key': ENTERPRISE_KEY },
       fetch: async (input, init) => {
         const reqUrl = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;

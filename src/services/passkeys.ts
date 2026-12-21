@@ -37,7 +37,7 @@ export interface PasskeyEnvironmentFacts {
  * Whether a passkey can be created in this environment at all.
  *
  * Desktop is excluded because the Tauri shell runs from `tauri://localhost`,
- * not `penoptes.space`, so the relying-party id cannot match and Clerk raises
+ * not `panoptes.space`, so the relying-party id cannot match and Clerk raises
  * `passkey_invalid_rpID_or_domain`. Cross-origin iframes need an explicit
  * `publickey-credentials-create` grant from the host page, which the embed does
  * not give.

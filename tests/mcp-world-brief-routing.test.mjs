@@ -16,7 +16,7 @@ import {
   makePipelineMock,
 } from './helpers/mcp-pro-deps.mjs';
 
-const CANONICAL_API_ORIGIN = `https://${'api'}.penoptes.space`;
+const CANONICAL_API_ORIGIN = `https://${'api'}.panoptes.space`;
 const ENV_KEY = 'operator_test_key_world_brief';
 const USER_KEY = 'wm_test_user_key_world_brief';
 const USER_ID = 'user_key_world_brief';
@@ -26,7 +26,7 @@ const SECRET_GEO_CONTEXT = 'SECRET_GEO_CONTEXT_SENTINEL_5514';
 const SECRET_RESPONSE_DETAIL = 'SECRET_RESPONSE_DETAIL_SENTINEL_5514';
 
 const CANONICAL_HOSTS = [
-  { url: 'https://penoptes.space/mcp', hostClass: 'apex' },
+  { url: 'https://panoptes.space/mcp', hostClass: 'apex' },
 ];
 
 const AUTH_CASES = [
@@ -344,7 +344,7 @@ describe('get_world_brief seeded brief routing', () => {
       };
 
       const response = await mcpHandler(
-        requestFor('https://penoptes.space/mcp', AUTH_CASES[0].headers, id++),
+        requestFor('https://panoptes.space/mcp', AUTH_CASES[0].headers, id++),
         deps,
       );
       assert.equal(response.status, 200, `${scenario.name}: transport status`);
@@ -389,7 +389,7 @@ describe('get_world_brief seeded brief routing', () => {
     };
 
     const response = await mcpHandler(
-      requestFor('https://penoptes.space/mcp', AUTH_CASES[0].headers, 760),
+      requestFor('https://panoptes.space/mcp', AUTH_CASES[0].headers, 760),
       deps,
     );
     assert.equal(response.status, 200, 'transport status');
@@ -464,7 +464,7 @@ describe('get_world_brief seeded brief routing', () => {
       };
 
       const response = await mcpHandler(
-        requestFor('https://penoptes.space/mcp', scenario.auth.headers, 200 + index),
+        requestFor('https://panoptes.space/mcp', scenario.auth.headers, 200 + index),
         makeDeps(),
       );
       assert.equal(response.status, 200, `${scenario.name}: JSON-RPC tool failure status`);
@@ -514,7 +514,7 @@ describe('get_world_brief seeded brief routing', () => {
     };
 
     const response = await mcpHandler(
-      requestFor('https://penoptes.space/mcp', AUTH_CASES[1].headers, 300),
+      requestFor('https://panoptes.space/mcp', AUTH_CASES[1].headers, 300),
       makeDeps(),
     );
     assert.equal(response.status, 503);

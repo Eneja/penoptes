@@ -16,7 +16,7 @@ import { getSourceProvenanceState, SOURCE_PROPAGANDA_RISK } from '../shared/sour
 import { withOutletProfile } from '../server/_shared/outlet-profile.ts';
 
 const ENV_KEY = 'operator_test_key_country_brief_grounding';
-const MCP_URL = 'https://penoptes.space/mcp';
+const MCP_URL = 'https://panoptes.space/mcp';
 
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };

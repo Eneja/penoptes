@@ -97,8 +97,8 @@ function installBrowserGlobals(): void {
       setInterval: () => 1,
       clearInterval: () => {},
       location: {
-        href: 'https://penoptes.space/dashboard',
-        origin: 'https://penoptes.space',
+        href: 'https://panoptes.space/dashboard',
+        origin: 'https://panoptes.space',
         pathname: '/dashboard',
         search: '',
         hash: '',

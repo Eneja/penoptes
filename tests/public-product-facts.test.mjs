@@ -203,7 +203,7 @@ describe('public product facts generation contract', () => {
 
     assert.equal(stableFacts.capabilities, undefined);
     assert.equal(readJson('shared/product-catalog.generated.json').facts.capabilities, undefined);
-    // Penoptes publishes one access entry without a price in place of paid plans.
+    // Panoptes publishes one access entry without a price in place of paid plans.
     assert.deepEqual(
       Object.fromEntries(Object.entries(publicFacts).filter(([key]) => key !== 'capabilities' && key !== 'plans')),
       Object.fromEntries(Object.entries(stableFacts).filter(([key]) => key !== 'plans')),
@@ -223,7 +223,7 @@ describe('public product facts generation contract', () => {
       localeCodes: stats.localeCodes,
     });
     assert.equal(stableFacts.product.lifecycle, 'launched');
-    assert.equal(stableFacts.product.pricingUrl, 'https://app.penoptes.space/access');
+    assert.equal(stableFacts.product.pricingUrl, 'https://app.panoptes.space/access');
     assert.equal(stableFacts.product.primaryCtaLabel, 'Enter access code');
     assert.equal(stableFacts.currency, 'USD');
     const serverCardNames = readJson('public/.well-known/mcp/server-card.json')

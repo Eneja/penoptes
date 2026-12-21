@@ -14,26 +14,26 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Intelligence tool buying guides by audience',
-  url: 'https://app.penoptes.space/blog/guides/',
+  url: 'https://app.panoptes.space/blog/guides/',
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: orderedGuides.map((guide, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: guide.data.title,
-      url: `https://app.penoptes.space/blog/${guide.id}/`,
+      url: `https://app.panoptes.space/blog/${guide.id}/`,
     })),
   },
 };
 ---
 
-<Base title="Intelligence Tool Buying Guides | Penoptes" description="Find the best geopolitical, OSINT, and risk intelligence tools for eleven audiences, with clear tradeoffs and links to head-to-head comparisons." jsonLd={jsonLd}>
+<Base title="Intelligence Tool Buying Guides | Panoptes" description="Find the best geopolitical, OSINT, and risk intelligence tools for eleven audiences, with clear tradeoffs and links to head-to-head comparisons." jsonLd={jsonLd}>
   <div class="blog-hero">
     <h1>Choose the right <span class="green">intelligence tool.</span></h1>
     <p class="subtitle">Eleven audience buying guides. Clear tradeoffs. Competitors recommended where they fit the work better. For head-to-head and alternatives comparisons, open the <a href="/compare/">comparison hub</a>.</p>
   </div>
   <div class="blog-list">
-    <p class="disclosure">Published by Penoptes. Recommendations reflect documented capabilities, not measured market share or a hands-on vendor benchmark. Sources checked October 2, 2026.</p>
+    <p class="disclosure">Published by Panoptes. Recommendations reflect documented capabilities, not measured market share or a hands-on vendor benchmark. Sources checked October 2, 2026.</p>
     {sections.map(section => (
       <section aria-labelledby={section.category}>
         <h2 id={section.category}>{section.title}</h2>

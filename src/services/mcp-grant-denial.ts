@@ -30,7 +30,7 @@ export interface GrantDenialVerdict {
    * Carried on the verdict rather than left to the page because the page had a
    * single hardcoded heading — "Authorization request expired" — rendered above
    * every terminal body. A caller with no Pro subscription read "expired" above
-   * "a Penoptes Pro subscription is required", which points at the wrong
+   * "a Panoptes Pro subscription is required", which points at the wrong
    * remedy, and the anti-phishing redirect-host refusal was labelled an expiry
    * too. Deriving both strings together is what keeps them from disagreeing.
    */
@@ -60,7 +60,7 @@ const MESSAGES: Record<string, string> = {
   INVALID_NONCE: 'This authorization request expired or is invalid. Start over from your MCP client.',
   UNKNOWN_CLIENT: 'The OAuth client is no longer registered. Start over from your MCP client.',
   INVALID_REDIRECT_URI: 'The redirect destination is not allowed. Start over from your MCP client.',
-  INSUFFICIENT_TIER: 'A Penoptes Pro subscription is required to authorize MCP clients.',
+  INSUFFICIENT_TIER: 'A Panoptes Pro subscription is required to authorize MCP clients.',
   NONCE_CLAIMED_BY_OTHER_USER:
     'This authorization request has already been claimed by another account. Start over from your MCP client.',
   BROWSER_MISMATCH:
@@ -70,7 +70,7 @@ const MESSAGES: Record<string, string> = {
   TIER_VERIFICATION_UNAVAILABLE:
     'We could not confirm your Pro subscription just now. This is temporary — try again in a moment.',
   NOT_WORKSPACE_ADMIN:
-    'Only an admin of an active Penoptes Enterprise account can turn on Enterprise Managed Auth. Ask your account admin to run setup from Claude.',
+    'Only an admin of an active Panoptes Enterprise account can turn on Enterprise Managed Auth. Ask your account admin to run setup from Claude.',
   EMA_SETUP_NOT_APPROVED: 'Enterprise Managed Auth setup was not approved. Start setup again from Claude.',
 };
 

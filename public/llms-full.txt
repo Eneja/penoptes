@@ -1,11 +1,11 @@
-# Penoptes
-<a id="corpus-penoptes"></a>
+# Panoptes
+<a id="corpus-panoptes"></a>
 
 > Real-time global intelligence dashboard — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface.
 
 > Version: 2.11.11 · Last updated: 2026-12-07
 
-Penoptes is an open-source (AGPL-3.0) intelligence platform that aggregates curated news feeds, a shared map-layer catalog, concrete panel implementations, and multiple AI models into a single dashboard. It runs as a web app, installable PWA, and native desktop application (Tauri) for macOS, Windows, and Linux. It is live in 190+ countries, with structural resilience ranked for 170 of 196 countries.
+Panoptes is an open-source (AGPL-3.0) intelligence platform that aggregates curated news feeds, a shared map-layer catalog, concrete panel implementations, and multiple AI models into a single dashboard. It runs as a web app, installable PWA, and native desktop application (Tauri) for macOS, Windows, and Linux. It is live in 190+ countries, with structural resilience ranked for 170 of 196 countries.
 
 A single codebase produces specialized variants — geopolitical, technology, finance, commodity, happy, and energy — each with distinct feeds, panels, map layers, and branding. The multi-variant architecture uses build-time selection via the VITE_VARIANT environment variable, with runtime switching available via the header bar. Each variant tree-shakes unused data files so audience-specific builds can omit unrelated panels, feeds, and map registries.
 
@@ -14,7 +14,7 @@ The project is built with TypeScript, Vite, MapLibre GL JS, deck.gl, D3.js, and 
 <!-- corpus-navigation:start -->
 **Contents**
 
-- [When to Use Penoptes (Agent Guidance)](#corpus-when-to-use-penoptes-agent-guidance)
+- [When to Use Panoptes (Agent Guidance)](#corpus-when-to-use-panoptes-agent-guidance)
 - [Live Instances](#corpus-live-instances)
 - [Documentation](#corpus-documentation)
 - [Data Layers — Geopolitical](#corpus-data-layers-geopolitical)
@@ -58,7 +58,7 @@ The project is built with TypeScript, Vite, MapLibre GL JS, deck.gl, D3.js, and 
 - [The world's most critical maritime chokepoints](#corpus-the-world-s-most-critical-maritime-chokepoints)
 - [How maritime chokepoint disruptions affect global trade and the economy](#corpus-how-maritime-chokepoint-disruptions-affect-global-trade-and-the-economy)
 - [The monitored-waterway registry](#corpus-the-monitored-waterway-registry)
-- [How Penoptes scores chokepoint status](#corpus-how-penoptes-scores-chokepoint-status)
+- [How Panoptes scores chokepoint status](#corpus-how-panoptes-scores-chokepoint-status)
 - [Four questions to ask when a chokepoint alerts](#corpus-four-questions-to-ask-when-a-chokepoint-alerts)
 - [Frequently Asked Questions](#corpus-frequently-asked-questions)
 - [Keep the evidence types separate](#corpus-keep-the-evidence-types-separate)
@@ -66,10 +66,10 @@ The project is built with TypeScript, Vite, MapLibre GL JS, deck.gl, D3.js, and 
 - [A practical monitoring note](#corpus-a-practical-monitoring-note)
 - [Compare like with like](#corpus-compare-like-with-like)
 - [Monitoring versus planning a response](#corpus-monitoring-versus-planning-a-response)
-- [Frequently Asked Questions (Monitor Shipping Chokepoint Risk with Penoptes)](#corpus-frequently-asked-questions-monitor-shipping-chokepoint-risk-with-penoptes)
+- [Frequently Asked Questions (Monitor Shipping Chokepoint Risk with Panoptes)](#corpus-frequently-asked-questions-monitor-shipping-chokepoint-risk-with-panoptes)
 - [What is energy shock monitoring?](#corpus-what-is-energy-shock-monitoring)
 - [Build the watchlist](#corpus-build-the-watchlist)
-- [Pull the core Penoptes signals](#corpus-pull-the-core-penoptes-signals)
+- [Pull the core Panoptes signals](#corpus-pull-the-core-panoptes-signals)
 - [Score the shock risk](#corpus-score-the-shock-risk)
 - [Example daily brief](#corpus-example-daily-brief)
 - [Use scenario analysis when exposure is high](#corpus-use-scenario-analysis-when-exposure-is-high)
@@ -95,7 +95,7 @@ The project is built with TypeScript, Vite, MapLibre GL JS, deck.gl, D3.js, and 
 - [Published revisions](#corpus-published-revisions)
 - [Story label history](#corpus-story-label-history)
 - [Reporting an error](#corpus-reporting-an-error)
-- [Penoptes Energy automated revision log (planned)](#corpus-penoptes-energy-automated-revision-log-planned)
+- [Panoptes Energy automated revision log (planned)](#corpus-panoptes-energy-automated-revision-log-planned)
 - [Planned data shape](#corpus-planned-data-shape)
 - [What is live today](#corpus-what-is-live-today)
 - [What is not live today](#corpus-what-is-not-live-today)
@@ -104,57 +104,57 @@ The project is built with TypeScript, Vite, MapLibre GL JS, deck.gl, D3.js, and 
 - [Published country resilience ranking](#corpus-published-country-resilience-ranking)
 <!-- corpus-navigation:end -->
 
-<a id="corpus-when-to-use-penoptes-agent-guidance"></a>
-## When to Use Penoptes (Agent Guidance)
+<a id="corpus-when-to-use-panoptes-agent-guidance"></a>
+## When to Use Panoptes (Agent Guidance)
 
-Reach for Penoptes when a task needs live, correlated, machine-readable global-intelligence data — and you want structured JSON to reason over, not prose to re-parse. Best-fit jobs an agent should route here:
+Reach for Panoptes when a task needs live, correlated, machine-readable global-intelligence data — and you want structured JSON to reason over, not prose to re-parse. Best-fit jobs an agent should route here:
 
-- **Country situation brief.** Use the key-free sample at `https://app.penoptes.space/sandbox/get-country-intel-brief.json`. The live REST route requires an API key. MCP tool `get_country_brief`; agent skill `fetch-country-brief`.
-- **Country risk and resilience.** Use the key-free sample at `https://app.penoptes.space/sandbox/get-resilience-score.json`. The live REST route requires an API key. MCP tool `get_country_risk`; agent skill `fetch-resilience-score`.
+- **Country situation brief.** Use the key-free sample at `https://app.panoptes.space/sandbox/get-country-intel-brief.json`. The live REST route requires an API key. MCP tool `get_country_brief`; agent skill `fetch-country-brief`.
+- **Country risk and resilience.** Use the key-free sample at `https://app.panoptes.space/sandbox/get-resilience-score.json`. The live REST route requires an API key. MCP tool `get_country_risk`; agent skill `fetch-resilience-score`.
 - **"Does this event move markets?"** — check whether a conflict, sanction, or chokepoint disruption has a plausible market-transmission path. MCP tools `get_conflict_events`, `get_sanctions_data`, `get_chokepoint_status`, `get_market_data`, `get_maritime_activity`.
 - **Commodity & supply-chain disruption** — correlate physical supply signals with traded prices. MCP tools `get_supply_chain_data`, `get_energy_intelligence`, `get_commodity_geo`, `get_maritime_activity`.
 - **Live situational awareness** — the current world brief plus classified live signals. MCP tools `get_world_brief`, `get_news_intelligence`, `get_natural_disasters`, `get_cyber_threats`, `get_aviation_status`.
 - **Forecasting & prediction-market context** — published scenario forecasts and their scored accuracy record. MCP tools `get_forecast_predictions`, `get_forecast_scorecard`, `get_prediction_markets`.
 
-**When NOT to use:** Penoptes is not a general web-search engine, a historical archive, or a trading-execution venue — it places no orders and stores no user documents. For a one-off narrative that needs no correlation across live layers, a plain LLM is cheaper and faster.
+**When NOT to use:** Panoptes is not a general web-search engine, a historical archive, or a trading-execution venue — it places no orders and stores no user documents. For a one-off narrative that needs no correlation across live layers, a plain LLM is cheaper and faster.
 
 **How an agent should call it:**
 
-- **MCP server (recommended):** `https://penoptes.space/mcp` — Streamable HTTP; issue `tools/list` for the live inventory. Auth: OAuth2 (`scope=mcp`) or an API key header `X-WorldMonitor-Key: wm_<40-hex>`. Server card: https://penoptes.space/.well-known/mcp/server-card.json · MCP setup: https://app.penoptes.space/mcp-setup
-- **REST API.** Base `https://api.penoptes.space`. API key required. Send the `X-WorldMonitor-Key` header. Use `https://app.penoptes.space/sandbox/index.json` for key-free examples. The OpenAPI spec is at https://app.penoptes.space/openapi.yaml.
+- **MCP server (recommended):** `https://panoptes.space/mcp` — Streamable HTTP; issue `tools/list` for the live inventory. Auth: OAuth2 (`scope=mcp`) or an API key header `X-WorldMonitor-Key: wm_<40-hex>`. Server card: https://panoptes.space/.well-known/mcp/server-card.json · MCP setup: https://app.panoptes.space/mcp-setup
+- **REST API.** Base `https://api.panoptes.space`. API key required. Send the `X-WorldMonitor-Key` header. Use `https://app.panoptes.space/sandbox/index.json` for key-free examples. The OpenAPI spec is at https://app.panoptes.space/openapi.yaml.
 - **CLI:** `npx worldmonitor tools` lists every tool (public, no key); `npm install -g worldmonitor` installs the `worldmonitor` command; `brew install worldmonitor` installs it with Homebrew (https://formulae.brew.sh/formula/worldmonitor). A zero-dependency, MCP-first client for the tools and REST API above — `worldmonitor call get_sources` needs no key; pass `--api-key` for every other data tool. https://www.npmjs.com/package/worldmonitor
-- **Agent Skills:** discovery manifest at https://penoptes.space/.well-known/agent-skills/index.json · install via `npx skills add Eneja/penoptes` (https://skills.sh/Eneja/penoptes)
-- **Agent Plugin metadata.** https://app.penoptes.space/plugin.json describes the Agent Plugins 1.0.0 repository package.
-- **Access:** https://app.penoptes.space/access · live JSON catalog `GET https://app.penoptes.space/api/product-catalog` (public, no key) · auth matrix https://app.penoptes.space/docs/usage-auth · rate limits https://app.penoptes.space/docs/usage-rate-limits.md · issue a key at https://app.penoptes.space/access
-- **Accounts & sign-up:** Penoptes is private and invite-only. Sign-up uses Clerk invitations, and an account access code or guest key is entered at https://app.penoptes.space/access. Guide: https://app.penoptes.space/docs/accounts.md
-- **Support & contact:** https://app.penoptes.space/support.md — support@penoptes.space (general) · legal@penoptes.space (legal) · status https://status.penoptes.space · issues https://github.com/Eneja/penoptes/issues
+- **Agent Skills:** discovery manifest at https://panoptes.space/.well-known/agent-skills/index.json · install via `npx skills add Eneja/panoptes` (https://skills.sh/Eneja/panoptes)
+- **Agent Plugin metadata.** https://app.panoptes.space/plugin.json describes the Agent Plugins 1.0.0 repository package.
+- **Access:** https://app.panoptes.space/access · live JSON catalog `GET https://app.panoptes.space/api/product-catalog` (public, no key) · auth matrix https://app.panoptes.space/docs/usage-auth · rate limits https://app.panoptes.space/docs/usage-rate-limits.md · issue a key at https://app.panoptes.space/access
+- **Accounts & sign-up:** Panoptes is private and invite-only. Sign-up uses Clerk invitations, and an account access code or guest key is entered at https://app.panoptes.space/access. Guide: https://app.panoptes.space/docs/accounts.md
+- **Support & contact:** https://app.panoptes.space/support.md — support@panoptes.space (general) · legal@panoptes.space (legal) · status https://status.panoptes.space · issues https://github.com/Eneja/panoptes/issues
 - **User-Agent policy:** always send a descriptive `User-Agent` (e.g. `mytool/1.0 (+https://yoursite.example)`). Default HTTP-library UAs (`curl/*`, `python-requests/*`, empty/short strings) may be challenged with 403 by the edge firewall — a 403 does NOT mean the endpoint is missing; retry with a real UA before concluding anything.
 
 <a id="corpus-live-instances"></a>
 ## Live Instances
 
-- [Penoptes](https://app.penoptes.space): Geopolitics, military, conflicts, infrastructure — RSS categories, panels, military bases, nuclear facilities, hotspots
-- [Live Country Instability Index rankings](https://app.penoptes.space/country-instability-index/): CII v14 scores, bands, and approximate 24-hour movement for 31 Tier-1 countries
-- [Penoptes Tech](https://tech.penoptes.space/dashboard): Startups, AI/ML, cloud, cybersecurity — RSS categories, panels, tech HQs, cloud regions, startup hubs
-- [Penoptes Finance](https://finance.penoptes.space/dashboard): Global markets, trading, central banks, Gulf FDI — RSS categories, panels, stock exchanges, central banks, Gulf investments
-- [Penoptes Commodity](https://commodity.penoptes.space/dashboard): Mining, metals, energy, shipping, chokepoints, supply chains, commodity markets
-- [Penoptes Good News](https://happy.penoptes.space/dashboard): Positive news, breakthroughs, conservation, renewable energy
-- [Energy Monitor](https://energy.penoptes.space/dashboard): Energy security, oil and gas, chokepoints, disruption timelines
+- [Panoptes](https://app.panoptes.space): Geopolitics, military, conflicts, infrastructure — RSS categories, panels, military bases, nuclear facilities, hotspots
+- [Live Country Instability Index rankings](https://app.panoptes.space/country-instability-index/): CII v14 scores, bands, and approximate 24-hour movement for 31 Tier-1 countries
+- [Panoptes Tech](https://tech.panoptes.space/dashboard): Startups, AI/ML, cloud, cybersecurity — RSS categories, panels, tech HQs, cloud regions, startup hubs
+- [Panoptes Finance](https://finance.panoptes.space/dashboard): Global markets, trading, central banks, Gulf FDI — RSS categories, panels, stock exchanges, central banks, Gulf investments
+- [Panoptes Commodity](https://commodity.panoptes.space/dashboard): Mining, metals, energy, shipping, chokepoints, supply chains, commodity markets
+- [Panoptes Good News](https://happy.panoptes.space/dashboard): Positive news, breakthroughs, conservation, renewable energy
+- [Energy Monitor](https://energy.panoptes.space/dashboard): Energy security, oil and gas, chokepoints, disruption timelines
 
 <a id="corpus-documentation"></a>
 ## Documentation
 
-- [README](https://github.com/Eneja/penoptes/blob/main/README.md): Full project documentation with architecture details, algorithm descriptions, and data source specifications
-- [Simplified Chinese README](https://github.com/Eneja/penoptes/blob/main/README.zh-CN.md): Simplified Chinese project overview aligned with the Chinese Mintlify documentation
-- [Japanese README](https://github.com/Eneja/penoptes/blob/main/README.ja-JP.md): Japanese project overview mirroring the English README
-- [Full Documentation](https://github.com/Eneja/penoptes/blob/main/docs/documentation.mdx): Detailed feature documentation, data layer reference, panel descriptions, and clustering logic
-- [API llms.txt](https://app.penoptes.space/api/llms.txt): API-section briefing — MCP server, REST API, CLI, auth, and per-task tool routing for the developer surface
-- [Penoptes Developer Portal](https://app.penoptes.space/developers.md): Developer resource hub linking the MCP server, OpenAPI spec, REST API, SDKs, CLI, and agent skills by name
-- [Penoptes MCP Server](https://app.penoptes.space/mcp-server.md): MCP server endpoint, live tool registry, and auth modes
-- [Penoptes OpenAPI Specification](https://app.penoptes.space/openapi.md): REST API OpenAPI 3.1 contract (openapi.yaml / openapi.json)
-- [Penoptes SDKs](https://app.penoptes.space/sdks.md): Official Python, Ruby, Go, and JavaScript client libraries
-- [Penoptes](https://app.penoptes.space/world-monitor.md): Official brand identity — name, canonical domain, NAP, press mentions
-- [REST versioning and deprecation](https://app.penoptes.space/api-versioning.md): URL versioning, six-month + 90-day sunset timeline, Deprecation / Sunset / Link headers
+- [README](https://github.com/Eneja/panoptes/blob/main/README.md): Full project documentation with architecture details, algorithm descriptions, and data source specifications
+- [Simplified Chinese README](https://github.com/Eneja/panoptes/blob/main/README.zh-CN.md): Simplified Chinese project overview aligned with the Chinese Mintlify documentation
+- [Japanese README](https://github.com/Eneja/panoptes/blob/main/README.ja-JP.md): Japanese project overview mirroring the English README
+- [Full Documentation](https://github.com/Eneja/panoptes/blob/main/docs/documentation.mdx): Detailed feature documentation, data layer reference, panel descriptions, and clustering logic
+- [API llms.txt](https://app.panoptes.space/api/llms.txt): API-section briefing — MCP server, REST API, CLI, auth, and per-task tool routing for the developer surface
+- [Panoptes Developer Portal](https://app.panoptes.space/developers.md): Developer resource hub linking the MCP server, OpenAPI spec, REST API, SDKs, CLI, and agent skills by name
+- [Panoptes MCP Server](https://app.panoptes.space/mcp-server.md): MCP server endpoint, live tool registry, and auth modes
+- [Panoptes OpenAPI Specification](https://app.panoptes.space/openapi.md): REST API OpenAPI 3.1 contract (openapi.yaml / openapi.json)
+- [Panoptes SDKs](https://app.panoptes.space/sdks.md): Official Python, Ruby, Go, and JavaScript client libraries
+- [Panoptes](https://app.panoptes.space/world-monitor.md): Official brand identity — name, canonical domain, NAP, press mentions
+- [REST versioning and deprecation](https://app.panoptes.space/api-versioning.md): URL versioning, six-month + 90-day sunset timeline, Deprecation / Sunset / Link headers
 
 <a id="corpus-data-layers-geopolitical"></a>
 ## Data Layers — Geopolitical
@@ -208,30 +208,30 @@ Reach for Penoptes when a task needs live, correlated, machine-readable global-i
 <a id="corpus-ai-search-answer-blocks"></a>
 ## AI Search Answer Blocks
 
-<a id="corpus-what-is-penoptes"></a>
-### What is Penoptes?
+<a id="corpus-what-is-panoptes"></a>
+### What is Panoptes?
 
-Penoptes is a private, invite-only real-time global intelligence dashboard that correlates geopolitics, markets, commodities, shipping, aviation, infrastructure, cyber threats, weather and live news on one map. It is open source under AGPL-3.0 and based on World Monitor. Access requires an account access code or a guest key issued by a superadmin. It is designed for people who need to see when separate signals converge before they become a consensus headline.
+Panoptes is a private, invite-only real-time global intelligence dashboard that correlates geopolitics, markets, commodities, shipping, aviation, infrastructure, cyber threats, weather and live news on one map. It is open source under AGPL-3.0 and based on World Monitor. Access requires an account access code or a guest key issued by a superadmin. It is designed for people who need to see when separate signals converge before they become a consensus headline.
 
 <a id="corpus-what-is-the-country-instability-index"></a>
 ### What is the Country Instability Index?
 
-The Country Instability Index (CII) is Penoptes's high-frequency 0-100 stress score for 31 Tier-1 countries. CII v14 combines a 40% editorial baseline with a 60% live event score. The event score weights conflict at 30%, unrest at 25%, information signals at 25%, and security signals at 20%, then applies bounded boosts and authoritative floors. Each country has an instability band and signed movement against a valid snapshot from approximately 24 hours earlier. See the [live CII rankings](https://app.penoptes.space/country-instability-index/).
+The Country Instability Index (CII) is Panoptes's high-frequency 0-100 stress score for 31 Tier-1 countries. CII v14 combines a 40% editorial baseline with a 60% live event score. The event score weights conflict at 30%, unrest at 25%, information signals at 25%, and security signals at 20%, then applies bounded boosts and authoritative floors. Each country has an instability band and signed movement against a valid snapshot from approximately 24 hours earlier. See the [live CII rankings](https://app.panoptes.space/country-instability-index/).
 
-<a id="corpus-how-does-penoptes-help-market-analysis"></a>
-### How does Penoptes help market analysis?
+<a id="corpus-how-does-panoptes-help-market-analysis"></a>
+### How does Panoptes help market analysis?
 
-Penoptes helps market analysis by combining country risk, conflict events, sanctions, shipping chokepoints, military flight activity, macro indicators, FX, equities, crypto, energy and safe-haven assets. The product's edge is the correlation layer: geopolitical pressure, transmission path and price action appear together instead of being split across maps, feeds and market terminals.
+Panoptes helps market analysis by combining country risk, conflict events, sanctions, shipping chokepoints, military flight activity, macro indicators, FX, equities, crypto, energy and safe-haven assets. The product's edge is the correlation layer: geopolitical pressure, transmission path and price action appear together instead of being split across maps, feeds and market terminals.
 
-<a id="corpus-how-does-penoptes-help-commodity-analysis"></a>
-### How does Penoptes help commodity analysis?
+<a id="corpus-how-does-panoptes-help-commodity-analysis"></a>
+### How does Panoptes help commodity analysis?
 
-Penoptes helps commodity analysis by connecting physical supply signals with traded markets: AIS vessel movement, ports, pipelines, LNG, refineries, waterways, chokepoints, weather, fires, earthquakes, outages, conflict layers, oil, gas, gold, metals, grains, miners, shipping names and commodity-linked currencies. Commodity moves often begin in physical flow before they show up in price.
+Panoptes helps commodity analysis by connecting physical supply signals with traded markets: AIS vessel movement, ports, pipelines, LNG, refineries, waterways, chokepoints, weather, fires, earthquakes, outages, conflict layers, oil, gas, gold, metals, grains, miners, shipping names and commodity-linked currencies. Commodity moves often begin in physical flow before they show up in price.
 
-<a id="corpus-how-is-penoptes-different-from-a-conflict-map-or-market-terminal"></a>
-### How is Penoptes different from a conflict map or market terminal?
+<a id="corpus-how-is-panoptes-different-from-a-conflict-map-or-market-terminal"></a>
+### How is Panoptes different from a conflict map or market terminal?
 
-Conflict maps show events. Market terminals show prices. Penoptes shows whether geopolitical events have a plausible market or commodity transmission path by combining conflict, country risk, chokepoints, ships, aircraft, infrastructure, weather, cyber and market data in the same live surface.
+Conflict maps show events. Market terminals show prices. Panoptes shows whether geopolitical events have a plausible market or commodity transmission path by combining conflict, country risk, chokepoints, ships, aircraft, infrastructure, weather, cyber and market data in the same live surface.
 
 <a id="corpus-data-layers-tech-ecosystem-tech-variant"></a>
 ## Data Layers — Tech Ecosystem (Tech Variant)
@@ -298,7 +298,7 @@ Unique layers: stock exchanges, financial centers, and central-bank and supranat
 <a id="corpus-data-sources"></a>
 ## Data Sources
 
-The live inventory currently covers 1396 attributed providers across 1432 observed source hosts. The [data-source catalog](https://app.penoptes.space/docs/data-sources) maps coverage by domain, and the [source attribution page](https://app.penoptes.space/docs/source-attribution) lists hosts and observed surfaces. The [committed attribution manifest](https://github.com/Eneja/penoptes/blob/main/shared/source-attribution-manifest.json) records license posture, required attribution, and review status, including terms-review entries.
+The live inventory currently covers 1396 attributed providers across 1432 observed source hosts. The [data-source catalog](https://app.panoptes.space/docs/data-sources) maps coverage by domain, and the [source attribution page](https://app.panoptes.space/docs/source-attribution) lists hosts and observed surfaces. The [committed attribution manifest](https://github.com/Eneja/panoptes/blob/main/shared/source-attribution-manifest.json) records license posture, required attribution, and review status, including terms-review entries.
 
 - ACLED (Armed Conflict Location & Event Data), self-hosted deployments with ACLED credentials only: Protests, riots, conflicts — 30-day window, tokenized API
 - GDELT (Global Database of Events, Language, and Tone): Geo-events, protest keywords, topic feeds
@@ -334,19 +334,19 @@ The live inventory currently covers 1396 attributed providers across 1432 observ
 <a id="corpus-supported-languages"></a>
 ## Supported Languages
 
-Localization follows the runtime locale registry, including right-to-left bundles. Fetch `https://app.penoptes.space/product-facts.json` and read `capabilities.localeCodes` for the exact current locale list. Language bundles are lazy-loaded on demand. Localized news feeds load region-specific RSS sources based on language preference. AI translation is available for cross-language intelligence gathering.
+Localization follows the runtime locale registry, including right-to-left bundles. Fetch `https://app.panoptes.space/product-facts.json` and read `capabilities.localeCodes` for the exact current locale list. Language bundles are lazy-loaded on demand. Localized news feeds load region-specific RSS sources based on language preference. AI translation is available for cross-language intelligence gathering.
 
 <a id="corpus-multi-variant-build-system"></a>
 ## Multi-Variant Build System
 
 A single codebase produces specialized dashboards controlled by the VITE_VARIANT environment variable:
 
-- **Penoptes** (penoptes.space): geopolitics, military, conflicts, infrastructure security, regional intelligence, and global risk.
-- **Penoptes Tech** (tech.penoptes.space): AI/ML, startups, cybersecurity, cloud, semiconductors, and technology policy.
-- **Penoptes Finance** (finance.penoptes.space): global markets, trading, central banks, macro, Gulf finance, and equity research.
-- **Penoptes Commodity** (commodity.penoptes.space): commodities, mining, metals, energy markets, shipping, and supply chains.
-- **Penoptes Good News** (happy.penoptes.space): constructive news, science, climate progress, health, conservation, and positive public action.
-- **Energy Monitor** (energy.penoptes.space): energy security, oil and gas, chokepoints, policy response, and energy-market intelligence.
+- **Panoptes** (panoptes.space): geopolitics, military, conflicts, infrastructure security, regional intelligence, and global risk.
+- **Panoptes Tech** (tech.panoptes.space): AI/ML, startups, cybersecurity, cloud, semiconductors, and technology policy.
+- **Panoptes Finance** (finance.panoptes.space): global markets, trading, central banks, macro, Gulf finance, and equity research.
+- **Panoptes Commodity** (commodity.panoptes.space): commodities, mining, metals, energy markets, shipping, and supply chains.
+- **Panoptes Good News** (happy.panoptes.space): constructive news, science, climate progress, health, conservation, and positive public action.
+- **Energy Monitor** (energy.panoptes.space): energy security, oil and gas, chokepoints, policy response, and energy-market intelligence.
 
 Build-time: Vite HTML plugin transforms meta tags, Open Graph data, PWA manifest, and JSON-LD structured data. Each variant tree-shakes unused data files. Runtime: variant selector in header navigates between deployed domains (web) or sets localStorage preference (desktop).
 
@@ -417,9 +417,9 @@ Native desktop app built with Tauri (Rust + Node.js sidecar). The sidecar mirror
 <a id="corpus-optional"></a>
 ## Optional
 
-- [Source Code](https://github.com/Eneja/penoptes): GitHub repository (AGPL-3.0)
-- [Releases](https://github.com/Eneja/penoptes/releases): All desktop releases for macOS, Windows, and Linux
-- [Issues](https://github.com/Eneja/penoptes/issues): Bug reports and feature requests
+- [Source Code](https://github.com/Eneja/panoptes): GitHub repository (AGPL-3.0)
+- [Releases](https://github.com/Eneja/panoptes/releases): All desktop releases for macOS, Windows, and Linux
+- [Issues](https://github.com/Eneja/panoptes/issues): Bug reports and feature requests
 
 <a id="corpus-generated-corpus"></a>
 ## Generated corpus
@@ -429,35 +429,35 @@ The sections below are produced by `npm run build:llms-full` from the source cat
 <a id="corpus-source-provider-directory"></a>
 ## Source provider directory
 
-Penoptes publishes 1396 named providers across 27 source catalog pages. Each linked page contains provider names, source hosts, origins and coverage in static HTML; no search or JavaScript is required.
+Panoptes publishes 1396 named providers across 27 source catalog pages. Each linked page contains provider names, source hosts, origins and coverage in static HTML; no search or JavaScript is required.
 
-- [Geopolitics & Conflict](https://app.penoptes.space/sources/geopolitics/): 49 providers.
-- [Military & Strategic](https://app.penoptes.space/sources/military/): 23 providers.
-- [News & OSINT](https://app.penoptes.space/sources/news/): 60 providers.
-- [News & OSINT — page 2](https://app.penoptes.space/sources/news/page/2/): 60 providers.
-- [News & OSINT — page 3](https://app.penoptes.space/sources/news/page/3/): 60 providers.
-- [News & OSINT — page 4](https://app.penoptes.space/sources/news/page/4/): 60 providers.
-- [News & OSINT — page 5](https://app.penoptes.space/sources/news/page/5/): 60 providers.
-- [News & OSINT — page 6](https://app.penoptes.space/sources/news/page/6/): 60 providers.
-- [News & OSINT — page 7](https://app.penoptes.space/sources/news/page/7/): 60 providers.
-- [News & OSINT — page 8](https://app.penoptes.space/sources/news/page/8/): 60 providers.
-- [News & OSINT — page 9](https://app.penoptes.space/sources/news/page/9/): 60 providers.
-- [News & OSINT — page 10](https://app.penoptes.space/sources/news/page/10/): 60 providers.
-- [News & OSINT — page 11](https://app.penoptes.space/sources/news/page/11/): 60 providers.
-- [News & OSINT — page 12](https://app.penoptes.space/sources/news/page/12/): 60 providers.
-- [News & OSINT — page 13](https://app.penoptes.space/sources/news/page/13/): 60 providers.
-- [News & OSINT — page 14](https://app.penoptes.space/sources/news/page/14/): 60 providers.
-- [News & OSINT — page 15](https://app.penoptes.space/sources/news/page/15/): 60 providers.
-- [News & OSINT — page 16](https://app.penoptes.space/sources/news/page/16/): 60 providers.
-- [News & OSINT — page 17](https://app.penoptes.space/sources/news/page/17/): 23 providers.
-- [Finance & Economics](https://app.penoptes.space/sources/finance/): 60 providers.
-- [Finance & Economics — page 2](https://app.penoptes.space/sources/finance/page/2/): 46 providers.
-- [Energy & Commodities](https://app.penoptes.space/sources/energy/): 59 providers.
-- [Infrastructure & Cyber](https://app.penoptes.space/sources/infrastructure/): 59 providers.
-- [Environment & Disasters](https://app.penoptes.space/sources/environment/): 55 providers.
-- [Aviation & Airspace](https://app.penoptes.space/sources/aviation/): 15 providers.
-- [China Coverage](https://app.penoptes.space/sources/china/): 14 providers.
-- [Tech Ecosystem](https://app.penoptes.space/sources/technology/): 33 providers.
+- [Geopolitics & Conflict](https://app.panoptes.space/sources/geopolitics/): 49 providers.
+- [Military & Strategic](https://app.panoptes.space/sources/military/): 23 providers.
+- [News & OSINT](https://app.panoptes.space/sources/news/): 60 providers.
+- [News & OSINT — page 2](https://app.panoptes.space/sources/news/page/2/): 60 providers.
+- [News & OSINT — page 3](https://app.panoptes.space/sources/news/page/3/): 60 providers.
+- [News & OSINT — page 4](https://app.panoptes.space/sources/news/page/4/): 60 providers.
+- [News & OSINT — page 5](https://app.panoptes.space/sources/news/page/5/): 60 providers.
+- [News & OSINT — page 6](https://app.panoptes.space/sources/news/page/6/): 60 providers.
+- [News & OSINT — page 7](https://app.panoptes.space/sources/news/page/7/): 60 providers.
+- [News & OSINT — page 8](https://app.panoptes.space/sources/news/page/8/): 60 providers.
+- [News & OSINT — page 9](https://app.panoptes.space/sources/news/page/9/): 60 providers.
+- [News & OSINT — page 10](https://app.panoptes.space/sources/news/page/10/): 60 providers.
+- [News & OSINT — page 11](https://app.panoptes.space/sources/news/page/11/): 60 providers.
+- [News & OSINT — page 12](https://app.panoptes.space/sources/news/page/12/): 60 providers.
+- [News & OSINT — page 13](https://app.panoptes.space/sources/news/page/13/): 60 providers.
+- [News & OSINT — page 14](https://app.panoptes.space/sources/news/page/14/): 60 providers.
+- [News & OSINT — page 15](https://app.panoptes.space/sources/news/page/15/): 60 providers.
+- [News & OSINT — page 16](https://app.panoptes.space/sources/news/page/16/): 60 providers.
+- [News & OSINT — page 17](https://app.panoptes.space/sources/news/page/17/): 23 providers.
+- [Finance & Economics](https://app.panoptes.space/sources/finance/): 60 providers.
+- [Finance & Economics — page 2](https://app.panoptes.space/sources/finance/page/2/): 46 providers.
+- [Energy & Commodities](https://app.panoptes.space/sources/energy/): 59 providers.
+- [Infrastructure & Cyber](https://app.panoptes.space/sources/infrastructure/): 59 providers.
+- [Environment & Disasters](https://app.panoptes.space/sources/environment/): 55 providers.
+- [Aviation & Airspace](https://app.panoptes.space/sources/aviation/): 15 providers.
+- [China Coverage](https://app.panoptes.space/sources/china/): 14 providers.
+- [Tech Ecosystem](https://app.panoptes.space/sources/technology/): 33 providers.
 
 
 
@@ -467,9 +467,9 @@ Penoptes publishes 1396 named providers across 27 source catalog pages. Each lin
 <a id="corpus-country-instability-index-cii"></a>
 ### Country Instability Index (CII)
 
-The Country Instability Index (CII) is a high-frequency instability score Penoptes maintains for 31 Tier-1 countries by blending editorial baseline with live event pressure.
+The Country Instability Index (CII) is a high-frequency instability score Panoptes maintains for 31 Tier-1 countries by blending editorial baseline with live event pressure.
 
-The Country Instability Index (CII) is a high-frequency instability score that Penoptes maintains for the 31 Tier-1 countries tracked by its Strategic Risk system. Rather than relying on static ratings, CII blends a curated editorial baseline with live event pressure — unrest, conflict, security, and information signals — and publishes a signed 24-hour movement delta so operators can see which direction a country is moving.
+The Country Instability Index (CII) is a high-frequency instability score that Panoptes maintains for the 31 Tier-1 countries tracked by its Strategic Risk system. Rather than relying on static ratings, CII blends a curated editorial baseline with live event pressure — unrest, conflict, security, and information signals — and publishes a signed 24-hour movement delta so operators can see which direction a country is moving.
 
 Tier-1 membership is curated rather than algorithmic: a country is included when it has sustained global-risk relevance, active or recent armed conflict, severe domestic instability, or high regional escalation potential. The score is computed server-side and exposed through the GetRiskScores RPC and the get_country_risk MCP tool.
 
@@ -487,9 +487,9 @@ CRI covers a fixed 196-country public rankable universe (a committed UN-member a
 <a id="corpus-strategic-risk"></a>
 ### Strategic Risk
 
-Strategic Risk is Penoptes’s composite triage layer that synthesizes instability, convergence, infrastructure, theater posture, sanctions, and breaking-news into one headline risk read.
+Strategic Risk is Panoptes’s composite triage layer that synthesizes instability, convergence, infrastructure, theater posture, sanctions, and breaking-news into one headline risk read.
 
-Strategic Risk is Penoptes’s composite triage layer for global risk. Its server-published headline score is a top-five Country Instability Index roll-up, around which the panel layers additional convergence, infrastructure cascade, theater posture, breaking-news, sanctions, and radiation-watch context.
+Strategic Risk is Panoptes’s composite triage layer for global risk. Its server-published headline score is a top-five Country Instability Index roll-up, around which the panel layers additional convergence, infrastructure cascade, theater posture, breaking-news, sanctions, and radiation-watch context.
 
 The purpose is fast triage: rather than reading each intelligence module separately, an operator sees one fused assessment that flags where multiple independent signals are pointing at the same place at the same time.
 
@@ -509,9 +509,9 @@ The Pentagon Pizza Index is an OSINT folk indicator: unusual busyness at pizza p
 
 The Pentagon Pizza Index is an open-source-intelligence folk indicator. The idea is simple: when defense staff work late on a developing crisis, pizza places near the Pentagon get busier than usual for that hour, and the surge is visible to the public before any official statement. The notion comes from Washington lore of the Cold War and the 1990s, and it resurfaced on social media in recent years as people began posting Pentagon-area pizza traffic during international crises.
 
-Penoptes computes its own version of the index from live busyness at pizza venues around the Pentagon. PizzINT supplies the venue data, with BestTime as the fallback, and the same rule applies to both. A venue counts only when it is open, at least 150% as busy as its usual level for that hour, and at least 25 busyness points above its forecast, and only after three consecutive 15-minute readings. A normal lunch rush or a single blip does not register.
+Panoptes computes its own version of the index from live busyness at pizza venues around the Pentagon. PizzINT supplies the venue data, with BestTime as the fallback, and the same rule applies to both. A venue counts only when it is open, at least 150% as busy as its usual level for that hour, and at least 25 busyness points above its forecast, and only after three consecutive 15-minute readings. A normal lunch rush or a single blip does not register.
 
-Each sustained spike adds up to 25 points. The total maps to a DEFCON-style level: 5 (Normal Activity), 4 (Above Normal), 3 (Elevated Activity), 2 (High Activity) or 1 (Maximum Activity). The level appears next to a pizza icon in the header of the Penoptes dashboard, with each venue’s reading against its usual level. A venue that is closed or not reporting shows NO DATA rather than a guessed value.
+Each sustained spike adds up to 25 points. The total maps to a DEFCON-style level: 5 (Normal Activity), 4 (Above Normal), 3 (Elevated Activity), 2 (High Activity) or 1 (Maximum Activity). The level appears next to a pizza icon in the header of the Panoptes dashboard, with each venue’s reading against its usual level. A venue that is closed or not reporting shows NO DATA rather than a guessed value.
 
 The level describes restaurant activity, not military readiness, and its thresholds are heuristic rather than a validated predictor of geopolitical events. The same panel shows GDELT-based tension scores for country pairs such as USA–Iran and USA–China, so a busy night can be read against other signals instead of on its own.
 
@@ -520,7 +520,7 @@ The level describes restaurant activity, not military readiness, and its thresho
 
 Focal point detection correlates news entities with live map signals to identify the main characters — people, places, and organizations — driving current events.
 
-Focal point detection is Penoptes’s intelligence-synthesis layer. A focal point is an entity — a person, place, or organization — that appears in both news coverage and map signals at the same time. Surfacing those overlaps identifies the "main characters" driving the current situation.
+Focal point detection is Panoptes’s intelligence-synthesis layer. A focal point is an entity — a person, place, or organization — that appears in both news coverage and map signals at the same time. Surfacing those overlaps identifies the "main characters" driving the current situation.
 
 The detector enriches AI analysis with this cross-referenced context, so a generated brief reasons about entities that are simultaneously in the headlines and on the map, rather than treating text and geospatial signals as separate worlds.
 
@@ -538,7 +538,7 @@ Alert severity is driven by type diversity (about 25 points per unique event typ
 
 An infrastructure cascade is a modeled chain reaction where disrupting one critical node — cable, pipeline, port, or chokepoint — threatens downstream systems.
 
-An infrastructure cascade is a chain reaction across dependent critical systems. Penoptes models the dependency graph linking cables, pipelines, ports, and chokepoints so that damage or disruption at one node can be traced to the downstream nodes it puts at risk.
+An infrastructure cascade is a chain reaction across dependent critical systems. Panoptes models the dependency graph linking cables, pipelines, ports, and chokepoints so that damage or disruption at one node can be traced to the downstream nodes it puts at risk.
 
 Cascade incidents feed the Strategic Risk score and the alert-fusion pipeline: cascade alerts are merged with convergence alerts, CII spikes, sanctions pressure, and radiation watch when they occur close together in time and space, so a single fused alert captures a multi-domain event.
 
@@ -547,7 +547,7 @@ Cascade incidents feed the Strategic Risk score and the alert-fusion pipeline: c
 
 A hotspot is a watched location whose displayed activity level is computed in real time from news correlation, not a fixed static threat rating.
 
-A hotspot is a location Penoptes watches continuously. Crucially, a hotspot’s activity level is not a static threat rating — it is calculated in real time based on how strongly current news correlates with the keywords that define that location.
+A hotspot is a location Panoptes watches continuously. Crucially, a hotspot’s activity level is not a static threat rating — it is calculated in real time based on how strongly current news correlates with the keywords that define that location.
 
 This keeps the map honest: a normally quiet location lights up only when live coverage says something is actually happening there, and a chronically tense location can read as calm during a genuine lull.
 
@@ -556,7 +556,7 @@ This keeps the map honest: a normally quiet location lights up only when live co
 
 Threat classification is the hybrid AI step that labels incoming events by type and severity using fast rules plus model-based analysis.
 
-Threat classification is the step that turns raw incoming events into a structured, labelled feed. Penoptes uses a hybrid approach: fast rule-based tagging handles the common, unambiguous cases, while model-based classification handles nuance and ambiguity.
+Threat classification is the step that turns raw incoming events into a structured, labelled feed. Panoptes uses a hybrid approach: fast rule-based tagging handles the common, unambiguous cases, while model-based classification handles nuance and ambiguity.
 
 Consistent type and severity labels are what make downstream correlation possible — convergence detection, focal-point synthesis, and Strategic Risk all depend on events already being classified into comparable categories.
 
@@ -567,7 +567,7 @@ A maritime chokepoint is a narrow passage through which a large share of global 
 
 A maritime chokepoint is a narrow passage where a large share of global trade, energy, food, or military movement must pass through a small physical space. If ships can choose among several similar routes, a disruption is manageable; when many routes collapse into one narrow passage, the same disruption can become systemic.
 
-The essential idea is that a chokepoint is where geography removes optionality — the risk is not just today’s traffic, but how little room the system has when that traffic changes. Penoptes tracks 13 waterways, of which seven currently publish live flow estimates.
+The essential idea is that a chokepoint is where geography removes optionality — the risk is not just today’s traffic, but how little room the system has when that traffic changes. Panoptes tracks 13 waterways, of which seven currently publish live flow estimates.
 
 <a id="corpus-strait-of-hormuz"></a>
 ### Strait of Hormuz
@@ -576,7 +576,7 @@ The Strait of Hormuz is the Gulf exit chokepoint for about 20% of seaborne crude
 
 The Strait of Hormuz is the narrow waterway connecting the Persian Gulf to the Gulf of Oman and the open ocean. It is the single most closely watched energy chokepoint on Earth because about 20% of the world’s seaborne crude oil — and a large share of liquefied natural gas — has no alternative route out of the Gulf.
 
-In Penoptes, Hormuz is one of the chokepoints with live flow estimates: vessel activity, congestion, and disruption signals are correlated against energy markets so an operator can see whether a Gulf tension event has a plausible transmission path into oil and gas prices.
+In Panoptes, Hormuz is one of the chokepoints with live flow estimates: vessel activity, congestion, and disruption signals are correlated against energy markets so an operator can see whether a Gulf tension event has a plausible transmission path into oil and gas prices.
 
 <a id="corpus-strait-of-malacca"></a>
 ### Strait of Malacca
@@ -594,7 +594,7 @@ The Suez Canal is the artificial waterway linking the Mediterranean and the Red 
 
 The Suez Canal connects the Mediterranean Sea to the Red Sea, providing the shortest maritime route between Europe and Asia and removing the need to sail around the Cape of Good Hope. Its southern approach runs through the Bab-el-Mandeb strait, so instability in the Red Sea affects both.
 
-As a chokepoint, Suez concentrates a large share of Europe–Asia trade into a single canal; a blockage or a security threat that reroutes traffic around Africa adds days of transit and materially raises freight costs, which Penoptes tracks alongside the physical disruption signals.
+As a chokepoint, Suez concentrates a large share of Europe–Asia trade into a single canal; a blockage or a security threat that reroutes traffic around Africa adds days of transit and materially raises freight costs, which Panoptes tracks alongside the physical disruption signals.
 
 <a id="corpus-automatic-identification-system-ais"></a>
 ### Automatic Identification System (AIS)
@@ -603,14 +603,14 @@ AIS (Automatic Identification System) is the transponder standard that broadcast
 
 The Automatic Identification System (AIS) is a maritime transponder standard that continuously broadcasts a vessel’s identity, position, speed, and course. It exists for collision avoidance, but it also makes near-real-time ship tracking possible for anyone receiving the signals.
 
-Penoptes uses AIS positions to watch tanker and cargo movement inside chokepoint bounding boxes, detect congestion, and flag disruptions such as coverage gaps. Because AIS can be switched off or spoofed, sudden gaps are themselves treated as a signal worth surfacing.
+Panoptes uses AIS positions to watch tanker and cargo movement inside chokepoint bounding boxes, detect congestion, and flag disruptions such as coverage gaps. Because AIS can be switched off or spoofed, sudden gaps are themselves treated as a signal worth surfacing.
 
 <a id="corpus-chokepoint-congestion"></a>
 ### Chokepoint Congestion
 
 Chokepoint congestion is an above-normal build-up of vessel traffic waiting to transit a strait or canal, detected from AIS as an early disruption sign.
 
-Chokepoint congestion is an above-baseline accumulation of ships waiting to transit a strait or canal. Penoptes detects it from AIS activity inside each chokepoint’s bounding box and treats a congestion spike as one of its AIS disruption types.
+Chokepoint congestion is an above-baseline accumulation of ships waiting to transit a strait or canal. Panoptes detects it from AIS activity inside each chokepoint’s bounding box and treats a congestion spike as one of its AIS disruption types.
 
 Congestion is an early-warning signal: queues often build before a disruption becomes headline news, so a rising congestion reading at Hormuz, Suez, or Malacca can precede the trade and energy-price effects that follow.
 
@@ -621,7 +621,7 @@ Open-source intelligence (OSINT) is intelligence produced from publicly availabl
 
 Open-source intelligence (OSINT) is intelligence derived entirely from publicly available information: news reporting, social media, satellite and aerial imagery, ship and aircraft transponders, and public records. Its power comes not from secrecy but from correlation — combining many open signals into a picture no single source shows.
 
-Penoptes is an OSINT platform by construction: every layer is sourced from public feeds with documented provenance, which is what lets it publish source-attributed briefs and scores that a reader can trace back to the underlying evidence.
+Panoptes is an OSINT platform by construction: every layer is sourced from public feeds with documented provenance, which is what lets it publish source-attributed briefs and scores that a reader can trace back to the underlying evidence.
 
 <a id="corpus-provenance-and-source-attribution"></a>
 ### Provenance & Source Attribution
@@ -630,14 +630,14 @@ Provenance is the documented chain from a published score or brief back to the s
 
 Provenance, or source attribution, is the discipline of keeping a documented chain from every published output back to the specific public sources behind it. For an OSINT product it is the difference between an assertion and a citation.
 
-Penoptes carries provenance through its briefs, scores, and cached operational data with documented methodology, so a reader — or an AI agent consuming the API — can see not just what the platform concluded but which sources support it.
+Panoptes carries provenance through its briefs, scores, and cached operational data with documented methodology, so a reader — or an AI agent consuming the API — can see not just what the platform concluded but which sources support it.
 
 <a id="corpus-world-brief"></a>
 ### World Brief
 
-The World Brief is Penoptes’s AI-generated, source-attributed summary of the current global situation, synthesized from correlated live signals.
+The World Brief is Panoptes’s AI-generated, source-attributed summary of the current global situation, synthesized from correlated live signals.
 
-The World Brief is a source-attributed situational summary generated from Penoptes’s correlated live signals — news, map events, focal points, and classified threats. It answers "what is happening right now, globally" in a form an operator or an agent can consume directly.
+The World Brief is a source-attributed situational summary generated from Panoptes’s correlated live signals — news, map events, focal points, and classified threats. It answers "what is happening right now, globally" in a form an operator or an agent can consume directly.
 
 It is available through the get_world_brief MCP tool and the dashboard, and it draws on the same focal-point and classification layers that power the map, so the narrative and the geospatial view stay consistent.
 
@@ -648,7 +648,7 @@ A prediction market is a marketplace where participants trade contracts on futur
 
 A prediction market is a marketplace in which participants buy and sell contracts tied to the outcome of a future event. Because a contract pays out based on what actually happens, its trading price behaves as a continuously updated, crowd-sourced probability for that outcome.
 
-Penoptes surfaces prediction-market context — for example via the get_prediction_markets tool — as an external probability signal to sit alongside its own scenario forecasts, giving a market-implied read on geopolitical questions next to the platform’s analysis.
+Panoptes surfaces prediction-market context — for example via the get_prediction_markets tool — as an external probability signal to sit alongside its own scenario forecasts, giving a market-implied read on geopolitical questions next to the platform’s analysis.
 
 <a id="corpus-monitored-chokepoints"></a>
 ## Monitored chokepoints
@@ -721,11 +721,11 @@ The Lombok Strait, between Bali and Lombok, is a deep-water alternative to the M
 <a id="corpus-forecast-accuracy"></a>
 ## Forecast accuracy
 
-The standing forecast-resolution record is published at https://app.penoptes.space/accuracy/.
+The standing forecast-resolution record is published at https://app.panoptes.space/accuracy/.
 
 Under audit since 2026-10-07. An audit found three errors in how forecasts were scored. Some outcomes were recorded as "did not happen" without reading the data that decides them. Some forecasts were counted more than once. Some were scored at a probability other than the one published. The scores previously shown on that page were not reliable and are withdrawn while corrections are made. Forecasts are still being published and logged, and their outcomes will be rescored once the fixes land.
 
-The audit's findings and fixes are tracked at https://github.com/Eneja/penoptes/issues/8990.
+The audit's findings and fixes are tracked at https://github.com/Eneja/panoptes/issues/8990.
 
 <a id="corpus-chokepoint-methodology"></a>
 ## Chokepoint methodology
@@ -740,13 +740,13 @@ trade. The Strait of Hormuz alone runs at a baseline of about 21 million barrels
 a day — comparable to a fifth of global petroleum liquids consumption. Close one
 of these, and the effects reach every continent within weeks.
 
-Penoptes watches 13 of them and answers, continuously: **is anything wrong
+Panoptes watches 13 of them and answers, continuously: **is anything wrong
 here, and who would feel it?**
 
 <a id="corpus-what-a-chokepoint-row-tells-you"></a>
 ### What a chokepoint row tells you
 
-Open the [Strait of Hormuz tracker](https://app.penoptes.space/chokepoints/strait-of-hormuz/) for a worked example. Read its published disruption score, available inputs, and observation dates alongside the method below.
+Open the [Strait of Hormuz tracker](https://app.panoptes.space/chokepoints/strait-of-hormuz/) for a worked example. Read its published disruption score, available inputs, and observation dates alongside the method below.
 
 Each waterway carries four separate readings, and it is worth keeping them
 apart:
@@ -783,7 +783,7 @@ carries.
 <a id="corpus-what-we-track"></a>
 ## What we track
 
-Penoptes has **13 monitored waterways** in the canonical chokepoint registry and the
+Panoptes has **13 monitored waterways** in the canonical chokepoint registry and the
 `GetChokepointStatus` RPC. The status RPC returns one row for each canonical id:
 `suez`, `malacca_strait`, `hormuz_strait`, `bab_el_mandeb`, `panama`,
 `taiwan_strait`, `cape_of_good_hope`, `gibraltar`, `bosphorus`,
@@ -1052,11 +1052,11 @@ The daily status of every tracked chokepoint is published as an open dataset und
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It needs no key or
 signup.
 
-- [Latest snapshot, JSON](https://app.penoptes.space/data/v1/chokepoints/latest.json)
-- [Latest snapshot, CSV](https://app.penoptes.space/data/v1/chokepoints/latest.csv)
-- [Available dates](https://app.penoptes.space/data/v1/chokepoints/index.json)
-- [Datasheet](https://app.penoptes.space/data/v1/chokepoints/README.md): columns, withheld fields, licence and limits
-- [JSON Schema](https://app.penoptes.space/data/v1/chokepoints/schema.json)
+- [Latest snapshot, JSON](https://app.panoptes.space/data/v1/chokepoints/latest.json)
+- [Latest snapshot, CSV](https://app.panoptes.space/data/v1/chokepoints/latest.csv)
+- [Available dates](https://app.panoptes.space/data/v1/chokepoints/index.json)
+- [Datasheet](https://app.panoptes.space/data/v1/chokepoints/README.md): columns, withheld fields, licence and limits
+- [JSON Schema](https://app.panoptes.space/data/v1/chokepoints/schema.json)
 
 One snapshot is published a day, at about 06:23 UTC, from the public
 `GetChokepointStatus` response this page describes. Each day also keeps a dated
@@ -1069,9 +1069,9 @@ in the dataset. The datasheet lists every withheld field and the reason.
 
 - The seven live-flow rows are energy-baseline-backed; the other six monitored
   waterways do not yet publish mb/d estimates.
-- The [Dover Strait](https://app.penoptes.space/chokepoints/dover-strait/) live-flow row currently maps to the EIA `danish` baseline id.
+- The [Dover Strait](https://app.panoptes.space/chokepoints/dover-strait/) live-flow row currently maps to the EIA `danish` baseline id.
   Treat `baselineMbd` as the source reference and `id` as the canonical
-  Penoptes row id.
+  Panoptes row id.
 - AIS and PortWatch coverage can degrade near heavily jammed or conflict-heavy
   regions. Missing upstream coverage is surfaced as unavailable data, not
   synthesized as zero traffic.
@@ -1085,7 +1085,7 @@ in the dataset. The datasheet lists every withheld field and the reason.
 
 See [`/corrections`](/docs/corrections) for the planned revision-log shape. If you
 spot a wrong number today, open a GitHub issue at the
-[public repository](https://github.com/Eneja/penoptes/issues).
+[public repository](https://github.com/Eneja/panoptes/issues).
 
 <a id="corpus-chokepoint-explainers"></a>
 ## Chokepoint explainers
@@ -1122,28 +1122,28 @@ When a major strait or canal is restricted — even without a 100% physical clos
 <a id="corpus-the-monitored-waterway-registry"></a>
 ## The monitored-waterway registry
 
-To track these physical bottlenecks continuously alongside conflict, aviation, and market data, Penoptes maintains a canonical monitored-waterway registry:
+To track these physical bottlenecks continuously alongside conflict, aviation, and market data, Panoptes maintains a canonical monitored-waterway registry:
 
 | Canonical id | Public live tracker | EIA flow baseline? |
 | --- | --- | --- |
-| `hormuz_strait` | [Strait of Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/) | Yes |
-| `malacca_strait` | [Strait of Malacca](https://app.penoptes.space/chokepoints/strait-of-malacca/) | Yes |
-| `suez` | [Suez Canal / SUMED](https://app.penoptes.space/chokepoints/suez-canal/) | Yes |
-| `bab_el_mandeb` | [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/) | Yes |
-| `panama` | [Panama Canal](https://app.penoptes.space/chokepoints/panama-canal/) | Yes |
-| `taiwan_strait` | [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/) | Transit count only |
-| `cape_of_good_hope` | [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/) | Transit count only |
-| `gibraltar` | [Strait of Gibraltar](https://app.penoptes.space/chokepoints/strait-of-gibraltar/) | Transit count only |
-| `bosphorus` | [Bosporus Strait](https://app.penoptes.space/chokepoints/bosporus-strait/) | Yes |
-| `korea_strait` | [Korea Strait](https://app.penoptes.space/chokepoints/korea-strait/) | Transit count only |
-| `dover_strait` | [Dover Strait](https://app.penoptes.space/chokepoints/dover-strait/) | Yes |
-| `kerch_strait` | [Kerch Strait](https://app.penoptes.space/chokepoints/kerch-strait/) | Transit count only |
-| `lombok_strait` | [Lombok Strait](https://app.penoptes.space/chokepoints/lombok-strait/) | Transit count only |
+| `hormuz_strait` | [Strait of Hormuz](https://app.panoptes.space/chokepoints/strait-of-hormuz/) | Yes |
+| `malacca_strait` | [Strait of Malacca](https://app.panoptes.space/chokepoints/strait-of-malacca/) | Yes |
+| `suez` | [Suez Canal / SUMED](https://app.panoptes.space/chokepoints/suez-canal/) | Yes |
+| `bab_el_mandeb` | [Bab el-Mandeb](https://app.panoptes.space/chokepoints/bab-el-mandeb/) | Yes |
+| `panama` | [Panama Canal](https://app.panoptes.space/chokepoints/panama-canal/) | Yes |
+| `taiwan_strait` | [Taiwan Strait](https://app.panoptes.space/chokepoints/taiwan-strait/) | Transit count only |
+| `cape_of_good_hope` | [Cape of Good Hope](https://app.panoptes.space/chokepoints/cape-of-good-hope/) | Transit count only |
+| `gibraltar` | [Strait of Gibraltar](https://app.panoptes.space/chokepoints/strait-of-gibraltar/) | Transit count only |
+| `bosphorus` | [Bosporus Strait](https://app.panoptes.space/chokepoints/bosporus-strait/) | Yes |
+| `korea_strait` | [Korea Strait](https://app.panoptes.space/chokepoints/korea-strait/) | Transit count only |
+| `dover_strait` | [Dover Strait](https://app.panoptes.space/chokepoints/dover-strait/) | Yes |
+| `kerch_strait` | [Kerch Strait](https://app.panoptes.space/chokepoints/kerch-strait/) | Transit count only |
+| `lombok_strait` | [Lombok Strait](https://app.panoptes.space/chokepoints/lombok-strait/) | Transit count only |
 
 All 13 receive live status, threat classification, navigational warning context, AIS-disruption matching, a 0–100 disruption score, and war-risk tier. Seven carry live oil/gas flow estimates backed by EIA baseline IDs; the other six publish transit counts without fabricating an energy-flow estimate so missing data is never confused with zero traffic.
 
-<a id="corpus-how-penoptes-scores-chokepoint-status"></a>
-## How Penoptes scores chokepoint status
+<a id="corpus-how-panoptes-scores-chokepoint-status"></a>
+## How Panoptes scores chokepoint status
 
 The public status badge is a traffic-light score: green, yellow, or red. It is not a literal closure label.
 
@@ -1181,7 +1181,7 @@ The five most systemically important global trade and energy chokepoints are the
 
 Disruptions force ships onto longer bypasses such as the Cape of Good Hope (+10–14+ days), tightening global vessel capacity and driving up spot freight rates, war-risk insurance, bunker fuel costs, energy prices, and downstream manufacturing delays and consumer inflation.
 
-**Is a red chokepoint badge on Penoptes always a full closure?**
+**Is a red chokepoint badge on Panoptes always a full closure?**
 
 No. Red (score 50–100) indicates high combined disruption pressure across threat weight, navigational warnings, AIS disruption, and transit anomalies — not necessarily a literal zero-traffic blockade.
 
@@ -1196,7 +1196,7 @@ The energy-baseline waterways have U.S. EIA baseline IDs in the energy-flow mode
 <a id="corpus-blog-site-src-content-blog-tracking-global-trade-routes-chokepoints-freight-costs-md"></a>
 ### blog-site/src/content/blog/tracking-global-trade-routes-chokepoints-freight-costs.md
 
-To monitor a shipping chokepoint, compare its dated traffic observations with nearby disruption reports and relevant freight benchmarks. Penoptes brings these inputs together, but each answers a different question. A risk score is not a percentage of physical closure, and a freight index is not a quote for your shipment.
+To monitor a shipping chokepoint, compare its dated traffic observations with nearby disruption reports and relevant freight benchmarks. Panoptes brings these inputs together, but each answers a different question. A risk score is not a percentage of physical closure, and a freight index is not a quote for your shipment.
 
 *Cover: an archived dashboard image. Displayed readings and interface details are illustrative, not current observations.*
 
@@ -1216,7 +1216,7 @@ A response retrieved today can contain an older publisher observation. Name the 
 <a id="corpus-follow-one-corridor-through-the-dashboard"></a>
 ## Follow one corridor through the dashboard
 
-1. Choose a waterway relevant to an actual route, such as the [Suez Canal](https://app.penoptes.space/chokepoints/suez-canal/) or [Strait of Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/).
+1. Choose a waterway relevant to an actual route, such as the [Suez Canal](https://app.panoptes.space/chokepoints/suez-canal/) or [Strait of Hormuz](https://app.panoptes.space/chokepoints/strait-of-hormuz/).
 2. Read its published evidence and dates before interpreting the headline score.
 3. Inspect available traffic and transit history. Confirm the period and whether the series covers the question you are asking.
 4. Check attributed reporting about restrictions, infrastructure or nearby conflict. Separate a reported threat from an observed operational change.
@@ -1248,12 +1248,12 @@ Monitoring and planning tools are available to accounts with an access code. Rou
 
 For planning, continue with the [supply-chain stress-test workflow](/blog/posts/stress-test-supply-chain-scenario-engine-worldmonitor/). It explains why relative exposure scores are not monetary losses. For basic terminology, use [What is a maritime chokepoint?](/blog/posts/what-is-a-maritime-chokepoint/).
 
-The public [chokepoint methodology](https://github.com/Eneja/penoptes/blob/5c50df116c/docs/methodology/chokepoints.mdx) documents the behavior behind this guide.
+The public [chokepoint methodology](https://github.com/Eneja/panoptes/blob/5c50df116c/docs/methodology/chokepoints.mdx) documents the behavior behind this guide.
 
-For a regional watchlist, inspect the [Kerch Strait](https://app.penoptes.space/chokepoints/kerch-strait/) and [Bosporus](https://app.penoptes.space/chokepoints/bosporus-strait/) for Black Sea context; [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/) and the [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/) for Red Sea route alternatives; and the [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/), [Dover Strait](https://app.penoptes.space/chokepoints/dover-strait/) and [Strait of Gibraltar](https://app.penoptes.space/chokepoints/strait-of-gibraltar/) where they match your exposure. These pages have separate evidence and coverage; they are not interchangeable measurements.
+For a regional watchlist, inspect the [Kerch Strait](https://app.panoptes.space/chokepoints/kerch-strait/) and [Bosporus](https://app.panoptes.space/chokepoints/bosporus-strait/) for Black Sea context; [Bab el-Mandeb](https://app.panoptes.space/chokepoints/bab-el-mandeb/) and the [Cape of Good Hope](https://app.panoptes.space/chokepoints/cape-of-good-hope/) for Red Sea route alternatives; and the [Taiwan Strait](https://app.panoptes.space/chokepoints/taiwan-strait/), [Dover Strait](https://app.panoptes.space/chokepoints/dover-strait/) and [Strait of Gibraltar](https://app.panoptes.space/chokepoints/strait-of-gibraltar/) where they match your exposure. These pages have separate evidence and coverage; they are not interchangeable measurements.
 
-<a id="corpus-frequently-asked-questions-monitor-shipping-chokepoint-risk-with-penoptes"></a>
-## Frequently Asked Questions (Monitor Shipping Chokepoint Risk with Penoptes)
+<a id="corpus-frequently-asked-questions-monitor-shipping-chokepoint-risk-with-panoptes"></a>
+## Frequently Asked Questions (Monitor Shipping Chokepoint Risk with Panoptes)
 
 **Does a disruption score of 60 mean a corridor is 60% closed?**
 
@@ -1269,7 +1269,7 @@ The dashboard provides available benchmarks with their own publication periods. 
 
 **Who can use the monitoring and planning actions?**
 
-Penoptes is private and invite-only. Monitoring, planning, integration and export capabilities are available to invited users with an access code.
+Panoptes is private and invite-only. Monitoring, planning, integration and export capabilities are available to invited users with an access code.
 
 Choose one [waterway](/chokepoints/suez-canal/) and record its evidence dates before drawing a conclusion.
 
@@ -1278,13 +1278,13 @@ Choose one [waterway](/chokepoints/suez-canal/) and record its evidence dates be
 
 An energy shock rarely starts as a chart. It starts as a closure rumor, a tanker reroute, a fuel shortage, a policy announcement, a port delay, a pipeline disruption, or a military signal near a [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/). By the time the price chart explains it, the operational window has already narrowed.
 
-Penoptes helps energy analysts watch the chain before it becomes one number on a terminal: [maritime chokepoints](https://app.penoptes.space/chokepoints/), fuel shortages, energy disruptions, commodity prices, country risk, news intelligence, and policy response. For the route side of the problem, start with the guide to [tracking chokepoints and freight costs](/blog/posts/tracking-global-trade-routes-chokepoints-freight-costs/); for the market side, pair it with [real-time market intelligence for traders](/blog/posts/real-time-market-intelligence-for-traders-and-analysts/).
+Panoptes helps energy analysts watch the chain before it becomes one number on a terminal: [maritime chokepoints](https://app.panoptes.space/chokepoints/), fuel shortages, energy disruptions, commodity prices, country risk, news intelligence, and policy response. For the route side of the problem, start with the guide to [tracking chokepoints and freight costs](/blog/posts/tracking-global-trade-routes-chokepoints-freight-costs/); for the market side, pair it with [real-time market intelligence for traders](/blog/posts/real-time-market-intelligence-for-traders-and-analysts/).
 
 This is a practical workflow for monitoring energy-shock risk.
 
-For a worked example, open the [Strait of Hormuz tracker](https://app.penoptes.space/chokepoints/strait-of-hormuz/) to inspect its latest published transit and disruption readings. The [historical Strait of Hormuz Transit Report for July 2026](https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/) provides a dated comparison with Suez, [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/), and the [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/). Its figures describe that report's observation period, not current traffic.
+For a worked example, open the [Strait of Hormuz tracker](https://app.panoptes.space/chokepoints/strait-of-hormuz/) to inspect its latest published transit and disruption readings. The [historical Strait of Hormuz Transit Report for July 2026](https://app.panoptes.space/research/strait-of-hormuz-transit-report-2026-07/) provides a dated comparison with Suez, [Bab el-Mandeb](https://app.panoptes.space/chokepoints/bab-el-mandeb/), and the [Cape of Good Hope](https://app.panoptes.space/chokepoints/cape-of-good-hope/). Its figures describe that report's observation period, not current traffic.
 
-For country context, open the [Iran](https://app.penoptes.space/countries/iran/) and [Oman](https://app.penoptes.space/countries/oman/) profiles. The [Gulf security tracker](https://app.penoptes.space/crises/hormuz-gulf-security/) summarizes conflict data for its stated regional coverage. The separate [Iran–Israel escalation tracker](https://app.penoptes.space/crises/iran-israel-escalation/) covers those two countries only.
+For country context, open the [Iran](https://app.panoptes.space/countries/iran/) and [Oman](https://app.panoptes.space/countries/oman/) profiles. The [Gulf security tracker](https://app.panoptes.space/crises/hormuz-gulf-security/) summarizes conflict data for its stated regional coverage. The separate [Iran–Israel escalation tracker](https://app.panoptes.space/crises/iran-israel-escalation/) covers those two countries only.
 
 <a id="corpus-what-is-energy-shock-monitoring"></a>
 ## What is energy shock monitoring?
@@ -1326,8 +1326,8 @@ Then map each watchlist item to a decision:
 | Fuel shortage data | Retail or humanitarian exposure |
 | Oil and gas prices | Hedge review and customer surcharge triggers |
 
-<a id="corpus-pull-the-core-penoptes-signals"></a>
-## Pull the core Penoptes signals
+<a id="corpus-pull-the-core-panoptes-signals"></a>
+## Pull the core Panoptes signals
 
 <a id="corpus-1-chokepoint-status"></a>
 ### 1. Chokepoint status
@@ -1437,7 +1437,7 @@ Next checks:
 <a id="corpus-use-scenario-analysis-when-exposure-is-high"></a>
 ## Use scenario analysis when exposure is high
 
-When a chokepoint becomes the main driver, pair live monitoring with the [Scenarios API](https://app.penoptes.space/docs/api-scenarios). Scenario templates let you ask what happens if a route disruption lasts a defined number of days or affects a specific country set.
+When a chokepoint becomes the main driver, pair live monitoring with the [Scenarios API](https://app.panoptes.space/docs/api-scenarios). Scenario templates let you ask what happens if a route disruption lasts a defined number of days or affects a specific country set.
 
 Use it for planning, not prediction. Scenario output answers "what would be exposed if..." rather than "what will happen next."
 
@@ -1452,7 +1452,7 @@ Baseline flow estimates and strategic context should be checked against the EIA'
 **What is an energy shock?**
 An energy shock is a sudden disruption or repricing of oil, gas, electricity, fuel, or energy-linked infrastructure that affects costs, availability, routing, or policy decisions.
 
-**Which Penoptes tools are best for energy shock monitoring?**
+**Which Panoptes tools are best for energy shock monitoring?**
 Start with `get_chokepoint_status`, `get_energy_intelligence`, `get_market_data`, `get_country_risk`, `get_conflict_events`, `get_sanctions_data`, and `get_news_intelligence`.
 
 **How often should I refresh energy shock data?**
@@ -1578,9 +1578,9 @@ CRI is surfaced across three places in the product, all driven from the same cur
 - **Country Deep-Dive** — inside the per-country drill-down panel, CRI appears alongside CII (Country Instability Index) as a structural complement to the short-horizon stress signal. CII and CRI are intentionally **not interchangeable**: CII answers "how much stress is on this country right now?"; CRI answers "how well-positioned is this country to absorb and recover from shocks?"
 - **Map choropleth** — the resilience score drives a country-level choropleth layer on the main map. Toggle it from the map's layer panel or via Cmd+K.
 
-All three dashboard surfaces are available to invited users with access. Direct score and ranking API calls require the normal Pro/API auth path, while the runtime manifest is public at `/api/resilience/v1/get-runtime-manifest`; see [Resilience service](https://github.com/Eneja/penoptes/blob/main/docs/api/ResilienceService.openapi.yaml) for the HTTP contract.
+All three dashboard surfaces are available to invited users with access. Direct score and ranking API calls require the normal Pro/API auth path, while the runtime manifest is public at `/api/resilience/v1/get-runtime-manifest`; see [Resilience service](https://github.com/Eneja/panoptes/blob/main/docs/api/ResilienceService.openapi.yaml) for the HTTP contract.
 
-The Pro-only `/api/resilience/v1/get-resilience-indicators` method explains one country across the complete 72-row registry. It reports the exact normalized component scores and runtime weights used by the active scorer, then reconciles post-policy effective contributions to each published dimension score. Rows also distinguish observed, imputed, missing, fallback, source-failure, inactive, retired, and not-applicable states. The existing `get-resilience-score` response remains unchanged. Raw source values are selective and fail closed under the [indicator redistribution audit](./resilience-indicator-licensing.mdx); restricted rows still return Penoptes's normalized score, contribution, source attribution, and source year when known.
+The Pro-only `/api/resilience/v1/get-resilience-indicators` method explains one country across the complete 72-row registry. It reports the exact normalized component scores and runtime weights used by the active scorer, then reconciles post-policy effective contributions to each published dimension score. Rows also distinguish observed, imputed, missing, fallback, source-failure, inactive, retired, and not-applicable states. The existing `get-resilience-score` response remains unchanged. Raw source values are selective and fail closed under the [indicator redistribution audit](./resilience-indicator-licensing.mdx); restricted rows still return Panoptes's normalized score, contribution, source attribution, and source year when known.
 
 <a id="corpus-what-goes-into-it"></a>
 ## What goes into it
@@ -2370,7 +2370,7 @@ The subsection on [Pillar-combined score activation](#corpus-pillar-combined-sco
 <a id="corpus-runtime-manifest"></a>
 ### Runtime manifest
 
-For the live deployment state, use the [runtime manifest](https://app.penoptes.space/api/resilience/v1/get-runtime-manifest). It reports the active formula tag, static `dataVersion`, ranking-cache metadata, and safe derived construct versions: `constructVersions.energy` (`legacy` or `v2`) and `constructVersions.education` (`active` or `rollback`). It also reports `intervals` availability metadata for the public `scoreInterval`/`rankStable` support path without exposing deploy identifiers, raw `RESILIENCE_*` flag states, or internal cache keys. The Reference Edition remains a frozen shipped bundle; it should not be treated as proof of the runtime state currently active in production.
+For the live deployment state, use the [runtime manifest](https://app.panoptes.space/api/resilience/v1/get-runtime-manifest). It reports the active formula tag, static `dataVersion`, ranking-cache metadata, and safe derived construct versions: `constructVersions.energy` (`legacy` or `v2`) and `constructVersions.education` (`active` or `rollback`). It also reports `intervals` availability metadata for the public `scoreInterval`/`rankStable` support path without exposing deploy identifiers, raw `RESILIENCE_*` flag states, or internal cache keys. The Reference Edition remains a frozen shipped bundle; it should not be treated as proof of the runtime state currently active in production.
 
 <a id="corpus-cache-versioning"></a>
 ### Cache versioning
@@ -2525,7 +2525,7 @@ Self-assessed against the standard composite-indicator review axes on a 0-10 sca
 | **Methodology** | 7.5 | Every dimension has a named source, direction, goalpost range, weight, cadence, and imputation class. Missing-data rules are explicit and tagged with a 4-class taxonomy. The aggregation formula is a simple domain-weighted average, auditable from first principles. Gap: the overall-score formula is still single-axis compensatory (a strong institutional score can wash out a weak exposure score), which Phase 2 replaces with a partly non-compensatory three-pillar form. |
 | **Explainability** | 7.5 | Per-dimension confidence grid in the widget shows coverage %, imputation class, and freshness for every dimension on every country. Tooltip text is generated from the taxonomy so analysts can click through to the meaning without reading this document. Gap: no waterfall chart of individual signal contributions yet, that lands in Phase 3 T3.3. |
 | **Reproducibility** | 8.0 | Every dimension's sourceKey, cadence, and goalpost lives in `_indicator-registry.ts` and is linted against this doc. Cache keys were already versioned in the v1.1 implementation; see the Redis keys table above for the current score, ranking, history, and interval prefixes. `dataVersion` is written by the seed and plumbed to the widget footer. Gap: the benchmark and backtest scripts do not yet run on a CI cron; those land in Phase 2 T2.7. |
-| **Source quality** | 7.0 | World Bank, IMF, WHO, IEA, UNHCR, UCDP, IPC, BIS, FAO, RSF, GPI: all authoritative. Gap: curated-list sources (BIS ~40 economies, WTO) do not cover the full Penoptes country set, which is why the `unmonitored` imputation class exists. Phase 2 T2.9 adds language-normalized information signal to reduce English-press bias. |
+| **Source quality** | 7.0 | World Bank, IMF, WHO, IEA, UNHCR, UCDP, IPC, BIS, FAO, RSF, GPI: all authoritative. Gap: curated-list sources (BIS ~40 economies, WTO) do not cover the full Panoptes country set, which is why the `unmonitored` imputation class exists. Phase 2 T2.9 adds language-normalized information signal to reduce English-press bias. |
 | **Timeliness** | 6.5 | Structural sources are annual (WGI, GPI, RSF, WHO, IMF macro) and dominate the total weight of the index. BIS EER is monthly. The Freshness classifier (T1.5) surfaces this at the dimension level so users can see which parts of a country score are 12 months old. The stress-side stack already includes realtime/hourly or daily inputs (`internetOutages`, `infraOutages`, `unrestEvents` at realtime; `socialVelocity` via the hourly Reddit relay with a 180-minute health budget; `cyberThreats`, `gpsJamming`, `shippingStress`, `transitDisruption`, `euGasStorageStress`, `energyPriceStress`, `newsThreatScore` at daily), while `ucdpConflict` follows annual UCDP GED releases with separate seeder-liveness monitoring. Gap: the live-shock pillar relies on those signals but the structural pillar is still capped by annual sources; Phase 2 T2.2 adds FX volatility at daily cadence to narrow the cadence gap on the currency-external dimension and the Phase 3 reference-edition split will formalize annual vs rolling cadences per pillar. |
 | **Sensitivity** | 7.0 | Weight-perturbation Monte Carlo sensitivity (#2823) exists in the backtesting layer. Phase 1 did not add new sensitivity work. Overall p5/p95 score sensitivity bands are computed under the active score formula and exposed (#2877, #2885, #3967), and the widget renders the overall `[p05–p95]` range next to the score. The band is a formula-aware weight-perturbation sensitivity range, not an input-data uncertainty interval. Gap: no waterfall chart of individual signal contributions yet; that lands in Phase 3 T3.3. |
 
@@ -2649,7 +2649,7 @@ Self-assessed against the standard composite-indicator review axes on a 0-10 sca
 - **Acceptance gates.** Spearman must be at least 0.85, at least 60% of countries must move by less than 3 overall points, and no non-sanctions country may move by more than 12 points. Headline-eligibility changes and finance source-failure rows remain explicit in the artifact.
 - **Issue state.** #6461 is already closed by #6515, which landed the residual absence-as-strength fix. No issue reprioritization mutation is required.
 
-See [`financial-system-exposure-flag-flip-runbook.md`](https://github.com/Eneja/penoptes/blob/main/docs/methodology/financial-system-exposure-flag-flip-runbook.md) and the committed [`resilience-financial-system-exposure-acceptance-2026-08-13.json`](../snapshots/resilience-financial-system-exposure-acceptance-2026-08-13.json) snapshot for the operator procedure and measured result.
+See [`financial-system-exposure-flag-flip-runbook.md`](https://github.com/Eneja/panoptes/blob/main/docs/methodology/financial-system-exposure-flag-flip-runbook.md) and the committed [`resilience-financial-system-exposure-acceptance-2026-08-13.json`](../snapshots/resilience-financial-system-exposure-acceptance-2026-08-13.json) snapshot for the operator procedure and measured result.
 
 <a id="corpus-v2-5-october-2026-missing-sovereign-wealth-inputs-are-not-no-fund-9044"></a>
 ### v2.5 (October 2026) — missing sovereign-wealth inputs are not "no fund" (#9044)
@@ -2677,9 +2677,9 @@ See [`financial-system-exposure-flag-flip-runbook.md`](https://github.com/Eneja/
 <a id="corpus-revision-and-corrections-log"></a>
 ## Revision and corrections log
 
-This public log records material revisions to Penoptes datasets and
-methods. The automated Penoptes Energy asset-change writer remains planned.
-What ships today on the Penoptes Energy includes the evidence bundles inside each
+This public log records material revisions to Panoptes datasets and
+methods. The automated Panoptes Energy asset-change writer remains planned.
+What ships today on the Panoptes Energy includes the evidence bundles inside each
 RPC response (`ListPipelines`, `ListStorageFacilities`,
 `ListFuelShortages`, `ListEnergyDisruptions`), and the methodology pages
 that describe how public badges are derived from those bundles. Until the
@@ -2693,18 +2693,18 @@ return empty arrays. Reader error reports for news labels are live; see
 
 | Effective date | Product | Revision | Published effect |
 | --- | --- | --- | --- |
-| 2026-09-08 | Country pages / country brief | **Unsupported brief citations withheld.** The September 7 audit reported 20 of 50 sampled "What this means" bullets naming assets absent from their grounding headlines, including Cerrejón, Caño Limón-Coveñas, Tamar, Leviathan and El Guri. A citation index alone did not prove that its source named the entities in the claim. The freeze and page build now check each paragraph or bullet against every source it cites and withhold the whole brief when the check fails. Uncited lines must also ground their names in the retained source set. | A local replay of the 2026-09-04 snapshot with this rule withholds all 22 briefs that survived the earlier publisher floor, leaving 0 published briefs from that capture. These are precautionary withdrawals, not a claim that all their statements are false. Dated headlines and timelines remain. The same rule applies to the downloadable datasets and future freezes; the historical snapshot is preserved. Only source titles are retained, so the check cannot rely on article bodies and can reject legitimate paraphrases or mixed-source paragraphs. This checks named-entity presence, not factual entailment. See [issue #7865](https://github.com/Eneja/penoptes/issues/7865). |
-| 2026-09-05 | Country pages / country brief | **Single-publisher briefs withheld; brief text and grounding corrected.** A generated country brief is now published only when its grounding headlines come from at least two distinct publishers; a 24/48/72h outlook synthesised from one outlet is withheld and the page keeps its dated headlines. The country matcher that selected grounding headlines matched bare ISO codes as words, so a few briefs were grounded on another country's news (an "African Union (AU)" story on the Australia page); one shared matcher now grounds the pages, the dashboard and the MCP tool. Briefs also rendered raw markdown markers and, for countries outside the tier-1 table, the ISO code in place of the country name in the "What this means for" heading. | Applies to every indexed country page, its dataset download and the weekly frozen snapshot. On the 2026-09-04 snapshot 18 of 40 published briefs are withdrawn (including the wrong-country ones and one grounded on three articles from a single newsroom) and the remaining 22 render as structured text with the country name in the heading. New briefs are grounded and named correctly from the first refresh after this change. See [PR #7762](https://github.com/Eneja/penoptes/pull/7762) for [issue #7748](https://github.com/Eneja/penoptes/issues/7748) and [issue #7738](https://github.com/Eneja/penoptes/issues/7738). |
-| 2026-09-02 | Chokepoint status | **Source availability separated.** NGA navigational warnings, the AIS snapshot, relay transit counts and PortWatch movement are now four independent availability domains, so one missing source no longer hides another's valid values and an unavailable reading is never shown as a measured zero or a calm level. The combined warnings row was split into navigational warnings and AIS disruptions, and congestion is labelled AIS congestion. | Applies to all 13 chokepoint pages, dashboard panels, frozen snapshots, OpenAPI clients and the public agent skill. Cached payloads and frozen snapshots predating the new source flags fail closed, so warnings, AIS disruptions and AIS congestion stay withheld until a fresh capture replaces them. See [PR #7535](https://github.com/Eneja/penoptes/pull/7535) for [issue #7529](https://github.com/Eneja/penoptes/issues/7529). |
-| 2026-09-01 | Chokepoint status | **Derived metrics withheld without a transit count.** Week-over-week movement, navigational-warning counts and AIS-derived congestion were published even when the day's transit count was unavailable, contradicting the page's own transit disclaimer. A shared coverage rule now withholds every metric that depends on a missing transit count. | Applies to all 13 chokepoint pages and the live browser refresh path. Withheld values render as an em dash or are hidden; complete transit coverage is unchanged. See [PR #7515](https://github.com/Eneja/penoptes/pull/7515) for [issue #7503](https://github.com/Eneja/penoptes/issues/7503). |
-| 2026-06-01 | Country Resilience Index | **P1-1 pillar aggregation correction.** Pillar scores now apply each domain's design weight inside pillar aggregation. The 2026-05-28 snapshot used the earlier coverage-only member aggregation and remains a labelled historical capture. | Live score, ranking, history, and interval cache generations changed together. The 2026-08-29 full-universe capture is the first published country snapshot after this correction. See [PR #4021](https://github.com/Eneja/penoptes/pull/4021). |
+| 2026-09-08 | Country pages / country brief | **Unsupported brief citations withheld.** The September 7 audit reported 20 of 50 sampled "What this means" bullets naming assets absent from their grounding headlines, including Cerrejón, Caño Limón-Coveñas, Tamar, Leviathan and El Guri. A citation index alone did not prove that its source named the entities in the claim. The freeze and page build now check each paragraph or bullet against every source it cites and withhold the whole brief when the check fails. Uncited lines must also ground their names in the retained source set. | A local replay of the 2026-09-04 snapshot with this rule withholds all 22 briefs that survived the earlier publisher floor, leaving 0 published briefs from that capture. These are precautionary withdrawals, not a claim that all their statements are false. Dated headlines and timelines remain. The same rule applies to the downloadable datasets and future freezes; the historical snapshot is preserved. Only source titles are retained, so the check cannot rely on article bodies and can reject legitimate paraphrases or mixed-source paragraphs. This checks named-entity presence, not factual entailment. See [issue #7865](https://github.com/Eneja/panoptes/issues/7865). |
+| 2026-09-05 | Country pages / country brief | **Single-publisher briefs withheld; brief text and grounding corrected.** A generated country brief is now published only when its grounding headlines come from at least two distinct publishers; a 24/48/72h outlook synthesised from one outlet is withheld and the page keeps its dated headlines. The country matcher that selected grounding headlines matched bare ISO codes as words, so a few briefs were grounded on another country's news (an "African Union (AU)" story on the Australia page); one shared matcher now grounds the pages, the dashboard and the MCP tool. Briefs also rendered raw markdown markers and, for countries outside the tier-1 table, the ISO code in place of the country name in the "What this means for" heading. | Applies to every indexed country page, its dataset download and the weekly frozen snapshot. On the 2026-09-04 snapshot 18 of 40 published briefs are withdrawn (including the wrong-country ones and one grounded on three articles from a single newsroom) and the remaining 22 render as structured text with the country name in the heading. New briefs are grounded and named correctly from the first refresh after this change. See [PR #7762](https://github.com/Eneja/panoptes/pull/7762) for [issue #7748](https://github.com/Eneja/panoptes/issues/7748) and [issue #7738](https://github.com/Eneja/panoptes/issues/7738). |
+| 2026-09-02 | Chokepoint status | **Source availability separated.** NGA navigational warnings, the AIS snapshot, relay transit counts and PortWatch movement are now four independent availability domains, so one missing source no longer hides another's valid values and an unavailable reading is never shown as a measured zero or a calm level. The combined warnings row was split into navigational warnings and AIS disruptions, and congestion is labelled AIS congestion. | Applies to all 13 chokepoint pages, dashboard panels, frozen snapshots, OpenAPI clients and the public agent skill. Cached payloads and frozen snapshots predating the new source flags fail closed, so warnings, AIS disruptions and AIS congestion stay withheld until a fresh capture replaces them. See [PR #7535](https://github.com/Eneja/panoptes/pull/7535) for [issue #7529](https://github.com/Eneja/panoptes/issues/7529). |
+| 2026-09-01 | Chokepoint status | **Derived metrics withheld without a transit count.** Week-over-week movement, navigational-warning counts and AIS-derived congestion were published even when the day's transit count was unavailable, contradicting the page's own transit disclaimer. A shared coverage rule now withholds every metric that depends on a missing transit count. | Applies to all 13 chokepoint pages and the live browser refresh path. Withheld values render as an em dash or are hidden; complete transit coverage is unchanged. See [PR #7515](https://github.com/Eneja/panoptes/pull/7515) for [issue #7503](https://github.com/Eneja/panoptes/issues/7503). |
+| 2026-06-01 | Country Resilience Index | **P1-1 pillar aggregation correction.** Pillar scores now apply each domain's design weight inside pillar aggregation. The 2026-05-28 snapshot used the earlier coverage-only member aggregation and remains a labelled historical capture. | Live score, ranking, history, and interval cache generations changed together. The 2026-08-29 full-universe capture is the first published country snapshot after this correction. See [PR #4021](https://github.com/Eneja/panoptes/pull/4021). |
 
 The crawlable CRI snapshot workflow is scheduled for the first day of each month (`17 5 1 * *` UTC). It captures the credentialed full-universe ranking, rebuilds the crawlable corpus and sitemap, and opens a pull request for review. Off-cycle captures also ship when a methodology correction needs a new full-universe artifact. The current published snapshot is `resilience-ranking-2026-08-29.json` (captured 2026-08-29, after the P1-1 pillar-aggregation correction), not a first-of-month run.
 
 <a id="corpus-story-label-history"></a>
 ## Story label history
 
-Penoptes labels each news story with how widely it is covered: one
+Panoptes labels each news story with how widely it is covered: one
 publisher family carries it ("single publisher"), or two or more do
 ("corroborated"). The label describes coverage, not accuracy. A story moving
 to "corroborated" means more publishers carry it, not that it was confirmed.
@@ -2719,7 +2719,7 @@ automatically. Each entry records:
 - the headline and a representative link;
 - the time.
 
-Entries are kept for seven days. The [trust page](https://app.penoptes.space/trust/)
+Entries are kept for seven days. The [trust page](https://app.panoptes.space/trust/)
 shows them, with today's count of stories under each label. Read them through
 [`GET /api/news/v1/list-label-changes`](/docs/api-reference/newsservice/listlabelchanges), for every story or
 for one story with `story_id`. The history starts when this shipped. Earlier
@@ -2734,7 +2734,7 @@ happened to keep.
 ## Reporting an error
 
 Anyone can report that a label or story is wrong, without an account, from the
-[trust page](https://app.penoptes.space/trust/) or through
+[trust page](https://app.panoptes.space/trust/) or through
 [`POST /api/news/v1/submit-error-report`](/docs/api-reference/newsservice/submiterrorreport).
 A report holds a message, and optionally the story it concerns, a URL and an
 email for a reply.
@@ -2752,10 +2752,10 @@ When a reviewer accepts a report, only the reviewer's public note is added to
 the label history above, as a `correction` entry with trigger `report`. The
 reader's message and email stay private. A rejected report publishes nothing.
 
-<a id="corpus-penoptes-energy-automated-revision-log-planned"></a>
-## Penoptes Energy automated revision log (planned)
+<a id="corpus-panoptes-energy-automated-revision-log-planned"></a>
+## Panoptes Energy automated revision log (planned)
 
-Penoptes's Penoptes Energy publishes evidence bundles — not opinions —
+Panoptes's Panoptes Energy publishes evidence bundles — not opinions —
 for pipelines, storage facilities, [fuel shortages](/docs/api-reference/supplychainservice/listfuelshortages), and disruption
 events. A deterministic, versioned classifier turns those bundles into
 public badges (`flowing` / `reduced` / `offline` / `disputed` for
@@ -2818,7 +2818,7 @@ rather than pretending the surface is live.
 - **Published methodology revisions.** The table on this page records
   changes that affect public datasets and their interpretation.
 - **Evidence bundles on every asset.** Click any pipeline, storage
-  facility, or shortage pin on the [Penoptes Energy](https://energy.penoptes.space/dashboard)
+  facility, or shortage pin on the [Panoptes Energy](https://energy.panoptes.space/dashboard)
   and you see its full evidence bundle: physical state, commercial
   state, operator statements (with URL and date), sanction references
   (with authority + list ID + URL), classifier version and confidence,
@@ -2839,11 +2839,11 @@ rather than pretending the surface is live.
 <a id="corpus-what-is-not-live-today"></a>
 ## What is not live today
 
-- Automated Penoptes Energy asset-level entries. This page will list those
+- Automated Panoptes Energy asset-level entries. This page will list those
   rows after the classifier ships.
 - Automated corrections. Reader reports (see
   [Reporting an error](#corpus-reporting-an-error)) are reviewed by a person and are
-  never applied automatically. Penoptes Energy corrections are not yet on the
+  never applied automatically. Panoptes Energy corrections are not yet on the
   classifier's path; they're handled manually today.
 - The `override`-trigger entry writer. Same dependency: ships with the
   classifier.
@@ -2852,7 +2852,7 @@ rather than pretending the surface is live.
 ## Verifying a badge today (pre-classifier)
 
 Until the revision log is live, the audit path for any status on the
-Penoptes Energy is:
+Panoptes Energy is:
 
 1. Open the asset drawer (click the pipeline / storage dot / shortage
    pin).

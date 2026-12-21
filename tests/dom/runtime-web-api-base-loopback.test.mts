@@ -4,10 +4,10 @@
  * `api/_cors.js` and `server/cors.ts` both drop bare `localhost` / `127.0.0.1`
  * from the allow-list when NODE_ENV is production — deliberately, with a
  * comment saying so. So a browser on http://127.0.0.1:<port> that sends its
- * /api/ traffic to https://api.penoptes.space gets 403 on every call and
+ * /api/ traffic to https://api.panoptes.space gets 403 on every call and
  * renders an empty dashboard.
  *
- * That is exactly what `VITE_WS_API_URL=https://api.penoptes.space` in a
+ * That is exactly what `VITE_WS_API_URL=https://api.panoptes.space` in a
  * developer's .env.local does to `npm run dev`, because the configured base was
  * applied before any origin check. The same value is legitimate for the
  * production build, the Tauri desktop shell (whose tauri:// and asset://
@@ -19,7 +19,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const REMOTE_API = 'https://api.penoptes.space';
+const REMOTE_API = 'https://api.panoptes.space';
 
 async function loadRuntimeWith(
   { apiBase, hostname, protocol = 'http:' }:
@@ -95,10 +95,10 @@ describe('getConfiguredWebApiBaseUrl on a loopback page', () => {
     expect(runtime.getConfiguredWebApiBaseUrl()).toBe('http://127.0.0.1:8787');
   });
 
-  it('leaves a deployed Penoptes page pointed at the configured base', async () => {
+  it('leaves a deployed Panoptes page pointed at the configured base', async () => {
     const runtime = await loadRuntimeWith({
       apiBase: REMOTE_API,
-      hostname: 'app.penoptes.space',
+      hostname: 'app.panoptes.space',
     });
 
     expect(runtime.getConfiguredWebApiBaseUrl()).toBe(REMOTE_API);
@@ -192,7 +192,7 @@ describe('installWebApiRedirect on numeric loopback bases', () => {
   }
 });
 
-describe('installWebApiRedirect on deployed Penoptes pages', () => {
+describe('installWebApiRedirect on deployed Panoptes pages', () => {
   const originalFetch = window.fetch;
 
   beforeEach(() => {
@@ -208,7 +208,7 @@ describe('installWebApiRedirect on deployed Penoptes pages', () => {
   });
 
   it('retries an absolute generated RPC request on the page origin after an API-host network failure', async () => {
-    const pageOrigin = 'https://app.penoptes.space';
+    const pageOrigin = 'https://app.panoptes.space';
     const path = '/api/military/v1/list-military-flights?sw_lat=-90&sw_lon=-180&ne_lat=90&ne_lon=180';
     const seen: string[] = [];
     window.fetch = (async (input: RequestInfo | URL) => {
@@ -220,12 +220,12 @@ describe('installWebApiRedirect on deployed Penoptes pages', () => {
 
     const runtime = await loadRuntimeWith({
       apiBase: REMOTE_API,
-      hostname: 'app.penoptes.space',
+      hostname: 'app.panoptes.space',
       protocol: 'https:',
     });
     Object.assign(window.location, {
-      hostname: 'app.penoptes.space',
-      host: 'app.penoptes.space',
+      hostname: 'app.panoptes.space',
+      host: 'app.panoptes.space',
       protocol: 'https:',
       href: `${pageOrigin}/dashboard`,
       origin: pageOrigin,

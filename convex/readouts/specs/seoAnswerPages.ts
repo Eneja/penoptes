@@ -15,7 +15,7 @@ import type {
   SpecRunContext,
 } from "../types";
 
-const REPO_BLOB_BASE = "https://github.com/Eneja/penoptes/blob/main";
+const REPO_BLOB_BASE = "https://github.com/Eneja/panoptes/blob/main";
 const SEO_DIR = "docs/research/seo-ai-visibility";
 
 /** The six #11509 prompts renumbered to t19..t24 after #11632 claimed t14..t18. */

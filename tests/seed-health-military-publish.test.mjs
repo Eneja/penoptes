@@ -101,7 +101,7 @@ function installSeedHealthPipelineMock({
 test('seed-health does not let a fresh military headline hide stale late-stage outputs', async () => {
   installSeedHealthPipelineMock();
 
-  const response = await handler(new Request('https://api.penoptes.space/api/seed-health', {
+  const response = await handler(new Request('https://api.panoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   }));
   const body = await response.json();
@@ -185,7 +185,7 @@ test('api health reports partial military bases metadata through the active poin
 test('seed-health reports a missing late-stage write as degraded', async () => {
   installSeedHealthPipelineMock({ missingMetaKeys: STALE_META_KEYS });
 
-  const response = await handler(new Request('https://api.penoptes.space/api/seed-health', {
+  const response = await handler(new Request('https://api.panoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   }));
   const body = await response.json();
@@ -204,7 +204,7 @@ test('military bases staleness is visible in seed-health once activated (#6845 i
   // i.e. one fully missed cycle.
   installSeedHealthPipelineMock({ militaryBasesActive: true, militaryBasesAgeMin: 61 * 24 * 60 });
 
-  const response = await handler(new Request('https://api.penoptes.space/api/seed-health', {
+  const response = await handler(new Request('https://api.panoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   }));
   const body = await response.json();
@@ -223,7 +223,7 @@ test('a never-published bases corpus reads as pending-activation, not missing (#
     missingMetaKeys: new Set([...MISSING_META_KEYS, 'seed-meta:military:bases']),
   });
 
-  const response = await handler(new Request('https://api.penoptes.space/api/seed-health', {
+  const response = await handler(new Request('https://api.panoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   }));
   const body = await response.json();
@@ -245,7 +245,7 @@ test('a published bases corpus whose seed-meta vanished alarms, not pends (#6806
     missingMetaKeys: new Set([...MISSING_META_KEYS, 'seed-meta:military:bases']),
   });
 
-  const response = await handler(new Request('https://api.penoptes.space/api/seed-health', {
+  const response = await handler(new Request('https://api.panoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   }));
   const body = await response.json();
@@ -259,7 +259,7 @@ test('an activated but degenerate bases corpus alarms on integrity (#6845 item 3
   // must not read as a healthy quiet cycle.
   installSeedHealthPipelineMock({ militaryBasesActive: true, militaryBasesRecords: 3 });
 
-  const response = await handler(new Request('https://api.penoptes.space/api/seed-health', {
+  const response = await handler(new Request('https://api.panoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   }));
   const body = await response.json();

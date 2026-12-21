@@ -3,7 +3,7 @@ title: "Incident feed API"
 description: "Unified public safety incident API, incremental change sync, signed incident webhooks, developer map integration, and conflict, unrest, news, and history feeds."
 ---
 
-This page answers one question: how do I integrate real-time public safety incidents and global risk signals into an application or map? Penoptes exposes a unified public safety incident API alongside specialized conflict, unrest, news, and history feeds through REST, an MCP server, official SDKs, and HMAC-SHA256 signed webhooks. Plans are self-serve at [penoptes.space/pro](https://app.penoptes.space/access).
+This page answers one question: how do I integrate real-time public safety incidents and global risk signals into an application or map? Panoptes exposes a unified public safety incident API alongside specialized conflict, unrest, news, and history feeds through REST, an MCP server, official SDKs, and HMAC-SHA256 signed webhooks. Plans are self-serve at [panoptes.space/pro](https://app.panoptes.space/access).
 
 > France is a pilot. The hosted producer runs at 10 and 40 minutes past each hour UTC. The dispatcher checks enabled subscriptions every five minutes. Neither schedule guarantees delivery time. Check coverage before relying on results.
 
@@ -16,10 +16,10 @@ Pick the feed by the job so you do not mix raw single-source headlines with dedu
 | Deduplicated public safety incidents (France pilot, EU-27 filters) | `GET /api/incidents/v1/list-incidents`, `GET /api/incidents/v1/list-incident-changes`, `GET /api/incidents/v1/get-incident-coverage` | — | Unified incident | Live maps, alerting, and operations needing one deduplicated record per real-world incident, precision/uncertainty labels, lifecycle transitions, and signed webhooks. |
 | Raw breaking reports & headlines | `GET /api/news/v1/list-feed-digest` | `get_news_clusters` | News item / cluster | Early media monitoring and outlet-level coverage where you want individual headlines before incident corroboration. |
 | Geolocated armed-conflict events | `GET /api/conflict/v1/list-ucdp-events` | `get_conflict_events` | UCDP event | Trailing-year academic armed-conflict dataset (publishes with a multi-week lag). |
-| Geolocated protests, riots, and strikes | `GET /api/unrest/v1/list-unrest-events` | `get_conflict_events` | Unrest event | Short-window GDELT media-signal unrest feed (last ~2 hours on penoptes.space). |
+| Geolocated protests, riots, and strikes | `GET /api/unrest/v1/list-unrest-events` | `get_conflict_events` | Unrest event | Short-window GDELT media-signal unrest feed (last ~2 hours on panoptes.space). |
 | Historical intelligence archive | `GET /api/intelligence/v1/get-intel-timeline`, `POST /api/intelligence/v1/search-intel-history` | `get_intel_timeline`, `search_intel_history` | History record | Multi-month country or region timelines (up to 180 days, no coordinates). |
 
-REST calls go to `https://api.penoptes.space` with a server-side `X-WorldMonitor-Key: wm_...` header. Keep API keys strictly on your backend — never ship `wm_` keys in browser bundles or client logs. See [Authentication](/usage-auth) and [Rate limits](/usage-rate-limits).
+REST calls go to `https://api.panoptes.space` with a server-side `X-WorldMonitor-Key: wm_...` header. Keep API keys strictly on your backend — never ship `wm_` keys in browser bundles or client logs. See [Authentication](/usage-auth) and [Rate limits](/usage-rate-limits).
 
 ## Unified Public Safety Incident API
 
@@ -44,7 +44,7 @@ Query active France incidents with severity, time, and bounding-box filters (ser
 
 ```sh
 # Active medium+ incidents in France within an Ile-de-France bounding box
-curl -sS -G "https://api.penoptes.space/api/incidents/v1/list-incidents" \
+curl -sS -G "https://api.panoptes.space/api/incidents/v1/list-incidents" \
   -H "X-WorldMonitor-Key: ${WORLDMONITOR_API_KEY}" \
   --data-urlencode "eu_only=true" \
   --data-urlencode "countries=FR" \
@@ -61,7 +61,7 @@ Query across all EU-27 member states with radius filtering (spatial queries alwa
 
 ```sh
 # EU-27 high+ incidents within 50 km of Paris, including approximate locations
-curl -sS -G "https://api.penoptes.space/api/incidents/v1/list-incidents" \
+curl -sS -G "https://api.panoptes.space/api/incidents/v1/list-incidents" \
   -H "X-WorldMonitor-Key: ${WORLDMONITOR_API_KEY}" \
   --data-urlencode "eu_only=true" \
   --data-urlencode "min_severity=high" \
@@ -71,7 +71,7 @@ curl -sS -G "https://api.penoptes.space/api/incidents/v1/list-incidents" \
   --data-urlencode "include_approximate=true"
 
 # Non-spatial EU-27 query including unlocated records
-curl -sS -G "https://api.penoptes.space/api/incidents/v1/list-incidents" \
+curl -sS -G "https://api.panoptes.space/api/incidents/v1/list-incidents" \
   -H "X-WorldMonitor-Key: ${WORLDMONITOR_API_KEY}" \
   --data-urlencode "eu_only=true" \
   --data-urlencode "min_severity=high" \
@@ -99,7 +99,7 @@ Commercial redistribution and restricted-source access follow your plan's entitl
 
 ## Signed incident webhooks (`incident_update`)
 
-Signed incident webhooks reuse Penoptes's existing HMAC-SHA256 webhook delivery contract (`X-WM-Signature`, `X-WM-Timestamp`, `X-WM-Delivery-Id`, `X-WM-Event: incident_update`, envelope version `"1"`). See [Notifications & Integrations](/api-notifications#incident-update-webhooks) for the full payload schema and constant-time verification code.
+Signed incident webhooks reuse Panoptes's existing HMAC-SHA256 webhook delivery contract (`X-WM-Signature`, `X-WM-Timestamp`, `X-WM-Delivery-Id`, `X-WM-Event: incident_update`, envelope version `"1"`). See [Notifications & Integrations](/api-notifications#incident-update-webhooks) for the full payload schema and constant-time verification code.
 
 - **Subscription filters** — The notification rule supplies the country list. Other filters use the REST defaults. Run a full initial backfill and apply any additional map filters locally.
 - **Upserts, withdrawals, and filter exits** — Each event includes the incident ID, revision, change kind and a recovery checkpoint from before that change. An incident leaving the selected countries or losing source access emits a removal with a null incident body.
@@ -108,7 +108,7 @@ Signed incident webhooks reuse Penoptes's existing HMAC-SHA256 webhook delivery 
 
 ## Developer map integration example
 
-A server-side map integration lives in [`examples/incident-map/`](https://github.com/Eneja/penoptes/tree/main/examples/incident-map). It demonstrates:
+A server-side map integration lives in [`examples/incident-map/`](https://github.com/Eneja/panoptes/tree/main/examples/incident-map). It demonstrates:
 
 - Server-only `X-WorldMonitor-Key` authentication (redacting secrets from responses and logs so no credential reaches browser assets).
 - Cursor-paginated backfill (`nextCursor`) with automatic restart on expired cursors.
@@ -152,7 +152,7 @@ Field names below are the JSON names the routes return. Unrest, news and history
 | `location.latitude`, `location.longitude` | Coordinates |
 | `occurredAt` | Event time, Unix epoch milliseconds |
 | `severity`, `fatalities`, `actors`, `tags` | Classification |
-| `sources`, `sourceUrls`, `sourceType` | Source names, article links (up to five), and the source type. penoptes.space serves only `GDELT` rows. `ACLED` rows appear only on a self-hosted deployment with ACLED credentials. |
+| `sources`, `sourceUrls`, `sourceType` | Source names, article links (up to five), and the source type. panoptes.space serves only `GDELT` rows. `ACLED` rows appear only on a self-hosted deployment with ACLED credentials. |
 | `confidence` | `LOW`, `MEDIUM` or `HIGH` |
 
 A GDELT-derived row is a media signal, not a verified event. The route serves it with `confidence: CONFIDENCE_LEVEL_LOW`, an unspecified type and severity, and a summary that says the local event is not verified.
@@ -214,8 +214,8 @@ Checked against the code on October 17, 2026.
 | --- | --- | --- |
 | History records | 180 days, counted from when each record was stored. A daily job deletes older rows. The store began filling in 2026, so on October 17, 2026 the oldest conflict record dated from late July 2026. | `INTEL_HISTORY_RETENTION_DAYS` in `convex/intelHistory.ts`; the `intel-history-prune` cron in `convex/crons.ts` |
 | UCDP events | A trailing year before the newest event in the UCDP dataset, capped at about 2,000 events. UCDP publishes with a lag, so the newest event is weeks behind today. | `TRAILING_WINDOW_MS` and `MAX_EVENTS` in `scripts/seed-ucdp-events.mjs` |
-| Unrest events | About the last two hours. penoptes.space has no ACLED credentials, so the feed is the current GDELT batch, built from GDELT articles of the past two hours. On October 17, 2026 it held 90 rows spanning 1.5 hours. A self-hosted deployment with ACLED credentials also merges ACLED protest rows from the last 30 days. | `RECENT_GKG_WINDOW_MS` in `scripts/seed-gdelt-bulk-materializer.mjs`; `ACLED_DISPLAY_LOOKBACK_DAYS` in `scripts/seed-unrest-events.mjs` |
-| ACLED conflict snapshot (`list-acled-events`) | Nothing on penoptes.space. Without ACLED credentials the producer fills this snapshot with GDELT conflict articles that carry no coordinates, and the route omits rows without coordinates. On October 17, 2026 the snapshot held 414 such rows and the route served none of them. With ACLED credentials it serves ACLED events from the last 30 days. Date filters cannot reach outside the stored snapshot. | The coordinate filter in `listAcledEvents`, `server/worldmonitor/conflict/v1/list-acled-events.ts`; [API reference](/api-reference#acled-conflict-snapshot) |
+| Unrest events | About the last two hours. panoptes.space has no ACLED credentials, so the feed is the current GDELT batch, built from GDELT articles of the past two hours. On October 17, 2026 it held 90 rows spanning 1.5 hours. A self-hosted deployment with ACLED credentials also merges ACLED protest rows from the last 30 days. | `RECENT_GKG_WINDOW_MS` in `scripts/seed-gdelt-bulk-materializer.mjs`; `ACLED_DISPLAY_LOOKBACK_DAYS` in `scripts/seed-unrest-events.mjs` |
+| ACLED conflict snapshot (`list-acled-events`) | Nothing on panoptes.space. Without ACLED credentials the producer fills this snapshot with GDELT conflict articles that carry no coordinates, and the route omits rows without coordinates. On October 17, 2026 the snapshot held 414 such rows and the route served none of them. With ACLED credentials it serves ACLED events from the last 30 days. Date filters cannot reach outside the stored snapshot. | The coordinate filter in `listAcledEvents`, `server/worldmonitor/conflict/v1/list-acled-events.ts`; [API reference](/api-reference#acled-conflict-snapshot) |
 | News headlines and clusters | Live window only. When a digest is built, headlines older than 96 hours (the default) are dropped, and each feed contributes at most five headlines. If a rebuild fails, the last good digest can be served for up to six more hours, marked by `coverage.servedStale` and `coverage.staleAgeSeconds`, so a served headline can be up to about 102 hours old. There is no news archive. | `resolveMaxAgeMs` in `server/worldmonitor/news/v1/_rss-cache.ts`; `ITEMS_PER_FEED` in `server/worldmonitor/news/v1/list-feed-digest.ts` |
 
 To keep a longer record, poll the feeds and store the items yourself. De-duplicate history records on `id`, and unrest and UCDP rows on their producer `id`. A news cluster `id` can change when an earlier headline joins the cluster, so do not use it as a durable key.
@@ -267,11 +267,11 @@ npx worldmonitor call get_intel_timeline --args '{"domain":"conflict","country":
 | API Starter, API Business | A `wm_` key for REST and the SDKs, MCP calls from the same daily budget, alert webhooks, a commercial license (API Starter for your organization, API Business for your customers' products too) |
 | Pro, Pro Business | MCP server and SDK tool calls, history search and timelines, alert webhooks. No REST key. |
 
-These plans are self-serve with published prices on the [pricing page](https://app.penoptes.space/access). Checkout runs in the browser; you do not need to talk to sales.
+These plans are self-serve with published prices on the [pricing page](https://app.panoptes.space/access). Checkout runs in the browser; you do not need to talk to sales.
 
 ## Before you build
 
-- Penoptes aggregates published reports. It does not verify events on the ground, and a GDELT-derived row is a media signal.
+- Panoptes aggregates published reports. It does not verify events on the ground, and a GDELT-derived row is a media signal.
 - Not every upstream source has completed a terms review. Check reuse terms before you redistribute data. The free `get_sources` MCP tool lists each outlet's tier and review status.
 - There is no published availability SLA.
-- The timeline pages through the existing 180-day store. Country playback is tracked in [issue #4276](https://github.com/Eneja/penoptes/issues/4276), and additional event domains in [issue #5745](https://github.com/Eneja/penoptes/issues/5745). Longer retention needs evidence of buyer demand and storage cost.
+- The timeline pages through the existing 180-day store. Country playback is tracked in [issue #4276](https://github.com/Eneja/panoptes/issues/4276), and additional event domains in [issue #5745](https://github.com/Eneja/panoptes/issues/5745). Longer retention needs evidence of buyer demand and storage cost.

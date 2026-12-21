@@ -290,7 +290,7 @@ describe('readDenialErrorCode', () => {
     const res = json({
       error: 'pro_required',
       message: 'The Brief is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://panoptes.space/pro',
     });
     assert.equal(await readDenialErrorCode(res), 'pro_required');
   });
@@ -848,7 +848,7 @@ describe('classifyDenialResponse', () => {
     const res = denial({
       error: 'pro_required',
       message: 'The Brief is available on the Pro plan.',
-      upgradeUrl: 'https://penoptes.space/pro',
+      upgradeUrl: 'https://panoptes.space/pro',
     }, 403);
     assert.equal(await classifyDenialResponse(res, PRO), 'entitlement_desync');
   });

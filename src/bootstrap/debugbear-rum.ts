@@ -33,13 +33,13 @@ const DEBUGBEAR_RUM_SCRIPT_PATHNAMES = [
  * `tests/sentry-allow-urls.test.mts` can assert the Sentry ingest allowlist
  * covers the same population instead of restating it (#6545). */
 export const DEBUGBEAR_RUM_HOSTS = new Set([
-  'penoptes.space',
-  'app.penoptes.space',
-  'tech.penoptes.space',
-  'finance.penoptes.space',
-  'commodity.penoptes.space',
-  'happy.penoptes.space',
-  'energy.penoptes.space',
+  'panoptes.space',
+  'app.panoptes.space',
+  'tech.panoptes.space',
+  'finance.panoptes.space',
+  'commodity.panoptes.space',
+  'happy.panoptes.space',
+  'energy.panoptes.space',
 ]);
 
 import type { BootstrapTransferRumSample } from './bootstrap-transfer-rum';

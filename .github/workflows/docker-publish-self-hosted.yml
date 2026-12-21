@@ -1,16 +1,16 @@
 name: Publish self-hosted Docker images
 
-# docker-publish.yml publishes ghcr.io/eneja/penoptes from
+# docker-publish.yml publishes ghcr.io/eneja/panoptes from
 # docker/Dockerfile — a frontend-only nginx image pointed at the hosted
-# api.penoptes.space backend. It is not the image docker-compose.yml's
+# api.panoptes.space backend. It is not the image docker-compose.yml's
 # self-hosting stack builds.
 #
 # This workflow publishes the four images that stack needs, built from the
 # same Dockerfiles docker-compose.yml builds locally:
-#   penoptes-selfhosted -> Dockerfile (nginx + the bundled Node API sidecar)
-#   penoptes-ais-relay  -> Dockerfile.relay
-#   penoptes-redis-rest -> docker/Dockerfile.redis-rest
-#   penoptes-seeders    -> Dockerfile.seeders (the opt-in `seeders` profile)
+#   panoptes-selfhosted -> Dockerfile (nginx + the bundled Node API sidecar)
+#   panoptes-ais-relay  -> Dockerfile.relay
+#   panoptes-redis-rest -> docker/Dockerfile.redis-rest
+#   panoptes-seeders    -> Dockerfile.seeders (the opt-in `seeders` profile)
 # so self-hosting with docker-compose.yml can pull instead of building.
 #
 # Two kinds of run, tagged differently on purpose:
@@ -93,19 +93,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: penoptes-selfhosted
+          - image: panoptes-selfhosted
             dockerfile: Dockerfile
             context: .
             smoke: true
-          - image: penoptes-ais-relay
+          - image: panoptes-ais-relay
             dockerfile: Dockerfile.relay
             context: .
             smoke: false
-          - image: penoptes-redis-rest
+          - image: panoptes-redis-rest
             dockerfile: docker/Dockerfile.redis-rest
             context: docker
             smoke: false
-          - image: penoptes-seeders
+          - image: panoptes-seeders
             dockerfile: Dockerfile.seeders
             context: .
             smoke: false
@@ -114,7 +114,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: matrix.image == 'penoptes-selfhosted'
+        if: matrix.image == 'panoptes-selfhosted'
         with:
           node-version-file: .nvmrc
 
@@ -124,17 +124,17 @@ jobs:
       # snapshots as of the tagged commit's UTC date. main, the cron and
       # dispatches against main still measure against today.
       - name: Pin snapshot freshness to the release commit
-        if: github.ref_type == 'tag' && matrix.image == 'penoptes-selfhosted'
+        if: github.ref_type == 'tag' && matrix.image == 'panoptes-selfhosted'
         run: echo "SNAPSHOT_FRESHNESS_AS_OF=$(TZ=UTC git log -1 --date=format-local:%Y-%m-%d --format=%cd HEAD)" >> "$GITHUB_ENV"
 
       # Only the app image builds the crawlable corpus and /pro. Run outside
       # Docker so the wall-clock checks cannot reuse a cached layer.
       - name: Check the crawlable live pulse before publishing
-        if: matrix.image == 'penoptes-selfhosted'
+        if: matrix.image == 'panoptes-selfhosted'
         run: node scripts/check-crawlable-live-pulse.mjs
 
       - name: Check the GitHub star snapshot before publishing
-        if: matrix.image == 'penoptes-selfhosted'
+        if: matrix.image == 'panoptes-selfhosted'
         run: node scripts/github-stars-snapshot.mjs
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
@@ -180,7 +180,7 @@ jobs:
           provenance: false
           sbom: false
           platforms: linux/amd64
-          tags: penoptes-smoke:candidate
+          tags: panoptes-smoke:candidate
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
 
@@ -195,7 +195,7 @@ jobs:
           set -euo pipefail
           docker run -d --name wm-smoke -p 8080:8080 \
             -e WM_SESSION_SECRET="$(openssl rand -hex 32)" \
-            penoptes-smoke:candidate
+            panoptes-smoke:candidate
 
           cleanup() {
             echo "--- container logs ---"
@@ -267,7 +267,7 @@ jobs:
           TITLE: 'Self-hosted Docker rebuild of main failed'
         run: |
           set -euo pipefail
-          body="The ${GITHUB_EVENT_NAME}-triggered rebuild of the self-hosted images (ghcr.io/eneja/penoptes-selfhosted, -ais-relay, -redis-rest, -seeders) failed, so the \`main\` tag may lag the compose file on \`main\`.
+          body="The ${GITHUB_EVENT_NAME}-triggered rebuild of the self-hosted images (ghcr.io/eneja/panoptes-selfhosted, -ais-relay, -redis-rest, -seeders) failed, so the \`main\` tag may lag the compose file on \`main\`.
 
           Run: ${RUN_URL}
           Commit: ${GITHUB_SHA}

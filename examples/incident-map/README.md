@@ -1,6 +1,6 @@
 # Incident Map Integration Example
 
-Runnable server-side map integration for Penoptes's Unified Public Safety Incident API (`GET /api/incidents/v1/list-incidents`, `GET /api/incidents/v1/list-incident-changes`) and signed `incident_update` webhooks.
+Runnable server-side map integration for Panoptes's Unified Public Safety Incident API (`GET /api/incidents/v1/list-incidents`, `GET /api/incidents/v1/list-incident-changes`) and signed `incident_update` webhooks.
 
 ## What this example demonstrates
 
@@ -30,6 +30,6 @@ export WORLDMONITOR_WEBHOOK_SECRET="whsec_..."
 node examples/incident-map/server.mjs
 ```
 
-Then open `http://127.0.0.1:8787` in a browser. Configure your webhook receiver URL as `https://<your-host>/webhooks/incidents` in [notification settings](https://app.penoptes.space/dashboard?settings=notifications).
+Then open `http://127.0.0.1:8787` in a browser. Configure your webhook receiver URL as `https://<your-host>/webhooks/incidents` in [notification settings](https://app.panoptes.space/dashboard?settings=notifications).
 
 Install the signing secret returned at registration as `WORLDMONITOR_WEBHOOK_SECRET` on the receiver. Enable the notification rule, select the `webhook` channel, and explicitly include `incident_update` in `eventTypes`. See the [incident webhook setup instructions](../../docs/api-notifications.mdx#incident-update-webhooks).

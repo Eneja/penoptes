@@ -43,7 +43,7 @@ const POLICY_PATH = '/api/market/v1/list-market-quotes';
 const CALLER_IP = '203.0.113.9';
 
 function inboundRequest(headers: Record<string, string> = {}): Request {
-  return new Request('https://app.penoptes.space/api/fan-out/v1/example', {
+  return new Request('https://app.panoptes.space/api/fan-out/v1/example', {
     method: 'POST',
     headers: { 'x-real-ip': CALLER_IP, ...headers },
   });
@@ -238,7 +238,7 @@ describe('server-initiated sub-request dispatch path (#8399)', () => {
     const calls: Array<{ url: string; headers: Headers }> = [];
     const result = await dispatchServerSubRequest({
       inbound: inboundRequest(),
-      target: new URL(`https://app.penoptes.space${POLICY_PATH}?symbols=AAPL`),
+      target: new URL(`https://app.panoptes.space${POLICY_PATH}?symbols=AAPL`),
       headers: { accept: 'application/json' },
       fetchImpl: async (url, init) => {
         calls.push({ url, headers: new Headers(init?.headers) });
@@ -248,7 +248,7 @@ describe('server-initiated sub-request dispatch path (#8399)', () => {
 
     assert.equal(result.kind, 'dispatched');
     assert.equal(calls.length, 1);
-    assert.equal(calls[0]!.url, `https://app.penoptes.space${POLICY_PATH}?symbols=AAPL`);
+    assert.equal(calls[0]!.url, `https://app.panoptes.space${POLICY_PATH}?symbols=AAPL`);
     assert.match(calls[0]!.headers.get(SUB_REQUEST_MARKER_HEADER) ?? '', /^[0-9a-f-]{36}$/);
     assert.ok(keys.length > 0, 'dispatch must charge the caller before it fetches');
   });
@@ -267,7 +267,7 @@ describe('server-initiated sub-request dispatch path (#8399)', () => {
     });
     const unattributed = await dispatchServerSubRequest({
       inbound: inboundRequest({ 'x-real-ip': '' }),
-      target: new URL(`https://app.penoptes.space${POLICY_PATH}`),
+      target: new URL(`https://app.panoptes.space${POLICY_PATH}`),
       headers: {},
       fetchImpl,
     });

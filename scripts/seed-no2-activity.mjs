@@ -66,7 +66,7 @@ import {
 
 export const CDSE_TOKEN_URL = 'https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token';
 export const CDSE_STATISTICS_URL = 'https://sh.dataspace.copernicus.eu/api/v1/statistics';
-const USER_AGENT = 'Penoptes seed-no2-activity/1.0 (+https://app.penoptes.space)';
+const USER_AGENT = 'Panoptes seed-no2-activity/1.0 (+https://app.panoptes.space)';
 const REQUEST_TIMEOUT_MS = 290_000;
 const REQUEST_ATTEMPTS = 3;
 const REQUEST_CONCURRENCY = 3;

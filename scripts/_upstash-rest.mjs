@@ -30,7 +30,7 @@ export async function upstashCommand(creds, command, {
     headers: {
       Authorization: `Bearer ${creds.token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'worldmonitor-ops/1.0 (+https://penoptes.space)',
+      'User-Agent': 'worldmonitor-ops/1.0 (+https://panoptes.space)',
     },
     body: JSON.stringify(command),
     signal: AbortSignal.timeout(timeoutMs),

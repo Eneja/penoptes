@@ -8,7 +8,7 @@
 //
 // Commercial-safe sanctions screening: intentionally omits /api/sanctioned_vessels
 // (which wraps OpenSanctions CC BY-NC 4.0) and instead screens observed crossings,
-// Fujairah berth calls, and STS transfers against Penoptes's own seeded
+// Fujairah berth calls, and STS transfers against Panoptes's own seeded
 // primary government sanctions index (`sanctions:entities:v1`).
 //
 // Redis key: supply_chain:hormuz_monitor:v1
@@ -467,7 +467,7 @@ export function normalizeMonitorPayload(sources, sanctionsRaw = null, nowMs = Da
       },
       recentCrossings,
       sanctionedCrossings24h,
-      sanctionsSource: sanctions.loaded ? 'OFAC/US-CSL/SEMA (Penoptes)' : null,
+      sanctionsSource: sanctions.loaded ? 'OFAC/US-CSL/SEMA (Panoptes)' : null,
     },
     bab,
     attribution: {

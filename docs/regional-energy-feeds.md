@@ -128,7 +128,7 @@ a MEPSO report then has 23 or 25 hour columns.
   skipped for the one before it. The content budget is seven days.
 
 EMS and MEPSO state all rights reserved and NOS BiH shows only a copyright
-footer; reuse of all three was cleared by the Penoptes owner on 2026-11-26,
+footer; reuse of all three was cleared by the Panoptes owner on 2026-11-26,
 and the registry records both.
 
 The third batch publishes retail prices rather than grid observations, so most
@@ -224,7 +224,7 @@ The fuel-price panel keeps reading Taiwan's weekly national price directly.
 Since 2026-10-31 MEM's pages, sitemaps and REST API answer automated clients
 with a Cloudflare challenge. The seeder does not request them. It reads only the
 upload files those pages link to, which MEM serves normally, and its robots file
-allows the Penoptes User-Agent (`use=reference`). WordPress gives each
+allows the Panoptes User-Agent (`use=reference`). WordPress gives each
 re-upload of the daily workbook within a month the next suffix
 (`Precios-Promedio-Nacionales-Diarios-2026-3.xlsx`). The seeder probes this
 month's and last month's upload folders with HEAD requests and reads the

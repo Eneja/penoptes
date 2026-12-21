@@ -79,7 +79,7 @@ function seedQuotes(quotes) {
 }
 
 const call = () => getGoldIntelligence({}, {});
-const callTool = () => goldTool._execute({}, 'https://penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' });
+const callTool = () => goldTool._execute({}, 'https://panoptes.space', { kind: 'env_key', apiKey: 'fixture-key' });
 
 function reservesFixture(indicator) {
   const raw = Object.fromEntries(['USA', 'DEU', 'ITA', 'FRA', 'CHN'].map((iso3, i) => [iso3, {

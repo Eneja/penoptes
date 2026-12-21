@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <title>Authorize MCP — Penoptes</title>
+    <title>Authorize MCP — Panoptes</title>
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
       body{font-family:ui-monospace,'SF Mono','Cascadia Code','JetBrains Mono',monospace;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
@@ -74,9 +74,9 @@
          for a transient consent UI (reviewer round-2 P3). -->
   </head>
   <body>
-    <a href="https://app.penoptes.space" class="wm-logo" target="_blank" rel="noopener">
+    <a href="https://app.panoptes.space" class="wm-logo" target="_blank" rel="noopener">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      <span class="wm-logo-text">Penoptes MCP</span>
+      <span class="wm-logo-text">Panoptes MCP</span>
     </a>
     <main class="card" id="card">
       <div id="loading"><span class="spinner" aria-hidden="true"></span><span class="placeholder" id="loadingBody">Loading authorization request…</span></div>
@@ -99,7 +99,7 @@
         <div id="emaSetupBlock" hidden>
           <ul class="scope-list">
             <li><span>Turn on Enterprise Managed Auth for <strong id="emaWorkspaceName" style="color:#e8e8e8"></strong></span></li>
-            <li>Let your Claude organization sign members of this account in to Penoptes without a separate sign-in</li>
+            <li>Let your Claude organization sign members of this account in to Panoptes without a separate sign-in</li>
             <li>Replace any Claude issuers this account trusts today</li>
           </ul>
           <p style="font-size:.72rem;color:#8a8a8a;line-height:1.5;margin-top:.6rem">Members get read-only access. You can turn this off or remove the issuer in Settings at any time.</p>
@@ -131,7 +131,7 @@
           <div class="client-host" id="signInClientIdHostLine" hidden>client ID from <span id="signInClientIdHost"></span></div>
         </div>
         <h1 class="client-name" id="signInTitle">Sign in to continue</h1>
-        <p style="font-size:.8rem;color:#666;line-height:1.5">Sign in with your invited Penoptes account, then approve the connection. An access code unlocks the full toolset.<span data-plan-offer hidden> Enter an access code for the full toolset and allowance.</span></p>
+        <p style="font-size:.8rem;color:#666;line-height:1.5">Sign in with your invited Panoptes account, then approve the connection. An access code unlocks the full toolset.<span data-plan-offer hidden> Enter an access code for the full toolset and allowance.</span></p>
         <p class="client-warn" id="signInMessage" role="status" hidden></p>
         <button type="button" id="signInBtn">Sign in</button>
       </div>
@@ -142,7 +142,7 @@
       </div>
       <p class="key-alt" id="keyAlt" hidden><a id="keyAltLink" href="#">Use API key instead</a></p>
     </main>
-    <p class="footer"><a href="https://app.penoptes.space" target="_blank" rel="noopener">penoptes.space</a><span data-plan-offer hidden> &middot; <a href="https://app.penoptes.space/access" target="_blank" rel="noopener">Enter access code →</a></span></p>
+    <p class="footer"><a href="https://app.panoptes.space" target="_blank" rel="noopener">panoptes.space</a><span data-plan-offer hidden> &middot; <a href="https://app.panoptes.space/access" target="_blank" rel="noopener">Enter access code →</a></span></p>
     <script type="module" src="/src/mcp-grant-main.ts" nonce="wm-static-bootstrap"></script>
   </body>
 </html>

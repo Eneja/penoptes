@@ -40,7 +40,7 @@ import {
 import { installRedis } from './helpers/fake-upstash-redis.mts';
 import { isLimiterCommand, countLimiterCommands } from './helpers/upstash-limiter-wire.mjs';
 
-const ORIGIN = 'https://app.penoptes.space';
+const ORIGIN = 'https://app.panoptes.space';
 const CALLER_IP = '203.0.113.9';
 
 function makeCtx(headers: Record<string, string> = {}) {
@@ -767,7 +767,7 @@ describe('batch gateway access', () => {
 
     const gateway = createDomainGateway(generated.createBatchServiceRoutes(batchHandler, serverOptions));
     const res = await gateway(
-      new Request('https://app.penoptes.space/api/batch/v1/execute', {
+      new Request('https://app.panoptes.space/api/batch/v1/execute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ operations: [{ id: 'a', path: '/api/market/v1/get-fear-greed-index' }] }),

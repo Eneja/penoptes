@@ -32,7 +32,7 @@ export const READ_COMMANDS: ReadonlySet<string> = new Set([
 ]);
 
 export const DEFAULT_ROUTE_CACHE_MARK = 'chat-analyst:data-route:';
-export const DEFAULT_ROUTER_PROMPT_MARK = 'You route a question to Penoptes data tools';
+export const DEFAULT_ROUTER_PROMPT_MARK = 'You route a question to Panoptes data tools';
 /** Longer than a computed dataset block's 3 second budget, so `--stall-keys` takes the block down its timeout path. */
 export const STALL_READ_MS = 4_000;
 

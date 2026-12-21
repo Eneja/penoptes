@@ -43,12 +43,12 @@ function replaceExactlyOnce(html, pattern, replacement) {
 export function chokepointHubHead({ count, live = false, capturedAt = '' }) {
   if (live) {
     return {
-      title: 'Maritime Chokepoints: Live Shipping Status | Penoptes',
+      title: 'Maritime Chokepoints: Live Shipping Status | Panoptes',
       description: `Live status of the ${count} maritime chokepoints, from Hormuz, Suez and Bab el-Mandeb to Malacca and Panama: disruption scores, AIS congestion and last-update times.`,
     };
   }
   return {
-    title: `Maritime Chokepoints (${capturedAt}) | Penoptes`,
+    title: `Maritime Chokepoints (${capturedAt}) | Panoptes`,
     description: `Weekly snapshot of the ${count} maritime chokepoints (${capturedAt}), from Hormuz, Suez and Bab el-Mandeb to Malacca and Panama: disruption scores and AIS congestion.`,
   };
 }
@@ -200,8 +200,8 @@ export function chokepointHubFaqs(rows, { live = false } = {}) {
       answer: `The ${live ? 'live' : 'published'} ${formatStaticDateTime(updatedAt)} ${reading} gives the highest disruption score to ${formatProseList(mostDisruptedNames)}, ${mostDisruptedNames.length === 1 ? 'at' : 'each at'} ${formatScore(highestScore, OBSERVED_EVIDENCE)}/100. The table covers all ${rows.length} tracked waterways and shows each source timestamp. A higher score means more current pressure, but the badge is a risk signal and does not declare unrestricted passage or operational closure.`,
     },
     {
-      question: 'How does Penoptes score chokepoint status?',
-      answer: `Penoptes scores each waterway 0-100 from ${formatProseList(CHOKEPOINT_SCORE_INPUTS.map((input) => input.label))}. ${formatProseList(CHOKEPOINT_SCORE_CONTEXT_ONLY)} are published as context rather than score inputs. Each source controls only its own values, so unavailable evidence is withheld rather than published as a measured zero or a calm reading — ${congestionCoverageClause}. The methodology documents the inputs and score bands.`,
+      question: 'How does Panoptes score chokepoint status?',
+      answer: `Panoptes scores each waterway 0-100 from ${formatProseList(CHOKEPOINT_SCORE_INPUTS.map((input) => input.label))}. ${formatProseList(CHOKEPOINT_SCORE_CONTEXT_ONLY)} are published as context rather than score inputs. Each source controls only its own values, so unavailable evidence is withheld rather than published as a measured zero or a calm reading — ${congestionCoverageClause}. The methodology documents the inputs and score bands.`,
     },
     {
       question: 'Why do some chokepoint pages show fewer metrics than others?',
@@ -243,8 +243,8 @@ ${rows.map((row) => `          <tr data-hub-row><td><a href="/chokepoints/${esca
 /** The closing source line. `publishedLabel` is the build's pulse date, already formatted. */
 export function renderChokepointHubSourceLine({ live = false, asOf, snapshotPath, registryPath, publishedLabel: published }) {
   const lead = live
-    ? `Sources: Penoptes live chokepoint status reading (${escapeHtml(formatStaticDateTime(asOf))}) and Penoptes chokepoint registry.`
-    : `Sources: Penoptes weekly pulse snapshot and Penoptes chokepoint registry. Published ${escapeHtml(published)}.`;
+    ? `Sources: Panoptes live chokepoint status reading (${escapeHtml(formatStaticDateTime(asOf))}) and Panoptes chokepoint registry.`
+    : `Sources: Panoptes weekly pulse snapshot and Panoptes chokepoint registry. Published ${escapeHtml(published)}.`;
   return `<!--wm-live:${CHOKEPOINT_HUB_SOURCE_SLUG}-->
       <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)} ${escapeHtml(registryPath)}">${lead} Methodology: <a href="/docs/methodology/chokepoints">chokepoint disruption scoring</a>. Published revisions: <a href="/docs/corrections">corrections log</a>.</p>
 <!--/wm-live:${CHOKEPOINT_HUB_SOURCE_SLUG}-->`;

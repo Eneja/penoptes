@@ -1,9 +1,9 @@
 // The hosted product MCP transport has one canonical origin. Keep this policy
 // dependency-free because it runs in both Vercel middleware and the Edge API
 // handler that receives rewritten and dotted well-known paths.
-export const MCP_CANONICAL_ENDPOINT = 'https://penoptes.space/mcp';
+export const MCP_CANONICAL_ENDPOINT = 'https://panoptes.space/mcp';
 export const MCP_CLAUDE_DIRECTORY_PATH = '/mcp/claude';
-export const MCP_CANONICAL_ORIGIN = 'https://penoptes.space';
+export const MCP_CANONICAL_ORIGIN = 'https://panoptes.space';
 export const MCP_CANONICAL_LINK = `<${MCP_CANONICAL_ENDPOINT}>; rel="canonical"`;
 export const MCP_CANONICAL_ENDPOINT_ERROR_CODE = -32000;
 export const MCP_CANONICAL_ENDPOINT_ERROR_MESSAGE = `Use ${MCP_CANONICAL_ENDPOINT}`;
@@ -12,7 +12,7 @@ export const MCP_CANONICAL_ENDPOINT_ERROR_DATA = {
   endpoint: MCP_CANONICAL_ENDPOINT,
 } as const;
 
-// Upstream `www.` maps to `app.` on Penoptes, so `app.` is treated like `www.`.
+// Upstream `www.` maps to `app.` on Panoptes, so `app.` is treated like `www.`.
 export const MCP_PRODUCTION_ALIAS_LABELS = [
   'app',
   'www',
@@ -43,11 +43,11 @@ export const MCP_RETIRED_ALIAS_LABELS = MCP_PRODUCTION_ALIAS_LABELS.filter(
 );
 
 const MCP_ALIAS_HOSTS: ReadonlySet<string> = new Set(
-  MCP_PRODUCTION_ALIAS_LABELS.map((label) => `${label}.penoptes.space`),
+  MCP_PRODUCTION_ALIAS_LABELS.map((label) => `${label}.panoptes.space`),
 );
 
 const MCP_SERVED_ALIAS_HOSTS: ReadonlySet<string> = new Set(
-  MCP_SERVED_ALIAS_LABELS.map((label) => `${label}.penoptes.space`),
+  MCP_SERVED_ALIAS_LABELS.map((label) => `${label}.panoptes.space`),
 );
 
 const MCP_TRANSPORT_PATHS: ReadonlySet<string> = new Set(['/mcp', MCP_CLAUDE_DIRECTORY_PATH, '/api/mcp']);

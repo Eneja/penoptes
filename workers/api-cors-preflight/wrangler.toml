@@ -8,14 +8,14 @@ main = "src/index.js"
 compatibility_date = "2025-05-01"
 compatibility_flags = ["enable_request_signal"]
 
-# Bind to api.penoptes.space/*. The route is the load-bearing config:
+# Bind to api.panoptes.space/*. The route is the load-bearing config:
 # without it the Worker is uploaded but receives no traffic.
 [[routes]]
-pattern = "api.penoptes.space/*"
-zone_name = "penoptes.space"
+pattern = "api.panoptes.space/*"
+zone_name = "panoptes.space"
 
 # Observability: surface Worker errors/warnings in CF dashboard logs without
-# persisting ~5.5 kB invocation logs for every api.penoptes.space request
+# persisting ~5.5 kB invocation logs for every api.panoptes.space request
 # (Cloudflare Observability volume-based pricing bills over 50 GB/mo).
 [observability]
 enabled = true

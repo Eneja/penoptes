@@ -17,15 +17,15 @@ import { join } from 'node:path';
 
 // The website ID must match UMAMI_WEBSITE_ID in src/services/analytics.ts.
 export const UMAMI_SCRIPT_TAG =
-  '<script async defer src="https://abacus.penoptes.space/script.js" '
+  '<script async defer src="https://abacus.panoptes.space/script.js" '
   + 'data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" '
-  + 'data-domains="penoptes.space,app.penoptes.space,tech.penoptes.space,finance.penoptes.space,commodity.penoptes.space,happy.penoptes.space" '
+  + 'data-domains="panoptes.space,app.panoptes.space,tech.panoptes.space,finance.panoptes.space,commodity.panoptes.space,happy.panoptes.space" '
   + 'nonce="wm-static-bootstrap"></script>';
 
 const DATASET_LICENSE = {
   '@type': 'CreativeWork',
-  name: 'Penoptes Terms of Service (27 July 2026)',
-  url: 'https://app.penoptes.space/docs/terms',
+  name: 'Panoptes Terms of Service (27 July 2026)',
+  url: 'https://app.panoptes.space/docs/terms',
 };
 
 // Mirrors WORLD_MONITOR_ORG in scripts/build-crawlable-corpus.mjs. Declared here
@@ -34,10 +34,10 @@ const DATASET_LICENSE = {
 // `@id`: parsers resolve `@id` within one document and no /research/ page declares
 // the canonical Organization, so a bare reference would not resolve (#7459b).
 const WORLD_MONITOR_ORG = Object.freeze({
-  '@id': 'https://app.penoptes.space/#organization',
+  '@id': 'https://app.panoptes.space/#organization',
   '@type': 'Organization',
-  name: 'Penoptes',
-  url: 'https://app.penoptes.space/',
+  name: 'Panoptes',
+  url: 'https://app.panoptes.space/',
 });
 
 const CHART_WIDTH = 720;
@@ -648,7 +648,7 @@ export function buildJsonDownload(snapshot, report, metrics, canonicalUrl) {
       dateModified: report.dateModified,
       canonicalUrl,
       license:
-        'Report text and derived figures: © Penoptes, citation welcome with attribution. Underlying transit data: IMF PortWatch (portwatch.imf.org); consult upstream terms.',
+        'Report text and derived figures: © Panoptes, citation welcome with attribution. Underlying transit data: IMF PortWatch (portwatch.imf.org); consult upstream terms.',
       source: snapshot.source,
       snapshotId: snapshot.snapshotId,
       snapshotCapturedAt: snapshot.capturedAt,
@@ -847,8 +847,8 @@ ${provenanceRows}
         break;
       case 'live-handoff': {
         const dashboardUrl = absoluteUrl(baseUrl, `/dashboard?chokepoint=${report.focusChokepointId}`);
-        parts.push(`        <p>This report is a dated snapshot. For the current picture: the ${trackedLink(`/chokepoints/${chokepointSlug}/`, 'live Strait of Hormuz status page', 'chokepoint-page', escapeHtml)} shows today's disruption pulse, and the ${trackedLink(dashboardUrl, 'Penoptes dashboard', 'dashboard', escapeHtml)} adds map layers, alerts, and vessel context around it.</p>
-        <p>Programmatic access: the same chokepoint status and transit history are available through the ${trackedLink('/docs/api-reference', 'Penoptes REST API', 'developer', escapeHtml)} and the ${trackedLink('/docs/mcp-overview', 'MCP server', 'developer', escapeHtml)} for AI agents. Higher request limits and research briefings come with ${trackedLink(absoluteUrl(baseUrl, '/pro'), 'Penoptes Pro', 'pricing', escapeHtml)}. The research itself stays free and ungated.</p>`);
+        parts.push(`        <p>This report is a dated snapshot. For the current picture: the ${trackedLink(`/chokepoints/${chokepointSlug}/`, 'live Strait of Hormuz status page', 'chokepoint-page', escapeHtml)} shows today's disruption pulse, and the ${trackedLink(dashboardUrl, 'Panoptes dashboard', 'dashboard', escapeHtml)} adds map layers, alerts, and vessel context around it.</p>
+        <p>Programmatic access: the same chokepoint status and transit history are available through the ${trackedLink('/docs/api-reference', 'Panoptes REST API', 'developer', escapeHtml)} and the ${trackedLink('/docs/mcp-overview', 'MCP server', 'developer', escapeHtml)} for AI agents. Higher request limits and research briefings come with ${trackedLink(absoluteUrl(baseUrl, '/pro'), 'Panoptes Pro', 'pricing', escapeHtml)}. The research itself stays free and ungated.</p>`);
         break;
       }
       default:
@@ -881,7 +881,7 @@ ${notCovered}
 ${sectionsHtml}
 ${notCoveredSection}
 ${justification}
-      <p class="source" data-snapshot-source="${escapeHtml(report.snapshotPath)}">Snapshot: Penoptes chokepoint transit snapshot, retrieved ${escapeHtml(String(snapshot.capturedAt).slice(0, 10))}. Attribution: ${escapeHtml(snapshot.source.attribution)} Methodology: <a href="/docs/methodology/chokepoints">chokepoint monitoring methodology</a>.</p>`;
+      <p class="source" data-snapshot-source="${escapeHtml(report.snapshotPath)}">Snapshot: Panoptes chokepoint transit snapshot, retrieved ${escapeHtml(String(snapshot.capturedAt).slice(0, 10))}. Attribution: ${escapeHtml(snapshot.source.attribution)} Methodology: <a href="/docs/methodology/chokepoints">chokepoint monitoring methodology</a>.</p>`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -895,7 +895,7 @@ ${justification}
     dateModified: report.dateModified,
     version: report.version,
     inLanguage: 'en-US',
-    // The "Penoptes Research" byline stays in the visible page text and the
+    // The "Panoptes Research" byline stays in the visible page text and the
     // citation block; in the entity graph it folds into the canonical Organization
     // so the page stops publishing a second, differently-named org claiming the
     // same homepage url (#7459b).
@@ -944,7 +944,7 @@ ${justification}
   const html = pageDocument({
     baseUrl,
     path,
-    title: `${report.metaTitle} | Penoptes`,
+    title: `${report.metaTitle} | Panoptes`,
     description,
     lastmod,
     jsonLd: [jsonLd, dataCatalog].filter(Boolean),
@@ -955,7 +955,7 @@ ${justification}
     ]),
     body,
     ogImage: `/research-assets/${report.slug}-og.png`,
-    ogImageAlt: `Chart of daily Strait of Hormuz transit calls collapsing from about ${formatMetric(m('febAvgTotal'))} per day in February 2026 to single digits in March, partially recovering to about ${formatMetric(m('julToDateAvgTotal'))} in July — ${report.title}, Penoptes`,
+    ogImageAlt: `Chart of daily Strait of Hormuz transit calls collapsing from about ${formatMetric(m('febAvgTotal'))} per day in February 2026 to single digits in March, partially recovering to about ${formatMetric(m('julToDateAvgTotal'))} in July — ${report.title}, Panoptes`,
   });
   assertNoUnresolvedTokens(html);
   return html;
@@ -965,9 +965,9 @@ export function renderResearchIndex({ reports, tpl, baseUrl, lastmod, dataCatalo
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/research/';
   const description =
-    'Original Penoptes research: dated, versioned reports built from committed data snapshots, with downloadable data, clear methods and declared gaps.';
+    'Original Panoptes research: dated, versioned reports built from committed data snapshots, with downloadable data, clear methods and declared gaps.';
   const body = `      <p class="eyebrow">Research corpus</p>
-      <h1>Penoptes research reports</h1>
+      <h1>Panoptes research reports</h1>
       <p class="lede">${escapeHtml(description)}</p>
       <div class="grid">
 ${reports.map((report) => `        <a class="card" href="/research/${escapeHtml(report.slug)}/"><strong>${escapeHtml(report.title)}</strong><br><span>Published ${escapeHtml(report.datePublished)} &middot; v${escapeHtml(report.version)}</span></a>`).join('\n')}
@@ -978,14 +978,14 @@ ${reports.map((report) => `        <a class="card" href="/research/${escapeHtml(
   const html = pageDocument({
     baseUrl,
     path,
-    title: 'Research Reports | Penoptes',
+    title: 'Research Reports | Panoptes',
     description,
     lastmod,
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'Penoptes research reports',
+        name: 'Panoptes research reports',
         description,
         url: absoluteUrl(baseUrl, path),
         inLanguage: 'en-US',

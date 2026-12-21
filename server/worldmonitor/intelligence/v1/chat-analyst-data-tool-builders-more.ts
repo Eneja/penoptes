@@ -1,5 +1,5 @@
 /**
- * Additional domain payload builders for Penoptes Analyst's data-routed blocks (#12102).
+ * Additional domain payload builders for Panoptes Analyst's data-routed blocks (#12102).
  *
  * Kept separate from `chat-analyst-data-tool-builders.ts` and
  * `chat-analyst-data-tools.ts` so each module stays compact and focused.
@@ -193,7 +193,7 @@ export function buildRedditPosts(data: unknown, input: DatasetBuildInput): strin
   const byVelocity = [...posts].sort((a, b) => (num(b.velocityScore) ?? 0) - (num(a.velocityScore) ?? 0));
   const { ordered, named } = namedFirst(byVelocity, input.question, (p) => clean(p.title, 200));
   const lines = [
-    `The ${posts.length} fastest-rising Reddit posts Penoptes holds, all from ${subreddits.map((s) => `r/${s}`).join(' and ')}. It follows a short list of news subreddits, not all of Reddit. Ranked by a velocity score that favours recent, well-upvoted posts. It is what Reddit users are upvoting, not a measure of what is happening. ${snapshotLine(num(data.fetchedAt) ?? input.fetchedAt)}`.trim(),
+    `The ${posts.length} fastest-rising Reddit posts Panoptes holds, all from ${subreddits.map((s) => `r/${s}`).join(' and ')}. It follows a short list of news subreddits, not all of Reddit. Ranked by a velocity score that favours recent, well-upvoted posts. It is what Reddit users are upvoting, not a measure of what is happening. ${snapshotLine(num(data.fetchedAt) ?? input.fetchedAt)}`.trim(),
   ];
   if (named) lines.push(`${named} of the ${posts.length} share a word with the question and lead.`);
   const topRows = ordered.slice(0, MAX_REDDIT_ROWS).map((p) => `- r/${clean(p.subreddit, 30)}: ${clean(p.title, 150)} (${int(num(p.score) ?? 0)} points, ${int(num(p.numComments) ?? 0)} comments, posted ${utcMinute(num(p.createdAt))})`);
@@ -419,7 +419,7 @@ export function buildTemporalAnomalies(data: unknown, input: DatasetBuildInput):
     `Worldwide activity counts compared with the usual level for the same weekday and month, for: ${tracked.join(', ') || 'the tracked activity types'}. One count per type for the whole world, not per country. Computed ${computed ? `${computed} UTC` : utcMinute(input.fetchedAt)}.`,
   ];
   if (anomalies.length === 0) {
-    lines.push('No count is flagged right now. A type is checked only once it has enough history for the same weekday and month, and it is not known which types have enough history, so no flagged count does not show that activity is normal. This covers only those activity types, not everything in Penoptes.');
+    lines.push('No count is flagged right now. A type is checked only once it has enough history for the same weekday and month, and it is not known which types have enough history, so no flagged count does not show that activity is normal. This covers only those activity types, not everything in Panoptes.');
     return lines.join('\n');
   }
   lines.push(`${anomalies.length} flagged:`);

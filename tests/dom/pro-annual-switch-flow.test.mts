@@ -364,7 +364,7 @@ describe('/pro Pro Yearly switch flow', () => {
 
   it('falls back cleanly without retrying or reporting to Sentry when a preview returns 409 UPGRADE_IN_PROGRESS', async () => {
     replies = [{ status: 409, body: { error: 'UPGRADE_IN_PROGRESS' } }];
-    await runProAnnualSwitchFlow({ ...options(), apiBase: 'https://app.penoptes.space/api' });
+    await runProAnnualSwitchFlow({ ...options(), apiBase: 'https://app.panoptes.space/api' });
     expect(fellBack).toBe(true);
     expect(dialog().open).toBe(false);
     expect(paths).toEqual(['/api/pro-annual-switch']);
@@ -375,7 +375,7 @@ describe('/pro Pro Yearly switch flow', () => {
     replies = [{ status: 409, body: { error: 'UPGRADE_IN_PROGRESS' } }];
     await runProBusinessUpgradeFlow({
       ...options(),
-      apiBase: 'https://app.penoptes.space/api',
+      apiBase: 'https://app.panoptes.space/api',
       planDisplayName: 'Pro Monthly',
     });
     expect(fellBack).toBe(true);

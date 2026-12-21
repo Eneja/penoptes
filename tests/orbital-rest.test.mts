@@ -129,9 +129,9 @@ describe('point passes over REST', () => {
   });
 
   it('computes and caches on the 0.01-degree cell and names the point used', async () => {
-    assert.deepEqual(parsePoint(new Request('https://api.penoptes.space/api/orbital/v1/get-point-passes?lat=0&lon=31.2')), { lat: 0, lon: 31.2 }, 'an explicit zero is the equator');
-    const a = parsePoint(new Request('https://api.penoptes.space/api/orbital/v1/get-point-passes?lat=39.7392&lon=-104.9903'));
-    const b = parsePoint(new Request('https://api.penoptes.space/api/orbital/v1/get-point-passes?lat=39.7449&lon=-104.9851'));
+    assert.deepEqual(parsePoint(new Request('https://api.panoptes.space/api/orbital/v1/get-point-passes?lat=0&lon=31.2')), { lat: 0, lon: 31.2 }, 'an explicit zero is the equator');
+    const a = parsePoint(new Request('https://api.panoptes.space/api/orbital/v1/get-point-passes?lat=39.7392&lon=-104.9903'));
+    const b = parsePoint(new Request('https://api.panoptes.space/api/orbital/v1/get-point-passes?lat=39.7449&lon=-104.9851'));
     assert.deepEqual(a, { lat: 39.74, lon: -104.99 });
     assert.deepEqual(b, a);
     assert.equal(pointPassesCacheKey(a), pointPassesCacheKey(b));
@@ -150,7 +150,7 @@ describe('point passes over REST', () => {
     globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => fake.fetch(String(input instanceof Request ? input.url : input), init)) as typeof fetch;
     try {
       const handler = route('/api/orbital/v1/get-point-passes');
-      const url = 'https://api.penoptes.space/api/orbital/v1/get-point-passes?lat=39.74&lon=-104.99';
+      const url = 'https://api.panoptes.space/api/orbital/v1/get-point-passes?lat=39.74&lon=-104.99';
       const statuses = await Promise.all([handler(new Request(url)), handler(new Request(url))].map(async (res) => (await res).status));
       assert.deepEqual(statuses, [200, 200]);
     } finally {
@@ -173,13 +173,13 @@ describe('point passes over REST', () => {
   it('answers invalid caller input with 400, never 500', async () => {
     const handler = route('/api/orbital/v1/get-point-passes');
     for (const query of ['lon=31.2', 'lat=12', '', 'lat=91&lon=0', 'lat=-90.5&lon=0', 'lat=0&lon=180.01', 'lat=abc&lon=0', 'lat=&lon=0', 'lat=Infinity&lon=0']) {
-      const res = await handler(new Request(`https://api.penoptes.space/api/orbital/v1/get-point-passes?${query}`));
+      const res = await handler(new Request(`https://api.panoptes.space/api/orbital/v1/get-point-passes?${query}`));
       assert.equal(res.status, 400, query);
       assert.ok(Array.isArray((await res.json()).violations), query);
     }
     const country = route('/api/orbital/v1/get-country-imagery-evidence');
     for (const query of ['', 'country_code=ukr', 'country_code=UKR', 'country_code=U1']) {
-      assert.equal((await country(new Request(`https://api.penoptes.space/api/orbital/v1/get-country-imagery-evidence?${query}`))).status, 400, query);
+      assert.equal((await country(new Request(`https://api.panoptes.space/api/orbital/v1/get-country-imagery-evidence?${query}`))).status, 400, query);
     }
   });
 

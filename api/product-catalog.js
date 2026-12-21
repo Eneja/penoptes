@@ -56,7 +56,7 @@ function json(body, status, cors, cacheControl, source) {
 }
 
 function withPublicFacts(payload) {
-  // Penoptes is invite-only and has no paid plans. Keep the tier list shape
+  // Panoptes is invite-only and has no paid plans. Keep the tier list shape
   // for readers, and leave out prices, payment product IDs, and plan offers.
   void payload;
   return {
@@ -64,14 +64,14 @@ function withPublicFacts(payload) {
     tiers: [{
       id: 'access',
       name: 'Access',
-      description: 'Penoptes is private and invite-only. Enter an account access code or a guest key at https://app.penoptes.space/access.',
+      description: 'Panoptes is private and invite-only. Enter an account access code or a guest key at https://app.panoptes.space/access.',
     }],
     plans: [{
       planKey: 'access',
       name: 'Access',
       price: null,
-      url: 'https://app.penoptes.space/access',
-      description: 'Penoptes is private and invite-only. An account access code unlocks the full features for an invited account, and a guest key unlocks Pro panels and AI in one browser.',
+      url: 'https://app.panoptes.space/access',
+      description: 'Panoptes is private and invite-only. An account access code unlocks the full features for an invited account, and a guest key unlocks Pro panels and AI in one browser.',
     }],
     priceSource: 'access',
     capabilities: PUBLIC_INVENTORY_FACTS.capabilities,

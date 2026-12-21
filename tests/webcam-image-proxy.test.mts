@@ -296,7 +296,7 @@ describe('Windy webcam image proxy access contract', () => {
     __resetRateLimitForTest();
 
     const response = await checkEndpointRateLimit(
-      new Request(`https://penoptes.space${WEBCAM_IMAGE_PATH}`),
+      new Request(`https://panoptes.space${WEBCAM_IMAGE_PATH}`),
       WEBCAM_IMAGE_PATH,
       {},
     );
@@ -323,9 +323,9 @@ describe('Windy webcam image proxy access contract', () => {
       },
     }]);
 
-    const response = await gateway(new Request(`https://penoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
+    const response = await gateway(new Request(`https://panoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         Cookie: `wm-session=${token}`,
       },
     }));
@@ -421,9 +421,9 @@ describe('Windy webcam image proxy access contract', () => {
     assert.equal(PUBLIC_NO_AUTH_RPC_PATHS.has(WEBCAM_IMAGE_PATH), false);
     assert.equal(PREMIUM_RPC_PATHS.has(WEBCAM_IMAGE_PATH), false);
 
-    const response = await gateway(new Request(`https://penoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
+    const response = await gateway(new Request(`https://panoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         'X-WorldMonitor-Key': token,
       },
     }));
@@ -431,9 +431,9 @@ describe('Windy webcam image proxy access contract', () => {
     assert.equal(response.status, 200);
     assert.equal(handlerCalls, 1);
 
-    const cookieResponse = await gateway(new Request(`https://penoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
+    const cookieResponse = await gateway(new Request(`https://panoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         Cookie: `wm-session=${token}`,
       },
     }));
@@ -441,8 +441,8 @@ describe('Windy webcam image proxy access contract', () => {
     assert.equal(cookieResponse.status, 200);
     assert.equal(handlerCalls, 2);
 
-    const unauthenticatedResponse = await gateway(new Request(`https://penoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
-      headers: { Origin: 'https://penoptes.space' },
+    const unauthenticatedResponse = await gateway(new Request(`https://panoptes.space${WEBCAM_IMAGE_PATH}?webcam_id=camera-123`, {
+      headers: { Origin: 'https://panoptes.space' },
     }));
 
     assert.equal(unauthenticatedResponse.status, 401);

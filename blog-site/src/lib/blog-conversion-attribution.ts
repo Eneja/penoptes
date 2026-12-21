@@ -11,10 +11,10 @@ export const BLOG_CONVERSION_MEDIUM = 'owned-content';
 export type BlogProductDestination = Exclude<ContentDestination, 'unknown'>;
 
 export const BLOG_PRODUCT_URLS: Record<BlogProductDestination, string> = {
-  dashboard: 'https://app.penoptes.space/dashboard',
-  pro: 'https://app.penoptes.space/pro',
-  api: 'https://app.penoptes.space/docs/api-reference',
-  mcp: 'https://app.penoptes.space/docs/mcp-quickstart',
+  dashboard: 'https://app.panoptes.space/dashboard',
+  pro: 'https://app.panoptes.space/pro',
+  api: 'https://app.panoptes.space/docs/api-reference',
+  mcp: 'https://app.panoptes.space/docs/mcp-quickstart',
 };
 
 /**

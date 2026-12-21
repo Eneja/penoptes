@@ -43,10 +43,10 @@ const FREE_FEATURES = {
 };
 
 function bearerRequest(): Request {
-  return new Request("https://app.penoptes.space/api/widget-agent", {
+  return new Request("https://app.panoptes.space/api/widget-agent", {
     method: "POST",
     headers: {
-      Origin: "https://app.penoptes.space",
+      Origin: "https://app.panoptes.space",
       "Content-Type": "application/json",
       Authorization: "Bearer test-session-token",
     },
@@ -74,7 +74,7 @@ describe("widget-agent billing-verification denial (#4771)", () => {
     expect(res.status).toBe(503);
     expect(res.headers.get("X-Billing-Verification")).toBe("renewal_verification_pending");
     expect(res.headers.get("Retry-After")).toBeTruthy();
-    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://app.penoptes.space");
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://app.panoptes.space");
     const body = await res.json();
     expect(body.code).toBe("renewal_verification_pending");
   });

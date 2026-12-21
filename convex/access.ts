@@ -1,5 +1,5 @@
 /**
- * Penoptes invite-only access: account access codes and bare guest keys.
+ * Panoptes invite-only access: account access codes and bare guest keys.
  *
  * Access codes are redeemed by a signed-in Clerk account and grant that
  * account a complimentary entitlement. Guest keys unlock Pro features in one
@@ -382,11 +382,11 @@ export const adminInvite = internalAction({
       headers: {
         Authorization: `Bearer ${secret}`,
         "Content-Type": "application/json",
-        "User-Agent": "Penoptes-Admin/1.0",
+        "User-Agent": "Panoptes-Admin/1.0",
       },
       body: JSON.stringify({
         email_address: email,
-        redirect_url: "https://app.penoptes.space/access",
+        redirect_url: "https://app.panoptes.space/access",
         notify: true,
       }),
     });

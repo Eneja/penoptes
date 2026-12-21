@@ -9,7 +9,7 @@ tags: [nodejs, railway, railpack, desktop, docker, security-release]
 
 The [November 11 Node.js advisory](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases)
 provides fixes in Node 22.23.5, 24.22.3, and 26.13.1. This review inspected
-Penoptes main commit `f3cebf9fa3949daa51e431bb4767199e9692a7f8`.
+Panoptes main commit `f3cebf9fa3949daa51e431bb4767199e9692a7f8`.
 
 ## Confirmed packaging gap
 
@@ -56,7 +56,7 @@ path. The advisory explicitly excludes plain HTTP from CVE-2026-123864.
 Outbound HTTPS use alone does not prove CVE-2026-123877: that defect requires
 reuse of an HTTPS agent across different CA policies. No such request sequence
 was demonstrated. Updating the runtime removes affected core code and bundled
-dependencies; it is not evidence of a successful exploit against Penoptes.
+dependencies; it is not evidence of a successful exploit against Panoptes.
 
 Vercel, Convex, and active Railway runtime versions were not inspected. Updating
 this repository does not update a provider-managed runtime, an existing desktop

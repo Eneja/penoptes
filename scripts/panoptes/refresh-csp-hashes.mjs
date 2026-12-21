@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Replaces CSP script-src hashes of inline scripts that changed since a git
-// revision (default: the commit before the Penoptes rebrand) with their new
+// revision (default: the commit before the Panoptes rebrand) with their new
 // hashes, in vercel.json and every docker/nginx*.conf.
-//   node scripts/penoptes/refresh-csp-hashes.mjs [base-rev]
+//   node scripts/panoptes/refresh-csp-hashes.mjs [base-rev]
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

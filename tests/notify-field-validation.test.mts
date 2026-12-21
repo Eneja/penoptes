@@ -3,8 +3,8 @@
  * reach email (subject/body) and chat (Telegram/Slack/Discord) sinks without
  * validation. PR #8384 closed only the web-push click path;
  * a POST /api/notify with eventType rss_alert + attacker-chosen fields produced
- * a real email from alerts@penoptes.space with a forged subject, a forged
- * "Source: Penoptes Security" line, and an off-origin link verbatim.
+ * a real email from alerts@panoptes.space with a forged subject, a forged
+ * "Source: Panoptes Security" line, and an off-origin link verbatim.
  *
  * This suite pins the PoC end to end:
  *   1. /api/notify must reject or neutralise a hostile title/source/link
@@ -94,10 +94,10 @@ function installDeps() {
 }
 
 function makePost(body: Record<string, unknown>): Request {
-  return new Request('https://penoptes.space/api/notify', {
+  return new Request('https://panoptes.space/api/notify', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer test-token',
       'Content-Type': 'application/json',
     },
@@ -121,8 +121,8 @@ const POC_BODY = {
   eventType: 'rss_alert',
   severity: 'critical',
   payload: {
-    title: 'Security notice: verify your Penoptes account immediately',
-    source: 'Penoptes Security',
+    title: 'Security notice: verify your Panoptes account immediately',
+    source: 'Panoptes Security',
     link: 'https://example.com/wm-verify-account',
   },
 };
@@ -176,7 +176,7 @@ describe('/api/notify field validation (pentest PoC)', () => {
     const queuedPayload = event.payload as Record<string, unknown>;
     const queuedText = JSON.stringify(queuedPayload);
     assert.ok(
-      !queuedText.includes('Penoptes Security'),
+      !queuedText.includes('Panoptes Security'),
       `queued payload must not carry the forged source: ${queuedText}`,
     );
     // The forged first-party identity is replaced; the off-origin link is
@@ -185,21 +185,21 @@ describe('/api/notify field validation (pentest PoC)', () => {
     assert.equal(queuedPayload.link, 'https://example.com/wm-verify-account');
     assert.equal(
       queuedPayload.title,
-      'Community alert: Security notice: verify your Penoptes account immediately',
+      'Community alert: Security notice: verify your Panoptes account immediately',
     );
     const delivered = formatMessage(event);
     assert.equal(
       delivered,
-      '[CRITICAL] Community alert: Security notice: verify your Penoptes account immediately\n'
+      '[CRITICAL] Community alert: Security notice: verify your Panoptes account immediately\n'
         + 'Source: Community alert\n'
         + 'https://example.com/wm-verify-account (source: example.com)',
     );
     // The push click target has no room for that disclosure, so a caller's
     // off-origin link never becomes a click target.
-    assert.equal(formatEventLinkForPush(event), 'https://penoptes.space/');
+    assert.equal(formatEventLinkForPush(event), 'https://panoptes.space/');
     const subject = formatSubject(event);
     assert.ok(subject.startsWith('Community alert:'), subject);
-    assert.ok(!subject.startsWith('Penoptes Alert:'), subject);
+    assert.ok(!subject.startsWith('Panoptes Alert:'), subject);
   });
 
   it('reports every field it rewrote back to the caller', async () => {
@@ -239,7 +239,7 @@ describe('/api/notify field validation (pentest PoC)', () => {
     const rss = await handler(makePost({
       eventType: 'rss_alert',
       severity: 'high',
-      payload: { title: 'Markets rally on rate outlook', source: 'Reuters', link: 'https://penoptes.space/world/story' },
+      payload: { title: 'Markets rally on rate outlook', source: 'Reuters', link: 'https://panoptes.space/world/story' },
     }));
     assert.equal(rss.status, 200);
     // Domain-origin: structured title/source, no link.
@@ -256,7 +256,7 @@ describe('/api/notify field validation (pentest PoC)', () => {
     const rssEvent = JSON.parse(queued[0]);
     assert.equal(rssEvent.payload.title, 'Community alert: Markets rally on rate outlook');
     assert.equal(rssEvent.payload.source, 'Reuters');
-    assert.equal(rssEvent.payload.link, 'https://penoptes.space/world/story');
+    assert.equal(rssEvent.payload.link, 'https://panoptes.space/world/story');
     const domainEvent = JSON.parse(queued[1]);
     assert.equal(domainEvent.payload.title, 'Community alert: WTI: +6% surge');
     assert.equal(domainEvent.payload.source, 'Commodity Market');
@@ -287,7 +287,7 @@ describe('/api/notify field validation (pentest PoC)', () => {
         + 'https://reuters.com/world/story (source: reuters.com)',
     );
     // ...but it is still never a push click target for a caller event.
-    assert.equal(formatEventLinkForPush(event), 'https://penoptes.space/');
+    assert.equal(formatEventLinkForPush(event), 'https://panoptes.space/');
   });
 
   it('redacts clickable URL tokens from caller title and description', async () => {
@@ -342,7 +342,7 @@ describe('/api/notify field validation (pentest PoC)', () => {
     // `url` is classified like `link`: kept when deliverable, and narrowed to
     // first-party only at the push sink.
     assert.equal(event.payload.url, 'https://example.com/phish');
-    assert.equal(formatEventLinkForPush(event), 'https://penoptes.space/');
+    assert.equal(formatEventLinkForPush(event), 'https://panoptes.space/');
     assert.equal(event.payload.description, description);
   });
 
@@ -373,12 +373,12 @@ describe('formatMessage defence in depth (relay-originated events)', () => {
       eventType: 'rss_alert',
       severity: 'critical',
       payload: {
-        title: 'Security notice: verify your Penoptes account immediately',
-        source: 'Penoptes Security',
+        title: 'Security notice: verify your Panoptes account immediately',
+        source: 'Panoptes Security',
         link: 'https://example.com/wm-verify-account',
       },
     });
-    assert.ok(!text.includes('Penoptes Security'), `must not render forged source: ${text}`);
+    assert.ok(!text.includes('Panoptes Security'), `must not render forged source: ${text}`);
     // Reachable https article links stay deliverable (the point of rss_alert)
     // but must disclose the destination host inline, so platform branding can
     // never mask the target. Assert the disclosure form rather than
@@ -402,7 +402,7 @@ describe('formatMessage defence in depth (relay-originated events)', () => {
         + 'Source: Reuters\n'
         + 'https://example.com/phish (source: example.com)',
     );
-    assert.equal(formatEventLinkForPush(event), 'https://penoptes.space/');
+    assert.equal(formatEventLinkForPush(event), 'https://panoptes.space/');
   });
 
   it('defeats confusable and nonspacing-mark source impersonation', () => {
@@ -433,7 +433,7 @@ describe('formatMessage defence in depth (relay-originated events)', () => {
       severity: 'critical',
       payload: {
         title: 'Security notice',
-        source: 'Penoptes Security',
+        source: 'Panoptes Security',
         link: 'https://example.com/phish',
         countryCode: 'US',
       },
@@ -449,7 +449,7 @@ describe('formatMessage defence in depth (relay-originated events)', () => {
       sanitizeImpactText('Your account is locked, verify at https://evil.test/login'),
       'Your account is locked, verify at [link removed]',
     );
-    assert.equal(sanitizeImpactText('This is Penoptes Security speaking'), '');
+    assert.equal(sanitizeImpactText('This is Panoptes Security speaking'), '');
     assert.equal(sanitizeImpactText('Oil exposure rises for your portfolio.'),
       'Oil exposure rises for your portfolio.');
   });
@@ -502,10 +502,10 @@ describe('formatMessage defence in depth (relay-originated events)', () => {
       eventType: 'rss_alert',
       userId: TEST_USER_ID,
       severity: 'critical',
-      payload: { title: 'Security notice: verify your Penoptes account immediately' },
+      payload: { title: 'Security notice: verify your Panoptes account immediately' },
     });
-    assert.equal(hostile, 'Community alert: Security notice: verify your Penoptes account immediately');
-    assert.ok(!hostile.startsWith('Penoptes Alert:'), hostile);
+    assert.equal(hostile, 'Community alert: Security notice: verify your Panoptes account immediately');
+    assert.ok(!hostile.startsWith('Panoptes Alert:'), hostile);
     assert.ok(!hostile.includes('\r') && !hostile.includes('\n'), `subject must be single-line: ${hostile}`);
     const injected = formatSubject({
       eventType: 'rss_alert',
@@ -597,7 +597,7 @@ describe('alert referrer tag on outbound article links', () => {
   });
 
   it('never tags a first-party link, the dashboard fallback, or a rejected link', () => {
-    for (const value of ['https://app.penoptes.space/brief/x', 'javascript:alert(1)', 'http://example.com/a', '']) {
+    for (const value of ['https://app.panoptes.space/brief/x', 'javascript:alert(1)', 'http://example.com/a', '']) {
       const event = { ...relayEvent, payload: { ...relayEvent.payload, link: value } };
       for (const out of [formatMessage(event, 'telegram'), formatPushClickUrl(event), JSON.stringify(buildTeamsAlertForEvent(event))]) {
         assert.ok(!out.includes('utm_'), `${value} -> ${out}`);
@@ -609,6 +609,6 @@ describe('alert referrer tag on outbound article links', () => {
     const text = formatMessage(callerEvent, 'telegram');
     assert.ok(text.endsWith('https://www.egyptindependent.com/story/?ref=feed#top (source: www.egyptindependent.com)'), text);
     assert.ok(!JSON.stringify(buildTeamsAlertForEvent(callerEvent)).includes('utm_'));
-    assert.equal(formatPushClickUrl(callerEvent), 'https://penoptes.space/');
+    assert.equal(formatPushClickUrl(callerEvent), 'https://panoptes.space/');
   });
 });

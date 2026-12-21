@@ -65,7 +65,7 @@ export default async function handler(req: Request, ctx?: { waitUntil: (p: Promi
     // window is bounded by NOT_APPLICABLE_VERIFICATION_TTL_SECONDS instead.
     const { billingDenial } = proAccess;
     if (billingDenial) return billingDenial;
-    return new Response(JSON.stringify({ error: 'pro_required', message: 'Slack notifications are available on the Pro plan.', upgradeUrl: 'https://app.penoptes.space/access' }), { status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+    return new Response(JSON.stringify({ error: 'pro_required', message: 'Slack notifications are available on the Pro plan.', upgradeUrl: 'https://app.panoptes.space/access' }), { status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
   }
 
   const rateLimitResponse = await checkRateLimit(req, corsHeaders, {

@@ -95,7 +95,7 @@ export const FEEDBACK_TOOLS: ToolDef[] = [
     // stated in api/mcp/types.ts and pinned by tests/mcp-free-tier-subset.
     _freeTier: true,
     description:
-      'Stores one report for the Penoptes maintainers about a bug, a missing capability, wrong or stale data, or a security concern, and returns its reportId and status. ' +
+      'Stores one report for the Panoptes maintainers about a bug, a missing capability, wrong or stale data, or a security concern, and returns its reportId and status. ' +
       'requestId links the report to a failing call. Nothing is published and no reply is sent. ' +
       'Credentials and email addresses are redacted before storage; secrets and personal data do not belong in a report. ' +
       `Vulnerability details belong in the private advisory form at ${FEEDBACK_ADVISORY_URL}; kind security only flags that one exists. ` +

@@ -1,9 +1,9 @@
 {
   "shell": {
-    "documentTitle": "Penoptes — Dashibodi ya Ujasusi ya Ulimwenguni ya Wakati Halisi",
+    "documentTitle": "Panoptes — Dashibodi ya Ujasusi ya Ulimwenguni ya Wakati Halisi",
     "metaDescription": "Jukwaa la hekima halisi duniani kote. Linajulikana katika WIRED. Linalotumiwa na watu 2M+ katika nchi 190. Mizozo, soko, kijeshi, ujumbe halisi unaotoka kwa wenyeji katika mandhari moja.",
     "offlineTitle": "Uko Nje ya Mtandao",
-    "offlineMessage": "Penoptes inahitaji muunganisho wa intaneti kwa data ya wakati halisi ya kijasusi.",
+    "offlineMessage": "Panoptes inahitaji muunganisho wa intaneti kwa data ya wakati halisi ya kijasusi.",
     "offlineRetry": "Jaribu tena"
   },
   "widgets": {
@@ -41,12 +41,12 @@
     "phaseError": "Hitilafu",
     "previewCheckingHeading": "Kuunganisha kijenzi cha wijeti",
     "previewReadyHeading": "Eleza wijeti unayotaka",
-    "previewFetchingHeading": "Inaleta data ya moja kwa moja ya Penoptes",
+    "previewFetchingHeading": "Inaleta data ya moja kwa moja ya Panoptes",
     "previewComposingHeading": "Kuunda mpangilio wa wijeti",
     "previewErrorHeading": "Onyesho la kuchungulia linahitaji umakini",
     "previewCheckingCopy": "Tunathibitisha ufunguo wako wa wijeti na upatikanaji wa mandharinyuma kabla ya kuwezesha utengenezaji.",
     "previewReadyCopy": "Tumia mfano wa papo hapo au ueleze mwonekano halisi wa moja kwa moja unaotaka. Onyesho la kuchungulia litasasishwa hapa kabla ya kulihifadhi.",
-    "previewFetchingCopy": "Wakala anapiga simu kwenye sehemu za mwisho za Penoptes zilizoidhinishwa na kuunda mkusanyiko wa data wa wijeti.",
+    "previewFetchingCopy": "Wakala anapiga simu kwenye sehemu za mwisho za Panoptes zilizoidhinishwa na kuunda mkusanyiko wa data wa wijeti.",
     "previewComposingCopy": "Onyesho la kuchungulia linaonyesha data ya moja kwa moja na mitindo ya dashibodi ya hivi punde.",
     "previewErrorCopy": "Rekebisha suala hilo, kisha ujaribu tena. Wijeti zako zilizopo hazijaathiriwa.",
     "createInteractive": "Unda Wijeti inayoingiliana",
@@ -829,7 +829,7 @@
         "configured": "Mipangilio ya Eneo-kazi imesanidiwa",
         "needsKeys": "Sanidi vitufe vya API ili kufungua vipengele",
         "some": "Baadhi ya vipengele vinahitaji funguo za API",
-        "pro": "Penoptes Pro inatumika"
+        "pro": "Panoptes Pro inatumika"
       },
       "summary": {
         "desktop": "Hali ya eneo-kazi",
@@ -859,9 +859,9 @@
         "OLLAMA_API_URL": "k.m. http://127.0.0.1:11434 (Ollama) au http://127.0.0.1:1234/v1 (LM Studio) - Mwisho unaoendana na OpenAI.",
         "OLLAMA_MODEL": "k.m. llama3.1:8b - lebo ya mfano ya kutumia kwa muhtasari."
       },
-      "proCloud": "Vipengele bila ufunguo wa API wa ndani hutumia data ya wingu la Penoptes.",
-      "skipSetupPro": "Ruka usanidi: ingia kwa Penoptes Pro ili kutumia data ya wingu badala ya ufunguo wako wa API.",
-      "getPro": "Pata Penoptes Pro"
+      "proCloud": "Vipengele bila ufunguo wa API wa ndani hutumia data ya wingu la Panoptes.",
+      "skipSetupPro": "Ruka usanidi: ingia kwa Panoptes Pro ili kutumia data ya wingu badala ya ufunguo wako wa API.",
+      "getPro": "Pata Panoptes Pro"
     },
     "settingsWindow": {
       "shellTitle": "Mipangilio ya Ufuatiliaji Ulimwenguni",
@@ -887,7 +887,7 @@
         "apiKey": {
           "title": "Ufunguo wa Desktop",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Kwa matolani bila kuingia. Pro: tengeneza mmoja katika Settings → API Keys kwenye wavuti; vifunguo vya mpango wa API pia vinafanya kazi. Kwa matumizi yako; uwekaji wa pamoja au wa umma unahitaji mpango wa API. Msaada: penoptes.space/docs/api-keys"
+          "description": "Kwa matolani bila kuingia. Pro: tengeneza mmoja katika Settings → API Keys kwenye wavuti; vifunguo vya mpango wa API pia vinafanya kazi. Kwa matumizi yako; uwekaji wa pamoja au wa umma unahitaji mpango wa API. Msaada: panoptes.space/docs/api-keys"
         },
         "dividerOr": "AU",
         "register": {
@@ -1247,7 +1247,7 @@
       "storageUnavailable": "Uchezaji upya haupatikani kwa sababu kivinjari hiki kinazuia hifadhi ya tovuti. Ruhusu data ya tovuti kwa tovuti hii ili kuanza kuhifadhi picha za hali."
     },
     "pizzint": {
-      "indexSource": "Faharasa: Penoptes",
+      "indexSource": "Faharasa: Panoptes",
       "venueSource": "data za maeneo:",
       "statusNormal": "KAWAIDA",
       "statusNoData": "HAKUNA DATA",
@@ -2101,7 +2101,7 @@
       "staleReport": "Ripoti iliyopitwa na wakati",
       "reported": "Idadi",
       "period": "Kipindi",
-      "movementNote": "Kila safu huhifadhi chanzo chake, tarehe ya ripoti na kipimo. Idadi ya watu waliopo, waliowasili na matukio ya udhibiti wa mipaka ni vipimo tofauti. Vyanzo vinaweza kuhesabu watu wale wale; usijumlishe idadi zao. Penoptes huunda mwonekano huu kutoka vyanzo vilivyounganishwa; hii haimaanishi uidhinishaji na watoa data.",
+      "movementNote": "Kila safu huhifadhi chanzo chake, tarehe ya ripoti na kipimo. Idadi ya watu waliopo, waliowasili na matukio ya udhibiti wa mipaka ni vipimo tofauti. Vyanzo vinaweza kuhesabu watu wale wale; usijumlishe idadi zao. Panoptes huunda mwonekano huu kutoka vyanzo vilivyounganishwa; hii haimaanishi uidhinishaji na watoa data.",
       "recent": "Hivi karibuni",
       "last30Days": "Siku 30 za mwisho",
       "newThisWeek": "Mpya wiki hii",
@@ -2620,7 +2620,7 @@
       "translate": "Tafsiri"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Mchambuzi wa WM</strong> Mchambuzi wa AI aliye na muktadha wa moja kwa moja katika nyanja za jiografia, soko, kijeshi na kiuchumi. Inaendeshwa na Claude na data ya wakati halisi iliyoingizwa kutoka kwa milisho inayotumika ya Penoptes."
+      "infoTooltip": "<strong>Mchambuzi wa WM</strong> Mchambuzi wa AI aliye na muktadha wa moja kwa moja katika nyanja za jiografia, soko, kijeshi na kiuchumi. Inaendeshwa na Claude na data ya wakati halisi iliyoingizwa kutoka kwa milisho inayotumika ya Panoptes."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Maamuzi ya sehemu halisi kwa wiki kwa wafanyabiashara wa biashara, wanamvua mikakati kubwa na wanamvua mikakati wadogo katika soko la bidhaa na soko la fedha. Chanzo ni ripoti ya Commodity Futures Trading Commission Commitments of Traders, inayochapishwa Ijumaa."
@@ -2708,7 +2708,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Kutolewa kwa uchumi wa jumla kulingana na ratiba: fahirisi ya bei ya watumiaji, mapato yasiyo na shambani, jumla ya bidhaa za ndani, fahirisi ya wanajasama wa ununuzi, na maamuzi ya benki kuu. Inaonyesha mkutano wa makadirio na halisi na iliyopita. Matukio ya athari kuu yanazingatiwa. Chanzo: wanatolea data ya uchumi."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes uwiano wa mikakati ya juu-ya mavuno kwa Hazina za muda mrefu, iliyosasushwa kwa mabadiliko ya sehemu halisi na sehemu ya juu-ya mavuno: (HYG / TLT) / (VIX × Sehemu ya juu-ya mavuno / 100). Hii sio Kansas City Fed Financial Stress Index. Kusoma kwa 1.5 au zaidi ni mkazo mdogo; chini ya 0.3 ni mkazo mkubwa.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Panoptes uwiano wa mikakati ya juu-ya mavuno kwa Hazina za muda mrefu, iliyosasushwa kwa mabadiliko ya sehemu halisi na sehemu ya juu-ya mavuno: (HYG / TLT) / (VIX × Sehemu ya juu-ya mavuno / 100). Hii sio Kansas City Fed Financial Stress Index. Kusoma kwa 1.5 au zaidi ni mkazo mdogo; chini ya 0.3 ni mkazo mkubwa.",
       "title": "Kiashiria cha Dhiki ya Kifedha",
       "usFsiValue": "Thamani ya US Financial Stress Indicator",
       "asOf": "kufikia {{date}}",
@@ -2796,7 +2796,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> Wamarekani, eneo la euro na viashiria vya bei ya China, shughuli, sera na fedha. China inahitaji kufuatiliwa kwa sasa. Kila tile inaonyesha chanzo chake na tarehe ya uchunguzi."
     },
     "monitors": {
-      "infoTooltip": "<strong>Vichunguzi vya Neno Muhimu</strong> Ongeza neno lolote ili kufuatilia kutajwa kwa habari za moja kwa moja kwenye vyanzo vyote vya Penoptes. Matokeo husasishwa katika muda halisi huku makala yanayolingana yanapomezwa."
+      "infoTooltip": "<strong>Vichunguzi vya Neno Muhimu</strong> Ongeza neno lolote ili kufuatilia kutajwa kwa habari za moja kwa moja kwenye vyanzo vyote vya Panoptes. Matokeo husasishwa katika muda halisi huku makala yanayolingana yanapomezwa."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Sehemu ya kuzalisha umeme kutoka kwa nishati inayoweza kubalika kwa eneo na mwaka, pamoja na uwezo uliowekwa wa Wamarekani kwa jua, upepo, na kola (MW). Vyanzo: World Bank (EG.ELC.RNEW.ZS) na US Energy Information Administration."
@@ -2819,7 +2819,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Muhtasari wa AI kila siku kwa barua pepe au Slack",
-      "tagline": "pamoja na Penoptes Analyst, sheria za arifa na MCP kwa Claude",
+      "tagline": "pamoja na Panoptes Analyst, sheria za arifa na MCP kwa Claude",
       "cta": "Weka msimbo wa ufikiaji →",
       "dismiss": "Ondoa",
       "promoBadge": "UFIKIAJI",
@@ -3080,7 +3080,7 @@
       "refreshStatus": "Onyesha upya hali",
       "renewalFailedDesc": "Hatukuweza kuthibitisha ufikiaji wako. Weka msimbo wa ufikiaji au wasiliana na usaidizi ikiwa tatizo linaendelea.",
       "manageBilling": "Weka msimbo wa ufikiaji",
-      "lapsedDesc": "Ufikiaji wako wa Penoptes umeisha. Weka msimbo wa ufikiaji ili kupata ufikiaji tena.",
+      "lapsedDesc": "Ufikiaji wako wa Panoptes umeisha. Weka msimbo wa ufikiaji ili kupata ufikiaji tena.",
       "resubscribe": "Weka msimbo wa ufikiaji",
       "billingEmailBouncedMessage": "Barua pepe za malipo kwa {{email}} zinarudishwa. Sasisha barua pepe yako ya malipo ili upokee risiti na arifa za malipo.",
       "fixBillingEmail": "Rekebisha barua pepe ya malipo",
@@ -3156,7 +3156,7 @@
           }
         },
         "about": {
-          "heading": "Kitu kimoja tu: utatumia Penoptes kwa nini?",
+          "heading": "Kitu kimoja tu: utatumia Panoptes kwa nini?",
           "body": "Majibu matatu ya haraka yatatusaidia kujenga zana sahihi kwako. Ruka yoyote unayotaka.",
           "confirmCta": "Hifadhi majibu yangu",
           "confirming": "Inakusubirisha…",
@@ -3320,7 +3320,7 @@
       "global": "Fahirisi ya mwezi ya FAO duniani"
     },
     "aboutYou": {
-      "title": "Tusaidie kujenga Penoptes kwa ajili yako",
+      "title": "Tusaidie kujenga Panoptes kwa ajili yako",
       "ariaLabel": "Kuhusu wewe",
       "progress": "{{current}} ya {{total}}",
       "skip": "Ruka",
@@ -3332,7 +3332,7 @@
       "thanks": "Asante. Hii inasaidia sisi kuamua nini cha kujenga ijayo.",
       "questions": {
         "primaryUse": {
-          "label": "Kwa nini kwa kawaida unatumia Penoptes?",
+          "label": "Kwa nini kwa kawaida unatumia Panoptes?",
           "options": {
             "news": "Habari na matukio ya dunia",
             "markets": "Soko na biashara",
@@ -3374,13 +3374,13 @@
           }
         },
         "alternative": {
-          "label": "Utakavyo tumia iwapo Penoptes haisogezwi?",
+          "label": "Utakavyo tumia iwapo Panoptes haisogezwi?",
           "placeholder": "Sehemu inayochagua"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Unafurahia Penoptes?",
+      "title": "Unafurahia Panoptes?",
       "body": "Nyota kwenye GitHub inasaidia watu wengine kuipata.",
       "star": "Weka nyota kwenye GitHub",
       "dismiss": "Funga na usiulize tena"
@@ -3541,7 +3541,7 @@
       "loadingStories": "Inapakia uripoti kutoka kwa mipasho ya habari…",
       "noStories": "Hakuna habari iliyoripotiwa bado na vyombo 3 au zaidi.",
       "storyMethodCluster": "Kila habari inakusanya vichwa vya habari vya kundi moja la habari. Huonekana tu habari zilizoripotiwa na vyombo 3 au zaidi tofauti.",
-      "storyMethodGroups": "Makundi ya vyombo yanatoka kwenye orodha ya vyanzo iliyokaguliwa ya Penoptes: kwanza uhusiano na serikali, kisha aina ya chombo.",
+      "storyMethodGroups": "Makundi ya vyombo yanatoka kwenye orodha ya vyanzo iliyokaguliwa ya Panoptes: kwanza uhusiano na serikali, kisha aina ya chombo.",
       "storyMethodNoCoverage": "\"Hakuna uripoti\" inaorodhesha makundi yaliyoripoti habari nyingine za sasa lakini si hii.",
       "storyMethodWording": "\"Maneno tofauti\" huweka alama kichwa cha habari kinachotumia maneno kadhaa ambayo hakuna chombo kingine kilichoyatumia kwa habari hiyo. Hulinganishwa vichwa vya habari vya lugha kuu ya habari pekee.",
       "coveredBy": "Imeripotiwa na",
@@ -3730,7 +3730,7 @@
         "copied": "Ilinakiliwa.",
         "copyFailed": "Kunakili kumefeli. Chagua maandishi ili kuynakili."
       },
-      "firstSeenNote": "Hii ni tarehe ya mapema zaidi inayopatikana ya kiashiria kutoka kwa milisho au uchunguzi wa Penoptes; inaweza kutofautiana na tarehe ya chanzo kilichoorodheshwa."
+      "firstSeenNote": "Hii ni tarehe ya mapema zaidi inayopatikana ya kiashiria kutoka kwa milisho au uchunguzi wa Panoptes; inaweza kutofautiana na tarehe ya chanzo kilichoorodheshwa."
     },
     "nuclear": {
       "types": {
@@ -4871,9 +4871,9 @@
     "followGlobalFontScale": "Tumia kiwango cha ulimwengu",
     "selfHostKey": {
       "heading": "Funguo ya Kompyuta",
-      "description": "Fungua Pro kwenye dashboard hii kwa kutumia funguo yako ya kompyuta. Tengeneza funguo moja kwenye penoptes.space chini ya Settings → API Keys → Create desktop key.",
-      "relay": "Funguo inakwenda kwa seva ya uongozaji huu, ambayo inakamatia maombi yako ya Pro kwa Penoptes. Matumizi yanakokotwa kwa ujinga wa funguo ya kompyuta ya akaunti yako, sawa na programu ya kompyuta.",
-      "trust": "Ikiwa mtu mwingine anatumia uongozaji huu, tengeneza funguo tofauti ya kompyuta kwake. Unaweza kuikataa kwenye penoptes.space wakati wowote.",
+      "description": "Fungua Pro kwenye dashboard hii kwa kutumia funguo yako ya kompyuta. Tengeneza funguo moja kwenye panoptes.space chini ya Settings → API Keys → Create desktop key.",
+      "relay": "Funguo inakwenda kwa seva ya uongozaji huu, ambayo inakamatia maombi yako ya Pro kwa Panoptes. Matumizi yanakokotwa kwa ujinga wa funguo ya kompyuta ya akaunti yako, sawa na programu ya kompyuta.",
+      "trust": "Ikiwa mtu mwingine anatumia uongozaji huu, tengeneza funguo tofauti ya kompyuta kwake. Unaweza kuikataa kwenye panoptes.space wakati wowote.",
       "inputLabel": "Funguo ya Kompyuta",
       "placeholder": "wm_…",
       "save": "Hifadhi funguo",
@@ -4888,7 +4888,7 @@
       "insecure": "Ukurasa huu hautumii HTTPS, kwa hivyo funguo yako itakutembea mtandaoni bila simbuzishi.",
       "insecureConfirm": "Ukurasa huu hautumii HTTPS, kwa hivyo funguo yako itakutembea mtandaoni bila simbuzishi. Itume tu kwenye mtandao unayoamini.",
       "insecureConfirmButton": "Tuma funguo",
-      "staleNote": "Ukagundua uliotangulia hauwezi kufikia Penoptes.",
+      "staleNote": "Ukagundua uliotangulia hauwezi kufikia Panoptes.",
       "disabled": "Mwendeshaji wa uongozaji huu amekamatia funguo za kompyuta.",
       "state": {
         "none": "Hakuna funguo",
@@ -4905,9 +4905,9 @@
         "active": "Pro imefungulwa katika kivinjari hiki.",
         "invalid": "Funguo hii sio halali au imefutwa.",
         "not_desktop_key": "Hii ni funguo ya API. Tumia funguo ya kompyuta badala yake.",
-        "over_cap": "Akaunti ina funguo za kompyuta zaidi kuliko mpango wake unavyoruhusu. Kataa moja kwenye penoptes.space.",
+        "over_cap": "Akaunti ina funguo za kompyuta zaidi kuliko mpango wake unavyoruhusu. Kataa moja kwenye panoptes.space.",
         "lapsed": "Mpango wa Pro wa akaunti sio kamili.",
-        "unavailable": "Haiwezi kufikia Penoptes ili kugundua funguo hii. Jaribu tena baadaye."
+        "unavailable": "Haiwezi kufikia Panoptes ili kugundua funguo hii. Jaribu tena baadaye."
       }
     },
     "productAnalytics": "Uchambuzi wa bidhaa",
@@ -5060,7 +5060,7 @@
       "hotspots": {
         "category": "Habari / maeneo moto ya ujasusi",
         "purpose": "Inaangazia maeneo moto ya jiografia ya kisiasa yanayofuatiliwa na kuinua kiwango chake wakati habari husika na ishara za kuongezeka zinapokutana.",
-        "source": "Rejista ya maeneo moto ya Penoptes, ujasusi wa habari wa RSS na GDELT, upigaji alama wa kuongezeka kwa maeneo moto, shughuli za kijeshi, na muktadha wa kutokuwa na uthabiti wa nchi.",
+        "source": "Rejista ya maeneo moto ya Panoptes, ujasusi wa habari wa RSS na GDELT, upigaji alama wa kuongezeka kwa maeneo moto, shughuli za kijeshi, na muktadha wa kutokuwa na uthabiti wa nchi.",
         "freshness": "Mahali pa maeneo moto pamechaguliwa na pamesimama. Upya wa milisho ya habari hufuatiliwa kivyake. Viwango vya maeneo moto huhesabiwa upya milisho ya habari ya dashibodi inaposasishwa, kwa muda wa karibu dakika 10, wakati ujasusi wa GDELT una bajeti ndefu za mbegu na akiba.",
         "confidence": "Inafaa kama ishara ya uchambuzi wa kwanza, si dai linalofaa kunukuliwa bila kufungua habari za chini na muktadha wa nchi.",
         "limitations": {
@@ -5107,7 +5107,7 @@
       "conflicts": {
         "category": "Migogoro",
         "purpose": "Inaonyesha maeneo ya migogoro yaliyochaguliwa na mipako ya mipaka ya jiografia ya kisiasa ili wachambuzi waelekeze ishara za moja kwa moja dhidi ya maeneo ya mapigano yanayojulikana.",
-        "source": "Rejista ya maeneo ya migogoro ya Penoptes, muktadha wa migogoro wa UCDP na ACLED, na maelezo yaliyoandikwa ya mipaka kama DMZ ya Korea.",
+        "source": "Rejista ya maeneo ya migogoro ya Panoptes, muktadha wa migogoro wa UCDP na ACLED, na maelezo yaliyoandikwa ya mipaka kama DMZ ya Korea.",
         "freshness": "Maeneo ya msingi yamechaguliwa na yamesimama. Ingizo zinazobadilika za matukio ya migogoro hufuatiliwa kivyake kupitia milisho ya ACLED na UCDP na ishara za afya ya huduma.",
         "confidence": "Inafaa kwa mwelekeo wa kijiografia. Peke yake si uthibitisho wa tukio kwa wakati halisi.",
         "limitations": {
@@ -5140,7 +5140,7 @@
       "ais": {
         "category": "Bahari",
         "purpose": "Inaonyesha msongamano wa meli na ishara za usumbufu wa AIS karibu na maji ya kimkakati na vichochoro.",
-        "source": "Picha za papo hapo za rele ya AISStream, huduma ya bahari ya Penoptes, na viainishi vya usumbufu wa vichochoro.",
+        "source": "Picha za papo hapo za rele ya AISStream, huduma ya bahari ya Panoptes, na viainishi vya usumbufu wa vichochoro.",
         "freshness": "Picha za papo hapo za rele ya AIS hujengwa upya kila sekunde 5 kwa chaguo-msingi. Seva inaweza kuhifadhi picha ya msingi ya msongamano kwa dakika 5, na tabaka huzimwa au kuwa kuukuu wakati hati za rele hazipatikani au muunganisho haupatikani.",
         "confidence": "Inafaa kuchuja mambo yasiyo ya kawaida ya bahari, lakini AIS hujiripoti na meli zinaweza kunyamaza.",
         "limitations": {
@@ -5157,7 +5157,7 @@
       "tradeRoutes": {
         "category": "Bahari",
         "purpose": "Huchora njia kuu za kontena, nishati, na mizigo ya wingi kupitia vichochoro vya kimkakati ili kusoma njia ya usumbufu.",
-        "source": "Rejista ya njia za biashara ya Penoptes pamoja na hali ya vichochoro ya mnyororo wa ugavi na muhtasari wa kupita.",
+        "source": "Rejista ya njia za biashara ya Panoptes pamoja na hali ya vichochoro ya mnyororo wa ugavi na muhtasari wa kupita.",
         "freshness": "Jiometri ya njia imesimama. Hali ya vichochoro huangaliwa kila dakika 6 ili data ibaki tayari, na muhtasari wa kupita husasishwa kila dakika 10 kupitia akiba ya mnyororo wa ugavi na njia za rele.",
         "confidence": "Inafaa kwa muktadha wa athari katika kiwango cha njia. Si mlisho wa uelekezaji katika kiwango cha meli.",
         "limitations": {
@@ -5211,7 +5211,7 @@
       "weather": {
         "category": "Hali ya hewa",
         "purpose": "Inaonyesha tahadhari rasmi zinazoendelea za hali mbaya ya hewa kutoka huduma za kitaifa za hali ya hewa, zilizounganishwa katika mlisho mmoja weather:alerts:v1.",
-        "source": "Huduma ya Kitaifa ya Hali ya Hewa ya Marekani (NWS), Environment and Climate Change Canada (ECCC), na mkusanyiko wa CAP wa Kituo cha Taarifa za Hali Mbaya ya Hewa cha WMO (SWIC), unaopandwa kupitia rele ya Penoptes.",
+        "source": "Huduma ya Kitaifa ya Hali ya Hewa ya Marekani (NWS), Environment and Climate Change Canada (ECCC), na mkusanyiko wa CAP wa Kituo cha Taarifa za Hali Mbaya ya Hewa cha WMO (SWIC), unaopandwa kupitia rele ya Panoptes.",
         "freshness": "Tahadhari za NWS, ECCC, na SWIC hupandwa kila dakika 15 na rele na hufuatiliwa dhidi ya bajeti ya upya ya dakika 45.",
         "confidence": "Ina mamlaka kwa tahadhari zinazotolewa na huduma za kitaifa zinazochangia, kulingana na muda wa kuchapishwa kwa chanzo. NWS na ECCC huchorwa kama poligoni. Tahadhari za SWIC zilizo na mahali pa kijiografia huchorwa kwenye kitovu cha nchi cha huduma inayotoa, na alama wazi ya usahihi.",
         "limitations": {
@@ -5228,7 +5228,7 @@
       "canadaRoads": {
         "category": "Usafiri",
         "purpose": "Inaonyesha matukio rasmi ya barabara, arifa, hali, kufungwa, ujenzi, na hatari katika mamlaka za Kanada zinazoungwa mkono.",
-        "source": "Milisho ya mikoa ya Ontario 511, Alberta 511, na Manitoba 511, Vikwazo vya Barabara vya Jiji la Toronto, na DriveBC Open511, vinavyopandwa kupitia Penoptes.",
+        "source": "Milisho ya mikoa ya Ontario 511, Alberta 511, na Manitoba 511, Vikwazo vya Barabara vya Jiji la Toronto, na DriveBC Open511, vinavyopandwa kupitia Panoptes.",
         "freshness": "Ontario, Alberta, na Manitoba 511 hupandwa kila dakika 15 na hufuatiliwa dhidi ya bajeti ya upya ya dakika 45. Vikwazo vya Toronto hupandwa kila saa 2. DriveBC Open511 kila dakika 30.",
         "confidence": "Ina mamlaka kwa wachapishaji wa mikoa na manispaa wanaoungwa mkono, kulingana na muda wa kuchapishwa kwa chanzo na jiometri iliyochorwa.",
         "limitations": {
@@ -5293,7 +5293,7 @@
       "waterways": {
         "category": "Bahari",
         "purpose": "Huweka alama kwenye njia za maji za kimkakati na vichochoro ili ishara za usumbufu zisomwe dhidi ya jiografia thabiti ya bahari.",
-        "source": "Rejista ya njia za maji za kimkakati ya Penoptes na mipako ya hali ya vichochoro ya mnyororo wa ugavi kutoka AIS, maonyo ya NGA, na milisho inayotokana na PortWatch.",
+        "source": "Rejista ya njia za maji za kimkakati ya Panoptes na mipako ya hali ya vichochoro ya mnyororo wa ugavi kutoka AIS, maonyo ya NGA, na milisho inayotokana na PortWatch.",
         "freshness": "Mahali pa njia za maji pamesimama. Hali ya moja kwa moja ya vichochoro huangaliwa kila dakika 6 ili data ibaki tayari, na muhtasari wa kupita husasishwa kila dakika 10 njia ya rele na PortWatch ikiwa nzima.",
         "confidence": "Juu kwa jiografia thabiti. Uhakika wa usumbufu wa moja kwa moja hutegemea milisho saidizi ya AIS, NGA, na PortWatch.",
         "limitations": {
@@ -5310,7 +5310,7 @@
       "ciiChoropleth": {
         "category": "Hatari ya nchi",
         "purpose": "Hupaka nchi kwa alama ya sasa ya Fahirisi ya Kutokuwa na Uthabiti wa Nchi kwa uchambuzi mpana wa hatari ya kimkakati.",
-        "source": "Huduma ya upigaji alama ya Fahirisi ya Kutokuwa na Uthabiti wa Nchi ya Penoptes ikitumia ishara za migogoro, machafuko, tahadhari, mtandao, ufuatiliaji wa meli, usafiri wa anga, matukio ya asili, na habari.",
+        "source": "Huduma ya upigaji alama ya Fahirisi ya Kutokuwa na Uthabiti wa Nchi ya Panoptes ikitumia ishara za migogoro, machafuko, tahadhari, mtandao, ufuatiliaji wa meli, usafiri wa anga, matukio ya asili, na habari.",
         "freshness": "Akiba ya alama za hatari huangaliwa kila dakika 8 ili data ibaki tayari. seed-meta na health.riskScores huonyesha hali hai, iliyopitwa, ya sehemu, au iliyoharibika dhidi ya bajeti ya upya ya dakika 30.",
         "confidence": "Ishara ya modeli iliyounganishwa, si kiwango rasmi cha nchi wala utabiri wa uwezekano.",
         "limitations": {
@@ -5343,7 +5343,7 @@
       "cyberIncidents": {
         "category": "Mtandao",
         "purpose": "Huweka alama kwenye kila nchi ambako shirika liliripotiwa kushambuliwa katika siku 7 zilizopita: uvujaji wa data, ransomware, mashambulizi ya DDoS na uvamizi wa mifumo. Alama ni mwathiriwa, kamwe si mshambuliaji.",
-        "source": "Vichwa vya habari vya muhtasari wa habari wa Penoptes vilivyoainishwa kuwa vya mtandao. Modeli ya lugha hutaja mwathiriwa, nchi yake na aina ya shambulio, na kila alama inaunganisha vichwa vya habari ilikotoka.",
+        "source": "Vichwa vya habari vya muhtasari wa habari wa Panoptes vilivyoainishwa kuwa vya mtandao. Modeli ya lugha hutaja mwathiriwa, nchi yake na aina ya shambulio, na kila alama inaunganisha vichwa vya habari ilikotoka.",
         "freshness": "Hutolewa kila dakika 30 kutoka muhtasari wa habari wa sasa. Tukio hubaki kwa siku 7 baada ya ripoti yake ya mwisho.",
         "confidence": "Inafaa kuona ni mashirika na nchi zipi ziko kwenye habari kama waathiriwa. Ripoti huhifadhiwa tu pale mwathiriwa aliyetajwa anapoonekana kwenye kichwa cha habari au muhtasari wake.",
         "limitations": {
@@ -5410,9 +5410,9 @@
     "title": "Sakinisha programu",
     "share": "Katika Safari, gusa Shiriki (mraba wenye mshale unaoelekea juu). Huenda ukahitaji kufungua menyu ya Zaidi kwanza.",
     "add": "Chagua Ongeza kwenye Skrini ya Mwanzo.",
-    "confirm": "Gusa Ongeza, kisha ufungue Penoptes kutoka kwenye Skrini ya Mwanzo.",
+    "confirm": "Gusa Ongeza, kisha ufungue Panoptes kutoka kwenye Skrini ya Mwanzo.",
     "close": "Funga",
-    "alertsHint": "Sakinisha Penoptes kwenye Skrini ya Mwanzo ili kupata arifa kwenye iPhone au iPad hii.",
+    "alertsHint": "Sakinisha Panoptes kwenye Skrini ya Mwanzo ili kupata arifa kwenye iPhone au iPad hii.",
     "how": "Jinsi ya kusakinisha"
   },
   "teamDashboards": {
@@ -5666,7 +5666,7 @@
       "placeholder": "Mahali au 25.11, 55.14",
       "submit": "Tafuta",
       "locate": "Eneo langu",
-      "hint": "Viwianishi unavyoandika na eneo lako havitumwi kamwe kwa Penoptes. Majina ya mahali unayoandika hutumwa kwa Penoptes na OpenStreetMap Nominatim.",
+      "hint": "Viwianishi unavyoandika na eneo lako havitumwi kamwe kwa Panoptes. Majina ya mahali unayoandika hutumwa kwa Panoptes na OpenStreetMap Nominatim.",
       "results": "Maeneo",
       "searching": "Inatafuta…",
       "tooShort": "Ingiza angalau herufi mbili, au viwianishi kama 25.11, 55.14.",
@@ -5860,7 +5860,7 @@
     "privacy": {
       "line": "Eneo lako hutumwa kwa hifadhi za picha tu.",
       "more": "Maelezo",
-      "body": "Kupita kwa satelaiti kunakokotolewa kwenye kifaa hiki. Ili kupata picha, kivinjari chako hutuma eneo hilo moja kwa moja kwa Earth Search, Planetary Computer, NASA GIBS na EUMETSAT; Penoptes haipokei. Katika eneo linalofuatiliwa, Penoptes huombwa rekodi ya kila siku ya eneo hilo kwa kitambulisho cha eneo, si kwa kituo chako. Jina la mahali unaloandika hutumwa kwa Penoptes na OpenStreetMap Nominatim ili lipatikane. Viungo vinavyoshirikiwa huhifadhi desimali mbili (0.01°)."
+      "body": "Kupita kwa satelaiti kunakokotolewa kwenye kifaa hiki. Ili kupata picha, kivinjari chako hutuma eneo hilo moja kwa moja kwa Earth Search, Planetary Computer, NASA GIBS na EUMETSAT; Panoptes haipokei. Katika eneo linalofuatiliwa, Panoptes huombwa rekodi ya kila siku ya eneo hilo kwa kitambulisho cha eneo, si kwa kituo chako. Jina la mahali unaloandika hutumwa kwa Panoptes na OpenStreetMap Nominatim ili lipatikane. Viungo vinavyoshirikiwa huhifadhi desimali mbili (0.01°)."
     },
     "sources": {
       "heading": "Vyanzo ({{count}})",
@@ -5994,7 +5994,7 @@
       "map": "Mtoa huduma, mandhari na ulimwengu",
       "ai": "Mifumo, kumbukumbu na muundo",
       "video": "Ubora na kucheza kiotomatiki",
-      "apiKeys": "Funguo za API ya Penoptes",
+      "apiKeys": "Funguo za API ya Panoptes",
       "embeds": "Vipengele vya kurasa yako mwenyewe",
       "aiAgents": "Wateja wa MCP waliounganishwa",
       "about": "Kiungo cha tovuti, masharti na faragha"
@@ -6031,16 +6031,16 @@
         "desc": "Hatukuweza kuthibitisha mpango wako wa sasa. Jaribu tena au angalia mipango katika kichupo kipya."
       },
       "free": {
-        "heading": "Penoptes Bure",
+        "heading": "Panoptes Bure",
         "desc": "Mpango wako wa sasa ni Bure. Weka msimbo wa ufikiaji upate paneli zote, uchanganuzi wa AI na usasishaji wa data wa kipaumbele."
       },
       "portal": {
         "openFailed": "Imeshindwa kufungua lango la malipo. Tafadhali ruhusu madirisha ibukizi kisha ujaribu tena.",
-        "unavailable": "Lango la malipo halipatikani. Tuma barua pepe kwa support@penoptes.space upate msaada."
+        "unavailable": "Lango la malipo halipatikani. Tuma barua pepe kwa support@panoptes.space upate msaada."
       },
       "deletion": {
         "heading": "Futa akaunti",
-        "desc": "Futa kabisa akaunti hii ya Penoptes. Ufikiaji unaisha mara moja. Funguo za API, funguo za kupachika na tokeni za MCP zinaacha kufanya kazi. Rekodi za malipo zinazohitajika kwa uhasibu, mizozo na maombi ya kisheria huhifadhiwa pamoja na maelezo ya mawasiliano ya mteja yaliyomo; hazitaitaja tena akaunti yako ya kuingia, ingawa kumbukumbu za webhook za mtoa huduma wa malipo zilizoandikwa kabla ya kufutwa huhifadhi vitambulisho zilivyowasilishwa navyo. Mapendeleo ya dashibodi na siri zilizo kwenye keychain ya kompyuta (hifadhi ya siri ya mfumo) kwenye kifaa hiki hazifutwi kwa mbali.",
+        "desc": "Futa kabisa akaunti hii ya Panoptes. Ufikiaji unaisha mara moja. Funguo za API, funguo za kupachika na tokeni za MCP zinaacha kufanya kazi. Rekodi za malipo zinazohitajika kwa uhasibu, mizozo na maombi ya kisheria huhifadhiwa pamoja na maelezo ya mawasiliano ya mteja yaliyomo; hazitaitaja tena akaunti yako ya kuingia, ingawa kumbukumbu za webhook za mtoa huduma wa malipo zilizoandikwa kabla ya kufutwa huhifadhi vitambulisho zilivyowasilishwa navyo. Mapendeleo ya dashibodi na siri zilizo kwenye keychain ya kompyuta (hifadhi ya siri ya mfumo) kwenye kifaa hiki hazifutwi kwa mbali.",
         "dialogTitle": "Futa akaunti hii?",
         "dialogCopy": "Hatua hii haiwezi kutenduliwa. Ufikiaji unaisha, funguo zinaacha kufanya kazi mara moja, na rekodi za malipo huhifadhiwa kwa uhasibu, mizozo na maombi ya kisheria — pamoja na maelezo ya mawasiliano yaliyomo. Baadaye, toka kwenye vifaa vingine na ufute data ya tovuti kwenye kifaa hiki — hayo yako nje ya uwezo wa seva.",
         "phraseLabel": "Andika {{phrase}} kuthibitisha",
@@ -6121,7 +6121,7 @@
           "statusOff": "Imezimwa",
           "turnOn": "Washa",
           "turnOff": "Zima",
-          "description": "Kwa Enterprise Managed Auth, wanachama wa shirika lako la Claude huunganisha Penoptes ndani ya Claude bila kuingia kando. Kuingia kunakotolewa na Claude pekee; wanachama hupata ufikiaji wa kusoma tu.",
+          "description": "Kwa Enterprise Managed Auth, wanachama wa shirika lako la Claude huunganisha Panoptes ndani ya Claude bila kuingia kando. Kuingia kunakotolewa na Claude pekee; wanachama hupata ufikiaji wa kusoma tu.",
           "setupGuide": "Mwongozo wa usanidi",
           "tenantId": "Kitambulisho cha mpangaji",
           "copy": "Nakili",
@@ -6168,10 +6168,10 @@
         "cancelScheduledBody": "Usajili wako wa Pro Monthly umepangwa kughairiwa mwisho wa kipindi hiki. Urejeshe kwanza kwenye lango la malipo, kisha uhamie Pro Yearly.",
         "openPortal": "Fungua lango la malipo",
         "failedTitle": "Mabadiliko hayajathibitishwa",
-        "failedBody": "Hatukuweza kuthibitisha mabadiliko. Angalia mpango wako kwenye lango la malipo kabla ya kujaribu tena, au tuma barua pepe kwa support@penoptes.space.",
+        "failedBody": "Hatukuweza kuthibitisha mabadiliko. Angalia mpango wako kwenye lango la malipo kabla ya kujaribu tena, au tuma barua pepe kwa support@panoptes.space.",
         "accountChangedTitle": "Akaunti imebadilika",
         "accountChangedBody": "Ulibadilisha akaunti baada ya makadirio haya. Anza mabadiliko upya kutoka kwenye akaunti unayotaka kuihamishia Pro Yearly.",
-        "unavailable": "Hatukuweza kukokotoa bei ya mabadiliko kwa sasa. Jaribu tena baada ya dakika chache, au tuma barua pepe kwa support@penoptes.space.",
+        "unavailable": "Hatukuweza kukokotoa bei ya mabadiliko kwa sasa. Jaribu tena baada ya dakika chache, au tuma barua pepe kwa support@panoptes.space.",
         "declinedTitle": "Malipo yalikataliwa",
         "declinedBody": "Malipo yako yalikataliwa na mpango wako haujabadilika. Sasisha njia yako ya malipo kwenye lango la malipo, kisha jaribu tena."
       },

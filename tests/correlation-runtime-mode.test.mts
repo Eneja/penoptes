@@ -184,8 +184,8 @@ describe('#5983 correlation runtime mode contract', () => {
       ] as const) {
         globalThis.fetch = admitLimiter(async () => redisResponse(result));
         const response = await correlationRuntimeModeHandler(
-          new Request('https://api.penoptes.space/api/correlation-runtime-mode', {
-            headers: { Origin: 'https://penoptes.space' },
+          new Request('https://api.panoptes.space/api/correlation-runtime-mode', {
+            headers: { Origin: 'https://panoptes.space' },
           }),
         );
         assert.equal(response.status, 200);
@@ -196,7 +196,7 @@ describe('#5983 correlation runtime mode contract', () => {
 
       globalThis.fetch = admitLimiter(async () => redisResponse(null, 503));
       const unavailable = await correlationRuntimeModeHandler(
-        new Request('https://api.penoptes.space/api/correlation-runtime-mode'),
+        new Request('https://api.panoptes.space/api/correlation-runtime-mode'),
       );
       assert.equal(unavailable.status, 200);
       assert.deepEqual(await unavailable.json(), { mode: 'legacy' });
@@ -218,7 +218,7 @@ describe('#5983 correlation runtime mode contract', () => {
 
     try {
       const forbidden = await correlationRuntimeModeHandler(
-        new Request('https://api.penoptes.space/api/correlation-runtime-mode', {
+        new Request('https://api.panoptes.space/api/correlation-runtime-mode', {
           headers: { Origin: 'https://evil.example' },
         }),
       );
@@ -227,18 +227,18 @@ describe('#5983 correlation runtime mode contract', () => {
       assert.equal(await forbidden.text(), 'Forbidden');
 
       const preflight = await correlationRuntimeModeHandler(
-        new Request('https://api.penoptes.space/api/correlation-runtime-mode', {
+        new Request('https://api.panoptes.space/api/correlation-runtime-mode', {
           method: 'OPTIONS',
-          headers: { Origin: 'https://penoptes.space' },
+          headers: { Origin: 'https://panoptes.space' },
         }),
       );
       assert.equal(preflight.status, 204);
       assert.equal(preflight.headers.get('Cache-Control'), 'no-store');
 
       const wrongMethod = await correlationRuntimeModeHandler(
-        new Request('https://api.penoptes.space/api/correlation-runtime-mode', {
+        new Request('https://api.panoptes.space/api/correlation-runtime-mode', {
           method: 'POST',
-          headers: { Origin: 'https://penoptes.space' },
+          headers: { Origin: 'https://panoptes.space' },
         }),
       );
       assert.equal(wrongMethod.status, 405);

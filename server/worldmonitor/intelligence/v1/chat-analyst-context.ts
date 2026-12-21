@@ -126,7 +126,7 @@ export interface AnalystContext {
   /** The headlines numbered in `liveHeadlines`, after the articles and the brief (#12013). */
   headlineCitations?: AnalystCitation[];
   /**
-   * Penoptes datasets the question asks for (#12011): earthquakes,
+   * Panoptes datasets the question asks for (#12011): earthquakes,
    * chokepoints, sanctions and the rest of chat-analyst-datasets.ts. Empty
    * for a question that names none of them.
    */

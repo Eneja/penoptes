@@ -1,7 +1,7 @@
 ---
-title: "Intelligence Without Borders: Multilingual Penoptes"
-description: "Penoptes supports localized interfaces with full RTL Arabic, CJK, and locale-specific news feeds. AI analysis and search in your preferred language, free."
-metaTitle: "Multilingual Penoptes | OSINT"
+title: "Intelligence Without Borders: Multilingual Panoptes"
+description: "Panoptes supports localized interfaces with full RTL Arabic, CJK, and locale-specific news feeds. AI analysis and search in your preferred language, free."
+metaTitle: "Multilingual Panoptes | OSINT"
 keywords: "multilingual intelligence dashboard, Arabic OSINT tool, Japanese intelligence platform, global dashboard localized, RTL intelligence dashboard"
 audience: "Non-English-speaking analysts, international organizations, global enterprises, multilingual researchers"
 heroImage: "/blog/images/blog/worldmonitor-in-21-languages-global-intelligence-for-everyone.jpg"
@@ -11,11 +11,11 @@ modifiedDate: "2026-07-22"
 
 The world doesn't operate in English. Crises unfold in Arabic. Markets move in Mandarin. Diplomatic cables are written in French. Military communications happen in Russian. Yet most intelligence platforms are English-only, forcing analysts to work in a second language during high-pressure situations.
 
-Penoptes offers localized interfaces, with full interface localization, language-specific news feeds, AI analysis in your preferred language, and search that works in any supported script.
+Panoptes offers localized interfaces, with full interface localization, language-specific news feeds, AI analysis in your preferred language, and search that works in any supported script.
 
 ## Full Interface Localization
 
-Every element of Penoptes's interface is translated:
+Every element of Panoptes's interface is translated:
 
 - Panel titles and descriptions
 - Layer names and toggle labels
@@ -69,7 +69,7 @@ Arabic support isn't just text translation. It requires **Right-to-Left (RTL) la
 - Map controls adapt to RTL interaction patterns
 - The command palette accepts Arabic search queries
 
-For analysts in the Middle East and North Africa, this means Penoptes feels native, not like an English tool with Arabic text forced into a left-to-right layout.
+For analysts in the Middle East and North Africa, this means Panoptes feels native, not like an English tool with Arabic text forced into a left-to-right layout.
 
 ## CJK Language Support
 
@@ -80,13 +80,13 @@ Chinese, Japanese, and Korean present unique challenges for intelligence platfor
 - **Line breaking:** CJK text doesn't use spaces between words, requiring different text wrapping
 - **Country names:** Each CJK language has different names for countries (日本 vs 일본 vs 日本)
 
-Penoptes handles all of these. The command palette accepts CJK input during IME composition, country search works with local names, and text displays correctly at any zoom level.
+Panoptes handles all of these. The command palette accepts CJK input during IME composition, country search works with local names, and text displays correctly at any zoom level.
 
 ## Language-Specific News Feeds
 
-This is where multilingual support goes beyond interface translation. Penoptes's **curated RSS catalog** includes **locale-specific sources**:
+This is where multilingual support goes beyond interface translation. Panoptes's **curated RSS catalog** includes **locale-specific sources**:
 
-When you switch Penoptes to French, you don't just see English headlines translated. You see French-language sources: [Le Monde](https://www.lemonde.fr/), [France 24](https://www.france24.com/fr/), [AFP](https://www.afp.com/fr). Switch to Arabic and you see [Al Jazeera Arabic](https://www.aljazeera.net/), [Al Arabiya](https://www.alarabiya.net/), local MENA outlets. Switch to Japanese and Japanese news sources appear.
+When you switch Panoptes to French, you don't just see English headlines translated. You see French-language sources: [Le Monde](https://www.lemonde.fr/), [France 24](https://www.france24.com/fr/), [AFP](https://www.afp.com/fr). Switch to Arabic and you see [Al Jazeera Arabic](https://www.aljazeera.net/), [Al Arabiya](https://www.alarabiya.net/), local MENA outlets. Switch to Japanese and Japanese news sources appear.
 
 This matters because:
 
@@ -96,14 +96,14 @@ This matters because:
 
 ## AI Analysis in Your Language
 
-Penoptes's AI capabilities generate output in your selected language:
+Panoptes's AI capabilities generate output in your selected language:
 
 - **World Brief:** The AI-synthesized daily intelligence summary is generated in your language
 - **Country Dossiers:** AI analysis adapts to the selected locale
 - **Threat Classification:** Categorization labels appear in your language
 - **AI Deduction:** [Geopolitical forecasting](/blog/posts/prediction-markets-ai-forecasting-geopolitics/) is generated in the interface language
 
-When using local LLMs (Ollama, LM Studio), multilingual output depends on the model's training data. Larger models like Llama 3.1 70B handle most major languages well. The browser-based T5 fallback performs best in English but provides basic multilingual capability. For more on how Penoptes keeps your data private with local AI, see [AI-Powered Intelligence Without the Cloud](/blog/posts/ai-powered-intelligence-without-the-cloud/).
+When using local LLMs (Ollama, LM Studio), multilingual output depends on the model's training data. Larger models like Llama 3.1 70B handle most major languages well. The browser-based T5 fallback performs best in English but provides basic multilingual capability. For more on how Panoptes keeps your data private with local AI, see [AI-Powered Intelligence Without the Cloud](/blog/posts/ai-powered-intelligence-without-the-cloud/).
 
 ## Multilingual Command Palette
 
@@ -119,7 +119,7 @@ The country registry has searchable names in every supported language. Layer nam
 
 ## Auto-Detection
 
-Penoptes automatically detects your browser's language preference on first visit. If your browser is set to German, Penoptes opens in German. If your system uses Arabic, you get the full RTL Arabic experience immediately.
+Panoptes automatically detects your browser's language preference on first visit. If your browser is set to German, Panoptes opens in German. If your system uses Arabic, you get the full RTL Arabic experience immediately.
 
 You can manually switch languages at any time. The preference is saved to localStorage and persists across sessions.
 
@@ -127,7 +127,7 @@ You can manually switch languages at any time. The preference is saved to localS
 
 ### International Organizations (UN, NATO, EU)
 
-Staff from many countries need a common intelligence picture in their working language. Penoptes's localized interfaces cover the official languages of the UN (English, French, Spanish, Arabic, Chinese, Russian) and many NATO member languages.
+Staff from many countries need a common intelligence picture in their working language. Panoptes's localized interfaces cover the official languages of the UN (English, French, Spanish, Arabic, Chinese, Russian) and many NATO member languages.
 
 ### Multinational Corporations
 
@@ -135,7 +135,7 @@ Security teams monitoring global operations need intelligence in the languages o
 
 ### Regional Analysts
 
-An analyst focusing on MENA works most effectively in Arabic, reading Arabic sources, with Arabic interface labels. Switching to Penoptes's English version for a cross-regional briefing takes one click.
+An analyst focusing on MENA works most effectively in Arabic, reading Arabic sources, with Arabic interface labels. Switching to Panoptes's English version for a cross-regional briefing takes one click.
 
 ### Academic Research
 
@@ -143,7 +143,7 @@ Researchers studying geopolitics in non-English contexts benefit from seeing dat
 
 ### Journalism
 
-Correspondents based in foreign bureaus can use Penoptes in the local language, making it easier to cross-reference dashboard intelligence with local source material. See how journalists use Penoptes for [tracking global conflicts](/blog/posts/track-global-conflicts-in-real-time/).
+Correspondents based in foreign bureaus can use Panoptes in the local language, making it easier to cross-reference dashboard intelligence with local source material. See how journalists use Panoptes for [tracking global conflicts](/blog/posts/track-global-conflicts-in-real-time/).
 
 ## Technical Implementation
 
@@ -158,19 +158,19 @@ For the technically curious:
 
 ## Contributing Translations
 
-Penoptes is open source. Translation contributions for new languages or improvements to existing translations are welcome through the GitHub repository. The JSON-based translation format makes it straightforward for bilingual contributors to add or refine translations without writing code.
+Panoptes is open source. Translation contributions for new languages or improvements to existing translations are welcome through the GitHub repository. The JSON-based translation format makes it straightforward for bilingual contributors to add or refine translations without writing code.
 
 ## Frequently Asked Questions
 
 **Does switching languages change the news sources I see?**
-Yes. Penoptes includes locale-specific RSS feeds. Switching to French surfaces sources like Le Monde and France 24, while Arabic shows Al Jazeera Arabic and regional MENA outlets. You get native-language reporting, not just translated English headlines.
+Yes. Panoptes includes locale-specific RSS feeds. Switching to French surfaces sources like Le Monde and France 24, while Arabic shows Al Jazeera Arabic and regional MENA outlets. You get native-language reporting, not just translated English headlines.
 
 **How does Arabic RTL support work?**
 The entire interface mirrors when Arabic is selected: sidebars, panels, navigation, and text alignment all switch to right-to-left. Map controls adapt to RTL interaction patterns, so the experience feels native rather than a forced translation.
 
 **Can I contribute translations for a new language?**
-Yes. Penoptes is open source and uses JSON-based translation files. Bilingual contributors can add or refine translations through the GitHub repository without writing code.
+Yes. Panoptes is open source and uses JSON-based translation files. Bilingual contributors can add or refine translations through the GitHub repository without writing code.
 
 ---
 
-**Use Penoptes in your language at [penoptes.space](https://app.penoptes.space). Localized interfaces, full RTL support, locale-specific feeds. Free for everyone, everywhere.**
+**Use Panoptes in your language at [panoptes.space](https://app.panoptes.space). Localized interfaces, full RTL support, locale-specific feeds. Free for everyone, everywhere.**

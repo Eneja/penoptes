@@ -11,7 +11,7 @@ import { SHELL_BRIEF_MARKER } from '../shared/shell-brief.ts';
 
 const ROOT = new URL('..', import.meta.url);
 const INDEX_HTML = readFileSync(new URL('index.html', ROOT), 'utf8');
-const SHELL_URL = 'https://app.penoptes.space/api/dashboard-shell';
+const SHELL_URL = 'https://app.panoptes.space/api/dashboard-shell';
 const REDIS_URL = 'https://redis.test';
 const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36';
 const ENV_KEYS = ['UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'VERCEL_ENV', 'VERCEL_SKEW_PROTECTION_ENABLED', 'VERCEL_DEPLOYMENT_ID'] as const;
@@ -75,7 +75,7 @@ describe('GET /api/dashboard-shell', () => {
     assert.equal(briefData(script!).text, 'Ceasefire holds in the north.');
     // Nothing else on the page changes.
     assert.equal(html.replace(script!, SHELL_BRIEF_MARKER), INDEX_HTML);
-    assert.deepEqual(calls.sort(), ['https://app.penoptes.space/dashboard.html', `${REDIS_URL}/get/news%3Ainsights%3Av1`]);
+    assert.deepEqual(calls.sort(), ['https://app.panoptes.space/dashboard.html', `${REDIS_URL}/get/news%3Ainsights%3Av1`]);
   });
 
   it('keeps brief text that looks like markup or a replacement pattern inside the script', async () => {
@@ -102,7 +102,7 @@ describe('GET /api/dashboard-shell', () => {
     process.env.VERCEL_DEPLOYMENT_ID = 'dpl_abc123';
     const calls = stubUpstreams();
     await handler(new Request(SHELL_URL));
-    assert.ok(calls.includes('https://app.penoptes.space/dashboard.html?dpl=dpl_abc123'), calls.join('\n'));
+    assert.ok(calls.includes('https://app.panoptes.space/dashboard.html?dpl=dpl_abc123'), calls.join('\n'));
   });
 
   it('passes the visitor\'s access on to a protected preview, and never in production', async () => {
@@ -168,7 +168,7 @@ describe('GET /api/dashboard-shell', () => {
 
   it('keeps the map state of a shared link when it falls back to the static page', async () => {
     const search = '?lat=20&lon=10&view=mena&q=%E2%82%AC';
-    const rewritten = middleware(new Request(`https://app.penoptes.space/dashboard${search}`, { headers: { 'user-agent': BROWSER_UA } })) as Response;
+    const rewritten = middleware(new Request(`https://app.panoptes.space/dashboard${search}`, { headers: { 'user-agent': BROWSER_UA } })) as Response;
     const forwarded = rewritten.headers.get('x-middleware-request-x-wm-dashboard-search');
     stubUpstreams({ page: () => new Response('missing', { status: 404 }) });
     const response = await handler(new Request(SHELL_URL, { headers: { 'x-wm-dashboard-search': forwarded! } }));
@@ -200,31 +200,31 @@ describe('www /dashboard routing', () => {
 
   it('drops the query, so every map state shares one cached page', async () => {
     for (const url of [
-      'https://app.penoptes.space/dashboard',
-      'https://app.penoptes.space/dashboard?lat=20.1&lon=1.2&zoom=3&layers=conflicts',
+      'https://app.panoptes.space/dashboard',
+      'https://app.panoptes.space/dashboard?lat=20.1&lon=1.2&zoom=3&layers=conflicts',
     ]) {
       assert.equal(rewriteOf(await visit(url)), SHELL_URL, url);
     }
-    assert.equal(rewriteOf(await visit('https://app.penoptes.space/dashboard', { method: 'HEAD' })), SHELL_URL);
+    assert.equal(rewriteOf(await visit('https://app.panoptes.space/dashboard', { method: 'HEAD' })), SHELL_URL);
   });
 
   it('still records the first touch', async () => {
-    const response = await visit('https://app.penoptes.space/dashboard?utm_source=x');
+    const response = await visit('https://app.panoptes.space/dashboard?utm_source=x');
     assert.equal(rewriteOf(response), SHELL_URL);
     assert.match(response!.headers.get('set-cookie') ?? '', /^wm-acq=/);
   });
 
   it('leaves variant hosts and the other dashboard routes on their static pages', async () => {
     for (const url of [
-      'https://tech.penoptes.space/dashboard',
-      'https://finance.penoptes.space/dashboard',
+      'https://tech.panoptes.space/dashboard',
+      'https://finance.panoptes.space/dashboard',
       'https://worldmonitor-abc.vercel.app/dashboard',
-      'https://app.penoptes.space/stocks',
-      'https://app.penoptes.space/story',
+      'https://app.panoptes.space/stocks',
+      'https://app.panoptes.space/story',
     ]) {
       assert.equal(rewriteOf(await visit(url)), null, url);
     }
-    assert.equal(rewriteOf(await visit('https://app.penoptes.space/dashboard', { method: 'POST' })), null);
+    assert.equal(rewriteOf(await visit('https://app.panoptes.space/dashboard', { method: 'POST' })), null);
   });
 
   it('serves the same page on preview deployments, where it can be checked', async () => {

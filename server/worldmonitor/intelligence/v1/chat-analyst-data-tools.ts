@@ -1,5 +1,5 @@
 /**
- * The Penoptes data tools Penoptes Analyst's data router can pick (#12102).
+ * The Panoptes data tools Panoptes Analyst's data router can pick (#12102).
  *
  * The phrase lists in chat-analyst-datasets.ts reached 35 of 75 questions the
  * dashboard can answer. A model that reads one line per tool reached 67. This

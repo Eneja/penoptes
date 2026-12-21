@@ -81,7 +81,7 @@ const LAPSED_HINT_KEY = 'wm-pro-banner-lapsed';
 
 /** The promotion the free banner advertises now, or null. */
 function bannerPromo(): PromoCampaign | null {
-  // Penoptes has no paid plans or promotions.
+  // Panoptes has no paid plans or promotions.
   void activePromo;
   return null;
 }

@@ -91,8 +91,8 @@ describe('Company Monitoring bounded Exa discovery contract', () => {
     });
     assert.equal(confirmation.queryVersion, fixture.frozenDiscovery.confirmationQueryVersion);
     assert.notEqual(confirmation.query, discovery.query);
-    assert.equal(confirmation.query.includes('Penoptes discovery v1'), false);
-    assert.equal(discovery.query.includes('Penoptes confirmation v1'), false);
+    assert.equal(confirmation.query.includes('Panoptes discovery v1'), false);
+    assert.equal(discovery.query.includes('Panoptes confirmation v1'), false);
   });
 
   it('preserves contract-valid long legal identifiers or closes the company as a byte omission', () => {

@@ -9,7 +9,7 @@ tags: [orank, cloudflare, markdown, api-errors]
 
 # Agent discovery and error responses across Cloudflare and Vercel
 
-The September 5, 2026 orank result was 96/100. Live checks confirmed that `/?mode=agent` already returned the expected JSON. The REST schema contract checks passed. Penoptes has no GraphQL API. A firewall 403 on `/api/graphql` does not establish that an authenticated GraphQL service exists.
+The September 5, 2026 orank result was 96/100. Live checks confirmed that `/?mode=agent` already returned the expected JSON. The REST schema contract checks passed. Panoptes has no GraphQL API. A firewall 403 on `/api/graphql` does not establish that an authenticated GraphQL service exists.
 
 The remaining request paths cross two deployment systems.
 
@@ -23,7 +23,7 @@ All 90 original Markdown links in `llms.txt` were checked with redirect-followin
 
 ## Prepare the Cloudflare change
 
-Set exactly one of `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ALL_ACCESS_TOKEN`. Use a token scoped to the Penoptes zone with WAF and cache-rule edit permissions. The script can load these names through the standard `loadEnvFile()` path. No credential belongs in the plan or Git.
+Set exactly one of `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ALL_ACCESS_TOKEN`. Use a token scoped to the Panoptes zone with WAF and cache-rule edit permissions. The script can load these names through the standard `loadEnvFile()` path. No credential belongs in the plan or Git.
 
 ```sh
 node scripts/cloudflare-agent-readiness.mjs --plan
@@ -45,11 +45,11 @@ node scripts/cloudflare-agent-readiness.mjs --check
 `--apply` changes production Cloudflare configuration. It patches individual rules, stops if the rules change after planning, and verifies the result. It does not replace a ruleset. After the normal origin deployment, run the live response checks.
 
 ```sh
-node scripts/verify-agent-readiness.mjs https://app.penoptes.space
+node scripts/verify-agent-readiness.mjs https://app.panoptes.space
 curl -sS -X POST https://ora.ai/api/scan \
   -H 'Content-Type: application/json' \
-  -d '{"url":"penoptes.space"}'
-curl -sS https://ora.ai/api/score/penoptes.space
+  -d '{"url":"panoptes.space"}'
+curl -sS https://ora.ai/api/score/panoptes.space
 ```
 
 The response checker performs public GETs only. A local test pass does not prove Cloudflare activation, Vercel rewrite behavior, or a new orank score. The scan endpoint can return a cached result; compare the response timestamp and cache fields before claiming an improvement.
@@ -63,11 +63,11 @@ PR #7742 merged at `2026-09-05T18:15:08Z`; its delivery notes explicitly said
 Cloudflare had not been changed. The successful Vercel Production deployment
 `6295532865` at `2026-09-06T16:53:52Z` used commit
 `800289c96b2c296893326dd3f54d9ecd6de25e77`, which includes that change.
-The [production sweep](https://github.com/Eneja/penoptes/actions/runs/34046902572)
+The [production sweep](https://github.com/Eneja/panoptes/actions/runs/34046902572)
 then passed ten checks. Its nine required probe groups did not include API
 User-Agent denials. The standalone readiness checker was not part of that run.
 
-A read at `2026-09-06T16:56:15Z` confirmed zone `penoptes.space`
+A read at `2026-09-06T16:56:15Z` confirmed zone `panoptes.space`
 (`975604917ef222f519dfd394530c3acf`) and custom firewall ruleset
 `99b7a9eb61264b0bb276f835a65aa95d`, version `37`. The ruleset was last updated
 on July 6, before the merged fix. Neither block rule had `action_parameters`.
@@ -137,7 +137,7 @@ rule revision and no-drift result in the owner's acceptance checkpoint. Merge,
 configuration activation and production acceptance are separate gates.
 
 After those gates, coordinate one forced Ora scan with the owner of #7818:
-`npx ax audit penoptes.space --force --json`. Retain `servedFromCache`,
+`npx ax audit panoptes.space --force --json`. Retain `servedFromCache`,
 `scannedAt`, `generatedAt`, `analysisStatus`, `pendingChecks` and the individual
 JSON-error result. Poll the cached result if analysis is pending; do not spend
 another forced scan. An unavailable scan is unavailable secondary evidence.

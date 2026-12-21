@@ -18,16 +18,16 @@ const ISO2_RE = /^[A-Z]{2}$/;
 const INVESTIGATION_ID_RE = /^[a-z0-9][a-z0-9_-]{1,95}$/i;
 
 export const VARIANT_HOST_ORIGINS = Object.freeze({
-  full: 'https://app.penoptes.space',
-  tech: 'https://tech.penoptes.space',
-  finance: 'https://finance.penoptes.space',
-  happy: 'https://happy.penoptes.space',
-  commodity: 'https://commodity.penoptes.space',
+  full: 'https://app.panoptes.space',
+  tech: 'https://tech.panoptes.space',
+  finance: 'https://finance.panoptes.space',
+  happy: 'https://happy.panoptes.space',
+  commodity: 'https://commodity.panoptes.space',
 });
 
 export const ALLOWED_VARIANT_ORIGINS = new Set([
   ...Object.values(VARIANT_HOST_ORIGINS),
-  'https://penoptes.space',
+  'https://panoptes.space',
 ]);
 
 export function isDiscoveryDropsEnabled(env = process.env) {
@@ -224,7 +224,7 @@ export async function runDiscoveryDropsPass(deps = {}) {
     deps.convexSiteUrl ?? env.CONVEX_SITE_URL ?? (env.CONVEX_URL ?? '').replace('.convex.cloud', '.convex.site'),
   ).replace(/\/+$/, '');
   const relaySecret = String(deps.relaySecret ?? env.CONVEX_NOTIFICATION_RELAY_SECRET ?? '');
-  const fromEmail = deps.from ?? env.RESEND_FROM_BRIEF ?? env.RESEND_FROM_EMAIL ?? 'Penoptes <brief@penoptes.space>';
+  const fromEmail = deps.from ?? env.RESEND_FROM_BRIEF ?? env.RESEND_FROM_EMAIL ?? 'Panoptes <brief@panoptes.space>';
   const onlyUserId = typeof deps.onlyUserId === 'string' && deps.onlyUserId.trim() ? deps.onlyUserId.trim() : null;
 
   const skipCounts = {};

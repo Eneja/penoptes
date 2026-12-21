@@ -99,12 +99,12 @@ test('one sweep serves both callers, each from its own snapshot', async () => {
   };
 
   const compactResponse = await handler(
-    new Request('https://api.penoptes.space/api/health?compact=1'),
+    new Request('https://api.panoptes.space/api/health?compact=1'),
   );
   const compactBody = await compactResponse.json();
 
   const detailedResponse = await handler(
-    new Request('https://api.penoptes.space/api/health', {
+    new Request('https://api.panoptes.space/api/health', {
       headers: { 'x-worldmonitor-key': 'test-health-admin-key' },
     }),
   );
@@ -214,8 +214,8 @@ test('coalesces concurrent cache misses into one full sweep', async () => {
   };
 
   const [first, second] = await Promise.all([
-    handler(new Request('https://api.penoptes.space/api/health?compact=1')),
-    handler(new Request('https://api.penoptes.space/api/health?compact=1')),
+    handler(new Request('https://api.panoptes.space/api/health?compact=1')),
+    handler(new Request('https://api.panoptes.space/api/health?compact=1')),
   ]);
   const [firstBody, secondBody] = await Promise.all([first.json(), second.json()]);
 
@@ -247,7 +247,7 @@ test('serves HEALTHY with contained problems from a cached compact snapshot', as
     return new Response(JSON.stringify([{ result: JSON.stringify(compactSnapshot) }]), { status: 200 });
   };
 
-  const response = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const response = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
   const body = await response.json();
 
   assert.equal(response.status, 200);
@@ -287,7 +287,7 @@ test('takes over refresh after the prior lock owner disappears', async () => {
     return new Response(JSON.stringify(encodeResults(results)), { status: 200 });
   };
 
-  const response = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const response = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
 
   assert.equal(response.status, 200);
   assert.equal(lockAttempts, 2);
@@ -315,7 +315,7 @@ test('does not report REDIS_DOWN when a healthy Redis lock stays contended', asy
     return new Response(JSON.stringify(encodeResults(results)), { status: 200 });
   };
 
-  const response = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const response = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
   const body = await response.json();
 
   assert.equal(response.status, 503);
@@ -357,7 +357,7 @@ test('does not start a doomed Redis request at the contention deadline', async (
     return new Response(JSON.stringify(encodeResults(results)), { status: 200 });
   };
 
-  const response = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const response = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
   const body = await response.json();
 
   assert.equal(response.status, 503);
@@ -416,8 +416,8 @@ test('releases its refresh lock when snapshot persistence fails', async () => {
     return new Response(JSON.stringify(encodeResults(results)), { status: 200 });
   };
 
-  const first = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
-  const second = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const first = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
+  const second = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
 
   assert.equal(first.status, 200, 'a live verdict remains usable when only memoization fails');
   assert.equal(second.status, 200);
@@ -447,7 +447,7 @@ test('validates snapshot age after the Redis read completes', async () => {
     return new Response(JSON.stringify(encodeResults(results)), { status: 200 });
   };
 
-  const response = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const response = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
   const body = await response.json();
 
   assert.equal(response.status, 200);
@@ -487,7 +487,7 @@ test('serves the auditable content-freshness deadline from full and compact snap
       ) }]), { status: 200 });
     };
 
-    const response = await handleHealth(new Request(`https://api.penoptes.space/api/health${query}`, { headers }), undefined, { now });
+    const response = await handleHealth(new Request(`https://api.panoptes.space/api/health${query}`, { headers }), undefined, { now });
     const body = await response.json();
 
     assert.equal(response.status, 200);
@@ -538,7 +538,7 @@ test('does not serve a full or compact snapshot after content-freshness grace ex
       throw new Error('stop after proving the expired snapshot was not served');
     };
 
-    const response = await handleHealth(new Request(`https://api.penoptes.space/api/health${query}`, { headers }), undefined, { now });
+    const response = await handleHealth(new Request(`https://api.panoptes.space/api/health${query}`, { headers }), undefined, { now });
     const body = await response.json();
 
     assert.equal(response.status, 503);
@@ -736,7 +736,7 @@ const INCIDENT_ALERTS_UNREADABLE = Symbol('unreadable');
 
 async function sweepCompactBody(fetchImpl) {
   globalThis.fetch = fetchImpl;
-  const response = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const response = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
   return response.json();
 }
 
@@ -1063,7 +1063,7 @@ test('handleHealth serves a graced snapshot until its deadline, then sweeps agai
     return new Response(JSON.stringify(commands.map(() => ({ result: 'OK' }))), { status: 200 });
   };
 
-  const served = await (await handler(new Request('https://api.penoptes.space/api/health?compact=1'))).json();
+  const served = await (await handler(new Request('https://api.panoptes.space/api/health?compact=1'))).json();
   assert.equal(served.checkedAt, graced.checkedAt, 'inside the window the cached verdict is reused');
   assert.deepEqual(served.pending, graced.pending);
   assert.equal(served.problems, undefined);
@@ -1071,7 +1071,7 @@ test('handleHealth serves a graced snapshot until its deadline, then sweeps agai
 
   // At the exact deadline the cached verdict is no longer servable.
   graced.pending.temporalAnomalies.staleContentGraceUntil = new Date(now).toISOString();
-  await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
   assert.equal(sweeps, 1, 'an expired grace must force a fresh sweep, not serve a stale ok');
 });
 
@@ -1179,7 +1179,7 @@ test('handleHealth holds a late government release back from Sentry, then report
         },
       },
     });
-    const response = await handleHealth(new Request('https://api.penoptes.space/api/health?compact=1'), undefined, {
+    const response = await handleHealth(new Request('https://api.panoptes.space/api/health?compact=1'), undefined, {
       captureIncident: async (error, opts) => { captures.push(opts.tags); return true; },
     });
     const body = await response.json();
@@ -1229,7 +1229,7 @@ test('wildfire incidents distinguish retained source data from unavailable sourc
     globalThis.fetch = sweepFetch({ seedMeta: {
       'seed-meta:wildfire:fires': { fetchedAt: now, recordCount: 100, ...freshnessMetaPatch },
     } });
-    const response = await handleHealth(new Request('https://api.penoptes.space/api/health?compact=1'), undefined, {
+    const response = await handleHealth(new Request('https://api.panoptes.space/api/health?compact=1'), undefined, {
       captureIncident: async (_error, opts) => { captures.push(opts); return true; },
     });
     const body = await response.json();
@@ -1303,7 +1303,7 @@ test('handleHealth reports each incident until Sentry accepts it, then stays qui
       },
     });
     const response = await handleHealth(
-      new Request('https://api.penoptes.space/api/health?compact=1'),
+      new Request('https://api.panoptes.space/api/health?compact=1'),
       undefined,
       {
         captureIncident: async (error, opts) => {
@@ -1353,7 +1353,7 @@ test('handleHealth reports source incidents from a production build, not from pr
     const captures = [];
     globalThis.fetch = sweepFetch({});
     const response = await handleHealth(
-      new Request('https://api.penoptes.space/api/health?compact=1'),
+      new Request('https://api.panoptes.space/api/health?compact=1'),
       undefined,
       {
         captureIncident: async (error, opts) => {

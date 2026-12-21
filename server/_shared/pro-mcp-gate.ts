@@ -234,14 +234,14 @@ export function grantSessionVerificationUnavailableResponse(): Response {
  */
 export function proMcpGateDenialResponse(gate: ProMcpGateDenial): Response {
   if (gate.kind === 'insufficient_tier' || gate.kind === 'free_account') {
-    return jsonError('INSUFFICIENT_TIER', 'A Penoptes Pro subscription is required.', 403, {});
+    return jsonError('INSUFFICIENT_TIER', 'A Panoptes Pro subscription is required.', 403, {});
   }
 
   const { denial } = gate;
   if (!denial.retryable) {
     return jsonError(
       'INSUFFICIENT_TIER',
-      'Your Penoptes Pro subscription is no longer active. Renew it, then start the connection again.',
+      'Your Panoptes Pro subscription is no longer active. Renew it, then start the connection again.',
       403,
       { 'X-Billing-Verification': denial.code },
     );

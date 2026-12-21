@@ -130,7 +130,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
     assert.equal(typeof mcp.mcpServers, 'object');
     assert.ok(mcp.mcpServers);
     const expected = {
-      penoptes: serverCard.url ?? serverCard.serverUrl,
+      panoptes: serverCard.url ?? serverCard.serverUrl,
       'worldmonitor-docs': docsServerCard.url ?? docsServerCard.serverUrl,
     };
     assert.deepEqual(Object.keys(mcp.mcpServers).sort(), Object.keys(expected).sort());
@@ -147,7 +147,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
 
   it('Google client manifests name the same servers, transport keys and version', () => {
     const expected = {
-      penoptes: serverCard.url ?? serverCard.serverUrl,
+      panoptes: serverCard.url ?? serverCard.serverUrl,
       'worldmonitor-docs': docsServerCard.url ?? docsServerCard.serverUrl,
     };
     // Each client spells the Streamable HTTP URL key differently: Antigravity reads
@@ -196,7 +196,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
     // httpSiblingPromise only catches one literal phrasing (a comma list, a reordered trio
     // or a bare URL all evade it), so reject the sibling URLs themselves regardless of how
     // the surrounding prose is written.
-    const httpSiblingUrl = /penoptes\.space\/(?:mcp\.json|skills\/)/;
+    const httpSiblingUrl = /panoptes\.space\/(?:mcp\.json|skills\/)/;
     for (const relativePath of DISCOVERY_SURFACES) {
       const body = readFileSync(join(ROOT, relativePath), 'utf-8');
       assert.doesNotMatch(
@@ -285,7 +285,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
       'description: keep this recipe',
       '---',
       '',
-      'GET https://edge.penoptes.space/api/keep',
+      'GET https://edge.panoptes.space/api/keep',
       '',
     ].join('\n');
     const retiredBody = [
@@ -294,7 +294,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
       'description: retire this recipe',
       '---',
       '',
-      'GET https://edge.penoptes.space/api/retired',
+      'GET https://edge.panoptes.space/api/retired',
       '',
     ].join('\n');
 
@@ -310,7 +310,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
           name,
           type: 'skill-md',
           description: `${name} recipe`,
-          url: `https://penoptes.space/.well-known/agent-skills/${name}/SKILL.md`,
+          url: `https://panoptes.space/.well-known/agent-skills/${name}/SKILL.md`,
           digest: 'sha256:00',
         })),
       }, null, 2)}\n`);
@@ -360,18 +360,18 @@ describe('agent readiness: Agent Plugins manifest', () => {
   // `curl -s` (no -L) against the documented URL returns an empty body.
   it('rewrites worldmonitor API subdomains to the www site origin', () => {
     assert.equal(
-      rewriteWellKnownSkillForPlugin('GET https://edge.penoptes.space/api/foo'),
-      'GET https://app.penoptes.space/api/foo',
+      rewriteWellKnownSkillForPlugin('GET https://edge.panoptes.space/api/foo'),
+      'GET https://app.panoptes.space/api/foo',
     );
     // The apex is rewritten too — `/api/*` is not on the exemption list, so an
     // apex REST example 301s exactly like a variant-host one.
     assert.equal(
-      rewriteWellKnownSkillForPlugin('GET https://penoptes.space/api/foo'),
-      'GET https://app.penoptes.space/api/foo',
+      rewriteWellKnownSkillForPlugin('GET https://panoptes.space/api/foo'),
+      'GET https://app.panoptes.space/api/foo',
     );
     assert.equal(
-      rewriteWellKnownSkillForPlugin('GET https://app.penoptes.space/api/foo'),
-      'GET https://app.penoptes.space/api/foo',
+      rewriteWellKnownSkillForPlugin('GET https://app.panoptes.space/api/foo'),
+      'GET https://app.panoptes.space/api/foo',
     );
     assert.equal(
       rewriteWellKnownSkillForPlugin('GET https://earthquake.usgs.gov/api/foo'),
@@ -397,7 +397,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
     assert.equal(headers['Content-Type'], 'application/json; charset=utf-8');
     assert.equal(headers['Access-Control-Allow-Origin'], '*');
     assert.equal(headers['Cache-Control'], 'public, max-age=3600');
-    assert.equal(headers.Link, '<https://app.penoptes.space/plugin.json>; rel="canonical"');
+    assert.equal(headers.Link, '<https://app.panoptes.space/plugin.json>; rel="canonical"');
     const catchAll = (vercelConfig.headers ?? []).find((entry) =>
       typeof entry.source === 'string' && entry.source.includes('plugin\\.json'),
     );
@@ -408,7 +408,7 @@ describe('agent readiness: Agent Plugins manifest', () => {
     for (const path of DISCOVERY_SURFACES) {
       const body = readFileSync(join(ROOT, path), 'utf-8');
       assert.ok(
-        body.includes('https://penoptes.space/plugin.json') || body.includes('/plugin.json'),
+        body.includes('https://panoptes.space/plugin.json') || body.includes('/plugin.json'),
         `${path} must advertise /plugin.json`,
       );
     }
@@ -417,9 +417,9 @@ describe('agent readiness: Agent Plugins manifest', () => {
       Object.values(ctx).flatMap((value) => (Array.isArray(value) ? value.map((entry) => entry.href) : [])),
     );
     // www, not apex: /plugin.json 301s off the apex (#7660).
-    assert.ok(hrefs.includes('https://app.penoptes.space/plugin.json'), 'api-catalog must advertise /plugin.json');
+    assert.ok(hrefs.includes('https://app.panoptes.space/plugin.json'), 'api-catalog must advertise /plugin.json');
     const view = JSON.parse(readFileSync(join(ROOT, 'public/agent-view.json'), 'utf-8'));
-    assert.equal(view.discovery.agentPlugin, 'https://app.penoptes.space/plugin.json');
+    assert.equal(view.discovery.agentPlugin, 'https://app.panoptes.space/plugin.json');
     for (const path of ['docs/agent-discovery.mdx', 'docs/zh/agent-discovery.mdx']) {
       const body = readFileSync(join(ROOT, path), 'utf-8');
       assert.ok(

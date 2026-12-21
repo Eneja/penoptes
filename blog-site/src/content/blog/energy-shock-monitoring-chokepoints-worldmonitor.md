@@ -1,7 +1,7 @@
 ---
 title: "Energy Shock Monitoring: Chokepoints, Fuel, and Markets"
-description: "How analysts can monitor oil, gas, electricity, maritime chokepoints, fuel shortages, and policy responses with Penoptes before an energy shock spreads."
-metaTitle: "Energy Shock Monitoring: Chokepoints | Penoptes"
+description: "How analysts can monitor oil, gas, electricity, maritime chokepoints, fuel shortages, and policy responses with Panoptes before an energy shock spreads."
+metaTitle: "Energy Shock Monitoring: Chokepoints | Panoptes"
 keywords: "energy shock monitoring, oil chokepoint dashboard, fuel shortage tracker, energy security intelligence, geopolitical energy risk"
 audience: "Energy analysts, commodity traders, policy teams, infrastructure risk managers"
 heroImage: "/blog/images/blog/energy-shock-monitoring-chokepoints-worldmonitor.jpg"
@@ -11,13 +11,13 @@ modifiedDate: "2026-09-10"
 
 An energy shock rarely starts as a chart. It starts as a closure rumor, a tanker reroute, a fuel shortage, a policy announcement, a port delay, a pipeline disruption, or a military signal near a [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/). By the time the price chart explains it, the operational window has already narrowed.
 
-Penoptes helps energy analysts watch the chain before it becomes one number on a terminal: [maritime chokepoints](https://app.penoptes.space/chokepoints/), fuel shortages, energy disruptions, commodity prices, country risk, news intelligence, and policy response. For the route side of the problem, start with the guide to [tracking chokepoints and freight costs](/blog/posts/tracking-global-trade-routes-chokepoints-freight-costs/); for the market side, pair it with [real-time market intelligence for traders](/blog/posts/real-time-market-intelligence-for-traders-and-analysts/).
+Panoptes helps energy analysts watch the chain before it becomes one number on a terminal: [maritime chokepoints](https://app.panoptes.space/chokepoints/), fuel shortages, energy disruptions, commodity prices, country risk, news intelligence, and policy response. For the route side of the problem, start with the guide to [tracking chokepoints and freight costs](/blog/posts/tracking-global-trade-routes-chokepoints-freight-costs/); for the market side, pair it with [real-time market intelligence for traders](/blog/posts/real-time-market-intelligence-for-traders-and-analysts/).
 
 This is a practical workflow for monitoring energy-shock risk.
 
-For a worked example, open the [Strait of Hormuz tracker](https://app.penoptes.space/chokepoints/strait-of-hormuz/) to inspect its latest published transit and disruption readings. The [historical Strait of Hormuz Transit Report for July 2026](https://app.penoptes.space/research/strait-of-hormuz-transit-report-2026-07/) provides a dated comparison with Suez, [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/), and the [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/). Its figures describe that report's observation period, not current traffic.
+For a worked example, open the [Strait of Hormuz tracker](https://app.panoptes.space/chokepoints/strait-of-hormuz/) to inspect its latest published transit and disruption readings. The [historical Strait of Hormuz Transit Report for July 2026](https://app.panoptes.space/research/strait-of-hormuz-transit-report-2026-07/) provides a dated comparison with Suez, [Bab el-Mandeb](https://app.panoptes.space/chokepoints/bab-el-mandeb/), and the [Cape of Good Hope](https://app.panoptes.space/chokepoints/cape-of-good-hope/). Its figures describe that report's observation period, not current traffic.
 
-For country context, open the [Iran](https://app.penoptes.space/countries/iran/) and [Oman](https://app.penoptes.space/countries/oman/) profiles. The [Gulf security tracker](https://app.penoptes.space/crises/hormuz-gulf-security/) summarizes conflict data for its stated regional coverage. The separate [Iran–Israel escalation tracker](https://app.penoptes.space/crises/iran-israel-escalation/) covers those two countries only.
+For country context, open the [Iran](https://app.panoptes.space/countries/iran/) and [Oman](https://app.panoptes.space/countries/oman/) profiles. The [Gulf security tracker](https://app.panoptes.space/crises/hormuz-gulf-security/) summarizes conflict data for its stated regional coverage. The separate [Iran–Israel escalation tracker](https://app.panoptes.space/crises/iran-israel-escalation/) covers those two countries only.
 
 ## What is energy shock monitoring?
 
@@ -57,7 +57,7 @@ Then map each watchlist item to a decision:
 | Fuel shortage data | Retail or humanitarian exposure |
 | Oil and gas prices | Hedge review and customer surcharge triggers |
 
-## Pull the core Penoptes signals
+## Pull the core Panoptes signals
 
 ### 1. Chokepoint status
 
@@ -159,7 +159,7 @@ Next checks:
 
 ## Use scenario analysis when exposure is high
 
-When a chokepoint becomes the main driver, pair live monitoring with the [Scenarios API](https://app.penoptes.space/docs/api-scenarios). Scenario templates let you ask what happens if a route disruption lasts a defined number of days or affects a specific country set.
+When a chokepoint becomes the main driver, pair live monitoring with the [Scenarios API](https://app.panoptes.space/docs/api-scenarios). Scenario templates let you ask what happens if a route disruption lasts a defined number of days or affects a specific country set.
 
 Use it for planning, not prediction. Scenario output answers "what would be exposed if..." rather than "what will happen next."
 
@@ -172,7 +172,7 @@ Baseline flow estimates and strategic context should be checked against the EIA'
 **What is an energy shock?**
 An energy shock is a sudden disruption or repricing of oil, gas, electricity, fuel, or energy-linked infrastructure that affects costs, availability, routing, or policy decisions.
 
-**Which Penoptes tools are best for energy shock monitoring?**
+**Which Panoptes tools are best for energy shock monitoring?**
 Start with `get_chokepoint_status`, `get_energy_intelligence`, `get_market_data`, `get_country_risk`, `get_conflict_events`, `get_sanctions_data`, and `get_news_intelligence`.
 
 **How often should I refresh energy shock data?**

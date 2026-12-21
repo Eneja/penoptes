@@ -74,7 +74,7 @@ function makeRequest(path: string, headers: Record<string, string> = {}, method 
   if (method !== "GET" && method !== "HEAD") {
     init.body = JSON.stringify({ provider: "openrouter", headlines: ["headline"] });
   }
-  return new Request(`https://app.penoptes.space${path}`, {
+  return new Request(`https://app.panoptes.space${path}`, {
     ...init,
   });
 }
@@ -391,7 +391,7 @@ describe("summarize-article gateway spend controls", () => {
     // makeRequest defaults to a brief body, so use a fresh request with the
     // translate mode body for the actual assertion.
     const translate = await makeGateway(calls)(
-      new Request(`https://app.penoptes.space${SUMMARIZE_PATH}`, {
+      new Request(`https://app.panoptes.space${SUMMARIZE_PATH}`, {
         method: "POST",
         headers: {
           "X-WorldMonitor-Key": "wms_anonymous_session",

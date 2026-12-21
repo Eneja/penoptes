@@ -2,9 +2,9 @@
 
 [![npm version](https://img.shields.io/npm/v/worldmonitor?logo=npm)](https://www.npmjs.com/package/worldmonitor)
 [![npm downloads](https://img.shields.io/npm/dm/worldmonitor)](https://www.npmjs.com/package/worldmonitor)
-[![license](https://img.shields.io/npm/l/worldmonitor)](https://github.com/Eneja/penoptes/blob/main/cli/LICENSE)
+[![license](https://img.shields.io/npm/l/worldmonitor)](https://github.com/Eneja/panoptes/blob/main/cli/LICENSE)
 
-Official command-line client for the [Penoptes](https://penoptes.space)
+Official command-line client for the [Panoptes](https://panoptes.space)
 global-intelligence platform. Run `worldmonitor` for a full terminal dashboard
 (news, markets, conflict, military flights, cyber, climate, predictions, live
 news channels and webcams, intel, platform health) with mouse support, themes
@@ -15,11 +15,11 @@ your shell or an agent, without writing an API integration.
 The package is dependency-free ESM and runs on Node 18+. The dashboard reads the
 same public bootstrap tiers the web app reads, so it needs no API key; the
 scripting commands are a thin wrapper over the
-[MCP server](https://penoptes.space/mcp) with a REST escape hatch.
+[MCP server](https://panoptes.space/mcp) with a REST escape hatch.
 
-📖 **Full documentation:** [Terminal dashboard](https://app.penoptes.space/docs/cli-dashboard) · [Command-line client](https://app.penoptes.space/docs/cli)
+📖 **Full documentation:** [Terminal dashboard](https://app.panoptes.space/docs/cli-dashboard) · [Command-line client](https://app.panoptes.space/docs/cli)
 
-![Penoptes terminal dashboard](https://raw.githubusercontent.com/Eneja/penoptes/main/docs/images/tui/overview.webp)
+![Panoptes terminal dashboard](https://raw.githubusercontent.com/Eneja/panoptes/main/docs/images/tui/overview.webp)
 
 ## Install
 
@@ -73,7 +73,7 @@ conflict zones, quakes, fires, storms, weather alerts, outbreaks, protests,
 outages, cyber infrastructure, ship-traffic density, exchanges, mines, tech
 HQs, choropleths and more. Hover anything to highlight its whole layer and read
 its card; click pins, `Enter` opens the full record, `/` searches.
-The [dashboard guide](https://app.penoptes.space/docs/cli-dashboard) has
+The [dashboard guide](https://app.panoptes.space/docs/cli-dashboard) has
 screenshots of every view, all keys, options and troubleshooting.
 
 Themes: Neon Horizon, Matrix, Amber CRT, Red Alert, Glacier, Synthwave. The
@@ -86,7 +86,7 @@ WezTerm, or truecolor cells elsewhere (`Enter`), in an mpv window (`w`), or in
 the browser (`b`). Without mpv the browser is used.
 
 `worldmonitor web` opens
-[penoptes.space/dashboard](https://app.penoptes.space/dashboard). When the
+[panoptes.space/dashboard](https://app.panoptes.space/dashboard). When the
 CLI itself runs from a repository checkout (`node cli/bin/worldmonitor.mjs web`),
 it starts that checkout's Vite dev server and opens it instead. The installed
 CLI never runs a dev server from the current directory. Flags:
@@ -101,7 +101,7 @@ worldmonitor tools
 # All data commands except `call get_sources` need an account: sign in
 # with your browser (a free account covers the free-account tools)...
 worldmonitor login
-# ...or use an API key (https://app.penoptes.space/access), which takes precedence
+# ...or use an API key (https://app.panoptes.space/access), which takes precedence
 export WORLDMONITOR_API_KEY=wm_xxxxxxxx
 
 worldmonitor markets --asset_class crypto
@@ -173,13 +173,13 @@ server-side before it crosses the wire — typically 80–95% smaller:
 worldmonitor markets --jmespath 'data."stocks-bootstrap".quotes[?symbol==`AAPL`].{s:symbol,p:price}'
 ```
 
-See the [JMESPath guide](https://penoptes.space/docs/mcp-jmespath) for worked examples.
+See the [JMESPath guide](https://panoptes.space/docs/mcp-jmespath) for worked examples.
 
 ## Flags
 
 - `--api-key <key>` — user API key (or env `WORLDMONITOR_API_KEY`)
-- `--mcp-url <url>` — MCP endpoint (default `https://penoptes.space/mcp`)
-- `--base-url <url>` — REST base (default `https://api.penoptes.space`)
+- `--mcp-url <url>` — MCP endpoint (default `https://panoptes.space/mcp`)
+- `--base-url <url>` — REST base (default `https://api.panoptes.space`)
 - `--args <json>` — typed arguments object for a tool call
 - `--timeout <ms>` — request timeout (default 30000)
 - `--theme <id>`, `--no-anim`, `--fps <n>` — dashboard only; other commands
@@ -209,5 +209,5 @@ const code = await run(['risk', 'IR'], { env: process.env });
 
 ## License
 
-MIT-licensed thin client (the Penoptes platform itself remains AGPL-3.0). Part of the
-[Penoptes](https://github.com/Eneja/penoptes) project.
+MIT-licensed thin client (the Panoptes platform itself remains AGPL-3.0). Part of the
+[Panoptes](https://github.com/Eneja/panoptes) project.

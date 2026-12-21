@@ -9,8 +9,8 @@ vi.mock('@/utils/after-paint', () => ({
   scheduleAfterFirstPaint: (fn: () => void) => fn(),
 }));
 
-const UMAMI_SCRIPT_SRC = 'https://abacus.penoptes.space/script.js';
-const CDN_OVERRIDES_URL = 'https://maps.penoptes.space/country-boundary-overrides.geojson';
+const UMAMI_SCRIPT_SRC = 'https://abacus.panoptes.space/script.js';
+const CDN_OVERRIDES_URL = 'https://maps.panoptes.space/country-boundary-overrides.geojson';
 const BUNDLED_OVERRIDES_URL = '/data/country-boundary-overrides.geojson';
 
 afterEach(() => {

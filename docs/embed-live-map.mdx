@@ -1,11 +1,11 @@
 ---
-title: "Embed Penoptes Panels"
-description: "Add a keyless live map or embed-key panels from Penoptes to your website. Start with a snippet, then use the developer reference for layers, keys, and options."
+title: "Embed Panoptes Panels"
+description: "Add a keyless live map or embed-key panels from Panoptes to your website. Start with a snippet, then use the developer reference for layers, keys, and options."
 ---
 
-You can put a Penoptes map, Chokepoint Monitor, or Fear & Greed gauge on your website. Copy a snippet into your page's HTML. Your visitors do not need a Penoptes account.
+You can put a Panoptes map, Chokepoint Monitor, or Fear & Greed gauge on your website. Copy a snippet into your page's HTML. Your visitors do not need a Panoptes account.
 
-The keyless map needs no account or key. An embed key from an account with an access code adds more map layers and access to the other supported panels. Every embed includes a visible link back to Penoptes.
+The keyless map needs no account or key. An embed key from an account with an access code adds more map layers and access to the other supported panels. Every embed includes a visible link back to Panoptes.
 
 ## Allowlisted panels
 
@@ -50,7 +50,7 @@ There is no supported token URL for this setup. Keep the key in the snippet's `d
 
 ### How do I hide menus and use the full display area?
 
-The `/embed` map already omits dashboard navigation, layer selectors, and map controls. No `?view=kiosk` or `?menu=hidden` parameter is needed; these are not supported settings. The Penoptes attribution link remains visible.
+The `/embed` map already omits dashboard navigation, layer selectors, and map controls. No `?view=kiosk` or `?menu=hidden` parameter is needed; these are not supported settings. The Panoptes attribution link remains visible.
 
 Size the iframe or its container to fit your split-screen layout. Use the display browser or signage player's kiosk/fullscreen setting to hide browser controls. The embed does not switch the browser into kiosk mode.
 
@@ -58,7 +58,7 @@ Configure the display player to open your host page at startup, prevent sleep, a
 
 ## Copy a map from the dashboard
 
-1. Open the [Penoptes dashboard](https://app.penoptes.space/dashboard).
+1. Open the [Panoptes dashboard](https://app.panoptes.space/dashboard).
 2. Set the map position, zoom, theme, and layers.
 3. Click **Embed** on the map.
 4. Click **Copy snippet** under **Free — no key needed** or **With your embed key**.
@@ -72,7 +72,7 @@ The dialog preview uses the keyless map, even for a account with embed access. T
 
 ## Create and manage an embed key
 
-Skip this section for the keyless map. Embed access is available to accounts with an [access code](https://app.penoptes.space/access).
+Skip this section for the keyless map. Embed access is available to accounts with an [access code](https://app.panoptes.space/access).
 
 1. Sign in to the account that will provide the embed.
 2. Open **Settings → Embeds**. You can also click **Manage embed keys** in the map's Embed dialog.
@@ -100,7 +100,7 @@ For a embed with a key, replace `YOUR_WME_EMBED_KEY` with your embed key. Change
 
 ```html Keyless map
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="map"
   data-layers="conflicts,earthquakes,weather"
   data-theme="dark"
@@ -111,7 +111,7 @@ For a embed with a key, replace `YOUR_WME_EMBED_KEY` with your embed key. Change
 
 ```html Map with an embed key
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="map"
   data-key="YOUR_WME_EMBED_KEY"
   data-layers="conflicts,earthquakes,weather,protests,cables"
@@ -125,7 +125,7 @@ For a embed with a key, replace `YOUR_WME_EMBED_KEY` with your embed key. Change
 
 ```html Chokepoint Monitor
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="chokepoint-strip"
   data-key="YOUR_WME_EMBED_KEY"
   data-theme="dark"
@@ -136,7 +136,7 @@ For a embed with a key, replace `YOUR_WME_EMBED_KEY` with your embed key. Change
 
 ```html Fear & Greed
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="fear-greed"
   data-key="YOUR_WME_EMBED_KEY"
   data-theme="light"
@@ -153,7 +153,7 @@ If your editor removes script tags, use the [keyless iframe](#iframe-live-map). 
 
 | What you see | What to check |
 | --- | --- |
-| No embed appears. | Confirm that your editor kept the script or iframe. If your site sets a Content Security Policy, allow `https://app.penoptes.space` in `frame-src` and, for the loader, `script-src`. |
+| No embed appears. | Confirm that your editor kept the script or iframe. If your site sets a Content Security Policy, allow `https://app.panoptes.space` in `frame-src` and, for the loader, `script-src`. |
 | A map with an embed key shows only keyless layers. | Check the `wme_` key, the account's embed access, and `data-layers`. The placeholder does not activate embed access. The dashboard preview is always free. |
 | A panel with an embed key asks for an embedding API key. | Supply a `wme_` embed key through `data-key`. The error uses the older term "API key." Signing in as a visitor does not authorize the embed. |
 | The account is not entitled. | Check the access code on the account that created the key. After you restore access, reload the iframe. |
@@ -174,7 +174,7 @@ The hosted application uses different response headers for embeds and the dashbo
 
 The embed's CSP also contains `frame-src 'none'`. This prevents the embed from loading nested frames; it does not block a website from framing the embed. `frame-ancestors` controls which parents can embed it.
 
-If your host page sets a CSP, allow `https://app.penoptes.space` in `frame-src` and, when using the loader, in `script-src`. For a self-hosted installation, check the final response headers after any reverse proxy; an added framing restriction can block the embed.
+If your host page sets a CSP, allow `https://app.panoptes.space` in `frame-src` and, when using the loader, in `script-src`. For a self-hosted installation, check the final response headers after any reverse proxy; an added framing restriction can block the embed.
 
 ### Query parameters
 
@@ -234,8 +234,8 @@ A direct iframe is sufficient for the keyless map. Omitting `panel` selects the 
 
 ```html
 <iframe
-  src="https://app.penoptes.space/embed?layers=conflicts,earthquakes,weather&center=20,0&zoom=1&theme=dark&variant=full"
-  title="Penoptes live map"
+  src="https://app.panoptes.space/embed?layers=conflicts,earthquakes,weather&center=20,0&zoom=1&theme=dark&variant=full"
+  title="Panoptes live map"
   loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"
   style="width:100%;height:420px;border:0;display:block"
@@ -247,15 +247,15 @@ A direct iframe is sufficient for the keyless map. Omitting `panel` selects the 
 
 Prefer `embed.js`, which handles the credential exchange. For a custom integration, install the message listener before you set the iframe's URL. The frame accepts a credential from its parent during its initial three-second wait.
 
-The frame sends `{ source: "worldmonitor-embed", type: "ready" }`. Check both the message origin and the sending window. Reply to the exact Penoptes origin with `{ source: "worldmonitor-embed", type: "credential", key }`.
+The frame sends `{ source: "worldmonitor-embed", type: "ready" }`. Check both the message origin and the sending window. Reply to the exact Panoptes origin with `{ source: "worldmonitor-embed", type: "credential", key }`.
 
 ```html
 <div id="wm-embed"></div>
 <script>
-  const origin = 'https://app.penoptes.space';
+  const origin = 'https://app.panoptes.space';
   const key = 'YOUR_WME_EMBED_KEY';
   const frame = document.createElement('iframe');
-  frame.title = 'Penoptes Fear & Greed';
+  frame.title = 'Panoptes Fear & Greed';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.style.cssText = 'width:100%;height:360px;border:0;display:block';
 
@@ -299,7 +299,7 @@ An embed key authorizes the embed session, entitlement check, and the two panel 
 
 ### Allowed websites
 
-A key created with a list of websites works only on those websites. The frame reads the origin of the page that posts the key, and Penoptes checks it when the frame exchanges the key for a map grant, checks a paid panel's entitlement, or reads a paid panel's data. On any other website the map with an embed key stays on its keyless tier, and a paid-only panel shows that the key is not enabled for the site. The check compares the scheme, host, and port exactly. It has no wildcards.
+A key created with a list of websites works only on those websites. The frame reads the origin of the page that posts the key, and Panoptes checks it when the frame exchanges the key for a map grant, checks a paid panel's entitlement, or reads a paid panel's data. On any other website the map with an embed key stays on its keyless tier, and a paid-only panel shows that the key is not enabled for the site. The check compares the scheme, host, and port exactly. It has no wildcards.
 
 A key created without a list works on any website. Keys created before this option existed have no list.
 
@@ -332,4 +332,4 @@ Both embed-key panels still accept eligible `wm_` user keys and configured enter
 
 ### Other integrations
 
-[WebMCP](/webmcp) lets browser agents use tools on the main Penoptes site. Embed routes expose no WebMCP tools. [MCP Apps](/mcp-apps) provide widgets inside compatible AI clients. Use `/embed` for a panel on your website.
+[WebMCP](/webmcp) lets browser agents use tools on the main Panoptes site. Embed routes expose no WebMCP tools. [MCP Apps](/mcp-apps) provide widgets inside compatible AI clients. Use `/embed` for a panel on your website.

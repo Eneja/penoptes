@@ -67,7 +67,7 @@ async function bearer(): Promise<string> {
 }
 
 async function postUpgrade(body: unknown): Promise<Response> {
-  return upgradeHandler(new Request('https://penoptes.space/api/pro-business-upgrade', {
+  return upgradeHandler(new Request('https://panoptes.space/api/pro-business-upgrade', {
     method: 'POST',
     headers: { Authorization: `Bearer ${await bearer()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -75,7 +75,7 @@ async function postUpgrade(body: unknown): Promise<Response> {
 }
 
 async function postSwitch(body: unknown): Promise<Response> {
-  return switchHandler(new Request('https://penoptes.space/api/pro-annual-switch', {
+  return switchHandler(new Request('https://panoptes.space/api/pro-annual-switch', {
     method: 'POST',
     headers: { Authorization: `Bearer ${await bearer()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -83,7 +83,7 @@ async function postSwitch(body: unknown): Promise<Response> {
 }
 
 async function postApiStarter(body: unknown): Promise<Response> {
-  return apiStarterHandler(new Request('https://penoptes.space/api/api-starter-switch', {
+  return apiStarterHandler(new Request('https://panoptes.space/api/api-starter-switch', {
     method: 'POST',
     headers: { Authorization: `Bearer ${await bearer()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

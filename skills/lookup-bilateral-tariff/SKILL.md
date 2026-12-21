@@ -20,12 +20,12 @@ Server-to-server callers (agents, scripts, SDKs) MUST present an API key in the 
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
-Issue a key at https://app.penoptes.space/access.
+Issue a key at https://app.panoptes.space/access.
 
 ## Endpoint
 
 ```
-GET https://app.penoptes.space/api/trade/v1/get-bilateral-tariff
+GET https://app.panoptes.space/api/trade/v1/get-bilateral-tariff
 ```
 
 ## Parameters
@@ -76,7 +76,7 @@ Rates are simple averages, in percent, across the importer's national tariff lin
 
 ```bash
 curl -s --get -H "X-WorldMonitor-Key: $WM_API_KEY" \
-  'https://app.penoptes.space/api/trade/v1/get-bilateral-tariff' \
+  'https://app.panoptes.space/api/trade/v1/get-bilateral-tariff' \
   --data-urlencode 'reporting_country=840' \
   --data-urlencode 'partner_country=484' \
   --data-urlencode 'hs_code=870323' \

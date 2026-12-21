@@ -300,7 +300,7 @@ export async function requirePremiumRpcAccess<T extends RpcApiErrorLike>(
  * Resolves premium status and the user-bound identity for spend controls.
  */
 async function guestKeyPremiumIdentity(request: Request): Promise<PremiumCallerIdentity | null> {
-  const { guestGrantForRequest, GUEST_PRINCIPAL_PREFIX } = await import('./penoptes-access.js');
+  const { guestGrantForRequest, GUEST_PRINCIPAL_PREFIX } = await import('./panoptes-access.js');
   const grant = await guestGrantForRequest(request);
   if (!grant?.id || (grant.tier ?? 0) < 1) return null;
   if (isApiOnlyPath(new URL(request.url).pathname) && (grant.features as { apiAccess?: boolean } | undefined)?.apiAccess !== true) {
@@ -323,7 +323,7 @@ async function guestKeyPremiumIdentity(request: Request): Promise<PremiumCallerI
 export async function resolvePremiumCallerIdentity(request: Request): Promise<PremiumCallerIdentity> {
   const identity = await resolvePremiumCallerIdentityWithoutGuest(request);
   if (identity.isPremium) return identity;
-  const { presentedGuestKey } = await import('./penoptes-access.js');
+  const { presentedGuestKey } = await import('./panoptes-access.js');
   if (!presentedGuestKey(request)) return identity;
   return (await guestKeyPremiumIdentity(request)) ?? identity;
 }

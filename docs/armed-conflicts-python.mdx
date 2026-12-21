@@ -39,7 +39,7 @@ print(result)
 
 ## 2. Try without an API key (public discovery and sandbox)
 
-Before issuing a key at [penoptes.space/pro](https://app.penoptes.space/access), you can test SDK connectivity via keyless MCP discovery and run credential-free HTTP smoke tests against static sandbox fixtures (or cache the JSON locally for network-isolated CI). Keep them separate in CI: anonymous MCP discovery does not consume a daily quota, but it is still IP rate-limited (10 calls/minute per IP), whereas static sandbox fixtures are safe for unlimited CI runs.
+Before issuing a key at [panoptes.space/pro](https://app.panoptes.space/access), you can test SDK connectivity via keyless MCP discovery and run credential-free HTTP smoke tests against static sandbox fixtures (or cache the JSON locally for network-isolated CI). Keep them separate in CI: anonymous MCP discovery does not consume a daily quota, but it is still IP rate-limited (10 calls/minute per IP), whereas static sandbox fixtures are safe for unlimited CI runs.
 
 **Keyless MCP discovery** (verify SDK setup with no API key):
 
@@ -58,8 +58,8 @@ import json
 import urllib.request
 
 req = urllib.request.Request(
-    "https://app.penoptes.space/sandbox/get-country-risk.json",
-    headers={"User-Agent": "worldmonitor-python-guide/1.0 (+https://app.penoptes.space)"},
+    "https://app.panoptes.space/sandbox/get-country-risk.json",
+    headers={"User-Agent": "worldmonitor-python-guide/1.0 (+https://app.panoptes.space)"},
 )
 with urllib.request.urlopen(req, timeout=15) as response:
     fixture = json.loads(response.read().decode("utf-8"))
@@ -68,20 +68,20 @@ print("Sandbox operation:", fixture["operation"]["productionUrl"])
 print("Sample envelope keys:", list(fixture["response"]["body"].keys()))
 ```
 
-See [Sandbox & Test Environment](/sandbox) for the complete fixture index at `https://app.penoptes.space/sandbox/index.json`.
+See [Sandbox & Test Environment](/sandbox) for the complete fixture index at `https://app.panoptes.space/sandbox/index.json`.
 
 ## 3. Direct REST call without the SDK
 
 If you prefer plain `urllib` or `requests`, send a descriptive `User-Agent` and `X-WorldMonitor-Key`:
 
 ```bash
-curl -sS "https://api.penoptes.space/api/conflict/v1/list-ucdp-events?country=UA&jmespath=events%5B0%3A5%5D" \
+curl -sS "https://api.panoptes.space/api/conflict/v1/list-ucdp-events?country=UA&jmespath=events%5B0%3A5%5D" \
   -H "X-WorldMonitor-Key: $WORLDMONITOR_API_KEY" \
   -H "User-Agent: my-conflict-script/1.0 (+https://example.com)"
 ```
 
-## When to use Penoptes vs raw UCDP CSV
+## When to use Panoptes vs raw UCDP CSV
 
 - **Use UCDP directly** ([ucdp.uu.se](https://ucdp.uu.se/apidocs/)) when you only need bulk historical CSV downloads under CC BY 4.0 for academic research and do not mind requesting a UCDP token or handling pagination yourself.
-- **Use Penoptes** when your script or agent needs cached UCDP GED + monthly Candidate conflict events alongside GDELT escalation signals, Country Instability Index scores (`/api/intelligence/v1/get-country-risk`), shipping disruptions, and server-side [JMESPath projection](/mcp-jmespath) under one API key or MCP server.
-- Note on ACLED: hosted `penoptes.space` does not redistribute ACLED data; conflict scoring combines UCDP conflict floors with GDELT escalation ratios. See [CII Risk Scoring Methodology](/methodology/cii-risk-scores) and [API Reference](/api-reference).
+- **Use Panoptes** when your script or agent needs cached UCDP GED + monthly Candidate conflict events alongside GDELT escalation signals, Country Instability Index scores (`/api/intelligence/v1/get-country-risk`), shipping disruptions, and server-side [JMESPath projection](/mcp-jmespath) under one API key or MCP server.
+- Note on ACLED: hosted `panoptes.space` does not redistribute ACLED data; conflict scoring combines UCDP conflict floors with GDELT escalation ratios. See [CII Risk Scoring Methodology](/methodology/cii-risk-scores) and [API Reference](/api-reference).

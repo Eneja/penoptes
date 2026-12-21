@@ -293,14 +293,14 @@ function fmtTime(iso) {
 const renderers = {
   who(d) {
     const out = el('div');
-    if (!d) { out.append(el('span', 'warn', 'No publisher Penoptes monitors carried it.')); return out; }
+    if (!d) { out.append(el('span', 'warn', 'No publisher Panoptes monitors carried it.')); return out; }
     const head = el('div', 'who-head');
     head.append(el('span', 'big', d.coverage.publishers ?? '?'), el('span', '', d.summary ?? ''));
     if (d.credibility) head.append(el('span', `cred band-${d.credibility.band}`, `CRED ${d.credibility.score}`));
     out.append(head);
     const flag = { 'single-publisher': 'Single publisher', 'tier4-only': 'Low-tier sources only' }[d.coverage.state];
     if (flag) out.append(el('div', 'warn', flag));
-    // Penoptes's roster order: best declared tier first.
+    // Panoptes's roster order: best declared tier first.
     const list = el('ol', 'ranked');
     for (const r of (d.rated ?? []).slice(0, 5)) {
       const li = el('li');
@@ -323,7 +323,7 @@ const renderers = {
     const out = el('div');
     if (!d) { out.append(el('span', 'warn', 'No timeline: nothing to trace.')); return out; }
     out.append(el('div', 'mono', `First seen ${fmtTime(d.firstSeen)}${d.spreadHours != null ? ` · spread over ${d.spreadHours}h` : ''}`));
-    if (d.mergedClusters > 1) out.append(el('div', '', `Found across ${d.mergedClusters} Penoptes clusters`));
+    if (d.mergedClusters > 1) out.append(el('div', '', `Found across ${d.mergedClusters} Panoptes clusters`));
     if (d.primarySource) out.append(el('div', '', `Lead source: ${d.primarySource}`));
     return out;
   },
@@ -335,7 +335,7 @@ const renderers = {
       else if (f.statedBy?.length === 1) out.append(el('div', 'warn', `✓ ${f.label} is grounded, but only one publisher states it: ${f.statedBy[0]}`));
       else out.append(el('div', 'good', `✓ ${f.label} is grounded in the sources${f.statedBy?.length > 1 ? ` (${f.statedBy.length} publishers)` : ''}`));
     }
-    out.append(el('div', 'mono', `Penoptes's fact-grounding gate · ${d.evidence}`));
+    out.append(el('div', 'mono', `Panoptes's fact-grounding gate · ${d.evidence}`));
     return out;
   },
   money(d) {
@@ -403,7 +403,7 @@ function runGrade(headline) {
       }
       if (ev.step === 'verdict') {
         const v = $('#verdict');
-        // Colour: Penoptes's coverage state; a corroborated story takes its credibility band.
+        // Colour: Panoptes's coverage state; a corroborated story takes its credibility band.
         v.className = `verdict v-${ev.data.key}${ev.data.key === 'corroborated' && ev.data.band ? ` cred-${ev.data.band}` : ''}`;
         $('#verdict-word').textContent = ev.data.word;
         $('#verdict-word').classList.toggle('long', ev.data.word.length > 16);
@@ -542,7 +542,7 @@ if ('speechSynthesis' in window) speechSynthesis.getVoices();
   if (config.backdropUrl) {
     const f = el('iframe');
     f.src = config.backdropUrl;
-    f.title = 'Penoptes live map';
+    f.title = 'Panoptes live map';
     f.setAttribute('tabindex', '-1');
     $('#backdrop').append(f);
   }

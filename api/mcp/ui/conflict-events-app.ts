@@ -50,7 +50,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title">Conflict Events</div>
-    <div class="badge">Penoptes Conflict</div>
+    <div class="badge">Panoptes Conflict</div>
   </div>
   <div class="empty" id="empty">Waiting for conflict data…</div>
   <div id="card" style="display:none">
@@ -291,7 +291,7 @@ const RENDER = `
 `;
 
 export const CONFLICT_EVENTS_APP_HTML = buildAppHtml({
-  title: 'Conflict Events — Penoptes',
+  title: 'Conflict Events — Panoptes',
   appName: 'worldmonitor-conflict-events',
   styles: STYLES,
   body: BODY,

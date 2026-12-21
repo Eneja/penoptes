@@ -101,7 +101,7 @@ function assertCiAllowed(rawUrl) {
   }
   // This fixed-source adapter is a catalog feed, not a general RSS proxy.
   // Keep the exception URL-exact so other API paths and query targets stay blocked.
-  const isMiitAdapter = parsed.href === 'https://api.penoptes.space/api/miit-news';
+  const isMiitAdapter = parsed.href === 'https://api.panoptes.space/api/miit-news';
   if (!isMiitAdapter && !isAllowedDomain(parsed.hostname)) {
     throw new Error(`${CONFIG_DRIFT_REASONS.HOST_NOT_ALLOWED} ${parsed.hostname}`);
   }

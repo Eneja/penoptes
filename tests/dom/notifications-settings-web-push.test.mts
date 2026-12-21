@@ -657,7 +657,7 @@ describe('channel OAuth popup binding', () => {
       container.querySelector<HTMLButtonElement>(`#usConnect${provider}`)!.click();
       expect(open).toHaveBeenCalledWith('', `${provider.toLowerCase()}-oauth`, expect.any(String));
       expect(submit).not.toHaveBeenCalled();
-      const url = `https://api.penoptes.space/api/channel-oauth-bind?provider=${provider.toLowerCase()}&state=test`;
+      const url = `https://api.panoptes.space/api/channel-oauth-bind?provider=${provider.toLowerCase()}&state=test`;
       complete({ oauthUrl: 'https://provider.test', browserBinding: { url, token: 'binding-secret' } });
       await vi.waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
       const form = popupDocument.querySelector('form')!;

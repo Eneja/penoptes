@@ -1,5 +1,5 @@
 /**
- * Every outlet Penoptes names, keyed by source name: both RSS catalogs
+ * Every outlet Panoptes names, keyed by source name: both RSS catalogs
  * (src/config/feeds.ts and server/worldmonitor/news/v1/_feeds.ts), Telegram
  * channels, X accounts, and every name in the tier and provenance tables
  * (aggregated publishers such as Reuters or AFP that no feed is named after). The outlet profile gate and the candidate builder

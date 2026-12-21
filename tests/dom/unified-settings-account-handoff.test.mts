@@ -429,11 +429,11 @@ describe('UnifiedSettings real auth-subscription handoff', () => {
 
     const panel = internal.overlay.querySelector<HTMLElement>('[data-settings-page="mcp-clients"]')!;
     const copy = panel.querySelector<HTMLButtonElement>('.mcp-agents-url .mcp-copy-btn');
-    expect(copy?.dataset.copyValue).toBe('https://penoptes.space/mcp');
+    expect(copy?.dataset.copyValue).toBe('https://panoptes.space/mcp');
     const claude = panel.querySelector<HTMLAnchorElement>('[data-agent-id="claude"] a');
-    expect(new URL(claude!.href).searchParams.get('connectorUrl')).toBe('https://penoptes.space/mcp');
+    expect(new URL(claude!.href).searchParams.get('connectorUrl')).toBe('https://panoptes.space/mcp');
     expect(panel.querySelector('#usMcpClientsList')?.textContent).toContain('No connected agents yet');
-    expect(panel.textContent).not.toContain('api.penoptes.space/mcp');
+    expect(panel.textContent).not.toContain('api.panoptes.space/mcp');
   });
 
   it('keeps checking past 12 seconds while entitlement verification is still in flight', () => {

@@ -27,10 +27,10 @@ async function importFreshNotificationChannels() {
 }
 
 function makeRequest(method: 'GET' | 'POST', body?: Record<string, unknown>): Request {
-  return new Request('https://penoptes.space/api/notification-channels', {
+  return new Request('https://panoptes.space/api/notification-channels', {
     method,
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },
@@ -117,7 +117,7 @@ describe('/api/notification-channels POST write rate limit', () => {
     assert.deepEqual(await res.json(), { error: 'RATE_LIMITED' });
     assert.ok(Number(res.headers.get('Retry-After')) > 0);
     assert.equal(res.headers.get('X-RateLimit-Limit'), '30');
-    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space');
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://panoptes.space');
     assert.deepEqual(relayCalls, []);
   });
 

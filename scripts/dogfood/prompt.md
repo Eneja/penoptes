@@ -1,6 +1,6 @@
 # Weekly dogfood run
 
-You are testing the live Penoptes site as an anonymous visitor, using the `agent-browser` CLI. You write a findings file that a maintainer reviews. Nothing you write is filed or fixed automatically.
+You are testing the live Panoptes site as an anonymous visitor, using the `agent-browser` CLI. You write a findings file that a maintainer reviews. Nothing you write is filed or fixed automatically.
 
 ## Inputs
 

@@ -36,12 +36,12 @@ describe('agent-mode view (/?mode=agent)', () => {
   });
 
   it('advertises the sandbox, quickstart, and docs MCP endpoints', () => {
-    assert.equal(view.endpoints.sandbox.url, 'https://app.penoptes.space/sandbox/index.json');
+    assert.equal(view.endpoints.sandbox.url, 'https://app.panoptes.space/sandbox/index.json');
     assert.doesNotThrow(
       () => readFileSync(join(ROOT, 'public/sandbox/index.json')),
       'sandbox index advertised but public/sandbox/index.json is missing',
     );
-    assert.equal(view.endpoints.docsMcp.url, 'https://app.penoptes.space/docs/mcp');
+    assert.equal(view.endpoints.docsMcp.url, 'https://app.panoptes.space/docs/mcp');
     assert.ok(view.quickstart && typeof view.quickstart === 'object');
     for (const key of ['sandbox', 'rest', 'mcp']) {
       assert.match(view.quickstart[key], /^curl /, `quickstart.${key} must be a runnable curl line`);
@@ -57,7 +57,7 @@ describe('agent-mode view (/?mode=agent)', () => {
       ['go', 'javascript', 'python', 'ruby'],
     );
     assert.equal(sdks.python.install, 'pip install worldmonitor-sdk');
-    assert.match(sdks.go.install, /^go get github\.com\/Eneja\/penoptes\/sdk\/go$/);
+    assert.match(sdks.go.install, /^go get github\.com\/Eneja\/panoptes\/sdk\/go$/);
     for (const key of ['javascript', 'python', 'ruby', 'go']) {
       assert.match(sdks[key].url, /^https:\/\//, `sdks.${key}.url must be a registry URL`);
     }
@@ -72,7 +72,7 @@ describe('agent-mode view (/?mode=agent)', () => {
     // `npm run build:pro` rather than committed (#6898), so this asserts the
     // pointer survives the prerender rather than that two committed files agree.
     const alternateLinks = [
-      ['application/json', 'https://app.penoptes.space/?mode=agent'],
+      ['application/json', 'https://app.panoptes.space/?mode=agent'],
       ['text/plain', '/llms.txt'],
       ['text/markdown', '/index.md'],
       ['text/markdown', '/world-monitor.md'],
@@ -94,7 +94,7 @@ describe('agent-mode view (/?mode=agent)', () => {
 
     assert.ok(wordCount >= 550, `public/home.md is too thin for agents (${wordCount} words)`);
     for (const heading of [
-      '## What Penoptes answers',
+      '## What Panoptes answers',
       '## How the correlation surface works',
       '## Sources, provenance, and freshness',
       '## Access',
@@ -103,11 +103,11 @@ describe('agent-mode view (/?mode=agent)', () => {
     ]) {
       assert.ok(markdown.includes(heading), `public/home.md is missing ${heading}`);
     }
-    assert.match(markdown, /\[data-source methodology\]\(https:\/\/app\.penoptes\.space\/docs\/data-sources\)/);
+    assert.match(markdown, /\[data-source methodology\]\(https:\/\/app\.panoptes\.space\/docs\/data-sources\)/);
   });
 
   it('advertises the schemamap and every section llms.txt', () => {
-    assert.equal(view.discovery.schemamap, 'https://app.penoptes.space/schemamap.xml');
+    assert.equal(view.discovery.schemamap, 'https://app.panoptes.space/schemamap.xml');
     assert.doesNotThrow(() => readFileSync(join(ROOT, 'public/schemamap.xml')));
     const sections = view.discovery.sectionLlmsTxt;
     assert.deepEqual(Object.keys(sections).sort(), ['api', 'blog', 'developers', 'docs']);
@@ -123,17 +123,17 @@ describe('agent-mode view (/?mode=agent)', () => {
       );
     }
     // /docs/llms.txt is Mintlify-served; pin the URL so a docs-host move shows up here.
-    assert.equal(sections.docs, 'https://app.penoptes.space/docs/llms.txt');
+    assert.equal(sections.docs, 'https://app.panoptes.space/docs/llms.txt');
   });
 
   it('stays in parity with the MCP server card and A2A agent card', () => {
     assert.equal(view.endpoints.mcp.url, serverCard.url);
-    assert.equal(view.endpoints.mcp.serverCard, 'https://penoptes.space/.well-known/mcp/server-card.json');
+    assert.equal(view.endpoints.mcp.serverCard, 'https://panoptes.space/.well-known/mcp/server-card.json');
     assert.equal(view.endpoints.mcp.tools, undefined, 'agent-view must not carry a hand-maintained tool total');
     assert.match(view.endpoints.mcp.note, /tools\/list.*live tool inventory/i);
     assert.ok(serverCard.tools.length > 0, 'the linked live server card must expose tools');
     assert.equal(view.endpoints.a2a.url, agentCard.url);
-    assert.equal(view.endpoints.nlweb.url, 'https://app.penoptes.space/ask');
+    assert.equal(view.endpoints.nlweb.url, 'https://app.panoptes.space/ask');
   });
 
   it('points agents at derived tool and locale inventories instead of orphaned totals', () => {
@@ -158,7 +158,7 @@ describe('agent-mode view (/?mode=agent)', () => {
         r.has.some((h) => h.type === 'query' && h.key === 'mode' && h.value === 'agent') &&
         r.destination === '/agent-view.json',
     );
-    // Penoptes does not serve the marketing welcome page; / serves the dashboard.
+    // Panoptes does not serve the marketing welcome page; / serves the dashboard.
     const welcomeIdx = rewrites.findIndex(
       (r) => r.source === '/' && r.destination === '/dashboard',
     );
@@ -178,13 +178,13 @@ describe('agent-mode view (/?mode=agent)', () => {
     // `/.well-known/*` is served on the apex, everything else 301s to www, and
     // publishing the redirecting form costs every agent a wasted fetch (#7660).
     const trackedPaths = {
-      'https://app.penoptes.space/plugin.json': 'public/plugin.json',
-      'https://penoptes.space/.well-known/agent-skills/index.json':
+      'https://app.panoptes.space/plugin.json': 'public/plugin.json',
+      'https://panoptes.space/.well-known/agent-skills/index.json':
         'public/.well-known/agent-skills/index.json',
-      'https://penoptes.space/.well-known/api-catalog': 'public/.well-known/api-catalog',
-      'https://penoptes.space/.well-known/ai-catalog.json': 'public/.well-known/ai-catalog.json',
-      'https://app.penoptes.space/product-facts.json': 'public/product-facts.json',
-      'https://app.penoptes.space/llms.txt': 'public/llms.txt',
+      'https://panoptes.space/.well-known/api-catalog': 'public/.well-known/api-catalog',
+      'https://panoptes.space/.well-known/ai-catalog.json': 'public/.well-known/ai-catalog.json',
+      'https://app.panoptes.space/product-facts.json': 'public/product-facts.json',
+      'https://app.panoptes.space/llms.txt': 'public/llms.txt',
     };
     for (const [url, path] of Object.entries(trackedPaths)) {
       assert.equal(

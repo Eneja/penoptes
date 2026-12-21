@@ -306,9 +306,9 @@ function installMockFetch({ riskPayload = null, keyOverrides = {} } = {}) {
 
   globalThis.fetch = async (url, init) => {
     const u = url.toString();
-    if (u === 'https://app.penoptes.space/plugin/market.html') return new Response('<!DOCTYPE html><html><head></head><body><main id="marketRoot"></main><script type="module" src="/plugin/assets/market-test.js"></script></body></html>', { headers: { 'Content-Type': 'text/html' } });
-    if (u === 'https://app.penoptes.space/plugin/country.html') return new Response('<!DOCTYPE html><html><head></head><body><main id="countryRoot"></main><script type="module" src="/plugin/assets/country-test.js"></script></body></html>', { headers: { 'Content-Type': 'text/html' } });
-    if (u === 'https://app.penoptes.space/plugin/plugin.html') return new Response('<!DOCTYPE html><html><head></head><body><main id="pluginRoot"></main><script type="module" src="/plugin/assets/plugin-test.js"></script></body></html>', { headers: { 'Content-Type': 'text/html' } });
+    if (u === 'https://app.panoptes.space/plugin/market.html') return new Response('<!DOCTYPE html><html><head></head><body><main id="marketRoot"></main><script type="module" src="/plugin/assets/market-test.js"></script></body></html>', { headers: { 'Content-Type': 'text/html' } });
+    if (u === 'https://app.panoptes.space/plugin/country.html') return new Response('<!DOCTYPE html><html><head></head><body><main id="countryRoot"></main><script type="module" src="/plugin/assets/country-test.js"></script></body></html>', { headers: { 'Content-Type': 'text/html' } });
+    if (u === 'https://app.panoptes.space/plugin/plugin.html') return new Response('<!DOCTYPE html><html><head></head><body><main id="pluginRoot"></main><script type="module" src="/plugin/assets/plugin-test.js"></script></body></html>', { headers: { 'Content-Type': 'text/html' } });
 
     // get_country_risk RPC — the sibling fetch dispatch._execute does.
     if (u.includes('/api/intelligence/v1/get-country-risk')) {
@@ -585,7 +585,7 @@ describe('api/mcp.ts — resources capability + stability + auth-symmetry', () =
     const cspMatch = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)">/);
     assert.ok(cspMatch, 'must carry a <meta http-equiv="Content-Security-Policy"> tag');
     const csp = cspMatch[1];
-    assert.match(csp, /connect-src[^;]*penoptes\.space/, 'connect-src must include the MCP server origin');
+    assert.match(csp, /connect-src[^;]*panoptes\.space/, 'connect-src must include the MCP server origin');
     assert.match(csp, /frame-ancestors[^;]*https:\/\/chatgpt\.com/, 'frame-ancestors must include https://chatgpt.com');
     assert.match(csp, /frame-ancestors[^;]*https:\/\/claude\.ai/, 'frame-ancestors must include https://claude.ai');
     assert.match(csp, /form-action\s+'none'/, 'form-action must be scoped');
@@ -600,7 +600,7 @@ describe('api/mcp.ts — resources capability + stability + auth-symmetry', () =
     assert.equal(typeof meta['openai/widgetDescription'], 'string', 'resources/read contents carry openai/widgetDescription');
     // connectDomains mirrors the HTML meta CSP's connect-src (the MCP origin);
     // the other allowlists stay empty (secure default — app loads nothing external).
-    assert.deepEqual(meta.ui.csp.connectDomains, ['https://penoptes.space', 'https://app.penoptes.space'],
+    assert.deepEqual(meta.ui.csp.connectDomains, ['https://panoptes.space', 'https://app.panoptes.space'],
       'connectDomains must mirror the HTML connect-src (MCP server origin)');
     assert.deepEqual(meta.ui.csp.resourceDomains, [], 'resourceDomains empty = no external resources');
     assert.deepEqual(meta.ui.csp.frameDomains, [], 'frameDomains empty = no nested frames');
@@ -795,7 +795,7 @@ describe('api/mcp.ts — resources capability + stability + auth-symmetry', () =
       assert.ok(cspMatch, `${uri}: must carry a <meta http-equiv CSP> tag`);
       const csp = cspMatch[1];
       assert.match(csp, /default-src\s+'none'/, `${uri}: default-src must be 'none'`);
-      assert.match(csp, /connect-src[^;]*penoptes\.space/, `${uri}: connect-src must include the MCP origin`);
+      assert.match(csp, /connect-src[^;]*panoptes\.space/, `${uri}: connect-src must include the MCP origin`);
       // frame-ancestors in a <meta> CSP is ADVISORY — browsers enforce it only
       // via an HTTP response header, and a ui:// shell is delivered as a
       // JSON-RPC string the host injects into its own sandboxed iframe (no HTTP
@@ -818,7 +818,7 @@ describe('api/mcp.ts — resources capability + stability + auth-symmetry', () =
       // Spec _meta.ui.csp must mirror the HTML connect-src and keep the other
       // allowlists empty (the fleet's shared secure default).
       assert.deepEqual(c._meta?.ui?.csp?.connectDomains,
-        ['https://penoptes.space', 'https://app.penoptes.space'],
+        ['https://panoptes.space', 'https://app.panoptes.space'],
         `${uri}: _meta.ui.csp.connectDomains must mirror the HTML connect-src`);
       assert.deepEqual(c._meta?.ui?.csp?.resourceDomains, [], `${uri}: resourceDomains must be empty`);
       assert.deepEqual(c._meta?.ui?.csp?.frameDomains, [], `${uri}: frameDomains must be empty`);
@@ -2150,7 +2150,7 @@ describe('shared MCP notification failures', () => {
     assert.doesNotMatch(resource.description, /framework lens/);
     assert.match(resource.description, /paragraphs/);
     assert.match(resource.description, /grounding sources/);
-    assert.match(resource.description, /cited Penoptes data/);
+    assert.match(resource.description, /cited Panoptes data/);
   });
   it('uses strict failure precedence and preserves specific existing soft errors', async () => {
     const cases = [

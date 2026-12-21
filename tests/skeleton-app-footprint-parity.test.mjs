@@ -134,7 +134,7 @@ function runPrepaintBootScript(mapCollapsed) {
       getItem: (key) => storage.get(key) ?? null,
       removeItem: (key) => storage.delete(key),
     },
-    location: { hostname: 'app.penoptes.space' },
+    location: { hostname: 'app.panoptes.space' },
     window,
   });
 

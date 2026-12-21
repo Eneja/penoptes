@@ -68,10 +68,10 @@ function makePost(body: Record<string, unknown> = {
   data: { theme: 'dark' },
   expectedSyncVersion: 1,
 }, extraHeaders: Record<string, string> = {}): Request {
-  return new Request('https://penoptes.space/api/user-prefs', {
+  return new Request('https://panoptes.space/api/user-prefs', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer test-token',
       'Content-Type': 'application/json',
       ...extraHeaders,
@@ -468,8 +468,8 @@ describe('user-prefs auth provider discovery outage', () => {
     throw new Error('{"code":"AuthProviderDiscoveryFailed","message":"Auth provider discovery of https://clerk.example.test failed: 409 Conflict"}');
   };
   const requests = {
-    GET: () => new Request('https://penoptes.space/api/user-prefs?variant=full', {
-      headers: { Origin: 'https://penoptes.space', Authorization: 'Bearer clerk-token' },
+    GET: () => new Request('https://panoptes.space/api/user-prefs?variant=full', {
+      headers: { Origin: 'https://panoptes.space', Authorization: 'Bearer clerk-token' },
     }),
     POST: makePost,
   };
@@ -512,7 +512,7 @@ describe('user-prefs variant boundary', () => {
       const { calls } = installDeps({ allowed: true, limit: 30, reset: 0, degraded: false });
       const valid = variants.includes(variant);
       const get = await handler(new Request(
-        `https://penoptes.space/api/user-prefs?variant=${encodeURIComponent(variant)}`,
+        `https://panoptes.space/api/user-prefs?variant=${encodeURIComponent(variant)}`,
         { headers: { Authorization: 'Bearer test-token' } },
       ));
       const post = await handler(makePost({ variant, data: { theme: 'dark' }, expectedSyncVersion: 0 }));
@@ -532,7 +532,7 @@ describe('user-prefs variant boundary', () => {
   it('defaults only an absent GET variant to full', async () => {
     process.env.CONVEX_URL = 'https://convex.test';
     const { calls } = installDeps({ allowed: true, limit: 30, reset: 0, degraded: false });
-    const response = await handler(new Request('https://penoptes.space/api/user-prefs', {
+    const response = await handler(new Request('https://panoptes.space/api/user-prefs', {
       headers: { Authorization: 'Bearer test-token' },
     }));
     assert.equal(response.status, 200);

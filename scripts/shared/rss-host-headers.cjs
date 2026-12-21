@@ -20,7 +20,7 @@
 const RSS_HOST_EXTRA_HEADERS = new Map([
   ['www.smartraveller.gov.au', Object.freeze({ 'Sec-Fetch-Mode': 'cors' })],
   ['www.cyber.gov.au', Object.freeze({ 'Sec-Fetch-Mode': 'cors', 'Sec-Fetch-Dest': 'empty', 'Sec-Fetch-Site': 'cross-site' })],
-  ['www.bleepingcomputer.com', Object.freeze({ 'User-Agent': 'WorldMonitor/1.0 (+https://app.penoptes.space)' })],
+  ['www.bleepingcomputer.com', Object.freeze({ 'User-Agent': 'WorldMonitor/1.0 (+https://app.panoptes.space)' })],
 ]);
 
 /** Headers to spread over the defaults for `hostname`; empty for other hosts. */

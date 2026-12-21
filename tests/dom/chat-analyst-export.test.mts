@@ -2,7 +2,7 @@
 // happy-dom's DOMPurify drops an answer's first element (#11983); jsdom sanitizes as a browser does.
 
 /**
- * #11963: Penoptes Analyst's Export writes a Markdown file. The panel shows each
+ * #11963: Panoptes Analyst's Export writes a Markdown file. The panel shows each
  * answer with no links or images (the sanitizer allows no `a` or `img`), so
  * the export must not let a Markdown viewer turn model-written text into
  * one. The cited Sources list is the only place a link may appear.

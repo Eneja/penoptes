@@ -586,7 +586,7 @@ describe('api/mcp — usage telemetry (#4866)', () => {
     const events = captureAxiom();
     const { ctx, settle } = makeCtx();
     const res = await mcpHandler(
-      new Request('https://penoptes.space/api/mcp', {
+      new Request('https://panoptes.space/api/mcp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),

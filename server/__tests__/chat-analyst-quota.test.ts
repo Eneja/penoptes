@@ -61,7 +61,7 @@ vi.mock("../_shared/llm-sanitize.js", () => ({
 }));
 
 vi.mock("../../api/_cors.js", () => ({
-  getCorsHeaders: () => ({ "Access-Control-Allow-Origin": "https://penoptes.space" }),
+  getCorsHeaders: () => ({ "Access-Control-Allow-Origin": "https://panoptes.space" }),
 }));
 
 vi.mock("../../api/_sentry-edge.js", () => ({
@@ -75,12 +75,12 @@ import { desktopKeyDailyKey, desktopKeyMinuteKey } from "../_shared/desktop-key-
 const encoder = new TextEncoder();
 
 function analystRequest(body: BodyInit): Request {
-  return new Request("https://api.penoptes.space/api/chat-analyst", {
+  return new Request("https://api.panoptes.space/api/chat-analyst", {
     method: "POST",
     headers: {
       Authorization: "Bearer premium-token",
       "Content-Type": "application/json",
-      Origin: "https://penoptes.space",
+      Origin: "https://panoptes.space",
     },
     body,
   });
@@ -405,7 +405,7 @@ describe("api/chat-analyst desktop-key meter", () => {
     });
     expect(response.headers.get("Retry-After")).toBe(String(12 * 3600 - 30));
     expect(response.headers.get("Cache-Control")).toBe("no-store");
-    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://penoptes.space");
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://panoptes.space");
     expect(counters.get(desktopKeyDailyKey("user_pro"))).toBe(7_500);
     expect(reserveDirectLlmQuota).not.toHaveBeenCalled();
     expect(callLlmReasoningStream).not.toHaveBeenCalled();

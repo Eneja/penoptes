@@ -328,7 +328,7 @@
         "configured": "Bureaubladinstellingen geconfigureerd",
         "needsKeys": "Configureer API-sleutels om functies te ontgrendelen",
         "some": "Voor sommige functies zijn API-sleutels nodig",
-        "pro": "Penoptes Pro is actief"
+        "pro": "Panoptes Pro is actief"
       },
       "summary": {
         "desktop": "Desktop-modus",
@@ -358,9 +358,9 @@
         "OLLAMA_API_URL": "bijv. http://127.0.0.1:11434 (Ollama) of http://127.0.0.1:1234/v1 (LM Studio) — OpenAI-compatibel endpoint.",
         "OLLAMA_MODEL": "bijv. llama3.1:8b — modeltag voor samenvattingen."
       },
-      "proCloud": "Functies zonder lokale API-sleutel gebruiken Penoptes cloudgegevens.",
-      "skipSetupPro": "Sla de setup over: meld je aan met Penoptes Pro om cloudgegevens te gebruiken in plaats van je eigen API-sleutels.",
-      "getPro": "Penoptes Pro ophalen"
+      "proCloud": "Functies zonder lokale API-sleutel gebruiken Panoptes cloudgegevens.",
+      "skipSetupPro": "Sla de setup over: meld je aan met Panoptes Pro om cloudgegevens te gebruiken in plaats van je eigen API-sleutels.",
+      "getPro": "Panoptes Pro ophalen"
     },
     "countryBrief": {
       "infra": {
@@ -409,7 +409,7 @@
         "apiKey": {
           "title": "Desktop-sleutel",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Voor builds zonder aanmelding. Pro: maak er een aan in Settings → API Keys op het web; API-plansleutels werken ook. Voor eigen gebruik; gedeelde of openbare implementaties hebben een API-plan nodig. Help: penoptes.space/docs/api-keys"
+          "description": "Voor builds zonder aanmelding. Pro: maak er een aan in Settings → API Keys op het web; API-plansleutels werken ook. Voor eigen gebruik; gedeelde of openbare implementaties hebben een API-plan nodig. Help: panoptes.space/docs/api-keys"
         },
         "dividerOr": "OF",
         "register": {
@@ -420,7 +420,7 @@
           "description": "Pro werkt hier zodra je je aanmeldt vanuit het hoofdvenster. Geen sleutel nodig."
         }
       },
-      "shellTitle": "Penoptes-instellingen",
+      "shellTitle": "Panoptes-instellingen",
       "shellSearchPlaceholder": "Instellingen doorzoeken...",
       "shellCancel": "Annuleren",
       "shellSaveClose": "Opslaan & Sluiten",
@@ -907,7 +907,7 @@
       "info": "INFO"
     },
     "pizzint": {
-      "indexSource": "Index: Penoptes",
+      "indexSource": "Index: Panoptes",
       "venueSource": "locatiegegevens:",
       "statusNormal": "NORMAAL",
       "statusNoData": "GEEN GEGEVENS",
@@ -1251,7 +1251,7 @@
       "staleReport": "Verouderd rapport",
       "reported": "Aantal",
       "period": "Periode",
-      "movementNote": "Elke rij behoudt de bron, rapportdatum en meeteenheid. Populaties, aankomsten en grenscontrole-incidenten zijn verschillende metingen. Bronnen kunnen overlappen; tel hun aantallen niet op. Penoptes leidt deze weergave af van de gekoppelde bronnen; dit houdt geen goedkeuring door de aanbieders in.",
+      "movementNote": "Elke rij behoudt de bron, rapportdatum en meeteenheid. Populaties, aankomsten en grenscontrole-incidenten zijn verschillende metingen. Bronnen kunnen overlappen; tel hun aantallen niet op. Panoptes leidt deze weergave af van de gekoppelde bronnen; dit houdt geen goedkeuring door de aanbieders in.",
       "recent": "Recent",
       "last30Days": "Laatste 30 dagen",
       "newThisWeek": "Nieuw deze week",
@@ -1935,7 +1935,7 @@
       "tripDays": "Reisdagen"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Penoptes Analist</strong> AI-analist met live context over geopolitieke, markt-, militaire en economische domeinen. Aangedreven door Claude met realtime data uit actieve Penoptes-feeds."
+      "infoTooltip": "<strong>Panoptes Analist</strong> AI-analist met live context over geopolitieke, markt-, militaire en economische domeinen. Aangedreven door Claude met realtime data uit actieve Panoptes-feeds."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Wekelijkse nettoposities voor commerciële handelaren, grote speculanten en kleine handelaren in grondstof- en financiële futures. Bron: Commitments of Traders-rapport van de Commodity Futures Trading Commission, gepubliceerd op vrijdagen."
@@ -1998,7 +1998,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Geplande macro-economische releases: consumentenprijsindex, loonlijsten buiten landbouw, bruto binnenlands product, inkoopmanagersindex en besluiten van centrale banken. Toont prognose versus werkelijk versus vorig. Belangrijke gebeurtenissen zijn gemarkeerd. Bron: economische gegevensleveranciers."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes-verhouding van high-yield-krediet tot lange Treasuries, gecorrigeerd voor aandelenvolatiliteit en de high-yield-spread: (HYG / TLT) / (VIX × High-yield-spread / 100). Dit is niet de Kansas City Fed Financial Stress Index. Een waarde van 1,5 of hoger duidt op lage stress; onder de 0,3 is hoge stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Panoptes-verhouding van high-yield-krediet tot lange Treasuries, gecorrigeerd voor aandelenvolatiliteit en de high-yield-spread: (HYG / TLT) / (VIX × High-yield-spread / 100). Dit is niet de Kansas City Fed Financial Stress Index. Een waarde van 1,5 of hoger duidt op lage stress; onder de 0,3 is hoge stress.",
       "title": "Financiële stressindicator",
       "usFsiValue": "Waarde van de US Financial Stress Indicator",
       "asOf": "Per {{date}}",
@@ -2086,7 +2086,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> VS, eurozone en China prijs-, activiteits-, beleid- en valuta-indicatoren. China vereist huidige berichtgeving. Elk vak toont zijn bron en observatiedatum."
     },
     "monitors": {
-      "infoTooltip": "<strong>Zoekwoordmonitoren</strong> Voeg een willekeurige term toe om live nieuwsvermeldingen over alle Penoptes-bronnen te volgen. Resultaten worden in realtime bijgewerkt naarmate overeenkomende artikelen worden opgenomen."
+      "infoTooltip": "<strong>Zoekwoordmonitoren</strong> Voeg een willekeurige term toe om live nieuwsvermeldingen over alle Panoptes-bronnen te volgen. Resultaten worden in realtime bijgewerkt naarmate overeenkomende artikelen worden opgenomen."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Aandeel hernieuwbare energie in elektriciteitsproductie per regio en jaar, plus US-installaties voor zonne-, wind- en kolenenergie (MW). Bronnen: World Bank (EG.ELC.RNEW.ZS) en US Energy Information Administration."
@@ -2328,7 +2328,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Dagelijkse AI-briefings per e-mail of Slack",
-      "tagline": "plus Penoptes Analyst, waarschuwingsregels en MCP voor Claude",
+      "tagline": "plus Panoptes Analyst, waarschuwingsregels en MCP voor Claude",
       "cta": "Toegangscode invoeren →",
       "dismiss": "Verwijderen",
       "promoBadge": "TOEGANG",
@@ -2346,7 +2346,7 @@
       "refreshStatus": "Status vernieuwen",
       "renewalFailedDesc": "We konden je toegang niet verifiëren. Voer een toegangscode in of neem contact op met support als het probleem aanhoudt.",
       "manageBilling": "Toegangscode invoeren",
-      "lapsedDesc": "Je Penoptes-toegang is beëindigd. Voer een toegangscode in om weer toegang te krijgen.",
+      "lapsedDesc": "Je Panoptes-toegang is beëindigd. Voer een toegangscode in om weer toegang te krijgen.",
       "resubscribe": "Toegangscode invoeren",
       "billingEmailBouncedMessage": "Factuur-e-mails naar {{email}} komen terug als onbestelbaar. Werk je factuur-e-mailadres bij zodat je bonnetjes en betaalmeldingen ontvangt.",
       "fixBillingEmail": "Factuur-e-mail corrigeren",
@@ -2415,7 +2415,7 @@
           }
         },
         "about": {
-          "heading": "Nog één ding: waar ga je Penoptes voor gebruiken?",
+          "heading": "Nog één ding: waar ga je Panoptes voor gebruiken?",
           "body": "Drie snelle vragen helpen ons de juiste tools voor jou te bouwen. Sla er gerust over.",
           "confirmCta": "Mijn antwoorden opslaan",
           "confirming": "Opslaan…",
@@ -2832,7 +2832,7 @@
       "global": "Wereldwijde maandindex van FAO"
     },
     "aboutYou": {
-      "title": "Help ons Penoptes voor jou te bouwen",
+      "title": "Help ons Panoptes voor jou te bouwen",
       "ariaLabel": "Over jou",
       "progress": "{{current}} van {{total}}",
       "skip": "Overslaan",
@@ -2844,7 +2844,7 @@
       "thanks": "Dank je wel. Dit helpt ons bepalen wat we volgende willen bouwen.",
       "questions": {
         "primaryUse": {
-          "label": "Waarvoor gebruik je Penoptes vooral?",
+          "label": "Waarvoor gebruik je Panoptes vooral?",
           "options": {
             "news": "Nieuws en wereldgebeurtenissen",
             "markets": "Markten en handel",
@@ -2886,13 +2886,13 @@
           }
         },
         "alternative": {
-          "label": "Wat zou je gebruiken als Penoptes niet bestond?",
+          "label": "Wat zou je gebruiken als Panoptes niet bestond?",
           "placeholder": "Optioneel"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Geniet je van Penoptes?",
+      "title": "Geniet je van Panoptes?",
       "body": "Een ster op GitHub helpt anderen het te vinden.",
       "star": "Ster geven op GitHub",
       "dismiss": "Sluiten en niet meer vragen"
@@ -3053,7 +3053,7 @@
       "loadingStories": "Berichtgeving uit de nieuwsfeeds laden…",
       "noStories": "Nog geen verhaal is door 3 of meer media gebracht.",
       "storyMethodCluster": "Elk verhaal groepeert de koppen uit één nieuwscluster. Alleen verhalen die door 3 of meer verschillende media zijn gebracht, verschijnen.",
-      "storyMethodGroups": "Mediagroepen komen uit de beoordeelde bronnenlijst van Penoptes: eerst staatsbinding, dan het type medium.",
+      "storyMethodGroups": "Mediagroepen komen uit de beoordeelde bronnenlijst van Panoptes: eerst staatsbinding, dan het type medium.",
       "storyMethodNoCoverage": "\"Geen berichtgeving\" toont groepen die over andere actuele verhalen berichtten, maar niet over dit verhaal.",
       "storyMethodWording": "\"Andere bewoording\" markeert een kop met meerdere woorden die geen ander medium voor hetzelfde verhaal gebruikte. Alleen koppen in de hoofdtaal van het verhaal worden vergeleken.",
       "coveredBy": "Gebracht door",
@@ -3233,7 +3233,7 @@
         "copied": "Gekopieerd.",
         "copyFailed": "Kopiëren mislukt. Selecteer de tekst om deze te kopiëren."
       },
-      "firstSeenNote": "Dit is de vroegst beschikbare indicatordatum uit feeds of Penoptes-waarnemingen; deze kan afwijken van de datum van de vermelde bron."
+      "firstSeenNote": "Dit is de vroegst beschikbare indicatordatum uit feeds of Panoptes-waarnemingen; deze kan afwijken van de datum van de vermelde bron."
     },
     "nuclear": {
       "types": {
@@ -4797,9 +4797,9 @@
     "followGlobalFontScale": "Algemene instelling gebruiken",
     "selfHostKey": {
       "heading": "Desktopsleutel",
-      "description": "Ontgrendel Pro op dit dashboard met je eigen desktopsleutel. Maak er een aan op penoptes.space onder Instellingen → API-sleutels → Desktopsleutel maken.",
-      "relay": "De sleutel gaat naar de server van deze installatie, die je Pro-verzoeken naar Penoptes doorstuurt. Het gebruik telt mee naar de desktopsleutel-limiet van je account, net als in de desktop-app.",
-      "trust": "Als iemand anders deze installatie beheert, maak een aparte desktopsleutel voor hem. Je kunt die op elk moment intrekken op penoptes.space.",
+      "description": "Ontgrendel Pro op dit dashboard met je eigen desktopsleutel. Maak er een aan op panoptes.space onder Instellingen → API-sleutels → Desktopsleutel maken.",
+      "relay": "De sleutel gaat naar de server van deze installatie, die je Pro-verzoeken naar Panoptes doorstuurt. Het gebruik telt mee naar de desktopsleutel-limiet van je account, net als in de desktop-app.",
+      "trust": "Als iemand anders deze installatie beheert, maak een aparte desktopsleutel voor hem. Je kunt die op elk moment intrekken op panoptes.space.",
       "inputLabel": "Desktopsleutel",
       "placeholder": "wm_…",
       "save": "Sleutel opslaan",
@@ -4814,7 +4814,7 @@
       "insecure": "Deze pagina gebruikt geen HTTPS, dus je sleutel gaat onversleuteld over het netwerk.",
       "insecureConfirm": "Deze pagina gebruikt geen HTTPS, dus je sleutel gaat onversleuteld over het netwerk. Stuur het alleen op een netwerk dat je vertrouwt.",
       "insecureConfirmButton": "Sleutel versturen",
-      "staleNote": "De laatste controle kon Penoptes niet bereiken.",
+      "staleNote": "De laatste controle kon Panoptes niet bereiken.",
       "disabled": "De beheerder van deze installatie heeft desktopsleutels uitgeschakeld.",
       "state": {
         "none": "Geen sleutel",
@@ -4831,9 +4831,9 @@
         "active": "Pro is ontgrendeld in deze browser.",
         "invalid": "Deze sleutel is niet geldig of is ingetrokken.",
         "not_desktop_key": "Dit is een API-sleutel. Gebruik in plaats daarvan een desktopsleutel.",
-        "over_cap": "Het account heeft meer desktopsleutels dan het abonnement toestaat. Trek er een in op penoptes.space.",
+        "over_cap": "Het account heeft meer desktopsleutels dan het abonnement toestaat. Trek er een in op panoptes.space.",
         "lapsed": "Het Pro-abonnement van het account is niet actief.",
-        "unavailable": "Kon Penoptes niet bereiken om deze sleutel te controleren. Probeer het later opnieuw."
+        "unavailable": "Kon Panoptes niet bereiken om deze sleutel te controleren. Probeer het later opnieuw."
       }
     },
     "productAnalytics": "Productanalytics",
@@ -4846,10 +4846,10 @@
     "imageryEvidenceHere": "Bewijsmateriaal uit satellieten hier"
   },
   "shell": {
-    "documentTitle": "Penoptes — Realtime wereldwijd inlichtingendashboard",
+    "documentTitle": "Panoptes — Realtime wereldwijd inlichtingendashboard",
     "metaDescription": "Real-time wereldwijd intelligentieplatform. Gepubliceerd in WIRED. Gebruikt door meer dan 2 miljoen mensen in 190 landen. Conflicten, markten, militair, open-source intelligence in één overzicht.",
     "offlineTitle": "Je bent offline",
-    "offlineMessage": "Penoptes heeft een internetverbinding nodig voor real-time inlichtingengegevens.",
+    "offlineMessage": "Panoptes heeft een internetverbinding nodig voor real-time inlichtingengegevens.",
     "offlineRetry": "Opnieuw proberen"
   },
   "widgets": {
@@ -4887,12 +4887,12 @@
     "phaseError": "Fout",
     "previewCheckingHeading": "Widget builder wordt verbonden",
     "previewReadyHeading": "Beschrijf het gewenste widget",
-    "previewFetchingHeading": "Live Penoptes-gegevens ophalen",
+    "previewFetchingHeading": "Live Panoptes-gegevens ophalen",
     "previewComposingHeading": "Widget-indeling wordt samengesteld",
     "previewErrorHeading": "Het voorbeeld vereist aandacht",
     "previewCheckingCopy": "We valideren je widget-sleutel en backend-beschikbaarheid voordat genereren wordt ingeschakeld.",
     "previewReadyCopy": "Gebruik een promptvoorbeeld of beschrijf de exacte live-weergave die je wilt. Het voorbeeld wordt hier bijgewerkt voordat je het opslaat.",
-    "previewFetchingCopy": "De agent roept goedgekeurde Penoptes-eindpunten aan en vorm de dataset voor het widget.",
+    "previewFetchingCopy": "De agent roept goedgekeurde Panoptes-eindpunten aan en vorm de dataset voor het widget.",
     "previewComposingCopy": "Het voorbeeld wordt weergegeven met de nieuwste live-gegevens en dashboard-opmaak.",
     "previewErrorCopy": "Los het probleem op en probeer opnieuw. Je bestaande widgets worden niet beïnvloed.",
     "createInteractive": "Interactief Widget maken",
@@ -4921,7 +4921,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Vereist een Penoptes-licentiesleutel",
+    "lockedDesc": "Vereist een Panoptes-licentiesleutel",
     "signInToUnlock": "Meld u aan om premium-functies te ontgrendelen",
     "signIn": "Aanmelden om te ontgrendelen",
     "upgradeDesc": "Voer de toegangscode in voor volledige toegang tot premium-analyses",
@@ -5060,7 +5060,7 @@
       "hotspots": {
         "category": "Nieuws / Hotspots",
         "purpose": "Licht bewaakte geopolitieke hotspots uit en verhoogt hun niveau wanneer gerelateerd nieuws en escalatiesignalen samenkomen.",
-        "source": "Hotspotregister van Penoptes, nieuwsinlichtingen via RSS/GDELT, escalatiescore van hotspots, militaire activiteit en context van landinestabiliteit.",
+        "source": "Hotspotregister van Panoptes, nieuwsinlichtingen via RSS/GDELT, escalatiescore van hotspots, militaire activiteit en context van landinestabiliteit.",
         "freshness": "Hotspotlocaties zijn samengesteld en statisch. De actualiteit van nieuwsstromen wordt apart gevolgd. De niveaus worden opnieuw berekend wanneer de nieuwsstromen van het dashboard verversen, met ongeveer 10 minuten ertussen, terwijl GDELT-inlichtingen langere laad- en cachebudgetten heeft.",
         "confidence": "Bruikbaar als aanwijzing om te sorteren, niet als citeerbare bewering zonder het onderliggende nieuws en de landcontext te openen.",
         "limitations": {
@@ -5107,7 +5107,7 @@
       "conflicts": {
         "category": "Conflicten",
         "purpose": "Toont samengestelde conflictzones en geopolitieke grenslagen, zodat analisten actuele signalen kunnen plaatsen tegen bekende strijdtonelen.",
-        "source": "Conflictzoneregister van Penoptes, conflictcontext van UCDP/ACLED en gedocumenteerde grensmetadata, zoals de Koreaanse DMZ.",
+        "source": "Conflictzoneregister van Panoptes, conflictcontext van UCDP/ACLED en gedocumenteerde grensmetadata, zoals de Koreaanse DMZ.",
         "freshness": "De basiszones zijn samengesteld en statisch. Dynamische conflictgebeurtenissen worden apart gevolgd via ACLED/UCDP-stromen en statussignalen.",
         "confidence": "Goed voor geografische oriëntatie. Op zichzelf bevestigt het geen incident op het moment zelf.",
         "limitations": {
@@ -5140,7 +5140,7 @@
       "ais": {
         "category": "Maritiem",
         "purpose": "Toont scheepsdichtheid en AIS-verstoringssignalen rond strategische wateren en knelpunten.",
-        "source": "Momentopnamen van de AISStream-doorgifte, de maritieme dienst van Penoptes en classificeerders van knelpuntverstoring.",
+        "source": "Momentopnamen van de AISStream-doorgifte, de maritieme dienst van Panoptes en classificeerders van knelpuntverstoring.",
         "freshness": "Momentopnamen van de AIS-doorgifte worden standaard elke 5 seconden opnieuw opgebouwd. De server kan de basisdichtheid 5 minuten in de cache houden, en de laag is uitgeschakeld of verouderd wanneer de inloggegevens of de verbinding van de doorgifte ontbreken.",
         "confidence": "Bruikbaar om maritieme afwijkingen te screenen, maar AIS wordt door de schepen zelf gemeld en die kunnen van de uitzending verdwijnen.",
         "limitations": {
@@ -5157,7 +5157,7 @@
       "tradeRoutes": {
         "category": "Maritiem",
         "purpose": "Tekent de grote container-, energie- en massagoedroutes door strategische knelpunten, om over verstoringstrajecten te redeneren.",
-        "source": "Handelsrouteregister van Penoptes, plus de knelpuntstatus van de toeleveringsketen en de transitsamenvattingen.",
+        "source": "Handelsrouteregister van Panoptes, plus de knelpuntstatus van de toeleveringsketen en de transitsamenvattingen.",
         "freshness": "De geometrie van de routes is statisch. De knelpuntstatus wordt elke 6 minuten licht ververst, en de transitsamenvattingen verversen elke 10 minuten via de caches van de toeleveringsketen en de paden van de doorgifte.",
         "confidence": "Goed voor blootstelling op routeniveau. Het is geen routeringsstroom per schip.",
         "limitations": {
@@ -5211,7 +5211,7 @@
       "weather": {
         "category": "Weer",
         "purpose": "Toont actieve officiële waarschuwingen voor zwaar weer van nationale meteorologische diensten, samengevoegd in één stroom weather:alerts:v1.",
-        "source": "National Weather Service van de Verenigde Staten (NWS), Environment and Climate Change Canada (ECCC) en de CAP-aggregatie van het WMO-informatiecentrum voor zwaar weer (SWIC), geladen via de doorgifte van Penoptes.",
+        "source": "National Weather Service van de Verenigde Staten (NWS), Environment and Climate Change Canada (ECCC) en de CAP-aggregatie van het WMO-informatiecentrum voor zwaar weer (SWIC), geladen via de doorgifte van Panoptes.",
         "freshness": "NWS-, ECCC- en SWIC-waarschuwingen worden elke 15 minuten door de doorgifte geladen en bewaakt tegen een actualiteitsbudget van 45 minuten.",
         "confidence": "Gezaghebbend voor waarschuwingen die de bijdragende nationale diensten uitgeven, afhankelijk van het publicatiemoment bij de bron. NWS en ECCC worden als polygonen getekend. SWIC-waarschuwingen met een locatiecode worden getekend op de centroïde van het land van de uitgevende dienst, met een expliciete precisiemarkering.",
         "limitations": {
@@ -5228,7 +5228,7 @@
       "canadaRoads": {
         "category": "Vervoer",
         "purpose": "Toont officiële wegincidenten, waarschuwingen, condities, afsluitingen, werkzaamheden en gevaren in de ondersteunde Canadese rechtsgebieden.",
-        "source": "Provinciale stromen Ontario 511, Alberta 511 en Manitoba 511, City of Toronto Road Restrictions en DriveBC Open511, geladen via Penoptes.",
+        "source": "Provinciale stromen Ontario 511, Alberta 511 en Manitoba 511, City of Toronto Road Restrictions en DriveBC Open511, geladen via Panoptes.",
         "freshness": "Ontario 511, Alberta 511 en Manitoba 511 worden elke 15 minuten geladen en bewaakt tegen een actualiteitsbudget van 45 minuten. De beperkingen van Toronto worden elke 2 uur geladen, en DriveBC Open511 elke 30 minuten.",
         "confidence": "Gezaghebbend voor de ondersteunde provinciale en gemeentelijke uitgevers, afhankelijk van het publicatiemoment bij de bron en van de gekarteerde geometrie.",
         "limitations": {
@@ -5293,7 +5293,7 @@
       "waterways": {
         "category": "Maritiem",
         "purpose": "Markeert strategische waterwegen en knelpunten, zodat verstoringssignalen tegen een vaste maritieme geografie kunnen worden gelezen.",
-        "source": "Register van strategische waterwegen van Penoptes, met statuslagen van knelpunten in de toeleveringsketen uit AIS, NGA-waarschuwingen en van PortWatch afgeleide stromen.",
+        "source": "Register van strategische waterwegen van Panoptes, met statuslagen van knelpunten in de toeleveringsketen uit AIS, NGA-waarschuwingen en van PortWatch afgeleide stromen.",
         "freshness": "Waterweglocaties zijn statisch. De live knelpuntstatus wordt elke 6 minuten licht ververst, en de transitsamenvattingen verversen elke 10 minuten wanneer het pad van de doorgifte en PortWatch in orde is.",
         "confidence": "Hoog voor de vaste geografie. De betrouwbaarheid van een live verstoring hangt af van de bijbehorende stromen AIS, NGA en PortWatch.",
         "limitations": {
@@ -5310,7 +5310,7 @@
       "ciiChoropleth": {
         "category": "Landrisico",
         "purpose": "Kleurt landen volgens de huidige score van de Country Instability Index, voor een brede eerste sortering van strategisch risico.",
-        "source": "Scoredienst van de Country Instability Index van Penoptes, met signalen van conflict, onrust, reisadviezen, cyberdreiging, scheepsvolging, luchtvaart, natuurlijke gebeurtenissen en nieuws.",
+        "source": "Scoredienst van de Country Instability Index van Panoptes, met signalen van conflict, onrust, reisadviezen, cyberdreiging, scheepsvolging, luchtvaart, natuurlijke gebeurtenissen en nieuws.",
         "freshness": "De cache van risicoscores wordt elke 8 minuten licht ververst. seed-meta en health.riskScores tonen de staat actueel, verouderd, gedeeltelijk of gedegradeerd, tegen een actualiteitsbudget van 30 minuten.",
         "confidence": "Signaal van een samengesteld model, geen officiële landbeoordeling en geen kansverwachting.",
         "limitations": {
@@ -5343,7 +5343,7 @@
       "cyberIncidents": {
         "category": "Cyberbedreigingen",
         "purpose": "Markeert elk land waar een organisatie in de afgelopen 7 dagen als aangevallen is gemeld: datalekken, ransomware, DDoS-aanvallen en inbraken. Een marker is het slachtoffer, nooit de aanvaller.",
-        "source": "Koppen uit de nieuwsdigest van Penoptes die als cyber zijn geclassificeerd. Een taalmodel bepaalt het slachtoffer, zijn land en het aanvaltype, en elke marker linkt naar de koppen waaruit deze voortkomt.",
+        "source": "Koppen uit de nieuwsdigest van Panoptes die als cyber zijn geclassificeerd. Een taalmodel bepaalt het slachtoffer, zijn land en het aanvaltype, en elke marker linkt naar de koppen waaruit deze voortkomt.",
         "freshness": "Elke 30 minuten uit de huidige nieuwsdigest gehaald. Een incident blijft 7 dagen na de laatste melding staan.",
         "confidence": "Geschikt om te zien welke organisaties en landen als slachtoffers in het nieuws staan. Een melding blijft alleen behouden wanneer het genoemde slachtoffer in de kop of de samenvatting ervan voorkomt.",
         "limitations": {
@@ -5410,9 +5410,9 @@
     "title": "App installeren",
     "share": "Tik in Safari op Delen (het vierkant met een pijl omhoog). Mogelijk moet je eerst het menu Meer openen.",
     "add": "Kies Zet op beginscherm.",
-    "confirm": "Tik op Voeg toe en open Penoptes vanaf je beginscherm.",
+    "confirm": "Tik op Voeg toe en open Panoptes vanaf je beginscherm.",
     "close": "Sluiten",
-    "alertsHint": "Installeer Penoptes op je beginscherm om meldingen te ontvangen op deze iPhone of iPad.",
+    "alertsHint": "Installeer Panoptes op je beginscherm om meldingen te ontvangen op deze iPhone of iPad.",
     "how": "Installatie-instructies"
   },
   "teamDashboards": {
@@ -5666,7 +5666,7 @@
       "placeholder": "Plaats of 25.11, 55.14",
       "submit": "Zoeken",
       "locate": "Mijn locatie",
-      "hint": "Getypte coördinaten en je locatie worden nooit naar Penoptes verzonden. Getypte plaatsnamen gaan naar Penoptes en OpenStreetMap Nominatim.",
+      "hint": "Getypte coördinaten en je locatie worden nooit naar Panoptes verzonden. Getypte plaatsnamen gaan naar Panoptes en OpenStreetMap Nominatim.",
       "results": "Plaatsen",
       "searching": "Zoeken…",
       "tooShort": "Voer minstens twee tekens in, of coördinaten zoals 25.11, 55.14.",
@@ -5860,7 +5860,7 @@
     "privacy": {
       "line": "Je punt gaat alleen naar de beeldarchieven.",
       "more": "Details",
-      "body": "Passages worden op dit apparaat berekend. Om beelden te vinden, stuurt je browser het punt rechtstreeks naar Earth Search, Planetary Computer, NASA GIBS en EUMETSAT; Penoptes ontvangt het niet. Op een gemonitorde locatie wordt Penoptes om het dagelijkse overzicht van die locatie gevraagd via de ID van de locatie, niet via uw punt. Een getypte plaatsnaam gaat naar Penoptes en OpenStreetMap Nominatim om te worden gevonden. Gedeelde links behouden twee decimalen (0,01°)."
+      "body": "Passages worden op dit apparaat berekend. Om beelden te vinden, stuurt je browser het punt rechtstreeks naar Earth Search, Planetary Computer, NASA GIBS en EUMETSAT; Panoptes ontvangt het niet. Op een gemonitorde locatie wordt Panoptes om het dagelijkse overzicht van die locatie gevraagd via de ID van de locatie, niet via uw punt. Een getypte plaatsnaam gaat naar Panoptes en OpenStreetMap Nominatim om te worden gevonden. Gedeelde links behouden twee decimalen (0,01°)."
     },
     "sources": {
       "heading": "Bronnen ({{count}})",
@@ -5994,7 +5994,7 @@
       "map": "Provider, thema en globe",
       "ai": "Modellen, geheugen en frameworks",
       "video": "Kwaliteit en automatisch afspelen",
-      "apiKeys": "Sleutels voor de Penoptes API",
+      "apiKeys": "Sleutels voor de Panoptes API",
       "embeds": "Widgets voor je eigen site",
       "aiAgents": "Verbonden MCP-clients",
       "about": "Sitelinks, voorwaarden en privacy"
@@ -6031,16 +6031,16 @@
         "desc": "We konden uw huidige plan niet verifiëren. Probeer opnieuw of bekijk plannen in een nieuw tabblad."
       },
       "free": {
-        "heading": "Penoptes Gratis",
+        "heading": "Panoptes Gratis",
         "desc": "Uw huidige plan is Gratis. Voer een toegangscode in voor alle panelen, AI-analyse en prioritaire gegevensverversing."
       },
       "portal": {
         "openFailed": "Kon de factureringsportal niet openen. Sta pop-ups toe en probeer opnieuw.",
-        "unavailable": "Factureringsportal niet beschikbaar. E-mail support@penoptes.space voor hulp."
+        "unavailable": "Factureringsportal niet beschikbaar. E-mail support@panoptes.space voor hulp."
       },
       "deletion": {
         "heading": "Account verwijderen",
-        "desc": "Dit Penoptes-account permanent verwijderen. De toegang eindigt onmiddellijk. API-sleutels, insluitsleutels en MCP-tokens werken niet meer. Factureringsgegevens die nodig zijn voor de boekhouding, geschillen en wettelijke verzoeken worden bewaard met de klantcontactgegevens die ze bevatten; ze verwijzen niet langer naar uw inlogaccount, maar webhooklogboeken van de betaalprovider die vóór de verwijdering zijn geschreven, behouden de identificatoren waarmee ze zijn afgeleverd. Dashboardvoorkeuren en geheimen van de desktop-app in de sleutelhanger van dit apparaat worden niet op afstand gewist.",
+        "desc": "Dit Panoptes-account permanent verwijderen. De toegang eindigt onmiddellijk. API-sleutels, insluitsleutels en MCP-tokens werken niet meer. Factureringsgegevens die nodig zijn voor de boekhouding, geschillen en wettelijke verzoeken worden bewaard met de klantcontactgegevens die ze bevatten; ze verwijzen niet langer naar uw inlogaccount, maar webhooklogboeken van de betaalprovider die vóór de verwijdering zijn geschreven, behouden de identificatoren waarmee ze zijn afgeleverd. Dashboardvoorkeuren en geheimen van de desktop-app in de sleutelhanger van dit apparaat worden niet op afstand gewist.",
         "dialogTitle": "Dit account verwijderen?",
         "dialogCopy": "Dit kan niet ongedaan gemaakt worden. De toegang eindigt, sleutels stoppen onmiddellijk met werken, en factureringsgegevens worden bewaard voor boekhoudkundige doeleinden, geschillen en wettelijke verzoeken -- inclusief de contactgegevens die ermee gepaard gaan. Meld u af op andere apparaten en wis daarna de sitegegevens op dit apparaat -- deze zijn buiten het bereik van de server.",
         "phraseLabel": "Typ {{phrase}} ter bevestiging",
@@ -6121,7 +6121,7 @@
           "statusOff": "Uit",
           "turnOn": "Aanzetten",
           "turnOff": "Uitzetten",
-          "description": "Met Enterprise Managed Auth kunnen leden van uw Claude-organisatie Penoptes in Claude verbinden zonder aparte aanmelding. Alleen Claude-uitgegeven aanmeldingen; leden krijgen alleen-lezen toegang.",
+          "description": "Met Enterprise Managed Auth kunnen leden van uw Claude-organisatie Panoptes in Claude verbinden zonder aparte aanmelding. Alleen Claude-uitgegeven aanmeldingen; leden krijgen alleen-lezen toegang.",
           "setupGuide": "Configuratiehandleiding",
           "tenantId": "Tenant-ID",
           "copy": "Kopiëren",
@@ -6168,10 +6168,10 @@
         "cancelScheduledBody": "Voor uw Pro Maandelijks-abonnement is annulering gepland aan het einde van deze periode. Hervat het eerst in de factureringsportal en stap daarna over naar Pro Jaarlijks.",
         "openPortal": "Factureringsportal openen",
         "failedTitle": "Overstap niet bevestigd",
-        "failedBody": "We konden de overstap niet bevestigen. Controleer uw plan in de factureringsportal voordat u het opnieuw probeert, of e-mail support@penoptes.space.",
+        "failedBody": "We konden de overstap niet bevestigen. Controleer uw plan in de factureringsportal voordat u het opnieuw probeert, of e-mail support@panoptes.space.",
         "accountChangedTitle": "Account gewijzigd",
         "accountChangedBody": "U bent na deze offerte van account gewisseld. Start de overstap opnieuw vanuit het account dat u naar Pro Jaarlijks wilt overzetten.",
-        "unavailable": "We kunnen de prijs van de overstap nu niet berekenen. Probeer het over een paar minuten opnieuw, of e-mail support@penoptes.space.",
+        "unavailable": "We kunnen de prijs van de overstap nu niet berekenen. Probeer het over een paar minuten opnieuw, of e-mail support@panoptes.space.",
         "declinedTitle": "Betaling geweigerd",
         "declinedBody": "Uw betaling is geweigerd en uw plan is niet gewijzigd. Werk uw betalingsmethode bij in de factureringsportal en probeer het opnieuw."
       },

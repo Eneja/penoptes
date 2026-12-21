@@ -379,7 +379,7 @@ async function _createCheckoutSession(
   | CheckoutTimedOutOutcome
 > {
   // Validate returnUrl to prevent open-redirect attacks.
-  const siteUrl = process.env.SITE_URL ?? "https://penoptes.space";
+  const siteUrl = process.env.SITE_URL ?? "https://panoptes.space";
   let returnUrl = siteUrl;
   if (args.returnUrl) {
     let parsedReturnUrl: URL;
@@ -391,7 +391,7 @@ async function _createCheckoutSession(
 
     if (!isTrustedReturnUrlOrigin(parsedReturnUrl.origin, new URL(siteUrl).origin)) {
       throw new ConvexError(
-        "Invalid returnUrl: must use a trusted penoptes.space origin",
+        "Invalid returnUrl: must use a trusted panoptes.space origin",
       );
     }
     returnUrl = parsedReturnUrl.toString();

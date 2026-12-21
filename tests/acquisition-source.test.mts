@@ -242,12 +242,12 @@ describe('first-touch storage', () => {
 });
 
 describe('acquisitionCookieStorage', () => {
-  it('shares the cookie across penoptes.space hosts', () => {
+  it('shares the cookie across panoptes.space hosts', () => {
     const doc = { cookie: '' };
-    const storage = acquisitionCookieStorage(doc, { hostname: 'finance.penoptes.space', protocol: 'https:' });
+    const storage = acquisitionCookieStorage(doc, { hostname: 'finance.panoptes.space', protocol: 'https:' });
     storage.setItem(ACQUISITION_COOKIE_NAME, '{"a":1}');
     assert.match(doc.cookie, /^wm-acq=/);
-    assert.match(doc.cookie, /domain=\.penoptes\.space/);
+    assert.match(doc.cookie, /domain=\.panoptes\.space/);
     assert.match(doc.cookie, /Secure/);
   });
 
@@ -263,7 +263,7 @@ describe('acquisitionCookieStorage', () => {
 
   it('reads the value back from a cookie header with other cookies', () => {
     const doc = { cookie: `a=1; ${ACQUISITION_COOKIE_NAME}=${encodeURIComponent('{"x":"y"}')}; b=2` };
-    const storage = acquisitionCookieStorage(doc, { hostname: 'app.penoptes.space', protocol: 'https:' });
+    const storage = acquisitionCookieStorage(doc, { hostname: 'app.panoptes.space', protocol: 'https:' });
     assert.equal(storage.getItem(ACQUISITION_COOKIE_NAME), '{"x":"y"}');
   });
 });
@@ -331,7 +331,7 @@ describe('acquisitionFromCheckoutMetadata', () => {
 });
 
 describe('firstTouchSetCookie', () => {
-  const HORMUZ_FROM_CHATGPT = 'https://app.penoptes.space/chokepoints/strait-of-hormuz/?utm_source=chatgpt.com';
+  const HORMUZ_FROM_CHATGPT = 'https://app.panoptes.space/chokepoints/strait-of-hormuz/?utm_source=chatgpt.com';
 
   function cookieRecord(setCookie: string | null): Record<string, unknown> {
     assert.ok(setCookie, 'expected a Set-Cookie value');
@@ -361,7 +361,7 @@ describe('firstTouchSetCookie', () => {
     const label = 'r'.repeat(63);
     const longestHost = `${label}.${label}.${label}.${'r'.repeat(253 - 3 * 64)}`;
     const setCookie = firstTouchSetCookie({
-      url: `https://app.penoptes.space${longest}?utm_source=${'s'.repeat(80)}&utm_medium=${'m'.repeat(80)}&utm_campaign=${'c'.repeat(80)}`,
+      url: `https://app.panoptes.space${longest}?utm_source=${'s'.repeat(80)}&utm_medium=${'m'.repeat(80)}&utm_campaign=${'c'.repeat(80)}`,
       cookieHeader: null,
       referrer: `https://${longestHost}/`,
       now: NOW,
@@ -375,7 +375,7 @@ describe('firstTouchSetCookie', () => {
   it('keeps a stored record written before the path existed', () => {
     const cookieHeader = storedCookie({ source: 'reddit', referrer: 'reddit.com', landing: 'countries', capturedAt: NOW - 1_000 });
     assert.equal(firstTouchSetCookie({ url: HORMUZ_FROM_CHATGPT, cookieHeader, referrer: null, now: NOW }), null);
-    const storage = acquisitionCookieStorage({ cookie: cookieHeader }, { hostname: 'app.penoptes.space', protocol: 'https:' });
+    const storage = acquisitionCookieStorage({ cookie: cookieHeader }, { hostname: 'app.panoptes.space', protocol: 'https:' });
     assert.deepEqual(loadFirstTouchAcquisition(storage, NOW), { source: 'reddit', referrer: 'reddit.com', landing: 'countries' });
   });
 
@@ -384,7 +384,7 @@ describe('firstTouchSetCookie', () => {
       url: HORMUZ_FROM_CHATGPT, cookieHeader: 'theme=dark', referrer: 'https://chatgpt.com/', now: NOW,
     });
     const doc = { cookie: setCookie!.split(';')[0]! };
-    const storage = acquisitionCookieStorage(doc, { hostname: 'app.penoptes.space', protocol: 'https:' });
+    const storage = acquisitionCookieStorage(doc, { hostname: 'app.panoptes.space', protocol: 'https:' });
     assert.deepEqual(loadFirstTouchAcquisition(storage, NOW + 1_000), {
       source: 'chatgpt-com',
       referrer: 'chatgpt.com',
@@ -397,7 +397,7 @@ describe('firstTouchSetCookie', () => {
   it('carries the browser path\'s cookie attributes, readable by page script', () => {
     const setCookie = firstTouchSetCookie({ url: HORMUZ_FROM_CHATGPT, cookieHeader: '', referrer: '', now: NOW })!;
     const attributes = setCookie.split(';').slice(1).map((part) => part.trim());
-    assert.deepEqual(attributes.sort(), ['SameSite=Lax', 'Secure', 'domain=.penoptes.space', 'max-age=7776000', 'path=/']);
+    assert.deepEqual(attributes.sort(), ['SameSite=Lax', 'Secure', 'domain=.panoptes.space', 'max-age=7776000', 'path=/']);
     assert.doesNotMatch(setCookie, /httponly/i);
   });
 

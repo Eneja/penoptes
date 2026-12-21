@@ -24,7 +24,7 @@ import {
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
-const ADMIN_EMAIL = "elie@penoptes.space";
+const ADMIN_EMAIL = "elie@panoptes.space";
 
 /**
  * Every threshold of the alarm, in one place.
@@ -379,7 +379,7 @@ function signupEmail(
       ${emailCard(facts, { color: EMAIL_RED })}
       ${emailNote("This check cannot see traffic. Check visitor counts in Umami first: if traffic fell too, the cause is upstream of sign-up. If traffic is normal, try creating an account from the header and the /pro page, compare with Clerk's created count, and look at deploys merged in the hours before the window.")}
       ${emailNote(`Repeats at most every ${SIGNUP_COLLAPSE.REALERT_MS / HOUR_MS}h while it lasts. A recovery email follows when sign-ups are back above ${Math.round(SIGNUP_COLLAPSE.CLEAR_RATIO * 100)}% for ${SIGNUP_COLLAPSE.CLEAR_TICKS} hours.`)}`,
-        footerNote: "Sent to the Penoptes ops inbox by the signup-collapse-check cron.",
+        footerNote: "Sent to the Panoptes ops inbox by the signup-collapse-check cron.",
       }),
     };
   }
@@ -392,7 +392,7 @@ function signupEmail(
       accent: EMAIL_ACCENT,
       bodyHtml: `${emailHeading(title, escapeEmailHtml(`At or above ${Math.round(SIGNUP_COLLAPSE.CLEAR_RATIO * 100)}% of baseline for ${SIGNUP_COLLAPSE.CLEAR_TICKS} hourly checks.`))}
       ${emailCard(facts)}`,
-      footerNote: "Sent to the Penoptes ops inbox by the signup-collapse-check cron.",
+      footerNote: "Sent to the Panoptes ops inbox by the signup-collapse-check cron.",
     }),
   };
 }
@@ -423,7 +423,7 @@ export const checkSignupCollapse = internalAction({
     try {
       const result = await sendResendEmail(ctx, {
         apiKey,
-        from: "Penoptes <noreply@penoptes.space>",
+        from: "Panoptes <noreply@panoptes.space>",
         to: ADMIN_EMAIL,
         subject: notice.subject,
         html: notice.html,

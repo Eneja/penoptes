@@ -96,7 +96,7 @@ export class CountryBriefController {
     }, stock => { latestStock = stock; this.panel.updateStock(stock); updated?.stock?.(stock); });
     const imfPromise = this.read<ImfCountryBundle & { missing?: string[] }>('economic', async signal => {
       if (this.source.mode === 'website') return getImfCountryBundle(code);
-      const body = await this.source.fetch('https://app.penoptes.space/api/bootstrap?keys=imfMacro,imfGrowth,imfLabor,imfExternal', { signal }).then(res => res.json()) as { data?: ImfBootstrapPayload; missing?: string[] };
+      const body = await this.source.fetch('https://app.panoptes.space/api/bootstrap?keys=imfMacro,imfGrowth,imfLabor,imfExternal', { signal }).then(res => res.json()) as { data?: ImfBootstrapPayload; missing?: string[] };
       return { ...selectImfCountryBundle(body.data, code, 0), missing: body.missing ?? [] };
     }, bundle => { this.panel.updateEconomicIndicators?.(buildImfEconomicIndicators(bundle)); this.panel.setSectionCoverage?.('economic', bundle.missing ?? []); if (latestStock) this.panel.updateStock(latestStock); updated?.imf?.(bundle); });
     void this.read('facts', signal => this.source.intelligence.getCountryFacts({ countryCode: code }, { signal }), facts => this.panel.updateCountryFacts?.({ ...facts, population: Number(facts.population) }));
@@ -120,7 +120,7 @@ export class CountryBriefController {
       return { markets: response.markets.map(protoToMarket).filter(m => !m.endDate || Date.parse(m.endDate) > Date.now()).slice(0, 5), fetchedAt: response.fetchedAt };
     }, result => this.panel.updateMarkets(result.markets, { fetchedAt: result.fetchedAt }));
     if (this.source.mode === 'host' || !IS_EMBEDDED_PREVIEW) void this.read('housing', async signal => {
-      const url = this.source.mode === 'host' ? 'https://app.penoptes.space/api/bootstrap?keys=bisDsr,bisPropertyResidential,bisPropertyCommercial' : toApiUrl('/api/bootstrap?keys=bisDsr,bisPropertyResidential,bisPropertyCommercial');
+      const url = this.source.mode === 'host' ? 'https://app.panoptes.space/api/bootstrap?keys=bisDsr,bisPropertyResidential,bisPropertyCommercial' : toApiUrl('/api/bootstrap?keys=bisDsr,bisPropertyResidential,bisPropertyCommercial');
       const response = await this.source.fetch(url, { signal });
       if (!response.ok) throw new Error('Housing unavailable');
       const body = await response.json() as HousingPayload & { missing?: string[] };

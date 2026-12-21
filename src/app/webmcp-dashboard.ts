@@ -535,7 +535,7 @@ export async function applyWebMcpSwitchMonitor(
       reason: 'unavailable',
       message: navigation === 'unavailable'
         ? 'That monitor is not available on this dashboard.'
-        : 'Penoptes could not switch monitors.',
+        : 'Panoptes could not switch monitors.',
       context,
     };
   }

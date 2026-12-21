@@ -3,66 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Penoptes for AI agents: MCP server, API and skills</title>
-  <meta name="description" content="Connect Claude, ChatGPT, Cursor, Gemini or Grok Bot to the Penoptes MCP server: 90+ live intelligence tools, a REST API and skills you add in one command.">
+  <title>Panoptes for AI agents: MCP server, API and skills</title>
+  <meta name="description" content="Connect Claude, ChatGPT, Cursor, Gemini or Grok Bot to the Panoptes MCP server: 90+ live intelligence tools, a REST API and skills you add in one command.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="https://app.penoptes.space/agent/">
+  <link rel="canonical" href="https://app.panoptes.space/agent/">
   <link rel="icon" type="image/png" sizes="96x96" href="/favico/android-chrome-96x96.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favico/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favico/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Penoptes">
-  <meta property="og:title" content="Penoptes for AI agents: MCP server, API and skills">
-  <meta property="og:description" content="Connect Claude, ChatGPT, Cursor, Gemini or Grok Bot to the Penoptes MCP server: 90+ live intelligence tools, a REST API and skills you add in one command.">
-  <meta property="og:url" content="https://app.penoptes.space/agent/">
-  <meta property="og:image" content="https://app.penoptes.space/favico/og-image.png">
+  <meta property="og:site_name" content="Panoptes">
+  <meta property="og:title" content="Panoptes for AI agents: MCP server, API and skills">
+  <meta property="og:description" content="Connect Claude, ChatGPT, Cursor, Gemini or Grok Bot to the Panoptes MCP server: 90+ live intelligence tools, a REST API and skills you add in one command.">
+  <meta property="og:url" content="https://app.panoptes.space/agent/">
+  <meta property="og:image" content="https://app.panoptes.space/favico/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Penoptes — real-time global intelligence dashboard and MCP server for AI agents">
+  <meta property="og:image:alt" content="Panoptes — real-time global intelligence dashboard and MCP server for AI agents">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Penoptes for AI agents: MCP server, API and skills">
-  <meta name="twitter:description" content="Connect Claude, ChatGPT, Cursor, Gemini or Grok Bot to the Penoptes MCP server: 90+ live intelligence tools, a REST API and skills you add in one command.">
-  <meta name="twitter:image" content="https://app.penoptes.space/favico/og-image.png">
-  <meta name="twitter:image:alt" content="Penoptes — real-time global intelligence dashboard and MCP server for AI agents">
+  <meta name="twitter:title" content="Panoptes for AI agents: MCP server, API and skills">
+  <meta name="twitter:description" content="Connect Claude, ChatGPT, Cursor, Gemini or Grok Bot to the Panoptes MCP server: 90+ live intelligence tools, a REST API and skills you add in one command.">
+  <meta name="twitter:image" content="https://app.panoptes.space/favico/og-image.png">
+  <meta name="twitter:image:alt" content="Panoptes — real-time global intelligence dashboard and MCP server for AI agents">
   <link rel="stylesheet" href="/agent/agent.css">
 </head>
 <body>
   <main>
     <header>
-      <p class="eyebrow"><a href="/" data-umami-event="agent-nav-home">Penoptes</a></p>
-      <h1>Penoptes for AI agents</h1>
-      <p class="lede" id="approved-description">Penoptes: real-time geopolitical intelligence dashboard. An invite-only live map of conflicts, shipping, flights, markets and cyber, with an API and MCP server.</p>
+      <p class="eyebrow"><a href="/" data-umami-event="agent-nav-home">Panoptes</a></p>
+      <h1>Panoptes for AI agents</h1>
+      <p class="lede" id="approved-description">Panoptes: real-time geopolitical intelligence dashboard. An invite-only live map of conflicts, shipping, flights, markets and cyber, with an API and MCP server.</p>
       <p class="muted">Give Claude, ChatGPT, Cursor, Gemini, Grok Bot or any MCP client the same live data the dashboard shows: one remote MCP server with 90+ MCP tools, a REST API, and ready-made skills.</p>
     </header>
 
     <section aria-labelledby="offer-heading">
       <h2 id="offer-heading">What agents get</h2>
       <dl class="tiles">
-        <div class="tile"><dt>MCP server</dt><dd><code>https://penoptes.space/mcp</code><br>90+ MCP tools over Streamable HTTP: conflict events, chokepoints and vessel traffic, military flights, markets, cyber threats, country risk, forecasts and news digests. <a href="/docs/mcp-overview" data-umami-event="agent-docs-click" data-umami-event-target="mcp-overview">MCP reference</a></dd></div>
+        <div class="tile"><dt>MCP server</dt><dd><code>https://panoptes.space/mcp</code><br>90+ MCP tools over Streamable HTTP: conflict events, chokepoints and vessel traffic, military flights, markets, cyber threats, country risk, forecasts and news digests. <a href="/docs/mcp-overview" data-umami-event="agent-docs-click" data-umami-event-target="mcp-overview">MCP reference</a></dd></div>
         <div class="tile"><dt>REST API</dt><dd>The same data as JSON over HTTPS with an <code>X-WorldMonitor-Key</code> header, described by an OpenAPI spec. <a href="/docs/api-reference" data-umami-event="agent-docs-click" data-umami-event-target="api-reference">API reference</a></dd></div>
         <div class="tile"><dt>Skills</dt><dd>Task recipes your agent can load on demand, installed with one command. <a href="#skills" data-umami-event="agent-jump-skills">Install skills</a></dd></div>
       </dl>
-      <p class="muted">Penoptes is private and invite-only. An invited account with an access code, or a guest key, unlocks the MCP tools. <code>get_sources</code> lists the sources. Enter an access code at <a href="/access" data-umami-event="agent-plans-click">app.penoptes.space/access</a>.</p>
+      <p class="muted">Panoptes is private and invite-only. An invited account with an access code, or a guest key, unlocks the MCP tools. <code>get_sources</code> lists the sources. Enter an access code at <a href="/access" data-umami-event="agent-plans-click">app.panoptes.space/access</a>.</p>
     </section>
 
     <section aria-labelledby="setup-heading">
       <h2 id="setup-heading">Connect your agent</h2>
-      <p class="muted">Every client uses the same server URL. When it connects, a browser window asks you to sign in to Penoptes and approve access (OAuth). No key to copy.</p>
+      <p class="muted">Every client uses the same server URL. When it connects, a browser window asks you to sign in to Panoptes and approve access (OAuth). No key to copy.</p>
 
       <article class="client" id="claude">
         <h3>Claude</h3>
-        <p><strong>Claude and Claude Desktop:</strong> open <em>Customize</em> &gt; <em>Connectors</em>, click <em>+ Add</em> and choose <em>Add custom connector</em> (some accounts show <em>Custom</em> &gt; <em>Web</em> instead). Name it Penoptes, paste the URL below, click <em>Continue</em>, keep the detected sign-in settings, click <em>Add</em>, then connect and sign in. On Team and Enterprise plans an owner adds it first under <em>Organization settings</em> &gt; <em>Connectors</em>, and members then click <em>Connect</em>. The Free plan allows one custom connector.</p>
-        <div class="cmd"><pre><code>https://penoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="claude" aria-label="Copy Claude connector URL">Copy</button></div>
+        <p><strong>Claude and Claude Desktop:</strong> open <em>Customize</em> &gt; <em>Connectors</em>, click <em>+ Add</em> and choose <em>Add custom connector</em> (some accounts show <em>Custom</em> &gt; <em>Web</em> instead). Name it Panoptes, paste the URL below, click <em>Continue</em>, keep the detected sign-in settings, click <em>Add</em>, then connect and sign in. On Team and Enterprise plans an owner adds it first under <em>Organization settings</em> &gt; <em>Connectors</em>, and members then click <em>Connect</em>. The Free plan allows one custom connector.</p>
+        <div class="cmd"><pre><code>https://panoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="claude" aria-label="Copy Claude connector URL">Copy</button></div>
         <p><strong>Claude Code:</strong> add the server, then run <code>/mcp</code> in a session to sign in.</p>
-        <div class="cmd"><pre><code>claude mcp add --transport http penoptes https://penoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="claude" aria-label="Copy Claude Code command">Copy</button></div>
+        <div class="cmd"><pre><code>claude mcp add --transport http panoptes https://panoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="claude" aria-label="Copy Claude Code command">Copy</button></div>
       </article>
 
       <article class="client" id="chatgpt">
         <h3>ChatGPT</h3>
-        <p>In ChatGPT, open <strong>Plugins</strong>, click <strong>+</strong>, choose <strong>Add custom MCP server</strong>, name it Penoptes, paste <code>https://penoptes.space/mcp</code>, choose OAuth, and sign in.</p>
+        <p>In ChatGPT, open <strong>Plugins</strong>, click <strong>+</strong>, choose <strong>Add custom MCP server</strong>, name it Panoptes, paste <code>https://panoptes.space/mcp</code>, choose OAuth, and sign in.</p>
         <p>Full MCP support is available on ChatGPT web for Business, Enterprise and Edu plans. On Business, only workspace admins and owners can create custom MCP connections. On Enterprise and Edu, admins can also give selected members permission to create connections. Only admins and owners can publish connections for the workspace. Pro supports custom MCP connections with read/fetch permissions. Check <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" data-umami-event="agent-outbound-click" data-umami-event-target="chatgpt-requirements" rel="noopener">OpenAI’s current requirements</a> before setup.</p>
-        <p>With permission to create a connection, open <em>Plugins</em>, click the plus button and choose <em>Add custom MCP server</em>. Enter Penoptes as the name and the URL below as the server URL. Choose OAuth, confirm the warning, then create and install the plugin. Start a chat and pick Penoptes with <code>@</code>.</p>
-        <div class="cmd"><pre><code>https://penoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="chatgpt" aria-label="Copy ChatGPT server URL">Copy</button></div>
+        <p>With permission to create a connection, open <em>Plugins</em>, click the plus button and choose <em>Add custom MCP server</em>. Enter Panoptes as the name and the URL below as the server URL. Choose OAuth, confirm the warning, then create and install the plugin. Start a chat and pick Panoptes with <code>@</code>.</p>
+        <div class="cmd"><pre><code>https://panoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="chatgpt" aria-label="Copy ChatGPT server URL">Copy</button></div>
       </article>
 
       <article class="client" id="cursor">
@@ -70,8 +70,8 @@
         <p>Add this to <code>~/.cursor/mcp.json</code> for every project, or <code>.cursor/mcp.json</code> for one. Cursor opens the sign-in window the first time the server starts.</p>
         <div class="cmd"><pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;penoptes&quot;: {
-      &quot;url&quot;: &quot;https://penoptes.space/mcp&quot;
+    &quot;panoptes&quot;: {
+      &quot;url&quot;: &quot;https://panoptes.space/mcp&quot;
     }
   }
 }</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="cursor" aria-label="Copy Cursor mcp.json">Copy</button></div>
@@ -80,19 +80,19 @@
       <article class="client" id="codex">
         <h3>Codex</h3>
         <p>Add the server, then run the login command to sign in. Codex does not open the sign-in window by itself; the login command does.</p>
-        <div class="cmd"><pre><code>codex mcp add penoptes --url https://penoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="codex" aria-label="Copy Codex add command">Copy</button></div>
-        <div class="cmd"><pre><code>codex mcp login penoptes</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="codex" aria-label="Copy Codex login command">Copy</button></div>
+        <div class="cmd"><pre><code>codex mcp add panoptes --url https://panoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="codex" aria-label="Copy Codex add command">Copy</button></div>
+        <div class="cmd"><pre><code>codex mcp login panoptes</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="codex" aria-label="Copy Codex login command">Copy</button></div>
       </article>
 
       <article class="client" id="gemini">
         <h3>Gemini CLI</h3>
-        <p>Add the server (use <code>-s user</code> to make it available in every project), then run <code>/mcp auth penoptes</code> inside Gemini CLI to sign in.</p>
-        <div class="cmd"><pre><code>gemini mcp add --transport http penoptes https://penoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="gemini" aria-label="Copy Gemini CLI command">Copy</button></div>
+        <p>Add the server (use <code>-s user</code> to make it available in every project), then run <code>/mcp auth panoptes</code> inside Gemini CLI to sign in.</p>
+        <div class="cmd"><pre><code>gemini mcp add --transport http panoptes https://panoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="gemini" aria-label="Copy Gemini CLI command">Copy</button></div>
         <p>Or add it to <code>~/.gemini/settings.json</code> by hand:</p>
         <div class="cmd"><pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;penoptes&quot;: {
-      &quot;httpUrl&quot;: &quot;https://penoptes.space/mcp&quot;
+    &quot;panoptes&quot;: {
+      &quot;httpUrl&quot;: &quot;https://panoptes.space/mcp&quot;
     }
   }
 }</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="gemini" aria-label="Copy Gemini settings.json">Copy</button></div>
@@ -100,27 +100,27 @@
 
       <article class="client" id="grok-bot">
         <h3>Grok Bot</h3>
-        <p>In a Grok Bot chat, ask it to add the server, confirm, and sign in when the approval window opens. Then mention Penoptes with <code>@</code> in any chat.</p>
-        <div class="cmd"><pre><code>Add this MCP server: https://penoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="grok-bot" aria-label="Copy Grok Bot prompt">Copy</button></div>
+        <p>In a Grok Bot chat, ask it to add the server, confirm, and sign in when the approval window opens. Then mention Panoptes with <code>@</code> in any chat.</p>
+        <div class="cmd"><pre><code>Add this MCP server: https://panoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="grok-bot" aria-label="Copy Grok Bot prompt">Copy</button></div>
         <p>On grok.com, open <a href="https://grok.com/connectors" data-umami-event="agent-outbound-click" data-umami-event-target="grok-connectors" rel="noopener">Connectors</a>, choose <em>New Connector</em>, then <em>Custom</em>, and paste the same URL.</p>
       </article>
 
       <article class="client" id="generic">
         <h3>Any other MCP client</h3>
         <p>Point it at the Streamable HTTP endpoint below. Clients that support OAuth register themselves; some open sign-in automatically, others need a login command (Codex) or an Authenticate step (Claude Code). Clients that send headers can use an API key instead: <code>X-WorldMonitor-Key: wm_...</code>. Stdio-only clients can connect through <code>mcp-remote</code>.</p>
-        <div class="cmd"><pre><code>https://penoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="other" aria-label="Copy MCP endpoint">Copy</button></div>
+        <div class="cmd"><pre><code>https://panoptes.space/mcp</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="other" aria-label="Copy MCP endpoint">Copy</button></div>
         <p>Check the connection and browse the tools with the MCP Inspector:</p>
-        <div class="cmd"><pre><code>npx @modelcontextprotocol/inspector --server-url https://penoptes.space/mcp --transport http</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="other" aria-label="Copy MCP Inspector command">Copy</button></div>
+        <div class="cmd"><pre><code>npx @modelcontextprotocol/inspector --server-url https://panoptes.space/mcp --transport http</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="other" aria-label="Copy MCP Inspector command">Copy</button></div>
       </article>
     </section>
 
     <section aria-labelledby="skills-heading" id="skills">
       <h2 id="skills-heading">Install the skills</h2>
-      <p class="muted">Skills are folders with a <code>SKILL.md</code> recipe that tells an agent which Penoptes endpoint answers which question. The <a href="https://skills.sh/Eneja/penoptes" data-umami-event="agent-outbound-click" data-umami-event-target="skills-sh" rel="noopener">skills CLI</a> installs them into Claude Code, Cursor, Codex, Gemini CLI and other agents. Pick skills and agents interactively:</p>
-      <div class="cmd"><pre><code>npx skills add Eneja/penoptes</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="skills" aria-label="Copy skills install command">Copy</button></div>
+      <p class="muted">Skills are folders with a <code>SKILL.md</code> recipe that tells an agent which Panoptes endpoint answers which question. The <a href="https://skills.sh/Eneja/panoptes" data-umami-event="agent-outbound-click" data-umami-event-target="skills-sh" rel="noopener">skills CLI</a> installs them into Claude Code, Cursor, Codex, Gemini CLI and other agents. Pick skills and agents interactively:</p>
+      <div class="cmd"><pre><code>npx skills add Eneja/panoptes</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="skills" aria-label="Copy skills install command">Copy</button></div>
       <p class="muted">Install one skill for one agent, or every skill for every supported agent in your user profile:</p>
-      <div class="cmd"><pre><code>npx skills add Eneja/penoptes --skill check-chokepoint-status --agent claude-code</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="skills" aria-label="Copy single skill install command">Copy</button></div>
-      <div class="cmd"><pre><code>npx skills add Eneja/penoptes --all --global</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="skills" aria-label="Copy global install command">Copy</button></div>
+      <div class="cmd"><pre><code>npx skills add Eneja/panoptes --skill check-chokepoint-status --agent claude-code</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="skills" aria-label="Copy single skill install command">Copy</button></div>
+      <div class="cmd"><pre><code>npx skills add Eneja/panoptes --all --global</code></pre><button type="button" class="copy" data-copy data-umami-event="agent-copy-command" data-umami-event-client="skills" aria-label="Copy global install command">Copy</button></div>
       <p class="muted">Skills call the REST API, so set an API key from <a href="/pro" data-umami-event="agent-plans-click">your account</a> in <code>X-WorldMonitor-Key</code>. Available skills:</p>
       <ul class="skills" id="skill-list">
         <li><code>assess-energy-shock</code> Model oil or gas supply shock exposure for a country and chokepoint.</li>
@@ -130,8 +130,8 @@
         <li><code>check-forecast-signals</code> Retrieve probabilistic forecasts and their scorecard context.</li>
         <li><code>check-sanctions-pressure</code> Retrieve normalized OFAC sanctions pressure — designation summaries, recent additions, and per-country/per-program aggregates including sanctioned vessels and aircraft.</li>
         <li><code>compare-macro-history</code> Compare CPI, interest rates and sovereign yield histories from seeded official reports.</li>
-        <li><code>fetch-country-brief</code> Open the Penoptes country interface in a UI-capable MCP host.</li>
-        <li><code>fetch-news-digest</code> Retrieve the pre-aggregated digest of Penoptes&#x27;s curated news feeds, bucketed by category, with per-article threat classification and alert flags.</li>
+        <li><code>fetch-country-brief</code> Open the Panoptes country interface in a UI-capable MCP host.</li>
+        <li><code>fetch-news-digest</code> Retrieve the pre-aggregated digest of Panoptes&#x27;s curated news feeds, bucketed by category, with per-article threat classification and alert flags.</li>
         <li><code>fetch-resilience-score</code> Retrieve the composite country resilience score (0-100) and its domain/pillar breakdown for a single country.</li>
         <li><code>get-market-quotes</code> Retrieve real-time equity, index, and ETF quotes with price, change, and sparkline history.</li>
         <li><code>get-prediction-markets</code> Retrieve active prediction-market contracts (Polymarket) with live yes-price probabilities, volume, and close dates, filterable by category or keyword.</li>
@@ -170,6 +170,6 @@
   </main>
   <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
   <script type="module" nonce="wm-static-bootstrap" src="/agent/agent.js"></script>
-  <script async defer src="https://abacus.penoptes.space/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-domains="penoptes.space,app.penoptes.space,tech.penoptes.space,finance.penoptes.space,commodity.penoptes.space,happy.penoptes.space" nonce="wm-static-bootstrap"></script>
+  <script async defer src="https://abacus.panoptes.space/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-domains="panoptes.space,app.panoptes.space,tech.panoptes.space,finance.panoptes.space,commodity.panoptes.space,happy.panoptes.space" nonce="wm-static-bootstrap"></script>
 </body>
 </html>

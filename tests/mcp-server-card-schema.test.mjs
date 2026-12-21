@@ -40,7 +40,7 @@ describe('MCP server card schema conformance', () => {
     for (const bad of ['https://example.com/a b', 'not a uri', '/relative/path', 'https://example.com/%zz', 'https://exa<mple.com']) {
       assert.equal(isUri(bad), false, bad);
     }
-    for (const good of ['https://app.penoptes.space/favico/apple-touch-icon.png', 'https://example.com/a%20b?q=1#x', 'mailto:ops@example.com']) {
+    for (const good of ['https://app.panoptes.space/favico/apple-touch-icon.png', 'https://example.com/a%20b?q=1#x', 'mailto:ops@example.com']) {
       assert.equal(isUri(good), true, good);
     }
   });

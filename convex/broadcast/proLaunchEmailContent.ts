@@ -9,14 +9,14 @@
  * separate PR — don't change it inline as part of operational work.
  */
 
-export const PRO_LAUNCH_FROM = "Elie from Penoptes <news@penoptes.space>";
-export const PRO_LAUNCH_REPLY_TO = "elie@penoptes.space";
-export const PRO_LAUNCH_SUBJECT = "You waitlisted Penoptes PRO. It's now live.";
+export const PRO_LAUNCH_FROM = "Elie from Panoptes <news@panoptes.space>";
+export const PRO_LAUNCH_REPLY_TO = "elie@panoptes.space";
+export const PRO_LAUNCH_SUBJECT = "You waitlisted Panoptes PRO. It's now live.";
 
 // Primary CTA destination. UTMs scoped to this campaign so we can attribute
 // conversions in analytics. Update if the upgrade page moves.
 export const PRO_LAUNCH_UPGRADE_URL =
-  "https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email";
+  "https://app.panoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email";
 
 // CAN-SPAM physical address. Required in every commercial email footer.
 // Update if the company physical address changes.
@@ -31,30 +31,30 @@ const UNSUBSCRIBE_TOKEN = "{{{RESEND_UNSUBSCRIBE_URL}}}";
  * deliverability spam-filter input. Should communicate the same value
  * as the HTML version, not be a stripped-down preview of it.
  */
-export const PRO_LAUNCH_TEXT = `I'm Elie, author of World Monitor. PRO launched today (https://app.penoptes.space/access). I'm writing because you signed up a month ago, when the product was smaller and different.
+export const PRO_LAUNCH_TEXT = `I'm Elie, author of World Monitor. PRO launched today (https://app.panoptes.space/access). I'm writing because you signed up a month ago, when the product was smaller and different.
 
 Here's what it is now.
 
-Penoptes stopped being only a real-time monitoring dashboard, though it still excels at that. It's also a research tool now. It tracks what's happening, and it forecasts what happens next: scenario probabilities on conflicts, market reactions to headlines, supply-chain shock paths, country stability trajectories. You read the present and stress-test the future in the same place.
+Panoptes stopped being only a real-time monitoring dashboard, though it still excels at that. It's also a research tool now. It tracks what's happening, and it forecasts what happens next: scenario probabilities on conflicts, market reactions to headlines, supply-chain shock paths, country stability trajectories. You read the present and stress-test the future in the same place.
 
 The dashboard grew sideways. Conflicts stream live alongside sanctions, regime shifts, GPS jamming, displacement, climate anomalies. Bilateral trade flows, tariff trends, chokepoint indices, route disruption, cost-shock simulations, stability scoring across 137 countries with deep coverage on 40+ indicators. AI stock analysis with price targets, backtesting, a scanner for tickers trending on Reddit. Live aircraft tracking, civilian and military: fighter scrambles over the Taiwan Strait, carrier strike groups in the Persian Gulf, special-ops by callsign, 100+ airports for delays and cascades. Useful when something breaks at 3 a.m. and a price chart won't tell you why.
 
-It grew a dedicated energy variant. energy.penoptes.space: live traffic and exposure on the four major shipping chokepoints, tanker positions in real time, 631 oil and gas pipelines mapped, global strategic storage atlas, refinery utilization, retail fuel prices.
+It grew a dedicated energy variant. energy.panoptes.space: live traffic and exposure on the four major shipping chokepoints, tanker positions in real time, 631 oil and gas pipelines mapped, global strategic storage atlas, refinery utilization, retail fuel prices.
 
 It grew a new way to interact with it. Describe any visualization in plain language: "crude oil versus gold today," "worst international flight delays right now." The AI builds it as a live widget on your dashboard. Save as many as you want.
 
-And it became something your AI can use. Penoptes is accessible via REST API and MCP server. Connect it to Claude, ChatGPT, or Cursor in three minutes, and 28 live data tools become available inside your AI chat. Ask Claude "what's happening in the Taiwan Strait right now" and it pulls real-time data instead of training-set memories.
+And it became something your AI can use. Panoptes is accessible via REST API and MCP server. Connect it to Claude, ChatGPT, or Cursor in three minutes, and 28 live data tools become available inside your AI chat. Ask Claude "what's happening in the Taiwan Strait right now" and it pulls real-time data instead of training-set memories.
 
-More than half of this didn't exist 45 days ago. The open-source repo (https://github.com/Eneja/penoptes) crossed 50,000 GitHub stars in the same window. That's the build pace.
+More than half of this didn't exist 45 days ago. The open-source repo (https://github.com/Eneja/panoptes) crossed 50,000 GitHub stars in the same window. That's the build pace.
 
 Most of it is in the free dashboard. PRO is where the two things you just read about earn their keep:
 
 AI Widget Builder. Plain language, live widget on your dashboard. Save as many as you want.
 
-Native AI context. MCP server plus a 27-endpoint REST API — full docs at https://penoptes.space/docs/documentation. Plug it into Claude, ChatGPT, Cursor, or anything you're building.
+Native AI context. MCP server plus a 27-endpoint REST API — full docs at https://panoptes.space/docs/documentation. Plug it into Claude, ChatGPT, Cursor, or anything you're building.
 
 Also included:
-- Penoptes Analyst. AI analyst with the full signal stack: ticker, country, sector, sanctions package. Ask it what you'd Google for an hour.
+- Panoptes Analyst. AI analyst with the full signal stack: ticker, country, sector, sanctions package. Ask it what you'd Google for an hour.
 - Critical Event Alerts. Pings to Telegram, Discord, Slack, email, browser push, or any webhook when your watch list breaks. Configurable sensitivity, quiet hours, AI digests daily or weekly.
 - AI Market Implications. Paste a headline, get a read on which assets, sectors, and currencies move.
 - Latest Brief. Magazine-style daily read on the last 24h of geopolitics and markets.
@@ -62,7 +62,7 @@ Also included:
 
 Code EARLYWM30: 30% off any PRO plan, 30 days. If anything above made you think "I'd check this every morning," that's your nudge.
 
-→ Upgrade to PRO: https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email
+→ Upgrade to PRO: https://app.panoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=launch-email
 
 If not, reply and tell me what was missing. That's the one I'll act on.
 
@@ -81,20 +81,20 @@ ${PRO_LAUNCH_PHYSICAL_ADDRESS}
  */
 export const PRO_LAUNCH_HTML = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#ffffff;color:#111;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;">
 <div style="max-width:620px;margin:0 auto;padding:32px 24px;">
-<p>I'm Elie, author of World Monitor. <a href="https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=opener" style="color:#0066cc;">PRO launched today</a>. I'm writing because you signed up a month ago, when the product was smaller and different.</p>
+<p>I'm Elie, author of World Monitor. <a href="https://app.panoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=opener" style="color:#0066cc;">PRO launched today</a>. I'm writing because you signed up a month ago, when the product was smaller and different.</p>
 <p>Here's what it is now.</p>
-<p>Penoptes stopped being only a real-time monitoring dashboard, though it still excels at that. It's also a research tool now. It tracks what's happening, and it forecasts what happens next: scenario probabilities on conflicts, market reactions to headlines, supply-chain shock paths, country stability trajectories. You read the present and stress-test the future in the same place.</p>
+<p>Panoptes stopped being only a real-time monitoring dashboard, though it still excels at that. It's also a research tool now. It tracks what's happening, and it forecasts what happens next: scenario probabilities on conflicts, market reactions to headlines, supply-chain shock paths, country stability trajectories. You read the present and stress-test the future in the same place.</p>
 <p><strong>The dashboard grew sideways.</strong> Conflicts stream live alongside sanctions, regime shifts, GPS jamming, displacement, climate anomalies. Bilateral trade flows, tariff trends, chokepoint indices, route disruption, cost-shock simulations, stability scoring across 137 countries with deep coverage on 40+ indicators. AI stock analysis with price targets, backtesting, a scanner for tickers trending on Reddit. Live aircraft tracking, civilian and military: fighter scrambles over the Taiwan Strait, carrier strike groups in the Persian Gulf, special-ops by callsign, 100+ airports for delays and cascades. Useful when something breaks at 3 a.m. and a price chart won't tell you why.</p>
-<p><strong>It grew a dedicated energy variant.</strong> <a href="https://energy.penoptes.space" style="color:#0066cc;">energy.penoptes.space</a>: live traffic and exposure on the four major shipping chokepoints, tanker positions in real time, 631 oil and gas pipelines mapped, global strategic storage atlas, refinery utilization, retail fuel prices.</p>
+<p><strong>It grew a dedicated energy variant.</strong> <a href="https://energy.panoptes.space" style="color:#0066cc;">energy.panoptes.space</a>: live traffic and exposure on the four major shipping chokepoints, tanker positions in real time, 631 oil and gas pipelines mapped, global strategic storage atlas, refinery utilization, retail fuel prices.</p>
 <p><strong>It grew a new way to interact with it.</strong> Describe any visualization in plain language: <em>"crude oil versus gold today," "worst international flight delays right now."</em> The AI builds it as a live widget on your dashboard. Save as many as you want.</p>
-<p><strong>And it became something your AI can use.</strong> Penoptes is accessible via REST API and MCP server. Connect it to Claude, ChatGPT, or Cursor in three minutes, and 28 live data tools become available inside your AI chat. Ask Claude <em>"what's happening in the Taiwan Strait right now"</em> and it pulls real-time data instead of training-set memories.</p>
-<p>More than half of this didn't exist 45 days ago. The <a href="https://github.com/Eneja/penoptes" style="color:#0066cc;">open-source repo</a> crossed 50,000 GitHub stars in the same window. That's the build pace.</p>
+<p><strong>And it became something your AI can use.</strong> Panoptes is accessible via REST API and MCP server. Connect it to Claude, ChatGPT, or Cursor in three minutes, and 28 live data tools become available inside your AI chat. Ask Claude <em>"what's happening in the Taiwan Strait right now"</em> and it pulls real-time data instead of training-set memories.</p>
+<p>More than half of this didn't exist 45 days ago. The <a href="https://github.com/Eneja/panoptes" style="color:#0066cc;">open-source repo</a> crossed 50,000 GitHub stars in the same window. That's the build pace.</p>
 <p>Most of it is in the free dashboard. PRO is where the two things you just read about earn their keep:</p>
 <p><strong>AI Widget Builder.</strong> Plain language, live widget on your dashboard. Save as many as you want.</p>
-<p><strong>Native AI context.</strong> MCP server plus a 27-endpoint REST API — <a href="https://penoptes.space/docs/documentation" style="color:#0066cc;">full docs</a>. Plug it into Claude, ChatGPT, Cursor, or anything you're building.</p>
+<p><strong>Native AI context.</strong> MCP server plus a 27-endpoint REST API — <a href="https://panoptes.space/docs/documentation" style="color:#0066cc;">full docs</a>. Plug it into Claude, ChatGPT, Cursor, or anything you're building.</p>
 <p>Also included:</p>
 <ul style="padding-left:20px;">
-<li><strong>Penoptes Analyst.</strong> AI analyst with the full signal stack: ticker, country, sector, sanctions package. Ask it what you'd Google for an hour.</li>
+<li><strong>Panoptes Analyst.</strong> AI analyst with the full signal stack: ticker, country, sector, sanctions package. Ask it what you'd Google for an hour.</li>
 <li><strong>Critical Event Alerts.</strong> Pings to Telegram, Discord, Slack, email, browser push, or any webhook when your watch list breaks. Configurable sensitivity, quiet hours, AI digests daily or weekly.</li>
 <li><strong>AI Market Implications.</strong> Paste a headline, get a read on which assets, sectors, and currencies move.</li>
 <li><strong>Latest Brief.</strong> Magazine-style daily read on the last 24h of geopolitics and markets.</li>
@@ -102,7 +102,7 @@ export const PRO_LAUNCH_HTML = `<!DOCTYPE html><html><body style="margin:0;paddi
 </ul>
 <p>Code <strong>EARLYWM30</strong>: 30% off any PRO plan, 30 days. If anything above made you think <em>"I'd check this every morning,"</em> that's your nudge.</p>
 <p style="margin:24px 0;text-align:center;">
-<a href="https://app.penoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=cta-button" style="display:inline-block;background:#111;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Upgrade to PRO with EARLYWM30 →</a>
+<a href="https://app.panoptes.space/access?utm_source=resend&utm_medium=email&utm_campaign=pro-launch&utm_content=cta-button" style="display:inline-block;background:#111;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:6px;font-weight:600;">Upgrade to PRO with EARLYWM30 →</a>
 </p>
 <p>If not, reply and tell me what was missing. That's the one I'll act on.</p>
 <p>Elie</p>

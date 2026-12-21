@@ -14,7 +14,7 @@ function hook(): BeforeSend {
 
 describe('Umami first-touch utm re-attach', () => {
   beforeEach(() => {
-    // Penoptes loads analytics only when the deployment opts in.
+    // Panoptes loads analytics only when the deployment opts in.
     vi.stubEnv('VITE_ANALYTICS_ENABLED', 'true');
     // happy-dom cannot load the remote tracker; only the installed hook matters.
     vi.spyOn(document.head, 'appendChild').mockImplementation((node) => node);

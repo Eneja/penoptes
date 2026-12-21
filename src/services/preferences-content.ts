@@ -52,7 +52,7 @@ import { setTrustedHtml, trustedHtml } from '@/utils/dom-utils';
 import type { PreferenceSectionId } from '@/config/settings-sections';
 
 
-const DESKTOP_RELEASES_URL = 'https://github.com/Eneja/penoptes/releases';
+const DESKTOP_RELEASES_URL = 'https://github.com/Eneja/panoptes/releases';
 
 export interface PreferencesHost {
   isDesktopApp: boolean;

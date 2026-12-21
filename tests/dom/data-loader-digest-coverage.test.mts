@@ -947,13 +947,13 @@ describe('digest coverage follows the selected browser response', () => {
     it('knows which hosts the analytics tracker runs on', async () => {
       const actual = await vi.importActual<typeof import('@/services/analytics')>('@/services/analytics');
       for (const host of [
-        'penoptes.space',
-        'app.penoptes.space',
-        'tech.penoptes.space',
-        'finance.penoptes.space',
-        'commodity.penoptes.space',
-        'happy.penoptes.space',
-        'energy.penoptes.space',
+        'panoptes.space',
+        'app.panoptes.space',
+        'tech.panoptes.space',
+        'finance.panoptes.space',
+        'commodity.panoptes.space',
+        'happy.panoptes.space',
+        'energy.panoptes.space',
       ]) {
         expect(actual.isAnalyticsHost(host), host).toBe(true);
       }
@@ -1157,7 +1157,7 @@ describe('digest coverage follows the selected browser response', () => {
         const { internal } = await makeLoader();
         mocks.getCurrentLanguage.mockReturnValue('fr');
         const fresh = digest('complete', 3);
-        const origin = 'https://finance.penoptes.space';
+        const origin = 'https://finance.panoptes.space';
         vi.stubGlobal('location', new URL('/dashboard', origin));
         const fetch = vi.mocked(globalThis.fetch);
         fetch.mockImplementation(async (input) => {
@@ -1173,7 +1173,7 @@ describe('digest coverage follows the selected browser response', () => {
           expect(fetch).toHaveBeenCalledTimes(2);
           const [first, retry] = fetch.mock.calls;
           const url = new URL(String(first![0]));
-          expect(url.origin).toBe('https://api.penoptes.space');
+          expect(url.origin).toBe('https://api.panoptes.space');
           expect(url.searchParams.get('lang')).toBe('fr');
           expect(url.searchParams.get('public')).toBe('1');
           expect(retry![0]).toBe(origin + url.pathname + url.search);
@@ -1313,7 +1313,7 @@ describe('digest coverage follows the selected browser response', () => {
           await vi.advanceTimersByTimeAsync(1);
           expect(await pending).toEqual(fresh);
           expect(fetch).toHaveBeenCalledTimes(2);
-          const url = new URL(String(fetch.mock.calls[0]![0]), 'https://penoptes.space');
+          const url = new URL(String(fetch.mock.calls[0]![0]), 'https://panoptes.space');
           expect(url.pathname).toBe('/api/news/v1/list-feed-digest');
           expect(url.searchParams.get('variant')).toBe('tech');
           expect(url.searchParams.get('lang')).toBe('en');

@@ -51,7 +51,7 @@ describe('research report corpus (#5668)', () => {
   before(async () => {
     outDir = mkdtempSync(join(tmpdir(), 'wm-research-corpus-'));
     corpusData = await loadCorpusData({ rootDir: repoRoot });
-    await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space' });
+    await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.panoptes.space' });
     html = readFileSync(join(outDir, 'research', report.slug, 'index.html'), 'utf8');
     hubHtml = readFileSync(join(outDir, 'research', 'index.html'), 'utf8');
     csv = readFileSync(join(outDir, 'research', report.slug, files.csv), 'utf8');
@@ -87,7 +87,7 @@ describe('research report corpus (#5668)', () => {
   it('keeps dates ordered and consistent across surfaces', () => {
     const [reportLd] = jsonLdObjects(html);
     assert.equal(reportLd['@type'], 'Report');
-    assert.equal(reportLd['@id'], `https://app.penoptes.space/research/${report.slug}/#report`);
+    assert.equal(reportLd['@id'], `https://app.panoptes.space/research/${report.slug}/#report`);
     assert.ok(report.datePublished <= report.dateModified, 'published must not postdate modified');
     assert.equal(reportLd.datePublished, report.datePublished);
     assert.equal(reportLd.dateModified, report.dateModified);
@@ -114,15 +114,15 @@ describe('research report corpus (#5668)', () => {
     assert.match(html, new RegExp(`<h1>${report.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`));
     assert.equal(reportLd.name, report.title);
     assert.equal(dataJson.title, report.title);
-    // The "Penoptes Research" byline stays on the page and in the download;
+    // The "Panoptes Research" byline stays on the page and in the download;
     // in the entity graph author/publisher fold into the canonical Organization
     // so the page does not publish a second org claiming the same homepage
     // (#7459b). Assert both roles against GENERATED output, not generator source.
     const CANONICAL_ORG_ROLE = {
-      '@id': 'https://app.penoptes.space/#organization',
+      '@id': 'https://app.panoptes.space/#organization',
       '@type': 'Organization',
-      name: 'Penoptes',
-      url: 'https://app.penoptes.space/',
+      name: 'Panoptes',
+      url: 'https://app.panoptes.space/',
     };
     assert.deepEqual(reportLd.author, CANONICAL_ORG_ROLE);
     assert.deepEqual(reportLd.publisher, CANONICAL_ORG_ROLE);
@@ -131,7 +131,7 @@ describe('research report corpus (#5668)', () => {
     assert.equal(dataJson.author, report.author.name);
     assert.equal(reportLd.version, report.version);
     assert.equal(dataJson.version, report.version);
-    assert.equal(reportLd.url, `https://app.penoptes.space/research/${report.slug}/`);
+    assert.equal(reportLd.url, `https://app.panoptes.space/research/${report.slug}/`);
     assert.equal(reportLd['@id'], `${reportLd.url}#report`);
     assert.deepEqual(reportLd.speakable, {
       '@type': 'SpeakableSpecification',
@@ -216,7 +216,7 @@ describe('research report corpus (#5668)', () => {
     // Attribution rides the data-umami-event-target attribute, not a query
     // key: a utm_* key on a published href is a 308 hop through the
     // middleware index-noise strip (#8603).
-    assert.match(html, /href="https:\/\/app\.penoptes\.space\/pro"[^>]*data-umami-event-target="pricing"/);
+    assert.match(html, /href="https:\/\/app\.panoptes\.space\/pro"[^>]*data-umami-event-target="pricing"/);
     assert.doesNotMatch(html, /utm_source=/, 'research CTAs must not carry utm_source; middleware 308s it away');
     assert.doesNotMatch(html, /[?&]ref=/, 'research CTAs must never use the affiliate ref= param');
     const [reportLd] = jsonLdObjects(html);
@@ -235,10 +235,10 @@ describe('research report corpus (#5668)', () => {
       existsSync(join(repoRoot, 'public', 'research-assets', `${report.slug}-og.png`)),
       'committed OG card missing',
     );
-    assert.match(html, new RegExp(`og:image" content="https://app\\.penoptes\\.space/research-assets/${report.slug}-og\\.png"`));
+    assert.match(html, new RegExp(`og:image" content="https://app\\.panoptes\\.space/research-assets/${report.slug}-og\\.png"`));
     assert.doesNotMatch(
       html.match(/og:image:alt" content="([^"]+)"/)[1],
-      /^Penoptes — real-time global intelligence dashboard/,
+      /^Panoptes — real-time global intelligence dashboard/,
       'report OG alt must describe the report, not the generic site card',
     );
   });
@@ -324,14 +324,14 @@ describe('research report corpus (#5668)', () => {
         `missing analytics funnel target: ${target}`,
       );
     }
-    assert.match(html, /abacus\.penoptes\.space\/script\.js/, 'research pages must load analytics');
+    assert.match(html, /abacus\.panoptes\.space\/script\.js/, 'research pages must load analytics');
     assert.match(html, /nonce="wm-static-bootstrap"/);
   });
 
   it('regenerates byte-identically from the committed snapshot', async () => {
     const secondDir = mkdtempSync(join(tmpdir(), 'wm-research-corpus-again-'));
     try {
-      await buildCorpus({ rootDir: repoRoot, outDir: secondDir, baseUrl: 'https://app.penoptes.space' });
+      await buildCorpus({ rootDir: repoRoot, outDir: secondDir, baseUrl: 'https://app.panoptes.space' });
       for (const path of [
         join('research', report.slug, 'index.html'),
         join('research', report.slug, files.csv),

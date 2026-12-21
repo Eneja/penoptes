@@ -19,19 +19,19 @@
  */
 
 /** Canonical Organization, declared once on the welcome page. */
-export const ORGANIZATION_ID = 'https://app.penoptes.space/#organization';
+export const ORGANIZATION_ID = 'https://app.panoptes.space/#organization';
 
 /** Canonical WebSite, declared on the welcome page and the dashboard. */
-export const WEBSITE_ID = 'https://app.penoptes.space/#website';
+export const WEBSITE_ID = 'https://app.panoptes.space/#website';
 
 /** Canonical Person, declared on the blog author page. */
-export const PERSON_ID = 'https://app.penoptes.space/blog/authors/elie-habib/#person';
+export const PERSON_ID = 'https://app.panoptes.space/blog/authors/elie-habib/#person';
 
 /** Canonical product, declared on every product surface. */
-export const SOFTWARE_ID = 'https://app.penoptes.space/#software';
+export const SOFTWARE_ID = 'https://app.panoptes.space/#software';
 
 /** Canonical site origin, used as the Organization/WebSite `url`. */
-export const CANONICAL_ORIGIN = 'https://app.penoptes.space/';
+export const CANONICAL_ORIGIN = 'https://app.panoptes.space/';
 
 /**
  * Property VALUES every `#software` emitter must assert identically.
@@ -40,7 +40,7 @@ export const CANONICAL_ORIGIN = 'https://app.penoptes.space/';
  * desktop builds and an Android TV app, which the narrower subtype would
  * misdescribe, and /schemamap.xml already advertises the supertype.
  * `BusinessApplication` rather than the FinanceApplication / SecurityApplication
- * split it replaces: Penoptes is neither a finance app nor a security app.
+ * split it replaces: Panoptes is neither a finance app nor a security app.
  *
  * This pins the values the product decision turns on. It is deliberately NOT
  * the whole guard — enumerating properties would only freeze the ones that
@@ -53,7 +53,7 @@ export const CANONICAL_ORIGIN = 'https://app.penoptes.space/';
 export const SOFTWARE_SHARED_PROPERTIES = {
   '@type': 'SoftwareApplication',
   '@id': SOFTWARE_ID,
-  name: 'Penoptes',
+  name: 'Panoptes',
   url: CANONICAL_ORIGIN,
   description:
     'Private, invite-only real-time global intelligence dashboard. Curated news feeds, conflict tracking, market data, shipping chokepoints, satellite passes and cyber signals fused into one live map of the world, with AI analysis layered on top.',
@@ -62,7 +62,7 @@ export const SOFTWARE_SHARED_PROPERTIES = {
   // The product's own profiles. https://x.com/eliehabib is the founder's
   // account and stays on the Organization node.
   sameAs: [
-    'https://github.com/Eneja/penoptes',
+    'https://github.com/Eneja/panoptes',
   ],
 } as const;
 
@@ -74,8 +74,8 @@ export const SOFTWARE_SHARED_PROPERTIES = {
 export const WEBSITE_SHARED_PROPERTIES = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
-  name: 'Penoptes',
-  alternateName: 'Penoptes',
+  name: 'Panoptes',
+  alternateName: 'Panoptes',
   url: CANONICAL_ORIGIN,
   description:
     'Real-time global intelligence dashboard — live news, markets, military tracking, infrastructure monitoring, and geopolitical data.',

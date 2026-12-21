@@ -21,7 +21,7 @@ on:
       url:
         description: Page to measure
         required: false
-        default: https://app.penoptes.space/dashboard
+        default: https://app.panoptes.space/dashboard
       max_pct:
         description: styleLayout budget, percent of attributed main-thread self-time
         required: false
@@ -58,7 +58,7 @@ jobs:
         # that never happened has to be visible. `set -o pipefail` so a failing
         # node exit is not masked by the redirect.
         env:
-          TARGET_URL: ${{ github.event.inputs.url || 'https://app.penoptes.space/dashboard' }}
+          TARGET_URL: ${{ github.event.inputs.url || 'https://app.panoptes.space/dashboard' }}
         run: |
           set -euo pipefail
           node scripts/measure-desktop-mainthread.mjs \

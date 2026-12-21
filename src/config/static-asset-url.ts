@@ -5,7 +5,7 @@
  * The MCP Apps views run inside a host sandbox on another origin. Claude's
  * sandbox blocks `<base>`, so a bare `/data/countries.geojson` resolves against
  * the sandbox and 404s. `import.meta.url` is the bundle's own URL on the
- * Penoptes origin. When page and bundle share an origin (the web app, the
+ * Panoptes origin. When page and bundle share an origin (the web app, the
  * desktop app, dev), or the bundle was not loaded over HTTP (tests), the path
  * is returned unchanged.
  */

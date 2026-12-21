@@ -65,7 +65,7 @@ const BASE_KEYS = {
   'sanctions:country-counts:v1': { IR: 40 },
 };
 
-const ctx = { request: new Request('https://api.penoptes.space/api/intelligence/v1/get-country-risk'), pathParams: {}, headers: {} };
+const ctx = { request: new Request('https://api.panoptes.space/api/intelligence/v1/get-country-risk'), pathParams: {}, headers: {} };
 
 function useRedis(keys: Record<string, unknown>) {
   globalThis.fetch = installRedis(keys).fetchImpl as typeof fetch;

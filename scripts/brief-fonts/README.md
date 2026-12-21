@@ -60,7 +60,7 @@ file has, except those another file of the same face draws first.
      itself around the fraction slash (U+2044). The shaping check shapes each run in its language;
    - drops the variable axis of Source Serif 4 roman, which the brief renders only at its default
      weight. Playfair Display keeps its axis, because pinning it at 900 would round outlines;
-   - renames the fonts internally to Penoptes Brief Display, Penoptes Brief Text and Penoptes Brief Mono, as the SIL
+   - renames the fonts internally to Panoptes Brief Display, Panoptes Brief Text and Panoptes Brief Mono, as the SIL
      Open Font License requires for modified fonts that have a Reserved Font Name. The CSS family
      names are unchanged;
    - refuses to write anything if a glyph outline, point flag, hinting instruction, advance or

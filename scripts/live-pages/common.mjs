@@ -12,10 +12,10 @@ export { escapeHtml, formatStaticDateTime };
 // attribution pass, so it names its author itself (#7980). Same typed stub as
 // WORLD_MONITOR_ORG in build-crawlable-corpus.mjs.
 const AUTHOR = Object.freeze({
-  '@id': 'https://app.penoptes.space/#organization',
+  '@id': 'https://app.panoptes.space/#organization',
   '@type': 'Organization',
-  name: 'Penoptes',
-  url: 'https://app.penoptes.space/',
+  name: 'Panoptes',
+  url: 'https://app.panoptes.space/',
 });
 
 export function liveSectionMarkers(slug) {

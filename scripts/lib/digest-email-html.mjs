@@ -116,7 +116,7 @@ function trialBannerHtml(trialDay) {
   return `\n      <div style="margin: 0 0 20px; padding: 8px 12px; background: #161616; border: 1px solid #262626; font-size: 12px; color: #a3e635; letter-spacing: 0.4px;">Pro Digest &middot; Trial day ${trialDay} of 7</div>`;
 }
 
-const DASHBOARD_URL = 'https://penoptes.space/dashboard';
+const DASHBOARD_URL = 'https://panoptes.space/dashboard';
 
 function fullBriefNoticeHtml(link, lang = 'en') {
   if (!link?.url) return '';
@@ -218,10 +218,10 @@ export function formatDigestHtml(stories, nowMs, options = {}) {
             <table cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="width: 36px; height: 36px; vertical-align: middle;">
-                  <img src="https://app.penoptes.space/favico/android-chrome-192x192.png" width="36" height="36" alt="Penoptes" style="border-radius: 50%; display: block;" />
+                  <img src="https://app.panoptes.space/favico/android-chrome-192x192.png" width="36" height="36" alt="Panoptes" style="border-radius: 50%; display: block;" />
                 </td>
                 <td style="padding-${startSide}: 10px;">
-                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">PENOPTES</div>
+                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">PANOPTES</div>
                 </td>
               </tr>
             </table>
@@ -253,15 +253,15 @@ export function formatDigestHtml(stories, nowMs, options = {}) {
       </table>
       ${sectionsHtml}${options.fullBriefLink?.url ? `\n      ${fullBriefNoticeHtml(options.fullBriefLink, lang)}` : ''}
       <div style="text-align: center; padding: 12px 0 36px;">
-        <a href="https://penoptes.space/dashboard" style="display: inline-block; background: #4ade80; color: #0a0a0a; padding: 12px 32px; text-decoration: none; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 3px;">${chromeHtml(lang, 'email.openDashboard')}</a>
+        <a href="https://panoptes.space/dashboard" style="display: inline-block; background: #4ade80; color: #0a0a0a; padding: 12px 32px; text-decoration: none; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 3px;">${chromeHtml(lang, 'email.openDashboard')}</a>
       </div>
     </div>
     <div style="background: #0a0a0a; border-top: 1px solid #1a1a1a; padding: 20px 36px; text-align: center;">
       <div style="margin-bottom: 12px;">
-        <a href="https://github.com/Eneja/penoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
+        <a href="https://github.com/Eneja/panoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
       </div>
       <p style="font-size: 10px; color: #444; margin: 0; line-height: 1.5;">
-        <a href="https://penoptes.space" style="color: #4ade80; text-decoration: none;">penoptes.space</a>
+        <a href="https://panoptes.space" style="color: #4ade80; text-decoration: none;">panoptes.space</a>
       </p>
       <p style="font-size: 10px; color: #444; margin: 8px 0 0; line-height: 1.5;"><!--wm-unsubscribe-slot--></p>
     </div>

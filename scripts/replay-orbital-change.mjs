@@ -162,7 +162,7 @@ export async function replay({ thresholds = CHANGE_THRESHOLDS, scoreSeries = rep
 // --- recording (network) ---
 
 const STAC_SEARCH_URL = 'https://planetarycomputer.microsoft.com/api/stac/v1/search';
-const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://app.penoptes.space)';
+const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://app.panoptes.space)';
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function postJson(url, body) {

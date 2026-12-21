@@ -43,7 +43,7 @@ import {
 import { extractConvexErrorCode, parseConvexErrorData } from "./lib/convexErrorData";
 
 // App-serving hosts only, aligned with api/_cors.js and server/cors.ts.
-const APP_ORIGIN = /^https:\/\/(?:(?:www|app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
+const APP_ORIGIN = /^https:\/\/(?:(?:www|app|api|tech|finance|commodity|happy|energy)\.)?panoptes\.space$/;
 const TRUSTED_ORIGINS = [
   APP_ORIGIN,
   /^https:\/\/worldmonitor-[a-z0-9-]+-eliewm\.vercel\.app$/,
@@ -1048,12 +1048,12 @@ http.route({
       if (botToken) {
         await telegramBotCall(botToken, "answerCallbackQuery", {
           callback_query_id: callback.id,
-          text: claimed.ok ? "Connected" : "This link has expired. Start again from Penoptes settings.",
+          text: claimed.ok ? "Connected" : "This link has expired. Start again from Panoptes settings.",
         });
         if (claimed.ok) {
           await telegramBotCall(botToken, "sendMessage", {
             chat_id: chatId,
-            text: "✅ Penoptes connected! You'll receive breaking news alerts here.",
+            text: "✅ Panoptes connected! You'll receive breaking news alerts here.",
           });
         }
       }
@@ -1092,12 +1092,12 @@ http.route({
       } catch {
         accountEmail = undefined;
       }
-      const account = accountEmail ? `the Penoptes account ${maskEmail(accountEmail)}` : "a Penoptes account";
+      const account = accountEmail ? `the Panoptes account ${maskEmail(accountEmail)}` : "a Panoptes account";
       const sent = await telegramBotCall(botToken, "sendMessage", {
         chat_id: chatId,
         text:
           `Connect this chat to ${account}?\n\n` +
-          "Only confirm if you started this from your own Penoptes settings. " +
+          "Only confirm if you started this from your own Panoptes settings. " +
           "If someone sent you this link, ignore this message.",
         reply_markup: {
           inline_keyboard: [[{ text: "Confirm", callback_data: `wmpair:${match[1]}` }]],
@@ -1241,20 +1241,20 @@ http.route({
 
 const UNSUBSCRIBE_LIST_COPY = {
   country_updates: { ask: "Unsubscribe from weekly country updates?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get weekly country updates by email." },
-  brief: { ask: "Unsubscribe from the Penoptes daily brief?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get the daily brief by email." },
-  alerts: { ask: "Unsubscribe from Penoptes alert emails?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get real-time alerts by email." },
-  marketing: { ask: "Unsubscribe from Penoptes product emails?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get product and win-back emails. Account and billing notices still arrive." },
-  discovery_drop: { ask: "Unsubscribe from Penoptes Discovery Drops?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get Discovery Drop emails. Critical alerts and account notices still arrive." },
+  brief: { ask: "Unsubscribe from the Panoptes daily brief?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get the daily brief by email." },
+  alerts: { ask: "Unsubscribe from Panoptes alert emails?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get real-time alerts by email." },
+  marketing: { ask: "Unsubscribe from Panoptes product emails?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get product and win-back emails. Account and billing notices still arrive." },
+  discovery_drop: { ask: "Unsubscribe from Panoptes Discovery Drops?", button: "Unsubscribe", doneTitle: "You are unsubscribed", done: "You will no longer get Discovery Drop emails. Critical alerts and account notices still arrive." },
 } as const;
 
 function unsubscribePage(status: number, title: string, bodyHtml: string): Response {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title></head>
 <body style="margin:0;background:#0a0a0a;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
 <div style="max-width:520px;margin:64px auto;padding:32px;background:#111;border:1px solid #1f1f1f;">
-<p style="font-size:13px;font-weight:800;letter-spacing:1px;color:#4ade80;margin:0 0 16px;">PENOPTES</p>
+<p style="font-size:13px;font-weight:800;letter-spacing:1px;color:#4ade80;margin:0 0 16px;">PANOPTES</p>
 <h1 style="font-size:20px;color:#fff;margin:0 0 12px;">${title}</h1>
 ${bodyHtml}
-<p style="font-size:12px;color:#777;line-height:1.5;margin:24px 0 0;">Manage daily brief and alert emails in <a href="https://app.penoptes.space/dashboard?settings=notifications" style="color:#4ade80;">Notification settings</a>. For product emails, <a href="mailto:support@penoptes.space?subject=Unsubscribe%20from%20product%20emails" style="color:#4ade80;">email support to unsubscribe</a>.</p>
+<p style="font-size:12px;color:#777;line-height:1.5;margin:24px 0 0;">Manage daily brief and alert emails in <a href="https://app.panoptes.space/dashboard?settings=notifications" style="color:#4ade80;">Notification settings</a>. For product emails, <a href="mailto:support@panoptes.space?subject=Unsubscribe%20from%20product%20emails" style="color:#4ade80;">email support to unsubscribe</a>.</p>
 </div></body></html>`;
   return new Response(html, {
     status,
@@ -4619,9 +4619,9 @@ http.route({
   }),
 });
 
-// Penoptes private access checks for the Vercel API and middleware.
+// Panoptes private access checks for the Vercel API and middleware.
 http.route({
-  path: "/api/internal-penoptes-guest-key",
+  path: "/api/internal-panoptes-guest-key",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
     if (!(await requireConvexSharedSecret(request))) {
@@ -4644,7 +4644,7 @@ http.route({
 });
 
 http.route({
-  path: "/api/internal-penoptes-guest-key-id",
+  path: "/api/internal-panoptes-guest-key-id",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
     if (!(await requireConvexSharedSecret(request))) {
@@ -4662,7 +4662,7 @@ http.route({
 // Access-code redemption and superadmin management. The Vercel API verifies
 // the caller's Clerk session before it forwards the user ID with the shared secret.
 http.route({
-  path: "/api/internal-penoptes-access",
+  path: "/api/internal-panoptes-access",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
     if (!(await requireConvexSharedSecret(request))) {
@@ -4718,7 +4718,7 @@ http.route({
 });
 
 http.route({
-  path: "/api/internal-penoptes-user-access",
+  path: "/api/internal-panoptes-user-access",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
     if (!(await requireConvexSharedSecret(request))) {

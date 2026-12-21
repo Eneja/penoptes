@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Check a claim — Penoptes</title>
+    <title>Check a claim — Panoptes</title>
     <meta name="description" content="Paste a claim or headline and see which publishers are reporting it, how independent they are, and which of its numbers they state. Coverage, not accuracy." />
-    <link rel="canonical" href="https://app.penoptes.space/verify" />
+    <link rel="canonical" href="https://app.panoptes.space/verify" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
       :root{--bg:#0a0a0a;--card:#111;--line:#1e1e1e;--text:#e8e8e8;--muted:#8a8a8a;--faint:#5a5a5a;--accent:#2d8a6e;--ok:#3fb68b;--warn:#e0a63a;--bad:#e5534b;--map-bg:#0d1012;--map-land:rgba(255,255,255,.11)}
@@ -152,11 +152,11 @@
     <div class="wrap">
       <a href="/" class="wm-logo">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span class="wm-logo-text">Penoptes · Verify</span>
+        <span class="wm-logo-text">Panoptes · Verify</span>
       </a>
       <main>
         <h1>Who is reporting this?</h1>
-        <p class="lede">Paste a claim or headline. Penoptes shows which publishers carry it, whether they are independent of each other, and which of its numbers they state. It describes coverage, not truth.</p>
+        <p class="lede">Paste a claim or headline. Panoptes shows which publishers carry it, whether they are independent of each other, and which of its numbers they state. It describes coverage, not truth.</p>
         <form id="verifyForm" role="search">
           <label for="claimInput">Claim or headline</label>
           <textarea id="claimInput" name="claim" placeholder="e.g. Russia agrees to supply diesel to the US" autocomplete="off" spellcheck="true" required></textarea>
@@ -190,16 +190,16 @@
         <section class="how" aria-labelledby="how-title">
           <h2 id="how-title">How this works</h2>
           <ul>
-            <li>Penoptes matches your text against the live headlines it has collected from its curated feeds.</li>
+            <li>Panoptes matches your text against the live headlines it has collected from its curated feeds.</li>
             <li>Feeds that belong to one newsroom (Reuters and Reuters World, say) count as one publisher.</li>
             <li>Each source carries a declared tier and, where reviewed, a state-media or caution label.</li>
-            <li>“Not found” means not in Penoptes’s current sources. It never means false.</li>
-            <li>When a location resolves above the calibrated confidence threshold, Penoptes checks live orbital passes, NASA FIRMS thermal detections, aviation NOTAMs, maritime incidents, outages, and seismic feeds in parallel; obstructed or missing feeds are marked blind or unavailable, never quiet.</li>
-            <li>Below the coverage, Penoptes quotes ratings that IFCN-verified fact-checkers have published about a similar claim, with their name, date and link. The rating is theirs; Penoptes does not rate claims, and a rating never changes the coverage result.</li>
+            <li>“Not found” means not in Panoptes’s current sources. It never means false.</li>
+            <li>When a location resolves above the calibrated confidence threshold, Panoptes checks live orbital passes, NASA FIRMS thermal detections, aviation NOTAMs, maritime incidents, outages, and seismic feeds in parallel; obstructed or missing feeds are marked blind or unavailable, never quiet.</li>
+            <li>Below the coverage, Panoptes quotes ratings that IFCN-verified fact-checkers have published about a similar claim, with their name, date and link. The rating is theirs; Panoptes does not rate claims, and a rating never changes the coverage result.</li>
           </ul>
         </section>
       </main>
-      <p class="footer"><a href="/">Open the dashboard</a> · <a href="https://app.penoptes.space/docs/mcp-tools-reference#verify_claim">verify_claim for agents (MCP)</a></p>
+      <p class="footer"><a href="/">Open the dashboard</a> · <a href="https://app.panoptes.space/docs/mcp-tools-reference#verify_claim">verify_claim for agents (MCP)</a></p>
     </div>
     <script type="module" src="/src/verify-main.ts" nonce="wm-static-bootstrap"></script>
   </body>

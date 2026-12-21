@@ -3427,8 +3427,8 @@ export const STUCK_PAYMENT_RECONCILIATION_BATCH_SIZE = 25;
 export const STUCK_PAYMENT_CUSTOMER_EMAIL_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours
 const MAX_STUCK_PAYMENT_RECONCILIATION_BATCH_SIZE = 100;
 const MAX_STUCK_PAYMENT_RECONCILIATION_SCAN_ROWS = 500;
-const STUCK_PAYMENT_EMAIL_FROM = "Penoptes <noreply@penoptes.space>";
-const STUCK_PAYMENT_SUPPORT_EMAIL = "support@penoptes.space";
+const STUCK_PAYMENT_EMAIL_FROM = "Panoptes <noreply@panoptes.space>";
+const STUCK_PAYMENT_SUPPORT_EMAIL = "support@panoptes.space";
 // Bound the Resend POST so a hung socket can't stall the batch (a known repo
 // failure class — a network read with no timeout drains the event loop).
 const STUCK_PAYMENT_RESEND_TIMEOUT_MS = 10 * 1000;
@@ -3512,11 +3512,11 @@ export function stuckPaymentEmailHtml(args: { planName: string; checkoutUrl: str
     preheader: "Your payment is still waiting for bank or card verification.",
     kicker: "Billing",
     accent: EMAIL_AMBER,
-    bodyHtml: `${emailHeading("Your Penoptes checkout still needs action")}
+    bodyHtml: `${emailHeading("Your Panoptes checkout still needs action")}
       ${emailCard(emailParagraph(`Your <strong style="color: #fff;">${escapeEmailHtml(args.planName)}</strong> payment is still waiting for bank or card verification. You can safely continue checkout from the button below.`), { color: EMAIL_AMBER })}
       ${emailButton(args.checkoutUrl, "Continue checkout", EMAIL_AMBER)}
       ${emailNote(`If you already completed payment, you can ignore this email or contact <a href="mailto:${support}" style="color: ${EMAIL_AMBER};">${support}</a>.`)}`,
-    footerNote: "You're receiving this because a Penoptes checkout was started with this address.",
+    footerNote: "You're receiving this because a Panoptes checkout was started with this address.",
   });
 }
 
@@ -3550,7 +3550,7 @@ async function sendStuckPaymentEmail(
     return "ops_notified";
   }
 
-  const planName = planKey ? PRODUCT_CATALOG[planKey]?.displayName ?? "Penoptes" : "Penoptes";
+  const planName = planKey ? PRODUCT_CATALOG[planKey]?.displayName ?? "Panoptes" : "Panoptes";
   const html = stuckPaymentEmailHtml({ planName, checkoutUrl, supportEmail: STUCK_PAYMENT_SUPPORT_EMAIL });
 
   // Shared helper: checks local suppression (this sender used to skip it)
@@ -3561,7 +3561,7 @@ async function sendStuckPaymentEmail(
       apiKey,
       from: STUCK_PAYMENT_EMAIL_FROM,
       to: email,
-      subject: "Complete your Penoptes checkout",
+      subject: "Complete your Panoptes checkout",
       html,
       replyTo: STUCK_PAYMENT_SUPPORT_EMAIL,
       purpose: "transactional",
@@ -5883,7 +5883,7 @@ const HELD_CLAIM_LIMIT = 100;
  * server-side during checkout creation; a leaked bare UUID is not sufficient
  * ownership proof.
  *
- * @see https://github.com/Eneja/penoptes/issues/2078
+ * @see https://github.com/Eneja/panoptes/issues/2078
  */
 export const claimSubscription = mutation({
   args: { anonId: v.string(), claimToken: v.optional(v.string()) },

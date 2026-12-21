@@ -119,7 +119,7 @@ current code does in a current desktop build — not the stale v2.5.23 binary.
 
 | Capability | Desktop behavior vs web | Classification | Evidence |
 | --- | --- | --- | --- |
-| Update discovery | Custom 6-hourly poll of `api.penoptes.space/api/version` (no Tauri updater plugin, no signed update artifacts); per-arch download via `/api/download` | intentional mechanism; **correctness fixed by #5908** — one release line, so `/releases/latest` is the right read, and `isNewerDesktopVersion` reports an unparseable version as `version_unparsable` instead of NaN-collapsing it to a silent `no_update` | `src/app/desktop-updater.ts:25,66-95`; `src/utils/desktop-version.ts`; `api/version.js:13`; `api/download.js` |
+| Update discovery | Custom 6-hourly poll of `api.panoptes.space/api/version` (no Tauri updater plugin, no signed update artifacts); per-arch download via `/api/download` | intentional mechanism; **correctness fixed by #5908** — one release line, so `/releases/latest` is the right read, and `isNewerDesktopVersion` reports an unparseable version as `version_unparsable` instead of NaN-collapsing it to a silent `no_update` | `src/app/desktop-updater.ts:25,66-95`; `src/utils/desktop-version.ts`; `api/version.js:13`; `api/download.js` |
 | Web push / service worker | Intentionally desktop-excluded (Tauri check) and doubly so via missing `VITE_VAPID_PUBLIC_KEY` | intentional difference — fallback: in-app alerts | `src/services/push-notifications.ts:42`; `src/main.ts:496` |
 | Breaking-news alerts | Run on desktop; posted via raw XHR to bypass the fetch interceptor | parity | `src/services/breaking-news-alerts.ts:214-228` |
 | Stale-bundle check | Web-only (desktop has the updater instead) | intentional difference | `src/main.ts:405` |
@@ -131,7 +131,7 @@ Condensed from the release-infra audit; each row feeds a child issue or the
 release-candidate checklist:
 
 1. ~~Variant release model structurally broken~~ — **resolved by #5908.** The
-   supported model is now one published Penoptes binary with in-app variant
+   supported model is now one published Panoptes binary with in-app variant
    switching, so the endpoints' single-release read is correct by design. The
    workflow keeps one build-leg pair and one tag (`v__VERSION__`), the AppImage
    re-upload and release-notes step can no longer target different tags,

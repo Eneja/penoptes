@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: AI intelligence"
 sidebarTitle: "AI intelligence"
-description: "Penoptes MCP tool reference for the world brief, situation analysis and forecasts: parameters, freshness, backing API endpoints and example calls."
+description: "Panoptes MCP tool reference for the world brief, situation analysis and forecasts: parameters, freshness, backing API endpoints and example calls."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -32,7 +32,7 @@ Citation-grounded world intelligence brief from the same precomputed `news:insig
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -58,12 +58,12 @@ Run an LLM analytical deduction on a free-text geopolitical question and return 
 
 - **API endpoints:** `POST /api/intelligence/v1/deduct-situation`
 - **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
-- **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **25.0s**.
+- **Kind:** live RPC — proxies a fetch to the Panoptes API on each call. Edge-runtime timeout: **25.0s**.
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -77,7 +77,7 @@ curl -s https://penoptes.space/mcp \
 
 ### `get_forecast_predictions`
 
-AI-generated geopolitical and economic forecasts from Penoptes's predictive models. Covers upcoming risk events and probability assessments.
+AI-generated geopolitical and economic forecasts from Panoptes's predictive models. Covers upcoming risk events and probability assessments.
 
 **Parameters (tool-specific):**
 
@@ -102,7 +102,7 @@ Rows also carry `firstSeenAt` (ISO time), `firstSeenProbability`, `change24h` an
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -172,7 +172,7 @@ Archive responses carry `underAudit` from the stored scorecard, `archive.stale` 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

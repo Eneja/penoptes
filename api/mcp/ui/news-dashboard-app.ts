@@ -16,7 +16,7 @@ export const LEGACY_NEWS_DASHBOARD_UI_URI = 'ui://worldmonitor/news-dashboard.ht
 const previewHost = process.env.VERCEL_ENV === 'preview' ? process.env.VERCEL_URL : undefined;
 const ASSET_ORIGIN = previewHost && /^[a-z0-9-]+\.vercel\.app$/i.test(previewHost)
   ? `https://${previewHost}`
-  : 'https://app.penoptes.space';
+  : 'https://app.panoptes.space';
 const MAP_ASSET_ORIGINS = [
   'https://tiles.openfreemap.org',
   'https://basemaps.cartocdn.com',
@@ -30,7 +30,7 @@ const MAP_ASSET_ORIGINS = [
 const CHATGPT_FULLSCREEN = { availableDisplayModes: ['inline', 'fullscreen'], preferredDisplayMode: 'fullscreen' };
 
 export const NEWS_DASHBOARD_META = {
-  'openai/widgetDescription': 'Shows Penoptes news panels and an interactive hazard map for the requested query, with local topic, filter and layer navigation.',
+  'openai/widgetDescription': 'Shows Panoptes news panels and an interactive hazard map for the requested query, with local topic, filter and layer navigation.',
   'openai/ui': CHATGPT_FULLSCREEN,
   ui: {
     domain: UI_DOMAIN,
@@ -91,6 +91,6 @@ export async function readPluginDocument(id: unknown, corsHeaders: Record<string
     const text = buildPluginShell({ origin: ASSET_ORIGIN, entry, root, ...(informOnly ? { informOnly: true } : {}) });
     return rpcOk(id, { contents: [{ uri, mimeType: UI_RESOURCE_MIME_TYPE, text, _meta: root === 'pluginRoot' ? NEWS_DASHBOARD_META : root === 'marketRoot' ? MARKET_RADAR_META : COUNTRY_VIEW_META }] }, corsHeaders);
   } catch {
-    return rpcError(id, -32603, 'Penoptes dashboard assets are unavailable. Retry after the plugin build is deployed.', corsHeaders);
+    return rpcError(id, -32603, 'Panoptes dashboard assets are unavailable. Retry after the plugin build is deployed.', corsHeaders);
   }
 }

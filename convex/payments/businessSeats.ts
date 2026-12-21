@@ -308,7 +308,7 @@ async function sendSeatEmail(ctx: Pick<ActionCtx, "runQuery">, opts: {
   try {
     result = await sendResendEmail(ctx, {
       apiKey,
-      from: "Penoptes <noreply@penoptes.space>",
+      from: "Panoptes <noreply@panoptes.space>",
       to: opts.to,
       subject: opts.subject,
       html: opts.html,
@@ -331,32 +331,32 @@ async function sendSeatEmail(ctx: Pick<ActionCtx, "runQuery">, opts: {
   console.log(opts.successLog);
 }
 
-const SEAT_SUPPORT_NOTE = 'Questions? Reply to this email or contact <a href="mailto:support@penoptes.space" style="color: #4ade80;">support@penoptes.space</a>.';
+const SEAT_SUPPORT_NOTE = 'Questions? Reply to this email or contact <a href="mailto:support@panoptes.space" style="color: #4ade80;">support@panoptes.space</a>.';
 
 /** The team-access-ended email body. Exported for tests. */
 export function teamAccessEndedEmailHtml(): string {
   return emailFrame({
-    preheader: "Your Penoptes Pro seat has ended and your account is back on the free tier.",
+    preheader: "Your Panoptes Pro seat has ended and your account is back on the free tier.",
     kicker: "Team access",
     accent: EMAIL_RED,
     bodyHtml: `${emailHeading("Team access ended")}
-      ${emailCard(emailParagraph("Your Penoptes Pro seat on a team Business plan has ended because the plan is no longer active. Your account has returned to the free tier."), { color: EMAIL_RED })}
-      ${emailButton("https://app.penoptes.space/access", "Enter access code", EMAIL_RED)}
+      ${emailCard(emailParagraph("Your Panoptes Pro seat on a team Business plan has ended because the plan is no longer active. Your account has returned to the free tier."), { color: EMAIL_RED })}
+      ${emailButton("https://app.panoptes.space/access", "Enter access code", EMAIL_RED)}
       ${emailNote(SEAT_SUPPORT_NOTE)}`,
-    footerNote: "You're receiving this because you held a seat on a Penoptes team plan.",
+    footerNote: "You're receiving this because you held a seat on a Panoptes team plan.",
   });
 }
 
 /** The Business seat invite email body. Exported for tests. */
 export function businessInviteEmailHtml(args: { ownerEmail: string; acceptUrl: string; expiryNote: string }): string {
   return emailFrame({
-    preheader: `${args.ownerEmail} invited you to a Penoptes Pro seat.`,
+    preheader: `${args.ownerEmail} invited you to a Panoptes Pro seat.`,
     kicker: "Team invite",
-    bodyHtml: `${emailHeading("You're invited to Penoptes Pro")}
-      ${emailCard(emailParagraph(`${escapeEmailHtml(args.ownerEmail)} has invited you to a Pro seat on their Penoptes API Business plan. Accept the invite to unlock all Pro features, with no billing setup required.`))}
+    bodyHtml: `${emailHeading("You're invited to Panoptes Pro")}
+      ${emailCard(emailParagraph(`${escapeEmailHtml(args.ownerEmail)} has invited you to a Pro seat on their Panoptes API Business plan. Accept the invite to unlock all Pro features, with no billing setup required.`))}
       ${emailButton(args.acceptUrl, "Accept invite")}
       ${emailNote(`${escapeEmailHtml(args.expiryNote)} If you didn't expect this email, you can ignore it.`)}`,
-    footerNote: "You're receiving this because a Penoptes Business plan owner invited this address.",
+    footerNote: "You're receiving this because a Panoptes Business plan owner invited this address.",
   });
 }
 
@@ -383,7 +383,7 @@ export const sendTeamAccessEndedEmail = internalAction({
 
     await sendSeatEmail(ctx, {
       to: args.inviteeEmail,
-      subject: "Your Penoptes team access has ended",
+      subject: "Your Panoptes team access has ended",
       html,
       idempotencyKey,
       skipLogContext: "team-access-ended email",
@@ -410,12 +410,12 @@ export const sendBusinessInviteEmail = internalAction({
     const expiryNote = args.expiresAt === undefined
       ? "This invite expires in 14 days."
       : `This invite expires on ${formatInviteExpiry(args.expiresAt)}.`;
-    const acceptUrl = `https://app.penoptes.space/dashboard?accept-business-invite=${encodeURIComponent(args.grantId)}&token=${encodeURIComponent(args.token)}`;
+    const acceptUrl = `https://app.panoptes.space/dashboard?accept-business-invite=${encodeURIComponent(args.grantId)}&token=${encodeURIComponent(args.token)}`;
     const html = businessInviteEmailHtml({ ownerEmail: args.ownerEmail, acceptUrl, expiryNote });
 
     await sendSeatEmail(ctx, {
       to: args.inviteeEmail,
-      subject: "You've been invited to Penoptes Pro",
+      subject: "You've been invited to Panoptes Pro",
       html,
       idempotencyKey: `business-seat-invite/${args.grantId}/${args.expiresAt ?? "initial"}`,
       skipLogContext: "invite email",

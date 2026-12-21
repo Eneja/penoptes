@@ -56,7 +56,7 @@ import {
 import { fetchResendWithRateLimitRetry } from "../lib/resendEmail";
 
 const RESEND_API_BASE = "https://api.resend.com";
-const USER_AGENT = "WorldMonitor-PROLaunchSender/1.0 (+https://penoptes.space)";
+const USER_AGENT = "WorldMonitor-PROLaunchSender/1.0 (+https://panoptes.space)";
 
 /**
  * Create a Resend Broadcast (a draft: nothing is sent) and return its id.

@@ -174,7 +174,7 @@ Rules:
 8. i18next plural variants: keys ending in _zero, _one, _two, _few, _many, or _other are CLDR plural forms of the same noun. Inflect the noun's morphology to match the CLDR plural category named by the suffix for the target locale, following the standard CLDR plural rules for that language (which include teen-case exceptions — do NOT use simplified "2-4" / "5+" rules of thumb; follow CLDR exactly). Safe per-suffix semantics that always hold: _one = singular form; _two = dual form (Arabic and a few others); _zero = the zero-count form (Arabic). Keep {{count}} in the translation even when the morphology itself encodes the count (i18next convention).
 9. This is an OSINT / geopolitics / markets dashboard. The strings are labels torn out of that context, so the everyday reading of a word is usually the wrong one. Translate these terms in the sense given here:
 ${DOMAIN_GLOSSARY}
-10. Product, brand and dataset names stay untranslated: Product Hunt, Techmeme, Big Mac Index, Smartraveller, GDELT, Polymarket, Hyperliquid, OpenSky, Cloudflare Radar, Penoptes. The same holds for the app's own component names a translation cannot rename: sidecar, widget, panel, dashboard, feed.
+10. Product, brand and dataset names stay untranslated: Product Hunt, Techmeme, Big Mac Index, Smartraveller, GDELT, Polymarket, Hyperliquid, OpenSky, Cloudflare Radar, Panoptes. The same holds for the app's own component names a translation cannot rename: sidecar, widget, panel, dashboard, feed.
 ${langName === 'Ukrainian' ? '11. Write Ukrainian (українська), never Russian. Use і, ї, є, and ґ where Ukrainian spelling requires them. Do not use Russian ы, э, or ъ.\n' : ''}${langName === 'Russian' ? '11. Write Russian. Do not use the Ukrainian letters і, ї, є, or ґ.\n' : ''}${langName === 'German' ? '11. Write German. Keep a word unchanged when it is already the normal German UI term.\n' : ''}
 Input (key<TAB>english):
 ${items}
@@ -290,7 +290,7 @@ function isPrivateKey(k) {
 const KEPT_ENGLISH_TOKENS = new Set([
   'pro', 'ai', 'osint', 'gps', 'nato', 'gdp', 'ok', 'url', 'api', 'rss', 'json',
   'mcp', 'cii', 'ads-b', 'ais', 'html', 'css', 'pdf', 'csv', 'xml', 'utc', 'etf',
-  'ipo', 'ceo', 'usd', 'eur', 'gbp', 'btc', 'eth', 'chart.js', 'penoptes',
+  'ipo', 'ceo', 'usd', 'eur', 'gbp', 'btc', 'eth', 'chart.js', 'panoptes',
   'widget', 'panel', 'dashboard', 'feed', 'sidecar',
 ]);
 
@@ -576,7 +576,7 @@ export function extractUrlTokens(text) {
       // that produced it.
       if (token.startsWith('/')) return true;
       // Host-qualified: keep it only if what precedes the first slash really
-      // looks like a hostname. This is what separates `penoptes.space/docs`
+      // looks like a hostname. This is what separates `panoptes.space/docs`
       // from `calls/day` (no dot) and `1.5/kg` (last label is not a TLD).
       const host = token.slice(0, token.indexOf('/'));
       const labels = host.split('.');

@@ -168,7 +168,7 @@ const ctx = () => {
   const waited = [];
   return { waitUntil: (promise) => { waited.push(promise); }, waited };
 };
-const request = (c) => handler(new Request('https://api.penoptes.space/api/health?compact=1'), c);
+const request = (c) => handler(new Request('https://api.panoptes.space/api/health?compact=1'), c);
 
 test('the deadline leaves room for the stale read under the edge first-byte limit and the lease TTL', () => {
   assert.ok(t.HEALTH_REQUEST_DEADLINE_MS <= EDGE_FIRST_BYTE_LIMIT_MS - 3_000, 'guard band under the 25 s first byte');

@@ -172,11 +172,11 @@ function resetHarness(
       // suite uses the real dashboard origin.
       location: {
         // A VARIANT host on the web side on purpose: if it were
-        // penoptes.space, the web return-origin assertion below would pass
+        // panoptes.space, the web return-origin assertion below would pass
         // even if resolveCheckoutReturnOrigin always returned the canonical
         // origin — the exact property the desktop case exists to prove.
-        href: desktop ? 'tauri://localhost/index.html' : 'https://tech.penoptes.space/dashboard',
-        origin: desktop ? 'tauri://localhost' : 'https://tech.penoptes.space',
+        href: desktop ? 'tauri://localhost/index.html' : 'https://tech.panoptes.space/dashboard',
+        origin: desktop ? 'tauri://localhost' : 'https://tech.panoptes.space',
         pathname: desktop ? '/index.html' : '/dashboard',
         search: '',
         hash: '',

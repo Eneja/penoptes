@@ -117,9 +117,9 @@ message ResilienceIndicator {
 
   // True when source_year contains the provider observation year.
   bool source_year_available = 18;
-  // Provider observation year, not the Penoptes retrieval year.
+  // Provider observation year, not the Panoptes retrieval year.
   uint32 source_year = 19;
-  // Age of the source observation, not the time since Penoptes fetched it.
+  // Age of the source observation, not the time since Panoptes fetched it.
   bool observation_age_available = 20;
   // Integer observation age expressed in observation_age_unit.
   uint32 observation_age_value = 21;

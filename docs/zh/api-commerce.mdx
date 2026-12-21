@@ -1,9 +1,9 @@
 ---
 title: "访问权限端点"
-description: "Penoptes 为私有、仅限邀请的服务。这些端点用于查询访问权限、兑换访问码和访客密钥，并供超级管理员管理访问权限。本文还介绍产品目录端点返回的访问权限说明、响应缓存方式，以及源代码中保留但未使用、未配置的上游支付端点及其幂等性支持。"
+description: "Panoptes 为私有、仅限邀请的服务。这些端点用于查询访问权限、兑换访问码和访客密钥，并供超级管理员管理访问权限。本文还介绍产品目录端点返回的访问权限说明、响应缓存方式，以及源代码中保留但未使用、未配置的上游支付端点及其幂等性支持。"
 ---
 
-Penoptes 为私有、仅限邀请的服务，没有付费套餐、价格、结账或账单门户。访问权限来自超级管理员签发的账户访问码或访客密钥。请在 [app.penoptes.space/access](https://app.penoptes.space/access) 输入其中一项。
+Panoptes 为私有、仅限邀请的服务，没有付费套餐、价格、结账或账单门户。访问权限来自超级管理员签发的账户访问码或访客密钥。请在 [app.panoptes.space/access](https://app.panoptes.space/access) 输入其中一项。
 
 ## 访问权限
 
@@ -29,26 +29,26 @@ Penoptes 为私有、仅限邀请的服务，没有付费套餐、价格、结�
 
 ### `/api/access/admin`
 
-供超级管理员签发和撤销访问码与访客密钥。管理页面位于 [app.penoptes.space/admin](https://app.penoptes.space/admin)。
+供超级管理员签发和撤销访问码与访客密钥。管理页面位于 [app.panoptes.space/admin](https://app.panoptes.space/admin)。
 
 ## 产品目录
 
 ### `GET /api/product-catalog`
 
-返回 Penoptes 的访问权限说明。响应中不包含价格或付费套餐。响应缓存在 Redis 的 `product-catalog:v3` 键下。
+返回 Panoptes 的访问权限说明。响应中不包含价格或付费套餐。响应缓存在 Redis 的 `product-catalog:v3` 键下。
 
 ## 未使用的支付端点
 
-源代码中仍保留上游的结账和客户门户端点。Penoptes 不使用也不配置这些端点，并且不提供任何支付功能。
+源代码中仍保留上游的结账和客户门户端点。Panoptes 不使用也不配置这些端点，并且不提供任何支付功能。
 
 ### `POST /api/create-checkout`
 
-未使用的上游结账端点。Penoptes 不配置此端点。
+未使用的上游结账端点。Panoptes 不配置此端点。
 
 - **幂等性**：支持可选的 `Idempotency-Key`，在成功响应后 10 分钟内有效。使用相同键重试并附带相同请求体会重放原始响应，而非创建另一次尝试。
 
 ### `POST /api/customer-portal`
 
-未使用的上游客户门户端点。Penoptes 不配置此端点。
+未使用的上游客户门户端点。Panoptes 不配置此端点。
 
 - **幂等性**：支持可选的 `Idempotency-Key`。使用相同键重试会重放原始响应，而非创建另一次尝试。

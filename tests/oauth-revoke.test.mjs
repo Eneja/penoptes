@@ -14,7 +14,7 @@ import { sha256Hex } from '../api/_crypto.js';
 
 function makePost(params, extraHeaders = {}) {
   const body = typeof params === 'string' ? params : new URLSearchParams(params).toString();
-  return new Request('https://penoptes.space/oauth/revoke', {
+  return new Request('https://panoptes.space/oauth/revoke', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
@@ -66,7 +66,7 @@ describe('POST /oauth/revoke (RFC 7009)', () => {
   it('answers OPTIONS preflight with 204 and CORS headers', async () => {
     const { deps } = makeDeps(new Map());
     const res = await revokeHandler(
-      new Request('https://penoptes.space/oauth/revoke', { method: 'OPTIONS' }),
+      new Request('https://panoptes.space/oauth/revoke', { method: 'OPTIONS' }),
       deps,
     );
     assert.equal(res.status, 204);
@@ -77,7 +77,7 @@ describe('POST /oauth/revoke (RFC 7009)', () => {
   it('refuses non-POST methods with 405 and Allow: POST, OPTIONS', async () => {
     const { deps } = makeDeps(new Map());
     const res = await revokeHandler(
-      new Request('https://penoptes.space/oauth/revoke', { method: 'GET' }),
+      new Request('https://panoptes.space/oauth/revoke', { method: 'GET' }),
       deps,
     );
     assert.equal(res.status, 405);
@@ -363,13 +363,13 @@ describe('POST /oauth/revoke (RFC 7009)', () => {
 
   it('advertises revocation_endpoint in /.well-known/oauth-authorization-server', async () => {
     const res = asMetadataHandler(
-      new Request('https://penoptes.space/.well-known/oauth-authorization-server', {
-        headers: { host: 'penoptes.space' },
+      new Request('https://panoptes.space/.well-known/oauth-authorization-server', {
+        headers: { host: 'panoptes.space' },
       }),
     );
     assert.equal(res.status, 200);
     const meta = await res.json();
-    assert.equal(meta.revocation_endpoint, 'https://penoptes.space/oauth/revoke');
+    assert.equal(meta.revocation_endpoint, 'https://panoptes.space/oauth/revoke');
     assert.deepEqual(meta.revocation_endpoint_auth_methods_supported, ['none']);
   });
 });

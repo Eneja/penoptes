@@ -219,8 +219,8 @@ describe('reportClerkSurfaceFailure (#9396)', () => {
     // Retrying cannot beat an extension or VPN that blocks Clerk's host, so the
     // notice must name that cause and a support route.
     assert.match(notices[0]!, /ad blocker, privacy extension or VPN/);
-    assert.match(notices[0]!, /clerk\.penoptes\.space/);
-    assert.match(notices[0]!, /support@penoptes\.space/);
+    assert.match(notices[0]!, /clerk\.panoptes\.space/);
+    assert.match(notices[0]!, /support@panoptes\.space/);
     assert.deepEqual(captured, ['clerk-load-failed']);
   });
 
@@ -298,7 +298,7 @@ describe('Clerk UMD injectScript timeout', () => {
       try {
         await assert.rejects(
           () => injectScript(
-            'https://clerk.penoptes.space/npm/stalled.js',
+            'https://clerk.panoptes.space/npm/stalled.js',
             { 'data-clerk-publishable-key': 'pk_test_synthetic' },
             20,
           ),
@@ -327,7 +327,7 @@ describe('Clerk UMD injectScript timeout', () => {
       const { inDocument, restore } = installFakeScriptDocument();
       resetInFlightClerkScriptsForTests();
       try {
-        const src = 'https://clerk.penoptes.space/npm/slow.js';
+        const src = 'https://clerk.panoptes.space/npm/slow.js';
         await assert.rejects(
           () => injectScript(src, { 'data-clerk-publishable-key': 'pk_test_synthetic' }, 15),
           { name: 'TimeoutError' },
@@ -350,7 +350,7 @@ describe('Clerk UMD injectScript timeout', () => {
       const { inDocument, restore } = installFakeScriptDocument();
       resetInFlightClerkScriptsForTests();
       try {
-        const src = 'https://clerk.penoptes.space/npm/late-error.js';
+        const src = 'https://clerk.panoptes.space/npm/late-error.js';
         await assert.rejects(() => injectScript(src, undefined, 15), { name: 'TimeoutError' });
         assert.equal(inDocument.length, 1);
 

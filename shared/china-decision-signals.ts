@@ -537,7 +537,7 @@ function buildDerivedNowcastProvenance(
         status: 'known',
         value: {
           id: 'worldmonitor-china-activity-nowcast',
-          name: 'Penoptes China Activity Nowcast',
+          name: 'Panoptes China Activity Nowcast',
           type: 'derived_output',
           registryReference: null,
         },

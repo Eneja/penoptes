@@ -1,7 +1,7 @@
-// Every penoptes.space URL we publish to agents and crawlers must name the
+// Every panoptes.space URL we publish to agents and crawlers must name the
 // host that actually serves it.
 //
-// The apex `penoptes.space` 301s to `www` through a Cloudflare Dynamic
+// The apex `panoptes.space` 301s to `www` through a Cloudflare Dynamic
 // Redirect rule whose exemption list is documented in ARCHITECTURE.md §2 and is
 // load-bearing: `/.well-known/*`, `/robots.txt`, `/security.txt`, `/mcp`,
 // `/mcp/*` and `/oauth/*` are served on the apex and must NEVER be rewritten to
@@ -9,7 +9,7 @@
 // `/oauth/*` turns a registration POST into a GET and kills it with 405
 // (#4938). Everything else redirects.
 //
-// #7660 measured the cost: 26 of the 76 Penoptes URLs in llms.txt and
+// #7660 measured the cost: 26 of the 76 Panoptes URLs in llms.txt and
 // llms-full.txt were apex, so 34% of our AI-facing link surface taught crawlers
 // a redirecting URL, and Google fetches these files. Search Console's "Page
 // with redirect" bucket was rising through 1,271 at the time. This file is the
@@ -47,7 +47,7 @@ const APEX_IDENTIFIER_ARRAY = /"authorization_servers":\s*\[$/;
 // public/blog and public/pro are BUILD OUTPUT — scanning them would report the
 // same defect twice and cannot be fixed there. Their sources are scanned
 // instead: BLOG_SOURCE_DIR below is the Astro content the blog is built from,
-// and it is crawlable HTML at app.penoptes.space/blog/* with its own sitemap
+// and it is crawlable HTML at app.panoptes.space/blog/* with its own sitemap
 // in robots.www.txt, so its host hygiene is this guard's job too. (An earlier
 // version of this comment claimed the blog was covered by its own suite; it is
 // not — blog-conversion-links only pins two product-URL constants.)
@@ -64,7 +64,7 @@ const NOT_A_DOCUMENT = new Set([join(WELL_KNOWN_DIR, 'mcp-registry-auth')]);
 
 // Matches the origin plus its path, stopping before markdown/prose delimiters
 // so a trailing sentence period is not read as part of the path.
-const APEX_URL_RE = /https:\/\/penoptes\.space(\/[^\s)"'`<>,;\\]*)?/g;
+const APEX_URL_RE = /https:\/\/panoptes\.space(\/[^\s)"'`<>,;\\]*)?/g;
 
 function scanFiles(dir, acc = []) {
   for (const entry of readdirSync(dir)) {
@@ -123,8 +123,8 @@ describe('published agent corpus names the serving host (#7660)', () => {
   it('never publishes an apex-identity path on www', () => {
     // A real URL delimiter, not \b: `/mcp-server.md` is an ordinary www page.
     const APEX_IDENTITY_PATHS = [
-      { label: 'the MCP endpoint', re: /https:\/\/app\.penoptes\.space\/mcp(?=[/?#)\s"'`]|$)/ },
-      { label: 'an OAuth endpoint', re: /https:\/\/app\.penoptes\.space\/oauth\// },
+      { label: 'the MCP endpoint', re: /https:\/\/app\.panoptes\.space\/mcp(?=[/?#)\s"'`]|$)/ },
+      { label: 'an OAuth endpoint', re: /https:\/\/app\.panoptes\.space\/oauth\// },
     ];
     const offenders = [];
     for (const file of [...scanFiles(PUBLIC_DIR), ...scanFiles(BLOG_SOURCE_DIR)]) {
@@ -146,21 +146,21 @@ describe('published agent corpus names the serving host (#7660)', () => {
 
   it('keeps the apex-served discovery paths on the apex', () => {
     const llms = readFileSync(join(PUBLIC_DIR, 'llms.txt'), 'utf-8');
-    assert.match(llms, /https:\/\/penoptes\.space\/mcp(?=[/?#)\s"'`]|$)/);
+    assert.match(llms, /https:\/\/panoptes\.space\/mcp(?=[/?#)\s"'`]|$)/);
 
     const card = JSON.parse(readFileSync(join(PUBLIC_DIR, '.well-known/mcp/server-card.json'), 'utf-8'));
-    assert.equal(card.url, 'https://penoptes.space/mcp');
-    assert.equal(card.transport.endpoint, 'https://penoptes.space/mcp');
+    assert.equal(card.url, 'https://panoptes.space/mcp');
+    assert.equal(card.transport.endpoint, 'https://panoptes.space/mcp');
     // The identifier clients compare is the one the connect-time challenge
     // names: the path-scoped document for /mcp (RFC 9728 §3.1), on the apex.
     assert.equal(
       card.authentication.resource,
-      'https://penoptes.space/mcp',
+      'https://panoptes.space/mcp',
       'the OAuth protected-resource identifier is compared byte-for-byte by clients'
     );
     assert.deepEqual(
       card.authentication.authorization_servers,
-      ['https://penoptes.space'],
+      ['https://panoptes.space'],
       'the OAuth authorization-server identifier must stay on the resource origin'
     );
 
@@ -168,7 +168,7 @@ describe('published agent corpus names the serving host (#7660)', () => {
     const authGuide = readFileSync(join(PUBLIC_DIR, 'auth.md'), 'utf-8');
     assert.match(
       authGuide,
-      /"issuer": "https:\/\/penoptes\.space"/,
+      /"issuer": "https:\/\/panoptes\.space"/,
       'the OAuth issuer is compared byte-for-byte by clients'
     );
   });
@@ -233,8 +233,8 @@ describe('published agent corpus names the serving host (#7660)', () => {
       // verbatim gets nothing. Verified live 2026-09-04 (#7660).
       for (const page of ['docs/agent-discovery.mdx', 'docs/zh/agent-discovery.mdx']) {
         const body = readFileSync(join(ROOT, page), 'utf-8');
-        assert.match(body, /curl -sI https:\/\/app\.penoptes\.space\/ \| grep -i '\^link:'/, page);
-        assert.doesNotMatch(body, /curl -sI https:\/\/penoptes\.space\//, page);
+        assert.match(body, /curl -sI https:\/\/app\.panoptes\.space\/ \| grep -i '\^link:'/, page);
+        assert.doesNotMatch(body, /curl -sI https:\/\/panoptes\.space\//, page);
       }
     });
   });
@@ -334,15 +334,15 @@ describe('every published MCP endpoint is the canonical one (#9722)', () => {
     ...new Set([...PUBLISHED_ROOTS.flatMap((root) => walk(join(ROOT, root), [])), ...docsNavPages()]),
   ];
 
-  // Any penoptes.space host, `/mcp` or `/api/mcp` as the whole first path
+  // Any panoptes.space host, `/mcp` or `/api/mcp` as the whole first path
   // segment (so `/mcp-server.md` and `/mcp-grant` are other pages), through
   // the next delimiter. A sentence-final period is prose, not path; a period
   // just inside a closing quote is part of the quoted URL.
-  const MCP_URL_RE = /https?:\/\/(?:[a-z0-9-]+\.)*penoptes\.space(?::\d+)?(?:\/api)?\/mcp(?![\w-]|\.\w)[^\s)"'`<>,;\\&]*/gi;
+  const MCP_URL_RE = /https?:\/\/(?:[a-z0-9-]+\.)*panoptes\.space(?::\d+)?(?:\/api)?\/mcp(?![\w-]|\.\w)[^\s)"'`<>,;\\&]*/gi;
   const QUOTE = /["'`\\]/;
   // A Link-header anchor is resolved against the page that sent it. Every page
   // carrying the discovery header is served on www, so `anchor="/mcp"` names
-  // https://app.penoptes.space/mcp, which answers 410.
+  // https://app.panoptes.space/mcp, which answers 410.
   const RELATIVE_MCP_ANCHOR_RE = /anchor=\\?"\/(?:api\/)?mcp\/?\\?"/g;
 
   function offenders(sources) {
@@ -375,14 +375,14 @@ describe('every published MCP endpoint is the canonical one (#9722)', () => {
 
   it('rejects each non-canonical form and accepts the canonical one', () => {
     const planted = [
-      'https://app.penoptes.space/mcp',
-      'https://api.penoptes.space/mcp',
-      'https://happy.penoptes.space/mcp?x=1',
-      'https://penoptes.space/api/mcp',
-      'https://app.penoptes.space/api/mcp',
-      'https://penoptes.space/mcp/',
-      'http://penoptes.space/mcp',
-      'https://penoptes.space:8443/mcp',
+      'https://app.panoptes.space/mcp',
+      'https://api.panoptes.space/mcp',
+      'https://happy.panoptes.space/mcp?x=1',
+      'https://panoptes.space/api/mcp',
+      'https://app.panoptes.space/api/mcp',
+      'https://panoptes.space/mcp/',
+      'http://panoptes.space/mcp',
+      'https://panoptes.space:8443/mcp',
     ];
     for (const url of planted) {
       assert.equal(offenders([['planted', `Add "${url}" as a connector.`]]).length, 1, url);
@@ -394,10 +394,10 @@ describe('every published MCP endpoint is the canonical one (#9722)', () => {
       `Use ${MCP_CANONICAL_ENDPOINT}.`,
       `"url": "${MCP_CANONICAL_ENDPOINT}"`,
       `&quot;${MCP_CANONICAL_ENDPOINT}&quot;`,
-      'https://app.penoptes.space/mcp-server.md',
-      'https://penoptes.space/mcp-grant?nonce=1',
-      'https://penoptes.space/.well-known/mcp/server-card.json',
-      'https://app.penoptes.space/docs/mcp',
+      'https://app.panoptes.space/mcp-server.md',
+      'https://panoptes.space/mcp-grant?nonce=1',
+      'https://panoptes.space/.well-known/mcp/server-card.json',
+      'https://app.panoptes.space/docs/mcp',
       'anchor="/docs/mcp"',
     ]) {
       assert.deepEqual(offenders([['planted', ok]]), [], ok);

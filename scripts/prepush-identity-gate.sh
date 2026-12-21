@@ -9,7 +9,7 @@
 # the identity write lands in the SHARED .git/config, and every later commit
 # from ANY worktree silently carries the fake author. Observed incidents:
 # "Fixture <fixture@example.invalid>" (2026-08-30), "test <test@example.com>"
-# (2026-08-29/30), "Penoptes Test <test@penoptes.space>", "e <e@e.co>".
+# (2026-08-29/30), "Panoptes Test <test@panoptes.space>", "e <e@e.co>".
 # The hook-side env strip prevents the write at current SHAs; THIS gate is the
 # boundary that keeps any residual leak (e.g. a stale worktree's old tests)
 # from ever reaching GitHub.
@@ -22,7 +22,7 @@ set -euo pipefail
 
 # Fixture-pattern emails only — names are too ambiguous to block on.
 # example.com/.invalid/.test are RFC-reserved and never a real contributor.
-BAD_EMAIL_RE='@example\.(invalid|test|com)$|^e@e\.co$|^fixture@|^test@penoptes\.space$'
+BAD_EMAIL_RE='@example\.(invalid|test|com)$|^e@e\.co$|^fixture@|^test@panoptes\.space$'
 
 ZERO_RE='^0+$'
 fail=0

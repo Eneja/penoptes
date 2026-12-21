@@ -75,7 +75,7 @@ const EDITION_MIN_BUDGET_MS = 10_000;
 const TOPIC_HISTORY_TTL_SECONDS = 8 * 24 * 60 * 60;
 const FINDINGS_TTL_SECONDS = 60 * 60;
 const DIGEST_MAX_AGE_MS = 60 * 60 * 1000;
-const FINDING_SOURCE = 'Penoptes correlation engine';
+const FINDING_SOURCE = 'Panoptes correlation engine';
 
 export const MILITARY_FLIGHTS_KEY = 'military:flights:v1';
 export const MILITARY_HISTORY_KEY = 'correlation:findings:military-history:v1';
@@ -359,7 +359,7 @@ const isOpenSky = (source) => /^opensky(?:$|[\s\-_:])/i.test(source);
 /**
  * The seeded flights in the shape the surge engine reads. A flight must name
  * a provider other than OpenSky, the rule that gates the same snapshot for the
- * MCP surge tool, since an alert carries the flights past Penoptes.
+ * MCP surge tool, since an alert carries the flights past Panoptes.
  */
 export function surgeFlights(payload) {
   const flights = [];

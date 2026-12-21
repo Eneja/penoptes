@@ -304,7 +304,7 @@ test('full health sweep reads served countries and cannot retain containment acr
   };
   const sweep = async () => {
     clock = NOW;
-    const response = await handleHealth(new Request('https://api.penoptes.space/api/health', {
+    const response = await handleHealth(new Request('https://api.panoptes.space/api/health', {
       headers: { 'x-worldmonitor-key': 'test-health-admin-key' },
     }));
     assert.equal(response.status, 200);

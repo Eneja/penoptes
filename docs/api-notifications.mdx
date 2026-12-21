@@ -1,6 +1,6 @@
 ---
 title: "Notifications & Integrations"
-description: "Notification channels, signed webhooks, and Telegram, Slack, Discord, Teams, Notion, and YouTube integrations for Penoptes alerts."
+description: "Notification channels, signed webhooks, and Telegram, Slack, Discord, Teams, Notion, and YouTube integrations for Panoptes alerts."
 ---
 
 ## Notification channels
@@ -32,7 +32,7 @@ Action-dispatched writer. The body's `action` field selects the mutation:
 
 | action | Purpose |
 |--------|---------|
-| `create-pairing-token` | Mint a one-time Telegram pairing token (optional `variant`). The user sends `/start <token>` to the Penoptes bot and confirms, and the bot binds that chat as the `telegram` channel. |
+| `create-pairing-token` | Mint a one-time Telegram pairing token (optional `variant`). The user sends `/start <token>` to the Panoptes bot and confirms, and the bot binds that chat as the `telegram` channel. |
 | `set-channel` | Register or update a channel. For `webhook` channels the `webhookEnvelope` URL is validated HTTPS-only, must not resolve to a private/loopback address, and is AES-256-GCM encrypted before storage. For `teams` channels the URL must also be a Microsoft Workflows webhook (see [Microsoft Teams](#microsoft-teams)). Optional `email`, `webhookLabel` (truncated to 100 chars). |
 | `set-web-push` | Register a browser Web Push subscription for the signed-in user. |
 | `send-test` | Queue a test notice to the caller's connected `teams` or `notion` channel. Other channel types return `400`. |
@@ -107,13 +107,13 @@ A Pro rule receives `reservoir_level_alert` only when its `eventTypes` lists it.
 
 ## Intelligence finding alerts
 
-A Pro rule receives `intelligence_finding` only when its `eventTypes` lists it. In Settings this is the **Intelligence findings** toggle. A rule with an empty `eventTypes` list does not receive it, and listing it does not narrow the rule's other alerts. Findings are raised on Penoptes's servers, so they arrive on every channel the rule lists even when no dashboard tab is open.
+A Pro rule receives `intelligence_finding` only when its `eventTypes` lists it. In Settings this is the **Intelligence findings** toggle. A rule with an empty `eventTypes` list does not receive it, and listing it does not narrow the rule's other alerts. Findings are raised on Panoptes's servers, so they arrive on every channel the rule lists even when no dashboard tab is open.
 
-- **When it fires**: every 5 minutes, Penoptes runs the dashboard's correlation detectors over each edition's news digest and over the military flight snapshot. A finding is one of five types: `convergence` (several kinds of sources report the same story), `triangulation` (independent sources corroborate a story with a report from the last 60 minutes), `velocity_spike` (coverage of a topic surges), `military_surge` (unusual military air activity in a theater) and `foreign_presence` (foreign military aircraft concentrated in a region). Military findings come from the `full` edition. A rule receives findings from its own edition.
+- **When it fires**: every 5 minutes, Panoptes runs the dashboard's correlation detectors over each edition's news digest and over the military flight snapshot. A finding is one of five types: `convergence` (several kinds of sources report the same story), `triangulation` (independent sources corroborate a story with a report from the last 60 minutes), `velocity_spike` (coverage of a topic surges), `military_surge` (unusual military air activity in a theater) and `foreign_presence` (foreign military aircraft concentrated in a region). Military findings come from the `full` edition. A rule receives findings from its own edition.
 - **Repeats**: an ongoing story, a topic that keeps spiking, or an active surge keeps the same `findingId`, so it alerts once. A finding alerts again only when its severity rises above every severity it was already sent at, for example when it turns `critical`. A surge that lapses and returns is a new finding.
 - **Severity**: news findings take their severity from the detector's confidence: `critical` at 0.9 or above, `high` at 0.75 or above, otherwise `medium`. Military findings keep the severity the dashboard shows for them. Findings follow the rule's sensitivity and quiet hours like other alerts, so a real-time rule, which takes critical events only, receives critical findings only. They are delivered to real-time rules only, not digests.
 - **Scope**: a `countries` scope does not filter this event. Asking for the event type needs a Pro entitlement, and an account that is no longer Pro stops receiving findings on a rule it already has.
-- **Payload**: `title`, `description`, `source` (`Penoptes correlation engine`), `findingId`, `findingType`, `confidence` (0 to 1, two decimals), and `coalesceKey`, which equals `findingId` and stays the same if the relay re-sends it. `link`, the story's primary article, is present when the finding is about a story. `countryCode`, the operator's country for a foreign presence finding, is present when known.
+- **Payload**: `title`, `description`, `source` (`Panoptes correlation engine`), `findingId`, `findingType`, `confidence` (0 to 1, two decimals), and `coalesceKey`, which equals `findingId` and stays the same if the relay re-sends it. `link`, the story's primary article, is present when the finding is about a story. `countryCode`, the operator's country for a foreign presence finding, is present when known.
 
 `POST /api/notify` rejects this event type: only the findings seeder publishes it.
 
@@ -181,7 +181,7 @@ See [Incident feed API](/incident-feed#signed-incident-webhooks-incident_update)
 - **Severity**: the collapse is `critical`, so it reaches real-time rules and breaks through quiet hours under the default critical-only override. The recovery is `high`. It is delivered to real-time rules even when sensitivity is critical only, but quiet hours treat it as non-critical: the default override and `silence_all` silence it, and `batch_on_wake` holds it for the batch when quiet hours end. Neither event is delivered to digests.
 - **Scope**: each event carries the country it is about in `countryCode` (`US`, `GB`, `FR`, `DE`, `ES` or `IT`). A `countries` scope does not filter it.
 - **Validation**: replaying 111 days of the adsb.lol archive for the US, holidays and the 2026-11-01 DST change included, raises one collapse, for the 2026-11-13 national ground stop, 16 minutes after the official stop. Replaying 97 European days (2026-08-10 to 2026-11-14) raises one collapse, for the UK NATS flight-plan failure of 2026-09-08, and nothing in France, Germany, Spain or Italy, including Italy's partial air traffic control strike of 2026-09-30 and the weeks after the winter timetable change.
-- **Payload**: `title`, `source` (`Penoptes air traffic (OpenSky)`), `countryCode`, `kind` (`collapse` or `recovery`), `ratio` (departures as a share of the median, three decimals), `onset` (ISO time of the first low bin), and `coalesceKey`, which names one event and stays the same if the relay re-sends it.
+- **Payload**: `title`, `source` (`Panoptes air traffic (OpenSky)`), `countryCode`, `kind` (`collapse` or `recovery`), `ratio` (departures as a share of the median, three decimals), `onset` (ISO time of the first low bin), and `coalesceKey`, which names one event and stays the same if the relay re-sends it.
 
 `POST /api/notify` rejects this event type: only the relay publishes it.
 
@@ -193,7 +193,7 @@ The notification relay tracks consecutive delivery failures for webhooks, Slack,
 
 For rollout, deploy the Convex attempt reservation and result handling before updating the relay and digest workers. Legacy channel reads remain supported, but results without a reserved sequence do not affect failure tracking. The first reserved attempt clears any pre-upgrade streak.
 
-Notification settings show **Disabled after repeated delivery failures**. A transactional notice goes to the verified account email, subject to delivery suppression, with the error class and first-failure time. Save or reconnect the channel in [notification settings](https://app.penoptes.space/dashboard?settings=notifications) to clear the failure state and resume delivery. A result from an older connection cannot disable a newly saved channel. Digest deliveries to webhooks, Slack, Discord, and Teams use the same failure streak, so a successful digest also resets failures from real-time alerts.
+Notification settings show **Disabled after repeated delivery failures**. A transactional notice goes to the verified account email, subject to delivery suppression, with the error class and first-failure time. Save or reconnect the channel in [notification settings](https://app.panoptes.space/dashboard?settings=notifications) to clear the failure state and resume delivery. A result from an older connection cannot disable a newly saved channel. Digest deliveries to webhooks, Slack, Discord, and Teams use the same failure streak, so a successful digest also resets failures from real-time alerts.
 
 When an alert fires, registered webhook URLs receive:
 
@@ -238,7 +238,7 @@ When an alert fires, registered webhook URLs receive:
       "congestionLevel": "elevated",
       "triggeredAt": "2026-10-17T12:00:00.000Z",
       "coalesceKey": "chokepoint_disruption:hormuz_strait:2026-10-17T12:00:00.000Z",
-      "link": "https://penoptes.space/"
+      "link": "https://panoptes.space/"
     }
   }
   ```
@@ -302,7 +302,7 @@ Errors: 401 (missing/invalid JWT), 403 `pro_required` — and, like every Pro-ga
 
 `payload.title`, `payload.source`, `payload.link`, `payload.url` and `payload.description` reach the email subject and body, the Telegram/Slack/Discord text, and the web-push click target, so they are shaped at this boundary before the event is queued (issue #8397). Fields are neutralised individually — an event is never rejected for its content:
 
-- **`title`** — control characters, newlines and invisible formatting are stripped, the value is truncated to 200 characters, clickable URL tokens are replaced with `[link removed]`, and the result is prefixed `Community alert: ` so caller copy is never rendered as Penoptes's own.
+- **`title`** — control characters, newlines and invisible formatting are stripped, the value is truncated to 200 characters, clickable URL tokens are replaced with `[link removed]`, and the result is prefixed `Community alert: ` so caller copy is never rendered as Panoptes's own.
 - **`source`** — preserved as submitted, unless it impersonates a first-party identity (matched after Unicode normalisation, confusable folding and punctuation stripping), in which case it becomes the neutral label `Community alert`. Real publisher attribution such as `Reuters` is kept.
 - **`link` / `url`** — must be `https` with no embedded credentials; anything else becomes the dashboard URL. An off-origin article link is delivered to text channels with its destination host disclosed inline (`<url> (source: <host>)`), and is never used as the web-push click target, which stays first-party.
 - **`description`** — same shaping as `title`, truncated to 400 characters.
@@ -330,7 +330,7 @@ For programmatic and partner access use the authenticated RPC [`GET /api/intelli
 
 Hosted YouTube iframe wrapper retained for compatibility. The current web app embeds YouTube directly; the desktop app uses the local sidecar's `/api/youtube-embed` route to handle WKWebView autoplay restrictions. Neither uses this hosted route.
 
-`origin` (the YouTube player origin) accepts enumerated app origins, team-pinned Vercel previews, localhost / `127.0.0.1`, and `tauri://localhost`. `parentOrigin` (the iframe `postMessage` target) accepts that same list plus `http(s)://tauri.localhost` and matching single-label `*.tauri.localhost` hosts. Vendor subdomains such as `clerk.penoptes.space` and `abacus.penoptes.space` remain excluded. A parent-only Tauri URL supplied as `origin` is rejected and falls back to the apex origin (`penoptes.space`).
+`origin` (the YouTube player origin) accepts enumerated app origins, team-pinned Vercel previews, localhost / `127.0.0.1`, and `tauri://localhost`. `parentOrigin` (the iframe `postMessage` target) accepts that same list plus `http(s)://tauri.localhost` and matching single-label `*.tauri.localhost` hosts. Vendor subdomains such as `clerk.panoptes.space` and `abacus.panoptes.space` remain excluded. A parent-only Tauri URL supplied as `origin` is rejected and falls back to the apex origin (`panoptes.space`).
 
 ### `GET /api/youtube/live?channel=<handle>` or `?videoId=<11-char-id>`
 

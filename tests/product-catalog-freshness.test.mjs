@@ -336,7 +336,7 @@ describe('Product catalog freshness', () => {
     const expectedFeature = tiersJson.find((tier) => tier.localeKey === 'pro')?.features?.find((f) => /\bMCP\b/.test(f));
     assert.equal(
       expectedFeature,
-      'Live Penoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)',
+      'Live Panoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)',
       'generated Pro MCP feature changed unexpectedly',
     );
 

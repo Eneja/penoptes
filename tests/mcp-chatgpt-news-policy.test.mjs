@@ -1,6 +1,6 @@
 /**
  * OpenAI's review on 2026-11-13 rejected the ChatGPT app for summarizing or
- * aggregating news from third-party publishers. Penoptes reads headlines
+ * aggregating news from third-party publishers. Panoptes reads headlines
  * from RSS; summaries are an opt-in action. For ChatGPT only:
  *   - the summary tools (get_world_brief, get_country_brief,
  *     analyze_news_headlines) are hidden from tools/list, calls and

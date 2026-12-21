@@ -14,7 +14,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 
 describe('MCP agent client catalog', () => {
   it('points every client at the apex MCP endpoint', () => {
-    assert.equal(MCP_SERVER_URL, 'https://penoptes.space/mcp');
+    assert.equal(MCP_SERVER_URL, 'https://panoptes.space/mcp');
     for (const client of MCP_AGENT_CLIENTS) {
       const { action } = client;
       if (action.kind === 'command') assert.ok(action.command.includes(MCP_SERVER_URL), client.id);
@@ -25,19 +25,19 @@ describe('MCP agent client catalog', () => {
     const url = new URL(CLAUDE_CONNECTOR_URL);
     assert.equal(url.origin + url.pathname, 'https://claude.ai/customize/connectors');
     assert.equal(url.searchParams.get('modal'), 'add-custom-connector');
-    assert.equal(url.searchParams.get('connectorName'), 'Penoptes');
+    assert.equal(url.searchParams.get('connectorName'), 'Panoptes');
     assert.equal(url.searchParams.get('connectorUrl'), MCP_SERVER_URL);
   });
 
   it('encodes the Cursor and VS Code install configs their redirects expect', () => {
     const cursor = new URL(CURSOR_INSTALL_URL);
     assert.equal(cursor.origin + cursor.pathname, 'https://cursor.com/install-mcp');
-    assert.equal(cursor.searchParams.get('name'), 'penoptes');
+    assert.equal(cursor.searchParams.get('name'), 'panoptes');
     assert.deepEqual(JSON.parse(atob(cursor.searchParams.get('config')!)), { url: MCP_SERVER_URL });
 
     const vscode = new URL(VSCODE_INSTALL_URL);
     assert.equal(vscode.origin + vscode.pathname, 'https://vscode.dev/redirect/mcp/install');
-    assert.equal(vscode.searchParams.get('name'), 'penoptes');
+    assert.equal(vscode.searchParams.get('name'), 'panoptes');
     assert.deepEqual(JSON.parse(vscode.searchParams.get('config')!), { type: 'http', url: MCP_SERVER_URL });
   });
 

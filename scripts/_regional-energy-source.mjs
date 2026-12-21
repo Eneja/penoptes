@@ -36,7 +36,7 @@ import {
   assertAnreSurveyCurrent,
 } from './lib/regional-fuel-feeds.mjs';
 
-const USER_AGENT = 'WorldMonitor/1.0 (+https://app.penoptes.space)';
+const USER_AGENT = 'WorldMonitor/1.0 (+https://app.panoptes.space)';
 // The ANP national price sheet uses about a dozen columns, MEM's ten.
 const SHEET_COLUMNS = 64;
 const DOWNLOAD_HOSTS = new Set([

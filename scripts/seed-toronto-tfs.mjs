@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Toronto Fire Services live CAD (#6682). Penoptes has confirmed direct
+// Toronto Fire Services live CAD (#6682). Panoptes has confirmed direct
 // redistribution and public-display rights for this feed.
 // Own key — do not append to canadaAlerts / canadaRoads / torontoRoads.
 

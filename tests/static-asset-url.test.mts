@@ -2,22 +2,22 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveStaticAssetUrl } from '../src/config/static-asset-url.ts';
 
-const BUNDLE = 'https://app.penoptes.space/plugin/assets/boot-1/plugin-abc.js';
+const BUNDLE = 'https://app.panoptes.space/plugin/assets/boot-1/plugin-abc.js';
 
 describe('resolveStaticAssetUrl', () => {
   it('loads from the bundle origin when the view runs in a host sandbox', () => {
     assert.equal(
       resolveStaticAssetUrl('/data/countries.geojson', BUNDLE, 'https://ff53229891a07f66badf067413d21664.claudemcpcontent.com'),
-      'https://app.penoptes.space/data/countries.geojson',
+      'https://app.panoptes.space/data/countries.geojson',
     );
   });
 
   it('loads from the bundle origin in an opaque sandbox', () => {
-    assert.equal(resolveStaticAssetUrl('/textures/earth-topo-bathy.jpg', BUNDLE, 'null'), 'https://app.penoptes.space/textures/earth-topo-bathy.jpg');
+    assert.equal(resolveStaticAssetUrl('/textures/earth-topo-bathy.jpg', BUNDLE, 'null'), 'https://app.panoptes.space/textures/earth-topo-bathy.jpg');
   });
 
   it('keeps the path when page and bundle share an origin', () => {
-    assert.equal(resolveStaticAssetUrl('/data/countries-50m.json', BUNDLE, 'https://app.penoptes.space'), '/data/countries-50m.json');
+    assert.equal(resolveStaticAssetUrl('/data/countries-50m.json', BUNDLE, 'https://app.panoptes.space'), '/data/countries-50m.json');
     assert.equal(resolveStaticAssetUrl('/data/countries.geojson', 'tauri://localhost/assets/main.js', 'tauri://localhost'), '/data/countries.geojson');
   });
 
@@ -27,6 +27,6 @@ describe('resolveStaticAssetUrl', () => {
   });
 
   it('leaves an absolute override URL as it is', () => {
-    assert.equal(resolveStaticAssetUrl('https://maps.penoptes.space/overrides.geojson', BUNDLE, 'null'), 'https://maps.penoptes.space/overrides.geojson');
+    assert.equal(resolveStaticAssetUrl('https://maps.panoptes.space/overrides.geojson', BUNDLE, 'null'), 'https://maps.panoptes.space/overrides.geojson');
   });
 });

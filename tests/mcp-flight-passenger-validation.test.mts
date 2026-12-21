@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, it } from 'node:test';
 
 import { TOOL_REGISTRY } from '../api/mcp/registry/index.ts';
 
-const BASE_URL = 'https://penoptes.space';
+const BASE_URL = 'https://panoptes.space';
 const AUTH = { kind: 'pro', userId: 'user_flight_passengers', mcpTokenId: 'mcp_flight_passengers' } as const;
 const originalFetch = globalThis.fetch;
 const originalHmacSecret = process.env.MCP_INTERNAL_HMAC_SECRET;

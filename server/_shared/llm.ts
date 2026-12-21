@@ -163,8 +163,8 @@ export function getProviderCredentials(
       headers: {
         'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://penoptes.space',
-        'X-Title': 'Penoptes',
+        'HTTP-Referer': 'https://panoptes.space',
+        'X-Title': 'Panoptes',
       },
       // Hybrid-reasoning models (DeepSeek V4) reason by default via
       // OpenRouter's normalized `reasoning` param; utility calls must not

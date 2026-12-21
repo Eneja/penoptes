@@ -66,7 +66,7 @@ function route() {
 }
 
 async function get(query: string) {
-  const response = await route()(new Request(`https://penoptes.space/api/market/v1/get-price-history?${query}`));
+  const response = await route()(new Request(`https://panoptes.space/api/market/v1/get-price-history?${query}`));
   return { status: response.status, body: await response.json() };
 }
 
@@ -179,11 +179,11 @@ describe('GetPriceHistory', () => {
   it('marks a response no-store when a tracked symbol failed upstream, so a 429 is not cached for hours', async () => {
     yahooReplies['HG=F'] = { status: 429 };
     yahooReplies['PL=F'] = { status: 200, timestamps: [T0, T0 + DAY], closes: [1000, 1010] };
-    const degraded = new Request('https://penoptes.space/api/market/v1/get-price-history');
+    const degraded = new Request('https://panoptes.space/api/market/v1/get-price-history');
     await getPriceHistory({ request: degraded } as never, { symbols: 'HG=F,PL=F', range: '1mo' });
     assert.equal(drainResponseHeaders(degraded)?.['X-No-Cache'], '1');
 
-    const untracked = new Request('https://penoptes.space/api/market/v1/get-price-history');
+    const untracked = new Request('https://panoptes.space/api/market/v1/get-price-history');
     await getPriceHistory({ request: untracked } as never, { symbols: 'NOTREAL,PL=F', range: '1mo' });
     assert.equal(drainResponseHeaders(untracked)?.['X-No-Cache'], undefined, 'an untracked symbol is a permanent answer, not a degraded one');
   });
@@ -191,7 +191,7 @@ describe('GetPriceHistory', () => {
   it('answers within its time budget, serving finished symbols and listing a hung one as unavailable', async () => {
     yahooReplies['GC=F'] = { status: 200, timestamps: [T0, T0 + DAY], closes: [2400, 2410] };
     yahooReplies['SI=F'] = { status: 'hang' };
-    const request = new Request('https://penoptes.space/api/market/v1/get-price-history');
+    const request = new Request('https://panoptes.space/api/market/v1/get-price-history');
     const started = Date.now();
     const body = await getPriceHistory({ request } as never, { symbols: 'GC=F,SI=F', range: '3mo' });
     assert.ok(Date.now() - started < 5_000, `returned after ${Date.now() - started} ms`);

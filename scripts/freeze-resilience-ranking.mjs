@@ -3,9 +3,9 @@
 // Writes to docs/snapshots/resilience-ranking-<YYYY-MM-DD>.json.
 //
 // Usage:
-//   API_BASE=https://api.penoptes.space node scripts/freeze-resilience-ranking.mjs
-//   API_BASE=https://api.penoptes.space WORLDMONITOR_API_KEY=... node scripts/freeze-resilience-ranking.mjs
-//   API_BASE=https://api.penoptes.space WORLDMONITOR_API_KEY=... \
+//   API_BASE=https://api.panoptes.space node scripts/freeze-resilience-ranking.mjs
+//   API_BASE=https://api.panoptes.space WORLDMONITOR_API_KEY=... node scripts/freeze-resilience-ranking.mjs
+//   API_BASE=https://api.panoptes.space WORLDMONITOR_API_KEY=... \
 //     RESILIENCE_RANKING_OUTPUT_BASENAME=resilience-ranking-live-post-pr1-YYYY-MM-DD.json \
 //     node scripts/freeze-resilience-ranking.mjs
 //
@@ -355,7 +355,7 @@ async function fetchWikidataIdentities(countryCodes) {
   const response = await fetch(url, {
     headers: {
       Accept: 'application/sparql-results+json',
-      'User-Agent': 'WorldMonitor-CorpusSnapshot/1.0 (https://app.penoptes.space/sources/)',
+      'User-Agent': 'WorldMonitor-CorpusSnapshot/1.0 (https://app.panoptes.space/sources/)',
     },
     signal: AbortSignal.timeout(HTTP_TIMEOUT_MS),
   });
@@ -761,7 +761,7 @@ async function main() {
     process.exit(2);
   }
   if (CAPTURE_SOURCE === 'api' && !API_BASE) {
-    console.error('[freeze-resilience-ranking] API_BASE env var required (e.g. https://api.penoptes.space)');
+    console.error('[freeze-resilience-ranking] API_BASE env var required (e.g. https://api.panoptes.space)');
     process.exit(2);
   }
   if (CAPTURE_SOURCE === 'api' && FORCE_RANKING_REFRESH && !worldMonitorApiKey()) {

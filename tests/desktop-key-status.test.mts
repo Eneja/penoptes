@@ -40,7 +40,7 @@ const ENV_KEYS = [
   'CF_EDGE_PROOF_SECRET',
 ] as const;
 const ORIGINAL_ENV = new Map<string, string | undefined>();
-const URL_PATH = 'https://api.penoptes.space/api/desktop-key/status';
+const URL_PATH = 'https://api.panoptes.space/api/desktop-key/status';
 
 // ── Convex stubs ────────────────────────────────────────────────────────────
 type KeyRow = { id: string; userId: string; name: string; keyKind: 'api' | 'desktop'; activeKeyRank?: number; rankUnknown?: true };

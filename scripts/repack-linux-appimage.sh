@@ -108,7 +108,7 @@ chmod +x "$TOOL_PATH"
 # the .zsync asset of the latest release. appimagetool writes that file to the
 # current directory as "<output basename>.zsync", not next to the output.
 #
-# GitHub stores "Penoptes_…" as "World.Monitor_…", and the .zsync file
+# GitHub stores "Panoptes_…" as "World.Monitor_…", and the .zsync file
 # records the AppImage's file name as its download URL. Build under the stored
 # name, so that URL resolves to the asset next to the .zsync file.
 REPO=${GITHUB_REPOSITORY:-koala73/worldmonitor}

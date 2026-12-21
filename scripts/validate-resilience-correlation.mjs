@@ -165,7 +165,7 @@ async function run() {
   loadEnvFile(import.meta.url);
   const { url, token } = getRedisCredentials();
 
-  console.log(`Fetching Penoptes resilience scores for ${SAMPLE_COUNTRIES.length} countries...`);
+  console.log(`Fetching Panoptes resilience scores for ${SAMPLE_COUNTRIES.length} countries...`);
   const wmScores = await fetchWorldMonitorScores(url, token, SAMPLE_COUNTRIES);
   console.log(`Retrieved scores for ${wmScores.size}/${SAMPLE_COUNTRIES.length} countries\n`);
 
@@ -182,8 +182,8 @@ async function run() {
   const ndgainPass = ndgainResult.rho > 0.65;
   const informPass = informResult.rho > 0.60;
 
-  console.log(`Penoptes vs ND-GAIN Readiness:  rho = ${ndgainResult.rho.toFixed(3)} (n=${ndgainResult.n}, target > 0.65) ${ndgainPass ? 'PASS' : 'FAIL'}`);
-  console.log(`Penoptes vs INFORM Risk:        rho = ${informResult.rho.toFixed(3)} (n=${informResult.n}, target > 0.60, inverted) ${informPass ? 'PASS' : 'FAIL'}`);
+  console.log(`Panoptes vs ND-GAIN Readiness:  rho = ${ndgainResult.rho.toFixed(3)} (n=${ndgainResult.n}, target > 0.65) ${ndgainPass ? 'PASS' : 'FAIL'}`);
+  console.log(`Panoptes vs INFORM Risk:        rho = ${informResult.rho.toFixed(3)} (n=${informResult.n}, target > 0.60, inverted) ${informPass ? 'PASS' : 'FAIL'}`);
 
   const passingCount = [ndgainPass, informPass].filter(Boolean).length;
   const gatePass = passingCount >= 2;
@@ -202,7 +202,7 @@ async function run() {
     .sort((a, b) => b[1] - a[1])
     .map(([iso2, score], i) => ({ iso2, score, rank: i + 1 }));
 
-  console.log('Penoptes score ranking (sample):');
+  console.log('Panoptes score ranking (sample):');
   console.log('  Rank  ISO2  Score');
   for (const entry of allCountriesSorted) {
     console.log(`  ${padRight(String(entry.rank), 6)}${padRight(entry.iso2, 6)}${entry.score.toFixed(1)}`);

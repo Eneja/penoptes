@@ -3,7 +3,7 @@
 /**
  * Measure the exact web searches Claude executes before recommending tools
  * (query fan-out and implicit brand injection), which URLs it retrieves and
- * cites, and where Penoptes is named, cited, named first, or missed.
+ * cites, and where Panoptes is named, cited, named first, or missed.
  *
  * Defaults to the Anthropic Messages API (`web_search_20250305`) so runs have
  * zero user-account / OAuth email-domain contamination. An optional
@@ -53,7 +53,7 @@ export const DEFAULT_DIR = 'docs/research/seo-ai-visibility/fanout';
 export const DEFAULT_QUERIES_PATH = 'docs/research/seo-ai-visibility/answerrank/inputs/queries.json';
 export const DEFAULT_PROFILE_PATH = 'docs/research/seo-ai-visibility/answerrank/inputs/profile.json';
 export const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
-export const USER_AGENT = 'worldmonitor-aeo-fanout/1.0 (+https://app.penoptes.space)';
+export const USER_AGENT = 'worldmonitor-aeo-fanout/1.0 (+https://app.panoptes.space)';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const BACKENDS = new Set(['anthropic-api', 'claude-cli']);
@@ -581,7 +581,7 @@ export function analyzeRun({ prompt, trace, catalog, runIndex }) {
   const mentioned = Boolean(wmHit);
   const cited = citedWmUrls.length > 0;
   const firstCompetitorIndex = competitorHits[0]?.index ?? Infinity;
-  // Deterministic answer-order heuristic: Penoptes appears before any
+  // Deterministic answer-order heuristic: Panoptes appears before any
   // tracked competitor in the post-search answer. This measures first brand
   // named, not an LLM-judged endorsement (which answerrank scores separately).
   const firstNamed = !incomplete && mentioned && wmHit.index < firstCompetitorIndex;
@@ -881,8 +881,8 @@ export function renderFanoutMarkdown(snapshot) {
   // Committed snapshots under docs/research/seo-ai-visibility record the upstream
   // World Monitor site, so their reports keep that name and domain.
   const historical = JSON.stringify(snapshot).includes('worldmonitor.app');
-  const brandName = historical ? 'World Monitor' : 'Penoptes';
-  const brandDomain = historical ? 'worldmonitor.app' : 'penoptes.space';
+  const brandName = historical ? 'World Monitor' : 'Panoptes';
+  const brandDomain = historical ? 'worldmonitor.app' : 'panoptes.space';
   const denom = overall.completedRuns;
   const searchBudgetLabel = snapshot.design.maxSearches === null
     ? 'uncapped web searches'
@@ -898,7 +898,7 @@ export function renderFanoutMarkdown(snapshot) {
 
   if (overall.affiliationBiasRuns > 0) {
     lines.push(
-      `> **Bias warning:** ${overall.affiliationBiasRuns} of ${denom} completed runs disclosed user-account affiliation (e.g., \`@penoptes.space\` email context). Do not compare biased CLI runs against neutral \`anthropic-api\` baselines.`,
+      `> **Bias warning:** ${overall.affiliationBiasRuns} of ${denom} completed runs disclosed user-account affiliation (e.g., \`@panoptes.space\` email context). Do not compare biased CLI runs against neutral \`anthropic-api\` baselines.`,
       '',
     );
   }

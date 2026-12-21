@@ -1,8 +1,8 @@
 {
   "capturedAt": "2026-12-01",
-  "source": "Live capture via https://api.penoptes.space/api/resilience/v1/get-resilience-ranking?refresh=1",
+  "source": "Live capture via https://api.panoptes.space/api/resilience/v1/get-resilience-ranking?refresh=1",
   "snapshotNote": "This 2026-12-01 snapshot applies domain design weights inside pillar aggregation. Earlier published CRI numbers used coverage-only member aggregation and are not directly comparable.",
-  "detailSource": "https://api.penoptes.space/api/resilience/v1/get-resilience-score",
+  "detailSource": "https://api.panoptes.space/api/resilience/v1/get-resilience-score",
   "identitySource": {
     "name": "Wikidata P297 country identity",
     "url": "https://query.wikidata.org/sparql",
@@ -13,7 +13,7 @@
   "methodologyFormula": "pillar-combined-penalized-v1",
   "formulaVerification": {
     "declaredFormula": "pillar-combined-penalized-v1",
-    "scoreEndpoint": "https://api.penoptes.space/api/resilience/v1/get-resilience-score",
+    "scoreEndpoint": "https://api.panoptes.space/api/resilience/v1/get-resilience-score",
     "tolerance": 0.25,
     "checks": [
       {
@@ -47,7 +47,7 @@
         "rankingAbsoluteError": 0
       }
     ],
-    "rankingEndpoint": "https://api.penoptes.space/api/resilience/v1/get-resilience-ranking?refresh=1"
+    "rankingEndpoint": "https://api.panoptes.space/api/resilience/v1/get-resilience-ranking?refresh=1"
   },
   "methodology": {
     "overallScoreFormula": "penalizedPillarScore(pillars): sum(pillar.score * pillar.weight) multiplied by (1 - 0.5 * (1 - min_pillar / 100)). Pillar weights: structural-readiness=0.40, live-shock-exposure=0.35, recovery-capacity=0.25.",

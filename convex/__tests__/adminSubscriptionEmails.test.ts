@@ -140,7 +140,7 @@ describe("admin new-subscription email: conversion context", () => {
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const admin = sends().find((send) => send.subject.startsWith("[WM] New User Subscribed"));
-    expect(admin?.to).toEqual(["elie@penoptes.space"]);
+    expect(admin?.to).toEqual(["elie@panoptes.space"]);
     const html = admin?.html ?? "";
     expect(html).toMatch(/Source:<\/td><td[^>]*>twitter \/ social \/ launch</);
     expect(html).toMatch(/Referrer:<\/td><td[^>]*>t\.co</);
@@ -196,7 +196,7 @@ describe("admin new-subscription email: conversion context", () => {
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const all = sends();
-    const welcome = all.find((send) => send.subject.startsWith("Welcome to Penoptes"));
+    const welcome = all.find((send) => send.subject.startsWith("Welcome to Panoptes"));
     expect(welcome?.to).toEqual(["buyer@example.com"]);
     for (const label of CONVERSION_LABELS) expect(welcome?.html).not.toContain(label);
     expect(welcome?.html).not.toContain("friend42");
@@ -365,7 +365,7 @@ describe("adminNewSubscriptionHtml", () => {
       ...base,
       conversion: {
         purchasedAt: PURCHASED_AT,
-        acquisition: { referrer: "penoptes.space", landing: "dashboard", path: "/dashboard", firstSeen: "2026-03-21" },
+        acquisition: { referrer: "panoptes.space", landing: "dashboard", path: "/dashboard", firstSeen: "2026-03-21" },
         accountFirstSeenAt: PURCHASED_AT - 112 * DAY_MS,
       },
     });
@@ -386,8 +386,8 @@ describe("adminNewSubscriptionHtml", () => {
     expect(html).not.toContain("in this browser");
   });
 
-  test("a penoptes.space referrer reads as an internal link, not a source", () => {
-    for (const referrer of ["penoptes.space", "finance.penoptes.space"]) {
+  test("a panoptes.space referrer reads as an internal link, not a source", () => {
+    for (const referrer of ["panoptes.space", "finance.panoptes.space"]) {
       const html = adminNewSubscriptionHtml({
         ...base,
         conversion: { purchasedAt: PURCHASED_AT, acquisition: { referrer } },
@@ -396,9 +396,9 @@ describe("adminNewSubscriptionHtml", () => {
     }
     const external = adminNewSubscriptionHtml({
       ...base,
-      conversion: { purchasedAt: PURCHASED_AT, acquisition: { referrer: "notpenoptes.space" } },
+      conversion: { purchasedAt: PURCHASED_AT, acquisition: { referrer: "notpanoptes.space" } },
     });
-    expect(external).toMatch(/Referrer:<\/td><td[^>]*>notpenoptes\.space</);
+    expect(external).toMatch(/Referrer:<\/td><td[^>]*>notpanoptes\.space</);
   });
 });
 
@@ -409,18 +409,18 @@ describe("Pro welcome email", () => {
     await seedPlan(t);
     await activate(t, data);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
-    const welcome = sends().find((send) => send.subject.startsWith("Welcome to Penoptes"));
+    const welcome = sends().find((send) => send.subject.startsWith("Welcome to Panoptes"));
     expect(welcome).toBeDefined();
     return welcome!.html;
   }
 
   test("leads with one first step whose button opens notification settings", async () => {
     const html = await welcomeFor({});
-    expect(html).toContain('href="https://app.penoptes.space/dashboard?settings=notifications"');
+    expect(html).toContain('href="https://app.panoptes.space/dashboard?settings=notifications"');
     expect(html).toContain("Set Up Your Daily Brief");
     expect(html).not.toContain("Open My Brief");
     // The step comes before the feature list.
-    expect(html.indexOf("Set Up Your Daily Brief")).toBeLessThan(html.indexOf("Penoptes Analyst"));
+    expect(html.indexOf("Set Up Your Daily Brief")).toBeLessThan(html.indexOf("Panoptes Analyst"));
   });
 
   test("states no renewal price or date", async () => {
@@ -440,7 +440,7 @@ describe("Pro welcome email", () => {
   test("footer links keep readable contrast", async () => {
     const html = await welcomeFor({});
     // Footer links need at least 4.5:1 contrast on the dark footer (#8a8a8a is about 5.5:1).
-    expect(html).toMatch(/<a href="https:\/\/github\.com\/Eneja\/penoptes" style="color: #8a8a8a;/);
+    expect(html).toMatch(/<a href="https:\/\/github\.com\/Eneja\/panoptes" style="color: #8a8a8a;/);
     expect(html).not.toMatch(/<a href="[^"]*" style="color: #(?:555|666);/);
   });
 });
@@ -505,7 +505,7 @@ describe("admin corporate-domain expansion alert", () => {
     const all = sends();
     const expansion = all.find((s) => s.subject.startsWith("[WM] Corporate Expansion:"));
     expect(expansion).toBeDefined();
-    expect(expansion!.to).toEqual(["elie@penoptes.space"]);
+    expect(expansion!.to).toEqual(["elie@panoptes.space"]);
     expect(expansion!.subject).toBe("[WM] Corporate Expansion: 2 paid users at acme-intel.com");
     expect(expansion!.html).toContain("acme-intel.com");
     expect(expansion!.html).toContain("bob@acme-intel.com");
@@ -513,7 +513,7 @@ describe("admin corporate-domain expansion alert", () => {
     expect(expansion!.html).toContain("Pro (Annual)");
     expect(expansion!.html).toContain("user_alice");
 
-    const welcome = all.find((s) => s.subject.startsWith("Welcome to Penoptes"));
+    const welcome = all.find((s) => s.subject.startsWith("Welcome to Panoptes"));
     expect(welcome?.html).not.toContain("alice@acme-intel.com");
     expect(welcome?.html).not.toContain("Corporate Domain Expansion");
   });
@@ -612,7 +612,7 @@ describe("admin corporate-domain expansion alert", () => {
     expect(expansion?.subject).toBe("[WM] Corporate Expansion: 2 paid users at acme-intel.com");
   });
 
-  test("does not alert for free/consumer email domains or penoptes.space", async () => {
+  test("does not alert for free/consumer email domains or panoptes.space", async () => {
     const sends = mockResend();
     const t = convexTest(schema, modules);
     await seedPlan(t);
@@ -625,8 +625,8 @@ describe("admin corporate-domain expansion alert", () => {
     await seedActiveSub(t, {
       userId: "user_wm_1",
       subId: "sub_wm_1",
-      billingEmail: "team1@penoptes.space",
-      loginEmail: "team1@penoptes.space",
+      billingEmail: "team1@panoptes.space",
+      loginEmail: "team1@panoptes.space",
     });
 
     await activate(t, {
@@ -636,7 +636,7 @@ describe("admin corporate-domain expansion alert", () => {
     });
     await activate(t, {
       subscription_id: "sub_wm_2",
-      customer: { customer_id: "cust_w2", email: "team2@penoptes.space", name: "Team 2" },
+      customer: { customer_id: "cust_w2", email: "team2@panoptes.space", name: "Team 2" },
       metadata: { wm_user_id: "user_wm_2" },
     });
     await t.finishAllScheduledFunctions(vi.runAllTimers);
@@ -740,9 +740,9 @@ describe("admin corporate-domain expansion alert", () => {
   test("extractCorporateDomainsForExpansion filters free, disposable, reserved, and own domains", () => {
     expect(extractCorporateDomainsForExpansion("a@gmail.com", "b@outlook.com")).toEqual([]);
     expect(extractCorporateDomainsForExpansion("a@mailinator.com")).toEqual([]);
-    expect(extractCorporateDomainsForExpansion("a@example.com", "b@penoptes.space")).toEqual([]);
+    expect(extractCorporateDomainsForExpansion("a@example.com", "b@panoptes.space")).toEqual([]);
     expect(extractCorporateDomainsForExpansion("a@dept.example.com", "b@acme.test")).toEqual([]);
-    expect(extractCorporateDomainsForExpansion("a@sub.penoptes.space")).toEqual([]);
+    expect(extractCorporateDomainsForExpansion("a@sub.panoptes.space")).toEqual([]);
     expect(extractCorporateDomainsForExpansion("a@Acme-Intel.com", "billing@acme-intel.com")).toEqual(["acme-intel.com"]);
     expect(extractCorporateDomainsForExpansion("a@acme-intel.com", "finance@parent-corp.io")).toEqual([
       "acme-intel.com",

@@ -428,7 +428,7 @@ export interface DigestTrialIntentDeps {
    * True when the auth SDK actually hydrated and can open a sign-in modal.
    * When omitted, assumes ready. Returning false prevents URL-intent auto-resume
    * from calling openSignIn() into a failed background Clerk load (e.g. email
-   * link scanners blocking clerk.penoptes.space).
+   * link scanners blocking clerk.panoptes.space).
    */
   isSignInReady?: () => boolean;
   openSignIn: () => void;

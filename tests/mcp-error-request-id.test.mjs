@@ -26,7 +26,7 @@ function headers(extra = {}) {
 
 async function post(body, extraHeaders = {}) {
   const { deps } = makeProDeps();
-  const res = await mcpHandler(new Request('https://penoptes.space/mcp', {
+  const res = await mcpHandler(new Request('https://panoptes.space/mcp', {
     method: 'POST',
     headers: headers(extraHeaders),
     body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -104,7 +104,7 @@ describe('MCP error envelopes carry data.requestId', () => {
     const { deps } = makeProDeps();
     const h = headers();
     delete h['x-vercel-id'];
-    const res = await mcpHandler(new Request('https://penoptes.space/mcp', {
+    const res = await mcpHandler(new Request('https://panoptes.space/mcp', {
       method: 'POST', headers: h, body: '{not json',
     }), deps);
     const json = await res.json();

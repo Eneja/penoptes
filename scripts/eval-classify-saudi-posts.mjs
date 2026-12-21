@@ -63,7 +63,7 @@ async function label(texts) {
         method: 'POST',
         body,
         signal: AbortSignal.timeout(30_000),
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://penoptes.space', 'X-Title': 'Penoptes', 'User-Agent': 'WorldMonitor-Eval/1.0' },
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://panoptes.space', 'X-Title': 'Panoptes', 'User-Agent': 'WorldMonitor-Eval/1.0' },
       });
       if (resp.ok) {
         const json = await resp.json();

@@ -70,7 +70,7 @@ describe('constant-time comparisons hash their inputs in one wave', () => {
   });
 
   it('verifyInternalMcpRequestDetailed compares the signature in one wave', async () => {
-    const url = 'https://api.penoptes.space/api/intelligence/v1/get-country-risk?country_code=IR';
+    const url = 'https://api.panoptes.space/api/intelligence/v1/get-country-risk?country_code=IR';
     const signed = await signInternalMcpRequest({
       method: 'GET',
       url,
@@ -99,7 +99,7 @@ describe('server/_shared/idempotency.ts hashes body and key together', () => {
   it('derives the request hash and the Redis key in one digest wave', async () => {
     delete process.env.UPSTASH_REDIS_REST_URL;
     delete process.env.UPSTASH_REDIS_REST_TOKEN;
-    const request = new Request('https://api.penoptes.space/api/scenario/v1/run-scenario', {
+    const request = new Request('https://api.panoptes.space/api/scenario/v1/run-scenario', {
       method: 'POST',
       body: JSON.stringify({ scenarioId: 'wave' }),
     });

@@ -61,7 +61,7 @@ http {
       try_files /embed.js =404;
     }
 
-    # Penoptes does not serve marketing pages. Pricing and upgrade pages lead
+    # Panoptes does not serve marketing pages. Pricing and upgrade pages lead
     # to the access page; other marketing pages lead to the dashboard.
     location ~ ^/(pro|pricing|mcp-upgrade)(/|\.html$|$) {
       return 302 /access;

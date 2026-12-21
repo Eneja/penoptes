@@ -143,10 +143,10 @@ function mockTransports({ relay, relayOrigin = SITE }) {
 }
 
 async function sweep() {
-  const detailed = await handler(new Request('https://api.penoptes.space/api/health', {
+  const detailed = await handler(new Request('https://api.panoptes.space/api/health', {
     headers: { 'x-worldmonitor-key': 'test-health-admin-key' },
   }));
-  const compact = await handler(new Request('https://api.penoptes.space/api/health?compact=1'));
+  const compact = await handler(new Request('https://api.panoptes.space/api/health?compact=1'));
   return { detailed: await detailed.json(), compact: await compact.json() };
 }
 

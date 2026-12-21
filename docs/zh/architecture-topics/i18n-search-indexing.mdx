@@ -1,15 +1,15 @@
 ---
 title: "国际化与搜索索引"
-description: "Penoptes 如何区分应用本地化与可索引的本地化文档：lang 参数、规范链接、hreflang 集群、站点地图替代链接以及预渲染的欢迎落地页，说明各类页面可被搜索引擎索引的语言范围与约定，面向评估平台的工程师与希望参与贡献的开发者阅读。"
+description: "Panoptes 如何区分应用本地化与可索引的本地化文档：lang 参数、规范链接、hreflang 集群、站点地图替代链接以及预渲染的欢迎落地页，说明各类页面可被搜索引擎索引的语言范围与约定，面向评估平台的工程师与希望参与贡献的开发者阅读。"
 ---
 
-本页属于[设计哲学](/zh/architecture)指南，该页索引全部主题。部署拓扑、目录结构与 CI/CD 请参阅 [`ARCHITECTURE.md`](https://github.com/Eneja/penoptes/blob/main/ARCHITECTURE.md)。
+本页属于[设计哲学](/zh/architecture)指南，该页索引全部主题。部署拓扑、目录结构与 CI/CD 请参阅 [`ARCHITECTURE.md`](https://github.com/Eneja/panoptes/blob/main/ARCHITECTURE.md)。
 
 ---
 
 ## 国际化与搜索索引
 
-Penoptes 对仪表盘与 Pro 页面使用**应用本地化**，对欢迎页使用**可被索引的本地化文档**。
+Panoptes 对仪表盘与 Pro 页面使用**应用本地化**，对欢迎页使用**可被索引的本地化文档**。
 `?lang=` 参数仍作为 `/`、`/dashboard` 和 `/pro` 上可分享的用户偏好状态：客户端加载所请求的界面词典，
 更新渲染文档的语言与方向，并保留基础页面的规范链接。带查询字符串的语言 URL 不属于 hreflang、
 robots 或站点地图输出。

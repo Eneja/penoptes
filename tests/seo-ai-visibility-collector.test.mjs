@@ -48,7 +48,7 @@ const searchRows = (metrics) => ({
       ],
       pageRows: [
         {
-          page: 'https://app.penoptes.space/',
+          page: 'https://app.panoptes.space/',
           clicks: 4,
           impressions: 20,
           ctr: 0.2,
@@ -70,7 +70,7 @@ const searchRows = (metrics) => ({
 
 const bingPerformance = ({
   includeDetailArrays = true,
-  firstCitedUrl = 'https://app.penoptes.space/docs/api-reference',
+  firstCitedUrl = 'https://app.panoptes.space/docs/api-reference',
 } = {}) => ({
   status: 'available',
   windows: [
@@ -343,7 +343,7 @@ describe('SEO/AI visibility collector', () => {
             { phrase: 'geopolitical risk API', citationCount: 3 },
           ],
           citedPages: [
-            { url: 'https://app.penoptes.space/docs/api-reference', citationCount: 4 },
+            { url: 'https://app.panoptes.space/docs/api-reference', citationCount: 4 },
           ],
         },
         {
@@ -364,7 +364,7 @@ describe('SEO/AI visibility collector', () => {
     ]);
     assert.deepEqual(normalized.windows[0].citedPages, [
       {
-        url: 'https://app.penoptes.space/docs/api-reference',
+        url: 'https://app.panoptes.space/docs/api-reference',
         citationCount: 4,
       },
     ]);
@@ -390,17 +390,17 @@ describe('SEO/AI visibility collector', () => {
 
   it('rejects cited URL credentials and stores canonical credential-free URLs', () => {
     const canonical = normalizeBingAiPerformance(
-      bingPerformance({ firstCitedUrl: 'https://WWW.penoptes.space/docs/api-reference?view=1' }),
+      bingPerformance({ firstCitedUrl: 'https://WWW.panoptes.space/docs/api-reference?view=1' }),
       { observedAt },
     );
     assert.equal(
       canonical.windows[0].citedPages[0].url,
-      'https://app.penoptes.space/docs/api-reference?view=1',
+      'https://app.panoptes.space/docs/api-reference?view=1',
     );
 
     assert.throws(
       () => normalizeBingAiPerformance(
-        bingPerformance({ firstCitedUrl: 'https://operator:secret@app.penoptes.space/docs/api-reference' }),
+        bingPerformance({ firstCitedUrl: 'https://operator:secret@app.panoptes.space/docs/api-reference' }),
         { observedAt },
       ),
       /must not contain credentials/,
@@ -680,7 +680,7 @@ describe('SEO/AI visibility collector', () => {
           platform: 'google_ai_mode',
           directCitation: false,
           citedUrls: [],
-          summary: 'Google AI Mode mentioned Penoptes without a direct citation.',
+          summary: 'Google AI Mode mentioned Panoptes without a direct citation.',
           accountId: 'must never be copied',
         },
       ],

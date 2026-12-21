@@ -315,7 +315,7 @@ describe('self-host desktop key grants Pro', () => {
     assert.equal(g.readPremiumAccessGrant(), 'api_key');
   });
 
-  it('on penoptes.space the existing pro_user arm wins and only the first 404 is sent', async () => {
+  it('on panoptes.space the existing pro_user arm wins and only the first 404 is sent', async () => {
     hooks.entitled = true;
     await boot(new Response('{}', { status: 404 }));
     assert.equal(g.readPremiumAccessGrant(), 'pro_user');

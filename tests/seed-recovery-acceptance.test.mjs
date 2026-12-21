@@ -316,7 +316,7 @@ childProcess.spawnSync = (command, args) => {
 };
 syncBuiltinESMExports();
 globalThis.fetch = async (url, options) => {
-  if (String(url) === 'https://api.penoptes.space/api/health') return new Response(JSON.stringify(fixture.health));
+  if (String(url) === 'https://api.panoptes.space/api/health') return new Response(JSON.stringify(fixture.health));
   if (String(url) !== 'https://redis.example/pipeline' || JSON.stringify(JSON.parse(options.body)) !== JSON.stringify([['GET', 'seed-meta:wildfire:fires']])) throw new Error('Unexpected read');
   return new Response(JSON.stringify([{result: JSON.stringify(fixture.meta)}]));
 };

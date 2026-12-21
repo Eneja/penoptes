@@ -1108,8 +1108,8 @@ jobs:
         # this crate alone compiles them under test and reuses the dependency
         # build from the step above.
         run: |
-          cargo test --locked --config 'profile.test.package.penoptes.debug-assertions=false' || {
-            echo "::error::desktop Rust tests failed with release cfg — repro locally with: mkdir -p dist && cd src-tauri && cargo test --locked --config 'profile.test.package.penoptes.debug-assertions=false'"
+          cargo test --locked --config 'profile.test.package.panoptes.debug-assertions=false' || {
+            echo "::error::desktop Rust tests failed with release cfg — repro locally with: mkdir -p dist && cd src-tauri && cargo test --locked --config 'profile.test.package.panoptes.debug-assertions=false'"
             exit 1
           }
 

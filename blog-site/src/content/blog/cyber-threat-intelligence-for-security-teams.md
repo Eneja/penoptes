@@ -1,7 +1,7 @@
 ---
 title: "Cyber Threat Intelligence with Geopolitical Context"
 description: "Track botnets, malware URLs, and internet outages with geopolitical context. Integrates Feodo Tracker, URLhaus, and AlienVault OTX on one map."
-metaTitle: "Cyber Threat Intelligence Dashboard | Penoptes"
+metaTitle: "Cyber Threat Intelligence Dashboard | Panoptes"
 keywords: "cyber threat intelligence dashboard free, botnet tracking tool, malware monitoring dashboard, internet outage map, threat intelligence OSINT"
 audience: "SOC analysts, cybersecurity professionals, CISO teams, threat researchers, IT security managers"
 heroImage: "/blog/images/blog/cyber-threat-intelligence-for-security-teams.jpg"
@@ -12,7 +12,7 @@ Most cyber threat intelligence platforms show you indicators of compromise in is
 
 When a wave of phishing campaigns targets European energy companies, is it financially motivated or state-sponsored? When a country's internet goes dark, is it an infrastructure failure or a government-ordered shutdown? When botnet command-and-control servers cluster in a specific region, does it correlate with the geopolitical situation there?
 
-Penoptes answers these questions by putting cyber threat data on the same map as [military movements and conflict tracking](/blog/posts/track-global-conflicts-in-real-time/), political instability scores, and infrastructure networks.
+Panoptes answers these questions by putting cyber threat data on the same map as [military movements and conflict tracking](/blog/posts/track-global-conflicts-in-real-time/), political instability scores, and infrastructure networks.
 
 ## Integrated Threat Feeds
 
@@ -20,7 +20,7 @@ Penoptes answers these questions by putting cyber threat data on the same map as
 
 The Feodo Tracker identifies active **botnet command-and-control (C2) servers** used by major banking trojans and malware families including Emotet, Dridex, TrickBot, and QakBot.
 
-Penoptes maps these C2 servers geographically, showing:
+Panoptes maps these C2 servers geographically, showing:
 
 - Active C2 server locations
 - Malware family association
@@ -31,7 +31,7 @@ When C2 servers cluster in a country whose CII (Country [Instability Index](/blo
 
 ### URLhaus (abuse.ch)
 
-URLhaus tracks **URLs distributing malware**. Penoptes integrates this feed to show:
+URLhaus tracks **URLs distributing malware**. Panoptes integrates this feed to show:
 
 - Active malware distribution URLs by geography
 - Payload types being distributed
@@ -40,7 +40,7 @@ URLhaus tracks **URLs distributing malware**. Penoptes integrates this feed to s
 
 ### AlienVault OTX (Open Threat Exchange)
 
-The **Open Threat Exchange** is a community-driven threat intelligence platform. Penoptes pulls curated "pulses" (collections of indicators) to show:
+The **Open Threat Exchange** is a community-driven threat intelligence platform. Panoptes pulls curated "pulses" (collections of indicators) to show:
 
 - Emerging attack campaigns
 - Geographic targeting patterns
@@ -57,7 +57,7 @@ Additional command-and-control intelligence feeds providing broader coverage of 
 
 ## Internet Outage Detection (Cloudflare Radar)
 
-Penoptes integrates **[Cloudflare Radar](https://radar.cloudflare.com/)** data to detect and map [internet outages](https://app.penoptes.space/tools/internet-outages/) globally. This reveals:
+Panoptes integrates **[Cloudflare Radar](https://radar.cloudflare.com/)** data to detect and map [internet outages](https://app.panoptes.space/tools/internet-outages/) globally. This reveals:
 
 - **Government-ordered shutdowns** during protests or elections
 - **Infrastructure failures** from natural disasters or attacks
@@ -68,7 +68,7 @@ Mapping outages alongside conflict and protest data creates a powerful correlati
 
 ## The Cyber Threat Map Layer
 
-Toggle the cyber threat layer on Penoptes's globe and you see a geospatial view of active threats:
+Toggle the cyber threat layer on Panoptes's globe and you see a geospatial view of active threats:
 
 - Red markers for C2 servers
 - Orange markers for malware distribution URLs
@@ -79,11 +79,11 @@ Zoom into a region and the density of threats becomes visible. Pan out and you s
 
 ## Geopolitical Context for Cyber Events
 
-This is Penoptes's unique contribution to threat intelligence. Here's what the geopolitical layers add:
+This is Panoptes's unique contribution to threat intelligence. Here's what the geopolitical layers add:
 
 ### Attribution Context
 
-When a new attack campaign targets NATO-aligned countries, Penoptes shows:
+When a new attack campaign targets NATO-aligned countries, Panoptes shows:
 
 - Which strategic theaters are currently elevated
 - Whether the targeted countries have rising CII scores
@@ -94,7 +94,7 @@ This doesn't prove attribution, but it provides the context that threat analysts
 
 ### Infrastructure Risk Assessment
 
-Penoptes maps the critical infrastructure that cyber attacks target:
+Panoptes maps the critical infrastructure that cyber attacks target:
 
 - **Undersea cables** carrying 95% of intercontinental internet traffic
 - **Pipelines** with SCADA systems vulnerable to cyber-physical attacks
@@ -106,7 +106,7 @@ When you overlay cyber threat data on infrastructure, you see the attack surface
 
 ### Predictive Indicators
 
-Historically, cyber operations precede kinetic military action. The 2022 Ukraine conflict was preceded by months of cyber attacks against government and infrastructure targets. Penoptes's combined view lets you watch for:
+Historically, cyber operations precede kinetic military action. The 2022 Ukraine conflict was preceded by months of cyber attacks against government and infrastructure targets. Panoptes's combined view lets you watch for:
 
 - Cyber threat spikes in countries with rising CII scores
 - New C2 infrastructure deployment near strategic theaters
@@ -117,7 +117,7 @@ Historically, cyber operations precede kinetic military action. The 2022 Ukraine
 
 ### Daily Threat Briefing
 
-1. Open Penoptes and check the cyber threat layer
+1. Open Panoptes and check the cyber threat layer
 2. Review new C2 servers and malware URLs from the past 24 hours
 3. Cross-reference geographic distribution with the CII heatmap
 4. Check internet outage overlay for any new blackouts
@@ -128,7 +128,7 @@ Historically, cyber operations precede kinetic military action. The 2022 Ukraine
 
 When responding to an attack:
 
-1. Map the attack infrastructure on Penoptes
+1. Map the attack infrastructure on Panoptes
 2. Check if the source country's CII has been rising
 3. Review if the target aligns with active strategic theaters
 4. Check Telegram OSINT for any related chatter
@@ -151,23 +151,23 @@ Consider two scenarios:
 
 **Scenario A:** A new botnet C2 server appears in Country X. Your threat intel platform flags it. You block the IP. Move on.
 
-**Scenario B:** A new botnet C2 server appears in Country X. Penoptes shows that Country X's CII has spiked 15 points in a week. The strategic theater assessment shows elevated posture. ADS-B tracking shows unusual military flights. News velocity for the region has tripled. Telegram OSINT reports government mobilization.
+**Scenario B:** A new botnet C2 server appears in Country X. Panoptes shows that Country X's CII has spiked 15 points in a week. The strategic theater assessment shows elevated posture. ADS-B tracking shows unusual military flights. News velocity for the region has tripled. Telegram OSINT reports government mobilization.
 
 Same C2 server. Dramatically different risk assessment. In Scenario B, that server might be part of a state-sponsored operation preceding military action. Your response should be proportionally different.
 
-Penoptes doesn't replace your SIEM, your EDR, or your threat intelligence platform. It adds the context layer that tells you why threats are happening and what might come next. For a broader look at how open-source intelligence supports this analysis, see [OSINT for everyone](/blog/posts/osint-for-everyone-open-source-intelligence-democratized/).
+Panoptes doesn't replace your SIEM, your EDR, or your threat intelligence platform. It adds the context layer that tells you why threats are happening and what might come next. For a broader look at how open-source intelligence supports this analysis, see [OSINT for everyone](/blog/posts/osint-for-everyone-open-source-intelligence-democratized/).
 
 ## Frequently Asked Questions
 
 **How often is the cyber threat data updated?**
 Threat feeds from [Feodo Tracker](https://feodotracker.abuse.ch/), [URLhaus](https://urlhaus.abuse.ch/), and [AlienVault OTX](https://otx.alienvault.com/) are refreshed regularly through automated seed pipelines. Cloudflare Radar outage data updates in near real-time. The freshness of each data source is visible in the platform's health dashboard.
 
-**Can I integrate Penoptes's cyber threat data into my existing SIEM?**
-Yes. Penoptes's API provides typed endpoints for all cyber threat data. You can pull C2 server locations, malware URLs, and threat intelligence pulses programmatically and feed them into Splunk, Elastic, or any SIEM that accepts JSON data.
+**Can I integrate Panoptes's cyber threat data into my existing SIEM?**
+Yes. Panoptes's API provides typed endpoints for all cyber threat data. You can pull C2 server locations, malware URLs, and threat intelligence pulses programmatically and feed them into Splunk, Elastic, or any SIEM that accepts JSON data.
 
-**Does Penoptes detect threats targeting my specific organization?**
-Penoptes provides geographic and geopolitical threat context rather than organization-specific detection. It complements your EDR and SIEM by showing whether cyber activity in your region correlates with broader geopolitical tensions, helping you prioritize and contextualize alerts.
+**Does Panoptes detect threats targeting my specific organization?**
+Panoptes provides geographic and geopolitical threat context rather than organization-specific detection. It complements your EDR and SIEM by showing whether cyber activity in your region correlates with broader geopolitical tensions, helping you prioritize and contextualize alerts.
 
 ---
 
-**Add geopolitical context to your threat intelligence at [penoptes.space](https://app.penoptes.space). Free, open source, and integrated with the intelligence data that matters.**
+**Add geopolitical context to your threat intelligence at [panoptes.space](https://app.panoptes.space). Free, open source, and integrated with the intelligence data that matters.**

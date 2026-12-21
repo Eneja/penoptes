@@ -41,7 +41,7 @@ describe('antigravity-plugin bundle', () => {
     assert.equal(manifest.license, 'MIT');
     assert.match(readFileSync(join(PLUGIN, 'LICENSE'), 'utf8'), /^MIT License\n/);
     assert.match(readFileSync(join(PLUGIN, 'README.md'), 'utf8'), /## License\n\nMIT\./);
-    assert.equal(manifest.repository, 'https://github.com/Eneja/penoptes-antigravity');
+    assert.equal(manifest.repository, 'https://github.com/Eneja/panoptes-antigravity');
   });
 
   it('logo is a bundled square PNG with a transparent border', () => {

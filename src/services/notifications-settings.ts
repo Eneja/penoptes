@@ -15,7 +15,7 @@ let bgNotionOAuthListenerAttached = false;
 
 function isTrustedOAuthMessageOrigin(origin: string): boolean {
   return origin === window.location.origin
-    || /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/.test(origin);
+    || /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?panoptes\.space$/.test(origin);
 }
 
 function ensureBgNotionOAuthListener(): void {
@@ -449,7 +449,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
         if (upgradeBtn) {
           upgradeBtn.addEventListener('click', () => {
             import('@/services/clerk').then(m => m.openSignIn()).catch(() => {
-              void openExternalUrl('https://app.penoptes.space/access');
+              void openExternalUrl('https://app.panoptes.space/access');
             });
           }, { signal });
         }
@@ -548,7 +548,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
       container.addEventListener('click', (e) => {
         if (!(e.target as HTMLElement).closest('[data-ladder-upgrade]')) return;
         import('@/services/upgrade-flow').then(m => m.openUpgradePlans()).catch(() => {
-          void openExternalUrl('https://app.penoptes.space/access');
+          void openExternalUrl('https://app.panoptes.space/access');
         });
       }, { signal });
 
@@ -2749,7 +2749,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
 
         const startTelegramPairing = (rowEl: HTMLElement) => {
           if (!getTelegramBotUsername()) {
-            // No Penoptes Telegram bot is configured, so there is no bot to pair with.
+            // No Panoptes Telegram bot is configured, so there is no bot to pair with.
             setTrustedHtml(rowEl, trustedHtml(`<div class="us-notif-ch-icon">${channelIcon('telegram')}</div><div class="us-notif-ch-body"><div class="us-notif-ch-name">Telegram</div><div class="us-notif-ch-sub">Telegram alerts are not available on this deployment.</div></div>`, "legacy direct innerHTML migration"));
             return;
           }
@@ -3281,7 +3281,7 @@ export function renderNotificationsSettings(host: NotificationsSettingsHost): No
 
       const onMessage = (e: MessageEvent): void => {
         const trustedOrigin = e.origin === window.location.origin ||
-          /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/.test(e.origin);
+          /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?panoptes\.space$/.test(e.origin);
         const fromSlack = slackOAuthPopup !== null && e.source === slackOAuthPopup;
         const fromDiscord = discordOAuthPopup !== null && e.source === discordOAuthPopup;
         const fromNotion = activeNotionOAuthPopup !== null

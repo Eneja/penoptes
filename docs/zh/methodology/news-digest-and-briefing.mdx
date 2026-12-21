@@ -1,6 +1,6 @@
 ---
 title: "新闻摘要与简报方法论"
-description: "Penoptes 如何采集 RSS 与 Atom 信息流、对新闻条目进行主题分类、按重要性评分、追踪话题报道趋势、过滤每日简报内容、调用 LLM 生成结构化摘要，并通过多源均衡与提示工程严格控制模型偏见与幻觉，构建一条透明、可审计的编辑管线与研究流程。"
+description: "Panoptes 如何采集 RSS 与 Atom 信息流、对新闻条目进行主题分类、按重要性评分、追踪话题报道趋势、过滤每日简报内容、调用 LLM 生成结构化摘要，并通过多源均衡与提示工程严格控制模型偏见与幻觉，构建一条透明、可审计的编辑管线与研究流程。"
 ---
 
 _本方法论基于 Elie Habib 开发的 [World Monitor](https://github.com/koala73/worldmonitor)。已发布的修订记录在[更正日志](/zh/corrections)中。_
@@ -39,7 +39,7 @@ flowchart TD
 
 ## 范围
 
-本页是新闻信息流摘要、每日摘要通知和 Penoptes Brief 的规范公开
+本页是新闻信息流摘要、每日摘要通知和 Panoptes Brief 的规范公开
 方法论。它涵盖了将 RSS/Atom 信息流转化为排序后的面板条目、持久化的
 报道轨迹、摘要通知和个性化编辑简报的自动化管道。
 
@@ -55,7 +55,7 @@ flowchart TD
 | `finance` | 市场、政策、衍生品、外汇、加密货币、央行和机构流。 |
 | `happy` | 关于保护、科学、慈善、进步、活动和正面公共行动的建设性新闻流。 |
 | `commodity` | 大宗商品、采矿、能源、航运、农业、金属和政策流。 |
-| `energy` | 面向 `energy.penoptes.space` 的能源头条、油气市场和供应链咽喉要道，缓存于 `news:digest:v1:energy:{lang}`。 |
+| `energy` | 面向 `energy.panoptes.space` 的能源头条、油气市场和供应链咽喉要道，缓存于 `news:digest:v1:energy:{lang}`。 |
 
 `listFeedDigest` 只接受上述变体，并将任何其他请求归一化为 `full`。变体列表
 由信息流目录的服务端位置派生，因此仪表盘渲染的每个类别都由某个摘要提供。
@@ -360,7 +360,7 @@ LLM 被用作有界的编辑助手，而非记录的真相源。
 分类缓存路径可以更新类别/严重性，但仅在上述历史标记、高置信度
 critical 和 `+2` 升级上限控制范围内。
 
-Penoptes Brief 使用两个 LLM 界面：
+Panoptes Brief 使用两个 LLM 界面：
 
 - 摘要文稿（`brief:llm:digest:v9`）从可见报道池生成 JSON 导语、线索列表、
   信号和 `rankedStoryHashes`。

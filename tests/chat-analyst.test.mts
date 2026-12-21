@@ -112,17 +112,17 @@ function fullCtx(): AnalystContext {
 // buildAnalystLiveContext — domain filtering
 // ---------------------------------------------------------------------------
 
-// #12104: Penoptes's forecasts were reported as prediction-market odds.
+// #12104: Panoptes's forecasts were reported as prediction-market odds.
 // Each section now says what its figures are, with no percent of its own:
 // the grounding check reads every percent in these sections as a probability.
 describe('buildAnalystLiveContext — forecasts and prediction markets say what they are (#12104)', () => {
-  it('labels forecasts as Penoptes estimates and market lines as contract prices', () => {
+  it('labels forecasts as Panoptes estimates and market lines as contract prices', () => {
     const prompt = buildAnalystLiveContext(fullCtx(), 'all');
     // The model copies the row, not the heading: each figure carries its own label.
-    const forecasts = /## Active Forecasts:\n([^\n]+)\n- \[Geopolitics\] Ukraine ceasefire — Penoptes forecast 22%\n/.exec(prompt);
+    const forecasts = /## Active Forecasts:\n([^\n]+)\n- \[Geopolitics\] Ukraine ceasefire — Panoptes forecast 22%\n/.exec(prompt);
     const markets = /## Prediction Markets:\n([^\n]+)\n- "Taiwan invasion" Yes: 12%/.exec(prompt);
     assert.ok(forecasts && markets, prompt);
-    assert.match(forecasts[1]!, /Penoptes's own forecasts/);
+    assert.match(forecasts[1]!, /Panoptes's own forecasts/);
     assert.match(forecasts[1]!, /not prediction-market prices or betting odds/);
     assert.match(markets[1]!, /prediction-market contract/i);
     assert.match(markets[1]!, /exact title only\./);
@@ -874,9 +874,9 @@ describe('api/chat-analyst handler — edge wiring + pre-auth gates', () => {
 
   it('returns 204 with CORS on OPTIONS preflight (no secrets / no Redis)', async () => {
     const { default: handler } = await import('../api/chat-analyst.ts');
-    const req = new Request('https://api.penoptes.space/api/chat-analyst', {
+    const req = new Request('https://api.panoptes.space/api/chat-analyst', {
       method: 'OPTIONS',
-      headers: { origin: 'https://penoptes.space' },
+      headers: { origin: 'https://panoptes.space' },
     });
     const res = await handler(req);
     assert.equal(res.status, 204);
@@ -886,9 +886,9 @@ describe('api/chat-analyst handler — edge wiring + pre-auth gates', () => {
 
   it('returns 405 on disallowed methods', async () => {
     const { default: handler } = await import('../api/chat-analyst.ts');
-    const req = new Request('https://api.penoptes.space/api/chat-analyst', {
+    const req = new Request('https://api.panoptes.space/api/chat-analyst', {
       method: 'GET',
-      headers: { origin: 'https://penoptes.space' },
+      headers: { origin: 'https://panoptes.space' },
     });
     const res = await handler(req);
     assert.equal(res.status, 405);

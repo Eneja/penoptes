@@ -1,7 +1,7 @@
 /**
  * GET /api/internal/mcp-upgrade-context
  *
- * Server-verified eligibility and offer context for `https://app.penoptes.space/mcp-upgrade`.
+ * Server-verified eligibility and offer context for `https://app.panoptes.space/mcp-upgrade`.
  *
  * - Strict same-origin `NO_STORE_JSON` (no permissive CORS).
  * - Authenticates via Clerk JWT, enforces fail-closed per-user and per-IP rate
@@ -136,7 +136,7 @@ export async function mcpUpgradeContextHandler(
       reason: 'auth_401',
       upgradeSurface: surface,
     });
-    return jsonResponse({ error: 'UNAUTHENTICATED', message: 'Sign in with your Penoptes account to continue.' }, 401);
+    return jsonResponse({ error: 'UNAUTHENTICATED', message: 'Sign in with your Panoptes account to continue.' }, 401);
   }
 
   const userLimited = await deps.rateLimit(req, 'user', session.userId, fresh);

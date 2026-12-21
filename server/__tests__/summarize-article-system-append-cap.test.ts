@@ -32,7 +32,7 @@ function restoreEnv() {
 
 const ctx = () => ({
   // No user identity: the default provider chain applies.
-  request: new Request("https://app.penoptes.space/api/news/v1/summarize-article"),
+  request: new Request("https://app.panoptes.space/api/news/v1/summarize-article"),
   pathParams: {},
   headers: {},
 });

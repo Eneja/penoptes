@@ -27,7 +27,7 @@ const EONET_API_URL = 'https://eonet.gsfc.nasa.gov/api/v3/events';
 const GDACS_API = 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP';
 // GDACS's F5 bot defense answers browser User-Agents with an HTML JavaScript
 // challenge (since 2026-11-03) and serves the JSON list to a named client.
-const GDACS_USER_AGENT = 'WorldMonitor/1.0 (+https://app.penoptes.space)';
+const GDACS_USER_AGENT = 'WorldMonitor/1.0 (+https://app.panoptes.space)';
 const NHC_BASE = 'https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer';
 const CANONICAL_KEY = 'natural:events:v1';
 const NHC_SNAPSHOT_KEY = 'natural:events:nhc-snapshot:v1';

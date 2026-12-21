@@ -78,7 +78,7 @@ export interface CreateCheckoutArgs {
   url: string;
   /**
    * Optional alternate host URL (e.g. same-origin `/api/create-checkout` when
-   * `api.penoptes.space` is blocked by a proxy, VPN, or extension, or vice
+   * `api.panoptes.space` is blocked by a proxy, VPN, or extension, or vice
    * versa). Reuses the same `Idempotency-Key` so the shared Redis store dedupes
    * across hosts.
    */

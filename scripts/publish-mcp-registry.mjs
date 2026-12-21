@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const MCP_REGISTRY_BASE_URL = 'https://registry.modelcontextprotocol.io';
 export const MCP_REGISTRY_USER_AGENT =
-  'WorldMonitor-MCP-Registry-Publish/1.0 (+https://penoptes.space)';
+  'WorldMonitor-MCP-Registry-Publish/1.0 (+https://panoptes.space)';
 export const MCP_REGISTRY_LOOKUP_TIMEOUT_MS = 15_000;
 const LOOKUP_MAX_ATTEMPTS = 3;
 const RETRYABLE_HTTP_STATUSES = new Set([408, 429, 500, 502, 503, 504]);

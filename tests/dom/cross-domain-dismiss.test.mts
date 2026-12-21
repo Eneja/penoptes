@@ -12,7 +12,7 @@ afterEach(() => {
 
 describe('cross-domain dismissal', () => {
   it('honors a local dismissal when the shared cookie write does not persist', () => {
-    stubHost('app.penoptes.space');
+    stubHost('app.panoptes.space');
     installCookieJar({ persist: false });
 
     setDismissed(KEY);
@@ -22,18 +22,18 @@ describe('cross-domain dismissal', () => {
   });
 
   it('keeps a dismissal that only the shared cookie still holds', () => {
-    stubHost('tech.penoptes.space');
+    stubHost('tech.panoptes.space');
     const jar = installCookieJar({ persist: true });
 
     setDismissed(KEY);
     localStorage.removeItem(KEY);
 
-    expect(jar.writes[0]).toContain('domain=.penoptes.space');
+    expect(jar.writes[0]).toContain('domain=.panoptes.space');
     expect(getDismissed(KEY)).toBe(true);
   });
 
   it('honors a legacy localStorage true flag when the cookie is absent', () => {
-    stubHost('penoptes.space');
+    stubHost('panoptes.space');
     installCookieJar({ persist: true });
     localStorage.setItem(KEY, 'true');
 
@@ -41,7 +41,7 @@ describe('cross-domain dismissal', () => {
   });
 
   it('reads the cookie when localStorage is unavailable', () => {
-    stubHost('app.penoptes.space');
+    stubHost('app.panoptes.space');
     installCookieJar({ persist: true });
     vi.stubGlobal('localStorage', null);
 
@@ -50,7 +50,7 @@ describe('cross-domain dismissal', () => {
   });
 
   it('returns false when cookies and localStorage are both unavailable', () => {
-    stubHost('app.penoptes.space');
+    stubHost('app.panoptes.space');
     installCookieJar({ persist: false });
     vi.stubGlobal('localStorage', null);
 
@@ -69,7 +69,7 @@ describe('cross-domain dismissal', () => {
   });
 
   it('does not treat a different cookie as this dismissal', () => {
-    stubHost('app.penoptes.space');
+    stubHost('app.panoptes.space');
     const jar = installCookieJar({ persist: true });
     jar.seed('other-notice', '1');
     localStorage.removeItem(KEY);

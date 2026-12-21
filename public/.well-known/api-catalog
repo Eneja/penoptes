@@ -1,142 +1,142 @@
 {
   "linkset": [
     {
-      "anchor": "https://penoptes.space/.well-known/api-catalog",
+      "anchor": "https://panoptes.space/.well-known/api-catalog",
       "item": [
         {
-          "href": "https://api.penoptes.space/",
-          "title": "Penoptes REST API"
+          "href": "https://api.panoptes.space/",
+          "title": "Panoptes REST API"
         },
         {
-          "href": "https://penoptes.space/mcp",
-          "title": "Penoptes MCP server"
+          "href": "https://panoptes.space/mcp",
+          "title": "Panoptes MCP server"
         },
         {
-          "href": "https://app.penoptes.space/docs/mcp",
-          "title": "Penoptes docs MCP server (documentation search & retrieval)"
+          "href": "https://app.panoptes.space/docs/mcp",
+          "title": "Panoptes docs MCP server (documentation search & retrieval)"
         },
         {
-          "href": "https://app.penoptes.space/",
-          "title": "Penoptes agent skills"
+          "href": "https://app.panoptes.space/",
+          "title": "Panoptes agent skills"
         }
       ]
     },
     {
-      "anchor": "https://api.penoptes.space/",
+      "anchor": "https://api.panoptes.space/",
       "service-desc": [
         {
-          "href": "https://app.penoptes.space/openapi.yaml",
+          "href": "https://app.panoptes.space/openapi.yaml",
           "type": "application/vnd.oai.openapi"
         },
         {
-          "href": "https://app.penoptes.space/openapi.json",
+          "href": "https://app.panoptes.space/openapi.json",
           "type": "application/json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://app.penoptes.space/docs/documentation",
+          "href": "https://app.panoptes.space/docs/documentation",
           "type": "text/html"
         }
       ],
       "service-meta": [
         {
-          "href": "https://app.penoptes.space/pricing.md",
+          "href": "https://app.panoptes.space/pricing.md",
           "type": "text/markdown",
           "title": "Pricing, plans & limits (machine-readable)"
         },
         {
-          "href": "https://app.penoptes.space/api/product-catalog",
+          "href": "https://app.panoptes.space/api/product-catalog",
           "type": "application/json",
           "title": "Live product catalog (tiers, prices, product IDs)"
         },
         {
-          "href": "https://app.penoptes.space/docs/openapi/CommerceService.openapi.yaml",
+          "href": "https://app.panoptes.space/docs/openapi/CommerceService.openapi.yaml",
           "type": "application/vnd.oai.openapi",
           "title": "Commerce/pricing endpoints OpenAPI (separate from the root bundle)"
         },
         {
-          "href": "https://app.penoptes.space/support.md",
+          "href": "https://app.panoptes.space/support.md",
           "type": "text/markdown",
           "title": "Support channels & contact (machine-readable)"
         },
         {
-          "href": "https://app.penoptes.space/agents.md",
+          "href": "https://app.panoptes.space/agents.md",
           "type": "text/markdown",
           "title": "Agent operations guide (surfaces, auth, crawl policy)"
         },
         {
-          "href": "https://app.penoptes.space/developers.md",
+          "href": "https://app.panoptes.space/developers.md",
           "type": "text/markdown",
-          "title": "Penoptes Developer Portal — links every developer resource by name"
+          "title": "Panoptes Developer Portal — links every developer resource by name"
         },
         {
-          "href": "https://app.penoptes.space/mcp-server.md",
+          "href": "https://app.panoptes.space/mcp-server.md",
           "type": "text/markdown",
-          "title": "Penoptes MCP Server — endpoint, tools, auth (machine-readable)"
+          "title": "Panoptes MCP Server — endpoint, tools, auth (machine-readable)"
         },
         {
-          "href": "https://app.penoptes.space/openapi.md",
+          "href": "https://app.panoptes.space/openapi.md",
           "type": "text/markdown",
-          "title": "Penoptes OpenAPI Specification — REST API contract (machine-readable)"
+          "title": "Panoptes OpenAPI Specification — REST API contract (machine-readable)"
         },
         {
-          "href": "https://app.penoptes.space/sdks.md",
+          "href": "https://app.panoptes.space/sdks.md",
           "type": "text/markdown",
-          "title": "Penoptes SDKs — Python, Ruby, Go, JavaScript (machine-readable)"
+          "title": "Panoptes SDKs — Python, Ruby, Go, JavaScript (machine-readable)"
         },
         {
-          "href": "https://app.penoptes.space/world-monitor.md",
+          "href": "https://app.panoptes.space/world-monitor.md",
           "type": "text/markdown",
-          "title": "Penoptes brand identity — official name, NAP, canonical domain"
+          "title": "Panoptes brand identity — official name, NAP, canonical domain"
         },
         {
-          "href": "https://app.penoptes.space/api-versioning.md",
+          "href": "https://app.panoptes.space/api-versioning.md",
           "type": "text/markdown",
-          "title": "Penoptes REST versioning and deprecation policy (machine-readable)"
+          "title": "Panoptes REST versioning and deprecation policy (machine-readable)"
         },
         {
-          "href": "https://app.penoptes.space/plugin.json",
+          "href": "https://app.panoptes.space/plugin.json",
           "type": "application/json",
-          "title": "Penoptes Agent Plugins manifest (plugin.json)"
+          "title": "Panoptes Agent Plugins manifest (plugin.json)"
         }
       ],
       "status": [
         {
-          "href": "https://api.penoptes.space/api/health?compact=1",
+          "href": "https://api.panoptes.space/api/health?compact=1",
           "type": "application/json"
         }
       ]
     },
     {
-      "anchor": "https://penoptes.space/mcp",
+      "anchor": "https://panoptes.space/mcp",
       "service-desc": [
         {
-          "href": "https://penoptes.space/.well-known/mcp/server-card.json",
+          "href": "https://panoptes.space/.well-known/mcp/server-card.json",
           "type": "application/json"
         }
       ]
     },
     {
-      "anchor": "https://app.penoptes.space/docs/mcp",
+      "anchor": "https://app.panoptes.space/docs/mcp",
       "service-desc": [
         {
-          "href": "https://app.penoptes.space/.well-known/mcp/docs-server-card.json",
+          "href": "https://app.panoptes.space/.well-known/mcp/docs-server-card.json",
           "type": "application/json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://app.penoptes.space/docs/documentation",
+          "href": "https://app.panoptes.space/docs/documentation",
           "type": "text/html"
         }
       ]
     },
     {
-      "anchor": "https://app.penoptes.space/",
+      "anchor": "https://app.panoptes.space/",
       "agent-skills-index": [
         {
-          "href": "https://penoptes.space/.well-known/agent-skills/index.json",
+          "href": "https://panoptes.space/.well-known/agent-skills/index.json",
           "type": "application/json"
         }
       ]

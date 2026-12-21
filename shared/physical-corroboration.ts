@@ -1,7 +1,7 @@
 /**
  * Pure, runtime-neutral contract and evaluator for Cross-Modal Physical Verification (#11761).
  *
- * Enforces Penoptes's three-way Read Outcome contract across physical sensor
+ * Enforces Panoptes's three-way Read Outcome contract across physical sensor
  * modalities so an obstructed pass (`blind`) or feed failure (`unavailable`) can
  * never be reported as `observed-quiet`. Emits a deterministic `VerdictTrace`
  * for counterfactual replay.

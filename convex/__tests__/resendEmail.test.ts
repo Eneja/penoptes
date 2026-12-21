@@ -41,7 +41,7 @@ function resendBodies(fetchMock: ReturnType<typeof vi.fn>): Array<Record<string,
 
 const base = {
   apiKey: "re_test",
-  from: "Penoptes <noreply@penoptes.space>",
+  from: "Panoptes <noreply@panoptes.space>",
   to: "reader@example.com",
   subject: "Subject",
   html: "<p>hi</p>",
@@ -51,11 +51,11 @@ const base = {
 describe("buildResendEmailPayload", () => {
   test("defaults reply_to to support@", () => {
     expect(buildResendEmailPayload(base)).toMatchObject({ reply_to: DEFAULT_REPLY_TO, to: ["reader@example.com"] });
-    expect(DEFAULT_REPLY_TO).toBe("support@penoptes.space");
+    expect(DEFAULT_REPLY_TO).toBe("support@panoptes.space");
   });
 
   test("an explicit reply_to wins and null omits it", () => {
-    expect(buildResendEmailPayload({ ...base, replyTo: "elie@penoptes.space" }).reply_to).toBe("elie@penoptes.space");
+    expect(buildResendEmailPayload({ ...base, replyTo: "elie@panoptes.space" }).reply_to).toBe("elie@panoptes.space");
     expect("reply_to" in buildResendEmailPayload({ ...base, replyTo: null })).toBe(false);
   });
 
@@ -313,7 +313,7 @@ describe("senders that used to skip local suppression", () => {
     });
 
     const bodies = resendBodies(fetchMock);
-    expect(bodies.map((b) => b.to)).toEqual([["elie@penoptes.space"]]);
+    expect(bodies.map((b) => b.to)).toEqual([["elie@panoptes.space"]]);
     // Admin notice to our own inbox carries no Reply-To (no self-loop).
     expect("reply_to" in bodies[0]!).toBe(false);
   });
@@ -331,7 +331,7 @@ describe("senders that used to skip local suppression", () => {
     });
 
     const welcome = resendBodies(fetchMock).find((b) => (b.to as string[])[0] === "buyer@example.com");
-    expect(welcome?.reply_to).toBe("elie@penoptes.space");
+    expect(welcome?.reply_to).toBe("elie@panoptes.space");
   });
 
   test("business-seat invite is not sent to a complained address", async () => {
@@ -369,7 +369,7 @@ describe("senders that used to skip local suppression", () => {
     });
 
     expect(resendBodies(fetchMock)).toEqual([
-      expect.objectContaining({ to: ["member@acme.com"], reply_to: "support@penoptes.space" }),
+      expect.objectContaining({ to: ["member@acme.com"], reply_to: "support@panoptes.space" }),
     ]);
   });
 });

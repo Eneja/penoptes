@@ -1,12 +1,12 @@
 'use strict';
 
 const ALLOWED_WAR_ROOM_ORIGINS = new Set([
-  'https://app.penoptes.space',
-  'https://penoptes.space',
-  'https://finance.penoptes.space',
-  'https://tech.penoptes.space',
-  'https://happy.penoptes.space',
-  'https://commodity.penoptes.space',
+  'https://app.panoptes.space',
+  'https://panoptes.space',
+  'https://finance.panoptes.space',
+  'https://tech.panoptes.space',
+  'https://happy.panoptes.space',
+  'https://commodity.panoptes.space',
 ]);
 const INVESTIGATION_ID_RE = /^[a-z0-9][a-z0-9_-]{1,95}$/i;
 
@@ -21,8 +21,8 @@ function escapeHtml(text) {
 function resolveSafeWarRoomUrl(rawUrl, investigationId) {
   const id = typeof investigationId === 'string' ? investigationId.trim() : '';
   const fallback = INVESTIGATION_ID_RE.test(id)
-    ? `https://app.penoptes.space/?investigation=${encodeURIComponent(id)}`
-    : 'https://app.penoptes.space/dashboard';
+    ? `https://app.panoptes.space/?investigation=${encodeURIComponent(id)}`
+    : 'https://app.panoptes.space/dashboard';
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) return fallback;
   try {
     const parsed = new URL(rawUrl);

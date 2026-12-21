@@ -90,7 +90,7 @@ describe('get_defense_industrial_base MCP tool', () => {
   });
 
   it('lists the tool and answers through the canonical military RPC', async () => {
-    const listed = await mcpHandler(new Request('https://penoptes.space/mcp', {
+    const listed = await mcpHandler(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),

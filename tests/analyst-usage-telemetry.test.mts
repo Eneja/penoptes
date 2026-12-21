@@ -12,7 +12,7 @@ after(() => {
   harness.cleanup();
 });
 
-describe('Penoptes Analyst telemetry registry and bucketing (#11508)', () => {
+describe('Panoptes Analyst telemetry registry and bucketing (#11508)', () => {
   it('registers analyst-question-sent and analyst-entry-click in the analytics event catalog', () => {
     assert.ok(analyticsSrc.includes("'analyst-question-sent': true"), 'analyst-question-sent missing from catalog');
     assert.ok(analyticsSrc.includes("'analyst-entry-click': true"), 'analyst-entry-click missing from catalog');

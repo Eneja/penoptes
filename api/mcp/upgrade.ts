@@ -147,7 +147,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
     // pointing only at the upgrade URL sent agents to checkout when a free
     // account and the credential-free get_sources tool were available.
     nextStep:
-      'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Penoptes account, '
+      'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Panoptes account, '
       + 'or call get_sources, which needs no credential. '
       + 'Enter an access code at the access URL for full access.',
   },
@@ -164,7 +164,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
   // gateway will reject. Terminal until upgrade: retrying and re-authenticating
   // both fail, which is why this rides the 403 envelope, not 401 or 429.
   'upgrade-required': {
-    message: 'This tool requires Penoptes access.',
+    message: 'This tool requires Panoptes access.',
     nextStep:
       'The current allowance covers cached-data tools only. Call one of those, '
       + 'or enter an access code at the access URL for the full tool set.',
@@ -174,7 +174,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
   // `nextStep` and `upgradeUrl` from here reach the wire for this reason. Do not
   // say "reconnect MCP" — that is the OAuth retry this envelope exists to prevent.
   'lapsed-subscription': {
-    message: 'Your Penoptes access is no longer active.',
+    message: 'Your Panoptes access is no longer active.',
     nextStep:
       'Enter an access code at the access URL. The existing credential stays valid — '
       + 're-authenticating will not restore access.',
@@ -193,7 +193,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
 const API_PLANS_UPGRADE_URL = `${MCP_UPGRADE_URL}#api`;
 
 const API_KEY_NOT_PRO =
-  'Pro does not cover wm_ API keys; it applies when you sign in with a Penoptes account instead of an API key.';
+  'Pro does not cover wm_ API keys; it applies when you sign in with a Panoptes account instead of an API key.';
 
 /**
  * Copy for a free account calling through a `wm_` key. The allowance message
@@ -264,7 +264,7 @@ function planFeatureUpgradeUrl(denial: McpDenial & { planFeature: McpPlanFeature
  * a refused `tools/call` can still reach that tool.
  */
 export const HANDSHAKE_NO_ACCOUNT_NEXT_STEP =
-  'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Penoptes account. '
+  'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Panoptes account. '
   + 'Enter an access code at the access URL for full access.';
 
 /**
@@ -274,13 +274,13 @@ export const HANDSHAKE_NO_ACCOUNT_NEXT_STEP =
 export const SUBSCRIPTION_LAPSED_MESSAGE =
   'Access is no longer active. Re-authenticating will not help. Enter an access code to restore access.';
 export const API_PLAN_REQUIRED_MESSAGE =
-  'API access requires an invited Penoptes account with access. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access).';
+  'API access requires an invited Panoptes account with access. Enter an access code at [app.panoptes.space/access](https://app.panoptes.space/access).';
 export const API_PLAN_REQUIRED_NEXT_STEP =
   'Your account already includes MCP access via OAuth. Reconnect using OAuth instead of a wm_ API key, '
   + 'or enter an access code at the access URL.';
 export const API_PLAN_REQUIRED_NO_PRO_NEXT_STEP =
   'Enter an access code at the access URL for MCP access, '
-  + 'or connect via OAuth to use MCP with a Penoptes account.';
+  + 'or connect via OAuth to use MCP with a Panoptes account.';
 export const API_PLAN_REQUIRED_INFORM_ONLY_NEXT_STEP =
   'MCP with an API key requires account access. If this account has access, connect via OAuth instead of a desktop API key.';
 
@@ -292,7 +292,7 @@ export const API_PLAN_REQUIRED_INFORM_ONLY_NEXT_STEP =
  */
 export const INFORM_ONLY_MESSAGES: ReadonlyMap<string, string> = new Map([
   [SUBSCRIPTION_LAPSED_MESSAGE, 'Access is no longer active. Re-authenticating will not help.'],
-  [API_PLAN_REQUIRED_MESSAGE, 'API access requires an invited Penoptes account with access.'],
+  [API_PLAN_REQUIRED_MESSAGE, 'API access requires an invited Panoptes account with access.'],
   [API_KEY_DENIAL_COPY['upgrade-required'].message, API_KEY_DENIAL_COPY['upgrade-required'].message],
 ]);
 
@@ -329,7 +329,7 @@ export function informOnlyMessageForDenial(
 
 const INFORM_ONLY_NEXT_STEP: Record<McpStaticDenialReason, string> = {
   'no-account':
-    'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Penoptes account, '
+    'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Panoptes account, '
     + 'or call get_sources, which needs no credential.',
   'allowance-exhausted':
     'The allowance resets at the next UTC day.',
@@ -511,7 +511,7 @@ export function buildMcpToolResultRefusal(
       ? (INFORM_ONLY_MESSAGES.get(API_PLAN_REQUIRED_MESSAGE) ?? API_PLAN_REQUIRED_MESSAGE)
       : input.hasProMcpAccess
         ? 'API access requires an invited account for wm_ API keys. Your account already includes MCP access via OAuth.'
-        : 'API access requires an invited Penoptes account with access.';
+        : 'API access requires an invited Panoptes account with access.';
     const nextStep = informOnly
       ? API_PLAN_REQUIRED_INFORM_ONLY_NEXT_STEP
       : input.hasProMcpAccess

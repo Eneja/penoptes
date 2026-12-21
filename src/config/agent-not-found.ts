@@ -21,9 +21,9 @@ export const AGENT_NOT_FOUND_CONTENT_TYPE = 'text/markdown; charset=utf-8';
 export const HUMAN_NOT_FOUND_CONTENT_TYPE = 'text/html; charset=utf-8';
 
 export const AGENT_NOT_FOUND_INDEXES = {
-  llmsTxt: 'https://app.penoptes.space/llms.txt',
-  sitemap: 'https://app.penoptes.space/sitemap.xml',
-  docs: 'https://app.penoptes.space/docs/documentation',
+  llmsTxt: 'https://app.panoptes.space/llms.txt',
+  sitemap: 'https://app.panoptes.space/sitemap.xml',
+  docs: 'https://app.panoptes.space/docs/documentation',
 } as const;
 
 export const HUMAN_NOT_FOUND_DASHBOARD = '/dashboard';
@@ -64,7 +64,7 @@ export const HUMAN_NOT_FOUND_SECTIONS: readonly NotFoundSection[] = [
   {
     href: '/compare/',
     label: 'Compare',
-    description: 'How Penoptes compares with other monitors.',
+    description: 'How Panoptes compares with other monitors.',
     aliases: ['compare', 'comparison', 'comparisons', 'alternatives'],
   },
   {
@@ -280,7 +280,7 @@ export function buildAgentNotFoundMarkdown(path: string): string {
   return [
     '# Not found',
     '',
-    `\`${safePath}\` is not a page on Penoptes.`,
+    `\`${safePath}\` is not a page on Panoptes.`,
     '',
     'Use these indexes instead of guessing URLs:',
     '',
@@ -324,7 +324,7 @@ export function buildHumanNotFoundHtml(path?: string): string {
     '  <meta charset="UTF-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
     '  <meta name="robots" content="noindex">',
-    '  <title>Page not found — Penoptes</title>',
+    '  <title>Page not found — Panoptes</title>',
     '  <style>',
     '    :root { color-scheme: dark; --bg: #050807; --panel: #0c1210; --text: #eef8f0; --muted: #a8b8ad; --line: #1b2b22; --accent: #4ade80; }',
     '    * { box-sizing: border-box; }',
@@ -361,7 +361,7 @@ export function buildHumanNotFoundHtml(path?: string): string {
     '<body>',
     '  <header>',
     '    <nav aria-label="Primary">',
-    '      <a class="home" href="/">Penoptes</a>',
+    '      <a class="home" href="/">Panoptes</a>',
     `      <a href="${HUMAN_NOT_FOUND_DASHBOARD}">Dashboard</a>`,
     '      <a href="/countries/">Countries</a>',
     '      <a href="/crises/">Crises</a>',
@@ -370,7 +370,7 @@ export function buildHumanNotFoundHtml(path?: string): string {
     '  </header>',
     '  <main>',
     '    <p class="eyebrow">404 · Page not found</p>',
-    '    <h1>This page isn’t on Penoptes</h1>',
+    '    <h1>This page isn’t on Panoptes</h1>',
     `    <p class="lede">${lede}</p>`,
     '    <div class="actions">',
     ...actions.map((line) => `  ${line}`),
@@ -381,7 +381,7 @@ export function buildHumanNotFoundHtml(path?: string): string {
     '    </div>',
     '  </main>',
     '  <footer>',
-    `    <p>Followed a Penoptes link here? <a href="${HUMAN_NOT_FOUND_SUPPORT}">Tell us where it was</a> so we can fix it.</p>`,
+    `    <p>Followed a Panoptes link here? <a href="${HUMAN_NOT_FOUND_SUPPORT}">Tell us where it was</a> so we can fix it.</p>`,
     '  </footer>',
     '</body>',
     '</html>',

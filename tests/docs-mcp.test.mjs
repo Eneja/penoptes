@@ -21,8 +21,8 @@ const originalEnv = { ...process.env };
 const originalSlidingWindow = Ratelimit.slidingWindow;
 
 beforeEach(() => {
-  // The documentation MCP endpoint forwards to the separate Penoptes Mintlify project.
-  process.env.PENOPTES_DOCS_ORIGIN = 'https://penoptes.mintlify.app';
+  // The documentation MCP endpoint forwards to the separate Panoptes Mintlify project.
+  process.env.PANOPTES_DOCS_ORIGIN = 'https://panoptes.mintlify.app';
 });
 
 function clearUpstashEnv() {
@@ -76,7 +76,7 @@ function mockUpstream(body, { contentType = 'text/event-stream', status = 200 } 
 }
 
 function post(body, headers = {}) {
-  return new Request('https://app.penoptes.space/api/docs-mcp', {
+  return new Request('https://app.panoptes.space/api/docs-mcp', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -344,7 +344,7 @@ describe('docs-mcp handler', () => {
     );
     assert.equal(res.status, 200);
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, 'https://penoptes.mintlify.app/docs/mcp');
+    assert.equal(calls[0].url, 'https://panoptes.mintlify.app/docs/mcp');
     const text = await res.text();
     const data = JSON.parse(text.split('\n').find((l) => l.startsWith('data: ')).slice('data: '.length));
     assert.deepEqual(data, buildJsonRpcError(1, -32602, 'Tool nope not found'));
@@ -447,7 +447,7 @@ describe('docs-mcp handler', () => {
         headers: upstreamHeaders,
       });
     const res = await handler(
-      new Request('https://app.penoptes.space/api/docs-mcp', { method: 'GET', headers: { accept: 'application/json' } }),
+      new Request('https://app.panoptes.space/api/docs-mcp', { method: 'GET', headers: { accept: 'application/json' } }),
     );
     assert.equal(res.status, 405, 'the upstream status is preserved');
     assert.equal(res.headers.get('cache-control'), 'no-store');
@@ -468,7 +468,7 @@ describe('docs-mcp handler', () => {
         headers: { 'content-type': 'application/json', 'set-cookie': 'upstream=value; Path=/' },
       });
     const res = await handler(
-      new Request('https://app.penoptes.space/api/docs-mcp', {
+      new Request('https://app.panoptes.space/api/docs-mcp', {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: '{"jsonrpc":"2.0","method":"tools/list","id":1}',
@@ -480,7 +480,7 @@ describe('docs-mcp handler', () => {
 
   it('answers OPTIONS preflight locally with permissive CORS', async () => {
     const res = await handler(
-      new Request('https://app.penoptes.space/api/docs-mcp', { method: 'OPTIONS' }),
+      new Request('https://app.panoptes.space/api/docs-mcp', { method: 'OPTIONS' }),
     );
     assert.equal(res.status, 204);
     assert.equal(res.headers.get('access-control-allow-origin'), '*');
@@ -510,7 +510,7 @@ describe('docs-mcp browser navigation', () => {
   };
 
   function get(accept) {
-    return new Request('https://app.penoptes.space/api/docs-mcp', {
+    return new Request('https://app.panoptes.space/api/docs-mcp', {
       method: 'GET',
       headers: { accept, 'x-real-ip': '203.0.113.42' },
     });
@@ -518,7 +518,7 @@ describe('docs-mcp browser navigation', () => {
 
   for (const [browser, accept] of Object.entries(BROWSER_ACCEPTS)) {
     it(`redirects a ${browser} page load to the MCP quickstart instead of serving the endpoint JSON`, async () => {
-      const calls = mockUpstream('{"server":{"name":"Penoptes"}}', { contentType: 'application/json' });
+      const calls = mockUpstream('{"server":{"name":"Panoptes"}}', { contentType: 'application/json' });
       const res = await handler(get(accept));
       assert.equal(res.status, 302);
       assert.equal(res.headers.get('location'), '/docs/mcp-quickstart');
@@ -534,7 +534,7 @@ describe('docs-mcp browser navigation', () => {
       const res = await handler(get(accept));
       assert.equal(res.status, 200);
       assert.equal(calls.length, 1);
-      assert.equal(calls[0].url, 'https://penoptes.mintlify.app/docs/mcp');
+      assert.equal(calls[0].url, 'https://panoptes.mintlify.app/docs/mcp');
     });
   }
 });

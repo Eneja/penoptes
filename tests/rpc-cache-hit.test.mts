@@ -133,7 +133,7 @@ function assertPositiveFlightCache(calls: ReturnType<typeof installFetchMock>) {
 
 function flightContext() {
   return {
-    request: new Request('https://penoptes.space/api/aviation/v1/get-flight-status?flight_number=TK1952&date=2026-08-01', {
+    request: new Request('https://panoptes.space/api/aviation/v1/get-flight-status?flight_number=TK1952&date=2026-08-01', {
       headers: { 'X-WorldMonitor-Key': 'test-key' },
     }),
     pathParams: {},

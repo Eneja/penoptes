@@ -19,7 +19,7 @@ import { UnpublishableReading } from '../scripts/live-pages/common.mjs';
 
 const SITUATION_SECTIONS = situationSections(CHOKEPOINT_REGISTRY);
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE_URL = 'https://app.penoptes.space';
+const BASE_URL = 'https://app.panoptes.space';
 
 let outDir;
 let data;
@@ -52,9 +52,9 @@ after(() => rmSync(outDir, { recursive: true, force: true }));
 
 describe('/monitor-the-situation/ build', () => {
   it('publishes the page at its canonical URL with one live section per registry entry', () => {
-    assert.match(html, /<link rel="canonical" href="https:\/\/app\.penoptes\.space\/monitor-the-situation\/">/);
-    assert.match(html, /<h1>Monitor the situation with Penoptes<\/h1>/);
-    assert.match(html, /<title>Monitor the Situation: Live Conflict Board \| Penoptes<\/title>/);
+    assert.match(html, /<link rel="canonical" href="https:\/\/app\.panoptes\.space\/monitor-the-situation\/">/);
+    assert.match(html, /<h1>Monitor the situation with Panoptes<\/h1>/);
+    assert.match(html, /<title>Monitor the Situation: Live Conflict Board \| Panoptes<\/title>/);
     const hubRows = buildChokepointHubRows(data.chokepoints, data.livePulse);
     for (const section of SITUATION_SECTIONS) {
       const rendered = sectionOf(html, section);
@@ -100,7 +100,7 @@ describe('/monitor-the-situation/ build', () => {
     // "Monitor the Situation" and could not confirm Sudan or Sahel coverage.
     const coverage = html.match(/<p class="coverage">([\s\S]*?)<\/p>/)?.[1] ?? '';
     assert.ok(html.indexOf('<p class="coverage">') < html.indexOf('<h2'), 'coverage is stated above the first section');
-    assert.match(coverage, /^Penoptes tracks /);
+    assert.match(coverage, /^Panoptes tracks /);
     for (const region of CRISIS_REGIONS) {
       assert.ok(coverage.includes(region.label), `coverage names ${region.label}`);
     }
@@ -108,7 +108,7 @@ describe('/monitor-the-situation/ build', () => {
       assert.ok(coverage.includes(`href="/crises/${crisis.slug}/">${tpl.escapeHtml(crisis.shortTitle)}</a>`), `coverage links ${crisis.slug}`);
     }
     const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
-    assert.match(description, /Penoptes/);
+    assert.match(description, /Panoptes/);
     assert.doesNotMatch(description, /\bthe the\b/, 'each region name supplies its own article');
     for (const region of CRISIS_REGIONS) {
       assert.ok(description.includes(region.label), `description names ${region.label}`);
@@ -117,7 +117,7 @@ describe('/monitor-the-situation/ build', () => {
       .map((match) => JSON.parse(match[1]))
       .flat()
       .find((node) => node['@type'] === 'FAQPage');
-    const covered = faqs.mainEntity.find((entry) => entry.name === 'Which conflicts does Penoptes track?');
+    const covered = faqs.mainEntity.find((entry) => entry.name === 'Which conflicts does Panoptes track?');
     assert.ok(covered, 'the FAQ answers which conflicts are covered');
     for (const crisis of data.crises) {
       assert.ok(covered.acceptedAnswer.text.includes(crisis.shortTitle), `FAQ names ${crisis.shortTitle}`);

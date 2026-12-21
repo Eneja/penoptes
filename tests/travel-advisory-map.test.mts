@@ -373,9 +373,9 @@ describe('travel advisory map page', () => {
 
   it('does not paint the built map as "no US advisory" when there is no reading', () => {
     const noLevel = /\.advisory-map \.land\s*\{[^}]*fill:\s*var\(--lvl-none\)/;
-    const empty = renderLiveTopicPage({ page: travelAdvisoriesPage, record: null, baseUrl: 'https://app.penoptes.space', lastmod: '2026-11-07', tpl });
+    const empty = renderLiveTopicPage({ page: travelAdvisoriesPage, record: null, baseUrl: 'https://app.panoptes.space', lastmod: '2026-11-07', tpl });
     assert.doesNotMatch(empty, noLevel, 'without a reading every country would claim no US advisory');
-    const filled = renderLiveTopicPage({ page: travelAdvisoriesPage, record: read(payload()), baseUrl: 'https://app.penoptes.space', lastmod: '2026-11-07', tpl });
+    const filled = renderLiveTopicPage({ page: travelAdvisoriesPage, record: read(payload()), baseUrl: 'https://app.panoptes.space', lastmod: '2026-11-07', tpl });
     const sectionAt = filled.indexOf('<!--wm-live:travel-advisory-map-->');
     assert.match(filled.slice(sectionAt), noLevel, 'a reading marks unlisted countries from inside the live section');
   });
@@ -385,7 +385,7 @@ describe('travel advisory map page', () => {
     for (const code of ['US', 'FR', 'RU', 'CN', 'BR', 'AU', 'XK', 'SS']) assert.ok(codes.has(code), code);
     assert.ok(!worldMapShapes().some((shape) => shape.name === 'Antarctica'));
     assert.deepEqual(worldMapShapes().filter((shape) => !shape.iso2).map((shape) => shape.name), [], 'every shape maps to the register that covers it');
-    const html = renderLiveTopicPage({ page: travelAdvisoriesPage, record: read(payload()), baseUrl: 'https://app.penoptes.space', lastmod: '2026-11-07', tpl });
+    const html = renderLiveTopicPage({ page: travelAdvisoriesPage, record: read(payload()), baseUrl: 'https://app.panoptes.space', lastmod: '2026-11-07', tpl });
     const svgAt = html.indexOf('<svg class="advisory-map"');
     const sectionAt = html.indexOf('<!--wm-live:travel-advisory-map-->');
     assert.ok(svgAt !== -1 && sectionAt !== -1 && svgAt < sectionAt, 'the figure precedes the section and is not inside it');
@@ -411,14 +411,14 @@ describe('travel advisory map page', () => {
 
   it('opens only the bare public shape of the advisories read', () => {
     assert.equal(liveTopicPageForPath('/tools/travel-advisory-map/'), travelAdvisoriesPage);
-    assert.ok(isPublicSharedRpcRequest('https://app.penoptes.space/api/intelligence/v1/list-security-advisories?public=1'));
-    assert.ok(!isPublicSharedRpcRequest('https://app.penoptes.space/api/intelligence/v1/list-security-advisories'));
-    assert.ok(!isPublicSharedRpcRequest('https://app.penoptes.space/api/intelligence/v1/list-security-advisories?public=1&country=MX'));
+    assert.ok(isPublicSharedRpcRequest('https://app.panoptes.space/api/intelligence/v1/list-security-advisories?public=1'));
+    assert.ok(!isPublicSharedRpcRequest('https://app.panoptes.space/api/intelligence/v1/list-security-advisories'));
+    assert.ok(!isPublicSharedRpcRequest('https://app.panoptes.space/api/intelligence/v1/list-security-advisories?public=1&country=MX'));
   });
 });
 
 describe('travel advisory map through the middleware', () => {
-  const pageUrl = 'https://app.penoptes.space/tools/travel-advisory-map/';
+  const pageUrl = 'https://app.panoptes.space/tools/travel-advisory-map/';
   const builtUrl = `${pageUrl}?wm-built=1`;
   const figure = travelAdvisoriesPage.renderFigure({ worldMapSvg: renderWorldMapSvg });
   const builtHead = `<head><title>${travelAdvisoriesPage.title}</title><meta name="description" content="${travelAdvisoriesPage.description}"><meta property="og:title" content="${travelAdvisoriesPage.title}"><meta property="og:description" content="${travelAdvisoriesPage.description}"><meta name="twitter:title" content="${travelAdvisoriesPage.title}"><meta name="twitter:description" content="${travelAdvisoriesPage.description}"></head>`;
@@ -458,7 +458,7 @@ ${travelAdvisoriesPage.renderSection(null, { live: false })}
     const headEnd = html.indexOf('</head>');
     assert.ok(headEnd > 0, 'served page has a head');
     const head = html.slice(0, headEnd);
-    const expectedTitle = 'Travel Advisory Map: 2 Do Not Travel | Penoptes';
+    const expectedTitle = 'Travel Advisory Map: 2 Do Not Travel | Panoptes';
     const rawTitle = head.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
     const rawDesc = head.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
     assert.equal(rawTitle, expectedTitle);

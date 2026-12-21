@@ -54,11 +54,11 @@ function fakeFetch(routes) {
 describe('client', () => {
   it('sends the user agent and no credential for public reads', async () => {
     const { fetch, calls } = fakeFetch([['/api/version', { body: { version: '1' } }]]);
-    const c = createClient({ fetch, userAgent: 'worldmonitor-tui/test (+https://penoptes.space)' });
+    const c = createClient({ fetch, userAgent: 'worldmonitor-tui/test (+https://panoptes.space)' });
     const body = await c.getJson('/api/version');
     assert.equal(body.version, '1');
-    assert.equal(calls[0].url, 'https://api.penoptes.space/api/version');
-    assert.equal(calls[0].init.headers['user-agent'], 'worldmonitor-tui/test (+https://penoptes.space)');
+    assert.equal(calls[0].url, 'https://api.panoptes.space/api/version');
+    assert.equal(calls[0].init.headers['user-agent'], 'worldmonitor-tui/test (+https://panoptes.space)');
     assert.equal(calls[0].init.headers['X-WorldMonitor-Key'], undefined);
   });
   it('mints an anonymous session once and re-mints after a 401', async () => {
@@ -371,7 +371,7 @@ describe('web command', () => {
       }).finally(() => process.chdir(before));
       assert.equal(code, 0);
       assert.equal(spawned, false);
-      assert.deepEqual(opened, ['https://app.penoptes.space/dashboard']);
+      assert.deepEqual(opened, ['https://app.panoptes.space/dashboard']);
       // An npm install puts the CLI three levels below a folder that is not its
       // checkout (node_modules/worldmonitor/src/tui/web.mjs). Even when that
       // folder looks like a checkout, it is not trusted.
@@ -388,8 +388,8 @@ describe('web command', () => {
     let out = '';
     const code = await runWeb({ options: { hosted: true }, stdout: (s) => (out += s), open: (u) => opened.push(u) });
     assert.equal(code, 0);
-    assert.deepEqual(opened, ['https://app.penoptes.space/dashboard']);
-    assert.match(out, /Opening https:\/\/app\.penoptes\.space\/dashboard/);
+    assert.deepEqual(opened, ['https://app.panoptes.space/dashboard']);
+    assert.match(out, /Opening https:\/\/app\.panoptes\.space\/dashboard/);
   });
   it('starts the dev server from a checkout and opens the printed local URL', async () => {
     const opened = [];

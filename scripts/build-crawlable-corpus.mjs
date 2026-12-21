@@ -180,7 +180,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const DEFAULT_ROOT = resolve(__dirname, '..');
 const DEFAULT_OUT_DIR = join(DEFAULT_ROOT, 'public');
-const DEFAULT_BASE_URL = 'https://app.penoptes.space';
+const DEFAULT_BASE_URL = 'https://app.panoptes.space';
 const SCHEMA_ORG_CONTEXT_URL = 'https://schema.org';
 const RESILIENCE_SNAPSHOT_DIR = 'docs/snapshots';
 const RESILIENCE_SNAPSHOT_RE = /^resilience-ranking-(\d{4}-\d{2}-\d{2})\.json$/;
@@ -213,7 +213,7 @@ const COUNTRY_BBOXES_PATH = 'shared/country-bboxes.js';
 const CRISIS_REGISTRY_PATH = 'scripts/shared/crawlable-crises.json';
 // Resolvable provenance for crisis scope citations: the registry is a repo
 // file, so pages link the versioned blob URL instead of the bare repo path.
-const CRISIS_REGISTRY_URL = 'https://github.com/Eneja/penoptes/blob/main/scripts/shared/crawlable-crises.json';
+const CRISIS_REGISTRY_URL = 'https://github.com/Eneja/panoptes/blob/main/scripts/shared/crawlable-crises.json';
 const CRISIS_EDITORIAL_PATH = 'scripts/data/crisis-editorial.json';
 const RESEARCH_REPORTS_INDEX_PATH = 'shared/research-reports/index.mjs';
 const SOURCE_ATTRIBUTION_MANIFEST_PATH = 'shared/source-attribution-manifest.json';
@@ -308,8 +308,8 @@ export const TOOLS_PAGE_CONTENT_VERSION = '2026-12-12';
 export const RESEARCH_PAGE_CONTENT_VERSION = '2026-09-10';
 const DATASET_LICENSE = {
   '@type': 'CreativeWork',
-  name: 'Penoptes Terms of Service (27 July 2026)',
-  url: 'https://app.penoptes.space/docs/terms',
+  name: 'Panoptes Terms of Service (27 July 2026)',
+  url: 'https://app.panoptes.space/docs/terms',
 };
 const CII_INDEX_DATASET_DOWNLOAD = 'cii-ranking.json';
 const COUNTRIES_INDEX_DATASET_DOWNLOAD = 'resilience-ranking.json';
@@ -330,12 +330,12 @@ const DATA_CATALOG_FRAGMENT = '#data-catalog';
 // This is the same typed-stub-plus-@id shape blog-site/src/layouts/BlogPost.astro
 // already uses for the canonical Person.
 export const WORLD_MONITOR_ORG = Object.freeze({
-  '@id': 'https://app.penoptes.space/#organization',
+  '@id': 'https://app.panoptes.space/#organization',
   '@type': 'Organization',
-  name: 'Penoptes',
-  url: 'https://app.penoptes.space/',
+  name: 'Panoptes',
+  url: 'https://app.panoptes.space/',
 });
-export const WEBSITE_ID = 'https://app.penoptes.space/#website';
+export const WEBSITE_ID = 'https://app.panoptes.space/#website';
 const DEFAULT_SPEAKABLE = Object.freeze({
   '@type': 'SpeakableSpecification',
   cssSelector: ['h1', '.lede'],
@@ -813,9 +813,9 @@ export function dataCatalogLd(baseUrl) {
     '@context': SCHEMA_ORG_CONTEXT_URL,
     '@type': 'DataCatalog',
     '@id': dataCatalogId(baseUrl),
-    name: 'Penoptes open data catalog',
+    name: 'Panoptes open data catalog',
     description:
-      'Crawlable Penoptes datasets for country instability, country resilience, maritime chokepoint reference, bounded crisis trackers, and research snapshots, with static downloads generated from committed data.',
+      'Crawlable Panoptes datasets for country instability, country resilience, maritime chokepoint reference, bounded crisis trackers, and research snapshots, with static downloads generated from committed data.',
     url: `${normalizeBaseUrl(baseUrl)}/`,
     publisher: { ...WORLD_MONITOR_ORG },
     creator: { ...WORLD_MONITOR_ORG },
@@ -829,7 +829,7 @@ function includedInDataCatalog(baseUrl) {
   return {
     '@type': 'DataCatalog',
     '@id': dataCatalogId(baseUrl),
-    name: 'Penoptes open data catalog',
+    name: 'Panoptes open data catalog',
   };
 }
 
@@ -857,8 +857,8 @@ function chokepointOpenDataLd(baseUrl, chokepointCount) {
     '@context': SCHEMA_ORG_CONTEXT_URL,
     '@type': 'Dataset',
     '@id': `${absoluteUrl(baseUrl, '/chokepoints/')}#daily-archive`,
-    name: 'Penoptes chokepoint status daily archive',
-    description: `One snapshot per day of the ${chokepointCount} maritime chokepoints Penoptes tracks: disruption score, status, navigational warning and AIS disruption counts, AIS congestion, transit counts and flow ratio. Published as JSON and CSV with a JSON Schema and a datasheet, free to reuse with attribution, no key required.`,
+    name: 'Panoptes chokepoint status daily archive',
+    description: `One snapshot per day of the ${chokepointCount} maritime chokepoints Panoptes tracks: disruption score, status, navigational warning and AIS disruption counts, AIS congestion, transit counts and flow ratio. Published as JSON and CSV with a JSON Schema and a datasheet, free to reuse with attribution, no key required.`,
     url: file('README.md'),
     identifier: CHOKEPOINT_OPEN_DATA.identifier,
     keywords: ['maritime chokepoints', 'shipping disruption', 'open data', 'daily time series', 'AIS congestion'],
@@ -867,7 +867,7 @@ function chokepointOpenDataLd(baseUrl, chokepointCount) {
     spatialCoverage: 'Worldwide',
     isAccessibleForFree: true,
     includedInDataCatalog: includedInDataCatalog(baseUrl),
-    measurementTechnique: 'Penoptes chokepoint disruption scoring methodology',
+    measurementTechnique: 'Panoptes chokepoint disruption scoring methodology',
     variableMeasured: [
       { '@type': 'PropertyValue', name: 'Disruption score', minValue: 0, maxValue: 100, unitText: 'index points' },
       { '@type': 'PropertyValue', name: 'Status' },
@@ -1138,7 +1138,7 @@ function propertyValue(name, value) {
 }
 
 const OG_IMAGE_PATH = '/favico/og-image.png';
-const OG_IMAGE_ALT = 'Penoptes — real-time global intelligence dashboard with live markets, geopolitical data, and infrastructure monitoring';
+const OG_IMAGE_ALT = 'Panoptes — real-time global intelligence dashboard with live markets, geopolitical data, and infrastructure monitoring';
 
 function escapeJsonScript(value) {
   return JSON.stringify(value).replace(/</g, '\\u003c');
@@ -1334,18 +1334,18 @@ export function countryMetaDescription({
     // Arab Emirates" made all 24 land in 162-196 and reds the whole build
     // (#7530). The short tail is what keeps a 20-character name in range.
     const contexts = [
-      'with Penoptes country-risk, resilience, advisory, and sanctions context.',
-      'with Penoptes risk, resilience, advisory, and sanctions context.',
-      'alongside Penoptes risk, resilience, advisory, and sanctions context.',
-      'with Penoptes country-risk, resilience, and security context.',
-      'with Penoptes country-risk and resilience context.',
-      'alongside Penoptes country-risk and resilience context.',
-      'with Penoptes risk, resilience and sanctions context.',
-      'with Penoptes risk and resilience context.',
-      'with Penoptes risk context.',
+      'with Panoptes country-risk, resilience, advisory, and sanctions context.',
+      'with Panoptes risk, resilience, advisory, and sanctions context.',
+      'alongside Panoptes risk, resilience, advisory, and sanctions context.',
+      'with Panoptes country-risk, resilience, and security context.',
+      'with Panoptes country-risk and resilience context.',
+      'alongside Panoptes country-risk and resilience context.',
+      'with Panoptes risk, resilience and sanctions context.',
+      'with Panoptes risk and resilience context.',
+      'with Panoptes risk context.',
       // Shortest tail for the "unchanged or not yet measured" clause, which
       // pushed United Arab Emirates to 161+ on every other candidate.
-      'with Penoptes context.',
+      'with Panoptes context.',
     ];
     const candidates = subjects.flatMap((subject) => facts.flatMap(
       (fact) => contexts.map((context) => `${subject} ${fact}, ${context}`),
@@ -1360,27 +1360,27 @@ export function countryMetaDescription({
   ];
   const unpublishedStandings = lowConfidence
     ? [
-      `a low-confidence listing in Penoptes's Country Resilience Index`,
-      `a low-confidence listing in Penoptes's resilience index`,
-      `a low-confidence listing in Penoptes's index`,
-      `a low-confidence Penoptes index listing`,
+      `a low-confidence listing in Panoptes's Country Resilience Index`,
+      `a low-confidence listing in Panoptes's resilience index`,
+      `a low-confidence listing in Panoptes's index`,
+      `a low-confidence Panoptes index listing`,
       `a low-confidence index listing`,
     ]
     : [
-      `an unpublished listing in Penoptes's Country Resilience Index`,
-      `an unpublished listing in Penoptes's resilience index`,
-      `an unpublished listing in Penoptes's index`,
-      `an unpublished Penoptes index listing`,
+      `an unpublished listing in Panoptes's Country Resilience Index`,
+      `an unpublished listing in Panoptes's resilience index`,
+      `an unpublished listing in Panoptes's index`,
+      `an unpublished Panoptes index listing`,
       `an unpublished index listing`,
     ];
   const standings = rank == null
     ? unpublishedStandings
     : [
-      `ranked #${rank} of ${rankedCount} in Penoptes's Country Resilience Index`,
-      `ranked #${rank} of ${rankedCount} in Penoptes's resilience index`,
-      `ranked #${rank} of ${rankedCount} in Penoptes's index`,
-      `#${rank} of ${rankedCount} in Penoptes's resilience index`,
-      `#${rank} of ${rankedCount} in Penoptes's index`,
+      `ranked #${rank} of ${rankedCount} in Panoptes's Country Resilience Index`,
+      `ranked #${rank} of ${rankedCount} in Panoptes's resilience index`,
+      `ranked #${rank} of ${rankedCount} in Panoptes's index`,
+      `#${rank} of ${rankedCount} in Panoptes's resilience index`,
+      `#${rank} of ${rankedCount} in Panoptes's index`,
     ];
   const signals = [
     'with live instability, travel advisories, sanctions and security signals.',
@@ -1772,7 +1772,7 @@ function editorialText(value, where) {
 const CRISIS_TITLE_MAX = 60;
 export function crisisPageTitle(question, lastReviewed) {
   const tracker = `${question} ${lastReviewed.slice(0, 4)} tracker`;
-  const branded = `${tracker} | Penoptes`;
+  const branded = `${tracker} | Panoptes`;
   return [...branded].length <= CRISIS_TITLE_MAX ? branded : tracker;
 }
 
@@ -1788,7 +1788,7 @@ function normalizeCrisisMapView(map, where, question, lastReviewed) {
   const zoom = Number(map.zoom);
   if (!Number.isFinite(zoom) || zoom < 1 || zoom > 10) throw new Error(`${where} map zoom must be 1-10`);
   const tracker = `${place} war map and tracker ${lastReviewed.slice(0, 4)}`;
-  const branded = `${tracker} | Penoptes`;
+  const branded = `${tracker} | Panoptes`;
   const pageTitle = [...branded].length <= CRISIS_TITLE_MAX ? branded : tracker;
   if ([...pageTitle].length > CRISIS_TITLE_MAX) throw new Error(`${where} map title "${pageTitle}" exceeds ${CRISIS_TITLE_MAX} characters`);
   return { place, bbox, zoom, pageTitle, heading: `${place} war map: ${question.charAt(0).toLowerCase()}${question.slice(1)}` };
@@ -2591,7 +2591,7 @@ function pageDocument({
     .map((entry) => withPrimaryImage(entry, pageImage))
     .map((entry) => withSpeakableAndGraph(entry, { canonical, breadcrumbId }))
     .map((entry) => withSchemaContext(entry));
-  const renderedNav = headerNav || `        <a href="/">Penoptes</a>
+  const renderedNav = headerNav || `        <a href="/">Panoptes</a>
         <a href="/reference/coverage/">Coverage</a>
         <a href="/sources/">Sources</a>
         <a href="/compare/">Compare</a>
@@ -2605,7 +2605,7 @@ function pageDocument({
         <a href="/use-cases/">Use cases</a>
         <a href="/reference/changelog/">Changelog</a>
         <a href="/blog/glossary/">Glossary</a>`;
-  const renderedFooter = footerBody || 'Penoptes reference pages. Dated snapshots are published here; live readings are labelled separately.';
+  const renderedFooter = footerBody || 'Panoptes reference pages. Dated snapshots are published here; live readings are labelled separately.';
   const mainHtml = `${body}\n${renderContextualComparisons(path, escapeHtml)}`;
   const searchLinks = placeSearchLinks(mainHtml, path, searchLinksByPath.get(path), escapeHtml);
   // The rendered half of #7980. `author` in JSON-LD is what a machine reads;
@@ -2618,7 +2618,7 @@ function pageDocument({
   // /docs/methodology is a 307 too, to a single nowcast page, so it is not a
   // replacement. /docs/algorithms is the scoring-rules page the text names and
   // answers 200. /docs/about and /docs/corrections were probed at 200.
-  const renderedByline = '<p class="byline">Compiled and maintained by the <a href="/docs/about">Penoptes research team</a>. Scoring rules and coverage limits are published in the <a href="/docs/algorithms">methodology documentation</a>; published revisions are recorded in the <a href="/docs/corrections">corrections log</a>.</p>';
+  const renderedByline = '<p class="byline">Compiled and maintained by the <a href="/docs/about">Panoptes research team</a>. Scoring rules and coverage limits are published in the <a href="/docs/algorithms">methodology documentation</a>; published revisions are recorded in the <a href="/docs/corrections">corrections log</a>.</p>';
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -2639,7 +2639,7 @@ function pageDocument({
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${escapeHtml(canonical)}">
-    <meta property="og:site_name" content="Penoptes">
+    <meta property="og:site_name" content="Panoptes">
     <meta property="og:image" content="${escapeHtml(absoluteUrl(baseUrl, ogImage))}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -2780,7 +2780,7 @@ function renderCountryInstabilityIndexPage({
   const versionLabel = `CII ${ciiRanking.methodologyVersion}`;
   const rankingFaq = {
     question: 'Which countries are most unstable right now?',
-    answer: `As of ${formatStaticDateTime(ciiRanking.updatedAt)}, the highest Country Instability Index scores are ${formatProseList(ciiRanking.entries.slice(0, 3).map((entry) => entry.country.name))}. Penoptes derives this ranking from the committed ${versionLabel} pulse for ${ciiRanking.entries.length} monitored countries. The published table can refresh from the current API after the page loads.`,
+    answer: `As of ${formatStaticDateTime(ciiRanking.updatedAt)}, the highest Country Instability Index scores are ${formatProseList(ciiRanking.entries.slice(0, 3).map((entry) => entry.country.name))}. Panoptes derives this ranking from the committed ${versionLabel} pulse for ${ciiRanking.entries.length} monitored countries. The published table can refresh from the current API after the page loads.`,
   };
   const itemList = ciiRanking.entries.map((entry, index) => {
     const url = absoluteUrl(baseUrl, `/countries/${entry.country.slug}/`);
@@ -2803,7 +2803,7 @@ function renderCountryInstabilityIndexPage({
   });
   const body = `      <p class="eyebrow">Current country stress</p>
       <h1>Country Instability Index</h1>
-      <p class="lede">The Penoptes Country Instability Index (CII) measures current country-level stress on a 0-100 scale using conflict, unrest, security and information signals. ${escapeHtml(versionLabel)} currently monitors ${ciiRanking.entries.length} countries and ${escapeHtml(movementClaim.rankingReports)}.</p>
+      <p class="lede">The Panoptes Country Instability Index (CII) measures current country-level stress on a 0-100 scale using conflict, unrest, security and information signals. ${escapeHtml(versionLabel)} currently monitors ${ciiRanking.entries.length} countries and ${escapeHtml(movementClaim.rankingReports)}.</p>
       <h2>${escapeHtml(rankingFaq.question)}</h2>
       <p>${escapeHtml(rankingFaq.answer)}</p>
       <section class="live-tool" data-live-cii-ranking data-cii-methodology-version="${escapeHtml(ciiRanking.methodologyVersion)}" data-state="ready" data-published-pulse>
@@ -2830,13 +2830,13 @@ ${ciiRanking.entries.map((entry) => `            <tr data-cii-country="${escapeH
       <h2>What the CII measures</h2>
       <p>CII combines a 40% structural baseline with 60% live event pressure. The event score weights conflict at 30%, unrest at 25%, information at 25%, and security at 20%. It also applies bounded boosts and conflict or advisory floors. Read the <a href="/docs/methodology/cii-risk-scores">CII ${escapeHtml(ciiRanking.methodologyVersion)} methodology</a> before using a score in an analysis.</p>
       <p>CII measures short-term stress. The separate <a href="/countries/">Country Resilience Index</a> measures longer-term structural capacity, with ${escapeHtml(resilienceCoveragePhrase(resilienceCoverage))}. Do not combine the scores.</p>
-      <p>CII is a current-conditions score, not a forecast. Where Penoptes does forecast, the record and its methodology are published on the <a href="/accuracy/">forecast accuracy scorecard</a>.</p>
-      <a class="cta" href="${escapeHtml(absoluteUrl(baseUrl, '/dashboard'))}">Open the live CII panel in Penoptes →</a>
-      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Source: Penoptes Country Instability Index snapshot, ${escapeHtml(prettyDate(capturedAt))}. Current results: <code>/api/intelligence/v1/get-risk-scores</code>.</p>`;
+      <p>CII is a current-conditions score, not a forecast. Where Panoptes does forecast, the record and its methodology are published on the <a href="/accuracy/">forecast accuracy scorecard</a>.</p>
+      <a class="cta" href="${escapeHtml(absoluteUrl(baseUrl, '/dashboard'))}">Open the live CII panel in Panoptes →</a>
+      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Source: Panoptes Country Instability Index snapshot, ${escapeHtml(prettyDate(capturedAt))}. Current results: <code>/api/intelligence/v1/get-risk-scores</code>.</p>`;
   const html = pageDocument({
     baseUrl,
     path,
-    title: 'Country Instability Index: Live Rankings | Penoptes',
+    title: 'Country Instability Index: Live Rankings | Panoptes',
     description,
     lastmod,
     jsonLd: [
@@ -2854,7 +2854,7 @@ ${ciiRanking.entries.map((entry) => `            <tr data-cii-country="${escapeH
         '@context': SCHEMA_ORG_CONTEXT_URL,
         '@type': 'Dataset',
         '@id': datasetId,
-        name: `Penoptes Country Instability Index (CII) ${ciiRanking.methodologyVersion}`,
+        name: `Panoptes Country Instability Index (CII) ${ciiRanking.methodologyVersion}`,
         description: `Current 0-100 instability scores, ${movementClaim.availableApproximateMovement}, and instability levels for ${ciiRanking.entries.length} monitored countries.`,
         url: absoluteUrl(baseUrl, path),
         identifier: `world-monitor-cii-${ciiRanking.methodologyVersion}`,
@@ -2867,7 +2867,7 @@ ${ciiRanking.entries.map((entry) => `            <tr data-cii-country="${escapeH
         spatialCoverage: 'Worldwide',
         isAccessibleForFree: true,
         includedInDataCatalog: includedInDataCatalog(baseUrl),
-        measurementTechnique: `Penoptes CII ${ciiRanking.methodologyVersion}`,
+        measurementTechnique: `Panoptes CII ${ciiRanking.methodologyVersion}`,
         variableMeasured: [
           { '@type': 'PropertyValue', name: 'Instability score', minValue: 0, maxValue: 100, unitText: 'index points' },
           { '@type': 'PropertyValue', name: movementClaim.propertyName, unitText: 'index points' },
@@ -2903,7 +2903,7 @@ ${ciiRanking.entries.map((entry) => `            <tr data-cii-country="${escapeH
 
 function renderCountriesIndex({ countries, ciiRanking, resilienceCoverage, baseUrl, capturedAt, lastmod, snapshotPath }) {
   const path = '/countries/';
-  const description = `Browse Penoptes country risk pages: ${resilienceCoveragePhrase(resilienceCoverage)} and high-frequency instability scores for ${ciiRanking.entries.length} Tier-1 countries.`;
+  const description = `Browse Panoptes country risk pages: ${resilienceCoveragePhrase(resilienceCoverage)} and high-frequency instability scores for ${ciiRanking.entries.length} Tier-1 countries.`;
   const datasetId = `${absoluteUrl(baseUrl, path)}#dataset`;
   const rankedCountries = countries
     .filter((country) => country.rank != null)
@@ -2968,11 +2968,11 @@ ${countries.map((country) => {
   }).join('\n')}
         </tbody>
       </table></div>
-      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Source: Penoptes Country Resilience Index snapshot, ${escapeHtml(prettyDate(capturedAt))}. Methodology: <a href="/docs/methodology/country-resilience-index">Country Resilience Index</a>.</p>`;
+      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Source: Panoptes Country Resilience Index snapshot, ${escapeHtml(prettyDate(capturedAt))}. Methodology: <a href="/docs/methodology/country-resilience-index">Country Resilience Index</a>.</p>`;
   return pageDocument({
     baseUrl,
     path,
-    title: 'Country Risk Scores and Rankings by Country | Penoptes',
+    title: 'Country Risk Scores and Rankings by Country | Panoptes',
     description,
     lastmod,
     jsonLd: [
@@ -2998,7 +2998,7 @@ ${countries.map((country) => {
         '@context': 'https://schema.org',
         '@type': 'Dataset',
         '@id': datasetId,
-        name: `Penoptes Country Resilience Index snapshot for ${capturedAt}`,
+        name: `Panoptes Country Resilience Index snapshot for ${capturedAt}`,
         description,
         url: absoluteUrl(baseUrl, path),
         identifier: 'country-resilience-ranking',
@@ -3181,7 +3181,7 @@ export function describeHeadlineIneligibilityReason(country) {
 }
 
 export function describeHeadlineIneligibility(country) {
-  return `Penoptes does not publish a resilience score or rank for ${country.name} because it does not meet the published ranking eligibility criteria.`;
+  return `Panoptes does not publish a resilience score or rank for ${country.name} because it does not meet the published ranking eligibility criteria.`;
 }
 
 export function describeCoverageGaps(country) {
@@ -3801,7 +3801,7 @@ function publishedBriefSections(brief, country) {
   return parseBriefSections(brief.text, country).filter((section) => section.key !== 'situation');
 }
 
-// Evidence-grounded brief (sections + Penoptes data points). Returns ''
+// Evidence-grounded brief (sections + Panoptes data points). Returns ''
 // when no section beyond Situation survived: an empty brief block tells a
 // reader nothing, so the page shows none.
 function renderStructuredIntelBrief(brief, name, countryCode) {
@@ -3825,11 +3825,11 @@ function renderStructuredIntelBrief(brief, name, countryCode) {
     return `            <li class="source">${linked} · <time datetime="${escapeHtml(item.asOf)}">${escapeHtml(prettyDate(item.asOf.slice(0, 10)))}</time></li>`;
   });
   const evidenceList = evidenceItems.length > 0
-    ? `\n          <h4>Penoptes data cited</h4>\n          <ul data-brief-evidence>\n${evidenceItems.join('\n')}\n          </ul>`
+    ? `\n          <h4>Panoptes data cited</h4>\n          <ul data-brief-evidence>\n${evidenceItems.join('\n')}\n          </ul>`
     : '';
   const counts = [
     citedSources.size > 0 ? `${citedSources.size} cited ${citedSources.size === 1 ? 'report' : 'reports'}` : '',
-    evidence.length > 0 ? `${evidence.length} Penoptes data ${evidence.length === 1 ? 'point' : 'points'}` : '',
+    evidence.length > 0 ? `${evidence.length} Panoptes data ${evidence.length === 1 ? 'point' : 'points'}` : '',
   ].filter(Boolean).join(' and ');
   const credit = `Automated summary of ${counts}, generated <time datetime="${escapeHtml(brief.generatedAt)}">${escapeHtml(formatStaticDateTime(brief.generatedAt))}</time>.`;
   return `        <div data-intel-brief>\n          <h3>Country brief</h3>\n${blocks.join('\n')}${evidenceList}\n          <p class="source">${credit}</p>\n        </div>`;
@@ -3837,7 +3837,7 @@ function renderStructuredIntelBrief(brief, name, countryCode) {
 
 function isWorldMonitorUrl(url) {
   try {
-    return new URL(url).hostname === 'app.penoptes.space';
+    return new URL(url).hostname === 'app.panoptes.space';
   } catch {
     return false;
   }
@@ -4126,7 +4126,7 @@ export function assertCountryBriefPresentation({ pagePath, html, sources, eviden
       .filter((match) => !/\bclass="source"/.test(match[2]))
       .map((match) => corpusVisibleText(match[3]).replace(/&(amp|lt|gt|quot|#39);/g,
         (entity) => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" })[entity]));
-    // Rendered claims may cite only Penoptes evidence: the Situation
+    // Rendered claims may cite only Panoptes evidence: the Situation
     // section that carries the headline citations is not rendered.
     const gap = briefCitationGroundingGap({ text: claims.join('\n'), sources, evidence }, {}, { requireHeadlineCitation: evidence.length === 0 });
     if (gap) throw new Error(`${pagePath} brief has unsupported citation: ${gap}`);
@@ -4273,10 +4273,10 @@ export function renderCountryPage({
   const scorePublished = country.headlineEligible !== false;
   const scoreDisclosure = scorePublished || analysis.suppressScoreDisclosure
     ? ''
-    : `\n      <p>Penoptes does not publish a resilience score for ${escapeHtml(country.name)} because it does not meet the published ranking eligibility criteria.</p>`;
+    : `\n      <p>Panoptes does not publish a resilience score for ${escapeHtml(country.name)} because it does not meet the published ranking eligibility criteria.</p>`;
   const datasetDescription = scorePublished
-    ? `A dated Penoptes Country Resilience Index snapshot for ${country.name}, with the overall score, rank, dimension coverage, confidence classification, and scoring methodology used for this page.`
-    : `A dated Penoptes Country Resilience Index snapshot for ${country.name}, with dimension coverage, confidence classification, and scoring methodology. No overall score or rank is published because the country does not meet the published ranking eligibility criteria. ${RANKING_ELIGIBILITY_CLAUSE}`;
+    ? `A dated Panoptes Country Resilience Index snapshot for ${country.name}, with the overall score, rank, dimension coverage, confidence classification, and scoring methodology used for this page.`
+    : `A dated Panoptes Country Resilience Index snapshot for ${country.name}, with dimension coverage, confidence classification, and scoring methodology. No overall score or rank is published because the country does not meet the published ranking eligibility criteria. ${RANKING_ELIGIBILITY_CLAUSE}`;
   const pulse = livePulse?.countries?.[country.code] || null;
   const hasPulse = pulse != null && (
     pulse.partial === true
@@ -4307,7 +4307,7 @@ export function renderCountryPage({
   const body = `      <p class="eyebrow">Country &middot; ${escapeHtml(country.code)}</p>
       <h1>${escapeHtml(country.name)} ${ciiEntry ? 'Country Instability Index' : 'country risk and resilience'}</h1>
       <p class="lede"${ciiAnswer ? ' data-cii-answer' : ''}>${ciiAnswer || `${escapeHtml(description)} The structural snapshot is dated and source-labelled; the live monitor loads separately.`}</p>
-${ciiEntry ? `      <p>CII measures current stress. Penoptes's separate Country Resilience Index measures ${escapeHtml(country.name)}'s longer-term structural capacity.</p>\n` : ''}
+${ciiEntry ? `      <p>CII measures current stress. Panoptes's separate Country Resilience Index measures ${escapeHtml(country.name)}'s longer-term structural capacity.</p>\n` : ''}
 ${officialNameNote}      <section class="live-tool" data-live-country-risk data-country-code="${escapeHtml(country.code)}" data-country-name="${escapeHtml(country.name)}" data-state="${liveState}"${hasPulse ? ' data-published-pulse' : ''}>
         <div class="tool-head">
           <div>
@@ -4357,8 +4357,8 @@ ${analysis.readingGuide ? `      <h2>How to use this evidence</h2>
       <p>${escapeHtml(analysis.readingGuide)} <a href="/docs/methodology/country-resilience-index">Full CRI method</a> · <a href="/docs/corrections">revision log</a> · <a href="/accuracy/">forecast accuracy scorecard</a>.</p>` : `      <h2>How to read this page</h2>
       <p>The 0-100 index records the ${escapeHtml(prettyDate(capturedAt))} snapshot. See the <a href="/docs/methodology/country-resilience-index">Country Resilience Index methodology</a> for dimensions, sources and confidence rules. Published revisions that affect ${escapeHtml(country.name)} are in the <a href="/docs/corrections">corrections log</a>.</p>
       <p class="snapshot-note">${escapeHtml(snapshotNote)}</p>
-      <p>Use this dated reference with the live map for active alerts, conflict, market and energy signals. Neither score on this page is a forecast; where Penoptes does forecast, the graded record is on the <a href="/accuracy/">forecast accuracy scorecard</a>.</p>`}
-      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Download: <a href="${escapeHtml(datasetDownloadHref(path, COUNTRY_DATASET_DOWNLOAD))}">${COUNTRY_DATASET_DOWNLOAD}</a>. Source: Penoptes Country Resilience Index snapshot, ${escapeHtml(prettyDate(capturedAt))}. Methodology: <a href="/docs/methodology/country-resilience-index">Country Resilience Index</a>.</p>`;
+      <p>Use this dated reference with the live map for active alerts, conflict, market and energy signals. Neither score on this page is a forecast; where Panoptes does forecast, the graded record is on the <a href="/accuracy/">forecast accuracy scorecard</a>.</p>`}
+      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Download: <a href="${escapeHtml(datasetDownloadHref(path, COUNTRY_DATASET_DOWNLOAD))}">${COUNTRY_DATASET_DOWNLOAD}</a>. Source: Panoptes Country Resilience Index snapshot, ${escapeHtml(prettyDate(capturedAt))}. Methodology: <a href="/docs/methodology/country-resilience-index">Country Resilience Index</a>.</p>`;
   const coreTitle = ciiEntry
     ? `${country.name} Instability Index & Country Risk`
     : [
@@ -4405,7 +4405,7 @@ ${analysis.readingGuide ? `      <h2>How to use this evidence</h2>
   const resilienceDataset = {
     '@type': 'Dataset',
     '@id': resilienceDatasetId,
-    name: `Penoptes Country Resilience snapshot for ${country.name}`,
+    name: `Panoptes Country Resilience snapshot for ${country.name}`,
     description: datasetDescription,
     url: absoluteUrl(baseUrl, path),
     identifier: country.code,
@@ -4425,8 +4425,8 @@ ${analysis.readingGuide ? `      <h2>How to use this evidence</h2>
   const ciiDataset = ciiEntry ? {
     '@type': 'Dataset',
     '@id': ciiDatasetId,
-    name: `Penoptes Country Instability Index: ${country.name}`,
-    description: `The current Penoptes Country Instability Index score, ${movementClaim.availableApproximateMovement}, instability level, and methodology version for ${country.name}.`,
+    name: `Panoptes Country Instability Index: ${country.name}`,
+    description: `The current Panoptes Country Instability Index score, ${movementClaim.availableApproximateMovement}, instability level, and methodology version for ${country.name}.`,
     url: absoluteUrl(baseUrl, path),
     identifier: `${country.code}-cii-${ciiEntry.methodologyVersion}`,
     keywords: ['country instability', country.name, 'instability index', 'country risk'],
@@ -4439,7 +4439,7 @@ ${analysis.readingGuide ? `      <h2>How to use this evidence</h2>
     isAccessibleForFree: true,
     includedInDataCatalog: includedInDataCatalog(baseUrl),
     distribution: [dataDownload(absoluteUrl(baseUrl, datasetDownloadHref(path, COUNTRY_CII_DATASET_DOWNLOAD)))],
-    measurementTechnique: `Penoptes CII ${ciiEntry.methodologyVersion}`,
+    measurementTechnique: `Panoptes CII ${ciiEntry.methodologyVersion}`,
     variableMeasured: [
       { '@type': 'PropertyValue', name: 'Instability score', value: ciiEntry.score, minValue: 0, maxValue: 100 },
       ...ciiMovementProperties(ciiEntry.change24h, movementClaim.propertyName),
@@ -4452,7 +4452,7 @@ ${analysis.readingGuide ? `      <h2>How to use this evidence</h2>
     // Keep SERP titles near the ~60-char display budget: drop the brand
     // suffix for long country names rather than letting Google truncate
     // mid-brand.
-    title: coreTitle.length > 44 ? coreTitle : `${coreTitle} | Penoptes`,
+    title: coreTitle.length > 44 ? coreTitle : `${coreTitle} | Panoptes`,
     description,
     lastmod,
     jsonLd: [
@@ -4599,7 +4599,7 @@ ${chokepointHubRows.map((row) => {
   }).join('\n')}
       </dl>
       <h2 id="open-data">Download the daily status archive</h2>
-      <p data-chokepoint-open-data>The status of all ${chokepointHubRows.length} waterways is also published once a day as an open dataset. It is free to reuse under <a rel="license" href="${CHOKEPOINT_OPEN_DATA.licenseUrl}">CC BY 4.0</a> with credit to Penoptes, and needs no key or signup. Each daily file keeps that day's disruption score, status, warning counts, AIS congestion, transit counts and flow ratio, and earlier days are never rewritten.</p>
+      <p data-chokepoint-open-data>The status of all ${chokepointHubRows.length} waterways is also published once a day as an open dataset. It is free to reuse under <a rel="license" href="${CHOKEPOINT_OPEN_DATA.licenseUrl}">CC BY 4.0</a> with credit to Panoptes, and needs no key or signup. Each daily file keeps that day's disruption score, status, warning counts, AIS congestion, transit counts and flow ratio, and earlier days are never rewritten.</p>
       <ul data-chokepoint-open-data-files>
         <li><a href="${CHOKEPOINT_OPEN_DATA.basePath}latest.json">Latest snapshot (JSON)</a></li>
         <li><a href="${CHOKEPOINT_OPEN_DATA.basePath}latest.csv">Latest snapshot (CSV)</a></li>
@@ -4633,7 +4633,7 @@ ${renderChokepointHubSourceLine({ snapshotPath, registryPath: CHOKEPOINT_REGISTR
         '@context': SCHEMA_ORG_CONTEXT_URL,
         '@type': 'Dataset',
         '@id': datasetId,
-        name: `Penoptes maritime chokepoint status snapshot for ${livePulse.capturedAt}`,
+        name: `Panoptes maritime chokepoint status snapshot for ${livePulse.capturedAt}`,
         description: `Weekly pulse snapshot of the ${chokepoints.length} maritime chokepoints captured ${livePulse.capturedAt}: disruption scores, AIS congestion and observation timestamps.`,
         url: absoluteUrl(baseUrl, path),
         identifier: 'world-monitor-chokepoint-status',
@@ -4646,7 +4646,7 @@ ${renderChokepointHubSourceLine({ snapshotPath, registryPath: CHOKEPOINT_REGISTR
         spatialCoverage: 'Worldwide',
         isAccessibleForFree: true,
         includedInDataCatalog: includedInDataCatalog(baseUrl),
-        measurementTechnique: 'Penoptes chokepoint disruption scoring methodology',
+        measurementTechnique: 'Panoptes chokepoint disruption scoring methodology',
         variableMeasured: [
           { '@type': 'PropertyValue', name: 'Disruption score', minValue: 0, maxValue: 100, unitText: 'index points' },
           { '@type': 'PropertyValue', name: 'Status' },
@@ -4682,7 +4682,7 @@ function chokepointFaqs(chokepoint, { content, routes, capturedAt, volumeObserve
   const generated = routes.length
     ? {
       question: `Which modelled trade routes use ${chokepoint.displayName}?`,
-      answer: `${chokepoint.displayName} is a waypoint on ${routes.map((route) => `${route.name} (${route.volumeDesc})`).join('; ')}. Those corridor volumes are Penoptes modelled figures dated ${datedVolume} in the Penoptes trade-route reference.`,
+      answer: `${chokepoint.displayName} is a waypoint on ${routes.map((route) => `${route.name} (${route.volumeDesc})`).join('; ')}. Those corridor volumes are Panoptes modelled figures dated ${datedVolume} in the Panoptes trade-route reference.`,
     }
     : {
       question: `How should readers use the ${chokepoint.displayName} reference snapshot?`,
@@ -4695,7 +4695,7 @@ function chokepointRouteTable({ chokepoint, routes, capturedAt, volumeObservedAt
   const datedStamp = volumeObservedAt || capturedAt;
   const datedVolume = datedStamp ? timeMarkup(datedStamp) : 'the committed trade-route table';
   if (!routes.length) {
-    return `<p>${escapeHtml(chokepoint.displayName)} is tracked as a strategic waterway reference. It is not currently mapped to one of Penoptes's modelled trade-route corridors, but its vessel traffic and disruption signals are still monitored on the live map.</p>
+    return `<p>${escapeHtml(chokepoint.displayName)} is tracked as a strategic waterway reference. It is not currently mapped to one of Panoptes's modelled trade-route corridors, but its vessel traffic and disruption signals are still monitored on the live map.</p>
       <div class="table-scroll"><table data-chokepoint-routes>
         <caption>No modelled corridor is currently mapped through ${escapeHtml(chokepoint.displayName)}. Waterway reference dated ${datedVolume}.</caption>
         <thead><tr><th scope="col">Route</th><th scope="col">Category</th><th scope="col">Modelled volume</th><th scope="col">As of</th></tr></thead>
@@ -4705,7 +4705,7 @@ function chokepointRouteTable({ chokepoint, routes, capturedAt, volumeObservedAt
       </table></div>`;
   }
   return `<div class="table-scroll"><table data-chokepoint-routes>
-        <caption>Modelled trade-route corridors through ${escapeHtml(chokepoint.displayName)}. Volumes are Penoptes corridor figures as of ${datedVolume}.</caption>
+        <caption>Modelled trade-route corridors through ${escapeHtml(chokepoint.displayName)}. Volumes are Panoptes corridor figures as of ${datedVolume}.</caption>
         <thead><tr><th scope="col">Route</th><th scope="col">Category</th><th scope="col">Modelled volume</th><th scope="col">As of</th></tr></thead>
         <tbody>
 ${routes.map((route) => {
@@ -4734,8 +4734,8 @@ function renderChokepointAnalysis({
   const region = content.region || 'its connected waters';
   const datedCapture = capturedAt ? timeMarkup(capturedAt) : 'the committed registry snapshot';
   const shockClause = chokepoint.shockModelSupported
-    ? 'Penoptes enables the energy shock model on this waterway.'
-    : 'Penoptes does not enable the energy shock model on this waterway.';
+    ? 'Panoptes enables the energy shock model on this waterway.'
+    : 'Panoptes does not enable the energy shock model on this waterway.';
   const routeClause = routes.length
     ? `The ${datedCapture} reference maps ${routes.length} modelled trade-route corridor${routes.length === 1 ? '' : 's'} onto this waypoint.`
     : `The ${datedCapture} reference maps no modelled trade-route corridor onto this waypoint.`;
@@ -4785,7 +4785,7 @@ function renderChokepointPage({
   const path = `/chokepoints/${chokepoint.slug}/`;
   const content = CHOKEPOINT_CONTENT[chokepoint.id] || {};
   const blurb = content.blurb
-    || `${chokepoint.displayName} is one of the 13 canonical maritime chokepoints tracked by Penoptes.`;
+    || `${chokepoint.displayName} is one of the 13 canonical maritime chokepoints tracked by Panoptes.`;
   const pulse = livePulse?.chokepoints?.[chokepoint.id] || null;
   const isAnswerPage = content.answerHead === true;
   const answerHead = isAnswerPage
@@ -4794,7 +4794,7 @@ function renderChokepointPage({
   const description = answerHead?.description
     ?? content.metaDescription ?? chokepointMetaDescription(chokepoint.displayName);
   const title = answerHead?.title
-    ?? content.metaTitle ?? `${chokepoint.displayName} Chokepoint Status | Penoptes`;
+    ?? content.metaTitle ?? `${chokepoint.displayName} Chokepoint Status | Panoptes`;
   const pageDateModified = isAnswerPage
     ? (pulse?.asOf ? String(pulse.asOf).slice(0, 10) : lastmod)
     : undefined;
@@ -4873,7 +4873,7 @@ ${relatedCrises.map((crisis) => `        <li><a href="/crises/${escapeHtml(crisi
       <ul class="related">
 ${relatedItems.map((item) => `        <li>${item}</li>`).join('\n')}
       </ul>
-      <p class="source" data-snapshot-source="${CHOKEPOINT_REGISTRY_PATH} ${TRADE_ROUTES_PATH}">Download: <a href="${escapeHtml(datasetDownloadHref(path, CHOKEPOINT_DATASET_DOWNLOAD))}">${CHOKEPOINT_DATASET_DOWNLOAD}</a>. Source: Penoptes chokepoint registry and trade-route reference. Captured ${capturedAt ? escapeHtml(prettyDate(capturedAt)) : 'unspecified'}. Methodology: <a href="/docs/methodology/chokepoints">how chokepoint disruption is scored</a>.</p>`;
+      <p class="source" data-snapshot-source="${CHOKEPOINT_REGISTRY_PATH} ${TRADE_ROUTES_PATH}">Download: <a href="${escapeHtml(datasetDownloadHref(path, CHOKEPOINT_DATASET_DOWNLOAD))}">${CHOKEPOINT_DATASET_DOWNLOAD}</a>. Source: Panoptes chokepoint registry and trade-route reference. Captured ${capturedAt ? escapeHtml(prettyDate(capturedAt)) : 'unspecified'}. Methodology: <a href="/docs/methodology/chokepoints">how chokepoint disruption is scored</a>.</p>`;
   const hasCoordinates = Number.isFinite(chokepoint.lat) && Number.isFinite(chokepoint.lon);
   const geoCoordinates = hasCoordinates
     ? {
@@ -4906,8 +4906,8 @@ ${relatedItems.map((item) => `        <li>${item}</li>`).join('\n')}
   const dataset = {
     '@type': 'Dataset',
     '@id': datasetId,
-    name: `Penoptes chokepoint reference for ${chokepoint.displayName}`,
-    description: `A Penoptes maritime reference dataset for ${chokepoint.displayName}, with its position, connected waters, energy shock model support, and modelled trade-route corridors.`,
+    name: `Panoptes chokepoint reference for ${chokepoint.displayName}`,
+    description: `A Panoptes maritime reference dataset for ${chokepoint.displayName}, with its position, connected waters, energy shock model support, and modelled trade-route corridors.`,
     url: absoluteUrl(baseUrl, path),
     identifier: chokepoint.id,
     keywords: ['maritime chokepoint', chokepoint.displayName, 'shipping route', 'trade corridor'],
@@ -5095,7 +5095,7 @@ ${rows.join('\n')}
           </tbody>
         </table></div>
       <p>${belowSentence}State-based means a government fought on at least one side. UCDP counts fighting only between armed groups, and attacks on civilians, separately; neither is in this list. UCDP publishes each month about four weeks after it ends, so the monthly fatality ledger trails breaking news: the newest event in this release is dated ${timeMarkup(activeWars.latestEventDate)}. For what is happening today, use the <a href="/monitor-the-situation/">monitor the situation</a> board.</p>
-      <p class="source">Source: <a href="https://ucdp.uu.se/">Uppsala Conflict Data Program</a>, Georeferenced Event Dataset candidate release, read through the Penoptes API (<code>/api/conflict/v1/list-ucdp-events</code>).</p>`;
+      <p class="source">Source: <a href="https://ucdp.uu.se/">Uppsala Conflict Data Program</a>, Georeferenced Event Dataset candidate release, read through the Panoptes API (<code>/api/conflict/v1/list-ucdp-events</code>).</p>`;
 }
 
 function renderCrisesIndex({ crises, baseUrl, lastmod, activeWars = null, countryByCode = new Map() }) {
@@ -5117,7 +5117,7 @@ function renderCrisesIndex({ crises, baseUrl, lastmod, activeWars = null, countr
   const crisisByCountryCode = new Map(
     [...trackersByCountryCode].filter(([, trackers]) => trackers.length === 1).map(([code, [crisis]]) => [code, crisis]),
   );
-  const lede = 'Curated, bounded crisis trackers that combine stable coverage definitions with Penoptes’s maintained country-level humanitarian summaries.';
+  const lede = 'Curated, bounded crisis trackers that combine stable coverage definitions with Panoptes’s maintained country-level humanitarian summaries.';
   const description = activeWars
     ? activeWarsDescription(activeWars, crises.length)
     : `Live global conflict tracker: ${crises.length} crisis trackers, including Ukraine, Sudan, Myanmar, Palestine and the Red Sea, from UN OCHA HDX HAPI data.`;
@@ -5142,7 +5142,7 @@ ${trackers}`;
       <p>Every tracker names its covered countries up front and never silently widens. Metrics are monthly country-level conflict summaries — recorded events, political-violence events, fatalities, and demonstrations — from the UN OCHA <a href="https://data.humdata.org/hapi">Humanitarian API (HDX HAPI)</a>. A combined total is shown only when every covered country reports the same reference month; otherwise per-country figures stand alone.</p>
       <h2>What they are not</h2>
       <p>These are bounded pulses, not battlefield maps, casualty ledgers, or forecasts. Missing countries are reported as unavailable rather than zero, and event-level context lives in the <a href="/dashboard">live dashboard</a> with its map layers and independent signals. All trackers appear by region, with current headlines, chokepoint status and internet outages, on the <a href="/monitor-the-situation/">monitor the situation</a> board.</p>
-      <p class="source">Scope source: <a href="${CRISIS_REGISTRY_URL}" data-snapshot-source="${CRISIS_REGISTRY_PATH}">Penoptes crisis registry</a>. Live metrics: HAPI/HDX humanitarian conflict summaries through the Penoptes API.</p>`;
+      <p class="source">Scope source: <a href="${CRISIS_REGISTRY_URL}" data-snapshot-source="${CRISIS_REGISTRY_PATH}">Panoptes crisis registry</a>. Live metrics: HAPI/HDX humanitarian conflict summaries through the Panoptes API.</p>`;
   const name = activeWars ? 'Wars happening right now' : 'Current crisis trackers';
   const warsLd = activeWars
     ? [
@@ -5175,7 +5175,7 @@ ${trackers}`;
         const quantified = `${conflictCount} Wars Happening Right Now: Global Conflict Tracker`;
         return quantified.length <= 60 ? quantified : 'Wars Happening Right Now: Global Conflict Tracker';
       })()
-      : 'Global Conflict Tracker: Ukraine, Sudan, Red Sea | Penoptes',
+      : 'Global Conflict Tracker: Ukraine, Sudan, Red Sea | Panoptes',
     description,
     lastmod,
     jsonLd: [
@@ -5207,7 +5207,7 @@ const ANSWER_FAQ_STYLES = `
 `;
 
 function howManyWarsTitle(activeWars, conflicts) {
-  if (!activeWars) return 'How Many Wars Are There Right Now? | Penoptes';
+  if (!activeWars) return 'How Many Wars Are There Right Now? | Panoptes';
   const candidates = ['Armed Conflict', 'Conflict'].map((noun) => (
     `How Many Wars Are There? ${plural(conflicts.length, noun)} in ${activeWars.monthLabel}`
   ));
@@ -5216,7 +5216,7 @@ function howManyWarsTitle(activeWars, conflicts) {
 
 function howManyWarsDescription(activeWars, conflicts) {
   if (!activeWars) {
-    return 'How many wars are there right now? Penoptes counts armed conflicts in UCDP\'s latest month by pair of warring sides, with its method and sources.';
+    return 'How many wars are there right now? Panoptes counts armed conflicts in UCDP\'s latest month by pair of warring sides, with its method and sources.';
   }
   const leaders = conflicts.map((conflict) => conflict.countries[0].name);
   const head = `${plural(conflicts.length, 'armed conflict')} in ${plural(activeWars.countryCount, 'country', 'countries')} in ${activeWars.monthLabel}: each country had ${activeWars.threshold}+ deaths in state-based fighting (UCDP).`;
@@ -5251,8 +5251,8 @@ function howManyWarsFaqs(activeWars, conflicts, fact, lede) {
     ? `They use another threshold, unit or period: a year instead of a month, countries instead of pairs of sides, or every armed group instead of fighting that involves a government. Counted by country, this page's figure is ${plural(activeWars.countryCount, 'country', 'countries')}; counted by pair of sides, it is ${plural(conflicts.length, 'armed conflict')}.`
     : 'They use another threshold, unit or period: a year instead of a month, countries instead of pairs of sides, or every armed group instead of fighting that involves a government.';
   const current = activeWars
-    ? `UCDP publishes each month about four weeks after it ends, and Penoptes reads its newest release into a weekly snapshot. The newest event in this release is dated ${prettyDate(activeWars.latestEventDate)}.`
-    : 'UCDP publishes each month about four weeks after it ends, and Penoptes reads its newest release into a weekly snapshot.';
+    ? `UCDP publishes each month about four weeks after it ends, and Panoptes reads its newest release into a weekly snapshot. The newest event in this release is dated ${prettyDate(activeWars.latestEventDate)}.`
+    : 'UCDP publishes each month about four weeks after it ends, and Panoptes reads its newest release into a weekly snapshot.';
   return [
     { question: HOW_MANY_WARS_QUESTION, answer },
     {
@@ -5275,7 +5275,7 @@ function renderHowManyWarsPage({ activeWars, countryByCode = new Map(), baseUrl,
   const description = howManyWarsDescription(activeWars, conflicts);
   const lede = fact
     ? howManyWarsLede(activeWars, conflicts, fact)
-    : `Penoptes withholds the count this week. The weekly snapshot holds no UCDP month that ended within the last ${ACTIVE_WARS_MAX_AGE_DAYS} days, and an older month would answer "right now" with a stale figure.`;
+    : `Panoptes withholds the count this week. The weekly snapshot holds no UCDP month that ended within the last ${ACTIVE_WARS_MAX_AGE_DAYS} days, and an older month would answer "right now" with a stale figure.`;
   const faqs = howManyWarsFaqs(activeWars, conflicts, fact, lede);
   const countryCell = (row) => {
     const country = row.code ? countryByCode.get(row.code) : null;
@@ -5293,7 +5293,7 @@ ${conflicts.map((conflict) => `            <tr data-conflict><td>${escapeHtml(ac
         </table></div>`
     : '';
   const dated = activeWars
-    ? `      <p data-answer-dates>Figures from UCDP's Georeferenced Event Dataset, candidate release${activeWars.candidateVersion ? ` ${escapeHtml(activeWars.candidateVersion)}` : ''}, whose newest event is dated ${timeMarkup(activeWars.latestEventDate)}, read into Penoptes's weekly snapshot. Page updated ${timeMarkup(lastmod)}.</p>`
+    ? `      <p data-answer-dates>Figures from UCDP's Georeferenced Event Dataset, candidate release${activeWars.candidateVersion ? ` ${escapeHtml(activeWars.candidateVersion)}` : ''}, whose newest event is dated ${timeMarkup(activeWars.latestEventDate)}, read into Panoptes's weekly snapshot. Page updated ${timeMarkup(lastmod)}.</p>`
     : `      <p data-answer-dates>Page updated ${timeMarkup(lastmod)}.</p>`;
   const counted = activeWars
     ? ` Counting countries gives ${activeWars.countryCount}; counting pairs of sides gives ${conflicts.length}.`
@@ -5306,7 +5306,7 @@ ${table}
       <h2>Why counts of wars differ</h2>
       <p>A count depends on its threshold, its unit and its period. UCDP's <a href="${definitionsHref}">definitions</a> call a state-based armed conflict one with at least 25 battle-related deaths in a calendar year and a government on at least one side, and a war one with at least 1,000 battle-related deaths in a calendar year. This page applies ${activeWars ? `a ${activeWars.threshold}-death threshold` : 'a death threshold'} to one month and to each country. A conflict that is active but caused fewer deaths that month drops out, and a war fought in two countries counts once only when the same pair of sides is the deadliest in both.${counted}</p>
       <p>When no government takes part, UCDP files the violence in its own non-state category; deliberate killing of civilians goes in a third, one-sided violence. Neither is in this count, so lists that include them count more.</p>
-      <h2>How Penoptes counts</h2>
+      <h2>How Panoptes counts</h2>
       <ol>
         <li>Read UCDP's newest monthly candidate release of the Georeferenced Event Dataset and take its latest complete month.</li>
         <li>Keep state-based events: fighting with a government on at least one side.</li>
@@ -5319,7 +5319,7 @@ ${table}
 ${faqs.map((faq) => `        <details data-answer-faq><summary>${escapeHtml(faq.question)}</summary><p>${escapeHtml(faq.answer)}</p></details>`).join('\n')}
       <h2>Related pages</h2>
       <p>For the list ranked by country, with the main sides and the matching crisis trackers, see <a href="/crises/">wars happening right now</a>. For today's developments, use the <a href="/monitor-the-situation/">monitor the situation</a> board.</p>
-      <p class="source">Source: <a href="https://ucdp.uu.se/">Uppsala Conflict Data Program</a>, Georeferenced Event Dataset candidate release${activeWars?.candidateVersion ? ` ${escapeHtml(activeWars.candidateVersion)}` : ''}, read through the Penoptes API (<code>/api/conflict/v1/list-ucdp-events</code>). Definitions: <a href="${definitionsHref}">UCDP definitions</a>.</p>`;
+      <p class="source">Source: <a href="https://ucdp.uu.se/">Uppsala Conflict Data Program</a>, Georeferenced Event Dataset candidate release${activeWars?.candidateVersion ? ` ${escapeHtml(activeWars.candidateVersion)}` : ''}, read through the Panoptes API (<code>/api/conflict/v1/list-ucdp-events</code>). Definitions: <a href="${definitionsHref}">UCDP definitions</a>.</p>`;
   return pageDocument({
     baseUrl,
     path,
@@ -5380,7 +5380,7 @@ const MILITARY_AIRCRAFT_TYPE_LABELS = Object.freeze({
   unknown: 'Type not identified',
 });
 function militaryFlightsWhere(airToolAccess) {
-  return `You can watch military flights live on the Penoptes map with the Military Activity layer on, check one country with the airspace-disruption checker, or ask an AI agent to call the get_global_air_activity MCP tool (${airToolAccess}).`;
+  return `You can watch military flights live on the Panoptes map with the Military Activity layer on, check one country with the airspace-disruption checker, or ask an AI agent to call the get_global_air_activity MCP tool (${airToolAccess}).`;
 }
 
 function militaryAircraftTypeLabel(type) {
@@ -5390,10 +5390,10 @@ function militaryAircraftTypeLabel(type) {
 function militaryFlightsDescription(reading) {
   const candidates = reading
     ? [
-      `${reading.total} military aircraft tracked worldwide at ${reading.time} on ${reading.dayLabel} (adsb.lol, Wingbits). Watch them live on the Penoptes map, by country or via MCP.`,
-      `${reading.total} military aircraft tracked worldwide at ${reading.time} on ${reading.dayLabel} (adsb.lol, Wingbits). Watch them live on the Penoptes map.`,
+      `${reading.total} military aircraft tracked worldwide at ${reading.time} on ${reading.dayLabel} (adsb.lol, Wingbits). Watch them live on the Panoptes map, by country or via MCP.`,
+      `${reading.total} military aircraft tracked worldwide at ${reading.time} on ${reading.dayLabel} (adsb.lol, Wingbits). Watch them live on the Panoptes map.`,
     ]
-    : ['Where to see live military flights: the Penoptes map layer, a per-country airspace check and an MCP tool, with what public flight tracking cannot show.'];
+    : ['Where to see live military flights: the Panoptes map layer, a per-country airspace check and an MCP tool, with what public flight tracking cannot show.'];
   const description = candidates.find((candidate) => candidate.length <= META_DESCRIPTION_MAX);
   if (!description) throw new Error(`${MILITARY_FLIGHTS_PATH} description exceeds the meta description limit`);
   return description;
@@ -5425,7 +5425,7 @@ function renderLiveMilitaryFlightsPage({ livePulse, coverageCatalog, baseUrl, la
   const reading = fact ? militaryAirReading(livePulse) : null;
   const title = reading
     ? `Live Military Flights: ${reading.total} Tracked on ${reading.dayLabel}`
-    : 'Where to See Live Military Flights | Penoptes';
+    : 'Where to See Live Military Flights | Panoptes';
   const description = militaryFlightsDescription(reading);
   const lede = fact
     ? `${militaryFlightsWhere(airToolAccess)} ${fact.sentence} ${fact.definition}`
@@ -5436,18 +5436,18 @@ function renderLiveMilitaryFlightsPage({ livePulse, coverageCatalog, baseUrl, la
     ? `<time datetime="${escapeHtml(reading.capturedAt)}">${escapeHtml(`${reading.time} on ${reading.dayLabel}`)}</time>`
     : '';
   const dated = reading
-    ? `      <p data-answer-dates><data data-military-count value="${reading.total}">${reading.total}</data> military aircraft tracked worldwide. Reading taken ${instant}${reading.retained ? ', carried forward from an earlier weekly snapshot because this week\'s capture found no worldwide reading' : ' by Penoptes\'s weekly snapshot'}. Page updated ${timeMarkup(lastmod)}.</p>`
+    ? `      <p data-answer-dates><data data-military-count value="${reading.total}">${reading.total}</data> military aircraft tracked worldwide. Reading taken ${instant}${reading.retained ? ', carried forward from an earlier weekly snapshot because this week\'s capture found no worldwide reading' : ' by Panoptes\'s weekly snapshot'}. Page updated ${timeMarkup(lastmod)}.</p>`
     : `      <p data-answer-dates>Page updated ${timeMarkup(lastmod)}.</p>`;
   const tables = reading
     ? `      <table data-military-types>
-          <caption>Military aircraft by type at ${instant}. Types come from Penoptes's aircraft and call-sign tables; an aircraft neither identifies is counted as type not identified.</caption>
+          <caption>Military aircraft by type at ${instant}. Types come from Panoptes's aircraft and call-sign tables; an aircraft neither identifies is counted as type not identified.</caption>
           <thead><tr><th scope="col">Type</th><th scope="col">Aircraft</th></tr></thead>
           <tbody>
 ${Object.entries(reading.byType).map(([type, count]) => `            <tr data-military-type><td>${escapeHtml(militaryAircraftTypeLabel(type))}</td><td><data value="${count}">${count}</data></td></tr>`).join('\n')}
           </tbody>
         </table>
 ${reading.theaters.length > 0 ? `      <table data-military-theaters>
-          <caption>Aircraft in Penoptes's military posture regions at the same moment. Regions overlap and leave many aircraft outside every region, so the rows do not add up to the total.</caption>
+          <caption>Aircraft in Panoptes's military posture regions at the same moment. Regions overlap and leave many aircraft outside every region, so the rows do not add up to the total.</caption>
           <thead><tr><th scope="col">Region</th><th scope="col">Aircraft</th></tr></thead>
           <tbody>
 ${reading.theaters.map((theater) => `            <tr data-military-theater><td>${escapeHtml(theater.name)}</td><td><data value="${theater.total}">${theater.total}</data></td></tr>`).join('\n')}
@@ -5460,7 +5460,7 @@ ${reading.theaters.map((theater) => `            <tr data-military-theater><td>$
       <ul data-military-flights-where>
         <li><a ${corpusHandoffAttributes({ source: 'worldmonitor-tools', campaign: 'live-military-flights', destination: 'dashboard', placement: 'tool-cta-dashboard' }, escapeHtml)} href="${escapeHtml(dashboardHref)}">Open the live map with the Military Activity layer on</a>: aircraft positions from the latest five-minute snapshot.</li>
         <li><a href="/tools/airspace-disruption-checker/">Check one country</a>: military flights returned for a country's airspace, beside monitored airport disruption.</li>
-        <li>From an AI agent: the <a href="/docs/mcp-quickstart">Penoptes MCP server</a> tool ${airTool} returns the latest count by aircraft type and region, with a <code>coverage</code> field that says whether it covers the whole world.</li>
+        <li>From an AI agent: the <a href="/docs/mcp-quickstart">Panoptes MCP server</a> tool ${airTool} returns the latest count by aircraft type and region, with a <code>coverage</code> field that says whether it covers the whole world.</li>
       </ul>
 ${renderCorpusProductHandoff({
   baseUrl,
@@ -5472,21 +5472,21 @@ ${renderCorpusProductHandoff({
 })}
 ${dated}
 ${tables}
-      <h2>How Penoptes counts</h2>
+      <h2>How Panoptes counts</h2>
       <ol>
-        <li>Every five minutes, Penoptes reads adsb.lol's worldwide list of aircraft its database marks as military, and Wingbits tracks for a set of regions.</li>
+        <li>Every five minutes, Panoptes reads adsb.lol's worldwide list of aircraft its database marks as military, and Wingbits tracks for a set of regions.</li>
         <li>It keeps adsb.lol's military aircraft and the Wingbits tracks it matches to a military address block, call sign, or PLA operator code, and drops any aircraft reported on the ground.</li>
         <li>It counts only tracks from providers whose terms allow republishing them, so OpenSky tracks are left out.</li>
         <li>Once a week the snapshot reads that count through the ${airTool} tool. It keeps the reading only when it covers the whole world and is less than 30 minutes old, and tries three times, five and a half minutes apart, so each try lands on a new five-minute snapshot.</li>
         <li>When every try fails, the page states the newest earlier worldwide reading up to 14 days old, with its own time, or withholds the count.</li>
       </ol>
       <h2>What the count leaves out</h2>
-      <p>The count is what public receivers can see. Aircraft with their transponders off, flying where no receiver hears them, or missing from adsb.lol's military list are not in it. When adsb.lol cannot be read, Penoptes falls back to its Wingbits regions alone; such a reading covers part of the world, so this page never states it as a worldwide count. And it is one instant: the same sky an hour later holds a different number.</p>
+      <p>The count is what public receivers can see. Aircraft with their transponders off, flying where no receiver hears them, or missing from adsb.lol's military list are not in it. When adsb.lol cannot be read, Panoptes falls back to its Wingbits regions alone; such a reading covers part of the world, so this page never states it as a worldwide count. And it is one instant: the same sky an hour later holds a different number.</p>
       <h2>Frequently asked questions</h2>
 ${faqs.map((faq) => `        <details data-answer-faq><summary>${escapeHtml(faq.question)}</summary><p>${escapeHtml(faq.answer)}</p></details>`).join('\n')}
       <h2>Related pages</h2>
       <p>For one country's airspace, with monitored airport disruption beside the military returns, use the <a href="/tools/airspace-disruption-checker/">airspace-disruption checker</a>. More live checks are on the <a href="/tools/">tools page</a>.</p>
-      <p class="source">Aircraft data: <a href="https://adsb.lol/">adsb.lol</a>, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>, and Wingbits, read through the Penoptes MCP tool ${airTool}. The count is Penoptes's tally of that data.</p>`;
+      <p class="source">Aircraft data: <a href="https://adsb.lol/">adsb.lol</a>, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>, and Wingbits, read through the Panoptes MCP tool ${airTool}. The count is Panoptes's tally of that data.</p>`;
   return pageDocument({
     baseUrl,
     path,
@@ -5516,7 +5516,7 @@ ${faqs.map((faq) => `        <details data-answer-faq><summary>${escapeHtml(faq.
 }
 
 const FREE_OSINT_QUESTION = 'Is there a free OSINT tool?';
-const FREE_OSINT_TITLE = 'Is There a Free OSINT Tool? Penoptes, for World Events';
+const FREE_OSINT_TITLE = 'Is There a Free OSINT Tool? Panoptes, for World Events';
 // Figures the other answer pages already publish, listed here so the answer
 // carries this week's readings. Each comes from the same registry as
 // llms.txt; one the snapshot cannot support is left out.
@@ -5532,10 +5532,10 @@ function figureDateLabel(asOf) {
 function freeOsintDescription(wars) {
   const candidates = wars
     ? [
-      `Yes: Penoptes is a free, open-source OSINT dashboard for world events, no account needed. It counts ${wars.value} in ${figureDateLabel(wars.asOf)}.`,
-      `Yes: Penoptes is a free, open-source OSINT dashboard. It counts ${wars.value} in ${figureDateLabel(wars.asOf)}.`,
+      `Yes: Panoptes is a free, open-source OSINT dashboard for world events, no account needed. It counts ${wars.value} in ${figureDateLabel(wars.asOf)}.`,
+      `Yes: Panoptes is a free, open-source OSINT dashboard. It counts ${wars.value} in ${figureDateLabel(wars.asOf)}.`,
     ]
-    : ['Yes: Penoptes is a free, open-source OSINT dashboard for conflicts, military flights, shipping and news, with no account needed.'];
+    : ['Yes: Panoptes is a free, open-source OSINT dashboard for conflicts, military flights, shipping and news, with no account needed.'];
   const description = candidates.find((candidate) => candidate.length <= META_DESCRIPTION_MAX);
   if (!description) throw new Error(`${FREE_OSINT_TOOL_PATH} description exceeds the meta description limit`);
   return description;
@@ -5546,15 +5546,15 @@ function freeOsintFaqs(lede) {
     { question: FREE_OSINT_QUESTION, answer: lede },
     {
       question: 'Which AI is best for OSINT?',
-      answer: `For current events, the model matters less than whether it can read current, sourced data: an assistant answering from its training data cannot say what happened this week. Claude, ChatGPT, Cursor and other assistants that support MCP can read Penoptes's conflict, shipping, flight and news data through its MCP server, and a free Penoptes account allows up to ${FREE_ACCOUNT_CALLS_PER_DAY} tool calls a day. ${FREE_OSINT_AI_SOURCE_TEST}`,
+      answer: `For current events, the model matters less than whether it can read current, sourced data: an assistant answering from its training data cannot say what happened this week. Claude, ChatGPT, Cursor and other assistants that support MCP can read Panoptes's conflict, shipping, flight and news data through its MCP server, and a free Panoptes account allows up to ${FREE_ACCOUNT_CALLS_PER_DAY} tool calls a day. ${FREE_OSINT_AI_SOURCE_TEST}`,
     },
     {
       question: 'Do I need an account?',
       answer: 'No, not for the dashboard or these pages. A free account is needed to connect an AI assistant through MCP, and an API key, which comes with a paid plan, for the REST API.',
     },
     {
-      question: 'Can I use Penoptes to investigate a person or a website?',
-      answer: `No. ${FREE_OSINT_NOT_FOR} Penoptes follows countries, conflicts, shipping lanes, airspace and markets, and every reading links to the public source it came from.`,
+      question: 'Can I use Panoptes to investigate a person or a website?',
+      answer: `No. ${FREE_OSINT_NOT_FOR} Panoptes follows countries, conflicts, shipping lanes, airspace and markets, and every reading links to the public source it came from.`,
     },
   ];
 }
@@ -5568,7 +5568,7 @@ function renderFreeOsintToolPage({ livePulse, activeWars, baseUrl, lastmod }) {
   const snapshotDay = String(livePulse.capturedAt ?? '').slice(0, 10) || lastmod;
   const description = freeOsintDescription(wars);
   const lede = [
-    `Yes. As of ${prettyDate(snapshotDay)}, Penoptes is a free, open-source (AGPL-3.0) OSINT dashboard for world events: conflicts, military flights, shipping, natural hazards and news on one map, with no account needed.`,
+    `Yes. As of ${prettyDate(snapshotDay)}, Panoptes is a free, open-source (AGPL-3.0) OSINT dashboard for world events: conflicts, military flights, shipping, natural hazards and news on one map, with no account needed.`,
     wars ? `Its weekly snapshot counts ${wars.value} in ${figureDateLabel(wars.asOf)}, the latest month of UCDP conflict data.` : '',
     FREE_OSINT_NOT_FOR,
   ].filter(Boolean).join(' ');
@@ -5576,7 +5576,7 @@ function renderFreeOsintToolPage({ livePulse, activeWars, baseUrl, lastmod }) {
   const dashboardHref = withToolDashboardAttribution(baseUrl, '/dashboard', 'free-osint-tool');
   const figures = facts.length > 0
     ? `      <h2>This week's figures</h2>
-      <p>Each figure comes from Penoptes's weekly snapshot and links to the page that explains it.</p>
+      <p>Each figure comes from Panoptes's weekly snapshot and links to the page that explains it.</p>
       <ul data-osint-figures>
 ${facts.map((fact) => `        <li data-osint-figure><a href="${escapeHtml(fact.path)}">${escapeHtml(fact.label)}</a>: ${escapeHtml(fact.value)} (${timeMarkup(fact.asOf, figureDateLabel(fact.asOf))}; ${escapeHtml(fact.source)})</li>`).join('\n')}
       </ul>`
@@ -5591,7 +5591,7 @@ ${figures}
         <li><a ${corpusHandoffAttributes({ source: 'worldmonitor-tools', campaign: 'free-osint-tool', destination: 'dashboard', placement: 'tool-cta-dashboard' }, escapeHtml)} href="${escapeHtml(dashboardHref)}">The live dashboard</a>: the map and the news feed, with no account. Some layers, panels and the AI analyst need a free account or a paid plan.</li>
         <li>The public pages: <a href="${HOW_MANY_WARS_PATH}">armed conflicts</a>, <a href="/chokepoints/">shipping chokepoints</a>, <a href="${MILITARY_FLIGHTS_PATH}">military flights</a>, <a href="/country-instability-index/">country instability</a> and the <a href="/crises/">crisis trackers</a>, each dated and sourced.</li>
         <li>From an AI assistant: the <a href="/docs/mcp-quickstart">MCP server</a>, with a free account, up to ${FREE_ACCOUNT_CALLS_PER_DAY} tool calls a day.</li>
-        <li>The code: <a href="https://github.com/Eneja/penoptes">open source under AGPL-3.0</a>, to run on your own server with your own AI keys.</li>
+        <li>The code: <a href="https://github.com/Eneja/panoptes">open source under AGPL-3.0</a>, to run on your own server with your own AI keys.</li>
       </ul>
 ${renderCorpusProductHandoff({
   baseUrl,
@@ -5602,7 +5602,7 @@ ${renderCorpusProductHandoff({
   proLabel: 'Compare Free vs Pro',
 })}
       <h2>What it is not for</h2>
-      <p>OSINT also means investigating a person, an account or a website. Penoptes does not do that. ${FREE_OSINT_NOT_FOR} It does not search social media accounts or leaked data either. Use a tool built for investigations for that work. Penoptes answers a different question: what is happening in the world now, and where.</p>
+      <p>OSINT also means investigating a person, an account or a website. Panoptes does not do that. ${FREE_OSINT_NOT_FOR} It does not search social media accounts or leaked data either. Use a tool built for investigations for that work. Panoptes answers a different question: what is happening in the world now, and where.</p>
       <h2>Frequently asked questions</h2>
 ${faqs.map((faq) => `        <details data-answer-faq><summary>${escapeHtml(faq.question)}</summary><p>${escapeHtml(faq.answer)}</p></details>`).join('\n')}
       <h2>Related pages</h2>
@@ -5638,14 +5638,14 @@ ${faqs.map((faq) => `        <details data-answer-faq><summary>${escapeHtml(faq.
 function crisisDatasetMetadata(crisis, baseUrl, pulse) {
   const hasPulse = pulse != null && OBSERVATION_PERIOD_RE.test(String(pulse.referencePeriod ?? ''));
   const description = hasPulse
-    ? `A bounded Penoptes crisis tracker for ${crisis.title}, with the maintained ${pulse.referencePeriod} HAPI/HDX country summaries across ${crisis.coverage.map((country) => country.name).join(', ')}.`
-    : `A bounded Penoptes crisis tracker reference for ${crisis.title}, defining the maintained geographic scope across ${crisis.coverage.map((country) => country.name).join(', ')}.`;
+    ? `A bounded Panoptes crisis tracker for ${crisis.title}, with the maintained ${pulse.referencePeriod} HAPI/HDX country summaries across ${crisis.coverage.map((country) => country.name).join(', ')}.`
+    : `A bounded Panoptes crisis tracker reference for ${crisis.title}, defining the maintained geographic scope across ${crisis.coverage.map((country) => country.name).join(', ')}.`;
   const path = `/crises/${crisis.slug}/`;
   const url = absoluteUrl(baseUrl, path);
   return {
     '@type': 'Dataset',
     '@id': `${url}#crisis-dataset`,
-    name: `Penoptes crisis tracker reference: ${crisis.shortTitle || crisis.title}`,
+    name: `Panoptes crisis tracker reference: ${crisis.shortTitle || crisis.title}`,
     description,
     url,
     keywords: ['crisis tracker', crisis.shortTitle || crisis.title, 'humanitarian conflict', ...crisis.coverage.map((country) => country.name)],
@@ -5753,7 +5753,7 @@ export function crisisFaqs({ crisis, pulse = null, publishedTotals = {}, publish
       : '';
     faqs.push({
       question: `What did the last published monthly figures show for the ${crisis.shortTitle}?`,
-      answer: `In Penoptes's weekly snapshot published ${prettyDate(publishedDate)}, HAPI/HDX humanitarian conflict summaries record ${count.format(publishedTotals.eventsTotal)} conflict events and ${count.format(publishedTotals.fatalities)} fatalities across ${summed} for the reference period starting ${prettyDate(pulse.referencePeriod)}.${exclusion} These are monthly country-level summaries, not a complete casualty or incident ledger; the figures above may refresh to a newer month.`,
+      answer: `In Panoptes's weekly snapshot published ${prettyDate(publishedDate)}, HAPI/HDX humanitarian conflict summaries record ${count.format(publishedTotals.eventsTotal)} conflict events and ${count.format(publishedTotals.fatalities)} fatalities across ${summed} for the reference period starting ${prettyDate(pulse.referencePeriod)}.${exclusion} These are monthly country-level summaries, not a complete casualty or incident ledger; the figures above may refresh to a newer month.`,
     });
   }
   if (editorial.analystBriefing) {
@@ -5880,7 +5880,7 @@ function renderCrisisPage({
   const snapshotSection = hasPulse
     ? `      <h2>Maintained month snapshot</h2>
       <p>This page records the committed ${escapeHtml(pulse.referencePeriod)} HAPI/HDX country summaries published ${escapeHtml(prettyDate(livePulse.capturedAt))}. JavaScript can refresh newer values; the numbers above remain available without it.</p>
-      <p class="snapshot-note" data-snapshot-source="${escapeHtml(livePulseSnapshotPath || 'docs/snapshots/crawlable-live-pulse-*.json')}">Source: Penoptes weekly pulse snapshot, ${escapeHtml(prettyDate(livePulse.capturedAt))}. Combined totals are withheld when covered countries report different reference months.</p>`
+      <p class="snapshot-note" data-snapshot-source="${escapeHtml(livePulseSnapshotPath || 'docs/snapshots/crawlable-live-pulse-*.json')}">Source: Panoptes weekly pulse snapshot, ${escapeHtml(prettyDate(livePulse.capturedAt))}. Combined totals are withheld when covered countries report different reference months.</p>`
     : '';
   const faqs = crisisFaqs({ crisis, pulse: hasPulse ? pulse : null, publishedTotals, publishedDate });
   const body = `      <p class="eyebrow">${escapeHtml(crisis.title)}</p>
@@ -5912,7 +5912,7 @@ ${countryRows}
         </div>
         <noscript><p>Enable JavaScript to refresh current monthly summaries. ${hasPulse ? 'The published pulse needs no JavaScript.' : 'The tracker scope and methodology need no JavaScript.'}</p></noscript>
       </section>
-      <a class="cta" href="${escapeHtml(dashboardUrl)}">Investigate this crisis in Penoptes →</a>
+      <a class="cta" href="${escapeHtml(dashboardUrl)}">Investigate this crisis in Panoptes →</a>
 ${renderCorpusProductHandoff({
   baseUrl,
   source: 'worldmonitor-crises',
@@ -5930,11 +5930,11 @@ ${renderCrisisCountryReadings({ crisis, countryByCode, ciiByCode, rankedCount })
 ${renderLiveDataLinks(crisisLiveLinks({ touchesOilChokepoint: relatedChokepoints.some((chokepoint) => EIA_OIL_TRANSIT_BASELINES.byRegistryId[chokepoint.id]) }), escapeHtml)}
 ${renderRelatedReading(relatedReading, escapeHtml)}
       <h2>How to read this tracker</h2>
-      <p>Use these monthly country summaries as a bounded pulse, then inspect the dashboard for event-level context, map layers, and other independent signals. The figures are not forecasts and should not be interpreted as a complete casualty or incident ledger. Penoptes's forecasts are graded separately, and that record is published on the <a href="/accuracy/">forecast accuracy scorecard</a>.</p>
+      <p>Use these monthly country summaries as a bounded pulse, then inspect the dashboard for event-level context, map layers, and other independent signals. The figures are not forecasts and should not be interpreted as a complete casualty or incident ledger. Panoptes's forecasts are graded separately, and that record is published on the <a href="/accuracy/">forecast accuracy scorecard</a>.</p>
 ${crisis.editorial.analystBriefing ? `      <h2>${escapeHtml(crisis.editorial.analystBriefing.heading)}</h2>
-      <p>Need a direct check on a question such as “${escapeHtml(crisis.editorial.analystBriefing.prompt)}”? ${escapeHtml(crisis.editorial.analystBriefing.summary)} <a href="/docs/panels/chat-analyst">Penoptes Analyst documentation</a> · <a href="/docs/mcp-quickstart">MCP quickstart</a>.</p>\n` : ''}      <h2>Questions about the ${escapeHtml(crisis.shortTitle)}</h2>
+      <p>Need a direct check on a question such as “${escapeHtml(crisis.editorial.analystBriefing.prompt)}”? ${escapeHtml(crisis.editorial.analystBriefing.summary)} <a href="/docs/panels/chat-analyst">Panoptes Analyst documentation</a> · <a href="/docs/mcp-quickstart">MCP quickstart</a>.</p>\n` : ''}      <h2>Questions about the ${escapeHtml(crisis.shortTitle)}</h2>
 ${faqs.map((faq) => `      <details data-crisis-faq><summary>${escapeHtml(faq.question)}</summary><p>${escapeHtml(faq.answer)}</p></details>`).join('\n')}
-      <p class="source">Download: <a href="${escapeHtml(datasetDownloadHref(path, CRISIS_DATASET_DOWNLOAD))}">${CRISIS_DATASET_DOWNLOAD}</a>. Scope source: <a href="${CRISIS_REGISTRY_URL}" data-snapshot-source="${CRISIS_REGISTRY_PATH}">Penoptes crisis registry</a>. Maintained metrics: HAPI/HDX humanitarian conflict summaries from the UN OCHA <a href="https://data.humdata.org/hapi">Humanitarian API</a>.</p>`;
+      <p class="source">Download: <a href="${escapeHtml(datasetDownloadHref(path, CRISIS_DATASET_DOWNLOAD))}">${CRISIS_DATASET_DOWNLOAD}</a>. Scope source: <a href="${CRISIS_REGISTRY_URL}" data-snapshot-source="${CRISIS_REGISTRY_PATH}">Panoptes crisis registry</a>. Maintained metrics: HAPI/HDX humanitarian conflict summaries from the UN OCHA <a href="https://data.humdata.org/hapi">Humanitarian API</a>.</p>`;
   const coveragePlaces = crisis.coverage.map((country) => ({
     '@type': 'Country',
     name: country.name,
@@ -6032,7 +6032,7 @@ ${faqs.map((faq) => `      <details data-crisis-faq><summary>${escapeHtml(faq.qu
 // claim about the corpus rather than as prose.
 function renderToolsIndex({ baseUrl, lastmod, crisisCount, chokepointCount }) {
   const path = '/tools/';
-  const description = 'Check hazards, airspace, shipping, outages, markets and economic indicators with live Penoptes tools, named sources, update times and coverage limits.';
+  const description = 'Check hazards, airspace, shipping, outages, markets and economic indicators with live Panoptes tools, named sources, update times and coverage limits.';
   const body = `      <p class="eyebrow">Live intelligence tools</p>
       <h1>Check a current operational signal</h1>
       <p class="lede">${escapeHtml(description)}</p>
@@ -6040,7 +6040,7 @@ function renderToolsIndex({ baseUrl, lastmod, crisisCount, chokepointCount }) {
         <a class="card" href="/tools/natural-hazard-pulse/"><strong>Natural-hazard pulse</strong><br><span>Worldwide or approximate country filter</span></a>
         <a class="card" href="/tools/airspace-disruption-checker/"><strong>Airspace-disruption checker</strong><br><span>Commercial airport disruption and observed military flights</span></a>
         <a class="card" href="${MILITARY_FLIGHTS_PATH}"><strong>Live military flights</strong><br><span>Where to watch them, with a dated worldwide count</span></a>
-        <a class="card" href="${FREE_OSINT_TOOL_PATH}"><strong>Free OSINT tool</strong><br><span>What Penoptes does for free, with this week's figures</span></a>
+        <a class="card" href="${FREE_OSINT_TOOL_PATH}"><strong>Free OSINT tool</strong><br><span>What Panoptes does for free, with this week's figures</span></a>
         <a class="card" href="/tools/signal-convergence/"><strong>Geographic signal convergence</strong><br><span>Named multi-domain correlation score</span></a>
         <a class="card" href="/chokepoints/"><strong>Maritime chokepoint status</strong><br><span>${chokepointCount} canonical waterways</span></a>
         <a class="card" href="/crises/"><strong>Bounded crisis trackers</strong><br><span>${crisisCount} curated geographic scopes</span></a>
@@ -6049,7 +6049,7 @@ function renderToolsIndex({ baseUrl, lastmod, crisisCount, chokepointCount }) {
 ${LIVE_TOPIC_PAGES.map((page) => `        <a class="card" href="${escapeHtml(page.path)}"><strong>${escapeHtml(page.h1)}</strong><br><span>${escapeHtml(page.question)}</span></a>`).join('\n')}
       </div>
       <h2>How these tools work</h2>
-      <p>Each tool asks one narrow operational question — what natural hazards are open right now, is a country's monitored airspace disrupted, where independent streams converge — and answers it from a maintained Penoptes contract. Results are labelled with their source and retrieval time, unavailable data is reported as unavailable rather than zero, and independent signals are never combined into a single opaque threat score unless the tool names that combination explicitly.</p>
+      <p>Each tool asks one narrow operational question — what natural hazards are open right now, is a country's monitored airspace disrupted, where independent streams converge — and answers it from a maintained Panoptes contract. Results are labelled with their source and retrieval time, unavailable data is reported as unavailable rather than zero, and independent signals are never combined into a single opaque threat score unless the tool names that combination explicitly.</p>
       <h2>When to use them</h2>
       <p>Use these pages for a fast, shareable check before a trip, a shipment, or a market open; use the live dashboard when you need map layers, alerts, news, and country briefs side by side. Hazard coverage is documented in <a href="/docs/natural-disasters">natural disaster tracking</a>; chokepoint scoring in the <a href="/docs/methodology/chokepoints">chokepoint methodology</a>; convergence scoring in <a href="/docs/geographic-convergence">geographic convergence</a>.</p>
       <div class="cta-row">
@@ -6064,11 +6064,11 @@ ${renderCorpusProductHandoff({
   escapeHtml,
   proLabel: 'Compare Free vs Pro',
 })}
-      <p class="source">Live results load from maintained Penoptes API contracts. Static route descriptions remain available if a current source cannot be reached.</p>`;
+      <p class="source">Live results load from maintained Panoptes API contracts. Static route descriptions remain available if a current source cannot be reached.</p>`;
   return pageDocument({
     baseUrl,
     path,
-    title: 'Live Tools: Outages, Fear & Greed, Oil, Debt | Penoptes',
+    title: 'Live Tools: Outages, Fear & Greed, Oil, Debt | Panoptes',
     description,
     lastmod,
     jsonLd: {
@@ -6094,8 +6094,8 @@ function signalConvergenceDatasetMetadata(signalConvergence, baseUrl) {
   return {
     '@type': 'Dataset',
     '@id': `${url}#signal-convergence-dataset`,
-    name: `Penoptes ${metricName} reference`,
-    description: `Penoptes's ${metricName} (0-100) names when protests, military flights, naval vessels, and earthquakes co-occur in the same 1° cell.`,
+    name: `Panoptes ${metricName} reference`,
+    description: `Panoptes's ${metricName} (0-100) names when protests, military flights, naval vessels, and earthquakes co-occur in the same 1° cell.`,
     url,
     keywords: ['signal convergence', 'geographic convergence', 'event correlation', 'geopolitical signals'],
     distribution: [dataDownload(absoluteUrl(baseUrl, datasetDownloadHref(path, CONVERGENCE_DATASET_DOWNLOAD)))],
@@ -6129,7 +6129,7 @@ function renderSignalConvergencePage({ signalConvergence, coverageCatalog, baseU
   const body = `      <p class="eyebrow">Correlation metric</p>
       <h1>${escapeHtml(metricName)}</h1>
       <p class="lede">${escapeHtml(description)}</p>
-      <p>The named metric is crawlable here. Live cell alerts remain available to agents through the MCP tool <code>get_signal_convergence</code> (${escapeHtml(convergenceToolAccess)}); this page publishes the score definition, thresholds, and cited reference examples so current-state answers can attribute a Penoptes number.</p>
+      <p>The named metric is crawlable here. Live cell alerts remain available to agents through the MCP tool <code>get_signal_convergence</code> (${escapeHtml(convergenceToolAccess)}); this page publishes the score definition, thresholds, and cited reference examples so current-state answers can attribute a Panoptes number.</p>
       <section class="grid" aria-label="${escapeHtml(metricName)} definition">
         <div class="metric"><span>Scale</span><strong>0–100</strong></div>
         <div class="metric"><span>Default min domains</span><strong>${escapeHtml(String(signalConvergence.defaultMinDomains ?? 3))}</strong></div>
@@ -6159,11 +6159,11 @@ ${renderCorpusProductHandoff({
   escapeHtml,
   proLabel: 'Explore Pro convergence alerts',
 })}
-      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Download: <a href="${escapeHtml(downloadHref)}">${CONVERGENCE_DATASET_DOWNLOAD}</a>. Snapshot: Penoptes weekly pulse snapshot. Methodology reference, last reviewed ${escapeHtml(prettyDate(reviewedOn))}. Methodology: <a href="/docs/geographic-convergence">Geographic Convergence Detection</a>.</p>`;
+      <p class="source" data-snapshot-source="${escapeHtml(snapshotPath)}">Download: <a href="${escapeHtml(downloadHref)}">${CONVERGENCE_DATASET_DOWNLOAD}</a>. Snapshot: Panoptes weekly pulse snapshot. Methodology reference, last reviewed ${escapeHtml(prettyDate(reviewedOn))}. Methodology: <a href="/docs/geographic-convergence">Geographic Convergence Detection</a>.</p>`;
   return pageDocument({
     baseUrl,
     path,
-    title: `${metricName} | Penoptes`,
+    title: `${metricName} | Panoptes`,
     description,
     lastmod,
     jsonLd: [
@@ -6256,7 +6256,7 @@ ${countrySelectOptions(countryBounds, { includeWorldwide: true })}
         <div class="tool-meta"><time data-live-updated>Requesting the latest available snapshot…</time></div>
         <noscript><p>Enable JavaScript to load and filter the current event snapshot. This page still documents the tool’s coverage and sources.</p></noscript>
       </section>
-      <a class="cta" data-dashboard-link ${corpusHandoffAttributes({ source: 'worldmonitor-tools', campaign: 'natural-hazard-pulse', destination: 'dashboard', placement: 'tool-cta-dashboard' }, escapeHtml)} href="${escapeHtml(withToolDashboardAttribution(baseUrl, '/dashboard', 'natural-hazard-pulse'))}">Open the selected area in Penoptes →</a>
+      <a class="cta" data-dashboard-link ${corpusHandoffAttributes({ source: 'worldmonitor-tools', campaign: 'natural-hazard-pulse', destination: 'dashboard', placement: 'tool-cta-dashboard' }, escapeHtml)} href="${escapeHtml(withToolDashboardAttribution(baseUrl, '/dashboard', 'natural-hazard-pulse'))}">Open the selected area in Panoptes →</a>
 ${renderCorpusProductHandoff({
   baseUrl,
   source: 'worldmonitor-tools',
@@ -6266,18 +6266,18 @@ ${renderCorpusProductHandoff({
   proLabel: 'Explore Pro hazard alerts',
 })}
       <h2>Sources and limits</h2>
-      <p>Penoptes reads its seeded natural-event snapshot from maintained <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>, <a href="https://www.gdacs.org/">GDACS</a>, <a href="https://www.nhc.noaa.gov/">NHC</a>, and <a href="https://www.hko.gov.hk/">HKO</a> ingestion paths. Source names are retained on individual events. A zero is shown only when a source snapshot is explicitly available; unavailable snapshots fail closed. Coverage and update cadence are documented in <a href="/docs/natural-disasters">natural disaster tracking</a>. For dedicated telemetry views, see the <a href="/tools/earthquake-tracker/">live earthquake tracker</a> and <a href="/tools/radiation-monitor/">real-time radiation monitor</a>.</p>
+      <p>Panoptes reads its seeded natural-event snapshot from maintained <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>, <a href="https://www.gdacs.org/">GDACS</a>, <a href="https://www.nhc.noaa.gov/">NHC</a>, and <a href="https://www.hko.gov.hk/">HKO</a> ingestion paths. Source names are retained on individual events. A zero is shown only when a source snapshot is explicitly available; unavailable snapshots fail closed. Coverage and update cadence are documented in <a href="/docs/natural-disasters">natural disaster tracking</a>. For dedicated telemetry views, see the <a href="/tools/earthquake-tracker/">live earthquake tracker</a> and <a href="/tools/radiation-monitor/">real-time radiation monitor</a>.</p>
       <p class="source">Geographic filters: ${COUNTRY_BBOXES_PATH}. Live metrics: <code>/api/natural/v1/list-natural-events</code>.</p>`;
   return pageDocument({
     baseUrl,
     path,
-    title: 'Live Natural Hazard Tracker | Penoptes',
+    title: 'Live Natural Hazard Tracker | Panoptes',
     description,
     lastmod,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'Penoptes natural-hazard pulse',
+      name: 'Panoptes natural-hazard pulse',
       description,
       url: absoluteUrl(baseUrl, path),
       applicationCategory: 'DataApplication',
@@ -6345,7 +6345,7 @@ ${countrySelectOptions(countryBounds, { defaultCode: 'JP' })}
         <p class="tool-note">Military results are capped at 100 returned observations for the selected box. Countries with oversized or discontinuous envelopes are omitted so the tool never issues a continent-scale observation query. An empty or failed military response is unavailable, not confirmed zero activity.</p>
         <noscript><p>Enable JavaScript to check the selected country. The independent-source methodology and limitations remain available on this page.</p></noscript>
       </section>
-      <a class="cta" data-dashboard-link ${corpusHandoffAttributes({ source: 'worldmonitor-tools', campaign: 'airspace-disruption-checker', destination: 'dashboard', placement: 'tool-cta-dashboard' }, escapeHtml)} href="${escapeHtml(withToolDashboardAttribution(baseUrl, '/dashboard?country=JP&expanded=1', 'airspace-disruption-checker'))}">Investigate the selected country in Penoptes →</a>
+      <a class="cta" data-dashboard-link ${corpusHandoffAttributes({ source: 'worldmonitor-tools', campaign: 'airspace-disruption-checker', destination: 'dashboard', placement: 'tool-cta-dashboard' }, escapeHtml)} href="${escapeHtml(withToolDashboardAttribution(baseUrl, '/dashboard?country=JP&expanded=1', 'airspace-disruption-checker'))}">Investigate the selected country in Panoptes →</a>
 ${renderCorpusProductHandoff({
   baseUrl,
   source: 'worldmonitor-tools',
@@ -6355,18 +6355,18 @@ ${renderCorpusProductHandoff({
   proLabel: 'Explore Pro airspace alerts',
 })}
       <h2>How to read the result</h2>
-      <p>“Normal” applies only to monitored airports with current source coverage. “Unknown” means telemetry was not available and is not counted as normal. Military-flight results are bounded observations, not an exhaustive count. They come from Penoptes’s five-minute snapshot of adsb.lol and Wingbits tracks, and from a direct OpenSky query only when that snapshot does not cover the selected box. For the worldwide count and other ways to watch, see <a href="${MILITARY_FLIGHTS_PATH}">live military flights</a>.</p>
+      <p>“Normal” applies only to monitored airports with current source coverage. “Unknown” means telemetry was not available and is not counted as normal. Military-flight results are bounded observations, not an exhaustive count. They come from Panoptes’s five-minute snapshot of adsb.lol and Wingbits tracks, and from a direct OpenSky query only when that snapshot does not cover the selected box. For the worldwide count and other ways to watch, see <a href="${MILITARY_FLIGHTS_PATH}">live military flights</a>.</p>
       <p class="source">Geographic filters: ${COUNTRY_BBOXES_PATH}. Live metrics: <code>/api/aviation/v1/list-airport-delays</code> and <code>/api/military/v1/list-military-flights</code>.</p>`;
   return pageDocument({
     baseUrl,
     path,
-    title: 'Airspace-Disruption Checker | Penoptes',
+    title: 'Airspace-Disruption Checker | Panoptes',
     description,
     lastmod,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'Penoptes airspace-disruption checker',
+      name: 'Panoptes airspace-disruption checker',
       description,
       url: absoluteUrl(baseUrl, path),
       applicationCategory: 'DataApplication',
@@ -6399,11 +6399,11 @@ function renderChangelogPage({ releases, pageIndex, totalPages, baseUrl, lastmod
     pageIndex + 1 < totalPages ? { rel: 'next', path: changelogPagePath(pageIndex + 1) } : null,
   ].filter(Boolean);
   const title = pageIndex === 0
-    ? 'Penoptes Changelog | Penoptes'
-    : `Penoptes Changelog Page ${pageIndex + 1} | Penoptes`;
-  const description = 'Release notes for every Penoptes version: new dashboard panels, data sources, API changes and bug fixes, listed by release date with version numbers.';
+    ? 'Panoptes Changelog | Panoptes'
+    : `Panoptes Changelog Page ${pageIndex + 1} | Panoptes`;
+  const description = 'Release notes for every Panoptes version: new dashboard panels, data sources, API changes and bug fixes, listed by release date with version numbers.';
   const body = `      <p class="eyebrow">Release notes</p>
-      <h1>Penoptes changelog</h1>
+      <h1>Panoptes changelog</h1>
       <p class="lede">${escapeHtml(description)}</p>
 ${releases.map((release) => `      <article class="card">
         <h2>${escapeHtml(release.label)}${release.date ? ` <small>${escapeHtml(release.date)}</small>` : ''}</h2>
@@ -6416,7 +6416,7 @@ ${release.bullets.map((bullet) => `          <li>${escapeHtml(bullet)}</li>`).jo
         ${pageIndex > 0 ? `<a class="card" href="${changelogPagePath(pageIndex - 1)}">Previous page</a>` : ''}
         ${pageIndex + 1 < totalPages ? `<a class="card" href="${changelogPagePath(pageIndex + 1)}">Next page</a>` : ''}
       </nav>
-      <p class="source" data-snapshot-source="${CHANGELOG_PATH}">Source: Penoptes release notes. Page ${pageIndex + 1} of ${totalPages}.</p>`;
+      <p class="source" data-snapshot-source="${CHANGELOG_PATH}">Source: Panoptes release notes. Page ${pageIndex + 1} of ${totalPages}.</p>`;
   return pageDocument({
     baseUrl,
     path,
@@ -6430,13 +6430,13 @@ ${release.bullets.map((bullet) => `          <li>${escapeHtml(bullet)}</li>`).jo
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Penoptes changelog',
+      name: 'Panoptes changelog',
       description,
       url: absoluteUrl(baseUrl, path),
       inLanguage: 'en-US',
       isPartOf: {
         '@type': 'CreativeWorkSeries',
-        name: 'Penoptes release notes',
+        name: 'Panoptes release notes',
       },
     },
     breadcrumbs: breadcrumbLd(baseUrl, [
@@ -6651,7 +6651,7 @@ function renderCrisisMapFigure(crisis, map, baseUrl) {
   const alt = `${place} war map: ${count} violent events recorded by UCDP from ${prettyDate(reading.windowStart)} to ${prettyDate(reading.windowEnd)}`;
   return `      <figure class="crisis-map" data-crisis-map>
         <a href="${escapeHtml(absoluteUrl(baseUrl, map.dashboardPath))}"><img src="${escapeHtml(map.path)}" width="${map.width}" height="${map.height}" alt="${escapeHtml(alt)}" fetchpriority="high" decoding="async"></a>
-        <figcaption><p class="crisis-map-legend">${legend}</p><p>${escapeHtml(count)} violent events recorded from <time datetime="${escapeHtml(reading.windowStart)}">${escapeHtml(prettyDate(reading.windowStart))}</time> to <time datetime="${escapeHtml(reading.windowEnd)}">${escapeHtml(prettyDate(reading.windowEnd))}</time>, the newest 30 days in the <a href="https://ucdp.uu.se/downloads/">UCDP candidate events</a> release.${escapeHtml(drawn)} Dot size shows reported deaths. Map drawn from the Penoptes snapshot of <time datetime="${escapeHtml(map.capturedAt)}">${escapeHtml(prettyDate(map.capturedAt))}</time>.</p><p><a href="${escapeHtml(absoluteUrl(baseUrl, map.dashboardPath))}">Open this area on the live map →</a></p></figcaption>
+        <figcaption><p class="crisis-map-legend">${legend}</p><p>${escapeHtml(count)} violent events recorded from <time datetime="${escapeHtml(reading.windowStart)}">${escapeHtml(prettyDate(reading.windowStart))}</time> to <time datetime="${escapeHtml(reading.windowEnd)}">${escapeHtml(prettyDate(reading.windowEnd))}</time>, the newest 30 days in the <a href="https://ucdp.uu.se/downloads/">UCDP candidate events</a> release.${escapeHtml(drawn)} Dot size shows reported deaths. Map drawn from the Panoptes snapshot of <time datetime="${escapeHtml(map.capturedAt)}">${escapeHtml(prettyDate(map.capturedAt))}</time>.</p><p><a href="${escapeHtml(absoluteUrl(baseUrl, map.dashboardPath))}">Open this area on the live map →</a></p></figcaption>
       </figure>`;
 }
 

@@ -38,7 +38,7 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
 
   describe('connect-src HTTPS suppression (policy-aware)', () => {
     it('suppresses HTTPS connect-src when CSP allows https:', () => {
-      assert.ok(suppress('enforce', 'connect-src', 'https://api.penoptes.space/api/oref-alerts', '', true));
+      assert.ok(suppress('enforce', 'connect-src', 'https://api.panoptes.space/api/oref-alerts', '', true));
     });
 
     it('suppresses HTTPS connect-src for tilecache.rainviewer.com', () => {
@@ -58,7 +58,7 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
     });
 
     it('does NOT suppress HTTPS connect-src when CSP does not allow https:', () => {
-      assert.ok(!suppress('enforce', 'connect-src', 'https://api.penoptes.space/api/oref-alerts', '', false));
+      assert.ok(!suppress('enforce', 'connect-src', 'https://api.panoptes.space/api/oref-alerts', '', false));
     });
 
     it('does NOT suppress HTTP connect-src even when CSP allows https:', () => {
@@ -126,17 +126,17 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
     });
 
     it('does NOT suppress http default-src block to our own host (real mixed-content regression)', () => {
-      assert.ok(!suppress('enforce', 'default-src', 'http://app.penoptes.space/asset.json', '', false));
-      assert.ok(!suppress('enforce', 'default-src', 'http://penoptes.space/asset.json', '', false));
+      assert.ok(!suppress('enforce', 'default-src', 'http://app.panoptes.space/asset.json', '', false));
+      assert.ok(!suppress('enforce', 'default-src', 'http://panoptes.space/asset.json', '', false));
     });
 
     it('does NOT suppress an https default-src block (still potential signal)', () => {
       assert.ok(!suppress('enforce', 'default-src', 'https://prefetch.example.com/page', '', false));
     });
 
-    it('does NOT let a penoptes.space suffix-spoof lookalike bypass the first-party gate', () => {
-      // penoptes.space.evil.com is third-party → http block IS suppressed (it is not us).
-      assert.ok(suppress('enforce', 'default-src', 'http://penoptes.space.evil.com/x', '', false));
+    it('does NOT let a panoptes.space suffix-spoof lookalike bypass the first-party gate', () => {
+      // panoptes.space.evil.com is third-party → http block IS suppressed (it is not us).
+      assert.ok(suppress('enforce', 'default-src', 'http://panoptes.space.evil.com/x', '', false));
     });
   });
 
@@ -168,7 +168,7 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
     });
 
     it('suppresses blob: URI', () => {
-      assert.ok(suppress('enforce', 'worker-src', 'blob:https://app.penoptes.space/abc', '', false));
+      assert.ok(suppress('enforce', 'worker-src', 'blob:https://app.panoptes.space/abc', '', false));
     });
 
     it('suppresses eval', () => {
@@ -489,7 +489,7 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
       // Verbatim production value: 23 events from one Chrome 153 / Windows user
       // on /dashboard, breadcrumbs showing an injected server-side GTM tag
       // (stape.io) that the app does not ship. Our form-action is 'self' plus
-      // api.penoptes.space, and no first-party code submits to Meta.
+      // api.panoptes.space, and no first-party code submits to Meta.
       assert.ok(suppress('enforce', 'form-action', 'https://www.facebook.com/tr/', '', false));
       assert.ok(suppress('enforce', 'form-action', 'https://www.facebook.com/tr', '', false));
       assert.ok(suppress('enforce', 'form-action', 'https://www.facebook.com:443/tr/', '', false));
@@ -512,12 +512,12 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
     });
 
     it('suppresses manifest.webmanifest', () => {
-      assert.ok(suppress('enforce', 'default-src', 'https://app.penoptes.space/manifest.webmanifest', '', false));
+      assert.ok(suppress('enforce', 'default-src', 'https://app.panoptes.space/manifest.webmanifest', '', false));
     });
 
     it('suppresses third-party stylesheet injection from cdn.jsdelivr.net (style-src-elem)', () => {
       // WORLDMONITOR-J0: extension/bookmarklet injecting antd@4 CSS on
-      // finance.penoptes.space — 270 events / 26 users. We never load
+      // finance.panoptes.space — 270 events / 26 users. We never load
       // CSS from jsDelivr (only JSON atlases + chart.js JS).
       assert.ok(suppress('enforce', 'style-src-elem', 'https://cdn.jsdelivr.net/npm/antd@4/dist/antd.min.css', '', false));
     });
@@ -799,8 +799,8 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
       // http:, so no https: policy state can reach them; `uc.cn` and `uc.gre`
       // appear nowhere in our sources.
       for (const allowsHttps of [true, false]) {
-        assert.ok(suppress('enforce', 'connect-src', 'http://uc.gre/pass/uc_gre_ad_buss/plugin.php?uc_param_str=cpfrvelakt&namespace=bottom-ad-i18n&domain=app.penoptes.space&isMaxcms=false', '', allowsHttps, FIRST_PARTY_CONVEX));
-        assert.ok(suppress('enforce', 'connect-src', 'http://gj.track.uc.cn/collect?uc_param_str=cpfrveladnkt&appid=4e54ac8a118f&lt=event&e_c=bottom_ad&e_a=index&e_n=req_pp_fail&domain=app.penoptes.space', '', allowsHttps, FIRST_PARTY_CONVEX));
+        assert.ok(suppress('enforce', 'connect-src', 'http://uc.gre/pass/uc_gre_ad_buss/plugin.php?uc_param_str=cpfrvelakt&namespace=bottom-ad-i18n&domain=app.panoptes.space&isMaxcms=false', '', allowsHttps, FIRST_PARTY_CONVEX));
+        assert.ok(suppress('enforce', 'connect-src', 'http://gj.track.uc.cn/collect?uc_param_str=cpfrveladnkt&appid=4e54ac8a118f&lt=event&e_c=bottom_ad&e_a=index&e_n=req_pp_fail&domain=app.panoptes.space', '', allowsHttps, FIRST_PARTY_CONVEX));
       }
     });
 
@@ -810,7 +810,7 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
       assert.ok(!suppress('enforce', 'connect-src', 'http://notuc.cn/collect', '', false, FIRST_PARTY_CONVEX));
       assert.ok(!suppress('enforce', 'script-src-elem', 'http://gj.track.uc.cn/sdk.js', '', false, FIRST_PARTY_CONVEX));
       // A real mixed-content regression on our own API must still report.
-      assert.ok(!suppress('enforce', 'connect-src', 'http://api.penoptes.space/api/oref-alerts', '', true, FIRST_PARTY_CONVEX));
+      assert.ok(!suppress('enforce', 'connect-src', 'http://api.panoptes.space/api/oref-alerts', '', true, FIRST_PARTY_CONVEX));
     });
 
     it('does NOT suppress first-party script-src blocks that share the cross-origin shape (WORLDMONITOR-HP history)', () => {
@@ -818,8 +818,8 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
       // like the HeyTap script, but they are OUR scripts failing to carry the
       // nonce forward — a real defect the vendor pin must not swallow. Both
       // shapes appear in HP's own June/July history.
-      assert.ok(!suppress('enforce', 'script-src-elem', 'https://clerk.penoptes.space/npm/@clerk/ui@1/dist/ui.browser.js', '', false, FIRST_PARTY_CONVEX));
-      assert.ok(!suppress('enforce', 'script-src-elem', 'https://app.penoptes.space/assets/locale-zh-Bl6_8Wci.js', '', false, FIRST_PARTY_CONVEX));
+      assert.ok(!suppress('enforce', 'script-src-elem', 'https://clerk.panoptes.space/npm/@clerk/ui@1/dist/ui.browser.js', '', false, FIRST_PARTY_CONVEX));
+      assert.ok(!suppress('enforce', 'script-src-elem', 'https://app.panoptes.space/assets/locale-zh-Bl6_8Wci.js', '', false, FIRST_PARTY_CONVEX));
     });
 
     it('suppresses frame-src for Zscaler corporate proxy injection', () => {
@@ -892,20 +892,20 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
     // both `'self'` and `https:` from img-src in the user's effective policy,
     // causing browsers to block our own favicon and panel icons even though our
     // policy (`img-src 'self' data: blob: https:`) allows them (WORLDMONITOR-JP).
-    it('suppresses img-src to apex penoptes.space (favicon)', () => {
-      assert.ok(suppress('enforce', 'img-src', 'https://penoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
+    it('suppresses img-src to apex panoptes.space (favicon)', () => {
+      assert.ok(suppress('enforce', 'img-src', 'https://panoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('suppresses img-src to app.penoptes.space (production favicon, WORLDMONITOR-JP)', () => {
-      assert.ok(suppress('enforce', 'img-src', 'https://app.penoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
+    it('suppresses img-src to app.panoptes.space (production favicon, WORLDMONITOR-JP)', () => {
+      assert.ok(suppress('enforce', 'img-src', 'https://app.panoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('suppresses img-src to finance.penoptes.space subdomain', () => {
-      assert.ok(suppress('enforce', 'img-src', 'https://finance.penoptes.space/favico/finance/apple-touch-icon.png', '', false, FIRST_PARTY_CONVEX));
+    it('suppresses img-src to finance.panoptes.space subdomain', () => {
+      assert.ok(suppress('enforce', 'img-src', 'https://finance.panoptes.space/favico/finance/apple-touch-icon.png', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('suppresses img-src to tech.penoptes.space subdomain', () => {
-      assert.ok(suppress('enforce', 'img-src', 'https://tech.penoptes.space/favico/tech/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
+    it('suppresses img-src to tech.panoptes.space subdomain', () => {
+      assert.ok(suppress('enforce', 'img-src', 'https://tech.panoptes.space/favico/tech/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
     });
 
     // Clerk avatar CDN — the only cross-origin image host our UI loads (the
@@ -940,26 +940,26 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
       assert.ok(!suppress('enforce', 'img-src', 'https://malicious.example.com/tracker.gif', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('does NOT suppress img-src to suffix-spoof lookalike `penoptes.space.evil.com`', () => {
+    it('does NOT suppress img-src to suffix-spoof lookalike `panoptes.space.evil.com`', () => {
       // Endswith check uses a leading `.` so attacker-controlled lookalikes
-      // (`penoptes.space.evil.com`, `not-penoptes.space`) are not whitelisted.
-      assert.ok(!suppress('enforce', 'img-src', 'https://penoptes.space.evil.com/pixel.gif', '', false, FIRST_PARTY_CONVEX));
+      // (`panoptes.space.evil.com`, `not-panoptes.space`) are not whitelisted.
+      assert.ok(!suppress('enforce', 'img-src', 'https://panoptes.space.evil.com/pixel.gif', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('does NOT suppress img-src to prefix-spoof `not-penoptes.space`', () => {
-      assert.ok(!suppress('enforce', 'img-src', 'https://not-penoptes.space/pixel.gif', '', false, FIRST_PARTY_CONVEX));
+    it('does NOT suppress img-src to prefix-spoof `not-panoptes.space`', () => {
+      assert.ok(!suppress('enforce', 'img-src', 'https://not-panoptes.space/pixel.gif', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('does NOT suppress connect-src to penoptes.space (rule is scoped to img-src)', () => {
+    it('does NOT suppress connect-src to panoptes.space (rule is scoped to img-src)', () => {
       // First-party img-src rule must not bleed into other directives.
       // A real connect-src regression to our own host must still surface.
-      assert.ok(!suppress('enforce', 'connect-src', 'https://api.penoptes.space/api/health', '', false, FIRST_PARTY_CONVEX));
+      assert.ok(!suppress('enforce', 'connect-src', 'https://api.panoptes.space/api/health', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('does NOT suppress script-src to penoptes.space (rule is scoped to img-src)', () => {
+    it('does NOT suppress script-src to panoptes.space (rule is scoped to img-src)', () => {
       // A script-src block on our own host indicates a real CSP regression
       // we want to see — must not be swallowed by the img-src rule.
-      assert.ok(!suppress('enforce', 'script-src', 'https://app.penoptes.space/assets/main-abc.js', '', false, FIRST_PARTY_CONVEX));
+      assert.ok(!suppress('enforce', 'script-src', 'https://app.panoptes.space/assets/main-abc.js', '', false, FIRST_PARTY_CONVEX));
     });
 
     // Mixed-content / wrong-scheme regression guard. Our CSP only allows `https:`
@@ -967,17 +967,17 @@ describe('CSP violation filter (shouldSuppressCspViolation)', () => {
     // first-party host would be blocked by the browser. The first-party host
     // suppression MUST NOT hide that signal — it requires `https:` explicitly.
     it('does NOT suppress http:// img-src to our own apex (mixed-content regression must surface)', () => {
-      assert.ok(!suppress('enforce', 'img-src', 'http://penoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
+      assert.ok(!suppress('enforce', 'img-src', 'http://panoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('does NOT suppress http:// img-src to a penoptes.space subdomain', () => {
-      assert.ok(!suppress('enforce', 'img-src', 'http://app.penoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
+    it('does NOT suppress http:// img-src to a panoptes.space subdomain', () => {
+      assert.ok(!suppress('enforce', 'img-src', 'http://app.panoptes.space/favico/favicon-32x32.png', '', false, FIRST_PARTY_CONVEX));
     });
 
-    it('does NOT suppress ws:// img-src to a penoptes.space subdomain (only https: is whitelisted)', () => {
+    it('does NOT suppress ws:// img-src to a panoptes.space subdomain (only https: is whitelisted)', () => {
       // ws:// is not a valid img source but a malformed reference could trigger
       // a violation; protocol gate must reject anything other than https:.
-      assert.ok(!suppress('enforce', 'img-src', 'ws://app.penoptes.space/socket', '', false, FIRST_PARTY_CONVEX));
+      assert.ok(!suppress('enforce', 'img-src', 'ws://app.panoptes.space/socket', '', false, FIRST_PARTY_CONVEX));
     });
   });
 

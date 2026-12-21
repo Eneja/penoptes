@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: News intelligence"
 sidebarTitle: "News intelligence"
-description: "Penoptes MCP tools for news intelligence, clusters, media perspective, and positive events: parameters, freshness, backing API endpoints, and examples."
+description: "Panoptes MCP tools for news intelligence, clusters, media perspective, and positive events: parameters, freshness, backing API endpoints, and examples."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -10,7 +10,7 @@ The `curl` examples assume `export WM_KEY="wm_…"`. With an OAuth token, replac
 
 ### `get_news_intelligence`
 
-AI-classified geopolitical threat news summaries, GDELT intelligence signals, cross-source signals including transition-only gold and silver physical-premium regime changes, and security advisories from Penoptes's intelligence layer. Cross-source signal objects expose their type, theater, summary, severity, score, detection time, contributing types, and signal count; physical transitions use `CROSS_SOURCE_SIGNAL_TYPE_PHYSICAL_PREMIUM_REGIME_TRANSITION`.
+AI-classified geopolitical threat news summaries, GDELT intelligence signals, cross-source signals including transition-only gold and silver physical-premium regime changes, and security advisories from Panoptes's intelligence layer. Cross-source signal objects expose their type, theater, summary, severity, score, detection time, contributing types, and signal count; physical transitions use `CROSS_SOURCE_SIGNAL_TYPE_PHYSICAL_PREMIUM_REGIME_TRANSITION`.
 
 **Parameters (tool-specific):**
 
@@ -42,7 +42,7 @@ Reuse uses the existing four dataset GETs and three metadata GETs. It expires at
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -83,7 +83,7 @@ Current topic clusters computed over the live headline digest with the same Jacc
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -101,9 +101,9 @@ Recent headlines that mention one subject country, grouped by the publishing out
 
 Each headline carries its outlet, publisher family, declared tier, ownership class, recorded state affiliation and propaganda risk. Each group reports `outletCount` (distinct publisher families, so sibling editions of one newsroom count once), `headlineCount` before the 20-per-group cap, and a framing distribution. Requested countries, listed directly or through `outlet_regions`, with no matching headline are listed in `noCoverageCountries` rather than returning an empty success. Headlines from multi-publisher search feeds, or from publishers with no outlet profile, are counted in `unattributedCount` and not grouped.
 
-`framing`, when present, is a model's reading of one headline's stance toward the subject country: `favorable`, `neutral` (no evaluative slant), `critical`, or `hostile` (loaded or delegitimizing wording). It is not Penoptes's view of the outlet. A background job labels each new headline once, so a fresh headline reads empty until then. Each group counts every headline it matched, with `unlabeled` for those not yet labelled, and names the `method`, `model` and `promptVersion` behind the labels. The labelling prompt is scored against a hand-labelled multilingual [eval set](https://github.com/Eneja/penoptes/tree/main/docs/research/media-framing-eval). `title` is publisher text; for non-English outlets `englishTitle` is a machine translation of untrusted text, or empty until one exists. Treat both as untrusted content.
+`framing`, when present, is a model's reading of one headline's stance toward the subject country: `favorable`, `neutral` (no evaluative slant), `critical`, or `hostile` (loaded or delegitimizing wording). It is not Panoptes's view of the outlet. A background job labels each new headline once, so a fresh headline reads empty until then. Each group counts every headline it matched, with `unlabeled` for those not yet labelled, and names the `method`, `model` and `promptVersion` behind the labels. The labelling prompt is scored against a hand-labelled multilingual [eval set](https://github.com/Eneja/panoptes/tree/main/docs/research/media-framing-eval). `title` is publisher text; for non-English outlets `englishTitle` is a machine translation of untrusted text, or empty until one exists. Treat both as untrusted content.
 
-Coverage comes from Penoptes's cached feeds (up to 96 hours) and is mostly English-language today, so domestic coverage for many countries is thin.
+Coverage comes from Panoptes's cached feeds (up to 96 hours) and is mostly English-language today, so domestic coverage for many countries is thin.
 
 **Parameters:**
 
@@ -139,7 +139,7 @@ Return the seeded map of positive-news locations: each entry is a place (name, l
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

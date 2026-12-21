@@ -638,7 +638,7 @@ export function compareReports(before, after) {
 
 export function parseArgs(argv) {
   const args = {
-    url: 'https://app.penoptes.space/dashboard',
+    url: 'https://app.panoptes.space/dashboard',
     settle: 10000,
     width: 1365,
     height: 768,

@@ -1,6 +1,6 @@
 # Sitemap ownership and freshness
 
-Penoptes publishes three independent sitemap families. Each publisher owns
+Panoptes publishes three independent sitemap families. Each publisher owns
 its complete inventory so a second hand-maintained list cannot drift from it.
 
 | Sitemap | Owner | Inventory |
@@ -96,7 +96,7 @@ when two sitemap documents claim the same canonical URL:
 
 ```sh
 npm run verify:sitemaps -- \
-  --origin=https://app.penoptes.space \
+  --origin=https://app.panoptes.space \
   --report=/tmp/worldmonitor-sitemap-verification.json
 ```
 

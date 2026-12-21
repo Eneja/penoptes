@@ -43,7 +43,7 @@ const translateRequest = (provider: string) => ({
 
 // No x-user-id: the gateway did not resolve this caller.
 const ctx = () => ({
-  request: new Request("https://app.penoptes.space/api/news/v1/summarize-article", {
+  request: new Request("https://app.panoptes.space/api/news/v1/summarize-article", {
     headers: { Authorization: "Bearer clerk-session-token" },
   }),
   pathParams: {},

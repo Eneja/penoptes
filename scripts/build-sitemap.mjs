@@ -13,7 +13,7 @@ import {
   landingHreflangCluster,
 } from '../shared/indexable-landing-locales.ts';
 
-export const SITE_ORIGIN = 'https://app.penoptes.space';
+export const SITE_ORIGIN = 'https://app.panoptes.space';
 
 /**
  * Local URL-set filename. The root /sitemap.xml is the index; crawlers and
@@ -112,7 +112,7 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
     'pro-test/src/locales',
     'src/config/products.ts',
   ]),
-  // No /mcp entry: https://penoptes.space/mcp is the bare-apex Streamable
+  // No /mcp entry: https://panoptes.space/mcp is the bare-apex Streamable
   // HTTP transport endpoint (Cache-Control: no-store), not a www content page.
   // Human/search discovery belongs on /agent/ and /docs/mcp-overview; agents
   // discover /mcp via /.well-known/mcp/server-card.json, Link headers, and
@@ -124,23 +124,23 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
     'public/trust/index.html',
     'public/trust/trust.js',
   ]),
-  route('https://tech.penoptes.space/dashboard', 'dashboard-variant', [
+  route('https://tech.panoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://finance.penoptes.space/dashboard', 'dashboard-variant', [
+  route('https://finance.panoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://commodity.penoptes.space/dashboard', 'dashboard-variant', [
+  route('https://commodity.panoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://happy.penoptes.space/dashboard', 'dashboard-variant', [
+  route('https://happy.panoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),
-  route('https://energy.penoptes.space/dashboard', 'dashboard-variant', [
+  route('https://energy.panoptes.space/dashboard', 'dashboard-variant', [
     ...DASHBOARD_MATERIAL_SOURCES,
     'src/config/panels.ts',
   ]),

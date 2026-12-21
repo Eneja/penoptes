@@ -34,9 +34,9 @@
     ],
     "seenIn": "gdelt",
     "score": 24,
-    "why": "6 sites ran the identical headline; Penoptes counts them as 1 publisher (thin-grounding)."
+    "why": "6 sites ran the identical headline; Panoptes counts them as 1 publisher (thin-grounding)."
   },
-  "script": "Here is a headline that ran yesterday: \"Trump Announces Diesel Deal With Russia.\" Penoptes found it on six different radio station websites. KFBK. KOGO. KFYR. WLTP. WJNO. Big WAAX. Six mastheads. Six web addresses. The same words, word for word. Penoptes traces them back, and counts one publisher: iHeart, publishing one piece of copy. Six headlines. One source. Now, the announcement itself is real, though whether the diesel arrives is another question. The BBC, the Financial Times, CNBC and NBC each reported it on their own. That is what corroboration looks like. Six stations repeating one script is not. A headline in six places with one source is still one source.",
+  "script": "Here is a headline that ran yesterday: \"Trump Announces Diesel Deal With Russia.\" Panoptes found it on six different radio station websites. KFBK. KOGO. KFYR. WLTP. WJNO. Big WAAX. Six mastheads. Six web addresses. The same words, word for word. Panoptes traces them back, and counts one publisher: iHeart, publishing one piece of copy. Six headlines. One source. Now, the announcement itself is real, though whether the diesel arrives is another question. The BBC, the Financial Times, CNBC and NBC each reported it on their own. That is what corroboration looks like. Six stations repeating one script is not. A headline in six places with one source is still one source.",
   "pinnedAt": "2026-10-09T21:30:00Z",
-  "provenance": "GDELT articles returned by get_news_intelligence on 2026-10-09 ~21:00 UTC; the corroborating newsrooms come from get_news_clusters query=diesel at the same time. See snapshots/2026-10-09T21-10-10Z.json. Publisher count from Penoptes briefGroundingPublisherCount."
+  "provenance": "GDELT articles returned by get_news_intelligence on 2026-10-09 ~21:00 UTC; the corroborating newsrooms come from get_news_clusters query=diesel at the same time. See snapshots/2026-10-09T21-10-10Z.json. Publisher count from Panoptes briefGroundingPublisherCount."
 }

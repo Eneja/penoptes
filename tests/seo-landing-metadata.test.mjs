@@ -44,7 +44,7 @@ describe('reported landing-page SEO metadata', () => {
     assertDescription('glossary index', glossaryDescription);
     assert.equal(
       glossaryHead({ term: 'Country Instability Index', abbr: 'CII', short: 'Short.' }).title,
-      'CII Definition | Penoptes',
+      'CII Definition | Panoptes',
       'abbreviated glossary terms must use compact definition titles',
     );
   });
@@ -70,7 +70,7 @@ describe('reported landing-page SEO metadata', () => {
     assertDescription('Pro', proDescription);
     assertTitle('built Pro', builtProTitle);
     assertDescription('built Pro', builtProDescription);
-    assert.equal(proLocale.meta.title, 'Penoptes Pro | AI Intelligence & MCP');
+    assert.equal(proLocale.meta.title, 'Panoptes Pro | AI Intelligence & MCP');
     assertDescription('Pro locale', proLocale.meta.description);
     assertDescription('English sandbox', englishSandboxDescription);
     assertDescription('Chinese sandbox', sandboxDescription);
@@ -83,10 +83,10 @@ describe('reported landing-page SEO metadata', () => {
   it('keeps the homepage snippet brand-first, bounded, and identical on every emission', () => {
     const welcomeHtml = source('pro-test/welcome.html');
     const welcomeLocale = JSON.parse(source('pro-test/src/locales/en.json')).welcome.meta;
-    const expectedTitle = 'Penoptes: Invite-Only Geopolitical Intelligence Dashboard';
-    const expectedDescription = 'Monitor the situation live: Penoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server.';
+    const expectedTitle = 'Panoptes: Invite-Only Geopolitical Intelligence Dashboard';
+    const expectedDescription = 'Monitor the situation live: Panoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server.';
 
-    assert.match(welcomeLocale.title, /^Penoptes: /, 'the homepage title must lead with the brand');
+    assert.match(welcomeLocale.title, /^Panoptes: /, 'the homepage title must lead with the brand');
     assertTitle('homepage locale', welcomeLocale.title);
     assertDescription('homepage locale', welcomeLocale.description);
     assert.ok(

@@ -85,7 +85,7 @@ function createHandler(options: { handlerCdnCacheHeader?: string; publicRouteBod
 
 async function requestPublicRoute(origin: string) {
   const handler = createHandler();
-  return handler(new Request('https://penoptes.space/api/market/v1/list-gulf-quotes', {
+  return handler(new Request('https://panoptes.space/api/market/v1/list-gulf-quotes', {
     headers: { Origin: origin, 'X-WorldMonitor-Key': sessionToken },
   }));
 }
@@ -96,18 +96,18 @@ function assertNoSharedCacheHeaders(res: Response) {
 }
 
 describe('gateway CDN origin policy', () => {
-  it('keeps per-origin CORS without shared CDN caching for session-bearing penoptes.space GETs', async () => {
-    const res = await requestPublicRoute('https://penoptes.space');
+  it('keeps per-origin CORS without shared CDN caching for session-bearing panoptes.space GETs', async () => {
+    const res = await requestPublicRoute('https://panoptes.space');
     assert.equal(res.status, 200);
-    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space');
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://panoptes.space');
     assert.equal(res.headers.get('Vary'), 'Origin');
     assertNoSharedCacheHeaders(res);
   });
 
   it('keeps per-origin CORS without shared CDN caching for session-bearing production subdomain GETs', async () => {
-    const res = await requestPublicRoute('https://tech.penoptes.space');
+    const res = await requestPublicRoute('https://tech.panoptes.space');
     assert.equal(res.status, 200);
-    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://tech.penoptes.space');
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://tech.panoptes.space');
     assert.equal(res.headers.get('Vary'), 'Origin');
     assertNoSharedCacheHeaders(res);
   });
@@ -146,7 +146,7 @@ describe('gateway CDN origin policy', () => {
     const origin = 'tauri://localhost';
     process.env.WORLDMONITOR_VALID_KEYS = 'real-key-123';
     const handler = createHandler();
-    const res = await handler(new Request('https://penoptes.space/api/market/v1/list-gulf-quotes', {
+    const res = await handler(new Request('https://panoptes.space/api/market/v1/list-gulf-quotes', {
       headers: {
         Origin: origin,
         'X-WorldMonitor-Key': 'real-key-123',
@@ -159,9 +159,9 @@ describe('gateway CDN origin policy', () => {
   });
 
   it('preserves CDN caching for explicit anonymous public no-auth GETs', async () => {
-    const origin = 'https://penoptes.space';
+    const origin = 'https://panoptes.space';
     const handler = createHandler();
-    const res = await handler(new Request('https://penoptes.space/api/intelligence/v1/get-china-decision-signals', {
+    const res = await handler(new Request('https://panoptes.space/api/intelligence/v1/get-china-decision-signals', {
       headers: { Origin: origin },
     }));
     assert.equal(res.status, 200);
@@ -179,8 +179,8 @@ describe('gateway CDN origin policy', () => {
     it(`CDN-shields the exact caller-invariant public RPC variant: ${path}`, async () => {
       allowRateAdmission();
       const handler = createHandler();
-      const res = await handler(new Request(`https://penoptes.space${path}`, {
-        headers: { Origin: 'https://penoptes.space' },
+      const res = await handler(new Request(`https://panoptes.space${path}`, {
+        headers: { Origin: 'https://panoptes.space' },
       }));
 
       assert.equal(res.status, 200);
@@ -190,9 +190,9 @@ describe('gateway CDN origin policy', () => {
     it(`keeps the public RPC response invariant when credentials are attached: ${path}`, async () => {
       allowRateAdmission();
       const handler = createHandler();
-      const res = await handler(new Request(`https://penoptes.space${path}`, {
+      const res = await handler(new Request(`https://panoptes.space${path}`, {
         headers: {
-          Origin: 'https://penoptes.space',
+          Origin: 'https://panoptes.space',
           'X-WorldMonitor-Key': sessionToken,
         },
       }));
@@ -214,8 +214,8 @@ describe('gateway CDN origin policy', () => {
     it(`CDN-shields the public RPC variant when the router echoes ?rpc=: ${path}`, async () => {
       allowRateAdmission();
       const handler = createHandler();
-      const res = await handler(new Request(`https://penoptes.space${path}&rpc=${rpc}`, {
-        headers: { Origin: 'https://penoptes.space' },
+      const res = await handler(new Request(`https://panoptes.space${path}&rpc=${rpc}`, {
+        headers: { Origin: 'https://panoptes.space' },
       }));
 
       assert.equal(res.status, 200);
@@ -248,8 +248,8 @@ describe('gateway CDN origin policy', () => {
       '/api/displacement/v1/get-displacement-summary?flow_limit=50&public=1&rpc=bogus',
       '/api/displacement/v1/get-displacement-summary?flow_limit=50&public=1&rpc=list-feed-digest',
     ]) {
-      const res = await handler(new Request(`https://penoptes.space${path}`, {
-        headers: { Origin: 'https://penoptes.space' },
+      const res = await handler(new Request(`https://panoptes.space${path}`, {
+        headers: { Origin: 'https://panoptes.space' },
       }));
       assert.equal(res.status, 401, path);
       assertNoSharedCacheHeaders(res);
@@ -257,11 +257,11 @@ describe('gateway CDN origin policy', () => {
   });
 
   it('skips CDN caching for degraded dataAvailable=false 200 responses', async () => {
-    const origin = 'https://penoptes.space';
+    const origin = 'https://panoptes.space';
     const handler = createHandler({
       publicRouteBody: { events: [], fetchedAt: 0, dataAvailable: false },
     });
-    const res = await handler(new Request('https://penoptes.space/api/intelligence/v1/get-china-decision-signals?_debug=1', {
+    const res = await handler(new Request('https://panoptes.space/api/intelligence/v1/get-china-decision-signals?_debug=1', {
       headers: { Origin: origin },
     }));
     const body = await res.json();
@@ -278,8 +278,8 @@ describe('gateway CDN origin policy', () => {
     const handler = createHandler({
       handlerCdnCacheHeader: 'public, s-maxage=9999, stale-while-revalidate=9999',
     });
-    const res = await handler(new Request('https://penoptes.space/api/market/v1/list-gulf-quotes', {
-      headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': sessionToken },
+    const res = await handler(new Request('https://panoptes.space/api/market/v1/list-gulf-quotes', {
+      headers: { Origin: 'https://panoptes.space', 'X-WorldMonitor-Key': sessionToken },
     }));
 
     assert.equal(res.status, 200);
@@ -288,7 +288,7 @@ describe('gateway CDN origin policy', () => {
 
   it('still blocks disallowed origins before route handling', async () => {
     const handler = createHandler();
-    const res = await handler(new Request('https://penoptes.space/api/market/v1/list-gulf-quotes', {
+    const res = await handler(new Request('https://panoptes.space/api/market/v1/list-gulf-quotes', {
       headers: { Origin: 'https://evil.example.com' },
     }));
     assert.equal(res.status, 403);
@@ -301,29 +301,29 @@ describe('gateway CDN origin policy', () => {
     // Use a premium route without its own fail-closed provider budget. The
     // analyze-stock limiter is covered separately by the rate-limit contract;
     // this test is scoped to premium auth and CDN behavior with Redis absent.
-    const noCreds = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
-      headers: { Origin: 'https://penoptes.space' },
+    const noCreds = await handler(new Request('https://panoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
+      headers: { Origin: 'https://panoptes.space' },
     }));
     assert.equal(noCreds.status, 401);
     assert.equal(noCreds.headers.get('Cache-Control'), 'no-store');
 
-    const withKey = await handler(new Request('https://penoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
+    const withKey = await handler(new Request('https://panoptes.space/api/resilience/v1/get-resilience-score?countryCode=US', {
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         'X-WorldMonitor-Key': 'real-key-123',
       },
     }));
     assert.equal(withKey.status, 200);
-    assert.equal(withKey.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space');
+    assert.equal(withKey.headers.get('Access-Control-Allow-Origin'), 'https://panoptes.space');
     assert.equal(withKey.headers.get('Vary'), 'Origin');
     assert.equal(withKey.headers.get('CDN-Cache-Control'), null, 'premium endpoints must NOT have CDN caching');
   });
 
   it('fails closed before unknown wm_ validation when the pre-auth limiter is unavailable', async () => {
     const handler = createHandler();
-    const res = await handler(new Request('https://penoptes.space/api/market/v1/list-gulf-quotes', {
+    const res = await handler(new Request('https://panoptes.space/api/market/v1/list-gulf-quotes', {
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         'X-WorldMonitor-Key': 'wm_revoked_or_unknown_key',
       },
     }));
@@ -338,9 +338,9 @@ describe('gateway CDN origin policy', () => {
 
   it('fails closed before unknown wm_ validation on premium RPCs when the limiter is unavailable', async () => {
     const handler = createHandler();
-    const res = await handler(new Request('https://penoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
+    const res = await handler(new Request('https://panoptes.space/api/market/v1/analyze-stock?symbol=AAPL', {
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         'X-WorldMonitor-Key': 'wm_revoked_or_unknown_key',
       },
     }));

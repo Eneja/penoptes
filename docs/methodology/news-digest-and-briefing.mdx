@@ -1,6 +1,6 @@
 ---
 title: "News Digest and Briefing Methodology"
-description: "How Penoptes collects RSS/Atom feeds, classifies news, scores importance, tracks stories, filters briefs, uses LLMs, and controls bias."
+description: "How Panoptes collects RSS/Atom feeds, classifies news, scores importance, tracks stories, filters briefs, uses LLMs, and controls bias."
 ---
 
 _Methodology based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Published revisions are recorded in the [corrections log](/corrections)._
@@ -61,7 +61,7 @@ Every one of those mechanisms is documented on this page.
 ## Scope
 
 This page is the canonical public methodology for the news-feed digest,
-daily digest notifications, and Penoptes Brief. It covers the automated
+daily digest notifications, and Panoptes Brief. It covers the automated
 pipeline that turns RSS/Atom feeds into ranked panel items, persisted story
 tracks, digest notifications, and the personalised editorial brief.
 
@@ -77,7 +77,7 @@ The accepted digest variants are:
 | `finance` | Market, policy, derivatives, forex, crypto, central-bank, and institutional streams. |
 | `happy` | Constructive-news streams for conservation, science, philanthropy, progress, events, and positive public action. |
 | `commodity` | Commodity, mining, energy, shipping, agriculture, metals, and policy streams. |
-| `energy` | Energy headlines, oil and gas markets, and supply-chain chokepoints for `energy.penoptes.space`, cached under `news:digest:v1:energy:{lang}`. |
+| `energy` | Energy headlines, oil and gas markets, and supply-chain chokepoints for `energy.panoptes.space`, cached under `news:digest:v1:energy:{lang}`. |
 
 `listFeedDigest` accepts only the variants above and normalises any other
 request to `full`. The edition list is derived from the catalog's server
@@ -442,7 +442,7 @@ The classify-cache path can update category/severity, but only within the
 historical-marker, high-confidence critical, and `+2` upgrade-cap controls
 described above.
 
-Penoptes Brief uses two LLM surfaces:
+Panoptes Brief uses two LLM surfaces:
 
 - Digest prose (`brief:llm:digest:v9`) produces a JSON lead, thread list,
   signals, and `rankedStoryHashes` from the visible story pool.

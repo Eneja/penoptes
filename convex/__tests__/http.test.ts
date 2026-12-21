@@ -65,7 +65,7 @@ function makePost(expectedSyncVersion: number): RequestInit {
   return {
     method: "POST",
     headers: {
-      Origin: "https://penoptes.space",
+      Origin: "https://panoptes.space",
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -95,7 +95,7 @@ describe("/api/user-prefs Convex HTTP action", () => {
 
     const res = await t.fetch("/api/user-prefs", {
       method: "OPTIONS",
-      headers: { Origin: "https://penoptes.space" },
+      headers: { Origin: "https://panoptes.space" },
     });
 
     expect(res.status).toBe(204);
@@ -109,7 +109,7 @@ describe("/api/user-prefs Convex HTTP action", () => {
       const res = await t.withIdentity(USER).fetch("/api/user-prefs", {
         method: "POST",
         headers: {
-          Origin: "https://penoptes.space",
+          Origin: "https://panoptes.space",
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
@@ -167,7 +167,7 @@ describe("preference HTTP variant boundaries", () => {
       const write = await t.withIdentity(USER).fetch("/api/user-prefs", preferencePost(variant));
       expect(write.status).toBe(400);
       expect(await write.json()).toEqual({ error: "INVALID_VARIANT" });
-      expect(write.headers.get("Access-Control-Allow-Origin")).toBe("https://penoptes.space");
+      expect(write.headers.get("Access-Control-Allow-Origin")).toBe("https://panoptes.space");
       const read = await t.fetch("/relay/user-preferences", relayPost(variant));
       expect(read.status).toBe(400);
       expect(await read.json()).toEqual({ error: "INVALID_VARIANT" });

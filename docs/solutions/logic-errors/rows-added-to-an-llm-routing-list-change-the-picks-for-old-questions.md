@@ -6,7 +6,7 @@ module: chat-analyst
 problem_type: logic_error
 component: assistant
 symptoms:
-  - "After twelve tools were appended to the Penoptes Analyst data router's table, a question none of them covers picked a second, older tool in 8 of 8 routing runs"
+  - "After twelve tools were appended to the Panoptes Analyst data router's table, a question none of them covers picked a second, older tool in 8 of 8 routing runs"
   - "Pick accuracy against the expected tool stayed at 100%, while the answers to that question went from 3 of 4 answered to 0 of 4"
 root_cause: logic_error
 resolution_type: code_fix

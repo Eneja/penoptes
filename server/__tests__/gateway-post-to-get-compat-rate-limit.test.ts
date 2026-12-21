@@ -72,7 +72,7 @@ function makeGateway(path: string, handlerCalls: { count: number }) {
 }
 
 function compatPost(path: string, body: string) {
-  return new Request(`https://app.penoptes.space${path}`, {
+  return new Request(`https://app.panoptes.space${path}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

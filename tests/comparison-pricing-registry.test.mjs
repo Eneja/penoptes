@@ -1,4 +1,4 @@
-// Comparison and blog prices have to match one registry. Penoptes amounts
+// Comparison and blog prices have to match one registry. Panoptes amounts
 // have to match shared/product-facts.generated.json. A competitor amount has to
 // be one that its registry entry cites, and every entry needs a source URL and
 // a verifiedAt date.
@@ -129,9 +129,9 @@ describe('comparison pricing registry', () => {
   });
 
   it('rejects an unreadable price spelling in a matrix cell', () => {
-    const violations = matrixPricingViolations([['Penoptes', 'Pro USD 1.99/month']]);
+    const violations = matrixPricingViolations([['Panoptes', 'Pro USD 1.99/month']]);
     assert.ok(violations.length > 0);
-    assert.deepEqual(matrixPricingViolations([['Penoptes', 'Pro $39.99/month']]), []);
+    assert.deepEqual(matrixPricingViolations([['Panoptes', 'Pro $39.99/month']]), []);
   });
 
   it('keeps matrix price cells on the registry or the product catalog', () => {
@@ -179,11 +179,11 @@ describe('comparison pricing registry', () => {
     assert.deepEqual(prosePricingViolations('fixture', 'Liveuamap PRO is $7/month and API Pro is $150/month.'), []);
   });
 
-  it('rejects a Penoptes price that disagrees with the catalog', () => {
-    const wrong = prosePricingViolations('fixture', 'Penoptes Pro is $1.99/month.');
+  it('rejects a Panoptes price that disagrees with the catalog', () => {
+    const wrong = prosePricingViolations('fixture', 'Panoptes Pro is $1.99/month.');
     assert.ok(wrong.some((line) => line.includes('$1.99')));
     assert.deepEqual(
-      prosePricingViolations('fixture', 'Penoptes Pro is $39.99/month.'),
+      prosePricingViolations('fixture', 'Panoptes Pro is $39.99/month.'),
       [],
     );
     assert.equal(WORLD_MONITOR_PRICING_SOURCE, 'shared/product-facts.generated.json');

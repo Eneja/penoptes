@@ -116,7 +116,7 @@ export async function mountEmbedFearGreed(root: HTMLElement, credential: EmbedCr
   attribution.href = buildWorldMonitorAttributionUrl(new URL('/dashboard', window.location.origin).toString(), getReferrerHost());
   attribution.target = '_blank';
   attribution.rel = 'noopener noreferrer';
-  attribution.textContent = 'Fear & Greed by Penoptes';
+  attribution.textContent = 'Fear & Greed by Panoptes';
   wrap.appendChild(attribution);
 
   root.appendChild(wrap);

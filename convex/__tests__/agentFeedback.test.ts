@@ -55,10 +55,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-// Owner emails use the Penoptes frame (shared/email-frame.ts), not a bare page.
+// Owner emails use the Panoptes frame (shared/email-frame.ts), not a bare page.
 function expectFrame(html: string): void {
   expect(html).toMatch(/^<!DOCTYPE html>/);
-  expect(html).toContain("PENOPTES");
+  expect(html).toContain("PANOPTES");
   expect(html).toContain("android-chrome-192x192.png");
   expect(html).toContain(">Ops alert</span>");
   expect(html).not.toContain("font-family: monospace; padding: 20px;");

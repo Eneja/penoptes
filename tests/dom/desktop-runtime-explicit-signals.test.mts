@@ -22,8 +22,8 @@ function probeOf(overrides: Partial<Probe>): Probe {
     hasTauriGlobals: false,
     userAgent: 'Mozilla/5.0',
     locationProtocol: 'https:',
-    locationHost: 'penoptes.space',
-    locationOrigin: 'https://penoptes.space',
+    locationHost: 'panoptes.space',
+    locationOrigin: 'https://panoptes.space',
     ...overrides,
   };
 }

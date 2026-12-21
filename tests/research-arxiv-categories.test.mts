@@ -9,7 +9,7 @@ const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 const cache = new Map<string, unknown>();
 const keys: string[] = [];
-const ctx = () => ({ request: new Request('https://penoptes.space/api/research/v1/list-arxiv-papers'), headers: {}, pathParams: {} });
+const ctx = () => ({ request: new Request('https://panoptes.space/api/research/v1/list-arxiv-papers'), headers: {}, pathParams: {} });
 const req = (category = '', pageSize = 50, query = '') => ({ category, pageSize, query, cursor: '' });
 beforeEach(() => {
   process.env.UPSTASH_REDIS_REST_URL = 'https://redis.fixture';

@@ -242,11 +242,11 @@ describe('locate menu entries', () => {
     geometry.getCountryNearCoordinates.mockReturnValue({ code: 'AE', name: 'United Arab Emirates' });
     const { map } = await setUp();
     const located = map.getCenter();
-    expect(publishedMapCentre(located, 'https://app.penoptes.space/?lat=48.8600&lon=2.3500&zoom=4')).toEqual({ lat: 48.86, lon: 2.35 });
-    expect(publishedMapCentre(located, 'https://app.penoptes.space/')).toBeNull();
+    expect(publishedMapCentre(located, 'https://app.panoptes.space/?lat=48.8600&lon=2.3500&zoom=4')).toEqual({ lat: 48.86, lon: 2.35 });
+    expect(publishedMapCentre(located, 'https://app.panoptes.space/')).toBeNull();
     // Once Search moves the map elsewhere, links carry the live centre again.
     map.setCenter(48.86, 2.35, 6);
-    expect(publishedMapCentre(map.getCenter(), 'https://app.penoptes.space/?lat=10.0000&lon=10.0000')).toEqual({ lat: 48.86, lon: 2.35 });
+    expect(publishedMapCentre(map.getCenter(), 'https://app.panoptes.space/?lat=10.0000&lon=10.0000')).toEqual({ lat: 48.86, lon: 2.35 });
   });
 
   it('hands the URL centre back when Search or a panel link moves the map after locating', async () => {

@@ -1,4 +1,4 @@
-# Penoptes is a private, invite-only service. Crawlers are asked not to index it.
+# Panoptes is a private, invite-only service. Crawlers are asked not to index it.
 User-agent: *
 Content-Signal: ai-train=no, search=no, ai-input=no
 Disallow: /

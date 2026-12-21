@@ -1,6 +1,6 @@
 // Live Tankers service — fetches per-vessel position reports for AIS ship
 // type 80-89 (tanker class) inside chokepoint bounding boxes. Powers the
-// LiveTankersLayer on the Penoptes Energy map.
+// LiveTankersLayer on the Panoptes Energy map.
 //
 // Per the parity-push plan U8 (docs/plans/2026-04-25-003-feat-energy-parity-pushup-plan.md):
 // - Sources bbox centroids from `src/config/chokepoint-registry.ts`

@@ -340,7 +340,7 @@ export function evaluateCheckoutAvailability(
     needsAction = true;
     cause = `${actionableAuthUnavailable} actionable sign-in/sign-up failures in 24h (pro-page=${authProPage}, pro-nav=${authProNav}, dashboard=${authDashboard} · ${authReasonBreakdown})`;
     nextAction =
-      "Check clerk.penoptes.space UMD reachability and Sentry (kind=auth_surface_failed) immediately";
+      "Check clerk.panoptes.space UMD reachability and Sentry (kind=auth_surface_failed) immediately";
   } else if (elevatedEntitlementTimeout) {
     verdict = "KILL";
     needsAction = true;

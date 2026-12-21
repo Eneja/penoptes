@@ -34,7 +34,7 @@ afterEach(() => {
 });
 
 function anonymousContext() {
-  const request = new Request('https://api.penoptes.space/api/news/v1/summarize-article', { method: 'POST' });
+  const request = new Request('https://api.panoptes.space/api/news/v1/summarize-article', { method: 'POST' });
   return { request, pathParams: {}, headers: {} };
 }
 

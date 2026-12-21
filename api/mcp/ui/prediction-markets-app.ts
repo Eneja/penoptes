@@ -28,7 +28,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title">Prediction Markets</div>
-    <div class="badge">Penoptes Markets</div>
+    <div class="badge">Panoptes Markets</div>
   </div>
   <div class="empty" id="empty">Waiting for market odds…</div>
   <div id="card" style="display:none">
@@ -155,7 +155,7 @@ const RENDER = `
 `;
 
 export const PREDICTION_MARKETS_APP_HTML = buildAppHtml({
-  title: 'Prediction Markets — Penoptes',
+  title: 'Prediction Markets — Panoptes',
   appName: 'worldmonitor-prediction-markets',
   styles: STYLES,
   body: BODY,

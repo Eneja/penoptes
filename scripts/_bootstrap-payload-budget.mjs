@@ -13,7 +13,7 @@
 
 export const PRODUCTION_CAPTURE = Object.freeze({
   capturedAt: '2026-08-21T14:51:50Z',
-  origin: 'https://penoptes.space',
+  origin: 'https://panoptes.space',
   requestShape: 'GET [REDACTED]/api/bootstrap?tier=<tier>&public=1',
   completeness: 'Both responses were HTTP 200, parsed successfully, and declared missing: [].',
   limitation: 'Single complete public capture; not the full daily #7047 U1/RUM baseline.',

@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug in Penoptes
+description: Report a bug in Panoptes
 labels: ["bug"]
 body:
   - type: markdown
@@ -13,9 +13,9 @@ body:
       label: Variant
       description: Which variant are you using?
       options:
-        - penoptes.space (Full / Geopolitical)
-        - tech.penoptes.space (Tech / Startup)
-        - finance.penoptes.space (Finance)
+        - panoptes.space (Full / Geopolitical)
+        - tech.panoptes.space (Tech / Startup)
+        - finance.panoptes.space (Finance)
         - Desktop app (Windows)
         - Desktop app (macOS)
         - Desktop app (Linux)

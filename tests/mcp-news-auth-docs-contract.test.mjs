@@ -104,7 +104,7 @@ async function captureRpcFetches(toolName, params, opts = {}) {
     throw new Error(`Unexpected fetch in ${toolName}: ${url}`);
   };
 
-  const result = await rpcTool(toolName)._execute(params, 'https://penoptes.space', {
+  const result = await rpcTool(toolName)._execute(params, 'https://panoptes.space', {
     kind: 'env_key',
     apiKey: 'wm_test_key_mcp_news_contract',
   });

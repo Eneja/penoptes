@@ -16,13 +16,13 @@ Server-to-server callers (agents, scripts, SDKs) MUST present an API key in the 
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
-Issue a key at https://app.penoptes.space/access.
+Issue a key at https://app.panoptes.space/access.
 
 ## Endpoints
 
 ```
-GET https://app.penoptes.space/api/webcam/v1/list-webcams
-GET https://app.penoptes.space/api/webcam/v1/get-webcam-image
+GET https://app.panoptes.space/api/webcam/v1/list-webcams
+GET https://app.panoptes.space/api/webcam/v1/get-webcam-image
 ```
 
 ## Parameters
@@ -87,7 +87,7 @@ Find cameras around the Strait of Hormuz, then resolve the first camera's media 
 WEBCAM_ID=$(curl -s --get \
   -H "X-WorldMonitor-Key: $WM_API_KEY" \
   -H "User-Agent: worldmonitor-agent-skill/1.0" \
-  'https://app.penoptes.space/api/webcam/v1/list-webcams' \
+  'https://app.panoptes.space/api/webcam/v1/list-webcams' \
   --data-urlencode 'zoom=8' \
   --data-urlencode 'bound_w=55.5' --data-urlencode 'bound_s=25.5' \
   --data-urlencode 'bound_e=57.5' --data-urlencode 'bound_n=27.2' \
@@ -101,7 +101,7 @@ fi
 curl -s --get \
   -H "X-WorldMonitor-Key: $WM_API_KEY" \
   -H "User-Agent: worldmonitor-agent-skill/1.0" \
-  'https://app.penoptes.space/api/webcam/v1/get-webcam-image' \
+  'https://app.panoptes.space/api/webcam/v1/get-webcam-image' \
   --data-urlencode "webcam_id=$WEBCAM_ID" \
   | jq '{title, thumbnailUrl, playerUrl, lastUpdated}'
 ```
@@ -123,9 +123,9 @@ Only fetch or render returned media when the user explicitly asked for visual co
 - For authoritative satellite imagery search, use `GET /api/imagery/v1/search-imagery`.
 - For vessel positions or AIS disruption candidates, use `track-vessel-traffic`.
 - For airport operational delays, use `check-airport-delays`.
-- Via MCP, use `find_webcams` followed by `get_webcam_media` on `https://penoptes.space/mcp`. This skill remains the REST/OpenAPI workflow.
+- Via MCP, use `find_webcams` followed by `get_webcam_media` on `https://panoptes.space/mcp`. This skill remains the REST/OpenAPI workflow.
 
 ## References
 
-- OpenAPI: https://app.penoptes.space/openapi.json - operations `ListWebcams` and `GetWebcamImage`.
-- Auth matrix: https://app.penoptes.space/docs/usage-auth
+- OpenAPI: https://app.panoptes.space/openapi.json - operations `ListWebcams` and `GetWebcamImage`.
+- Auth matrix: https://app.panoptes.space/docs/usage-auth

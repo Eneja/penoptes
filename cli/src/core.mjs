@@ -1,9 +1,9 @@
-// Pure, dependency-free logic for the Penoptes CLI: argument parsing,
+// Pure, dependency-free logic for the Panoptes CLI: argument parsing,
 // request planning, and output formatting. Nothing here touches the network or
 // the process — every export is unit-testable in isolation, and the thin
 // network/IO wrapper lives in ./run.mjs.
 //
-// The CLI is MCP-first. The MCP server (https://penoptes.space/mcp) is the
+// The CLI is MCP-first. The MCP server (https://panoptes.space/mcp) is the
 // live, documented agent surface: `tools/list` is public. `get_sources` is the
 // only data tool callable without credentials; other `tools/call` operations
 // use a user API key or the OAuth sign-in from `worldmonitor login`
@@ -14,11 +14,11 @@ export const VERSION = '0.2.3';
 
 // Cloudflare's WAF challenges generic library User-Agents (node, curl,
 // python-requests, empty) on the API edge, so we always identify ourselves.
-export const USER_AGENT = `worldmonitor-cli/${VERSION} (+https://penoptes.space)`;
+export const USER_AGENT = `worldmonitor-cli/${VERSION} (+https://panoptes.space)`;
 
-export const DEFAULT_BASE_URL = 'https://api.penoptes.space';
-export const DEFAULT_MCP_URL = 'https://penoptes.space/mcp';
-export const DEFAULT_SPEC_URL = 'https://penoptes.space/openapi.json';
+export const DEFAULT_BASE_URL = 'https://api.panoptes.space';
+export const DEFAULT_MCP_URL = 'https://panoptes.space/mcp';
+export const DEFAULT_SPEC_URL = 'https://panoptes.space/openapi.json';
 
 // Header the API accepts for a user-issued key (alias: X-Api-Key).
 export const API_KEY_HEADER = 'X-WorldMonitor-Key';
@@ -29,7 +29,7 @@ export const MCP_AUTH_ERROR_CODE = -32001;
 // Shown on any auth failure (MCP -32001 or a REST 401) so the fix is always one
 // hint away, whichever surface the user hit.
 export const AUTH_HINT =
-  'Hint: this call needs a key — pass --api-key or set WORLDMONITOR_API_KEY (get one at https://app.penoptes.space/access).';
+  'Hint: this call needs a key — pass --api-key or set WORLDMONITOR_API_KEY (get one at https://app.panoptes.space/access).';
 
 // Replace the MCP server's -32001 refusal. Its advice names OAuth flows of MCP
 // hosts; the CLI says what to run. `sent` is 'key', 'login', or undefined.
@@ -38,19 +38,19 @@ export function mcpAuthMessage(rpc, error, sent) {
     // Server text reaches a terminal: escape control and text-direction characters.
     const raw = escapeTerminalControls(String((error && error.message) || '')).trim();
     const reason = raw.replace(/\.+$/, '') || 'API key rejected';
-    return `Error: ${reason}. Check the key passed with --api-key or set in WORLDMONITOR_API_KEY (keys: https://app.penoptes.space/access).`;
+    return `Error: ${reason}. Check the key passed with --api-key or set in WORLDMONITOR_API_KEY (keys: https://app.panoptes.space/access).`;
   }
   if (sent === 'login') return LOGIN_EXPIRED_MESSAGE;
   const name = rpc && rpc.method === 'tools/call' && rpc.params && rpc.params.name;
   const subject = name || 'This call';
   return [
-    `Error: ${subject} needs sign-in. Run \`worldmonitor login\` (a free account covers some data tools) or pass --api-key / set WORLDMONITOR_API_KEY (keys: https://app.penoptes.space/access).`,
+    `Error: ${subject} needs sign-in. Run \`worldmonitor login\` (a free account covers some data tools) or pass --api-key / set WORLDMONITOR_API_KEY (keys: https://app.panoptes.space/access).`,
     'Without signing in, `worldmonitor tools` and `worldmonitor call get_sources` work.',
   ].join('\n');
 }
 
 export const LOGIN_EXPIRED_MESSAGE =
-  'Error: your Penoptes sign-in has expired or was revoked. Run `worldmonitor login` to sign in again.';
+  'Error: your Panoptes sign-in has expired or was revoked. Run `worldmonitor login` to sign in again.';
 
 // Calls the MCP server answers without any credential. A dead stored login
 // must not break them, so they are retried anonymously.
@@ -412,7 +412,7 @@ export function renderListing(rows) {
   return `${rows.length} operation(s):\n${lines.join('\n')}`;
 }
 
-export const HELP = `worldmonitor — command-line client for the Penoptes global-intelligence API
+export const HELP = `worldmonitor — command-line client for the Panoptes global-intelligence API
 
 USAGE
   worldmonitor                       Open the terminal dashboard (TUI)
@@ -423,7 +423,7 @@ DASHBOARD
   tui                      Interactive terminal dashboard: news, markets, conflict,
                            cyber, climate, predictions, live TV, intel, system
                            (--theme <id>, --no-anim, --fps <n>; no key required)
-  web                      Original web dashboard: opens penoptes.space. From a
+  web                      Original web dashboard: opens panoptes.space. From a
                            checkout, node cli/bin/worldmonitor.mjs web starts its
                            Vite dev server instead
                            (--hosted, --port <n>, --no-open, --url <url>)
@@ -432,7 +432,7 @@ REGIONAL NAVIGATION WARNINGS (terminal only, no key required)
   ukho <navarea-i|uk-coastal>  View dated UKHO warning references
 
 ACCOUNT
-  login                    Sign in with your Penoptes account in the browser.
+  login                    Sign in with your Panoptes account in the browser.
                            A free account covers some data tools (--no-open, --port <n>)
   logout                   Sign out and revoke the stored sign-in
 
@@ -480,4 +480,4 @@ Any other --key value pair becomes a tool/request parameter, e.g.
   worldmonitor call get_market_data --asset_class crypto --api-key wm_xxx
   worldmonitor tools
 
-Sign in with worldmonitor login, or get an API key at https://app.penoptes.space/access · docs https://penoptes.space/docs/cli`;
+Sign in with worldmonitor login, or get an API key at https://app.panoptes.space/access · docs https://panoptes.space/docs/cli`;

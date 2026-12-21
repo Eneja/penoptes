@@ -106,7 +106,7 @@ describe('api/mcp.ts — PRO MCP Server', () => {
   // (tests/mcp-transport-challenge.test.mjs); the anonymous handshake lives on
   // the machine-discovery alias, where agent-readiness scanners POST theirs.
   it('initialize succeeds WITHOUT credentials on the discovery alias (public discovery)', async () => {
-    const req = new Request('https://penoptes.space/.well-known/mcp', {
+    const req = new Request('https://panoptes.space/.well-known/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(initBody(1)),
@@ -326,7 +326,7 @@ describe('api/mcp.ts — PRO MCP Server', () => {
   // --- Protocol ---
 
   it('OPTIONS returns 204 with CORS headers', async () => {
-    const req = new Request(BASE_URL, { method: 'OPTIONS', headers: { origin: 'https://penoptes.space' } });
+    const req = new Request(BASE_URL, { method: 'OPTIONS', headers: { origin: 'https://panoptes.space' } });
     const res = await handler(req);
     assert.equal(res.status, 204);
     assert.ok(res.headers.get('access-control-allow-methods'));
@@ -3694,7 +3694,7 @@ describe('api/mcp.ts — PRO MCP Server', () => {
       const u = url.toString();
       if (u.includes('/api/aviation/v1/track-aircraft')) {
         return new Response(
-          JSON.stringify({ error: 'Your access is paused. Enter an access code at https://app.penoptes.space/access to restore access.', code: 'payment_failed' }),
+          JSON.stringify({ error: 'Your access is paused. Enter an access code at https://app.panoptes.space/access to restore access.', code: 'payment_failed' }),
           {
             status: 403,
             headers: {
@@ -3719,7 +3719,7 @@ describe('api/mcp.ts — PRO MCP Server', () => {
     assert.equal(body.error?.code, -32002);
     assert.equal(body.error?.data?.code, 'payment_failed');
     assert.equal(body.error?.data?.reason, 'payment-failed');
-    assert.equal(body.error?.data?.upgradeUrl, 'https://app.penoptes.space/access');
+    assert.equal(body.error?.data?.upgradeUrl, 'https://app.panoptes.space/access');
   });
 
   it('get_airspace type=civilian skips military fetch', async () => {
@@ -4808,13 +4808,13 @@ describe('api/mcp.ts — U7 Pro-path', () => {
     // Sign for digest endpoint.
     const signed = await signInternalMcpRequest({
       method: 'GET',
-      url: 'https://penoptes.space/api/news/v1/list-feed-digest?lang=en&variant=full',
+      url: 'https://panoptes.space/api/news/v1/list-feed-digest?lang=en&variant=full',
       body: null,
       userId: PRO_USER_ID,
       secret: HMAC_SECRET,
     });
     // Re-construct the payload that would be expected for the SAME ts on a different path.
-    const replayUrl = new URL('https://penoptes.space/api/intelligence/v1/deduct-situation');
+    const replayUrl = new URL('https://panoptes.space/api/intelligence/v1/deduct-situation');
     const replayPayload = buildHmacPayload({
       ts: signed.ts,
       method: 'POST',
@@ -4838,7 +4838,7 @@ describe('api/mcp.ts — U7 Pro-path', () => {
   });
 
   it('canonicalQueryString orders repeated values, so an edge that sorts the query still verifies (WORLDMONITOR-1CJ)', async () => {
-    // Cloudflare in front of api.penoptes.space sorts query values before the
+    // Cloudflare in front of api.panoptes.space sorts query values before the
     // request reaches Vercel: ?symbols=AAPL&symbols=NVDA&symbols=AMZN arrives as
     // AAPL, AMZN, NVDA. A key-only sort kept the caller's value order and
     // 401'd every multi-symbol tool call whose symbols were not already sorted.
@@ -4849,7 +4849,7 @@ describe('api/mcp.ts — U7 Pro-path', () => {
       canonicalQueryString('?limit=4&symbols=AAPL&symbols=AMZN&symbols=NVDA'),
     );
 
-    const path = 'https://api.penoptes.space/api/market/v1/get-stock-analysis-history';
+    const path = 'https://api.panoptes.space/api/market/v1/get-stock-analysis-history';
     const signed = await signInternalMcpRequest({
       method: 'GET',
       url: `${path}?symbols=AAPL&symbols=NVDA&symbols=AMZN&symbols=MSFT&include_news=false&limit_per_symbol=4`,

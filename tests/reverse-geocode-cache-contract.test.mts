@@ -23,7 +23,7 @@ import {
 const originalEnv = { ...process.env };
 const originalFetch = globalThis.fetch;
 const context = {
-  request: new Request('https://penoptes.space/api/infrastructure/v1/reverse-geocode', {
+  request: new Request('https://panoptes.space/api/infrastructure/v1/reverse-geocode', {
     headers: { 'x-real-ip': '203.0.113.7' },
   }),
   pathParams: {},
@@ -139,8 +139,8 @@ describe('reverse-geocode shared cache contract', () => {
     }) as typeof fetch;
 
     const response = await edgeReverseGeocode(new Request(
-      'https://penoptes.space/api/reverse-geocode?lat=49&lon=-97',
-      { headers: { Origin: 'https://penoptes.space', 'x-real-ip': '198.51.100.40' } },
+      'https://panoptes.space/api/reverse-geocode?lat=49&lon=-97',
+      { headers: { Origin: 'https://panoptes.space', 'x-real-ip': '198.51.100.40' } },
     ));
     assert.equal(response.status, 502);
     assert.deepEqual(await response.json(), { error: 'Nominatim request failed' });
@@ -327,12 +327,12 @@ describe('reverse-geocode shared cache contract', () => {
     const waited: Promise<unknown>[] = [];
     const edgeCtx = { waitUntil: (promise: Promise<unknown>) => { waited.push(promise); } };
     const first = await edgeReverseGeocode(new Request(
-      'https://penoptes.space/api/reverse-geocode?lat=40.700&lon=-74.000',
-      { headers: { Origin: 'https://penoptes.space', 'x-real-ip': '198.51.100.10' } },
+      'https://panoptes.space/api/reverse-geocode?lat=40.700&lon=-74.000',
+      { headers: { Origin: 'https://panoptes.space', 'x-real-ip': '198.51.100.10' } },
     ), edgeCtx);
     const second = await edgeReverseGeocode(new Request(
-      'https://penoptes.space/api/reverse-geocode?lat=34.052&lon=-118.244',
-      { headers: { Origin: 'https://penoptes.space', 'x-real-ip': '198.51.100.11' } },
+      'https://panoptes.space/api/reverse-geocode?lat=34.052&lon=-118.244',
+      { headers: { Origin: 'https://panoptes.space', 'x-real-ip': '198.51.100.11' } },
     ), edgeCtx);
     await Promise.all(waited);
 
@@ -386,8 +386,8 @@ describe('reverse-geocode shared cache contract', () => {
     const waited: Promise<unknown>[] = [];
     const edgeCtx = { waitUntil: (promise: Promise<unknown>) => { waited.push(promise); } };
     const edgeMiss = (ip: string, n: number) => edgeReverseGeocode(new Request(
-      `https://penoptes.space/api/reverse-geocode?lat=10.${String(n).padStart(3, '0')}&lon=20.000`,
-      { headers: { Origin: 'https://penoptes.space', 'x-real-ip': ip } },
+      `https://panoptes.space/api/reverse-geocode?lat=10.${String(n).padStart(3, '0')}&lon=20.000`,
+      { headers: { Origin: 'https://panoptes.space', 'x-real-ip': ip } },
     ), edgeCtx);
 
     const attacker = '198.51.100.20';
@@ -410,7 +410,7 @@ describe('reverse-geocode shared cache contract', () => {
     // The gateway RPC shares the per-client budget, so the attacker cannot
     // double its share by alternating routes.
     const gatewayContext = {
-      request: new Request('https://penoptes.space/api/infrastructure/v1/reverse-geocode', {
+      request: new Request('https://panoptes.space/api/infrastructure/v1/reverse-geocode', {
         headers: { 'x-real-ip': attacker },
       }),
       pathParams: {},
@@ -421,7 +421,7 @@ describe('reverse-geocode shared cache contract', () => {
       (error: unknown) => error,
     );
     assert.ok(gatewayDenial instanceof ApiError && gatewayDenial.statusCode === 429);
-    const gatewayResponse = mapErrorToResponse(gatewayDenial, new Request('https://penoptes.space/'));
+    const gatewayResponse = mapErrorToResponse(gatewayDenial, new Request('https://panoptes.space/'));
     const retryAfter = Number(gatewayResponse.headers.get('Retry-After'));
     assert.ok(retryAfter >= 1 && retryAfter <= 60, `gateway 429 must carry Retry-After within the window, got ${retryAfter}`);
     assert.deepEqual(
@@ -433,7 +433,7 @@ describe('reverse-geocode shared cache contract', () => {
     // A gateway caller with a stamped principal (API key, MCP, batch fan-out)
     // is charged on its own bucket, not on whatever IP the request arrived from.
     const principalContext = {
-      request: new Request('https://penoptes.space/api/infrastructure/v1/reverse-geocode', {
+      request: new Request('https://panoptes.space/api/infrastructure/v1/reverse-geocode', {
         headers: { 'x-real-ip': attacker, 'x-wm-rl-principal': 'api_key:user_reverse_geocode' },
       }),
       pathParams: {},
@@ -527,7 +527,7 @@ describe('browser reverse-geocode memoization', () => {
     globalThis.fetch = (async (input: RequestInfo | URL) => {
       const url = String(input);
       urls.push(url);
-      const parsed = new URL(url, 'https://penoptes.space');
+      const parsed = new URL(url, 'https://panoptes.space');
       const lat = Number(parsed.searchParams.get('lat'));
       if (lat >= 49) {
         return json({ country: 'Canada', code: 'CA', displayName: 'Manitoba, Canada' });

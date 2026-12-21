@@ -101,7 +101,7 @@ function cargoCrates() {
   }
 
   return (metadata.packages ?? [])
-    .filter((pkg) => pkg.name !== 'penoptes')
+    .filter((pkg) => pkg.name !== 'panoptes')
     .map((pkg) => ({
       name: pkg.name,
       version: pkg.version,
@@ -136,7 +136,7 @@ function render() {
   return [
     '# Third-party notices',
     '',
-    'Penoptes is licensed under AGPL-3.0-only (see `LICENSE`). It is built on the',
+    'Panoptes is licensed under AGPL-3.0-only (see `LICENSE`). It is built on the',
     'open-source packages below, each under its own license, and the notices here travel',
     'with every binary we distribute as those licenses require.',
     '',

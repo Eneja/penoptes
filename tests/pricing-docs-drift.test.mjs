@@ -133,7 +133,7 @@ const proseRegexFor = (cents) => {
   return new RegExp(`\\$?${intWithOptionalCommas}${frac ? `\\.${frac}` : '(?![.\\d])'}`);
 };
 
-// Penoptes is invite-only and has no paid plans. The access documents must
+// Panoptes is invite-only and has no paid plans. The access documents must
 // explain access codes and guest keys and must not publish prices.
 const DOCS = ['public/pricing.md', 'docs/pricing.mdx', 'docs/zh/pricing.mdx', 'docs/api-commerce.mdx', 'docs/zh/api-commerce.mdx'];
 
@@ -141,7 +141,7 @@ for (const doc of DOCS) {
   const content = read(doc);
   test(`${doc} describes invite-only access without prices`, () => {
     assert.match(content, /access code|访问码/, `${doc} must explain access codes`);
-    assert.match(content, /https:\/\/app\.penoptes\.space\/access/, `${doc} must link the access page`);
+    assert.match(content, /https:\/\/app\.panoptes\.space\/access/, `${doc} must link the access page`);
     assert.doesNotMatch(content, /\$\s?\d/, `${doc} must not publish prices`);
     assert.doesNotMatch(content, /dodopayments\.com\/.*checkout|Subscribe/, `${doc} must not offer checkout`);
   });
@@ -172,7 +172,7 @@ const assertJsonLdOffersMatchCatalog = (sourceOffers, deployedOffers) => {
   assert.deepEqual(sourceOffers.map((offer) => offer.name), ['Access'], 'JSON-LD must contain only the access offer');
   for (const offer of sourceOffers) {
     assert.equal(offer.price, undefined, 'the access offer must not publish a price');
-    assert.equal(offer.url, 'https://app.penoptes.space/access');
+    assert.equal(offer.url, 'https://app.panoptes.space/access');
   }
 };
 
@@ -217,7 +217,7 @@ const parseVisiblePricingRows = (html) => {
 };
 
 const assertVisiblePricesMatchCatalog = (html) => {
-  assert.match(html, /How much does Penoptes Pro cost\?/);
+  assert.match(html, /How much does Panoptes Pro cost\?/);
   const rows = parseVisiblePricingRows(html);
   assert.deepEqual(
     Object.keys(rows).sort(),

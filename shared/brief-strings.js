@@ -1,4 +1,4 @@
-// Server-side chrome strings for the Penoptes Brief across every UI
+// Server-side chrome strings for the Panoptes Brief across every UI
 // language. Plain ESM with no Node-only imports: loaded by Vercel edge
 // routes, server/_shared/brief-render.js and the digest cron.
 

@@ -11,9 +11,9 @@ describe('MCP serverInfo metadata', () => {
   it('keeps name and version and adds a human title, description and website', () => {
     assert.equal(SERVER_INFO.name, SERVER_NAME);
     assert.equal(SERVER_INFO.version, SERVER_VERSION);
-    assert.equal(SERVER_INFO.title, 'Penoptes');
+    assert.equal(SERVER_INFO.title, 'Panoptes');
     assert.ok(SERVER_INFO.description.length >= 60 && SERVER_INFO.description.length <= 400);
-    assert.equal(SERVER_INFO.websiteUrl, 'https://app.penoptes.space');
+    assert.equal(SERVER_INFO.websiteUrl, 'https://app.panoptes.space');
   });
 
   // Cloudflare Hotlink Protection answers a PNG request that carries a foreign
@@ -24,7 +24,7 @@ describe('MCP serverInfo metadata', () => {
   it('advertises icons of 128px or more on the MCP endpoint origin (apex /.well-known/, not redirected to www), under hotlink-ok', () => {
     assert.ok(SERVER_INFO.icons.length > 0);
     for (const icon of SERVER_INFO.icons) {
-      assert.match(icon.src, /^https:\/\/penoptes\.space\/\.well-known\/mcp\/hotlink-ok\/[\w.-]+$/);
+      assert.match(icon.src, /^https:\/\/panoptes\.space\/\.well-known\/mcp\/hotlink-ok\/[\w.-]+$/);
       assert.ok(existsSync(new URL(`../public${new URL(icon.src).pathname}`, import.meta.url)), icon.src);
       assert.ok(icon.mimeType.startsWith('image/'));
       const px = Number(icon.sizes[0].split('x')[0]);
@@ -47,7 +47,7 @@ describe('MCP serverInfo metadata', () => {
     };
     for (const [file, key] of Object.entries(files)) {
       const json = JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'));
-      assert.match(json[key], /^https:\/\/penoptes\.space\/\.well-known\/mcp\/hotlink-ok\/[\w.-]+$/, `${file} ${key}`);
+      assert.match(json[key], /^https:\/\/panoptes\.space\/\.well-known\/mcp\/hotlink-ok\/[\w.-]+$/, `${file} ${key}`);
       assert.ok(existsSync(new URL(`../public${new URL(json[key]).pathname}`, import.meta.url)), `${file} ${key} file`);
     }
   });

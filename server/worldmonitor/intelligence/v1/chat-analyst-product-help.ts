@@ -1,9 +1,9 @@
 /**
- * Canonical product, settings, and plan-upgrade grounding for Penoptes Analyst.
+ * Canonical product, settings, and plan-upgrade grounding for Panoptes Analyst.
  *
  * Plan names, prices, quotas, and pricing URLs come strictly from
  * `api/_product-catalog.generated.js` (generated from
- * `convex/config/productCatalog.ts` via `npm run product:facts`) so Penoptes Analyst
+ * `convex/config/productCatalog.ts` via `npm run product:facts`) so Panoptes Analyst
  * never invents pricing or drifts from checkout reality.
  *
  * Security boundary (#3724):
@@ -63,46 +63,46 @@ export interface PublicProductFactsShape {
   heroProofStats?: { feeds: number; providers: number };
 }
 
-// A Penoptes plan named as the subject of a price question. The trailing
+// A Panoptes plan named as the subject of a price question. The trailing
 // lookahead ends the name at the clause, so "pro bono" and "pro-Russian" are
 // not the Pro plan and bare "enterprise" is never a plan.
-const WM_PLAN = String.raw`(?:penoptes(?:'s)?\s+)?(?:pro(?:\s+(?:monthly|annual|business(?:\s+(?:monthly|annual))?))?|api\s+(?:starter|business)(?:\s+(?:monthly|annual))?|enterprise\s+plan)(?:\s+(?:plan|tier|subscription))?`;
+const WM_PLAN = String.raw`(?:panoptes(?:'s)?\s+)?(?:pro(?:\s+(?:monthly|annual|business(?:\s+(?:monthly|annual))?))?|api\s+(?:starter|business)(?:\s+(?:monthly|annual))?|enterprise\s+plan)(?:\s+(?:plan|tier|subscription))?`;
 // "and"/"or" end the clause only before another plan or a new question, so
 // "pro or anti EU sentiment" stays analysis.
-const CLAUSE_END = String.raw`(?=\s*(?:[?.!,;:)]|$)|\s+(?:and|or)\s+(?:the\s+)?(?:penoptes\s+)?(?:pro|api|enterprise|annual|monthly|yearly|business|how|what|which|where|when|why|does|do|is|are|can|could)\b|\s+(?:cost|costs|per|vs\.?|versus|compared|include|includes|available|option|instead|cheaper|than|worth|features?|seats?|limits?|quotas?|a\s+(?:month|year))\b)`;
+const CLAUSE_END = String.raw`(?=\s*(?:[?.!,;:)]|$)|\s+(?:and|or)\s+(?:the\s+)?(?:panoptes\s+)?(?:pro|api|enterprise|annual|monthly|yearly|business|how|what|which|where|when|why|does|do|is|are|can|could)\b|\s+(?:cost|costs|per|vs\.?|versus|compared|include|includes|available|option|instead|cheaper|than|worth|features?|seats?|limits?|quotas?|a\s+(?:month|year))\b)`;
 
 // "How much is a subscription?" and "How do I subscribe?" name no product, so
-// they are Penoptes billing unless the previous turn set up another one.
+// they are Panoptes billing unless the previous turn set up another one.
 const BARE_SUBSCRIPTION_PRICE = String.raw`^(?:how\s+(?:do|can)\s+(?:i|we)\s+subscribe|(?:how\s+much\s+(?:is|does|do|would|will)|what\s+(?:does|would|will)|what(?:'s|\s+is)\s+the\s+(?:price|cost)\s+(?:of|for))\s+(?:a\s+|the\s+)?subscription(?:\s+(?:cost|per\s+(?:month|year)|a\s+(?:month|year)|monthly|annually|yearly))*)\s*[?!.]*$`;
 const BARE_SUBSCRIPTION_PRICE_RE = new RegExp(BARE_SUBSCRIPTION_PRICE, 'i');
 const STANDALONE_PRICING = String.raw`^(?:(?:(?:(?:can|could)\s+you\s+)?(?:show|give|send|tell)\s+me|what\s+are|where\s+is|open)\s+)?(?:the\s+|your\s+)?pricing\s+(?:tiers?|plans?|page)\s*[?!.]*$`;
 const STANDALONE_PRICING_RE = new RegExp(STANDALONE_PRICING, 'i');
-const WM_SUBSCRIPTION_CONTEXT_RE = /penoptes(?:'s)?(?:\s+\w+){0,3}\s+(?:subscri|pric)|(?:subscri|pric)\w*\s+(?:(?:to|for|of|on)\s+|(?:to|in\s+order\s+to)\s+(?:use|access|get)\s+)penoptes/i;
+const WM_SUBSCRIPTION_CONTEXT_RE = /panoptes(?:'s)?(?:\s+\w+){0,3}\s+(?:subscri|pric)|(?:subscri|pric)\w*\s+(?:(?:to|for|of|on)\s+|(?:to|in\s+order\s+to)\s+(?:use|access|get)\s+)panoptes/i;
 
-// Billing help needs a Penoptes plan, account, or first-person purchase
+// Billing help needs a Panoptes plan, account, or first-person purchase
 // signal, so geopolitics and macro queries ("China's five-year economic plan",
 // "peace plan", "OPEC pricing", "Moody's downgrade of France") stay analysis.
 const BILLING_TOPIC_RE = new RegExp(
   String.raw`\b(?:${[
     String.raw`(?:upgrade|downgrade)\s+(?:to\s+|from\s+)?(?:my\s+|a\s+|another\s+|different\s+)?(?:plan|tier|subscription|account|pro|business|api|enterprise|annual|monthly)\b`,
     String.raw`(?:plan|subscription|account|billing)\s+(?:upgrade|downgrade)\b`,
-    String.raw`how\s+(?:can|do)\s+i\s+(?:upgrade|downgrade)(?:\s*[?!.]*\s*$|\s+(?:to|from)\b|\s+my\s+(?:plan|account|subscription|tier)\b|\s+penoptes\b)`,
+    String.raw`how\s+(?:can|do)\s+i\s+(?:upgrade|downgrade)(?:\s*[?!.]*\s*$|\s+(?:to|from)\b|\s+my\s+(?:plan|account|subscription|tier)\b|\s+panoptes\b)`,
     String.raw`^billing\s*[?!.]*$`,
-    String.raw`(?:(?:my|our|penoptes(?:'s)?)\s+billing|billing\s+(?:portal|settings|page|cycle|history|date|issue|problem|question|help|support|address|details)|billing\s+(?:works?\s+)?(?:for|on|with)\s+penoptes|my\s+plan|different\s+plan|higher\s+plan|commercial\s+licen[cs]e)\b`,
-    String.raw`penoptes(?:'s)?\s+(?:enterprise|pro\s+business|api\s+(?:starter|business))\b(?!\s+(?:api\s+)?keys?\b(?!\s+(?:cost|costs|price|pricing)\b))`,
+    String.raw`(?:(?:my|our|panoptes(?:'s)?)\s+billing|billing\s+(?:portal|settings|page|cycle|history|date|issue|problem|question|help|support|address|details)|billing\s+(?:works?\s+)?(?:for|on|with)\s+panoptes|my\s+plan|different\s+plan|higher\s+plan|commercial\s+licen[cs]e)\b`,
+    String.raw`panoptes(?:'s)?\s+(?:enterprise|pro\s+business|api\s+(?:starter|business))\b(?!\s+(?:api\s+)?keys?\b(?!\s+(?:cost|costs|price|pricing)\b))`,
     String.raw`(?:pro\s+business|pro\s+annual|api\s+starter|api\s+business)(?:\s+(?:monthly|annual))?(?:\s+(?:plan|tier|subscription))?${CLAUSE_END}`,
     String.raw`(?:my|our)\s+subscriptions?\b`,
-    String.raw`(?:subscribe|sign\s+up|pay)\s+(?:to|for)\s+(?:(?:a\s+|the\s+)?${WM_PLAN}(?:\s+(?:monthly|annually|yearly))?\s*[?!.]*$|penoptes(?:'s)?(?:\s+${WM_PLAN})?(?:\s+(?:monthly|annually|yearly))?${CLAUSE_END})`,
+    String.raw`(?:subscribe|sign\s+up|pay)\s+(?:to|for)\s+(?:(?:a\s+|the\s+)?${WM_PLAN}(?:\s+(?:monthly|annually|yearly))?\s*[?!.]*$|panoptes(?:'s)?(?:\s+${WM_PLAN})?(?:\s+(?:monthly|annually|yearly))?${CLAUSE_END})`,
     BARE_SUBSCRIPTION_PRICE,
     String.raw`switch\s+(?:to\s+)?(?:annual|yearly|monthly|pro|business|api)\b`,
     String.raw`cancel\s+(?:my\s+)?(?:plan|subscription)\b`,
     String.raw`manage\s+(?:my\s+)?(?:plan|billing|subscription)\b`,
-    String.raw`(?:your|penoptes(?:'s)?)\s+pricing\s+(?:tiers?|plans?|page)\b`,
+    String.raw`(?:your|panoptes(?:'s)?)\s+pricing\s+(?:tiers?|plans?|page)\b`,
     STANDALONE_PRICING,
-    String.raw`penoptes(?:'s)?\s+(?:costs?|charges?|offers?|pricing|prices?|plans?|tiers?|subscriptions?)\b`,
-    String.raw`(?:plans?|pricing|prices?|tiers?|subscriptions?|cost)\s+(?:(?:of|for|does|do|on|in)\s+)?penoptes\b`,
+    String.raw`panoptes(?:'s)?\s+(?:costs?|charges?|offers?|pricing|prices?|plans?|tiers?|subscriptions?)\b`,
+    String.raw`(?:plans?|pricing|prices?|tiers?|subscriptions?|cost)\s+(?:(?:of|for|does|do|on|in)\s+)?panoptes\b`,
     String.raw`how\s+much\s+(?:is|are|does|do|would|will)\s+(?:a\s+|the\s+)?${WM_PLAN}${CLAUSE_END}`,
-    String.raw`how\s+much\s+(?:is|does|do|would|will)\s+penoptes${CLAUSE_END}`,
+    String.raw`how\s+much\s+(?:is|does|do|would|will)\s+panoptes${CLAUSE_END}`,
     String.raw`(?:price|pricing|cost)\s+(?:of|for)\s+(?:a\s+|the\s+)?${WM_PLAN}${CLAUSE_END}`,
     String.raw`what\s+(?:does|do|would|will)\s+(?:a\s+|the\s+)?${WM_PLAN}\s+cost\b`,
     String.raw`how\s+much\s+(?:is\s+it\s+|does\s+it\s+cost\s+)?(?:a|per)\s+(?:month|year)\s+for\s+(?:a\s+|the\s+)?${WM_PLAN}${CLAUSE_END}`,
@@ -113,11 +113,11 @@ const BILLING_TOPIC_RE = new RegExp(
     String.raw`(?:can|could|do)\s+(?:i|we)\s+pay\s+(?:annually|yearly|monthly)\b`,
     String.raw`how\s+many\s+(?:dashboard\s+)?(?:ai|analyst|mcp|api)\s+(?:calls?|requests?|queries|questions)\s+(?:do|can|will|would)\s+(?:i|we)\s+(?:get|have|make)\b`,
     String.raw`(?:my|daily)\s+(?:ai|analyst|mcp|api)\s+(?:call\s+)?(?:quota|limit|allowance)\b`,
-    String.raw`(?:get|buy|need|request|obtain)\s+(?:an?\s+)?api\s+access\b(?!\s+(?:to|for|from|on)\s+(?!(?:my\s+|our\s+|the\s+)?(?:penoptes|(?:account|team|company|organi[sz]ation|app|project|startup|business)(?!\s+(?:on|at|with|from)\s+(?!(?:the\s+)?penoptes)))\b))`,
-    // A refund is Penoptes's unless it names another payee or purchase:
+    String.raw`(?:get|buy|need|request|obtain)\s+(?:an?\s+)?api\s+access\b(?!\s+(?:to|for|from|on)\s+(?!(?:my\s+|our\s+|the\s+)?(?:panoptes|(?:account|team|company|organi[sz]ation|app|project|startup|business)(?!\s+(?:on|at|with|from)\s+(?!(?:the\s+)?panoptes)))\b))`,
+    // A refund is Panoptes's unless it names another payee or purchase:
     // "a refund from Boeing" and "a refund for my cancelled flight" stay analysis.
-    String.raw`(?:can|could|how\s+(?:can|do))\s+(?:i|we)\s+(?:get|request|ask\s+for|claim)\s+(?:a\s+)?refund\b(?!\s+(?:from|for|on|of|with)\s+(?!(?:my|our)\s+(?:penoptes\s+)?(?:plan|subscription|payment|purchase|pro|account|renewal)\b|(?:the\s+)?penoptes\b))`,
-    String.raw`(?:your|penoptes(?:'s)?)\s+refund\s+policy\b|refund\s+policy(?:\s+(?:for|of|on)\s+penoptes)?\s*[?!.]*$|refund\s+my\s+(?:plan|subscription|payment)\b`,
+    String.raw`(?:can|could|how\s+(?:can|do))\s+(?:i|we)\s+(?:get|request|ask\s+for|claim)\s+(?:a\s+)?refund\b(?!\s+(?:from|for|on|of|with)\s+(?!(?:my|our)\s+(?:panoptes\s+)?(?:plan|subscription|payment|purchase|pro|account|renewal)\b|(?:the\s+)?panoptes\b))`,
+    String.raw`(?:your|panoptes(?:'s)?)\s+refund\s+policy\b|refund\s+policy(?:\s+(?:for|of|on)\s+panoptes)?\s*[?!.]*$|refund\s+my\s+(?:plan|subscription|payment)\b`,
     String.raw`(?:i|we)\s+(?:add|buy|get|purchase)\s+(?:more\s+|extra\s+|additional\s+)?seats?\b`,
   ].map((alt) => `(?:${alt})`).join('|')})`,
   'i',
@@ -187,14 +187,14 @@ const PANELS_TOPIC_RE =
 
 // The analyst's own sourcing (#12018): "what data sources do you use", "where
 // does your data come from", "how fresh is your data". The sources must be
-// Penoptes's ("you", "your", "this data"), so "what are the main sources
+// Panoptes's ("you", "your", "this data"), so "what are the main sources
 // of instability in Sudan?" and "what do sources say about the strike?" stay
 // analysis.
-const WM_SUBJECT = String.raw`(?:you|penoptes|penoptes\s+analyst|this\s+(?:dashboard|app|tool|site|analyst|platform))`;
-const WM_OWNED = String.raw`(?:your|this|the|that|penoptes(?:'s)?)`;
+const WM_SUBJECT = String.raw`(?:you|panoptes|panoptes\s+analyst|this\s+(?:dashboard|app|tool|site|analyst|platform))`;
+const WM_OWNED = String.raw`(?:your|this|the|that|panoptes(?:'s)?)`;
 const WM_DATA = '(?:data|information|info|intel(?:ligence)?|numbers|figures|feeds?|news)';
 const SOURCES_TOPIC_RE = new RegExp([
-  String.raw`\b(?:your|penoptes(?:'s)?|penoptes\s+analyst(?:'s)?)\s+(?:(?:data|news|intel(?:ligence)?|information)\s+)?(?:sources?|sourcing|providers?|feeds?)\b(?!\s+settings?\b)`,
+  String.raw`\b(?:your|panoptes(?:'s)?|panoptes\s+analyst(?:'s)?)\s+(?:(?:data|news|intel(?:ligence)?|information)\s+)?(?:sources?|sourcing|providers?|feeds?)\b(?!\s+settings?\b)`,
   String.raw`\b(?:sources?|providers?|feeds?|datasets?)\s+(?:do|does|did|are|is)\s+${WM_SUBJECT}\s+(?:use|using|rely|draw|pull|read|have|track|monitor|based|built)\b`,
   String.raw`\bwhere\s+(?:do|does|did)\s+${WM_SUBJECT}\s+get\s+(?:(?:your|its|the|this|that|all\s+(?:this|that))\s+)?${WM_DATA}\b`,
   String.raw`\bwhere\s+(?:does|do|is|are)\s+${WM_OWNED}\s+${WM_DATA}\s+(?:come|coming|from|sourced)\b`,
@@ -313,13 +313,13 @@ export const ANALYST_SOURCE_TIERS: readonly {
     refresh: 'within about an hour',
     maxStaleMin: 64,
     healthKeys: ['newsInsights', 'newsDigestWarmRelayHeartbeat', 'gdeltIntel', 'riskScores', 'marketQuotes', 'commodityQuotes'],
-    datasets: "news headlines and articles from the monitored feeds, the GDELT global news-event index, Penoptes's own Country Instability Index scores, and market and commodity quotes (Yahoo Finance, Finnhub)",
+    datasets: "news headlines and articles from the monitored feeds, the GDELT global news-event index, Panoptes's own Country Instability Index scores, and market and commodity quotes (Yahoo Finance, Finnhub)",
   },
   {
     refresh: 'within three hours',
     maxStaleMin: 150,
     healthKeys: ['predictionMarkets', 'forecasts', 'marketImplications', 'macroSignals'],
-    datasets: "prediction-market odds (Polymarket, Kalshi), and Penoptes's own forecasts, market signals and macro signals",
+    datasets: "prediction-market odds (Polymarket, Kalshi), and Panoptes's own forecasts, market signals and macro signals",
   },
   {
     refresh: 'daily',
@@ -347,9 +347,9 @@ export const ANALYST_SOURCE_TIERS: readonly {
 function buildSourcesHelp(facts: PublicProductFactsShape): string {
   const stats = facts.heroProofStats;
   return [
-    'PENOPTES DATA SOURCES & FRESHNESS (published product facts):',
-    ...(stats ? [`- Penoptes reads ${stats.feeds} news and OSINT feed hosts from ${stats.providers} attributed providers, plus the structured datasets below.`] : []),
-    '- What Penoptes Analyst reads for an answer, and how often each refreshes:',
+    'PANOPTES DATA SOURCES & FRESHNESS (published product facts):',
+    ...(stats ? [`- Panoptes reads ${stats.feeds} news and OSINT feed hosts from ${stats.providers} attributed providers, plus the structured datasets below.`] : []),
+    '- What Panoptes Analyst reads for an answer, and how often each refreshes:',
     ...ANALYST_SOURCE_TIERS.map((tier) => `  - Refreshed ${tier.refresh}: ${tier.datasets}.`),
     '- Each answer uses the data as read at the moment of the question. Cited articles carry their own publication dates, and slower statistics carry the period they cover.',
     `- The full source list is published at ${new URL('/docs/data-sources', facts.product.pricingUrl).href}, and news sources can be reviewed and switched on or off in Settings -> Sources.`,
@@ -376,7 +376,7 @@ function channelList(channels: readonly (typeof ALL_ALERT_CHANNELS)[number][]): 
 // src/services/notifications-settings.ts), so "set up an alert for Taiwan"
 // gets the country scope rather than "Taiwan cannot be tracked" (#12019).
 const ALERT_GUIDE_LINES: readonly string[] = [
-  'Alerts are set up in Settings -> Notifications (Penoptes Analyst cannot create or change an alert rule itself):',
+  'Alerts are set up in Settings -> Notifications (Panoptes Analyst cannot create or change an alert rule itself):',
   `- Country scope: pick up to ${PAID_ALERT_MAX_COUNTRIES} countries (Pro), and local events there (severe weather, airport disruption, sirens, conflict) reach you in real time. With no country picked, Pro real-time alerts still cover global critical events such as a market crash, a shipping shock or a national airspace shutdown.`,
   '- Opt-in alert types: watchlist story alerts (high-importance stories about companies on your market watchlist), chokepoint disruption alerts (chosen shipping chokepoints, or all of them), satellite imaging windows at your watched sites, intelligence findings, and Strategic Water Levels for reservoirs you follow. Confirmed imagery-change alerts at watched sites are held while change detection is under review: say they are not sent yet.',
   `- Chokepoints an alert can follow: ${CHOKEPOINT_REGISTRY.map((chokepoint) => chokepoint.displayName).join(', ')}.`,
@@ -392,8 +392,8 @@ export function buildProductHelpContext(
   void currentPlanKey;
   if (topic === 'billing') {
     return [
-      'PENOPTES ACCESS:',
-      '- Penoptes is private and invite-only. It has no paid plans, checkout, or billing portal.',
+      'PANOPTES ACCESS:',
+      '- Panoptes is private and invite-only. It has no paid plans, checkout, or billing portal.',
       '- A superadmin issues account access codes, which unlock the full features for an invited account, including alerts, digests, and saved dashboards.',
       '- A superadmin also issues guest keys, which unlock Pro panels and AI in one browser.',
       `- Enter an access code or guest key at ${facts.product.pricingUrl}`,
@@ -406,17 +406,17 @@ export function buildProductHelpContext(
 
   if (topic === 'panels') {
     return [
-      'PENOPTES PANEL MANAGEMENT GUIDE:',
+      'PANOPTES PANEL MANAGEMENT GUIDE:',
       '- Enabled dashboard panels can be opened directly when you ask (with an inline Undo button).',
-      '- Disabled catalog panels are never enabled silently: Penoptes Analyst offers a 1-click "Enable & open" confirmation button so you stay in control of your layout.',
+      '- Disabled catalog panels are never enabled silently: Panoptes Analyst offers a 1-click "Enable & open" confirmation button so you stay in control of your layout.',
       '- To browse, enable, disable, or reorder all panels, open Settings -> Panels.',
     ].join('\n');
   }
 
   return [
-    'PENOPTES SETTINGS GUIDE:',
+    'PANOPTES SETTINGS GUIDE:',
     '- Available Settings sections: Account (plan & billing), Panels, Sources, Notifications (alerts & digests), Display (theme & appearance), Map, AI, Video, API Keys, AI Agents (MCP clients), Sync, and About.',
-    '- Penoptes Analyst can offer a 1-click button below your reply that opens Settings to the relevant section; it never opens Settings on its own. Persistent preference changes are made inside Settings.',
+    '- Panoptes Analyst can offer a 1-click button below your reply that opens Settings to the relevant section; it never opens Settings on its own. Persistent preference changes are made inside Settings.',
     ...ALERT_GUIDE_LINES,
   ].join('\n');
 }

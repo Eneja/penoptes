@@ -40,7 +40,7 @@ export function pizzaIndexLiveMeta(reading) {
   };
 }
 
-const FALLBACK_TEXT = 'The current level loads in your browser from Penoptes’s live feed, refreshed every 15 minutes.'
+const FALLBACK_TEXT = 'The current level loads in your browser from Panoptes’s live feed, refreshed every 15 minutes.'
   + ' It also appears next to the pizza icon in the <a href="/dashboard">dashboard header</a>.';
 
 /**

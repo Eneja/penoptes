@@ -79,7 +79,7 @@ describe('payment-failure banner: bounced billing email', () => {
     sessionStorage.clear();
   });
 
-  it('stays hidden for a bounced billing email because Penoptes has no payments', () => {
+  it('stays hidden for a bounced billing email because Panoptes has no payments', () => {
     state.sub = subscription();
     teardown = initPaymentFailureBanner();
     expect(banner()).toBeNull();

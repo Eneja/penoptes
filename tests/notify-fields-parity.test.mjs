@@ -78,10 +78,10 @@ const VECTORS = {
     [undefined],
   ],
   isImpersonatingSource: [
-    ['Penoptes Security'],
+    ['Panoptes Security'],
     ['worldmonitor'],
     ['WORLDMONITOR ALERTS'],
-    ['Penoptes Team'],
+    ['Panoptes Team'],
     ['WM Security'],
     // Invisible-format bypass shapes (review finding): zero-width, bidi,
     // LRM/RLM, soft hyphen — all must still match the markers.
@@ -111,7 +111,7 @@ const VECTORS = {
     [123],
   ],
   sanitizeNotificationTitle: [
-    ['Security notice: verify your Penoptes account immediately'],
+    ['Security notice: verify your Panoptes account immediately'],
     ['Markets rally — rate outlook ✓'],
     ['Title\nwith\r\nnewlines\tand tabs'],
     ['x'.repeat(500)],
@@ -131,7 +131,7 @@ const VECTORS = {
     [null],
   ],
   sanitizeNotificationSource: [
-    ['Penoptes Security'],
+    ['Panoptes Security'],
     ['World\u200bMonitor Security'],
     ['worldmonitor'],
     ['Reuters'],
@@ -141,7 +141,7 @@ const VECTORS = {
     [null],
   ],
   sanitizeUserNotificationSource: [
-    ['Penoptes Security'],
+    ['Panoptes Security'],
     ['Reuters'],
     [''],
     [null],
@@ -149,13 +149,13 @@ const VECTORS = {
   classifyNotificationLink: [
     ['https://example.com/wm-verify-account'],
     ['https://reuters.com/world/story'],
-    ['https://penoptes.space/dashboard'],
+    ['https://panoptes.space/dashboard'],
     ['/dashboard'],
     ['not a url'],
     ['javascript:alert(1)'],
     ['data:text/html,<script>1</script>'],
     ['http://example.com/'],
-    ['https://penoptes.space@example.com/'],
+    ['https://panoptes.space@example.com/'],
     [''],
     [null],
     [undefined],
@@ -163,15 +163,15 @@ const VECTORS = {
     [{ toString: () => 'https://example.com' }],
   ],
   isFirstPartyNotificationHost: [
-    ['penoptes.space'],
-    ['app.penoptes.space'],
-    ['tech.penoptes.space'],
-    ['evilpenoptes.space'],
-    ['penoptes.space.evil.test'],
+    ['panoptes.space'],
+    ['app.panoptes.space'],
+    ['tech.panoptes.space'],
+    ['evilpanoptes.space'],
+    ['panoptes.space.evil.test'],
   ],
   sanitizeUserNotificationLinkUrl: [
-    ['https://penoptes.space/world/story'],
-    ['https://tech.penoptes.space/'],
+    ['https://panoptes.space/world/story'],
+    ['https://tech.panoptes.space/'],
     ['https://example.com/wm-verify-account'],
     ['javascript:alert(1)'],
     [''],
@@ -181,7 +181,7 @@ const VECTORS = {
     ['https://example.com/wm-verify-account'],
     ['javascript:alert(1)'],
     ['http://example.com/'],
-    ['https://penoptes.space@example.com/'],
+    ['https://panoptes.space@example.com/'],
     [''],
     [null],
   ],
@@ -190,7 +190,7 @@ const VECTORS = {
     ['https://reuters.com/world/story'],
     ['javascript:alert(1)'],
     ['http://example.com/'],
-    ['https://penoptes.space@example.com/'],
+    ['https://panoptes.space@example.com/'],
     [''],
     [null],
     [undefined],
@@ -205,11 +205,11 @@ const VECTORS = {
     ['https://example.com/a', undefined],
     ['https://example.com/a', 'Not A Channel'],
     ['https://example.com/a', 42],
-    ['https://penoptes.space/dashboard', 'email'],
-    ['https://app.penoptes.space/brief/x?y=1', 'email'],
+    ['https://panoptes.space/dashboard', 'email'],
+    ['https://app.panoptes.space/brief/x?y=1', 'email'],
     ['javascript:alert(1)', 'email'],
     ['http://example.com/', 'email'],
-    ['https://penoptes.space@example.com/', 'email'],
+    ['https://panoptes.space@example.com/', 'email'],
     ['not a url', 'email'],
     ['', 'email'],
     [null, 'email'],
@@ -260,7 +260,7 @@ describe('notify-fields TS/CJS parity', () => {
         'https://example.com/wm-verify-account (source: example.com)',
       );
       assert.equal(
-        mod.sanitizeNotificationSource('Penoptes Security'),
+        mod.sanitizeNotificationSource('Panoptes Security'),
         mod.NOTIFY_NEUTRAL_SOURCE,
       );
     }
@@ -270,7 +270,7 @@ describe('notify-fields TS/CJS parity', () => {
     for (const mod of [cjs, ts]) {
       assert.deepEqual(mod.classifyNotificationLink('javascript:alert(1)'), { kind: 'dashboard' });
       assert.deepEqual(mod.classifyNotificationLink('http://example.com/'), { kind: 'dashboard' });
-      assert.deepEqual(mod.classifyNotificationLink('https://penoptes.space@example.com/'), { kind: 'dashboard' });
+      assert.deepEqual(mod.classifyNotificationLink('https://panoptes.space@example.com/'), { kind: 'dashboard' });
       assert.equal(mod.sanitizeNotificationLinkUrl('javascript:alert(1)'), mod.NOTIFY_DASHBOARD_URL);
       assert.equal(mod.renderNotificationLinkForText('javascript:alert(1)'), mod.NOTIFY_DASHBOARD_URL);
       assert.equal(
@@ -278,8 +278,8 @@ describe('notify-fields TS/CJS parity', () => {
         mod.NOTIFY_DASHBOARD_URL,
       );
       assert.equal(
-        mod.sanitizeUserNotificationLinkUrl('https://penoptes.space/world/story'),
-        'https://penoptes.space/world/story',
+        mod.sanitizeUserNotificationLinkUrl('https://panoptes.space/world/story'),
+        'https://panoptes.space/world/story',
       );
     }
   });
@@ -316,11 +316,11 @@ describe('withAlertReferrer tags an outbound article link, and only that', () =>
 
     it(`${label}: leaves first-party, rejected and absent links unchanged`, () => {
       for (const value of [
-        'https://penoptes.space/dashboard',
-        'https://app.penoptes.space/brief/x?y=1',
+        'https://panoptes.space/dashboard',
+        'https://app.panoptes.space/brief/x?y=1',
         'javascript:alert(1)',
         'http://example.com/',
-        'https://penoptes.space@example.com/',
+        'https://panoptes.space@example.com/',
         'not a url',
         '',
         null,

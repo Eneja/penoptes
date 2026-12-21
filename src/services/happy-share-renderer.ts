@@ -1,7 +1,7 @@
 /**
  * Canvas 2D renderer for branded happy story share cards.
  * Generates a 1080x1080 PNG from a NewsItem with warm gradient,
- * category badge, headline, source, date, and Penoptes Good News watermark.
+ * category badge, headline, source, date, and Panoptes Good News watermark.
  */
 import type { NewsItem } from '@/types';
 import type { HappyContentCategory } from '@/services/positive-classifier';
@@ -169,15 +169,15 @@ export async function renderHappyShareCard(item: NewsItem): Promise<HTMLCanvasEl
   ctx.lineTo(SIZE - PAD, lineY);
   ctx.stroke();
 
-  // -- Penoptes Good News branding --
+  // -- Panoptes Good News branding --
   const brandY = SIZE - 120;
   ctx.font = '700 28px Nunito, system-ui, sans-serif';
   ctx.fillStyle = '#C4A35A'; // gold
-  ctx.fillText('\u2600 Penoptes Good News', PAD, brandY); // sun emoji (Unicode escape)
+  ctx.fillText('\u2600 Panoptes Good News', PAD, brandY); // sun emoji (Unicode escape)
 
   ctx.font = '400 22px Nunito, system-ui, sans-serif';
   ctx.fillStyle = '#A0AEC0';
-  ctx.fillText('happy.penoptes.space', PAD, brandY + 34);
+  ctx.fillText('happy.panoptes.space', PAD, brandY + 34);
 
   return canvas;
 }

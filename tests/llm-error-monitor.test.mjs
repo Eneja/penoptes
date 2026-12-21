@@ -467,21 +467,21 @@ describe('Telegram notifications', () => {
       window: { from: '2026-12-19T04:00:00.000Z', to: '2026-12-19T08:00:00.000Z' },
       alerts: [...rate, ...dead],
     };
-    const runUrl = 'https://github.com/Eneja/penoptes/actions/runs/123456789';
+    const runUrl = 'https://github.com/Eneja/panoptes/actions/runs/123456789';
     const text = formatTelegramAlertText({ kind: 'threshold-exceeded', report, runUrl });
     assert.ok(text.length <= 3800, `length ${text.length}`);
     assert.match(text, /x{57}7z: 0 of 100000 calls succeeded/);
-    assert.match(text, /Run: https:\/\/github\.com\/Eneja\/penoptes\/actions\/runs\/123456789$/);
+    assert.match(text, /Run: https:\/\/github\.com\/Eneja\/panoptes\/actions\/runs\/123456789$/);
     assert.match(text, /more failing scope\(s\)/);
   });
 
   it('formats sanitized, length-bounded alerts with optional GitHub Actions run links', () => {
     const runUrl = buildGitHubRunUrl({
       GITHUB_SERVER_URL: 'https://github.com',
-      GITHUB_REPOSITORY: 'Eneja/penoptes',
+      GITHUB_REPOSITORY: 'Eneja/panoptes',
       GITHUB_RUN_ID: '123456789',
     });
-    assert.equal(runUrl, 'https://github.com/Eneja/penoptes/actions/runs/123456789');
+    assert.equal(runUrl, 'https://github.com/Eneja/panoptes/actions/runs/123456789');
     assert.equal(buildGitHubRunUrl({ GITHUB_SERVER_URL: 'not-a-url', GITHUB_REPOSITORY: 'a/b', GITHUB_RUN_ID: '1' }), null);
 
     const report = evaluateLlmErrors({
@@ -489,10 +489,10 @@ describe('Telegram notifications', () => {
       window: { from: '2026-12-08T08:00:00.000Z', to: '2026-12-08T12:00:00.000Z' },
     });
     const text = formatTelegramAlertText({ kind: 'threshold-exceeded', report, runUrl });
-    assert.match(text, /Penoptes LLM Error Alert \(4h, >=10\.0%\)/);
+    assert.match(text, /Panoptes LLM Error Alert \(4h, >=10\.0%\)/);
     assert.match(text, /google\/gemini-2\.5-flash injected/);
     assert.match(text, /critical_signals bad: 10\/10 \(100\.0%\) \[404:10\]/);
-    assert.match(text, /Run: https:\/\/github\.com\/Eneja\/penoptes\/actions\/runs\/123456789/);
+    assert.match(text, /Run: https:\/\/github\.com\/Eneja\/panoptes\/actions\/runs\/123456789/);
     assert.ok(text.length <= 3800);
   });
 
@@ -509,7 +509,7 @@ describe('Telegram notifications', () => {
       now: Date.UTC(2026, 11, 8, 12, 0, 0),
       env: {
         GITHUB_SERVER_URL: 'https://github.com',
-        GITHUB_REPOSITORY: 'Eneja/penoptes',
+        GITHUB_REPOSITORY: 'Eneja/panoptes',
         GITHUB_RUN_ID: '98765',
       },
       log: mockLog,

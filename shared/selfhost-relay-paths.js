@@ -1,5 +1,5 @@
 /**
- * Paths a self-hosted (docker mode) sidecar relays to the Penoptes cloud
+ * Paths a self-hosted (docker mode) sidecar relays to the Panoptes cloud
  * with a browser user's own desktop key (plan 2026-11-04-001, KTD6).
  *
  * This is PREMIUM_RPC_PATHS (src/shared/premium-paths.ts) minus the API-only

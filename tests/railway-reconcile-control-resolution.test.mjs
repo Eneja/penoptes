@@ -987,7 +987,7 @@ describe('operator resolution decisions', () => {
     const proof = await buildRecoveryProof(req, { githubClient: githubClient(), now: () => NOW });
     let sentBody;
     const controlClient = new RailwayReconcileControlClient({
-      baseUrl: 'https://railway-reconcile-control.penoptes.space',
+      baseUrl: 'https://railway-reconcile-control.panoptes.space',
       role: 'operator',
       secret: 'operator-secret-at-least-32-bytes-0001',
       now: () => NOW,

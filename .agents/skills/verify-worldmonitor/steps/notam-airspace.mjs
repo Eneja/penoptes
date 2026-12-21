@@ -43,7 +43,7 @@ export default async function ({ page, base, shot, log }) {
 
   // The basemap hosts allow only production origins, so a local drive renders
   // the overlay on a blank map. Re-serve them with a CORS header for evidence.
-  await page.route(/r2\.dev\/.*\.pmtiles|maps\.penoptes\.space\//, async (route) => {
+  await page.route(/r2\.dev\/.*\.pmtiles|maps\.panoptes\.space\//, async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, headers: { ...response.headers(), 'access-control-allow-origin': '*' } });
   });

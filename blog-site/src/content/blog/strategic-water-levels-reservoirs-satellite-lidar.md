@@ -1,14 +1,14 @@
 ---
 title: "Strategic Water Levels: satellite lidar readings for 50 reservoirs"
-description: "Penoptes now tracks 50 strategic reservoirs and lakes with NASA ICESat-2 lidar. What the levels show, what each status means, and where the data stops."
-metaTitle: "Reservoir levels from NASA ICESat-2 lidar | Penoptes"
+description: "Panoptes now tracks 50 strategic reservoirs and lakes with NASA ICESat-2 lidar. What the levels show, what each status means, and where the data stops."
+metaTitle: "Reservoir levels from NASA ICESat-2 lidar | Panoptes"
 keywords: "reservoir water levels, ICESat-2 lidar, satellite altimetry, transboundary water, GERD water level, Lake Mead record low, drought monitoring"
 audience: "Water-security analysts, hydropower and energy analysts, drought researchers, OSINT researchers"
 heroImage: "/blog/images/blog/strategic-water-levels-reservoirs-satellite-lidar.jpg"
 pubDate: "2026-11-12"
 ---
 
-Penoptes now reports the water level of 50 reservoirs and lakes that matter for hydropower, irrigation, shipping and disputes over shared rivers.
+Panoptes now reports the water level of 50 reservoirs and lakes that matter for hydropower, irrigation, shipping and disputes over shared rivers.
 The levels come from NASA's ICESat-2 satellite, which measures the height of the water surface with a laser.
 The feature is called **Strategic Water Levels**. It is a dashboard panel, a map layer, an API endpoint and an MCP tool.
 
@@ -30,7 +30,7 @@ That gives an analyst an independent number to set beside official statements.
 ## How a level is measured
 
 ICESat-2 carries a laser altimeter that records surface height along narrow ground tracks.
-Penoptes reads NASA's [ATL13 inland water surface height product](https://nsidc.org/data/atl13), processed on the public [SlideRule Earth](https://slideruleearth.io) service.
+Panoptes reads NASA's [ATL13 inland water surface height product](https://nsidc.org/data/atl13), processed on the public [SlideRule Earth](https://slideruleearth.io) service.
 For each overpass, it keeps the water segments inside a fixed open-water box on the main body of the reservoir, away from inflow arms and shorelines.
 The level for that pass is the median of those heights, in metres above the EGM2008 geoid, a model of mean sea level.
 Two reservoirs that ATL13 covers poorly, Darbandikhan in Iraq and Gibe III in Ethiopia, use the ATL06 surface height product instead.
@@ -48,7 +48,7 @@ A daily job adds the passes NASA has published since the previous run.
 
 ## What the data showed on November 12
 
-In the data Penoptes served on November 12, 2026, 33 of the 50 reservoirs read normal.
+In the data Panoptes served on November 12, 2026, 33 of the 50 reservoirs read normal.
 Three were at record lows, four were low, three were high, one was rising fast, one was falling fast, and five had no recent pass.
 
 **Colorado River.** Lake Mead's pass on September 6, 2026 measured 316.8 m. That is the lowest of its 156 qualifying passes since October 2018, and 8.2 m below its usual level for September.
@@ -89,7 +89,7 @@ The dashboard groups every status except normal, no recent pass and too little h
 
 The data is 50 to 70 days behind. In the November 12 snapshot, the newest passes were 49 days old and the oldest was 307 days old.
 Use it to follow change over weeks and seasons, not a flood or a release this week.
-Our post on [data freshness in real-time intelligence](/blog/posts/real-time-intelligence-data-freshness/) explains how Penoptes labels sources that arrive late.
+Our post on [data freshness in real-time intelligence](/blog/posts/real-time-intelligence-data-freshness/) explains how Panoptes labels sources that arrive late.
 
 A level is not a volume.
 A 1 m drop in a wide, shallow lake releases far more water than a 1 m drop in a narrow gorge reservoir. The dataset does not estimate storage.
@@ -102,18 +102,18 @@ Five reservoirs had that status on November 12. One is Gatun Lake, which supplie
 
 ## Where to find it
 
-- **Dashboard.** The Strategic Water Levels panel is on by default in [Penoptes Energy](https://energy.penoptes.space/dashboard). On the main [Penoptes dashboard](https://app.penoptes.space/dashboard), add it from the panel list. Filter by **All**, **Needs attention** or **Transboundary**, and select a reservoir to see its level, its change since the previous pass and over 90 days and 12 months, and a 36-month chart.
+- **Dashboard.** The Strategic Water Levels panel is on by default in [Panoptes Energy](https://energy.panoptes.space/dashboard). On the main [Panoptes dashboard](https://app.panoptes.space/dashboard), add it from the panel list. Filter by **All**, **Needs attention** or **Transboundary**, and select a reservoir to see its level, its change since the previous pass and over 90 days and 12 months, and a 36-month chart.
 - **Map.** Turn on the **Water Levels** layer to place every reservoir on the map, colored by status.
-- **API.** `GET /api/climate/v1/list-reservoir-levels` returns the same records. The [ListReservoirLevels API reference](https://app.penoptes.space/docs/api-reference/climateservice/listreservoirlevels) lists the fields.
-- **MCP.** The `get_reservoir_levels` tool filters by country, status or reservoir id. Set `include_series` to get each reservoir's passes over the 36 months before its latest one. The [environment and health tools reference](https://app.penoptes.space/docs/mcp-tools/environment-health) documents the parameters.
+- **API.** `GET /api/climate/v1/list-reservoir-levels` returns the same records. The [ListReservoirLevels API reference](https://app.panoptes.space/docs/api-reference/climateservice/listreservoirlevels) lists the fields.
+- **MCP.** The `get_reservoir_levels` tool filters by country, status or reservoir id. Set `include_series` to get each reservoir's passes over the 36 months before its latest one. The [environment and health tools reference](https://app.panoptes.space/docs/mcp-tools/environment-health) documents the parameters.
 
-The [data sources guide](https://app.penoptes.space/docs/data-sources) has the full method, including the ATL06 rules and their validation.
+The [data sources guide](https://app.panoptes.space/docs/data-sources) has the full method, including the ATL06 rules and their validation.
 
 ## Frequently Asked Questions
 
 **How current are the water levels?**
 
-NASA publishes ICESat-2 inland water data 50 to 70 days after each overpass. Penoptes adds new passes daily, but the latest level for a reservoir is usually two months old or more. Each level shows the date of its pass.
+NASA publishes ICESat-2 inland water data 50 to 70 days after each overpass. Panoptes adds new passes daily, but the latest level for a reservoir is usually two months old or more. Each level shows the date of its pass.
 
 **Does a record low mean the lowest level ever?**
 
@@ -125,7 +125,7 @@ No. The dataset reports the height of the water surface in metres above the EGM2
 
 **What does "No recent pass" mean?**
 
-No pass over that reservoir met the quality rules in the last 150 days. Penoptes keeps the last good level and its date on screen so you can see how old it is.
+No pass over that reservoir met the quality rules in the last 150 days. Panoptes keeps the last good level and its date on screen so you can see how old it is.
 
 **How accurate is a satellite level?**
 

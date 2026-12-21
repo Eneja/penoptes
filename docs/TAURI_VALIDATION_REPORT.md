@@ -2,7 +2,7 @@
 
 ## Scope
 
-Validated desktop build readiness for the Penoptes Tauri app by checking frontend compilation, TypeScript integrity, and Tauri/Rust build execution.
+Validated desktop build readiness for the Panoptes Tauri app by checking frontend compilation, TypeScript integrity, and Tauri/Rust build execution.
 
 ## Preflight checks before desktop validation
 

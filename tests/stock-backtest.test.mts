@@ -86,7 +86,7 @@ afterEach(() => {
 function makeBacktestCtx(userId?: string) {
   const headers = userId ? { [TRUSTED_USER_ID_HEADER]: userId } : undefined;
   return {
-    request: new Request('https://penoptes.space/api/market/v1/backtest-stock', { headers }),
+    request: new Request('https://panoptes.space/api/market/v1/backtest-stock', { headers }),
     pathParams: {},
     headers: headers ?? {},
   };

@@ -19,7 +19,7 @@ status: superseded-r2-serving-no-go
 
 ## Decision summary
 
-The signed Upstash dashboard materially strengthens the R2 case. The sole Penoptes database
+The signed Upstash dashboard materially strengthens the R2 case. The sole Panoptes database
 is currently on **Fixed 100 GB**, whose published nominal price is $800/month. The dashboard also
 shows 1.3 billion commands, 3 GB average storage, and $219.36 cost for an unspecified displayed
 period; it shows AWS `us-east-1` and offers **Enable Prod Pack**, so Prod Pack is not enabled.
@@ -84,7 +84,7 @@ No credential, endpoint, project identifier, invoice detail, or object name is r
 
 | Observation | Value | Method | Limitation |
 |---|---:|---|---|
-| Upstash organization | Penoptes; one Redis database | Signed dashboard, 2026-07-14 | Account identity is not reproduced here |
+| Upstash organization | Panoptes; one Redis database | Signed dashboard, 2026-07-14 | Account identity is not reproduced here |
 | Database plan | Fixed 100 GB; published nominal $800/month | Signed dashboard, 2026-07-14 | Displayed $219.36 is not assumed monthly |
 | Database region | AWS `us-east-1` | Signed dashboard, 2026-07-14 | No paid read region shown |
 | Dashboard commands | 1.3 billion | Signed dashboard, 2026-07-14 | Exact displayed-period boundaries unavailable |
@@ -349,7 +349,7 @@ No period, invoice, or eligibility value is inferred from credentials or the cur
 ## Sources
 
 - Live 2026-07-14 Redis MONITOR/`STRLEN` attribution recorded in the measurements above.
-- [PR #5319](https://github.com/Eneja/penoptes/pull/5319), merged 2026-07-14: modeled
+- [PR #5319](https://github.com/Eneja/panoptes/pull/5319), merged 2026-07-14: modeled
   approximately 8.3 GB/day sparkline-precision reduction.
 - [Upstash Redis pricing](https://upstash.com/pricing/redis), checked 2026-07-14.
 - [Upstash REST pipeline and command pricing](https://upstash.com/docs/redis/features/restapi),

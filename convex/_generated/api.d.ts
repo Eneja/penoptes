@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as access from "../access.js";
 import type * as accountDeletion_batches from "../accountDeletion/batches.js";
 import type * as accountDeletion_clerkWebhook from "../accountDeletion/clerkWebhook.js";
 import type * as accountDeletion_erase from "../accountDeletion/erase.js";
@@ -28,6 +29,7 @@ import type * as broadcast__blackFridayAudience from "../broadcast/_blackFridayA
 import type * as broadcast__localeHeuristic from "../broadcast/_localeHeuristic.js";
 import type * as broadcast__poolSelection from "../broadcast/_poolSelection.js";
 import type * as broadcast__resendContacts from "../broadcast/_resendContacts.js";
+import type * as broadcast__reservedTestEmail from "../broadcast/_reservedTestEmail.js";
 import type * as broadcast_audienceExport from "../broadcast/audienceExport.js";
 import type * as broadcast_audienceWaveExport from "../broadcast/audienceWaveExport.js";
 import type * as broadcast_backfillCanaryWaveStamps from "../broadcast/backfillCanaryWaveStamps.js";
@@ -71,7 +73,9 @@ import type * as lib_agentFeedbackValidators from "../lib/agentFeedbackValidator
 import type * as lib_alertCapabilities from "../lib/alertCapabilities.js";
 import type * as lib_alertScopeSeed from "../lib/alertScopeSeed.js";
 import type * as lib_auth from "../lib/auth.js";
+import type * as lib_billingEmailTypo from "../lib/billingEmailTypo.js";
 import type * as lib_blackFridayQuietWindow from "../lib/blackFridayQuietWindow.js";
+import type * as lib_convexErrorData from "../lib/convexErrorData.js";
 import type * as lib_dashboardTabRecord from "../lib/dashboardTabRecord.js";
 import type * as lib_dodo from "../lib/dodo.js";
 import type * as lib_emailDomain from "../lib/emailDomain.js";
@@ -89,6 +93,7 @@ import type * as lib_notificationEmail from "../lib/notificationEmail.js";
 import type * as lib_resendEmail from "../lib/resendEmail.js";
 import type * as lib_shards from "../lib/shards.js";
 import type * as lib_signupAlertValidators from "../lib/signupAlertValidators.js";
+import type * as lib_superadmin from "../lib/superadmin.js";
 import type * as lib_svixVerify from "../lib/svixVerify.js";
 import type * as lib_teamDashboardLayout from "../lib/teamDashboardLayout.js";
 import type * as lifecycle_copy from "../lifecycle/copy.js";
@@ -96,6 +101,7 @@ import type * as lifecycle_enrollment from "../lifecycle/enrollment.js";
 import type * as lifecycle_readout from "../lifecycle/readout.js";
 import type * as lifecycle_scan from "../lifecycle/scan.js";
 import type * as lifecycle_send from "../lifecycle/send.js";
+import type * as lifecycle_verification from "../lifecycle/verification.js";
 import type * as mcpProTokens from "../mcpProTokens.js";
 import type * as notificationChannels from "../notificationChannels.js";
 import type * as paginationCursor from "../paginationCursor.js";
@@ -119,9 +125,32 @@ import type * as payments_subscriptionHelpers from "../payments/subscriptionHelp
 import type * as payments_unattributedPayments from "../payments/unattributedPayments.js";
 import type * as payments_webhookHandlers from "../payments/webhookHandlers.js";
 import type * as payments_webhookMutations from "../payments/webhookMutations.js";
+import type * as readouts_adapters_axiom from "../readouts/adapters/axiom.js";
+import type * as readouts_adapters_clerk from "../readouts/adapters/clerk.js";
+import type * as readouts_adapters_convexTable from "../readouts/adapters/convexTable.js";
+import type * as readouts_adapters_gscSnapshot from "../readouts/adapters/gscSnapshot.js";
+import type * as readouts_adapters_index from "../readouts/adapters/index.js";
+import type * as readouts_adapters_investigationsShadow from "../readouts/adapters/investigationsShadow.js";
+import type * as readouts_adapters_redisShadow from "../readouts/adapters/redisShadow.js";
+import type * as readouts_adapters_umami from "../readouts/adapters/umami.js";
 import type * as readouts_dispatch from "../readouts/dispatch.js";
 import type * as readouts_ledger from "../readouts/ledger.js";
 import type * as readouts_mcpQueries from "../readouts/mcpQueries.js";
+import type * as readouts_renderDigest from "../readouts/renderDigest.js";
+import type * as readouts_specs_alertPreclassifierLoss from "../readouts/specs/alertPreclassifierLoss.js";
+import type * as readouts_specs_alertQuality from "../readouts/specs/alertQuality.js";
+import type * as readouts_specs_checkoutAvailability from "../readouts/specs/checkoutAvailability.js";
+import type * as readouts_specs_lifecycleExperiment from "../readouts/specs/lifecycleExperiment.js";
+import type * as readouts_specs_liveNewsBloombergHls from "../readouts/specs/liveNewsBloombergHls.js";
+import type * as readouts_specs_livingInvestigationsShadow from "../readouts/specs/livingInvestigationsShadow.js";
+import type * as readouts_specs_mcpHostHealth from "../readouts/specs/mcpHostHealth.js";
+import type * as readouts_specs_proCheckoutChooser from "../readouts/specs/proCheckoutChooser.js";
+import type * as readouts_specs_registry from "../readouts/specs/registry.js";
+import type * as readouts_specs_seoAnswerPages from "../readouts/specs/seoAnswerPages.js";
+import type * as readouts_specs_signUpEscape from "../readouts/specs/signUpEscape.js";
+import type * as readouts_specs_signupToTrialRate from "../readouts/specs/signupToTrialRate.js";
+import type * as readouts_specs_wmAnalystAdoption from "../readouts/specs/wmAnalystAdoption.js";
+import type * as readouts_types from "../readouts/types.js";
 import type * as readouts_watchdog from "../readouts/watchdog.js";
 import type * as registerInterest from "../registerInterest.js";
 import type * as resendWebhookHandler from "../resendWebhookHandler.js";
@@ -138,6 +167,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  access: typeof access;
   "accountDeletion/batches": typeof accountDeletion_batches;
   "accountDeletion/clerkWebhook": typeof accountDeletion_clerkWebhook;
   "accountDeletion/erase": typeof accountDeletion_erase;
@@ -158,6 +188,7 @@ declare const fullApi: ApiFromModules<{
   "broadcast/_localeHeuristic": typeof broadcast__localeHeuristic;
   "broadcast/_poolSelection": typeof broadcast__poolSelection;
   "broadcast/_resendContacts": typeof broadcast__resendContacts;
+  "broadcast/_reservedTestEmail": typeof broadcast__reservedTestEmail;
   "broadcast/audienceExport": typeof broadcast_audienceExport;
   "broadcast/audienceWaveExport": typeof broadcast_audienceWaveExport;
   "broadcast/backfillCanaryWaveStamps": typeof broadcast_backfillCanaryWaveStamps;
@@ -201,7 +232,9 @@ declare const fullApi: ApiFromModules<{
   "lib/alertCapabilities": typeof lib_alertCapabilities;
   "lib/alertScopeSeed": typeof lib_alertScopeSeed;
   "lib/auth": typeof lib_auth;
+  "lib/billingEmailTypo": typeof lib_billingEmailTypo;
   "lib/blackFridayQuietWindow": typeof lib_blackFridayQuietWindow;
+  "lib/convexErrorData": typeof lib_convexErrorData;
   "lib/dashboardTabRecord": typeof lib_dashboardTabRecord;
   "lib/dodo": typeof lib_dodo;
   "lib/emailDomain": typeof lib_emailDomain;
@@ -219,6 +252,7 @@ declare const fullApi: ApiFromModules<{
   "lib/resendEmail": typeof lib_resendEmail;
   "lib/shards": typeof lib_shards;
   "lib/signupAlertValidators": typeof lib_signupAlertValidators;
+  "lib/superadmin": typeof lib_superadmin;
   "lib/svixVerify": typeof lib_svixVerify;
   "lib/teamDashboardLayout": typeof lib_teamDashboardLayout;
   "lifecycle/copy": typeof lifecycle_copy;
@@ -226,6 +260,7 @@ declare const fullApi: ApiFromModules<{
   "lifecycle/readout": typeof lifecycle_readout;
   "lifecycle/scan": typeof lifecycle_scan;
   "lifecycle/send": typeof lifecycle_send;
+  "lifecycle/verification": typeof lifecycle_verification;
   mcpProTokens: typeof mcpProTokens;
   notificationChannels: typeof notificationChannels;
   paginationCursor: typeof paginationCursor;
@@ -249,9 +284,32 @@ declare const fullApi: ApiFromModules<{
   "payments/unattributedPayments": typeof payments_unattributedPayments;
   "payments/webhookHandlers": typeof payments_webhookHandlers;
   "payments/webhookMutations": typeof payments_webhookMutations;
+  "readouts/adapters/axiom": typeof readouts_adapters_axiom;
+  "readouts/adapters/clerk": typeof readouts_adapters_clerk;
+  "readouts/adapters/convexTable": typeof readouts_adapters_convexTable;
+  "readouts/adapters/gscSnapshot": typeof readouts_adapters_gscSnapshot;
+  "readouts/adapters/index": typeof readouts_adapters_index;
+  "readouts/adapters/investigationsShadow": typeof readouts_adapters_investigationsShadow;
+  "readouts/adapters/redisShadow": typeof readouts_adapters_redisShadow;
+  "readouts/adapters/umami": typeof readouts_adapters_umami;
   "readouts/dispatch": typeof readouts_dispatch;
   "readouts/ledger": typeof readouts_ledger;
   "readouts/mcpQueries": typeof readouts_mcpQueries;
+  "readouts/renderDigest": typeof readouts_renderDigest;
+  "readouts/specs/alertPreclassifierLoss": typeof readouts_specs_alertPreclassifierLoss;
+  "readouts/specs/alertQuality": typeof readouts_specs_alertQuality;
+  "readouts/specs/checkoutAvailability": typeof readouts_specs_checkoutAvailability;
+  "readouts/specs/lifecycleExperiment": typeof readouts_specs_lifecycleExperiment;
+  "readouts/specs/liveNewsBloombergHls": typeof readouts_specs_liveNewsBloombergHls;
+  "readouts/specs/livingInvestigationsShadow": typeof readouts_specs_livingInvestigationsShadow;
+  "readouts/specs/mcpHostHealth": typeof readouts_specs_mcpHostHealth;
+  "readouts/specs/proCheckoutChooser": typeof readouts_specs_proCheckoutChooser;
+  "readouts/specs/registry": typeof readouts_specs_registry;
+  "readouts/specs/seoAnswerPages": typeof readouts_specs_seoAnswerPages;
+  "readouts/specs/signUpEscape": typeof readouts_specs_signUpEscape;
+  "readouts/specs/signupToTrialRate": typeof readouts_specs_signupToTrialRate;
+  "readouts/specs/wmAnalystAdoption": typeof readouts_specs_wmAnalystAdoption;
+  "readouts/types": typeof readouts_types;
   "readouts/watchdog": typeof readouts_watchdog;
   registerInterest: typeof registerInterest;
   resendWebhookHandler: typeof resendWebhookHandler;

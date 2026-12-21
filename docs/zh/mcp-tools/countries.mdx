@@ -1,7 +1,7 @@
 ---
 title: "MCP 工具：国家情报"
 sidebarTitle: "国家情报"
-description: "Penoptes MCP 工具参考：国家风险、历史、报道、国家简报与出行风险草稿。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
+description: "Panoptes MCP 工具参考：国家风险、历史、报道、国家简报与出行风险草稿。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
 ---
 
 本页属于 [MCP 工具参考](/zh/mcp-tools-reference)，该索引列出全部工具。连接、认证、套餐与错误见 [MCP Server 概览](/zh/mcp-overview)。
@@ -32,7 +32,7 @@ description: "Penoptes MCP 工具参考：国家风险、历史、报道、国�
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -46,7 +46,7 @@ curl -s https://penoptes.space/mcp \
 
 ### `get_country_coverage`
 
-国家面板本身的报道时间线：该国近期的相关头条，以及 Penoptes 界面为该国渲染的聚合事件时间线。同一事件的多家转载会被合并为一条，且第一方记录（抗议、地震、冲突、军机）优先于描述它的新闻报道，因此时间线不会重复计数。需要国家报道时优先使用本工具，而不要用新闻类工具自行拼装——那些工具返回原始文章，国家匹配、过期与去重都要由你自己完成。
+国家面板本身的报道时间线：该国近期的相关头条，以及 Panoptes 界面为该国渲染的聚合事件时间线。同一事件的多家转载会被合并为一条，且第一方记录（抗议、地震、冲突、军机）优先于描述它的新闻报道，因此时间线不会重复计数。需要国家报道时优先使用本工具，而不要用新闻类工具自行拼装——那些工具返回原始文章，国家匹配、过期与去重都要由你自己完成。
 
 在依据空的 `events` 列表下结论之前，务必先读 `sources`。每个数据源都会报告自己的 `state`。只有当某个数据源的状态为 `stale` 或 `failed` 时，`degraded` 才为 true。即使 `degraded` 为 false，也要检查 `sources` 中的 `unknown` 与 `unavailable` 状态。关键区别在于：`empty` 断言该数据源可达且确实没有内容，而 `unknown` 表示它没有返回任何内容、且本接口无法确认其上游是否正常——部分上游处理器对"失败"和"确实为空"的返回完全相同，因此无法确认的沉默会被如实命名，而不是默认为健康。`stale` 仍会贡献事件；`failed` 与 `unavailable` 不贡献任何事件。
 
@@ -68,12 +68,12 @@ curl -s https://penoptes.space/mcp \
 
 - **API 端点：** `GET /api/intelligence/v1/get-country-coverage`
 - **访问权限：** `subscription` — 需要 Pro 订阅，与 `get_country_brief`、`get_country_risk` 一致。RPC 工具：不支持 `summary` 参数（请用 `jmespath` 裁剪响应）。
-- **类型：** 实时 RPC — 每次调用都会代理请求到 Penoptes API。边缘运行时超时：**15.0s**。
+- **类型：** 实时 RPC — 每次调用都会代理请求到 Panoptes API。边缘运行时超时：**15.0s**。
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -118,7 +118,7 @@ AI 生成的逐国情报简报。为给定国家生成 LLM 分析的地缘政治
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -154,7 +154,7 @@ curl -s https://penoptes.space/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

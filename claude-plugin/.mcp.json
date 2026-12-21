@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "penoptes": {
+    "panoptes": {
       "type": "http",
-      "url": "https://penoptes.space/mcp"
+      "url": "https://panoptes.space/mcp"
     }
   }
 }

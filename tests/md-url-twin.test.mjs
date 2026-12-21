@@ -108,15 +108,15 @@ describe('markdown URL-fallback helpers', () => {
   });
 
   it('resolves /api/md-twin?path= to a sanitized .md path', () => {
-    const req = new Request('https://app.penoptes.space/api/md-twin?path=dashboard');
+    const req = new Request('https://app.panoptes.space/api/md-twin?path=dashboard');
     assert.equal(resolveMarkdownTwinPath(req), '/dashboard.md');
-    const evil = new Request('https://app.penoptes.space/api/md-twin?path=https://evil.example/x');
+    const evil = new Request('https://app.panoptes.space/api/md-twin?path=https://evil.example/x');
     assert.equal(resolveMarkdownTwinPath(evil), null);
   });
 
   it('rejects control characters that the URL parser would strip into a protocol-relative path', () => {
     for (const encoded of ['%09', '%0A', '%0D', '%20', '%00', '%7F']) {
-      const req = new Request(`https://app.penoptes.space/api/md-twin?path=/${encoded}/evil.example/x`);
+      const req = new Request(`https://app.panoptes.space/api/md-twin?path=/${encoded}/evil.example/x`);
       assert.equal(resolveMarkdownTwinPath(req), null, encoded);
     }
     assert.equal(isMarkdownTwinPath('/\t/evil.example/x.md'), false);
@@ -125,7 +125,7 @@ describe('markdown URL-fallback helpers', () => {
   it('answers a protocol-relative twin path with 404 and never fetches it', async () => {
     const fetched = [];
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/api/md-twin'),
+      new Request('https://app.panoptes.space/api/md-twin'),
       '//evil.example/x.md',
       async (url) => { fetched.push(String(url)); return new Response('# hi'); },
     );
@@ -148,14 +148,14 @@ describe('markdown URL-fallback helpers', () => {
 describe('api/md-twin.ts vary coverage (#7616 U4)', () => {
   it('declares the loop-guard header in Vary so cached twins never replay across variants', async () => {
     const plain = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md'),
+      new Request('https://app.panoptes.space/dashboard.md'),
       '/dashboard.md',
       async () => new Response('<html><title>T</title><h1>H</h1></html>', { status: 200 }),
     );
     assert.match(plain.headers.get('vary') ?? '', new RegExp(MD_TWIN_LOOP_HEADER, 'i'));
 
     const looped = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md', {
+      new Request('https://app.panoptes.space/dashboard.md', {
         headers: { [MD_TWIN_LOOP_HEADER]: '1' },
       }),
       '/dashboard.md',
@@ -181,7 +181,7 @@ describe('api/md-twin.ts', () => {
     );
 
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/countries.md'),
+      new Request('https://app.panoptes.space/countries.md'),
       '/countries.md',
       fetchImpl,
     );
@@ -210,11 +210,11 @@ describe('api/md-twin.ts', () => {
     assert.ok(block, 'the twin must carry front-matter');
     assert.deepEqual(load(block[1]), {
       title: 'Countries',
-      canonical: 'https://app.penoptes.space/countries/',
+      canonical: 'https://app.panoptes.space/countries/',
     });
     assert.match(
       response.headers.get('link') ?? '',
-      /<https:\/\/app\.penoptes\.space\/countries\/>; rel="canonical"/,
+      /<https:\/\/app\.panoptes\.space\/countries\/>; rel="canonical"/,
       'the canonical must name the HTML page, never the .md twin itself',
     );
   });
@@ -229,7 +229,7 @@ describe('api/md-twin.ts', () => {
     );
 
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/countries/does-not-exist-xyz.md'),
+      new Request('https://app.panoptes.space/countries/does-not-exist-xyz.md'),
       '/countries/does-not-exist-xyz.md',
       fetchImpl,
     );
@@ -253,7 +253,7 @@ describe('api/md-twin.ts', () => {
     );
 
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/countries/iran.md'),
+      new Request('https://app.panoptes.space/countries/iran.md'),
       '/countries/iran.md',
       fetchImpl,
     );
@@ -271,7 +271,7 @@ describe('api/md-twin.ts', () => {
     globalThis.fetch = fetchImpl;
     try {
       await handler(
-        new Request('https://app.penoptes.space/api/md-twin?path=stocks%2FAAPL&mdPath=stocks%2FAAPL&range=1y'),
+        new Request('https://app.panoptes.space/api/md-twin?path=stocks%2FAAPL&mdPath=stocks%2FAAPL&range=1y'),
       );
     } finally {
       globalThis.fetch = originalFetch;
@@ -291,7 +291,7 @@ describe('api/md-twin.ts', () => {
     );
 
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/loop-0.md'),
+      new Request('https://app.panoptes.space/loop-0.md'),
       '/loop-0.md',
       fetchImpl,
     );
@@ -316,7 +316,7 @@ describe('api/md-twin.ts', () => {
     );
 
     await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/countries.md'),
+      new Request('https://app.panoptes.space/countries.md'),
       '/countries.md',
       async (input, init) => {
         signals.push(init?.signal);
@@ -342,7 +342,7 @@ describe('api/md-twin.ts', () => {
     );
 
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/sources.md'),
+      new Request('https://app.panoptes.space/sources.md'),
       '/sources.md',
       fetchImpl,
     );
@@ -353,7 +353,7 @@ describe('api/md-twin.ts', () => {
 
   it('adds escaped title and canonical metadata to generated documents', async () => {
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/example.md'),
+      new Request('https://app.panoptes.space/example.md'),
       '/example.md',
       async () => new Response('<h1>Title: &quot;quoted&quot;</h1><p>Content.</p>', {
         headers: { 'Content-Type': 'text/html' },
@@ -364,14 +364,14 @@ describe('api/md-twin.ts', () => {
     assert.ok(block);
     assert.deepEqual(load(block[1]), {
       title: 'Title: "quoted"',
-      canonical: 'https://app.penoptes.space/example',
+      canonical: 'https://app.panoptes.space/example',
     });
     assert.match(document, /Content\./);
   });
 
   it('merges the canonical into front-matter the sibling already emitted', async () => {
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/example.md'),
+      new Request('https://app.panoptes.space/example.md'),
       '/example.md',
       async () =>
         new Response('---\ntitle: Upstream title\ndescription: Upstream description\n---\n\n# Heading\n', {
@@ -385,7 +385,7 @@ describe('api/md-twin.ts', () => {
     assert.deepEqual(load(block[1]), {
       title: 'Upstream title',
       description: 'Upstream description',
-      canonical: 'https://app.penoptes.space/example',
+      canonical: 'https://app.panoptes.space/example',
     });
   });
 
@@ -398,7 +398,7 @@ describe('api/md-twin.ts', () => {
     let response;
     try {
       response = await handler(
-        new Request('https://app.penoptes.space/api/md-twin?path=stocks%2FAAPL&range=1y'),
+        new Request('https://app.panoptes.space/api/md-twin?path=stocks%2FAAPL&range=1y'),
       );
     } finally {
       globalThis.fetch = originalFetch;
@@ -409,7 +409,7 @@ describe('api/md-twin.ts', () => {
     // would mint another indexable twin URL.
     assert.match(
       response.headers.get('link') ?? '',
-      /<https:\/\/app\.penoptes\.space\/stocks\/AAPL>; rel="canonical"/,
+      /<https:\/\/app\.panoptes\.space\/stocks\/AAPL>; rel="canonical"/,
     );
     assert.doesNotMatch(response.headers.get('link') ?? '', /range=1y/);
     assert.doesNotMatch(await response.text(), /range=1y/);
@@ -417,7 +417,7 @@ describe('api/md-twin.ts', () => {
 
   it('keeps front-matter intact when the sibling document has no H1', async () => {
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/example.md'),
+      new Request('https://app.panoptes.space/example.md'),
       '/example.md',
       async () =>
         new Response('---\ntitle: Upstream title\n---\n\nBody with no heading.\n', {
@@ -431,7 +431,7 @@ describe('api/md-twin.ts', () => {
     const block = document.match(/^---\n([\s\S]*?)\n---\n/);
     assert.deepEqual(load(block[1]), {
       title: 'Upstream title',
-      canonical: 'https://app.penoptes.space/example',
+      canonical: 'https://app.panoptes.space/example',
     });
     assert.match(document, /^# example$/m, 'the twin stays heading-led below the front-matter');
     assert.match(document, /Body with no heading\./);
@@ -444,11 +444,11 @@ describe('api/md-twin.ts', () => {
     // canonical produces a block no consumer can parse -- which defeats the
     // point of appending the canonical at all.
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md'),
+      new Request('https://app.panoptes.space/dashboard.md'),
       '/dashboard.md',
       async () =>
         new Response(
-          '---\ntitle: Penoptes - Real-Time Global Intelligence Dashboard\ndescription: Real-time global intelligence: conflicts, markets, military.\nimage: https://app.penoptes.space/favico/og-image.png\n---\n\n# Dashboard\n',
+          '---\ntitle: Panoptes - Real-Time Global Intelligence Dashboard\ndescription: Real-time global intelligence: conflicts, markets, military.\nimage: https://app.panoptes.space/favico/og-image.png\n---\n\n# Dashboard\n',
           { status: 200, headers: { 'content-type': 'text/markdown; charset=utf-8' } },
         ),
     );
@@ -456,14 +456,14 @@ describe('api/md-twin.ts', () => {
     const block = (await response.text()).match(/^---\n([\s\S]*?)\n---\n/);
     assert.ok(block);
     const parsed = load(block[1]);
-    assert.equal(parsed.canonical, 'https://app.penoptes.space/dashboard');
+    assert.equal(parsed.canonical, 'https://app.panoptes.space/dashboard');
     assert.equal(parsed.description, 'Real-time global intelligence: conflicts, markets, military.');
-    assert.equal(parsed.image, 'https://app.penoptes.space/favico/og-image.png');
+    assert.equal(parsed.image, 'https://app.panoptes.space/favico/og-image.png');
   });
 
   it('replaces a canonical the sibling front-matter already declared', async () => {
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/example.md'),
+      new Request('https://app.panoptes.space/example.md'),
       '/example.md',
       async () =>
         new Response('---\ntitle: Upstream\ncanonical: https://elsewhere.example/wrong\n---\n\n# Heading\n', {
@@ -475,13 +475,13 @@ describe('api/md-twin.ts', () => {
     const block = (await response.text()).match(/^---\n([\s\S]*?)\n---\n/);
     assert.deepEqual(load(block[1]), {
       title: 'Upstream',
-      canonical: 'https://app.penoptes.space/example',
+      canonical: 'https://app.panoptes.space/example',
     });
   });
 
   it('does not mistake a leading thematic break for front-matter', async () => {
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/example.md'),
+      new Request('https://app.panoptes.space/example.md'),
       '/example.md',
       async () =>
         new Response('---\n\nAn essay that opens with a horizontal rule.\n\n---\n\nAnd continues.\n', {
@@ -495,7 +495,7 @@ describe('api/md-twin.ts', () => {
     assert.ok(block);
     assert.deepEqual(load(block[1]), {
       title: 'example',
-      canonical: 'https://app.penoptes.space/example',
+      canonical: 'https://app.panoptes.space/example',
     });
     assert.match(document, /An essay that opens with a horizontal rule\./);
     assert.match(document, /And continues\./);
@@ -503,7 +503,7 @@ describe('api/md-twin.ts', () => {
 
   it('omits the canonical for an API sibling, which is not a canonical web page', async () => {
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/api/symbol-search.md?q=AAPL'),
+      new Request('https://app.panoptes.space/api/symbol-search.md?q=AAPL'),
       '/api/symbol-search.md',
       async () => new Response('{"results":[]}', { status: 200, headers: { 'content-type': 'application/json' } }),
     );
@@ -522,7 +522,7 @@ describe('api/md-twin.ts', () => {
     );
 
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/countries.md'),
+      new Request('https://app.panoptes.space/countries.md'),
       '/countries.md',
       fetchImpl,
     );
@@ -532,12 +532,12 @@ describe('api/md-twin.ts', () => {
     assert.equal(response.headers.get('x-robots-tag'), 'noindex');
   });
 
-  for (const location of ['//evil.example/x', 'https://user:pw@evil.example/x', 'http://app.penoptes.space/x']) {
+  for (const location of ['//evil.example/x', 'https://user:pw@evil.example/x', 'http://app.panoptes.space/x']) {
     it(`treats ${location} as off-origin and never fetches it`, async () => {
       const { fetchImpl, seen } = siblingChain(new Response(null, { status: 302, headers: { location } }));
 
       const response = await buildMarkdownTwinResponse(
-        new Request('https://app.penoptes.space/example.md'),
+        new Request('https://app.panoptes.space/example.md'),
         '/example.md',
         fetchImpl,
       );
@@ -556,7 +556,7 @@ describe('api/md-twin.ts', () => {
     );
 
     const response = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/countries.md', { method: 'HEAD' }),
+      new Request('https://app.panoptes.space/countries.md', { method: 'HEAD' }),
       '/countries.md',
       fetchImpl,
     );
@@ -567,13 +567,13 @@ describe('api/md-twin.ts', () => {
     assert.equal(await response.text(), '');
     assert.match(
       response.headers.get('link') ?? '',
-      /<https:\/\/app\.penoptes\.space\/countries\/>; rel="canonical"/,
+      /<https:\/\/app\.panoptes\.space\/countries\/>; rel="canonical"/,
     );
   });
 
   it('returns the deprecation policy Link on OPTIONS preflights', async () => {
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md', { method: 'OPTIONS' }),
+      new Request('https://app.panoptes.space/dashboard.md', { method: 'OPTIONS' }),
       '/dashboard.md',
     );
 
@@ -581,7 +581,7 @@ describe('api/md-twin.ts', () => {
     assert.equal(await res.text(), '');
     assert.equal(res.headers.get('access-control-allow-origin'), '*');
     assert.match(res.headers.get('link') ?? '', /rel="deprecation"/);
-    assert.match(res.headers.get('link') ?? '', /https:\/\/app\.penoptes\.space\/api-versioning\.md/);
+    assert.match(res.headers.get('link') ?? '', /https:\/\/app\.panoptes\.space\/api-versioning\.md/);
   });
 
   it('returns heading-led markdown for a 200 HTML sibling', async () => {
@@ -590,13 +590,13 @@ describe('api/md-twin.ts', () => {
       const url = new URL(String(input));
       assert.equal(url.pathname, '/dashboard');
       assert.equal(init?.headers instanceof Headers ? init.headers.get(MD_TWIN_LOOP_HEADER) : null, '1');
-      return new Response('<html><title>Penoptes</title><h1>Dashboard</h1><p>Live globe.</p></html>', {
+      return new Response('<html><title>Panoptes</title><h1>Dashboard</h1><p>Live globe.</p></html>', {
         status: 200,
         headers: { 'content-type': 'text/html; charset=utf-8' },
       });
     });
     try {
-      const res = await handler(new Request('https://app.penoptes.space/api/md-twin?path=dashboard'));
+      const res = await handler(new Request('https://app.panoptes.space/api/md-twin?path=dashboard'));
       assert.equal(res.status, 200);
       assert.match(res.headers.get('content-type') ?? '', /text\/markdown/);
       assert.equal(res.headers.get('access-control-allow-origin'), '*');
@@ -604,7 +604,7 @@ describe('api/md-twin.ts', () => {
       assert.match(res.headers.get('link') ?? '', /rel="deprecation"/);
       const body = await res.text();
       assert.match(body, /^# /m);
-      assert.match(body, /Dashboard|Penoptes/);
+      assert.match(body, /Dashboard|Panoptes/);
     } finally {
       globalThis.fetch = originalFetch;
     }
@@ -612,12 +612,12 @@ describe('api/md-twin.ts', () => {
 
   it('documents an off-origin redirect without making it indexable', async () => {
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/api/download.md'),
+      new Request('https://app.panoptes.space/api/download.md'),
       '/api/download.md',
       async () =>
         new Response(null, {
           status: 302,
-          headers: { location: 'https://github.com/Eneja/penoptes/releases/latest' },
+          headers: { location: 'https://github.com/Eneja/panoptes/releases/latest' },
         }),
     );
     assert.equal(res.status, 200);
@@ -629,13 +629,13 @@ describe('api/md-twin.ts', () => {
     assert.doesNotMatch(res.headers.get('link') ?? '', /rel="canonical"/);
     const body = await res.text();
     assert.match(body, /^# /m);
-    assert.match(body, /github\.com\/Eneja\/penoptes\/releases\/latest/);
+    assert.match(body, /github\.com\/Eneja\/panoptes\/releases\/latest/);
     assert.doesNotMatch(body, /^canonical:/m);
   });
 
   it('preserves a bodyless 304 sibling', async () => {
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md'),
+      new Request('https://app.panoptes.space/dashboard.md'),
       '/dashboard.md',
       async () => new Response(null, { status: 304, headers: { etag: 'dashboard-v1' } }),
     );
@@ -647,7 +647,7 @@ describe('api/md-twin.ts', () => {
 
   it('uses an anonymous internal identity for the sibling request', async () => {
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/api/latest-brief.md', {
+      new Request('https://app.panoptes.space/api/latest-brief.md', {
         headers: {
           authorization: 'Bearer secret',
           cookie: 'wm_session=secret',
@@ -691,7 +691,7 @@ describe('api/md-twin.ts', () => {
   ]) {
     it(`preserves a ${status} sibling as a non-cacheable response`, async () => {
       const res = await buildMarkdownTwinResponse(
-        new Request('https://app.penoptes.space/api/health.md'),
+        new Request('https://app.panoptes.space/api/health.md'),
         '/api/health.md',
         async () => new Response('upstream failure', { status, headers }),
       );
@@ -707,7 +707,7 @@ describe('api/md-twin.ts', () => {
 
   it('rejects an oversized declared sibling body without reading it', async () => {
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md'),
+      new Request('https://app.panoptes.space/dashboard.md'),
       '/dashboard.md',
       async () => new Response('small', { headers: { 'content-length': String(MAX_TWIN_BYTES + 1) } }),
     );
@@ -729,7 +729,7 @@ describe('api/md-twin.ts', () => {
     });
 
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md'),
+      new Request('https://app.panoptes.space/dashboard.md'),
       '/dashboard.md',
       async () => new Response(body),
     );
@@ -747,7 +747,7 @@ describe('api/md-twin.ts', () => {
     });
 
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md'),
+      new Request('https://app.panoptes.space/dashboard.md'),
       '/dashboard.md',
       async () => new Response(body),
     );
@@ -771,7 +771,7 @@ describe('api/md-twin.ts', () => {
     };
 
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md', { method: 'HEAD' }),
+      new Request('https://app.panoptes.space/dashboard.md', { method: 'HEAD' }),
       '/dashboard.md',
       async (_input, init) => {
         assert.equal(init?.method, 'HEAD');
@@ -785,7 +785,7 @@ describe('api/md-twin.ts', () => {
 
   it('does not recurse when the loop header is present', async () => {
     const res = await buildMarkdownTwinResponse(
-      new Request('https://app.penoptes.space/dashboard.md', {
+      new Request('https://app.panoptes.space/dashboard.md', {
         headers: { [MD_TWIN_LOOP_HEADER]: '1' },
       }),
       '/dashboard.md',

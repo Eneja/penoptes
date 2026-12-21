@@ -34,7 +34,7 @@ function harness(initial: Auth, options: { canSignIn?: boolean; isSignInReady?: 
     now: () => now,
     storage,
   });
-  const capture = (href = options.href ?? 'https://app.penoptes.space/dashboard?settings=account') =>
+  const capture = (href = options.href ?? 'https://app.panoptes.space/dashboard?settings=account') =>
     intent.capture({ href }, (url) => { calls.replaced.push(url); });
   return {
     intent,
@@ -49,16 +49,16 @@ function harness(initial: Auth, options: { canSignIn?: boolean; isSignInReady?: 
 
 it('captures ?settings=account, strips only that param and keeps utm_* for attribution', () => {
   const h = harness({ isPending: true, userId: null });
-  const captured = h.capture('https://app.penoptes.space/dashboard?settings=account&utm_source=email&utm_campaign=bf#x');
+  const captured = h.capture('https://app.panoptes.space/dashboard?settings=account&utm_source=email&utm_campaign=bf#x');
   assert.equal(captured, true);
-  assert.deepEqual(h.calls.replaced, ['https://app.penoptes.space/dashboard?utm_source=email&utm_campaign=bf#x']);
+  assert.deepEqual(h.calls.replaced, ['https://app.panoptes.space/dashboard?utm_source=email&utm_campaign=bf#x']);
   assert.equal(h.intent.isPending(), true);
 });
 
 it('ignores other settings values and URLs without the param', () => {
   const h = harness({ isPending: false, userId: 'u1' });
-  assert.equal(h.capture('https://app.penoptes.space/dashboard?settings=notifications'), false);
-  assert.equal(h.capture('https://app.penoptes.space/dashboard?utm_source=email'), false);
+  assert.equal(h.capture('https://app.panoptes.space/dashboard?settings=notifications'), false);
+  assert.equal(h.capture('https://app.panoptes.space/dashboard?utm_source=email'), false);
   assert.equal(h.intent.isPending(), false);
   assert.equal(h.intent.resume(), 'none');
   assert.equal(h.calls.account, 0);
@@ -105,7 +105,7 @@ it('resumes after a sign-in redirect from session storage', () => {
   assert.equal(first.intent.resume(), 'sign-in');
 
   const second = harness({ isPending: false, userId: 'u1' }, { storage, now: 1_000 + 60_000 });
-  assert.equal(second.capture('https://app.penoptes.space/dashboard'), false);
+  assert.equal(second.capture('https://app.panoptes.space/dashboard'), false);
   assert.equal(second.intent.isPending(), true);
   assert.equal(second.intent.resume(), 'opened');
   assert.equal(second.calls.account, 1);

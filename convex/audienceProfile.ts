@@ -1,5 +1,5 @@
 /**
- * About-you profile: what a signed-in account uses Penoptes for, whether
+ * About-you profile: what a signed-in account uses Panoptes for, whether
  * it is personal or work, who pays, its role, and an optional free-text
  * alternative. Read and written by the dashboard card, the Pro activation step,
  * and the MCP connect screen; read by the weekly audience export.

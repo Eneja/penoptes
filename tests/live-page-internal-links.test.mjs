@@ -24,7 +24,7 @@ function inbound(target) {
 
 before(async () => {
   outDir = mkdtempSync(join(tmpdir(), 'wm-live-links-'));
-  await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space' });
+  await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.panoptes.space' });
   for (const file of readdirSync(outDir, { recursive: true }).map(String)) {
     if (!file.endsWith('index.html')) continue;
     const path = `/${file.slice(0, -'index.html'.length)}`;

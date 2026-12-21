@@ -1,5 +1,5 @@
 /**
- * The shape and language of one Penoptes Analyst answer, decided from the user's own
+ * The shape and language of one Panoptes Analyst answer, decided from the user's own
  * question before the model sees it (#12015, #12016).
  *
  * Decided here, not by the model, for the reason `analystBriefFormat` is:

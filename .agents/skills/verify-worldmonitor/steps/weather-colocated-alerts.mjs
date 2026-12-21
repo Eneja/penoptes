@@ -37,7 +37,7 @@ export default async function ({ page, base, shot, log }) {
   const mobile = process.env.WM_VERIFY_MOBILE === '1';
   await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 });
   const payload = fixture(Date.now());
-  await page.route(/r2\.dev\/.*\.pmtiles|maps\.penoptes\.space\//, async (route) => {
+  await page.route(/r2\.dev\/.*\.pmtiles|maps\.panoptes\.space\//, async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, headers: { ...response.headers(), 'access-control-allow-origin': '*' } });
   });

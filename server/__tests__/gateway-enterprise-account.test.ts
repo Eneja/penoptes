@@ -146,7 +146,7 @@ function makeGateway() {
 }
 
 function keyRequest(key: string) {
-  return new Request("https://app.penoptes.space/api/news/v1/list-feed-digest", {
+  return new Request("https://app.panoptes.space/api/news/v1/list-feed-digest", {
     method: "GET",
     headers: { "X-Api-Key": key },
   });

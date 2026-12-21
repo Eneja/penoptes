@@ -32,8 +32,8 @@ export const REPORT = {
     'Strait of Hormuz ship traffic is down {{m:declinePct}} since the March 2026 closure: {{m:disruptionDailyAvg}} transits/day vs {{m:sameWindow2025DailyAvg}} in the same 2025 window, from IMF PortWatch daily data.',
   disruptionStart: '2026-03-01',
   author: {
-    name: 'Penoptes Research',
-    url: 'https://app.penoptes.space/',
+    name: 'Panoptes Research',
+    url: 'https://app.panoptes.space/',
   },
   datePublished: '2026-07-27',
   dateModified: '2026-11-10',
@@ -61,7 +61,7 @@ export const REPORT = {
   ],
 
   // News-context layer: every entry was retrieved and read on the stated date.
-  // Claims here are attributed to their source and are NOT Penoptes
+  // Claims here are attributed to their source and are NOT Panoptes
   // observations.
   newsContext: [
     {
@@ -131,7 +131,7 @@ export const REPORT = {
       layer: 'news',
       block: 'news-context',
       paragraphs: [
-        'Penoptes does not independently verify the events below; they are third-party reporting, listed with source and dates, and kept separate from the observed transit data above.',
+        'Panoptes does not independently verify the events below; they are third-party reporting, listed with source and dates, and kept separate from the observed transit data above.',
       ],
     },
     {
@@ -139,7 +139,7 @@ export const REPORT = {
       heading: 'Methodology',
       layer: 'methodology',
       paragraphs: [
-        'All transit figures derive from one source: IMF PortWatch daily chokepoint transit calls (portwatch.imf.org, based on UN Global Platform AIS data), retrieved on {{m:capturedAtDate}} from the public PortWatch ArcGIS service and frozen into the versioned snapshot named below. A transit call is an AIS-observed passage; vessel classes (tanker, container, dry bulk, general cargo, ro-ro) and deadweight-tonnage aggregates are PortWatch fields, not Penoptes estimates.',
+        'All transit figures derive from one source: IMF PortWatch daily chokepoint transit calls (portwatch.imf.org, based on UN Global Platform AIS data), retrieved on {{m:capturedAtDate}} from the public PortWatch ArcGIS service and frozen into the versioned snapshot named below. A transit call is an AIS-observed passage; vessel classes (tanker, container, dry bulk, general cargo, ro-ro) and deadweight-tonnage aggregates are PortWatch fields, not Panoptes estimates.',
         'Derived figures are arithmetic over that series only — period averages, sums, and percentage comparisons, each documented in the provenance table below. No smoothing, interpolation, forecasting, or cross-source blending is applied. Missing days would be listed explicitly rather than filled; this snapshot has {{m:missingDatesTotal}} missing days across all four series. The report page is rebuilt deterministically from the committed snapshot, so every figure can be recomputed from the published data files.',
       ],
     },

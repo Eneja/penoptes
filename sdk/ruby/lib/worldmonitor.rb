@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
-# Official Ruby SDK for the Penoptes global-intelligence API.
+# Official Ruby SDK for the Panoptes global-intelligence API.
 #
 # Stdlib-only (Net::HTTP), MCP-first — the same design as the `worldmonitor`
 # npm CLI this mirrors (`cli/` in the main repository). The MCP server
-# (https://penoptes.space/mcp) is the live, documented agent surface:
+# (https://panoptes.space/mcp) is the live, documented agent surface:
 # `tools/list` is public. `get_sources` is the only data tool that can be
 # called without a key; the other `tools/call` operations authenticate with a
 # user API key. A small REST escape hatch (`get`/`health`) rounds it out for
 # host-relative and self-hosted use.
 #
-#   Penoptes::Client.new(env: {}).call_tool("get_sources", view: "summary")
-#   client = Penoptes::Client.new(api_key: "wm_...")
+#   Panoptes::Client.new(env: {}).call_tool("get_sources", view: "summary")
+#   client = Panoptes::Client.new(api_key: "wm_...")
 #   client.country_risk("IR")
 #   client.call_tool("get_market_data", asset_class: "crypto")
 #   client.get("/api/health")
@@ -26,13 +26,13 @@ require "uri"
 
 require_relative "worldmonitor/version"
 
-module Penoptes
+module Panoptes
   # Cloudflare's WAF challenges generic library User-Agents (Ruby, curl,
   # empty) on the API edge, so we always identify ourselves.
-  USER_AGENT = "worldmonitor-ruby/#{VERSION} (+https://penoptes.space)"
+  USER_AGENT = "worldmonitor-ruby/#{VERSION} (+https://panoptes.space)"
 
-  DEFAULT_BASE_URL = "https://api.penoptes.space"
-  DEFAULT_MCP_URL = "https://penoptes.space/mcp"
+  DEFAULT_BASE_URL = "https://api.panoptes.space"
+  DEFAULT_MCP_URL = "https://panoptes.space/mcp"
 
   # Header the API accepts for a user-issued key (alias: X-Api-Key).
   API_KEY_HEADER = "X-WorldMonitor-Key"
@@ -41,7 +41,7 @@ module Penoptes
   MCP_AUTH_ERROR_CODE = -32_001
 
   AUTH_HINT = "Hint: this call needs a key - pass api_key: or set " \
-              "WORLDMONITOR_API_KEY (get one at https://app.penoptes.space/access)."
+              "WORLDMONITOR_API_KEY (get one at https://app.panoptes.space/access)."
 
   DEFAULT_TIMEOUT = 30
 
@@ -72,7 +72,7 @@ module Penoptes
     end
   end
 
-  # Thin client for the Penoptes MCP server and REST API.
+  # Thin client for the Panoptes MCP server and REST API.
   #
   # All keyword arguments are optional; unset values fall back to the
   # WORLDMONITOR_API_KEY (or WM_API_KEY), WORLDMONITOR_BASE_URL, and

@@ -1,5 +1,5 @@
 /**
- * The Penoptes email frame for Convex and server/ senders: preheader,
+ * The Panoptes email frame for Convex and server/ senders: preheader,
  * accent bar, logo header with a kicker on the right, body, footer. Same
  * markup as the relay's alert emails (scripts/lib/notification-email-html.cjs
  * `emailShell`), so every email we send looks like one product.
@@ -14,7 +14,7 @@ export const EMAIL_ACCENT = "#4ade80";
 export const EMAIL_RED = "#ef4444";
 export const EMAIL_AMBER = "#f59e0b";
 
-const LOGO_URL = "https://app.penoptes.space/favico/android-chrome-192x192.png";
+const LOGO_URL = "https://app.panoptes.space/favico/android-chrome-192x192.png";
 const FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 export function escapeEmailHtml(value: string): string {
@@ -88,7 +88,7 @@ export function emailFrame(args: {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<title>Penoptes</title>
+<title>Panoptes</title>
 </head>
 <body style="margin: 0; padding: 0; background: #111;">
 <div style="display: none; max-height: 0; overflow: hidden; opacity: 0; color: #111;">${escapeEmailHtml(args.preheader)}</div>
@@ -102,10 +102,10 @@ export function emailFrame(args: {
             <table cellpadding="0" cellspacing="0" border="0" role="presentation">
               <tr>
                 <td style="width: 36px; height: 36px; vertical-align: middle;">
-                  <img src="${LOGO_URL}" width="36" height="36" alt="Penoptes" style="border-radius: 50%; display: block;" />
+                  <img src="${LOGO_URL}" width="36" height="36" alt="Panoptes" style="border-radius: 50%; display: block;" />
                 </td>
                 <td style="padding-left: 10px;">
-                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">PENOPTES</div>
+                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">PANOPTES</div>
                 </td>
               </tr>
             </table>
@@ -119,10 +119,10 @@ export function emailFrame(args: {
     </div>
     <div style="background: #0a0a0a; border-top: 1px solid #1a1a1a; padding: 20px 36px; text-align: center;">
       <div style="margin-bottom: 12px;">
-        <a href="https://github.com/Eneja/penoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
+        <a href="https://github.com/Eneja/panoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
       </div>
       <p style="font-size: 10px; color: #444; margin: 0; line-height: 1.5;">
-        <a href="https://penoptes.space" style="color: ${EMAIL_ACCENT}; text-decoration: none;">penoptes.space</a>
+        <a href="https://panoptes.space" style="color: ${EMAIL_ACCENT}; text-decoration: none;">panoptes.space</a>
       </p>${footerNote}
     </div>
   </div>

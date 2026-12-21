@@ -22,10 +22,10 @@
     "unlock365": "Unlock 365 days with an API plan"
   },
   "shell": {
-    "documentTitle": "Penoptes — Real-Time Global Intelligence Dashboard",
+    "documentTitle": "Panoptes — Real-Time Global Intelligence Dashboard",
     "metaDescription": "Real-time global intelligence platform. Featured in WIRED. Used by 2M+ people across 190 countries. Conflicts, markets, military, open-source intelligence in one view.",
     "offlineTitle": "You're Offline",
-    "offlineMessage": "Penoptes requires an internet connection for real-time intelligence data.",
+    "offlineMessage": "Panoptes requires an internet connection for real-time intelligence data.",
     "offlineRetry": "Retry"
   },
   "widgets": {
@@ -63,12 +63,12 @@
     "phaseError": "Error",
     "previewCheckingHeading": "Connecting the widget builder",
     "previewReadyHeading": "Describe the widget you want",
-    "previewFetchingHeading": "Fetching live Penoptes data",
+    "previewFetchingHeading": "Fetching live Panoptes data",
     "previewComposingHeading": "Composing the widget layout",
     "previewErrorHeading": "The preview needs attention",
     "previewCheckingCopy": "We are validating your widget key and backend availability before enabling generation.",
     "previewReadyCopy": "Use a prompt example or describe the exact live view you want. The preview will update here before you save it.",
-    "previewFetchingCopy": "The agent is calling approved Penoptes endpoints and shaping the dataset for the widget.",
+    "previewFetchingCopy": "The agent is calling approved Panoptes endpoints and shaping the dataset for the widget.",
     "previewComposingCopy": "The preview is rendering with the latest live data and dashboard styling.",
     "previewErrorCopy": "Fix the issue, then retry. Your existing widgets are unaffected.",
     "createInteractive": "Create Interactive Widget",
@@ -640,7 +640,7 @@
       "insights": "AI Commodity Insights"
     },
     "energy": {
-      "map": "Penoptes Energy Map",
+      "map": "Panoptes Energy Map",
       "liveNews": "Energy Headlines",
       "insights": "AI Energy Insights"
     },
@@ -875,11 +875,11 @@
         "configured": "Desktop settings configured",
         "needsKeys": "Configure API keys to unlock features",
         "some": "Some features need API keys",
-        "pro": "Penoptes Pro is active"
+        "pro": "Panoptes Pro is active"
       },
-      "proCloud": "Features without a local API key use Penoptes cloud data.",
-      "skipSetupPro": "Skip the setup: sign in with Penoptes Pro to use cloud data instead of your own API keys.",
-      "getPro": "Get Penoptes Pro",
+      "proCloud": "Features without a local API key use Panoptes cloud data.",
+      "skipSetupPro": "Skip the setup: sign in with Panoptes Pro to use cloud data instead of your own API keys.",
+      "getPro": "Get Panoptes Pro",
       "summary": {
         "desktop": "Desktop mode",
         "web": "Web mode (read-only, server-managed credentials)",
@@ -910,7 +910,7 @@
       }
     },
     "settingsWindow": {
-      "shellTitle": "Penoptes Settings",
+      "shellTitle": "Panoptes Settings",
       "shellSearchPlaceholder": "Search settings...",
       "shellCancel": "Cancel",
       "shellSaveClose": "Save & Close",
@@ -937,7 +937,7 @@
         "apiKey": {
           "title": "Desktop key",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "For builds without sign-in. Pro: create one in Settings → API Keys on the web; API-plan keys also work. For your own use; shared or public deployments need an API plan. Help: penoptes.space/docs/api-keys"
+          "description": "For builds without sign-in. Pro: create one in Settings → API Keys on the web; API-plan keys also work. For your own use; shared or public deployments need an API plan. Help: panoptes.space/docs/api-keys"
         },
         "dividerOr": "OR",
         "register": {
@@ -1344,7 +1344,7 @@
       "storageUnavailable": "Playback is unavailable because this browser is blocking site storage. Allow site data for this site to start saving snapshots."
     },
     "pizzint": {
-      "indexSource": "Index: Penoptes",
+      "indexSource": "Index: Panoptes",
       "venueSource": "venue data:",
       "statusNormal": "NORMAL",
       "statusNoData": "NO DATA",
@@ -2210,7 +2210,7 @@
       "staleReport": "Stale report",
       "reported": "Count",
       "period": "Period",
-      "movementNote": "Each row keeps its source, report date and measure. Stocks, arrivals and encounter events are different measures. Sources can overlap; do not add their counts. Penoptes derives this view from the linked sources; no provider endorsement is implied.",
+      "movementNote": "Each row keeps its source, report date and measure. Stocks, arrivals and encounter events are different measures. Sources can overlap; do not add their counts. Panoptes derives this view from the linked sources; no provider endorsement is implied.",
       "recent": "Recent",
       "last30Days": "Last 30 days",
       "newThisWeek": "New this week",
@@ -2759,7 +2759,7 @@
       "translate": "Translate"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Penoptes Analyst</strong> AI analyst with live context across geopolitical, market, military, and economic domains. Powered by Claude with real-time data injected from active Penoptes feeds."
+      "infoTooltip": "<strong>Panoptes Analyst</strong> AI analyst with live context across geopolitical, market, military, and economic domains. Powered by Claude with real-time data injected from active Panoptes feeds."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Weekly net positions for commercial traders, large speculators and small traders across commodity and financial futures. Source is the Commodity Futures Trading Commission Commitments of Traders report, published on Fridays."
@@ -2847,7 +2847,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Scheduled macroeconomic releases: consumer price index, nonfarm payrolls, gross domestic product, purchasing managers index, and central bank decisions. Shows forecast vs actual vs prior. High-impact events highlighted. Source: economic data providers."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes ratio of high-yield credit to long Treasuries, adjusted for equity volatility and the high-yield spread: (HYG / TLT) / (VIX × High-yield spread / 100). This is not the Kansas City Fed Financial Stress Index. A reading of 1.5 or higher is low stress; below 0.3 is high stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Panoptes ratio of high-yield credit to long Treasuries, adjusted for equity volatility and the high-yield spread: (HYG / TLT) / (VIX × High-yield spread / 100). This is not the Kansas City Fed Financial Stress Index. A reading of 1.5 or higher is low stress; below 0.3 is high stress.",
       "title": "Financial Stress Indicator",
       "usFsiValue": "US Financial Stress Indicator value",
       "asOf": "As of {{date}}",
@@ -2935,7 +2935,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> US, euro area and China prices, activity, policy and currency indicators. China requires current coverage. Each tile shows its source and observation date."
     },
     "monitors": {
-      "infoTooltip": "<strong>Keyword Monitors</strong> Add any term to track live news mentions across all Penoptes sources. Results update in real time as matching articles are ingested."
+      "infoTooltip": "<strong>Keyword Monitors</strong> Add any term to track live news mentions across all Panoptes sources. Results update in real time as matching articles are ingested."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Share of electricity generation from renewables by region and year, plus US installed capacity for solar, wind, and coal (MW). Sources: World Bank (EG.ELC.RNEW.ZS) and US Energy Information Administration."
@@ -2958,7 +2958,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Daily AI briefs by email or Slack",
-      "tagline": "plus Penoptes Analyst, alert rules and MCP for Claude",
+      "tagline": "plus Panoptes Analyst, alert rules and MCP for Claude",
       "cta": "Enter access code →",
       "dismiss": "Dismiss",
       "promoBadge": "ACCESS",
@@ -2976,7 +2976,7 @@
       "refreshStatus": "Refresh Status",
       "renewalFailedDesc": "We couldn't verify your access. Enter an access code or contact support if this persists.",
       "manageBilling": "Enter access code",
-      "lapsedDesc": "Your Penoptes access has ended. Enter an access code to regain access.",
+      "lapsedDesc": "Your Panoptes access has ended. Enter an access code to regain access.",
       "resubscribe": "Enter access code",
       "billingEmailBouncedMessage": "Billing emails to {{email}} are bouncing. Update your billing email so you get receipts and payment alerts.",
       "fixBillingEmail": "Fix billing email",
@@ -3013,7 +3013,7 @@
       "message": "We couldn't confirm your access. Refresh the page to check again."
     },
     "aboutYou": {
-      "title": "Help us build Penoptes for you",
+      "title": "Help us build Panoptes for you",
       "ariaLabel": "About you",
       "progress": "{{current}} of {{total}}",
       "skip": "Skip",
@@ -3025,7 +3025,7 @@
       "thanks": "Thanks. This helps us decide what to build next.",
       "questions": {
         "primaryUse": {
-          "label": "What do you mainly use Penoptes for?",
+          "label": "What do you mainly use Panoptes for?",
           "options": {
             "news": "News and world events",
             "markets": "Markets and trading",
@@ -3067,7 +3067,7 @@
           }
         },
         "alternative": {
-          "label": "What would you use if Penoptes didn't exist?",
+          "label": "What would you use if Panoptes didn't exist?",
           "placeholder": "Optional"
         }
       }
@@ -3080,7 +3080,7 @@
       "signedInAs": "Signed in as {{email}}",
       "steps": {
         "about": {
-          "heading": "One last thing: what will you use Penoptes for?",
+          "heading": "One last thing: what will you use Panoptes for?",
           "body": "Three quick answers help us build the right tools for you. Skip any you like.",
           "confirmCta": "Save my answers",
           "confirming": "Saving…",
@@ -3427,7 +3427,7 @@
       "sourceCbr": "Source: Bank of Russia"
     },
     "githubStarPrompt": {
-      "title": "Enjoying Penoptes?",
+      "title": "Enjoying Panoptes?",
       "body": "A star on GitHub helps other people find it.",
       "star": "Star on GitHub",
       "dismiss": "Dismiss and don't ask again"
@@ -3599,7 +3599,7 @@
       "loadingStories": "Loading coverage from the news feeds…",
       "noStories": "No story has coverage from 3 or more outlets yet.",
       "storyMethodCluster": "Each story groups the headlines in one news cluster. Only stories covered by 3 or more different outlets appear.",
-      "storyMethodGroups": "Outlet groups come from Penoptes's reviewed source list: state affiliation first, then the outlet type.",
+      "storyMethodGroups": "Outlet groups come from Panoptes's reviewed source list: state affiliation first, then the outlet type.",
       "storyMethodNoCoverage": "\"No coverage\" lists groups that covered other current stories but not this one.",
       "storyMethodWording": "\"Different wording\" marks a headline that uses several words no other outlet used for the same story. Only headlines in the story's main language are compared.",
       "storyMethodSharedWording": "\"Same wording\" shows five or more words in a row that headlines from different newsrooms share. It is wire copy when Reuters, AP or AFP used the words too, or a headline credits one of them. A match shows that the words are the same, not why.",
@@ -3776,7 +3776,7 @@
         "copied": "Copied.",
         "copyFailed": "Copy failed. Select the text to copy it."
       },
-      "firstSeenNote": "This is the earliest available indicator date across feeds or Penoptes observations; it may differ from the listed source's date."
+      "firstSeenNote": "This is the earliest available indicator date across feeds or Panoptes observations; it may differ from the listed source's date."
     },
     "cyberIncident": {
       "countryTitle": "Reported cyberattacks in {{country}}",
@@ -4943,9 +4943,9 @@
     "fontSystem": "System Default",
     "selfHostKey": {
       "heading": "Desktop key",
-      "description": "Unlock Pro on this dashboard with your own desktop key. Create one on penoptes.space under Settings → API Keys → Create desktop key.",
-      "relay": "The key goes to this install's server, which forwards your Pro requests to Penoptes. Usage counts toward your account's desktop key allowance, the same as the desktop app.",
-      "trust": "If someone else runs this install, create a separate desktop key for it. You can revoke it on penoptes.space at any time.",
+      "description": "Unlock Pro on this dashboard with your own desktop key. Create one on panoptes.space under Settings → API Keys → Create desktop key.",
+      "relay": "The key goes to this install's server, which forwards your Pro requests to Panoptes. Usage counts toward your account's desktop key allowance, the same as the desktop app.",
+      "trust": "If someone else runs this install, create a separate desktop key for it. You can revoke it on panoptes.space at any time.",
       "inputLabel": "Desktop key",
       "placeholder": "wm_…",
       "save": "Save key",
@@ -4960,7 +4960,7 @@
       "insecure": "This page is not using HTTPS, so your key will cross the network unencrypted.",
       "insecureConfirm": "This page is not using HTTPS, so your key will cross the network unencrypted. Send it only on a network you trust.",
       "insecureConfirmButton": "Send key",
-      "staleNote": "The last check could not reach Penoptes.",
+      "staleNote": "The last check could not reach Panoptes.",
       "disabled": "The operator of this install has turned off desktop keys.",
       "state": {
         "none": "No key",
@@ -4977,9 +4977,9 @@
         "active": "Pro is unlocked in this browser.",
         "invalid": "This key is not valid or has been revoked.",
         "not_desktop_key": "This is an API key. Use a desktop key instead.",
-        "over_cap": "The account has more desktop keys than its plan allows. Revoke one on penoptes.space.",
+        "over_cap": "The account has more desktop keys than its plan allows. Revoke one on panoptes.space.",
         "lapsed": "The account's Pro plan is not active.",
-        "unavailable": "Could not reach Penoptes to check this key. Try again later."
+        "unavailable": "Could not reach Panoptes to check this key. Try again later."
       }
     },
     "productAnalytics": "Product analytics",
@@ -4987,7 +4987,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Requires a Penoptes license key",
+    "lockedDesc": "Requires a Panoptes license key",
     "signInToUnlock": "Sign in to unlock premium features",
     "signIn": "Sign In to Unlock",
     "upgradeDesc": "Enter access code for full access to premium analytics",
@@ -5124,7 +5124,7 @@
     "privacy": {
       "line": "Your point goes only to the image archives.",
       "more": "Details",
-      "body": "Passes are computed on this device. To find images, your browser sends the point straight to Earth Search, Planetary Computer, NASA GIBS and EUMETSAT; Penoptes does not receive it. On a monitored site, Penoptes is asked for that site's daily record by the site's ID, not your point. A typed place name goes to Penoptes and OpenStreetMap Nominatim to be found. Shared links keep two decimals (0.01°)."
+      "body": "Passes are computed on this device. To find images, your browser sends the point straight to Earth Search, Planetary Computer, NASA GIBS and EUMETSAT; Panoptes does not receive it. On a monitored site, Panoptes is asked for that site's daily record by the site's ID, not your point. A typed place name goes to Panoptes and OpenStreetMap Nominatim to be found. Shared links keep two decimals (0.01°)."
     },
     "sources": {
       "heading": "Sources ({{count}})",
@@ -5234,7 +5234,7 @@
       "placeholder": "Place or 25.11, 55.14",
       "submit": "Search",
       "locate": "My location",
-      "hint": "Typed coordinates and your location are never sent to Penoptes. Typed place names go to Penoptes and OpenStreetMap Nominatim.",
+      "hint": "Typed coordinates and your location are never sent to Panoptes. Typed place names go to Panoptes and OpenStreetMap Nominatim.",
       "results": "Places",
       "searching": "Searching…",
       "tooShort": "Enter at least two characters, or coordinates like 25.11, 55.14.",
@@ -5607,7 +5607,7 @@
       "hotspots": {
         "category": "News / Hotspots",
         "purpose": "Highlights monitored geopolitical hotspots and raises their level when related news and escalation signals converge.",
-        "source": "Penoptes hotspot registry, RSS/GDELT news intelligence, hotspot escalation scoring, military activity, and country instability context.",
+        "source": "Panoptes hotspot registry, RSS/GDELT news intelligence, hotspot escalation scoring, military activity, and country instability context.",
         "freshness": "Hotspot locations are curated/static. News feeds are freshness-tracked separately; hotspot levels are recomputed when the dashboard news feeds refresh, around 10 minutes apart, while GDELT intelligence has longer seeded/cache budgets.",
         "confidence": "Useful as a triage cue, not a citation-grade claim without opening the underlying news and country context.",
         "limitations": {
@@ -5654,7 +5654,7 @@
       "conflicts": {
         "category": "Conflict",
         "purpose": "Shows curated conflict zones and geopolitical boundary overlays so analysts can orient live signals against known theaters.",
-        "source": "Penoptes conflict-zone registry, UCDP/ACLED conflict context, and documented boundary metadata such as the Korean DMZ.",
+        "source": "Panoptes conflict-zone registry, UCDP/ACLED conflict context, and documented boundary metadata such as the Korean DMZ.",
         "freshness": "Base zones are curated/static. Dynamic conflict-event inputs are tracked separately through ACLED/UCDP feeds and health signals.",
         "confidence": "Good for geographic orientation; not a real-time incident confirmation by itself.",
         "limitations": {
@@ -5687,7 +5687,7 @@
       "ais": {
         "category": "Maritime",
         "purpose": "Shows vessel density and AIS disruption signals around strategic waters and chokepoints.",
-        "source": "AISStream relay snapshots, Penoptes maritime service, and chokepoint disruption classifiers.",
+        "source": "AISStream relay snapshots, Panoptes maritime service, and chokepoint disruption classifiers.",
         "freshness": "AIS relay snapshots are rebuilt every 5 seconds by default; the server may cache the base density snapshot for 5 minutes, and the layer is disabled or stale when relay credentials/connectivity are unavailable.",
         "confidence": "Useful for maritime anomaly screening, but AIS is self-reported and vessels can go dark.",
         "limitations": {
@@ -5704,7 +5704,7 @@
       "tradeRoutes": {
         "category": "Maritime",
         "purpose": "Draws major container, energy, and bulk routes through strategic chokepoints for disruption-path reasoning.",
-        "source": "Penoptes trade-route registry plus supply-chain chokepoint status and transit summaries.",
+        "source": "Panoptes trade-route registry plus supply-chain chokepoint status and transit summaries.",
         "freshness": "Route geometry is static. Chokepoint status is warm-pinged every 6 minutes and transit summaries refresh every 10 minutes through supply-chain caches and relay paths.",
         "confidence": "Good for route-level exposure context; not a ship-level routing feed.",
         "limitations": {
@@ -5758,7 +5758,7 @@
       "weather": {
         "category": "Weather",
         "purpose": "Shows active official severe-weather alerts from national meteorological services, merged into one weather:alerts:v1 feed.",
-        "source": "United States National Weather Service (NWS), Environment and Climate Change Canada (ECCC), and WMO Severe Weather Information Centre (SWIC) CAP aggregation, seeded through the Penoptes relay.",
+        "source": "United States National Weather Service (NWS), Environment and Climate Change Canada (ECCC), and WMO Severe Weather Information Centre (SWIC) CAP aggregation, seeded through the Panoptes relay.",
         "freshness": "NWS, ECCC, and SWIC alerts are seeded every 15 minutes by the relay and monitored against a 45-minute freshness budget.",
         "confidence": "Authoritative for alerts issued by the contributing national services, subject to upstream publication timing. NWS and ECCC render as polygons; SWIC geocoded alerts render at the issuing service country centroid with an explicit precision marker.",
         "limitations": {
@@ -5775,7 +5775,7 @@
       "canadaRoads": {
         "category": "Transport",
         "purpose": "Shows official road incidents, alerts, conditions, closures, construction, and hazards across supported Canadian jurisdictions.",
-        "source": "Ontario 511, Alberta 511, and Manitoba 511 provincial feeds, City of Toronto Road Restrictions, and DriveBC Open511, seeded through Penoptes.",
+        "source": "Ontario 511, Alberta 511, and Manitoba 511 provincial feeds, City of Toronto Road Restrictions, and DriveBC Open511, seeded through Panoptes.",
         "freshness": "Ontario, Alberta, and Manitoba 511 are seeded every 15 minutes and monitored against a 45-minute freshness budget. Toronto restrictions are seeded every 2 hours; DriveBC Open511 every 30 minutes.",
         "confidence": "Authoritative for the supported provincial and municipal publishers, subject to upstream publication timing and mapped geometry.",
         "limitations": {
@@ -5824,7 +5824,7 @@
       "cyberIncidents": {
         "category": "Cyber",
         "purpose": "Marks each country where an organization was reported attacked in the last 7 days: data breaches, ransomware, DDoS attacks and intrusions. A marker is the victim, never the attacker.",
-        "source": "Penoptes news digest headlines classified as cyber. A language model names the victim, its country and the attack type, and each marker links the headlines it came from.",
+        "source": "Panoptes news digest headlines classified as cyber. A language model names the victim, its country and the attack type, and each marker links the headlines it came from.",
         "freshness": "Extracted every 30 minutes from the current news digest. An incident stays for 7 days after its last report.",
         "confidence": "Good for which organizations and countries are in the news as victims. A report is kept only when the named victim appears in the headline or its summary.",
         "limitations": {
@@ -5856,7 +5856,7 @@
       "waterways": {
         "category": "Maritime",
         "purpose": "Marks strategic waterways and chokepoints so disruption signals can be interpreted against fixed maritime geography.",
-        "source": "Penoptes strategic-waterways registry with supply-chain chokepoint status overlays from AIS, NGA warnings, and PortWatch-derived feeds.",
+        "source": "Panoptes strategic-waterways registry with supply-chain chokepoint status overlays from AIS, NGA warnings, and PortWatch-derived feeds.",
         "freshness": "Waterway locations are static; live chokepoint status is warm-pinged every 6 minutes and transit summaries refresh every 10 minutes when the relay/PortWatch path is healthy.",
         "confidence": "High for fixed geography; live disruption confidence depends on the companion AIS, NGA, and PortWatch feeds.",
         "limitations": {
@@ -5873,7 +5873,7 @@
       "ciiChoropleth": {
         "category": "Country Risk",
         "purpose": "Colors countries by the current Country Instability Index score for broad strategic-risk triage.",
-        "source": "Penoptes Country Instability Index scoring service using conflict, unrest, advisories, cyber, ship tracking, aviation, natural-event, and news signals.",
+        "source": "Panoptes Country Instability Index scoring service using conflict, unrest, advisories, cyber, ship tracking, aviation, natural-event, and news signals.",
         "freshness": "Risk-score cache is warm-pinged every 8 minutes; seed-meta and health.riskScores expose live, stale, partial, or degraded state against a 30-minute freshness budget.",
         "confidence": "Composite model signal, not an official country rating or probability forecast.",
         "limitations": {
@@ -5933,9 +5933,9 @@
     "title": "Install app",
     "share": "In Safari, tap Share (the square with an upward arrow). You may need to open the More menu first.",
     "add": "Choose Add to Home Screen.",
-    "confirm": "Tap Add, then open Penoptes from your Home Screen.",
+    "confirm": "Tap Add, then open Panoptes from your Home Screen.",
     "close": "Close",
-    "alertsHint": "Install Penoptes to your Home Screen to get alerts on this iPhone or iPad.",
+    "alertsHint": "Install Panoptes to your Home Screen to get alerts on this iPhone or iPad.",
     "how": "How to install"
   },
   "settings": {
@@ -5975,7 +5975,7 @@
       "map": "Provider, theme and globe",
       "ai": "Models, memory and frameworks",
       "video": "Quality and autoplay",
-      "apiKeys": "Keys for the Penoptes API",
+      "apiKeys": "Keys for the Panoptes API",
       "embeds": "Widgets for your own site",
       "aiAgents": "Connected MCP clients",
       "about": "Site links, terms and privacy"
@@ -6030,24 +6030,24 @@
         "cancelScheduledBody": "Your Pro Monthly subscription is set to cancel at the end of this period. Resume it in the billing portal first, then switch to Pro Yearly.",
         "openPortal": "Open billing portal",
         "failedTitle": "Switch not confirmed",
-        "failedBody": "We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@penoptes.space.",
+        "failedBody": "We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@panoptes.space.",
         "declinedTitle": "Payment declined",
         "declinedBody": "Your payment was declined and your plan has not changed. Update your payment method in the billing portal, then try again.",
         "accountChangedTitle": "Account changed",
         "accountChangedBody": "You switched accounts after this quote. Start the switch again from the account you want to move to Pro Yearly.",
-        "unavailable": "We could not price the switch right now. Try again in a few minutes, or email support@penoptes.space."
+        "unavailable": "We could not price the switch right now. Try again in a few minutes, or email support@panoptes.space."
       },
       "unavailable": {
         "heading": "Plan status unavailable",
         "desc": "We could not verify your current plan. Try again or view plans in a new tab."
       },
       "free": {
-        "heading": "Penoptes Free",
+        "heading": "Panoptes Free",
         "desc": "Your current plan is Free. Enter an access code for all panels, AI analysis, and priority data refresh."
       },
       "portal": {
         "openFailed": "Could not open the billing portal. Please allow pop-ups and try again.",
-        "unavailable": "Billing portal unavailable. Email support@penoptes.space for help."
+        "unavailable": "Billing portal unavailable. Email support@panoptes.space for help."
       },
       "dataExport": {
         "heading": "Your data",
@@ -6058,7 +6058,7 @@
       },
       "deletion": {
         "heading": "Delete account",
-        "desc": "Permanently delete this Penoptes account. Access ends immediately. API keys, embed keys, and MCP tokens stop working. Billing records needed for accounting, disputes, and lawful requests are kept with the customer contact details they carry; they stop naming your login account, though payment-provider webhook logs written before deletion keep the identifiers they were delivered with. Dashboard preferences and desktop keychain secrets on this device are not wiped remotely.",
+        "desc": "Permanently delete this Panoptes account. Access ends immediately. API keys, embed keys, and MCP tokens stop working. Billing records needed for accounting, disputes, and lawful requests are kept with the customer contact details they carry; they stop naming your login account, though payment-provider webhook logs written before deletion keep the identifiers they were delivered with. Dashboard preferences and desktop keychain secrets on this device are not wiped remotely.",
         "dialogTitle": "Delete this account?",
         "dialogCopy": "This cannot be undone. Access ends, keys stop working immediately, and billing records are kept for accounting, disputes, and lawful requests — including the contact details they carry. Sign out on other devices and clear this device's site data afterwards — those are out of server reach.",
         "phraseLabel": "Type {{phrase}} to confirm",
@@ -6139,7 +6139,7 @@
           "statusOff": "Off",
           "turnOn": "Turn on",
           "turnOff": "Turn off",
-          "description": "With Enterprise Managed Auth, members of your Claude organization connect Penoptes in Claude without a separate sign-in. Claude-issued sign-ins only; members get read-only access.",
+          "description": "With Enterprise Managed Auth, members of your Claude organization connect Panoptes in Claude without a separate sign-in. Claude-issued sign-ins only; members get read-only access.",
           "setupGuide": "Setup guide",
           "tenantId": "Tenant ID",
           "copy": "Copy",

@@ -1,4 +1,4 @@
-/** Penoptes access page: sign-in, access-code redemption, and guest keys. */
+/** Panoptes access page: sign-in, access-code redemption, and guest keys. */
 
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';

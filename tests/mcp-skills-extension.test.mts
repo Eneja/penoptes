@@ -4,11 +4,11 @@ import { createHash } from 'node:crypto';
 import handler from '../api/mcp.ts';
 import { buildResourceContent } from '../scripts/build-agent-skills-index.mjs';
 
-const endpoint = 'https://penoptes.space/mcp';
+const endpoint = 'https://panoptes.space/mcp';
 // The transport challenges an unauthenticated `initialize`; the anonymous
 // handshake is served on the machine-discovery alias. Stateless calls
 // (skills/list, resources/read) stay on the transport.
-const discoveryAlias = 'https://penoptes.space/.well-known/mcp';
+const discoveryAlias = 'https://panoptes.space/.well-known/mcp';
 function request(method: string, params: Record<string, unknown> = {}, id = 1): Request {
   return new Request(method === 'initialize' ? discoveryAlias : endpoint, {
     method: 'POST',

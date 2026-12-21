@@ -14,7 +14,7 @@ import { installRedis } from './helpers/fake-upstash-redis.mts';
 
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
-const URL_ = 'https://api.penoptes.space/api/feedback/v1/submit-report';
+const URL_ = 'https://api.panoptes.space/api/feedback/v1/submit-report';
 const CONVEX = 'https://synthetic.convex.site';
 
 afterEach(() => {
@@ -115,9 +115,9 @@ describe('feedback gateway public access', { concurrency: 1 }, () => {
   it('gives a browser caller CORS headers on the 413', async () => {
     const { entry } = await load();
     const big = JSON.stringify({ ...valid, actual: 'x'.repeat(25 * 1024) });
-    const res = await entry(post(big, { Origin: 'https://app.penoptes.space' }));
+    const res = await entry(post(big, { Origin: 'https://app.panoptes.space' }));
     assert.equal(res.status, 413);
-    assert.equal(res.headers.get('access-control-allow-origin'), 'https://app.penoptes.space');
+    assert.equal(res.headers.get('access-control-allow-origin'), 'https://app.panoptes.space');
   });
 
   it('answers a body that fails mid-read with 400, not an unhandled 500', async () => {
@@ -170,14 +170,14 @@ describe('feedback gateway public access', { concurrency: 1 }, () => {
     const res = await entry(post(JSON.stringify({ ...valid, kind: 'security' })));
     assert.equal(res.status, 503);
     const text = await res.text();
-    assert.ok(text.includes('https://github.com/Eneja/penoptes/security/advisories/new'), text);
+    assert.ok(text.includes('https://github.com/Eneja/panoptes/security/advisories/new'), text);
   });
 
   it('a security report response carries the advisory URL', async () => {
     const { entry } = await load();
     const res = await entry(post(JSON.stringify({ ...valid, kind: 'security' })));
     const body = await res.json() as { advisoryUrl?: string; notice?: string };
-    assert.equal(body.advisoryUrl, 'https://github.com/Eneja/penoptes/security/advisories/new');
+    assert.equal(body.advisoryUrl, 'https://github.com/Eneja/panoptes/security/advisories/new');
     assert.match(body.notice ?? '', /exploit details/);
   });
 });

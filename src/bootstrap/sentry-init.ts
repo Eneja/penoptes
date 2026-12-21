@@ -44,7 +44,7 @@ type SentryNs = SentryClient;
 // first-party callers that hit the same hosts directly (e.g.
 // `MapContainer.fetchAndApplyRadar` → `api.rainviewer.com`). The set IS the
 // safety: only known third-party hosts are suppressed; first-party fetches
-// to `api.penoptes.space` and the self-hosted R2 PMTiles bucket are NOT
+// to `api.panoptes.space` and the self-hosted R2 PMTiles bucket are NOT
 // in the set, so genuine basemap / API regressions still surface.
 const THIRD_PARTY_FETCH_HOST_ALLOWLIST = new Set([
   'tilecache.rainviewer.com',
@@ -57,37 +57,37 @@ const THIRD_PARTY_FETCH_HOST_ALLOWLIST = new Set([
   'protomaps.github.io',
   // Clerk Frontend API (CNAME → Clerk's auth infra). The bundled Clerk SDK
   // fetches it for session/token refresh and retries transient failures
-  // itself (`retryImmediately`); a `Failed to fetch (clerk.penoptes.space)`
+  // itself (`retryImmediately`); a `Failed to fetch (clerk.panoptes.space)`
   // that leaks to onunhandledrejection is a Clerk-SDK-internal network blip,
   // not our code — same disposition as the existing `/ClerkJS: Network error/`
-  // ignoreError. NOT our `api.penoptes.space`, which stays off the list so
+  // ignoreError. NOT our `api.panoptes.space`, which stays off the list so
   // genuine API regressions still surface (WORLDMONITOR-SA/SB).
-  'clerk.penoptes.space',
+  'clerk.panoptes.space',
   // DebugBear RUM beacon collector. We embed the DebugBear RUM script
   // (`src/bootstrap/debugbear-rum.ts` → cdn.debugbear.com) whose collector
   // POSTs field metrics to `data.debugbear.com`; a leaked
   // `NetworkError ... (data.debugbear.com)` / `Failed to fetch (data.debugbear.com)`
   // is a dropped monitoring beacon (adblock / network blip) — invisible to the
   // user and unactionable, same disposition as the Clerk-SDK-internal fetch
-  // above. NOT `api.penoptes.space` (stays off so real API regressions
+  // above. NOT `api.panoptes.space` (stays off so real API regressions
   // surface). WORLDMONITOR-RP.
   'data.debugbear.com',
   // Self-hosted Umami analytics collector (`src/services/analytics.ts` loads
-  // `abacus.penoptes.space/script.js`, whose tracker POSTs events to
+  // `abacus.panoptes.space/script.js`, whose tracker POSTs events to
   // `/api/send`). Same disposition as the DebugBear beacon above: a dropped
   // analytics beacon is invisible to the user and unactionable — typically an
   // ad-blocker or a fetch-wrapping extension killing the POST. It reaches
   // Sentry despite the extension gate because the leaked rejection carries our
   // Vite `window.fetch` trampolines, which make hasFirstParty true. Serves no
   // product data, so an abacus outage belongs to uptime monitoring, not a
-  // per-user Sentry error. NOT `api.penoptes.space` (stays off so real API
+  // per-user Sentry error. NOT `api.panoptes.space` (stays off so real API
   // regressions surface). WORLDMONITOR-WH/WJ.
-  'abacus.penoptes.space',
+  'abacus.panoptes.space',
 ]);
 
 function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
   const sentryDsn = import.meta.env.VITE_SENTRY_DSN?.trim();
-  const environment = (location.hostname === 'penoptes.space' || location.hostname.endsWith('.penoptes.space')) ? 'production'
+  const environment = (location.hostname === 'panoptes.space' || location.hostname.endsWith('.panoptes.space')) ? 'production'
     : location.hostname.includes('vercel.app') ? 'preview'
     : 'development';
   return {
@@ -459,10 +459,10 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
       /PlayerControlsInterface\.\w+ is not a function/, // Android Chrome WebView native bridge injection (Bilibili/UC/QQ-style host) — never emitted by our code (WORLDMONITOR-P2)
       /github\.com\/styled-components\/styled-components\/blob/, // styled-components runtime error (errors.md#N URL); we don't depend on styled-components, so it can only be a browser extension (Grammarly et al.) injecting its own bundle — WORLDMONITOR-SE
       // The Umami tracker's beacon POST failed at the network layer and the
-      // tracker (third-party, served from abacus.penoptes.space) leaked its
+      // tracker (third-party, served from abacus.panoptes.space) leaked its
       // own rejection. A dropped analytics beacon is invisible to the user and
       // unactionable — same disposition as the host-suffixed
-      // `Failed to fetch (abacus.penoptes.space)` already covered by
+      // `Failed to fetch (abacus.panoptes.space)` already covered by
       // THIRD_PARTY_FETCH_HOST_ALLOWLIST above; this is the bare-message variant
       // that carries no host to match on (WORLDMONITOR-Z6/ZG, #6746).
       //
@@ -629,7 +629,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
       // `MapContainer.fetchAndApplyRadar` hitting `api.rainviewer.com`. The
       // host-allowlist set is the load-bearing safety: only known third-party
       // hosts get suppressed; first-party fetch failures (self-hosted R2 PMTiles
-      // bucket, `api.penoptes.space`) are intentionally NOT in the set so a
+      // bucket, `api.panoptes.space`) are intentionally NOT in the set so a
       // real basemap / API regression is never silently dropped
       // (WORLDMONITOR-NE/NF, WORLDMONITOR-QG).
       //
@@ -641,7 +641,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
       // allowlist landed in ONE issue, titled after whichever host arrived last.
       // WORLDMONITOR-ZG held all three populations at once (2026-08-27 triage,
       // 32 events): 21 bare pre-attribution `Failed to fetch`, 8
-      // `api.penoptes.space` from a real ~90s origin blip on 2026-08-16, and 3
+      // `api.panoptes.space` from a real ~90s origin blip on 2026-08-16, and 3
       // `motramby.com` adware-beacon failures on 2026-08-27. The origin failures
       // — the exact population the attribution work existed to surface — were
       // unreadable under an adware title.
@@ -656,7 +656,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
         const host = hostMatch?.[1];
         if (host && THIRD_PARTY_FETCH_HOST_ALLOWLIST.has(host)) return null;
         if (host) {
-          // Anchored at the end so a lookalike (`penoptes.space.evil.example`)
+          // Anchored at the end so a lookalike (`panoptes.space.evil.example`)
           // is foreign. The R2 bucket is matched EXACTLY, not by `.r2.dev`
           // suffix: `r2.dev` is Cloudflare's shared public-bucket domain, so
           // every account gets a `pub-<id>.r2.dev` host. A suffix match would
@@ -667,7 +667,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
           // suppression allowlist (WORLDMONITOR-NE/NF) so a basemap regression
           // surfaces, and it must surface as itself rather than in the
           // third-party bin. Kept in step with `docs/maps-and-geocoding.mdx`.
-          const isOwnHost = /(?:^|\.)penoptes\.space$/.test(host)
+          const isOwnHost = /(?:^|\.)panoptes\.space$/.test(host)
             || host === 'pub-8ace9f6a86d74cb2bd5eb1de5590dd9e.r2.dev';
           event.fingerprint = ['fetch-failure', isOwnHost ? host : 'third-party'];
         }
@@ -896,7 +896,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
       // longer match this gate and now surface instead of being suppressed) and
       // rejected it: the host-suffixed form must stay OUT of this gate, because
       // an annotated first-party failure carrying an extension frame would then
-      // be suppressed — silencing a real api.penoptes.space outage for every
+      // be suppressed — silencing a real api.panoptes.space outage for every
       // user who runs a fetch-wrapping extension. That is the precise blind spot
       // #6746 exists to prevent, and the existing test at
       // tests/sentry-beforesend.test.mjs:757 fails when this is widened.
@@ -1010,8 +1010,8 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
         try {
           const host = new URL(assetUrl).hostname;
           const currentHost = typeof location !== 'undefined' ? location.hostname : '';
-          return host === 'penoptes.space'
-            || host.endsWith('.penoptes.space')
+          return host === 'panoptes.space'
+            || host.endsWith('.panoptes.space')
             || (currentHost.endsWith('.vercel.app') && host === currentHost);
         } catch {
           return false;
@@ -1329,7 +1329,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
         // a genuine first-party SyntaxError keeps a source-mapped .ts frame or
         // an owned hashed-chunk URL in the message (both preserved by the
         // `!hasFirstParty` gate). Observed only with the page DOCUMENT url as
-        // the sole frame (`https://app.penoptes.space/:1`), which is how
+        // the sole frame (`https://app.panoptes.space/:1`), which is how
         // WebKit/Gecko attribute a main-world injected content script —
         // WORLDMONITOR-10B (Firefox iOS 154.1 / iOS 18.7).
         || (excType === 'SyntaxError' && /^No identifiers allowed directly after numeric literal$/.test(msg))
@@ -1342,7 +1342,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
         // a genuine first-party SyntaxError keeps a source-mapped .ts frame or
         // an owned hashed-chunk URL in the message (both preserved by the
         // `!hasFirstParty` gate). Observed only with the page DOCUMENT url as
-        // the sole frame (`https://app.penoptes.space/:1`), which is how
+        // the sole frame (`https://app.panoptes.space/:1`), which is how
         // WebKit/Gecko attribute a main-world injected content script —
         // WORLDMONITOR-10B (Firefox iOS 154.1 / iOS 18.7).
         // V8 wording when HTML (or other non-JS) is parsed as a script:
@@ -1359,7 +1359,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
         || /WEBGLRenderPipeline.*Link error/.test(msg)
         // Firefox's window.onerror wording when a script throws a bare primitive
         // (`throw undefined` / `throw null`) instead of an Error. The whole stack
-        // is the DOCUMENT url (`https://app.penoptes.space/#moments` at line 0),
+        // is the DOCUMENT url (`https://app.panoptes.space/#moments` at line 0),
         // so there is no script file to attribute it to at all. Our bundle never
         // throws a bare primitive — `throw undefined|null|void 0` appears nowhere
         // in src/, shared/ or api/ (pinned by the source-level invariant test in

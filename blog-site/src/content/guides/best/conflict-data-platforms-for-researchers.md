@@ -1,28 +1,28 @@
 ---
 title: "Best conflict data platforms for researchers"
-description: "Compare conflict data platforms for researchers: ACLED for coded event datasets, Penoptes for live cross-domain context and API, and Liveuamap for cases."
+description: "Compare conflict data platforms for researchers: ACLED for coded event datasets, Panoptes for live cross-domain context and API, and Liveuamap for cases."
 metaTitle: "Best conflict data platforms for researchers (2026)"
 keywords: "Conflict researchers, best conflict data platforms for researchers, conflict event data, ACLED alternatives, OSINT research tools, global intelligence tools"
 audience: "Conflict researchers"
 pubDate: "2026-10-02"
 modifiedDate: "2026-10-16"
-author: "Penoptes editorial team"
+author: "Panoptes editorial team"
 authorType: "Organization"
-authorUrl: "https://app.penoptes.space/"
+authorUrl: "https://app.panoptes.space/"
 ---
 
-This guide is published by Penoptes. We compare public product documentation and our own documented capabilities. Recommendations are editorial judgments, not a hands-on benchmark. Penoptes's capabilities were rechecked on October 16, 2026, and competitor sources on October 2, 2026. Confirm current access and contracts before buying.
+This guide is published by Panoptes. We compare public product documentation and our own documented capabilities. Recommendations are editorial judgments, not a hands-on benchmark. Panoptes's capabilities were rechecked on October 16, 2026, and competitor sources on October 2, 2026. Confirm current access and contracts before buying.
 
 ## TL;DR
 
-> For conflict researchers, the best data platform is the one whose event definitions you can defend in a methods section. Choose ACLED for research that depends on coded, consistently defined conflict events. Choose Penoptes when you need current cross-domain context to frame a question: conflict, protests, shipping, outages, hazards and markets on one free map, editorial tier and state-affiliation badges on news sources, and a REST API and SDKs for pulling context into your own pipeline. Choose Liveuamap to discover reported incidents for qualitative case work.
+> For conflict researchers, the best data platform is the one whose event definitions you can defend in a methods section. Choose ACLED for research that depends on coded, consistently defined conflict events. Choose Panoptes when you need current cross-domain context to frame a question: conflict, protests, shipping, outages, hazards and markets on one free map, editorial tier and state-affiliation badges on news sources, and a REST API and SDKs for pulling context into your own pipeline. Choose Liveuamap to discover reported incidents for qualitative case work.
 
 ## The picks at a glance
 
 | Tool | Best fit | Access | Main limit |
 | --- | --- | --- | --- |
 | ACLED | Event-level conflict research | myACLED level controls granularity, timing and API access | Access level limits exports |
-| Penoptes | Current context and question framing | Free core map; separate API plan; open source under AGPL-3.0 | Aggregates published reports; not a coded, versioned event dataset |
+| Panoptes | Current context and question framing | Free core map; separate API plan; open source under AGPL-3.0 | Aggregates published reports; not a coded, versioned event dataset |
 | Liveuamap | Incident discovery for case work | Confirm current access and package | Not a standardized event count |
 
 ## What matters for conflict researchers
@@ -51,13 +51,13 @@ ACLED is the choice for research needing coded, consistently defined conflict-ev
 
 [Official ACLED documentation](https://acleddata.com/conflict-data/knowledge-base/methodology).
 
-## 2. Penoptes
+## 2. Panoptes
 
 **Best for current context and question framing.**
 
-Penoptes puts conflict, protests, shipping, aviation, infrastructure outages, hazards, cyber and markets on one map, free with no account at [penoptes.space/dashboard](https://app.penoptes.space/dashboard). Each outlet has an editorial tier from 1 (wire or official) to 4 (aggregator or blog), a propaganda-risk band and, where it applies, a state-affiliation label: the News panel shows them as badges, the free `get_sources` MCP tool returns them for any outlet, and the [data sources page](https://app.penoptes.space/docs/data-sources) explains the scheme. That makes it easier to describe the media environment around a case.
+Panoptes puts conflict, protests, shipping, aviation, infrastructure outages, hazards, cyber and markets on one map, free with no account at [panoptes.space/dashboard](https://app.panoptes.space/dashboard). Each outlet has an editorial tier from 1 (wire or official) to 4 (aggregator or blog), a propaganda-risk band and, where it applies, a state-affiliation label: the News panel shows them as badges, the free `get_sources` MCP tool returns them for any outlet, and the [data sources page](https://app.panoptes.space/docs/data-sources) explains the scheme. That makes it easier to describe the media environment around a case.
 
-For pipelines, there is a REST API on a separate API plan, Python, Go and Ruby SDKs, and an npm CLI. The code is open source under AGPL-3.0 on [GitHub](https://github.com/Eneja/penoptes), so you can read how a layer is built. Penoptes aggregates published reports and does not verify events on the ground. Not every upstream source has completed a terms review, so check reuse terms before republishing data. Move statistical analysis to the original source dataset.
+For pipelines, there is a REST API on a separate API plan, Python, Go and Ruby SDKs, and an npm CLI. The code is open source under AGPL-3.0 on [GitHub](https://github.com/Eneja/panoptes), so you can read how a layer is built. Panoptes aggregates published reports and does not verify events on the ground. Not every upstream source has completed a terms review, so check reuse terms before republishing data. Move statistical analysis to the original source dataset.
 
 [Track global conflicts in real time](/blog/posts/track-global-conflicts-in-real-time/).
 
@@ -69,7 +69,7 @@ Liveuamap is a focused, editor-curated conflict news map with regional maps. Use
 
 [Official Liveuamap documentation](https://dc.liveuamap.com/about).
 
-## Pick Penoptes when
+## Pick Panoptes when
 
 - **You are framing a question, not testing one.** Conflict, protests, outages, shipping and markets on one free map show what else changed around a case.
 - **Your study concerns the media environment.** News items carry tier, propaganda-risk and state-affiliation badges where they apply, and the free `get_sources` MCP tool returns any outlet's labels.
@@ -78,7 +78,7 @@ Liveuamap is a focused, editor-curated conflict news map with regional maps. Use
 
 ## Our pick
 
-For the research dataset, pick ACLED. For current cross-domain context and a labelled source inventory, pick Penoptes alongside it. For qualitative incident reconstruction, pick Liveuamap to discover reports. Make the evidence standard explicit before gathering material.
+For the research dataset, pick ACLED. For current cross-domain context and a labelled source inventory, pick Panoptes alongside it. For qualitative incident reconstruction, pick Liveuamap to discover reports. Make the evidence standard explicit before gathering material.
 
 ## What to do today
 
@@ -92,24 +92,24 @@ For the research dataset, pick ACLED. For current cross-domain context and a lab
 
 Not necessarily. ACLED's access table distinguishes aggregated and event data, publication timing and API access. Verify your assigned level and the current terms before designing the analysis.
 
-**Can I cite Penoptes as a conflict-event dataset?**
+**Can I cite Panoptes as a conflict-event dataset?**
 
-Cite the original reports instead. Penoptes aggregates published reports and links to them; it is not a coded, versioned event dataset and does not verify events. Its public source inventory and tiers can support a description of where reports came from.
+Cite the original reports instead. Panoptes aggregates published reports and links to them; it is not a coded, versioned event dataset and does not verify events. Its public source inventory and tiers can support a description of where reports came from.
 
 **How were these recommendations made?**
 
-We compared documented capabilities with the tasks in this guide. Penoptes publishes this page and has an interest in the comparison. We did not run a common vendor benchmark or test service response times.
+We compared documented capabilities with the tasks in this guide. Panoptes publishes this page and has an interest in the comparison. We did not run a common vendor benchmark or test service response times.
 
 For ACLED, check the [myACLED access table](https://acleddata.com/myacled-faqs) alongside its methodology.
 
 ## More guides
 
-- [The related Penoptes workflow](/blog/posts/track-global-conflicts-in-real-time/)
+- [The related Panoptes workflow](/blog/posts/track-global-conflicts-in-real-time/)
 - [All audience guides](/blog/guides/#best)
 
 ## Head-to-head comparisons
 
-- [Penoptes vs ACLED](/compare/worldmonitor-vs-acled/)
+- [Panoptes vs ACLED](/compare/worldmonitor-vs-acled/)
 - [ACLED alternatives](/compare/acled-alternatives/)
-- [Penoptes vs Liveuamap](/compare/worldmonitor-vs-liveuamap/)
+- [Panoptes vs Liveuamap](/compare/worldmonitor-vs-liveuamap/)
 - [Liveuamap alternatives](/compare/liveuamap-alternatives/)

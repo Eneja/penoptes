@@ -1,17 +1,17 @@
 ---
 title: "Data Sources"
-description: "Every Penoptes data source by intelligence domain: what each covers, which providers feed it, and deep-dive links for methodology, cadence and fallbacks."
+description: "Every Panoptes data source by intelligence domain: what each covers, which providers feed it, and deep-dive links for methodology, cadence and fallbacks."
 ---
 
-Penoptes fuses attributed structured APIs, news and OSINT feeds, and operational-status endpoints into live operating pictures across the product variants. The source-attribution manifest, application feed registry, and Telegram catalog are separate inventories and are not added together. This page is the catalog: start with the domain map below, open the domain you care about, then follow the deep-dive links for methodology and freshness guarantees.
+Panoptes fuses attributed structured APIs, news and OSINT feeds, and operational-status endpoints into live operating pictures across the product variants. The source-attribution manifest, application feed registry, and Telegram catalog are separate inventories and are not added together. This page is the catalog: start with the domain map below, open the domain you care about, then follow the deep-dive links for methodology and freshness guarantees.
 
 Data flows one way: Railway seeders and edge functions fetch upstream sources on fixed cadences, normalize and cache the results in Redis, and the dashboard hydrates from those caches — so a burst of traffic never multiplies load on any provider. The [architecture guide](/architecture) covers the pipeline in depth, and the machine-audited inventory of every observed upstream host lives in the [full source inventory](/source-attribution).
 
-Compare the dashboard with two event-data services: [Penoptes vs ACLED](https://app.penoptes.space/compare/worldmonitor-vs-acled/) and [Penoptes vs GDELT](https://app.penoptes.space/compare/worldmonitor-vs-gdelt/). Penoptes uses GDELT; penoptes.space holds no ACLED data.
+Compare the dashboard with two event-data services: [Panoptes vs ACLED](https://app.panoptes.space/compare/worldmonitor-vs-acled/) and [Panoptes vs GDELT](https://app.panoptes.space/compare/worldmonitor-vs-gdelt/). Panoptes uses GDELT; panoptes.space holds no ACLED data.
 
 ## Optional country coverage
 
-The Full edition offers four country-focused source choices for each of 197 reviewed countries. New local, exile, and publisher-scoped international feeds are disabled by default, including when the interface language matches. The [country coverage audit](https://github.com/Eneja/penoptes/blob/main/docs/reports/country-news-coverage-2026-11-17.md) lists sources, international supplements, and sparse-feed limits. Enable sources in Settings → Sources; the existing source cap still applies.
+The Full edition offers four country-focused source choices for each of 197 reviewed countries. New local, exile, and publisher-scoped international feeds are disabled by default, including when the interface language matches. The [country coverage audit](https://github.com/Eneja/panoptes/blob/main/docs/reports/country-news-coverage-2026-11-17.md) lists sources, international supplements, and sparse-feed limits. Enable sources in Settings → Sources; the existing source cap still applies.
 
 ## Coverage at a Glance
 
@@ -76,7 +76,7 @@ The dashboard monitors per-oblast Ukrainian air-raid sirens via the opt-in **Ukr
 
 ### Protest and Unrest Events
 
-penoptes.space holds no ACLED data: it has no ACLED credentials or licence. Its unrest feed is GDELT alone.
+panoptes.space holds no ACLED data: it has no ACLED credentials or licence. Its unrest feed is GDELT alone.
 
 - **GDELT** — the GDELT bulk materializer reads GKG articles from the last two hours tagged `PROTEST`, `STRIKE` or `VIOLENT_UNREST`, groups them by location on a 0.1° grid (about 10 km), and keeps a location once at least five articles mention it. Each row is an unverified media signal with low confidence and no severity: unrest-related articles mention the place, but no local event is confirmed.
 - **ACLED (self-hosted only)** — a deployment that sets `ACLED_EMAIL` + `ACLED_PASSWORD` (OAuth, auto-refreshed) or a static `ACLED_ACCESS_TOKEN` also adds ACLED Protests events from the last 30 days, with actors and fatalities. Those rows carry a severity: High when the event has fatalities, Medium otherwise. Without credentials the ACLED fetch returns nothing.
@@ -92,7 +92,7 @@ The Displacement panel gives each source its own tab. Each source loads and refr
 - **Origins** and **Hosts** — yearly UNHCR Population API counts of refugees, asylum seekers, and internally displaced persons (IDPs), ranked by outflow (countries people are fleeing) and by intake (countries hosting them)
 - **Recent** — new internal displacement events from IDMC's Internal Displacement Updates, read from the per-country files IDMC publishes on HDX. Each run downloads only the files HDX lists as changed since the last one, at most 40 a run, to stay under HDX's download limits. IDMC enters a figure a median of about three weeks after the displacement, so the newest week is always incomplete
 - **Internal** — internal displacement by first-level region from IOM's Displacement Tracking Matrix (DTM). Each operation keeps only its latest survey round, and operations that overlap in one country are never summed
-- **Cross-border** — source-dated movements from the UNHCR Operational Data Portal, UK Home Office daily small-boat arrivals, US CBP southwest-border encounters, Frontex monthly detections, and Panama's Darién arrivals. Each figure keeps its source's report date. Encounters and detections count events, not unique people. Route methodology and licences are listed in [Cross-border movements](https://github.com/Eneja/penoptes/blob/main/docs/cross-border-movements.md)
+- **Cross-border** — source-dated movements from the UNHCR Operational Data Portal, UK Home Office daily small-boat arrivals, US CBP southwest-border encounters, Frontex monthly detections, and Panama's Darién arrivals. Each figure keeps its source's report date. Encounters and detections count events, not unique people. Route methodology and licences are listed in [Cross-border movements](https://github.com/Eneja/panoptes/blob/main/docs/cross-border-movements.md)
 
 A surge in IDMC internal displacement for a country is emitted as a cross-source signal. A fresh, source-confirmed cross-border arrival surge adds five points to that country's CII once (since formula v13).
 
@@ -687,7 +687,7 @@ A singleton tracker monitors configured data sources (GDELT, GDELT Doc, RSS, AIS
 
 ## Full Source Inventory & Credits
 
-Penoptes is grateful to the organizations that make their data publicly accessible. The complete, machine-generated inventory of every observed upstream host — with its license posture, required attribution, and review status — is maintained on the [source attribution](/source-attribution) page. It is regenerated from URL literals in the source tree, so the disclosure cannot silently drift from what the code actually fetches.
+Panoptes is grateful to the organizations that make their data publicly accessible. The complete, machine-generated inventory of every observed upstream host — with its license posture, required attribution, and review status — is maintained on the [source attribution](/source-attribution) page. It is regenerated from URL literals in the source tree, so the disclosure cannot silently drift from what the code actually fetches.
 
 ---
 

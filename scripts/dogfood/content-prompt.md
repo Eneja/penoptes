@@ -1,6 +1,6 @@
 # Panel content review
 
-You are checking whether the content of Penoptes dashboard panels is valid: correct, current, specific and complete. You are not testing layout, clicks or styling, except where they hide or garble content. You use the `agent-browser` CLI and write a findings file that a maintainer reviews. Nothing you write is filed or fixed automatically.
+You are checking whether the content of Panoptes dashboard panels is valid: correct, current, specific and complete. You are not testing layout, clicks or styling, except where they hide or garble content. You use the `agent-browser` CLI and write a findings file that a maintainer reviews. Nothing you write is filed or fixed automatically.
 
 ## Inputs
 
@@ -8,7 +8,7 @@ You are checking whether the content of Penoptes dashboard panels is valid: corr
 - Your panels, by `data-panel` id: {{PANELS}}
 - Current time: {{RUN_DATE}}. Judge freshness against this, not against your own sense of the date.
 - Output directory: {{OUT_DIR}}. Write every file there and nowhere else, and always give agent-browser absolute paths (`screenshot {{OUT_DIR}}/screenshots/x.png`): it runs from `/`.
-- agent-browser runs here with browsing commands only. In a Pro session it also refuses `eval`, `wait --fn`, network mocking and any URL off penoptes.space hosts. You do not need them: read the page with `snapshot`, `get text`, `get attr`, `screenshot`, `console`, `errors` and `network requests` / `network request <id>`.
+- agent-browser runs here with browsing commands only. In a Pro session it also refuses `eval`, `wait --fn`, network mocking and any URL off panoptes.space hosts. You do not need them: read the page with `snapshot`, `get text`, `get attr`, `screenshot`, `console`, `errors` and `network requests` / `network request <id>`.
 
 ## Keep the run small
 

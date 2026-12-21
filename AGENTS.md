@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Penoptes is a real-time global intelligence dashboard for geopolitics, military activity, markets, climate, cyber threats, maritime traffic, and aviation. A TypeScript browser app uses Vercel Edge APIs, Railway data workers, and Upstash Redis. Tauri adds a desktop app and Node.js sidecar.
+Panoptes is a real-time global intelligence dashboard for geopolitics, military activity, markets, climate, cyber threats, maritime traffic, and aviation. A TypeScript browser app uses Vercel Edge APIs, Railway data workers, and Upstash Redis. Tauri adds a desktop app and Node.js sidecar.
 
 ## Own the outcome
 
@@ -49,7 +49,7 @@ Merge, auto-merge, and deployment require explicit authorization in the current 
 | Committed derived files (product facts, llms, AI search, catalogs) | `scripts/generate-derived.mjs`; [derived files](CONTRIBUTING.md#derived-files) | `npm run generate`, then commit what it rewrote |
 | Tests and documentation | `tests/`, `e2e/`, `docs/`; [verification guide](CONTRIBUTING.md#verify-the-changed-path) | Relevant existing test or docs check, `git diff --check` |
 
-For public documents and API collections, use `https://app.penoptes.space` for website and documentation links. Keep MCP and OAuth endpoint identities on the apex host. Run `node --test tests/agent-corpus-canonical-host.test.mjs` after changing published URLs.
+For public documents and API collections, use `https://app.panoptes.space` for website and documentation links. Keep MCP and OAuth endpoint identities on the apex host. Run `node --test tests/agent-corpus-canonical-host.test.mjs` after changing published URLs.
 
 ## Landmarks
 
@@ -109,7 +109,7 @@ A green pre-push hook proves only its local checks. After pushing, monitor requi
 With GitHub CLI 2.105 or newer, `gh event listen` blocks until a pull request event arrives. Run it in the background and act when it exits. Never wrap `gh pr checks`, `gh pr view`, or `gh api` in a sleep loop.
 
 ```bash
-gh event listen --resource https://github.com/Eneja/penoptes/pull/<number> \
+gh event listen --resource https://github.com/Eneja/panoptes/pull/<number> \
   --event com.github.pull_request.check_suite.status.changed.v1,com.github.pull_request.review.submitted.v1,com.github.pull_request.head.changed.v1,com.github.pull_request.state.changed.v1 \
   --timeout 45m
 ```

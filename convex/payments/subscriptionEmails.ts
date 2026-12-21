@@ -31,11 +31,11 @@ import { formatAccessEndDate } from "./cancellationEmailCopy";
 
 export { formatAccessEndDate } from "./cancellationEmailCopy";
 
-const FROM = "Penoptes <noreply@penoptes.space>";
+const FROM = "Panoptes <noreply@panoptes.space>";
 // Marketing sender (audit check 4): winback is a marketing email, so it goes
 // from news@ like the launch broadcast, with a one-click unsubscribe.
-const MARKETING_FROM = "Penoptes <news@penoptes.space>";
-const ADMIN_EMAIL = "elie@penoptes.space";
+const MARKETING_FROM = "Panoptes <news@panoptes.space>";
+const ADMIN_EMAIL = "elie@panoptes.space";
 
 const PLAN_DISPLAY: Record<string, string> = {
   free: "Free",
@@ -171,7 +171,7 @@ function featureCardsHtml(planKey: string): string {
         </td>
       </tr>`;
   }
-  // Pro plans: signature-first grid — leads with Penoptes Analyst, Custom Widgets, MCP
+  // Pro plans: signature-first grid — leads with Panoptes Analyst, Custom Widgets, MCP
   // (the three differentiators the old email buried), followed by Brief +
   // Delivery + 50+ Panels. Source of truth: docs/plans/pro-welcome-email-playground.html.
   return `
@@ -179,7 +179,7 @@ function featureCardsHtml(planKey: string): string {
         <td style="width: 50%; padding: 12px; vertical-align: top;">
           <div style="background: #111; border: 1px solid #1a1a1a; padding: 16px; height: 100%;">
             <div style="font-size: 20px; margin-bottom: 8px;">&#129302;</div>
-            <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px;">Penoptes Analyst</div>
+            <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px;">Panoptes Analyst</div>
             <div style="font-size: 12px; color: #888; line-height: 1.4;">Chat with your monitor. Ask anything, get cited answers.</div>
           </div>
         </td>
@@ -273,7 +273,7 @@ async function sendSignInPointer(
       ctx,
       apiKey,
       checkoutEmail,
-      `Your Penoptes subscription is active — where to sign in`,
+      `Your Panoptes subscription is active — where to sign in`,
       `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #e0e0e0;">
         <div style="background: #4ade80; height: 4px;"></div>
         <div style="padding: 40px 32px;">
@@ -281,7 +281,7 @@ async function sendSignInPointer(
           <p style="font-size: 14px; color: #999; line-height: 1.5; margin: 0 0 12px;">Your ${planName} subscription is active. This address (${escapeHtml(checkoutEmail)}) is the billing contact for the subscription.</p>
           <p style="font-size: 14px; color: #999; line-height: 1.5; margin: 0 0 24px;">To open your dashboard, sign in with <strong style="color: #fff;">${escapeHtml(maskEmail(loginEmail))}</strong> — your sign-in code will arrive in that inbox.</p>
           <div style="text-align: center;">
-            <a href="https://penoptes.space" style="display: inline-block; background: #4ade80; color: #0a0a0a; padding: 14px 36px; text-decoration: none; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 2px;">Open Penoptes</a>
+            <a href="https://panoptes.space" style="display: inline-block; background: #4ade80; color: #0a0a0a; padding: 14px 36px; text-decoration: none; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 2px;">Open Panoptes</a>
           </div>
           <p style="font-size: 11px; color: #666; text-align: center; margin: 24px 0 0;">Questions? Reply to this email or contact ${ADMIN_EMAIL}.</p>
         </div>
@@ -307,7 +307,7 @@ function userWelcomeHtml(planName: string, planKey: string, signInEmail?: string
     ? `Welcome to ${planName} — your intel, delivered.`
     : `Welcome to ${planName}!`;
   const ctaLabel = isPro ? "Set Up Your Daily Brief" : "Open Dashboard";
-  const ctaHref = isPro ? "https://app.penoptes.space/dashboard?settings=notifications" : "https://app.penoptes.space";
+  const ctaHref = isPro ? "https://app.panoptes.space/dashboard?settings=notifications" : "https://app.panoptes.space";
   const ctaHtml = `
     <div style="text-align: center; margin-bottom: 28px;">
       <a href="${ctaHref}" style="display: inline-block; background: #4ade80; color: #0a0a0a; padding: 14px 36px; text-decoration: none; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 2px;">${ctaLabel}</a>
@@ -326,10 +326,10 @@ function userWelcomeHtml(planName: string, planKey: string, signInEmail?: string
     <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto 32px;">
       <tr>
         <td style="width: 40px; height: 40px; vertical-align: middle;">
-          <img src="https://app.penoptes.space/favico/android-chrome-192x192.png" width="40" height="40" alt="Penoptes" style="border-radius: 50%; display: block;" />
+          <img src="https://app.panoptes.space/favico/android-chrome-192x192.png" width="40" height="40" alt="Panoptes" style="border-radius: 50%; display: block;" />
         </td>
         <td style="padding-left: 12px;">
-          <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px;">PENOPTES</div>
+          <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px;">PANOPTES</div>
         </td>
       </tr>
     </table>
@@ -354,11 +354,11 @@ function userWelcomeHtml(planName: string, planKey: string, signInEmail?: string
 
   <div style="border-top: 1px solid #1a1a1a; padding: 24px 32px; text-align: center;">
     <div style="margin-bottom: 16px;">
-      <a href="https://github.com/Eneja/penoptes" style="color: #8a8a8a; text-decoration: none; font-size: 12px; margin: 0 12px;">GitHub</a>
+      <a href="https://github.com/Eneja/panoptes" style="color: #8a8a8a; text-decoration: none; font-size: 12px; margin: 0 12px;">GitHub</a>
     </div>
     <p style="font-size: 11px; color: #444; margin: 0; line-height: 1.6;">
-      Penoptes \u2014 Real-time intelligence for a connected world.<br />
-      <a href="https://penoptes.space" style="color: #4ade80; text-decoration: none;">penoptes.space</a>
+      Panoptes \u2014 Real-time intelligence for a connected world.<br />
+      <a href="https://panoptes.space" style="color: #4ade80; text-decoration: none;">panoptes.space</a>
     </p>
   </div>
 </div>`;
@@ -570,7 +570,7 @@ function dayBeforePurchase(day: string, purchasedAt: number): string {
   return `${day} (${days} day${days === 1 ? "" : "s"} before purchase)`;
 }
 
-const OWN_DOMAIN = "penoptes.space";
+const OWN_DOMAIN = "panoptes.space";
 
 // Stored utm_source tokens are dash-normalized (`chatgpt.com` → `chatgpt-com`).
 const AI_ASSISTANT_SOURCES: ReadonlyMap<string, string> = new Map([
@@ -758,7 +758,7 @@ export const sendSubscriptionEmails = internalAction({
         ctx,
         apiKey,
         args.userEmail,
-        `Welcome to Penoptes ${planName}`,
+        `Welcome to Panoptes ${planName}`,
         userWelcomeHtml(planName, args.planKey, args.checkoutEmail ? args.userEmail : undefined),
         { replyTo: ADMIN_EMAIL, idempotencyKey: `sub-welcome/${eventKey}` },
       );
@@ -810,7 +810,7 @@ export type CorporateDomainPeer = {
  * Extract unique corporate domains eligible for multi-seat expansion alerts
  * from a new subscriber's login and billing emails. Excludes free/consumer
  * providers, disposable domains (via `isCorporateDomain`), RFC 2606 reserved
- * domains, and `penoptes.space`.
+ * domains, and `panoptes.space`.
  */
 export function extractCorporateDomainsForExpansion(
   userEmail: string,
@@ -1430,7 +1430,7 @@ export const sendReactivationEmail = internalAction({
         ctx,
         apiKey,
         args.userEmail,
-        `Welcome back to Penoptes ${planName}`,
+        `Welcome back to Panoptes ${planName}`,
         `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #e0e0e0;">
         <div style="background: #4ade80; height: 4px;"></div>
         <div style="padding: 40px 32px;">
@@ -1438,7 +1438,7 @@ export const sendReactivationEmail = internalAction({
           <p style="font-size: 14px; color: #999; line-height: 1.5; margin: 0 0 ${args.checkoutEmail ? "12px" : "24px"};">Your ${planName} subscription is active again and your premium access has been restored.</p>
           ${signInLine}
           <div style="text-align: center;">
-            <a href="https://penoptes.space/dashboard" style="display: inline-block; background: #4ade80; color: #0a0a0a; padding: 14px 36px; text-decoration: none; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 2px;">Open Penoptes</a>
+            <a href="https://panoptes.space/dashboard" style="display: inline-block; background: #4ade80; color: #0a0a0a; padding: 14px 36px; text-decoration: none; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 2px;">Open Panoptes</a>
           </div>
           <p style="font-size: 11px; color: #666; text-align: center; margin: 24px 0 0;">Questions? Reply to this email or contact ${ADMIN_EMAIL}.</p>
         </div>
@@ -1569,7 +1569,7 @@ export function extractPaymentErrorCode(rawPayload: unknown): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
-const APP_ORIGIN = "https://app.penoptes.space";
+const APP_ORIGIN = "https://app.panoptes.space";
 const DASHBOARD_URL = `${APP_ORIGIN}/dashboard`;
 const PRICING_URL = `${APP_ORIGIN}/access`;
 const DUNNING_PORTAL_PATH = "/api/customer-portal";
@@ -1952,9 +1952,9 @@ function dunningEmailShell(headline: string, bodyHtml: string, ctaLabel: string,
   // one-click URL could not be signed (EMAIL_UNSUBSCRIBE_SECRET unset); keep
   // a visible support opt-out instead of dropping the line.
   const unsubscribeLine = unsubscribeUrl
-    ? `<a href="${escapeHtml(unsubscribeUrl)}" style="color: #666; text-decoration: underline;">Unsubscribe from Penoptes product emails</a><br />`
+    ? `<a href="${escapeHtml(unsubscribeUrl)}" style="color: #666; text-decoration: underline;">Unsubscribe from Panoptes product emails</a><br />`
     : unsubscribeUrl === null
-    ? `<a href="mailto:support@penoptes.space?subject=Unsubscribe%20from%20product%20emails" style="color: #666; text-decoration: underline;">Email support to unsubscribe from product emails</a><br />`
+    ? `<a href="mailto:support@panoptes.space?subject=Unsubscribe%20from%20product%20emails" style="color: #666; text-decoration: underline;">Email support to unsubscribe from product emails</a><br />`
     : "";
   return `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #e0e0e0;">
@@ -1963,10 +1963,10 @@ function dunningEmailShell(headline: string, bodyHtml: string, ctaLabel: string,
     <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto 32px;">
       <tr>
         <td style="width: 40px; height: 40px; vertical-align: middle;">
-          <img src="https://app.penoptes.space/favico/android-chrome-192x192.png" width="40" height="40" alt="Penoptes" style="border-radius: 50%; display: block;" />
+          <img src="https://app.panoptes.space/favico/android-chrome-192x192.png" width="40" height="40" alt="Panoptes" style="border-radius: 50%; display: block;" />
         </td>
         <td style="padding-left: 12px;">
-          <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px;">PENOPTES</div>
+          <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px;">PANOPTES</div>
         </td>
       </tr>
     </table>
@@ -1982,7 +1982,7 @@ function dunningEmailShell(headline: string, bodyHtml: string, ctaLabel: string,
   <div style="border-top: 1px solid #1a1a1a; padding: 24px 32px; text-align: center;">
     <p style="font-size: 11px; color: #444; margin: 0; line-height: 1.6;">
       ${footerNote}<br />
-      ${unsubscribeLine}<a href="https://penoptes.space" style="color: #f59e0b; text-decoration: none;">penoptes.space</a>
+      ${unsubscribeLine}<a href="https://panoptes.space" style="color: #f59e0b; text-decoration: none;">panoptes.space</a>
     </p>
   </div>
 </div>`;
@@ -2013,7 +2013,7 @@ export function buildDunningEmail(
     stillCovered && paidCovered && typeof paidUntil === "number" && typeof accessUntil === "number" && accessUntil > paidUntil;
   const deadlineUntil = paidCovered && typeof paidUntil === "number" ? paidUntil : accessUntil;
   const bounceNoteHtml = bouncedBillingEmail
-    ? `<p style="font-size: 13px; color: #999; margin: 12px 0 0; line-height: 1.5;">Sent to your sign-in email because billing messages to <strong style="color: #fff;">${escapeHtml(bouncedBillingEmail)}</strong> bounced — update your billing email in Penoptes Settings so future receipts and payment notices reach you.</p>`
+    ? `<p style="font-size: 13px; color: #999; margin: 12px 0 0; line-height: 1.5;">Sent to your sign-in email because billing messages to <strong style="color: #fff;">${escapeHtml(bouncedBillingEmail)}</strong> bounced — update your billing email in Panoptes Settings so future receipts and payment notices reach you.</p>`
     : "";
   const ctaLabel = hardDecline ? "Add a new payment method" : "Update payment method";
   switch (step) {
@@ -2023,7 +2023,7 @@ export function buildDunningEmail(
       if (hardDecline) {
         return {
           subject: stillCovered
-            ? `Action needed: your card was declined — add a new card to keep Penoptes`
+            ? `Action needed: your card was declined — add a new card to keep Panoptes`
             : `Action needed: your card was declined — add a new card to restore access`,
           html: dunningEmailShell(
             "Your card was permanently declined.",
@@ -2034,14 +2034,14 @@ export function buildDunningEmail(
               : `<p style="font-size: 14px; color: #999; margin: 0; line-height: 1.5;">Your ${planName} charge was rejected by your bank or card issuer, so automatic retries won't go through. Paid access has already ended. Add a different payment method to restore briefs, alerts and Pro panels immediately. No new checkout needed.</p>`) + bounceNoteHtml,
             ctaLabel,
             ctaUrl,
-            "You're receiving this because a payment on your Penoptes subscription was declined.",
+            "You're receiving this because a payment on your Panoptes subscription was declined.",
           ),
         };
       }
       return {
         subject: stillCovered
-          ? `Your Penoptes payment failed — access continues while you fix it`
-          : `Your Penoptes payment failed — update your card to restore access`,
+          ? `Your Panoptes payment failed — access continues while you fix it`
+          : `Your Panoptes payment failed — update your card to restore access`,
         html: dunningEmailShell(
           "Your latest payment didn't go through.",
           (stillCovered
@@ -2049,7 +2049,7 @@ export function buildDunningEmail(
             : `<p style="font-size: 14px; color: #999; margin: 0; line-height: 1.5;">Your ${planName} subscription is paused because the last charge failed — usually an expired card or a bank decline. Paid access has already ended. Update your payment method to restore briefs, alerts and Pro panels. No new checkout needed.</p>`) + bounceNoteHtml,
           ctaLabel,
           ctaUrl,
-          "You're receiving this because a payment on your Penoptes subscription failed.",
+          "You're receiving this because a payment on your Panoptes subscription failed.",
         ),
       };
     }
@@ -2087,7 +2087,7 @@ export function buildDunningEmail(
           bodyHtml + bounceNoteHtml,
           ctaLabel,
           ctaUrl,
-          "You're receiving this because a payment on your Penoptes subscription failed.",
+          "You're receiving this because a payment on your Panoptes subscription failed.",
         ),
       };
     }
@@ -2121,7 +2121,7 @@ export function buildDunningEmail(
             : `<p style="font-size: 14px; color: #999; margin: 0; line-height: 1.5;">Your ${planName} payment is still failing${hardNote}, so briefs, alerts and your Pro panels are off. ${fixVerb} takes about two minutes and restores everything instantly.</p>`) + bounceNoteHtml,
           ctaLabel,
           ctaUrl,
-          "You're receiving this because a payment on your Penoptes subscription failed.",
+          "You're receiving this because a payment on your Panoptes subscription failed.",
         ),
       };
     }
@@ -2136,7 +2136,7 @@ export function buildDunningEmail(
         ? " Because your bank permanently declined the card on file, automatic retries won't recover it — add a different payment method"
         : " Update your payment method";
       return {
-        subject: `Final notice: your Penoptes ${planName} subscription is paused`,
+        subject: `Final notice: your Panoptes ${planName} subscription is paused`,
         html: dunningEmailShell(
           "Last reminder from us.",
           (stillCovered && paidCovered
@@ -2152,11 +2152,11 @@ export function buildDunningEmail(
     }
     case "winback_day30":
       return {
-        subject: `Your Penoptes ${planName} access has ended — rejoin in one click`,
+        subject: `Your Panoptes ${planName} access has ended — rejoin in one click`,
         html: dunningEmailShell(
           "The map kept running. You're missed.",
-          `<p style="font-size: 14px; color: #999; margin: 0; line-height: 1.5;">Your ${planName} subscription ended about a month ago. The briefs, Penoptes Analyst and your alert rules are exactly where you left them — rejoining takes one click and your setup is restored.</p>`,
-          "Rejoin Penoptes",
+          `<p style="font-size: 14px; color: #999; margin: 0; line-height: 1.5;">Your ${planName} subscription ended about a month ago. The briefs, Panoptes Analyst and your alert rules are exactly where you left them — rejoining takes one click and your setup is restored.</p>`,
+          "Rejoin Panoptes",
           ctaUrl,
           "This is a one-time note — we won't send more emails about this subscription.",
           unsubscribeUrl,

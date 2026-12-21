@@ -39,7 +39,7 @@ const meters = [
   ['API', { allowance: 'api', counter: 'api', limit: 1000 }, false],
 ];
 const call = (pipe, name, args, budget, freeAccount, headers) => dispatchToolsCall(
-  new Request('https://penoptes.space/mcp', { headers }),
+  new Request('https://panoptes.space/mcp', { headers }),
   { kind: 'user_key', userId: 'argument-validation-user' },
   { redisPipeline: pipe.pipeline },
   { id: 42, params: { name, arguments: args } }, {}, undefined, budget, freeAccount,

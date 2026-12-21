@@ -21,7 +21,7 @@ async function health(activated, age = 1) {
       ? activated ? JSON.stringify({ fetchedAt: now - age * 60000, recordCount: 1 }) : null
       : JSON.stringify({ fetchedAt: now, recordCount: 10000 }) };
   }));
-  const response = await handleSeedHealth(new Request('https://api.penoptes.space/api/seed-health', { headers: { 'X-WorldMonitor-Key': 'test-key' } }), { now });
+  const response = await handleSeedHealth(new Request('https://api.panoptes.space/api/seed-health', { headers: { 'X-WorldMonitor-Key': 'test-key' } }), { now });
   return response.json();
 }
 

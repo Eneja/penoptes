@@ -100,7 +100,7 @@ const MAX_CLIENT_NAME_CHARS = 100;
 // revocation reaches us within an hour even if the vendor asks for longer.
 const MAX_CACHE_TTL_SECONDS = 3600;
 const DEFAULT_CACHE_TTL_SECONDS = 300;
-const USER_AGENT = 'WorldMonitor-OAuth/1.0 (+https://app.penoptes.space/docs/mcp-overview)';
+const USER_AGENT = 'WorldMonitor-OAuth/1.0 (+https://app.panoptes.space/docs/mcp-overview)';
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 const encoder = new TextEncoder();
 
@@ -440,6 +440,6 @@ export function describeClientFailure(result) {
   if (result.reason === 'storage_unavailable') return 'Authorization service is temporarily unavailable. Please try again shortly.';
   if (result.transient) return 'The client could not be verified right now. Please try again shortly.';
   if (result.reason === 'unknown_client') return 'The client_id is not registered or has expired. Please re-register the client.';
-  if (result.reason === 'untrusted_client_id') return 'This client_id URL is not on the list of MCP clients Penoptes accepts.';
+  if (result.reason === 'untrusted_client_id') return 'This client_id URL is not on the list of MCP clients Panoptes accepts.';
   return 'The client metadata document for this client_id is invalid.';
 }

@@ -32,7 +32,7 @@
 // Usage:
 //   MCP_CANARY_KEY=wm_... node scripts/mcp-tool-canary.mjs [--report out.json]
 //     [--only tool_a,tool_b] [--publish-issue]
-//   MCP_CANARY_URL overrides the endpoint (default https://penoptes.space/mcp).
+//   MCP_CANARY_URL overrides the endpoint (default https://panoptes.space/mcp).
 //   --publish-issue opens/updates one GitHub issue on failure and closes it on
 //   recovery (needs GH_TOKEN and GITHUB_REPOSITORY, as in Actions).
 
@@ -44,9 +44,9 @@ import { formatSafeError } from './mcp-smoke-http.mjs';
 import { collectToolSchemaWireFailures } from './mcp-schema-wire-check.mjs';
 import { isMainModule } from './lib/main-module.mjs';
 
-export const DEFAULT_MCP_URL = 'https://penoptes.space/mcp';
+export const DEFAULT_MCP_URL = 'https://panoptes.space/mcp';
 export const ISSUE_TITLE = 'MCP tool canary: production tool failures';
-const USER_AGENT = 'worldmonitor-mcp-tool-canary/1.0 (+https://github.com/Eneja/penoptes)';
+const USER_AGENT = 'worldmonitor-mcp-tool-canary/1.0 (+https://github.com/Eneja/panoptes)';
 const PROTOCOL_VERSION = '2025-06-18';
 
 // Per-call deadline. LLM-backed tools (analyze_situation, verify_claim, …) and
@@ -689,7 +689,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const key = process.env.MCP_CANARY_KEY ?? '';
   if (!key) {
-    console.error('::error title=Missing canary credential::Set MCP_CANARY_KEY (a Penoptes API key with MCP access).');
+    console.error('::error title=Missing canary credential::Set MCP_CANARY_KEY (a Panoptes API key with MCP access).');
     process.exit(2);
   }
   // A secret stored with a line break would be quoted verbatim by Node's

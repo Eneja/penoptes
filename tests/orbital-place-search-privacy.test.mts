@@ -17,7 +17,7 @@ afterEach(() => { globalThis.fetch = realFetch; });
 function recordRequests(): string[] {
   const urls: string[] = [];
   globalThis.fetch = (async (input: RequestInfo | URL) => {
-    urls.push(new URL(String(input instanceof Request ? input.url : input), 'https://app.penoptes.space').toString());
+    urls.push(new URL(String(input instanceof Request ? input.url : input), 'https://app.panoptes.space').toString());
     return new Response(JSON.stringify({ places: [{ name: 'Palm Jumeirah, Dubai', lat: 25.112, lon: 55.139, kind: 'island' }] }), { headers: { 'content-type': 'application/json' } });
   }) as typeof fetch;
   return urls;
@@ -95,7 +95,7 @@ describe('place search keeps the point out of the request names a RUM collector 
   });
 
   it('carries a share link point only in the fragment', () => {
-    const link = `https://app.penoptes.space/dashboard#${buildOrbitalShareFragment({ lat: 25.112, lon: 55.139 }, null, 'full')}`;
+    const link = `https://app.panoptes.space/dashboard#${buildOrbitalShareFragment({ lat: 25.112, lon: 55.139 }, null, 'full')}`;
     assert.deepEqual(coordinatesIn(reportedName(link)), [], reportedName(link));
     assert.match(new URL(link).hash, /orbital=25\.11,55\.14/);
   });

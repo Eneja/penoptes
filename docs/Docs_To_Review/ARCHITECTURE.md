@@ -2,7 +2,7 @@
 
 > **This document is outdated.** The current architecture reference is [`/ARCHITECTURE.md`](../../ARCHITECTURE.md) at the repository root.
 
-Penoptes is an AI-powered real-time global intelligence dashboard built as a TypeScript single-page application. It aggregates 30+ external data sources — covering geopolitics, military activity, financial markets, cyber threats, climate events, and more — into a unified operational picture rendered through an interactive 3D globe and a grid of specialised panels.
+Panoptes is an AI-powered real-time global intelligence dashboard built as a TypeScript single-page application. It aggregates 30+ external data sources — covering geopolitics, military activity, financial markets, cyber threats, climate events, and more — into a unified operational picture rendered through an interactive 3D globe and a grid of specialised panels.
 
 This document covers the full system architecture: deployment topology, variant configuration, data pipelines, signal intelligence, map rendering, caching, desktop packaging, machine-learning inference, and error handling.
 
@@ -104,13 +104,13 @@ graph TD
 
 ## 2. Variant Architecture
 
-Penoptes ships as three product variants from a single codebase. Each variant surfaces a different subset of panels, map layers, and data sources.
+Panoptes ships as three product variants from a single codebase. Each variant surfaces a different subset of panels, map layers, and data sources.
 
 | Variant | Domain | Focus |
 |---|---|---|
-| `full` | penoptes.space | Geopolitics, military, OSINT, conflicts, markets |
-| `tech` | tech.penoptes.space | AI/ML, startups, cybersecurity, developer tools |
-| `finance` | finance.penoptes.space | Markets, trading, central banks, macro indicators |
+| `full` | panoptes.space | Geopolitics, military, OSINT, conflicts, markets |
+| `tech` | tech.panoptes.space | AI/ML, startups, cybersecurity, developer tools |
+| `finance` | finance.panoptes.space | Markets, trading, central banks, macro indicators |
 
 ### Variant Resolution
 
@@ -507,7 +507,7 @@ The **MapPopup** component (src/components/MapPopup.ts) provides a unified popup
 
 ## 6. Caching Architecture
 
-Penoptes employs a five-tier caching strategy to minimise API costs, reduce latency, and enable offline operation.
+Panoptes employs a five-tier caching strategy to minimise API costs, reduce latency, and enable offline operation.
 
 ```mermaid
 graph TD
@@ -695,7 +695,7 @@ The settings page listens for `storage` events on the toggles key, enabling cros
 
 ## 8. ML Pipeline
 
-Penoptes runs machine-learning inference directly in the browser using ONNX Runtime Web via Transformers.js, with API-based fallbacks for constrained devices.
+Panoptes runs machine-learning inference directly in the browser using ONNX Runtime Web via Transformers.js, with API-based fallbacks for constrained devices.
 
 ```mermaid
 graph TD
@@ -839,7 +839,7 @@ The fallback is not automatic at the ML worker level; each consumer service choo
 
 ## 9. Error Handling Hierarchy
 
-Penoptes uses a circuit-breaker pattern to manage transient failures across its many data sources, preventing cascade failures and providing graceful degradation.
+Panoptes uses a circuit-breaker pattern to manage transient failures across its many data sources, preventing cascade failures and providing graceful degradation.
 
 ```mermaid
 stateDiagram-v2

@@ -44,8 +44,8 @@ function installRedis(values) {
 }
 
 function makePublicSlowRequest() {
-  return new Request('https://penoptes.space/api/bootstrap?tier=slow&public=1', {
-    headers: { origin: 'https://penoptes.space' },
+  return new Request('https://panoptes.space/api/bootstrap?tier=slow&public=1', {
+    headers: { origin: 'https://panoptes.space' },
   });
 }
 

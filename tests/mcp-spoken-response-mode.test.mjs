@@ -36,7 +36,7 @@ import { CHOKEPOINT_REGISTRY } from '../server/_shared/chokepoint-registry.ts';
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 const VALID_KEY = 'wm_test_key_spoken';
-const BASE_URL = 'https://penoptes.space/mcp';
+const BASE_URL = 'https://panoptes.space/mcp';
 const NOW = Date.now();
 const MIN = 60_000;
 const iso = (ms) => new Date(ms).toISOString();
@@ -263,7 +263,7 @@ describe('spoken narrators build 2-3 plain sentences from the structured payload
       + 'The travel advisory is reconsider travel, and 132 sanctioned entities are linked to the country.');
     assert.equal(out.stale, false);
     assert.equal(out.asOf, iso(COUNTRY_RISK.fetchedAt));
-    assert.equal(out.citations[0].source, 'Penoptes Composite Instability Index (v14)');
+    assert.equal(out.citations[0].source, 'Panoptes Composite Instability Index (v14)');
     assert.equal(out.citations[0].asOf, iso(COUNTRY_RISK.fetchedAt));
   });
 
@@ -315,7 +315,7 @@ describe('spoken narrators build 2-3 plain sentences from the structured payload
       + 'Oil flow is 2.6 million barrels a day against a normal 21, about 12 percent of normal, and it is flagged as disrupted. '
       + '41 vessels transited today, down 12 percent on last week.');
     assert.equal(out.asOf, CHOKEPOINTS.cached_at);
-    assert.equal(out.citations[0].source, 'Penoptes chokepoint monitor (AIS relay and IMF PortWatch)');
+    assert.equal(out.citations[0].source, 'Panoptes chokepoint monitor (AIS relay and IMF PortWatch)');
     assert.equal(out.citations[1].source, 'EIA World Oil Transit Chokepoints');
   });
 
@@ -420,7 +420,7 @@ describe('spoken narrators build 2-3 plain sentences from the structured payload
     const out = narrate('get_forecast_predictions', spokenForecastPredictions, FORECASTS);
     assertSpeakable(out, 'forecasts');
     assert.equal(out.spoken,
-      'Penoptes currently publishes 2 forecasts, generated about 40 minutes ago; these are AI assessments, not guarantees. '
+      'Panoptes currently publishes 2 forecasts, generated about 40 minutes ago; these are AI assessments, not guarantees. '
       + 'The highest probability is 71 percent for Energy repricing risk from Red Sea maritime disruption, a market forecast for Red Sea, up 3 points in the past day. '
       + 'Next is 55 percent for Gulf tanker insurance premiums rise, a conflict forecast for Gulf.');
     assert.equal(out.asOf, iso(FORECASTS.data.predictions.generatedAt));
@@ -452,7 +452,7 @@ describe('spoken narrators build 2-3 plain sentences from the structured payload
     const old = { ...FORECASTS, cached_at: iso(NOW - 3 * 60 * MIN), stale: true, data: { predictions: { ...FORECASTS.data.predictions, generatedAt: NOW - 3 * 60 * MIN } } };
     const out = narrate('get_forecast_predictions', spokenForecastPredictions, old);
     assertSpeakable(out, 'forecasts stale');
-    assert.match(out.spoken, /^Penoptes currently publishes 2 forecasts, generated about 3 hours ago; /);
+    assert.match(out.spoken, /^Panoptes currently publishes 2 forecasts, generated about 3 hours ago; /);
     assert.match(out.spoken, / These forecasts are older than their usual refresh, so treat them as the last known picture\.$/);
     assert.equal(out.stale, true);
     const flagged = structuredClone(FORECASTS);
@@ -529,7 +529,7 @@ describe('spoken narrators build 2-3 plain sentences from the structured payload
       "Germany's resilience breakdown covers 4 dimensions, using data from September 2026. "
       + 'Its strongest areas are public finances at 81 and social cohesion at 77, and its weakest are cyber and digital at 45 and energy at 58. '
       + '3 of 4 active indicators are directly observed, with 1 imputed.');
-    assert.deepEqual(out.citations.map((c) => c.source), ['Penoptes resilience score', 'World Bank WDI', 'IMF WEO']);
+    assert.deepEqual(out.citations.map((c) => c.source), ['Panoptes resilience score', 'World Bank WDI', 'IMF WEO']);
     assert.equal(out.citations[1].url, 'https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS');
   });
 });

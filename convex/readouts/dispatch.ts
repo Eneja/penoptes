@@ -33,7 +33,7 @@ import {
   utcDateString,
 } from "./types";
 
-const READOUT_FROM = "Penoptes <noreply@penoptes.space>";
+const READOUT_FROM = "Panoptes <noreply@panoptes.space>";
 /** Global ceiling inside Convex's 10-minute action cap, reserving >=2.5m for render + Resend. */
 export const DISPATCH_GLOBAL_BUDGET_MS = 7.5 * 60 * 1000;
 /** Max weekly catch-up retries within the same ISO week when a weekly spec failed BROKEN. */

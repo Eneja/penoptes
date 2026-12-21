@@ -32,8 +32,8 @@ function installRedis(values) {
 }
 
 function makePublicFastRequest() {
-  return new Request('https://api.penoptes.space/api/bootstrap?tier=fast&public=1', {
-    headers: { origin: 'https://penoptes.space' },
+  return new Request('https://api.panoptes.space/api/bootstrap?tier=fast&public=1', {
+    headers: { origin: 'https://panoptes.space' },
   });
 }
 

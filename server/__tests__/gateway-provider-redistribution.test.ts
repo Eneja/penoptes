@@ -40,7 +40,7 @@ import { issueSessionToken } from '../../api/_session.js';
 import { INTERNAL_MCP_VERIFIED_HEADER, buildInternalMcpHeaders, signInternalMcpRequest } from '../_shared/mcp-internal-hmac';
 
 const path = '/api/military/v1/get-theater-posture';
-const url = `https://penoptes.space${path}`;
+const url = `https://panoptes.space${path}`;
 const gateway = createDomainGateway(createMilitaryServiceRoutes({ getTheaterPosture } as MilitaryServiceHandler).filter(r => r.path === path));
 const posture = { provider: 'opensky', theaters: [{ theaterId: 'test', theaterName: 'Synthetic posture' }] };
 const read = (headers: HeadersInit) => gateway(new Request(url, { headers }), { waitUntil: () => {} });
@@ -97,7 +97,7 @@ test('signed MCP remains restricted and forged markers cannot grant authority', 
 });
 
 const countryPath = '/api/intelligence/v1/get-country-signal-observations';
-const countryUrl = `https://penoptes.space${countryPath}?country_code=IR&family=COUNTRY_SIGNAL_FAMILY_POSTURE`;
+const countryUrl = `https://panoptes.space${countryPath}?country_code=IR&family=COUNTRY_SIGNAL_FAMILY_POSTURE`;
 const countryGateway = createDomainGateway(createIntelligenceServiceRoutes({ getCountrySignalObservations } as IntelligenceServiceHandler).filter(route => route.path === countryPath));
 const readCountry = (headers: HeadersInit = {}) => countryGateway(new Request(countryUrl, { headers }), { waitUntil: () => {} });
 

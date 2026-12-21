@@ -32,7 +32,7 @@ export const POINT_PASS_PAST_DAYS = 7;
 export const POINT_PASS_FUTURE_HOURS = 72;
 const CACHE_TTL_SECONDS = 600;
 const ARCHIVE_TIMEOUT_MS = 12_000;
-const USER_AGENT = 'WorldMonitor/1.0 (https://app.penoptes.space)';
+const USER_AGENT = 'WorldMonitor/1.0 (https://app.panoptes.space)';
 const STAC_ARCHIVES: readonly StacArchiveId[] = ['earth-search', 'planetary-computer'];
 
 export const roundToCell = (degrees: number) => Math.round(degrees * 100) / 100 + 0;

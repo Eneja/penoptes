@@ -170,7 +170,7 @@ describe('immutable native-autodeploy fleet', () => {
   it('ships the 96-service fleet including the provisioned IODA connectivity seeder', () => {
     // 84 -> 85: seed-live-video-resolved (service 11581ac4, cron 0 */6 * * *)
     // was provisioned after #8596 merged. 85 -> 86: verification-desk
-    // (service 1f732679, always-on, desk.penoptes.space) enrolled by #9083.
+    // (service 1f732679, always-on, desk.panoptes.space) enrolled by #9083.
     // 86 -> 87: shipping-webhook-worker (service a97fa619, always-on) was
     // provisioned after #9236 merged. 87 -> 88: seed-country-history (service
     // d295b2c7, cron 30 0 * * *) was provisioned after #9435 merged. 88 -> 89:

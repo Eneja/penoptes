@@ -1,5 +1,5 @@
 // Canonical competitor prices for /compare and the comparison blog posts.
-// Penoptes prices are not copied here. They are the plan prices in
+// Panoptes prices are not copied here. They are the plan prices in
 // shared/product-facts.generated.json, which generate the public /pro catalog.
 //
 // A matrix Price cell must be one of `priceCells`. A currency amount next to a
@@ -371,7 +371,7 @@ for (const item of COMPETITOR_PRICING) {
 }
 
 export function isWorldMonitorProduct(name) {
-  return name === 'Penoptes' || name.startsWith('Penoptes ');
+  return name === 'Panoptes' || name.startsWith('Panoptes ');
 }
 
 export function competitorFor(productName) {
@@ -387,14 +387,14 @@ export function currencyAmounts(value) {
 }
 
 const WORLD_MONITOR_NAMES = [
-  'Penoptes API Starter',
-  'Penoptes API Business',
-  'Penoptes API',
-  'Penoptes Pro',
-  'Penoptes MCP',
-  'Penoptes Free',
-  'Penoptes (hosted)',
-  'Penoptes',
+  'Panoptes API Starter',
+  'Panoptes API Business',
+  'Panoptes API',
+  'Panoptes Pro',
+  'Panoptes MCP',
+  'Panoptes Free',
+  'Panoptes (hosted)',
+  'Panoptes',
 ];
 
 const PRODUCT_NAMES = [...WORLD_MONITOR_NAMES, ...byName.keys()];
@@ -452,7 +452,7 @@ export function prosePricingViolations(label, text) {
         const amount = match[0];
         const owner = ownerOf(sentence, match.index, amount.length);
         if (owner && isWorldMonitorProduct(owner)) {
-          if (!isCatalogAmount(amount)) violations.push(`${label} amount ${amount} is not a Penoptes catalog price`);
+          if (!isCatalogAmount(amount)) violations.push(`${label} amount ${amount} is not a Panoptes catalog price`);
           continue;
         }
         if (owner && byName.has(owner)) {
@@ -502,5 +502,5 @@ export function matrixPricingViolations(rows) {
 export const STALE_PRICING_PATTERNS = [
   { re: /Sentinel \(Axonia\)[\s\S]{0,220}\$3\.99|\$3\.99[\s\S]{0,120}Sentinel \(Axonia\)/g, label: 'Sentinel (Axonia) has no public $3.99 price' },
   { re: /Team Plus|\$499(?![\d,])/g, label: 'Off-Nadir Team Plus at $499/mo is no longer on the pricing page' },
-  { re: /\$899,99\.99/g, label: 'Penoptes API annual price is $899.99, not $899,99.99' },
+  { re: /\$899,99\.99/g, label: 'Panoptes API annual price is $899.99, not $899,99.99' },
 ];

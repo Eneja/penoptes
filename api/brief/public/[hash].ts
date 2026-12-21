@@ -83,12 +83,12 @@ function renderErrorPage(heading: string, body: string): string {
     '<!DOCTYPE html><html lang="en"><head>'
     + '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
     + '<meta name="robots" content="noindex,nofollow">'
-    + `<title>${heading} · Penoptes</title>`
+    + `<title>${heading} · Panoptes</title>`
     + `<style>${ERROR_PAGE_STYLES}</style>`
     + '</head><body><div>'
     + `<h1>${heading}</h1>`
     + `<p>${body}</p>`
-    + '<p><a href="https://app.penoptes.space/access">Start your own Penoptes Brief</a></p>'
+    + '<p><a href="https://app.panoptes.space/access">Start your own Panoptes Brief</a></p>'
     + '</div></body></html>'
   );
 }

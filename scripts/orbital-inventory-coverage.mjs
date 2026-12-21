@@ -12,7 +12,7 @@ import { SENSOR_INVENTORY_VERSION, SENSOR_PROFILES, matchSensorProfile } from '.
 
 const DEFAULT_NAMES = new URL('../tests/fixtures/orbital/celestrak-names-2026-11-14.json', import.meta.url);
 const GEOSTATIONARY_REASON = 'A geostationary imager has no passes, so it never appears in a next-pass list. '
-  + 'Penoptes names one only where it shows that satellite\'s frames (GIBS or EUMETSAT); a row without frames '
+  + 'Panoptes names one only where it shows that satellite\'s frames (GIBS or EUMETSAT); a row without frames '
   + 'would count as an image source in the evidence timeline.';
 
 export const EXCLUDED_FAMILIES = Object.freeze([

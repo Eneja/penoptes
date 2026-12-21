@@ -365,7 +365,7 @@ describe('plan-feature denial copy', () => {
     assert.equal(data.planFeature, 'travelRiskAssessment');
     assert.equal(data.recommendedPlan, 'pro_business_monthly');
     assert.equal(data.upgradeUrl, `${MCP_UPGRADE_URL}#plan-proBusiness`);
-    assert.match(data.upgradeUrl, /penoptes\.space\/access\?/);
+    assert.match(data.upgradeUrl, /panoptes\.space\/access\?/);
   });
 
   it('an API Starter caller is offered API Business on the plans page, not the Pro Business card', () => {

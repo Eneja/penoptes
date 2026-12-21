@@ -11,7 +11,7 @@ import { Window } from 'happy-dom';
 import { COUNTRY_BRIEF_APP_HTML } from '../api/mcp/ui/country-brief-app';
 
 async function render(payload: unknown, projected = false) {
-  const win: any = new Window({ url: 'https://penoptes.space/' });
+  const win: any = new Window({ url: 'https://panoptes.space/' });
   win.document.write(COUNTRY_BRIEF_APP_HTML);
   await win.happyDOM.waitUntilComplete();
   const script = win.document.querySelector('script');
@@ -104,7 +104,7 @@ describe('api/mcp/ui/country-brief-app.ts', () => {
       await win.happyDOM.close();
     }
   });
-  it('resolves [En] markers and lists the cited Penoptes data', async () => {
+  it('resolves [En] markers and lists the cited Panoptes data', async () => {
     const win = await render({
       countryCode: 'FI',
       countryName: 'Finland',
@@ -113,7 +113,7 @@ describe('api/mcp/ui/country-brief-app.ts', () => {
       generatedAt: Date.UTC(2026, 8, 23),
       sources: [{ title: 'Helsinki budget talks', url: 'https://example.com/a', source: 'Reuters' }],
       evidence: [
-        { id: 'E2', kind: 'resilience', label: 'Fiscal space', value: '28/100', factText: 'x', asOf: '2026-09-01T00:00:00Z', url: 'https://app.penoptes.space/country/FI' },
+        { id: 'E2', kind: 'resilience', label: 'Fiscal space', value: '28/100', factText: 'x', asOf: '2026-09-01T00:00:00Z', url: 'https://app.panoptes.space/country/FI' },
         { id: 'E3', kind: 'resilience', label: 'Hostile link', value: '5', asOf: '2026-09-02', url: 'javascript:alert(1)' },
         { id: 'E4', kind: 'resilience', label: 'Plain http', value: '7', asOf: '2026-09', url: 'http://example.com/insecure' },
         null,
@@ -138,13 +138,13 @@ describe('api/mcp/ui/country-brief-app.ts', () => {
       assert.match(rows[0].textContent, /Fiscal space: 28\/100/);
       assert.match(rows[0].textContent, /as of 1 Sep 2026/);
       const links = [...doc.querySelectorAll('#evidence a')].map((a: any) => a.getAttribute('href'));
-      assert.deepEqual(links, ['https://app.penoptes.space/country/FI']);
+      assert.deepEqual(links, ['https://app.panoptes.space/country/FI']);
       assert.match(rows[1].textContent, /Hostile link: 5/);
       assert.doesNotMatch(doc.getElementById('evidence').innerHTML, /javascript:/);
       assert.match(rows[2].textContent, /Plain http: 7/);
       assert.match(rows[2].textContent, /as of 2026-09$/, 'a month-only date is not given a day');
 
-      // Sources render before the Penoptes data list.
+      // Sources render before the Panoptes data list.
       const srcSec = doc.getElementById('src-sec');
       assert.ok(srcSec.compareDocumentPosition(sec) & 4, 'evidence list sits below sources');
       assert.doesNotMatch(doc.body.textContent, /seeded-model-id-xyz/);

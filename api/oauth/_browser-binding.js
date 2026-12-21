@@ -2,7 +2,7 @@
 //
 // `oauth:nonce:<n>` is minted on GET /oauth/authorize and then redeemed by
 // whichever browser presents it: the API-key consent POST, or the Pro bridge
-// at penoptes.space/mcp-grant (mint + authorize-pro). Without a binding, an
+// at panoptes.space/mcp-grant (mint + authorize-pro). Without a binding, an
 // attacker could start a flow on their own MCP client, copy the nonce out of
 // the consent page, and send the victim the /mcp-grant?nonce=… link; the
 // victim's approval would then deliver a code bound to the VICTIM's account to
@@ -12,9 +12,9 @@
 // nonce record. Each flow has its own cookie name, so first-time parallel tabs
 // cannot overwrite each other before either cookie reaches the browser.
 //
-// The cookie is scoped to Domain=penoptes.space because the flow crosses
+// The cookie is scoped to Domain=panoptes.space because the flow crosses
 // hosts (authorize can be served on apex/www/api, the native consent POST
-// targets api.penoptes.space, the Pro bridge runs on the apex). SameSite=Lax
+// targets api.panoptes.space, the Pro bridge runs on the apex). SameSite=Lax
 // is enough: every redemption is a same-site request.
 
 import { sha256Hex } from '../_crypto.js';
@@ -49,7 +49,7 @@ export function resolveOAuthBindValue(req, name = OAUTH_BIND_COOKIE) {
 
 export function oauthBindCookieHeader(value, req, name = OAUTH_BIND_COOKIE) {
   const host = (req.headers.get('host') ?? new URL(req.url).host).toLowerCase().replace(/:\d+$/, '');
-  const domain = host === 'penoptes.space' || host.endsWith('.penoptes.space') ? '; Domain=penoptes.space' : '';
+  const domain = host === 'panoptes.space' || host.endsWith('.panoptes.space') ? '; Domain=panoptes.space' : '';
   return `${name}=${value}; Max-Age=${BIND_MAX_AGE_SECONDS}; Path=/${domain}; Secure; HttpOnly; SameSite=Lax`;
 }
 

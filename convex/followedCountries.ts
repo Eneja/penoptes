@@ -570,16 +570,16 @@ export const sendWeeklyCountryEmail = internalAction({
       const formatDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
       const period = `${formatDay(fromTime)} through ${formatDay(follow.periodEnd)} (UTC)`;
       const intro = highlights.length
-        ? `Developments recorded in the Penoptes timeline, ${period}.`
-        : `The Penoptes timeline has no recorded developments for this country, ${period}.`;
-      const countryUrl = `https://app.penoptes.space/dashboard?country=${follow.country}`;
+        ? `Developments recorded in the Panoptes timeline, ${period}.`
+        : `The Panoptes timeline has no recorded developments for this country, ${period}.`;
+      const countryUrl = `https://app.panoptes.space/dashboard?country=${follow.country}`;
       const footer = `<a href="${escapeEmailHtml(unsubscribeUrl)}" style="color:${EMAIL_ACCENT}">Unsubscribe from weekly country updates</a>`;
 
       // Freeze the recipient and body before the first POST so an ambiguous failure can be retried verbatim.
       const stored = await ctx.runMutation(internal.followedCountries.storeWeeklyCountryEmailPayload, {
         ...args,
         payload: {
-          from: process.env.RESEND_FROM ?? "Penoptes <notifications@penoptes.space>",
+          from: process.env.RESEND_FROM ?? "Panoptes <notifications@panoptes.space>",
           to,
           subject,
           html: emailFrame({

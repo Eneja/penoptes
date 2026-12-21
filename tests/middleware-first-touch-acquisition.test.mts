@@ -15,7 +15,7 @@ const NAVIGATION = {
   'sec-fetch-mode': 'navigate',
   'user-agent': BROWSER_UA,
 };
-const COUNTRY_FROM_CHATGPT = 'https://app.penoptes.space/countries/iran/?utm_source=chatgpt.com';
+const COUNTRY_FROM_CHATGPT = 'https://app.panoptes.space/countries/iran/?utm_source=chatgpt.com';
 
 function request(url: string, headers: Record<string, string> = {}, method = 'GET'): Request {
   return new Request(url, { method, headers: { ...NAVIGATION, ...headers } });
@@ -48,13 +48,13 @@ describe('first-touch acquisition at the edge', () => {
     assert.equal(record?.referrer, 'direct');
     assert.equal(record?.landing, 'countries');
     assert.equal(record?.path, '/countries/iran/');
-    assert.match(response.headers.get('set-cookie')!, /domain=\.penoptes\.space/);
+    assert.match(response.headers.get('set-cookie')!, /domain=\.panoptes\.space/);
     assert.doesNotMatch(response.headers.get('set-cookie')!, /utm_source/);
   });
 
   it('records the external referrer the navigation carried', async () => {
     failOnFetch();
-    const response = await middleware(request('https://app.penoptes.space/blog/posts/x/', {
+    const response = await middleware(request('https://app.panoptes.space/blog/posts/x/', {
       referer: 'https://www.perplexity.ai/search/abc',
     }));
     const record = acquisitionCookie(response);
@@ -78,7 +78,7 @@ describe('first-touch acquisition at the edge', () => {
 
   it('sets nothing for a crawler', async () => {
     failOnFetch();
-    const response = await middleware(request('https://app.penoptes.space/countries/iran/', {
+    const response = await middleware(request('https://app.panoptes.space/countries/iran/', {
       'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
     }));
     assert.equal(acquisitionCookie(response), null);
@@ -87,14 +87,14 @@ describe('first-touch acquisition at the edge', () => {
   it('sets nothing for API calls, subresource fetches, prefetches or non-GET requests', async () => {
     failOnFetch();
     const cases: Request[] = [
-      request('https://app.penoptes.space/api/version?utm_source=chatgpt.com'),
-      request('https://app.penoptes.space/mcp?utm_source=chatgpt.com'),
+      request('https://app.panoptes.space/api/version?utm_source=chatgpt.com'),
+      request('https://app.panoptes.space/mcp?utm_source=chatgpt.com'),
       request(COUNTRY_FROM_CHATGPT, { 'sec-fetch-dest': 'empty', accept: '*/*' }),
       request(COUNTRY_FROM_CHATGPT, { 'sec-fetch-dest': '', 'sec-fetch-mode': '', accept: 'application/json' }),
       request(COUNTRY_FROM_CHATGPT, { 'sec-purpose': 'prefetch;prerender' }),
       request(COUNTRY_FROM_CHATGPT, { purpose: 'prefetch' }),
       request(COUNTRY_FROM_CHATGPT, {}, 'HEAD'),
-      request('https://app.penoptes.space/chokepoints/strait-of-hormuz/?wm-built=1', {
+      request('https://app.panoptes.space/chokepoints/strait-of-hormuz/?wm-built=1', {
         'sec-fetch-dest': '', 'sec-fetch-mode': '', accept: 'text/html',
         'user-agent': 'Mozilla/5.0 (compatible; WorldMonitorLivePages/1.0)',
       }),
@@ -107,15 +107,15 @@ describe('first-touch acquisition at the edge', () => {
 
   it('adds the cookie to a redirect without dropping its Location', async () => {
     failOnFetch();
-    const response = await middleware(request('https://app.penoptes.space/getting-started?utm_source=chatgpt.com'));
+    const response = await middleware(request('https://app.panoptes.space/getting-started?utm_source=chatgpt.com'));
     assert.ok(response instanceof Response);
     assert.equal(response.status, 308);
-    assert.equal(response.headers.get('location'), 'https://app.penoptes.space/docs/getting-started?utm_source=chatgpt.com');
+    assert.equal(response.headers.get('location'), 'https://app.panoptes.space/docs/getting-started?utm_source=chatgpt.com');
     assert.equal(acquisitionCookie(response)?.source, 'chatgpt-com');
   });
 
   it('adds the cookie to a live chokepoint page and keeps its rendered body and status', async () => {
-    const pageUrl = 'https://app.penoptes.space/chokepoints/strait-of-hormuz/';
+    const pageUrl = 'https://app.panoptes.space/chokepoints/strait-of-hormuz/';
     const built = `<!doctype html><html><body><main>
 ${renderChokepointLiveSection({
     chokepoint: { id: 'hormuz_strait', displayName: 'Strait of Hormuz' },

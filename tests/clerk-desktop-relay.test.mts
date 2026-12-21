@@ -16,7 +16,7 @@ import {
   type ClerkRelayResponse,
 } from '../src/services/clerk-desktop-relay.ts';
 
-const HOST = 'clerk.penoptes.space';
+const HOST = 'clerk.panoptes.space';
 
 function recordingInvoke(response: ClerkRelayResponse) {
   const calls: ClerkRelayRequest[] = [];
@@ -77,7 +77,7 @@ describe('toClerkRelayRequest', () => {
     for (const input of [
       `https://${HOST}/npm/@clerk/ui@1/dist/ui.browser.js`,
       'https://img.clerk.com/avatar.png',
-      'https://api.penoptes.space/api/bootstrap',
+      'https://api.panoptes.space/api/bootstrap',
       `https://${HOST}.evil.com/v1/client`,
       `http://${HOST}/v1/client`,
       '/api/news',
@@ -206,8 +206,8 @@ describe('clerkRuntimeLoadOptions', () => {
 describe('usesDesktopBrowserSignIn', () => {
   it('sends only production desktop builds through the browser', async () => {
     const { usesDesktopBrowserSignIn } = await import('../src/services/clerk.ts');
-    assert.equal(usesDesktopBrowserSignIn(true, 'clerk.penoptes.space'), true);
+    assert.equal(usesDesktopBrowserSignIn(true, 'clerk.panoptes.space'), true);
     assert.equal(usesDesktopBrowserSignIn(true, 'happy-otter-12.clerk.accounts.dev'), false, 'dev builds use the in-app card');
-    assert.equal(usesDesktopBrowserSignIn(false, 'clerk.penoptes.space'), false, 'the web never does');
+    assert.equal(usesDesktopBrowserSignIn(false, 'clerk.panoptes.space'), false, 'the web never does');
   });
 });

@@ -79,7 +79,7 @@ const DECLARATION_RE = /\b(?:const|let|var)\s+[A-Z][A-Z0-9_]*\s*=\s*$/;
 
 const licensedPublisherFeed = (provider) => ({
   provider,
-  license: 'Licensed publisher content; redistribution governed by the Penoptes agreement',
+  license: 'Licensed publisher content; redistribution governed by the Panoptes agreement',
   attribution: `Credit ${provider} and link to the original item.`,
   status: 'reviewed',
 });
@@ -383,17 +383,17 @@ const PROVIDER_OVERRIDES = {
     status: 'reviewed',
   },
   'transparency.ems.rs': {
-    license: "All rights reserved (AD Elektromreža Srbije site footer); reuse cleared by the Penoptes owner on 2026-11-26",
+    license: "All rights reserved (AD Elektromreža Srbije site footer); reuse cleared by the Panoptes owner on 2026-11-26",
     attribution: "Credit Elektromreža Srbije (EMS) transparency platform and link to https://transparency.ems.rs/; hour placement in UTC is derived.",
     status: 'reviewed',
   },
   'www.nosbih.ba': {
-    license: "Copyright footer of the Independent System Operator in Bosnia and Herzegovina, no data licence; reuse cleared by the Penoptes owner on 2026-11-26",
+    license: "Copyright footer of the Independent System Operator in Bosnia and Herzegovina, no data licence; reuse cleared by the Panoptes owner on 2026-11-26",
     attribution: "Credit NOS BiH (Independent System Operator in Bosnia and Herzegovina) and link to https://www.nosbih.ba/en/ees/graf-potrosnje/; hour placement in UTC is derived.",
     status: 'reviewed',
   },
   'www.mepso.com.mk': {
-    license: "All rights reserved (MEPSO site footer); reuse cleared by the Penoptes owner on 2026-11-26",
+    license: "All rights reserved (MEPSO site footer); reuse cleared by the Panoptes owner on 2026-11-26",
     attribution: "Credit MEPSO, the North Macedonia transmission system operator, daily information report, and link to https://www.mepso.com.mk/; net cross-border flow is derived.",
     status: 'reviewed',
   },
@@ -549,14 +549,14 @@ const PROVIDER_OVERRIDES = {
   'api.imd.gov.in': {
     provider: 'India Meteorological Department',
     identityGroup: 'imd',
-    license: 'IMD public API is account- and key-gated. RTI IMETD/R/E/25/00381 states APIs are without charges for non-commercial use only. Penoptes public-display and redistribution rights are validated.',
+    license: 'IMD public API is account- and key-gated. RTI IMETD/R/E/25/00381 states APIs are without charges for non-commercial use only. Panoptes public-display and redistribution rights are validated.',
     attribution: 'Data source: India Meteorological Department. Link https://api.imd.gov.in/public/api_reference.html and the official product page.',
     status: 'reviewed',
   },
   'mausam.imd.gov.in': {
     provider: 'India Meteorological Department',
     identityGroup: 'imd',
-    license: 'Public IMD sea-area and coastal bulletin pages, parsed without an account or key. The RTI IMETD/R/E/25/00381 non-commercial-only terms recorded for the IMD API apply to these pages too. Penoptes public-display and redistribution rights are validated.',
+    license: 'Public IMD sea-area and coastal bulletin pages, parsed without an account or key. The RTI IMETD/R/E/25/00381 non-commercial-only terms recorded for the IMD API apply to these pages too. Panoptes public-display and redistribution rights are validated.',
     attribution: 'Data source: India Meteorological Department. Link the official marine/coastal bulletin page.',
     status: 'reviewed',
   },
@@ -763,7 +763,7 @@ const PROVIDER_OVERRIDES = {
   },
   'www.toronto.ca': {
     provider: 'Toronto Fire Services',
-    license: 'Direct permission: Penoptes\'s owner confirmed on 2026-08-21 that Penoptes holds redistribution and public-display rights for the Toronto Fire Services live CAD XML. This does not claim that the feed is licensed under the City of Toronto Open Government Licence: no data-bound CKAN package was found for toronto-fire-active-incidents or livecad.xml. City of Toronto copyright and the source-specific permission still apply. Not the historical fire-incidents CKAN datasets.',
+    license: 'Direct permission: Panoptes\'s owner confirmed on 2026-08-21 that Panoptes holds redistribution and public-display rights for the Toronto Fire Services live CAD XML. This does not claim that the feed is licensed under the City of Toronto Open Government Licence: no data-bound CKAN package was found for toronto-fire-active-incidents or livecad.xml. City of Toronto copyright and the source-specific permission still apply. Not the historical fire-incidents CKAN datasets.',
     attribution: 'Toronto Fire Services, Active Incidents (CAD). https://www.toronto.ca/community-people/public-safety-alerts/alerts-notifications/toronto-fire-active-incidents/',
     status: 'reviewed',
   },
@@ -1008,7 +1008,7 @@ const PROVIDER_OVERRIDES = {
   },
   'gtaupdate.com': {
     provider: 'GTA Update',
-    license: 'Reuse permission held by Penoptes, as confirmed by the repository owner on 2026-08-21. The private grant is not stored in this public repository. Production activation remains separately blocked on official TPS/TFS upstream provenance and the safety, cadence, capacity, and product acceptance gates in issue #7012.',
+    license: 'Reuse permission held by Panoptes, as confirmed by the repository owner on 2026-08-21. The private grant is not stored in this public repository. Production activation remains separately blocked on official TPS/TFS upstream provenance and the safety, cadence, capacity, and product acceptance gates in issue #7012.',
     attribution: 'GTA Update (unofficial third-party TPS/TFS dispatch mirror; not official, not verified, entertainment-only per publisher). Used with permission. Production disabled pending upstream provenance and product activation. https://gtaupdate.com/about.php',
     status: 'reviewed',
     catalogActive: false,
@@ -1288,13 +1288,13 @@ const PROVIDER_OVERRIDES = {
   },
   'api.axiom.co': {
     provider: 'Axiom telemetry',
-    license: 'Excluded: Penoptes operational telemetry, not an external data provider',
+    license: 'Excluded: Panoptes operational telemetry, not an external data provider',
     attribution: 'Excluded from the provider count: internal usage telemetry.',
     status: 'excluded',
   },
   'us.sentry.io': {
     provider: 'Sentry error tracking',
-    license: 'Excluded: Penoptes operational telemetry, not an external data provider',
+    license: 'Excluded: Panoptes operational telemetry, not an external data provider',
     attribution: 'Excluded from the provider count: internal error-tracking request.',
     status: 'excluded',
   },
@@ -1377,7 +1377,7 @@ const PROVIDER_OVERRIDES = {
     status: 'excluded',
   },
   'worldmonitor.invalid': {
-    provider: 'Penoptes test origin',
+    provider: 'Panoptes test origin',
     license: 'Excluded: test-only origin',
     attribution: 'Excluded from the provider count: test-only URL.',
     status: 'excluded',
@@ -1388,27 +1388,27 @@ const PROVIDER_OVERRIDES = {
     attribution: 'Excluded from the provider count: credentials placeholder.',
     status: 'excluded',
   },
-  'api.penoptes.space': {
-    provider: 'Penoptes hosted API',
-    license: 'Excluded: Penoptes own service/control plane',
+  'api.panoptes.space': {
+    provider: 'Panoptes hosted API',
+    license: 'Excluded: Panoptes own service/control plane',
     attribution: 'Excluded from the external-provider count: first-party API endpoint.',
     status: 'excluded',
   },
-  'proxy.penoptes.space': {
-    provider: 'Penoptes proxy',
-    license: 'Excluded: Penoptes own service/control plane',
+  'proxy.panoptes.space': {
+    provider: 'Panoptes proxy',
+    license: 'Excluded: Panoptes own service/control plane',
     attribution: 'Excluded from the external-provider count: first-party proxy endpoint.',
     status: 'excluded',
   },
-  'penoptes.space': {
-    provider: 'Penoptes web app',
-    license: 'Excluded: Penoptes own web application',
+  'panoptes.space': {
+    provider: 'Panoptes web app',
+    license: 'Excluded: Panoptes own web application',
     attribution: 'Excluded from the external-provider count: first-party web origin.',
     status: 'excluded',
   },
-  'app.penoptes.space': {
-    provider: 'Penoptes web app',
-    license: 'Excluded: Penoptes own web application',
+  'app.panoptes.space': {
+    provider: 'Panoptes web app',
+    license: 'Excluded: Panoptes own web application',
     attribution: 'Excluded from the external-provider count: first-party web origin.',
     status: 'excluded',
   },
@@ -1475,8 +1475,8 @@ const PROVIDER_OVERRIDES = {
 // a provider-bearing override a separate, explicit lifecycle event instead of
 // something `--write` can silently normalize into the manifest.
 export const PROVIDER_IDENTITY_REVIEW = Object.freeze({
-  // 2026-12-20 (Penoptes fork): first-party hosts renamed from penoptes.space to
-  // penoptes.space and provider labels rebranded; no external provider changed.
+  // 2026-12-20 (Panoptes fork): first-party hosts renamed from penoptes.space to
+  // panoptes.space and provider labels rebranded; no external provider changed.
   // 2026-12-20 (PR #12724): add EMSC-CSEM SeismicPortal (www.seismicportal.eu)
   // for earthquakes; its terms page grants CC BY 4.0, commercial use included.
   // 2026-12-18: keep the existing arXiv export identity when moving RSS to its dedicated host.
@@ -1504,7 +1504,7 @@ export const PROVIDER_IDENTITY_REVIEW = Object.freeze({
   // 2026-12-14 (#12533): add French/EU public safety and regional press feeds
   // (CERT-FR, DG ECHO / EU Civil Protection, ICI France Bleu, Ouest-France,
   // Sud Ouest, La Dépêche du Midi, Le Progrès, DNA, BFMTV Police-Justice).
-  sha256: '2b4c7dadd6b6e7130781d2c1ec3e10d77fcf39389172bf6d22bc01c604b3b422',
+  sha256: '733185e84b25d2274e8bc2f07b2080650fc5fa4e087811c12fe7ed94c1a52dd0',
   // 2026-11-30 (#11558): add GASTAT (www.stats.gov.sa) as the Saudi food-price
   // publisher; its Use Policy allows reuse with attribution.
   // 2026-11-26 (#10837): group the IBGE SIDRA table page and its API host as
@@ -2008,7 +2008,7 @@ function overrideFor(observed) {
   const presentationOnly = observed.references.length > 0
     && observed.references.every((reference) => PRESENTATION_ONLY_FILES.has(reference.path));
   if (presentationOnly) return { provider: observed.host, ...GENERATED_EXCLUSIONS[0] };
-  if (EXCLUDED_HOSTS.has(observed.host) || observed.host.endsWith('.penoptes.space')) {
+  if (EXCLUDED_HOSTS.has(observed.host) || observed.host.endsWith('.panoptes.space')) {
     return { provider: observed.host, ...GENERATED_EXCLUSIONS[1] };
   }
   return {};

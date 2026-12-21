@@ -7,7 +7,7 @@ problem_type: convention
 component: documentation
 severity: medium
 applies_when:
-  - "Adding or editing any public sentence that states how many sources, providers, hosts or feeds Penoptes tracks"
+  - "Adding or editing any public sentence that states how many sources, providers, hosts or feeds Panoptes tracks"
   - "A generator starts rewriting text inside an inline <script> block of committed HTML"
   - "Quoting a source total from the get_sources MCP tool in launch copy"
 related_components:

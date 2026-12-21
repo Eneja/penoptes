@@ -236,9 +236,9 @@ describe('installFetchFailureAttribution — idempotence', () => {
     try {
       installFetchFailureAttribution();
       const init = { method: 'POST' };
-      return fakeWindow.fetch('https://api.penoptes.space/x', init).then((r: Response) => {
+      return fakeWindow.fetch('https://api.panoptes.space/x', init).then((r: Response) => {
         assert.equal(r, response, 'the original Response must be returned unchanged');
-        assert.deepEqual(calls, [['https://api.penoptes.space/x', init]],
+        assert.deepEqual(calls, [['https://api.panoptes.space/x', init]],
           'input and init must be forwarded unmodified');
       });
     } finally {
@@ -288,15 +288,15 @@ describe('installFetchFailureAttribution — idempotence', () => {
     }) as unknown as typeof fetch;
     const fakeWindow = { fetch: failing };
     (globalThis as Record<string, unknown>).window = fakeWindow;
-    (globalThis as Record<string, unknown>).location = { href: 'https://app.penoptes.space/dashboard' };
+    (globalThis as Record<string, unknown>).location = { href: 'https://app.panoptes.space/dashboard' };
     try {
       installFetchFailureAttribution();
-      return fakeWindow.fetch('https://abacus.penoptes.space/api/send').then(
+      return fakeWindow.fetch('https://abacus.panoptes.space/api/send').then(
         () => assert.fail('expected rejection'),
         (error: unknown) => {
           assert.equal(
             error instanceof Error ? error.message : String(error),
-            'Failed to fetch (abacus.penoptes.space)',
+            'Failed to fetch (abacus.panoptes.space)',
           );
         },
       );

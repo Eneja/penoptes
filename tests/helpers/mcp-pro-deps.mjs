@@ -19,10 +19,10 @@ export const PRO_USER_ID = 'user_pro_xyz';
 export const PRO_TOKEN_ID = 'k57mcptokenid';
 export const PRO_BEARER = 'pro-bearer-uuid';
 export const HMAC_SECRET = 'test-secret-mcp-internal-32-bytes-1234';
-export const BASE_URL = 'https://penoptes.space/mcp';
+export const BASE_URL = 'https://panoptes.space/mcp';
 // The transport at BASE_URL challenges an unauthenticated `initialize`. A full
 // anonymous handshake is served on the machine-discovery alias (same handler).
-export const ANON_DISCOVERY_URL = 'https://penoptes.space/.well-known/mcp';
+export const ANON_DISCOVERY_URL = 'https://panoptes.space/.well-known/mcp';
 
 /**
  * In-memory pipeline stub over Pro INCR / DECR / EXPIRE, the Pro daily

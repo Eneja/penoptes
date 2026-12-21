@@ -164,7 +164,7 @@ function staleNote(record) {
 }
 
 function answerText(record) {
-  if (!record) return 'Penoptes has no current radiation monitoring reading. Station snapshots older than two hours or stale sensor measurements are withheld.';
+  if (!record) return 'Panoptes has no current radiation monitoring reading. Station snapshots older than two hours or stale sensor measurements are withheld.';
   const top = record.topPriority;
   const max = record.highestDose;
   const where = countryPhrase(record.countries);
@@ -177,7 +177,7 @@ function answerText(record) {
   const doseNote = record.anomalyCount === 0 || max !== top
     ? ` Highest reading in the last 14 days: ${max.locationName} (${formatDose(max.value, max.unit)}).`
     : '';
-  return `Checked ${formatStaticDateTime(record.asOf)}: Penoptes reads ${plural(record.currentStationCount, 'location')}${where ? ` in ${where}` : ''} from ${networkPhrase(record, ' and ')} within the last 14 days, ${statusClause}.${staleNote(record)}${priorityNote}${doseNote}`;
+  return `Checked ${formatStaticDateTime(record.asOf)}: Panoptes reads ${plural(record.currentStationCount, 'location')}${where ? ` in ${where}` : ''} from ${networkPhrase(record, ' and ')} within the last 14 days, ${statusClause}.${staleNote(record)}${priorityNote}${doseNote}`;
 }
 
 function bodyHtml(record) {
@@ -210,7 +210,7 @@ export const radiationMonitorPage = Object.freeze({
   slug: 'radiation-monitor',
   path: '/tools/radiation-monitor/',
   statusPath: '/api/radiation/v1/list-radiation-observations?public=1',
-  title: 'Real-Time Radiation Monitor: US EPA RadNet | Penoptes',
+  title: 'Real-Time Radiation Monitor: US EPA RadNet | Panoptes',
   h1: 'Real-time radiation monitor',
   question: 'Are radiation levels elevated at US monitoring stations right now?',
   description: 'Environmental radiation readings from US EPA RadNet stations, plus Safecast sensors with a recent reading, flagging elevated baseline z-scores and spikes.',
@@ -233,7 +233,7 @@ export const radiationMonitorPage = Object.freeze({
     if (record.liveAnomalyCount > 0) {
       candidates = [
         `Live Radiation Monitor: ${record.liveAnomalyCount} Elevated (${reporting} Locations)`,
-        `Live Radiation Monitor: ${record.liveAnomalyCount} Elevated | Penoptes`,
+        `Live Radiation Monitor: ${record.liveAnomalyCount} Elevated | Panoptes`,
       ];
       describe = (scope) => `Live: ${plural(record.liveAnomalyCount, 'elevated reading')} in the last 6 hours across ${scope}. Top alert: ${dose(record.topLiveAnomaly)}.`;
     } else if (record.anomalyCount > 0) {
@@ -245,7 +245,7 @@ export const radiationMonitorPage = Object.freeze({
     } else if (record.liveStationCount > 0) {
       candidates = [
         `Live Radiation Monitor: 0 Anomalies (${reporting} Locations)`,
-        'Real-Time Radiation Monitor: Normal | Penoptes',
+        'Real-Time Radiation Monitor: Normal | Panoptes',
       ];
       describe = (scope) => `Live: no elevated readings across ${scope}; ${record.liveStationCount} reported in the last 6 hours. Highest: ${dose(record.highestDose)}.`;
     } else {
@@ -276,11 +276,11 @@ export const radiationMonitorPage = Object.freeze({
       bodyHtml: bodyHtml(record),
       asOf: record?.asOf,
       timePrefix: live ? 'Checked' : 'Published reading',
-      sourceHtml: 'Sources: US EPA RadNet &amp; Safecast sensor feeds read through Penoptes (<a href="/blog/posts/real-time-radiation-monitoring-radnet-safecast/">methodology explainer</a>).',
+      sourceHtml: 'Sources: US EPA RadNet &amp; Safecast sensor feeds read through Panoptes (<a href="/blog/posts/real-time-radiation-monitoring-radnet-safecast/">methodology explainer</a>).',
     });
   },
   explainer: `      <h2>How stations are scored against baseline</h2>
-      <p>Penoptes normalizes EPA RadNet gamma readings and Safecast crowdsourced Geiger measurements into nanosieverts per hour (nSv/h) and tracks rolling station baselines. Readings from the last 6 hours are labelled live and readings up to 14 days old are labelled recent; historical stations older than 14 days keep their measurement timestamp in the table and never count as alerts.</p>
+      <p>Panoptes normalizes EPA RadNet gamma readings and Safecast crowdsourced Geiger measurements into nanosieverts per hour (nSv/h) and tracks rolling station baselines. Readings from the last 6 hours are labelled live and readings up to 14 days old are labelled recent; historical stations older than 14 days keep their measurement timestamp in the table and never count as alerts.</p>
       <h2>What corroborated means</h2>
       <p>A reading is corroborated when a second network's measurement at the same location agrees with it: within 15 nSv/h when both read normal, or the same direction and a similar deviation from baseline when both are elevated. The corroborated count on this page covers elevated and spike readings only. Single-network elevated readings remain listed in the table so analysts can distinguish sensor maintenance or weather washout from multi-network readings. See the <a href="/blog/posts/real-time-radiation-monitoring-radnet-safecast/">RadNet &amp; Safecast architecture post</a> for calibration rules.</p>`,
 });

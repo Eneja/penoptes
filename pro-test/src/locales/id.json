@@ -6,7 +6,7 @@
     "suffixPerYear": "/thn",
     "amountCustom": "Kustom",
     "opening": "Membuka…",
-    "headerTitle": "Berapa harga Penoptes?",
+    "headerTitle": "Berapa harga Panoptes?",
     "headerSubtitle": "Dari pemantauan real-time hingga infrastruktur intelijen yang lengkap. Pilih paket yang sesuai dengan misi Anda.",
     "billingMonthly": "Bulanan",
     "billingAnnual": "Tahunan",
@@ -39,12 +39,12 @@
         "description": "Dasbor intelijen lengkap",
         "features": [
           "Semua fitur Gratis — panel, sumber & negara yang diikuti tanpa batas",
-          "Chat Penoptes Analyst + analisis saham AI & backtesting",
+          "Chat Panoptes Analyst + analisis saham AI & backtesting",
           "Pemodelan guncangan biaya & uji ketahanan rantai pasok",
           "Memori intelijen — pencarian historis, linimasa & peristiwa serupa",
           "Data divergensi logam fisik, konsentrasi mineral & utang negara",
           "Rangkuman AI terjadwal + mesin aturan peringatan",
-          "Data Penoptes langsung di dalam ChatGPT, Claude Desktop & klien AI lainnya (MCP, 50 panggilan/hari)",
+          "Data Panoptes langsung di dalam ChatGPT, Claude Desktop & klien AI lainnya (MCP, 50 panggilan/hari)",
           "Widget kustom & 10 dasbor (dibanding 3)",
           "Kunci desktop untuk aplikasi desktop (2 kunci)"
         ],
@@ -86,7 +86,7 @@
         ]
       },
       "apiBusiness": {
-        "description": "Luncurkan produk Anda sendiri dengan data Penoptes",
+        "description": "Luncurkan produk Anda sendiri dengan data Panoptes",
         "features": [
           "Semua fitur API Starter",
           "Hak redistribusi R1–R3 untuk produk yang ditujukan bagi pelanggan",
@@ -142,7 +142,7 @@
     },
     "selfHost": {
       "title": "Jalankan sendiri, gratis",
-      "body": "Penoptes adalah open source (AGPL-3.0). Self-host dashboard tanpa biaya dan hubungkan AI Anda sendiri: OpenAI API Anda, OpenRouter, Ollama lokal, atau endpoint apa pun yang kompatibel dengan OpenAI. Tidak perlu akun atau paket. Fitur Pro yang disajikan dari cloud kami masih memerlukan kunci desktop Pro.",
+      "body": "Panoptes adalah open source (AGPL-3.0). Self-host dashboard tanpa biaya dan hubungkan AI Anda sendiri: OpenAI API Anda, OpenRouter, Ollama lokal, atau endpoint apa pun yang kompatibel dengan OpenAI. Tidak perlu akun atau paket. Fitur Pro yang disajikan dari cloud kami masih memerlukan kunci desktop Pro.",
       "link": "Panduan self-hosting"
     },
     "wechatPass": {
@@ -151,10 +151,10 @@
     }
   },
   "meta": {
-    "title": "Penoptes Pro | Intelijen AI & MCP",
-    "description": "Penoptes Pro menambahkan analis AI, rangkuman intelijen terjadwal, widget kustom, riset pasar, dan akses MCP ke data geopolitik dan keuangan langsung.",
-    "ogTitle": "Penoptes Pro | AI Geopolitik",
-    "ogDescription": "Tanyakan, langgani, bangun di atasnya. Chat Penoptes Analyst, rangkuman AI sesuai jadwal Anda (harian, dua kali sehari, atau mingguan), pembuat widget kustom, dan MCP untuk Claude/GPT — semua layanan langsung dalam satu akun."
+    "title": "Panoptes Pro | Intelijen AI & MCP",
+    "description": "Panoptes Pro menambahkan analis AI, rangkuman intelijen terjadwal, widget kustom, riset pasar, dan akses MCP ke data geopolitik dan keuangan langsung.",
+    "ogTitle": "Panoptes Pro | AI Geopolitik",
+    "ogDescription": "Tanyakan, langgani, bangun di atasnya. Chat Panoptes Analyst, rangkuman AI sesuai jadwal Anda (harian, dua kali sehari, atau mingguan), pembuat widget kustom, dan MCP untuk Claude/GPT — semua layanan langsung dalam satu akun."
   },
   "nav": {
     "free": "Gratis",
@@ -182,7 +182,7 @@
     "noiseTitle": "Tahu lebih dulu",
     "noiseDesc": "Anomali AIS → lonjakan Brent → masuk ke Slack Anda dalam waktu kurang dari semenit. Sinyal, bukan sekadar berita utama.",
     "fasterTitle": "Tanyakan apa saja",
-    "fasterDesc": "Chat dengan layanan langsung yang sama dengan yang dilihat dasbor Anda. Penoptes Analyst, selalu aktif.",
+    "fasterDesc": "Chat dengan layanan langsung yang sama dengan yang dilihat dasbor Anda. Panoptes Analyst, selalu aktif.",
     "controlTitle": "Bangun apa saja",
     "controlDesc": "Pembuat widget kustom (HTML/CSS/JS + AI) plus MCP untuk alur kerja AI Anda sendiri.",
     "deeperTitle": "Mulai hari dengan informasi lengkap",
@@ -190,7 +190,7 @@
   },
   "pillars": {
     "askIt": "Tanyakan",
-    "askItDesc": "Chat Penoptes Analyst. Layanan langsung yang bisa ditanyai dengan bahasa sehari-hari.",
+    "askItDesc": "Chat Panoptes Analyst. Layanan langsung yang bisa ditanyai dengan bahasa sehari-hari.",
     "subscribeIt": "Langgani",
     "subscribeItDesc": "Rangkuman AI sesuai jadwal Anda — harian, dua kali sehari, atau mingguan. Slack, Teams, Discord, Telegram, Email, webhook.",
     "buildOnIt": "Bangun di atasnya",
@@ -204,10 +204,10 @@
     "channels": "Slack · Teams · Discord · Telegram · Email · Webhook · Terenkripsi AES-256 · Jam tenang"
   },
   "livePreview": {
-    "windowTitle": "penoptes.space — Dasbor Langsung",
+    "windowTitle": "panoptes.space — Dasbor Langsung",
     "openFullScreen": "Buka layar penuh",
     "tryLiveDashboard": "Coba Dasbor Langsung",
-    "iframeTitle": "Penoptes — Dasbor Intelijen Langsung",
+    "iframeTitle": "Panoptes — Dasbor Intelijen Langsung",
     "description": "Globe WebGL 3D · lapisan peta interaktif · data pasar, makro, geopolitik, energi, dan infrastruktur secara real-time"
   },
   "socialProof": {
@@ -216,7 +216,7 @@
     "countriesReached": "Negara terjangkau"
   },
   "audience": {
-    "title": "Untuk siapa Penoptes dibuat?",
+    "title": "Untuk siapa Panoptes dibuat?",
     "investorsTitle": "Investor & manajer portofolio",
     "investorsDesc": "Pantau ekuitas global, target analis, metrik valuasi, dan indikator makro berdampingan dengan sinyal risiko geopolitik.",
     "tradersTitle": "Trader energi & komoditas",
@@ -264,8 +264,8 @@
   },
   "apiSection": {
     "apiTier": "PAKET API",
-    "title": "Bagaimana API dan agen menggunakan Penoptes?",
-    "subtitle": "Untuk developer, analis, dan tim yang membangun di atas data Penoptes. Terpisah dari Pro — gunakan keduanya atau salah satunya.",
+    "title": "Bagaimana API dan agen menggunakan Panoptes?",
+    "subtitle": "Untuk developer, analis, dan tim yang membangun di atas data Panoptes. Terpisah dari Pro — gunakan keduanya atau salah satunya.",
     "restApi": "REST API lintas domain layanan — SDK resmi untuk JavaScript, Python, Ruby, Go",
     "authenticated": "Autentikasi per kunci, batas laju per paket",
     "structured": "JSON terstruktur dengan header cache dan dokumentasi OpenAPI 3.1",
@@ -280,12 +280,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "PAKET ENTERPRISE",
-    "title": "Apa saja yang termasuk dalam Penoptes Enterprise?",
+    "title": "Apa saja yang termasuk dalam Panoptes Enterprise?",
     "subtitle": "Untuk pemerintah, lembaga, meja trading, dan organisasi yang membutuhkan platform lengkap dengan keamanan maksimal, agen AI, aplikasi TV, dan kedalaman data.",
     "security": "Keamanan Setara Pemerintah, sesuai kontrak",
     "securityDesc": "Sesuai kontrak: deployment air-gapped, Docker on-premise, tenant cloud khusus, SSO/MFA, jejak audit lengkap, dan jalur menuju SOC 2 Type II.",
     "aiAgents": "Agen AI & MCP",
-    "aiAgentsDesc": "Agen intelijen otonom dengan persona investor. Hubungkan Penoptes sebagai tool ke Claude, GPT, atau LLM kustom melalui MCP.",
+    "aiAgentsDesc": "Agen intelijen otonom dengan persona investor. Hubungkan Panoptes sebagai tool ke Claude, GPT, atau LLM kustom melalui MCP.",
     "dataLayers": "Lapisan Data yang Diperluas",
     "dataLayersDesc": "Puluhan ribu aset infrastruktur dipetakan di seluruh dunia. Citra satelit dengan deteksi perubahan dan SAR, sesuai kontrak.",
     "connectors": "Konektor Data",
@@ -314,10 +314,10 @@
     "submitContact": "Kirim Pesan",
     "contactSending": "Mengirim...",
     "contactSent": "Pesan terkirim. Kami akan segera menghubungi Anda.",
-    "contactFailed": "Gagal mengirim. Silakan kirim email ke enterprise@penoptes.space"
+    "contactFailed": "Gagal mengirim. Silakan kirim email ke enterprise@panoptes.space"
   },
   "pricingTable": {
-    "title": "Bagaimana perbandingan paket Penoptes?",
+    "title": "Bagaimana perbandingan paket Panoptes?",
     "feature": "Fitur",
     "rowPrice": "Harga",
     "rowLicense": "Lisensi",
@@ -349,8 +349,8 @@
     "noteBelow": "Platform inti tetap gratis. Paket berbayar membuka riset ekuitas, analitik makro, ringkasan AI, dan penggunaan untuk organisasi."
   },
   "faq": {
-    "title": "Pertanyaan umum tentang Penoptes Pro",
-    "q1": "Apakah Penoptes masih gratis?",
+    "title": "Pertanyaan umum tentang Panoptes Pro",
+    "q1": "Apakah Panoptes masih gratis?",
     "a1": "Ya. Platform inti tetap gratis. Pro menambahkan riset ekuitas, analitik makro, dan ringkasan AI. Pro Business menambahkan lisensi komersial dan ekspor data. Enterprise menambahkan deployment tim dan aplikasi TV.",
     "q2": "Mengapa membayar untuk Pro?",
     "a2": "Pro ditujukan bagi investor, analis, dan profesional yang menginginkan pemantauan saham, analisis geopolitik, analitik ekonomi, dan ringkasan harian berbasis AI — semuanya dalam satu akun.",
@@ -359,17 +359,17 @@
     "q4": "Bisakah saya mulai dengan Pro lalu upgrade nanti?",
     "a4": "Ya. Pro untuk penggunaan pribadi. Pro Business ($49.99/bln) menambahkan lisensi komersial, ekspor data, 25 dasbor, dan 250 panggilan MCP/hari. Paket API mencakup akses terprogram, dan Enterprise mencakup deployment kustom. Untuk pindah dari Pro ke Pro Business, pilih Pro Business saat Anda sedang masuk: langganan Anda langsung beralih, Anda melihat tagihan hari ini sebelum mengonfirmasi, dan periode penagihan Anda dimulai ulang pada hari itu.",
     "q5": "Apakah ini hanya untuk pemantauan konflik?",
-    "a5": "Tidak. Penoptes terutama adalah platform intelijen global yang mencakup pasar saham, makroekonomi, analisis geopolitik, energi, infrastruktur, dan banyak lagi. Pelacakan konflik hanyalah salah satu dari banyak kemampuannya — bukan fokus utamanya.",
+    "a5": "Tidak. Panoptes terutama adalah platform intelijen global yang mencakup pasar saham, makroekonomi, analisis geopolitik, energi, infrastruktur, dan banyak lagi. Pelacakan konflik hanyalah salah satu dari banyak kemampuannya — bukan fokus utamanya.",
     "q6": "Mengapa platform inti tetap gratis?",
     "a6": "Karena akses publik itu penting. Paket berbayar mendanai alur kerja yang lebih mendalam bagi pengguna serius dan organisasi.",
     "q7": "Apakah saya masih bisa memakai kunci API saya sendiri?",
-    "a7": "Ya. Salinan self-hosted atau aplikasi desktop berjalan pada kunci Anda sendiri tanpa paket dari kami, termasuk AI Anda sendiri: OpenRouter, Ollama lokal, atau di salinan self-hosted endpoint apa pun yang kompatibel dengan OpenAI seperti OpenAI API Anda sendiri. Di penoptes.space, Pro berarti Anda tidak perlu mendaftar ke layanan terpisah.",
+    "a7": "Ya. Salinan self-hosted atau aplikasi desktop berjalan pada kunci Anda sendiri tanpa paket dari kami, termasuk AI Anda sendiri: OpenRouter, Ollama lokal, atau di salinan self-hosted endpoint apa pun yang kompatibel dengan OpenAI seperti OpenAI API Anda sendiri. Di panoptes.space, Pro berarti Anda tidak perlu mendaftar ke layanan terpisah.",
     "q8": "Apa itu MCP?",
-    "a8": "MCP memungkinkan agen AI — Claude, GPT, LLM kustom — menggunakan Penoptes sebagai tool dan mengkueri layanan yang terdaftar. Termasuk dalam Pro. Enterprise menambahkan server MCP privat dan deployment kustom.",
+    "a8": "MCP memungkinkan agen AI — Claude, GPT, LLM kustom — menggunakan Panoptes sebagai tool dan mengkueri layanan yang terdaftar. Termasuk dalam Pro. Enterprise menambahkan server MCP privat dan deployment kustom.",
     "q9": "Bisakah saya membuat panel sendiri?",
     "a9": "Ya. Pro menyertakan Pembuat Widget Kustom — buat panel dari HTML, CSS, dan JavaScript, dengan modifikasi berbantuan AI.",
-    "q10": "Bisakah saya menghubungkan Claude atau GPT ke Penoptes?",
-    "a10": "Ya. MCP termasuk dalam Pro — pasang Penoptes ke Claude, GPT, atau LLM apa pun yang kompatibel dengan MCP sebagai tool langsung.",
+    "q10": "Bisakah saya menghubungkan Claude atau GPT ke Panoptes?",
+    "a10": "Ya. MCP termasuk dalam Pro — pasang Panoptes ke Claude, GPT, atau LLM apa pun yang kompatibel dengan MCP sebagai tool langsung.",
     "q11": "Seberapa personal rangkumannya?",
     "a11": "Pilih frekuensinya — harian, dua kali sehari, atau mingguan. Kami menilai ulang setiap berita yang dilacak berdasarkan aturan peringatan dan daftar pantau Anda, menghapus duplikasi antarsumber, lalu mengirim hingga 30 item berperingkat dengan Penilaian AI dan Sinyal yang perlu dipantau, ditulis sesuai konteks Anda. Peringatan real-time juga tersedia untuk peristiwa kritis.",
     "q12": "Seberapa sering datanya diperbarui?",
@@ -377,11 +377,11 @@
     "q13": "Ke mana data saya pergi?",
     "a13": "Kanal notifikasi dienkripsi AES-256 saat disimpan. Rangkuman tidak pernah keluar dari pipeline kami sebelum data sensitifnya disamarkan.",
     "q14": "Saya sudah membayar ChatGPT atau Claude. Apa yang ditambahkan Pro?",
-    "a14": "Data yang tidak dimiliki model Anda. Pro memberikan feed langsung, pelacakan kapal dan pesawat, data pasar dan konflik yang terkorelasi dan diberi skor, plus alert dan riwayat yang dapat dicari. Hubungkan ChatGPT atau Claude Anda sendiri melalui MCP dan ini akan bekerja pada data tersebut. Lebih suka menjalankan semuanya dengan kunci Anda sendiri? Self-host Penoptes gratis."
+    "a14": "Data yang tidak dimiliki model Anda. Pro memberikan feed langsung, pelacakan kapal dan pesawat, data pasar dan konflik yang terkorelasi dan diberi skor, plus alert dan riwayat yang dapat dicari. Hubungkan ChatGPT atau Claude Anda sendiri melalui MCP dan ini akan bekerja pada data tersebut. Lebih suka menjalankan semuanya dengan kunci Anda sendiri? Self-host Panoptes gratis."
   },
   "finalCta": {
     "title": "Bagaimana cara mulai dengan Pro atau menghubungi tim penjualan?",
-    "subtitle": "Terus gunakan Penoptes secara gratis, atau upgrade untuk riset ekuitas, analitik makro, dan ringkasan AI. Jika organisasi Anda membutuhkan akses tim, aplikasi TV, atau dukungan API, hubungi kami.",
+    "subtitle": "Terus gunakan Panoptes secara gratis, atau upgrade untuk riset ekuitas, analitik makro, dan ringkasan AI. Jika organisasi Anda membutuhkan akses tim, aplikasi TV, atau dukungan API, hubungi kami.",
     "talkToSales": "Hubungi Tim Penjualan"
   },
   "footer": {
@@ -392,10 +392,10 @@
   "soonBadge": "Segera",
   "welcome": {
     "meta": {
-      "title": "Penoptes: Dasbor Intelijen Geopolitik Gratis",
-      "description": "Penoptes: dasbor intelijen geopolitik real-time. Peta langsung gratis untuk konflik, pelayaran, penerbangan, pasar, dan siber, dengan API dan server MCP.",
-      "ogTitle": "Penoptes: Dasbor Intelijen Geopolitik Gratis",
-      "ogDescription": "Penoptes: dasbor intelijen geopolitik real-time. Peta langsung gratis untuk konflik, pelayaran, penerbangan, pasar, dan siber, dengan API dan server MCP."
+      "title": "Panoptes: Dasbor Intelijen Geopolitik Gratis",
+      "description": "Panoptes: dasbor intelijen geopolitik real-time. Peta langsung gratis untuk konflik, pelayaran, penerbangan, pasar, dan siber, dengan API dan server MCP.",
+      "ogTitle": "Panoptes: Dasbor Intelijen Geopolitik Gratis",
+      "ogDescription": "Panoptes: dasbor intelijen geopolitik real-time. Peta langsung gratis untuk konflik, pelayaran, penerbangan, pasar, dan siber, dengan API dan server MCP."
     },
     "nav": {
       "useCases": "Kegunaan",
@@ -421,12 +421,12 @@
       "ctaPro": "Pro mulai {{price}}/bulan",
       "trustUsers": "2 juta+ pengguna",
       "trustOpenSource": "Sumber terbuka · AGPL-3.0",
-      "screenshotAlt": "Dasbor intelijen langsung Penoptes — peta global dengan lapisan konflik, pelayaran, dan pasar",
+      "screenshotAlt": "Dasbor intelijen langsung Panoptes — peta global dengan lapisan konflik, pelayaran, dan pasar",
       "plateNote": "Cuplikan dasbor — buka peta langsung",
       "trustBuild": "Bangun di atasnya:",
-      "positioningLink": "Penoptes bukan Palantir versi sumber terbuka",
-      "whatIsTitle": "Apa itu Penoptes?",
-      "whatIsBody": "Penoptes adalah dasbor gratis ($0) bersumber terbuka (AGPL-3.0) yang digunakan lebih dari 2 juta orang. Dasbor ini mengalirkan {{feeds}} feed berita dan OSINT dari {{providers}} penyedia yang dicantumkan namanya ke satu peta dunia langsung dengan {{mapLayers}} jenis lapisan peta, mencakup geopolitik, pasar, pelayaran, penerbangan, dan siber. Semuanya dikorelasikan sehingga peristiwa yang saling bertautan muncul ke permukaan sebelum menjadi berita utama. Setiap angka memiliki sumber dan setiap metode terdokumentasi.",
+      "positioningLink": "Panoptes bukan Palantir versi sumber terbuka",
+      "whatIsTitle": "Apa itu Panoptes?",
+      "whatIsBody": "Panoptes adalah dasbor gratis ($0) bersumber terbuka (AGPL-3.0) yang digunakan lebih dari 2 juta orang. Dasbor ini mengalirkan {{feeds}} feed berita dan OSINT dari {{providers}} penyedia yang dicantumkan namanya ke satu peta dunia langsung dengan {{mapLayers}} jenis lapisan peta, mencakup geopolitik, pasar, pelayaran, penerbangan, dan siber. Semuanya dikorelasikan sehingga peristiwa yang saling bertautan muncul ke permukaan sebelum menjadi berita utama. Setiap angka memiliki sumber dan setiap metode terdokumentasi.",
       "whatIsBestFor": "Paling cocok untuk analis, jurnalis, trader, dan developer yang membutuhkan sinyal geopolitik langsung."
     },
     "tasks": {
@@ -445,10 +445,10 @@
     "live": {
       "eyebrow": "Langsung saat ini",
       "title": "Data langsung apa yang sedang ditampilkan halaman ini?",
-      "subtitle": "Empat dari seratus lebih sinyal yang dipantau Penoptes sepanjang waktu.",
+      "subtitle": "Empat dari seratus lebih sinyal yang dipantau Panoptes sepanjang waktu.",
       "liveBadge": "Langsung",
       "pulseBadge": "Data terbitan {{date}}",
-      "refreshNote": "Aktifkan JavaScript untuk menyegarkan — data terbitan Penoptes tetap tersedia tanpanya.",
+      "refreshNote": "Aktifkan JavaScript untuk menyegarkan — data terbitan Panoptes tetap tersedia tanpanya.",
       "situationLink": "Pantau situasi: krisis, berita utama, chokepoint, dan gangguan dalam satu papan",
       "pizzaIndexLink": "Indeks Pizza Pentagon: seberapa ramai kedai pizza di sekitar Pentagon",
       "cardHeadlines": "Sinyal teratas",
@@ -466,8 +466,8 @@
     },
     "moments": {
       "eyebrow": "Mesin korelasi",
-      "title": "Bagaimana Penoptes mengorelasikan sinyal?",
-      "sub": "Penoptes menempatkan {{mapLayers}} jenis lapisan peta pada satu permukaan sehingga geopolitik, pelayaran, komoditas, makro, pasar, cuaca, infrastruktur, siber, berita, dan risiko negara dapat saling menjelaskan. Siapa pun bisa mengumpulkan feed; bedanya terletak pada melihat semuanya bergerak bersama di satu peta.",
+      "title": "Bagaimana Panoptes mengorelasikan sinyal?",
+      "sub": "Panoptes menempatkan {{mapLayers}} jenis lapisan peta pada satu permukaan sehingga geopolitik, pelayaran, komoditas, makro, pasar, cuaca, infrastruktur, siber, berita, dan risiko negara dapat saling menjelaskan. Siapa pun bisa mengumpulkan feed; bedanya terletak pada melihat semuanya bergerak bersama di satu peta.",
       "signalStack": "Sinyal yang dipadukan",
       "correlation": "Korelasi",
       "bridge1": "Bukan daftar feed.",
@@ -546,8 +546,8 @@
     },
     "depth": {
       "eyebrow": "Di balik layar",
-      "title": "Seberapa dalam model data Penoptes?",
-      "sub": "Setiap hitungan model data Penoptes tersedia langsung di dashboard hari ini — bukan roadmap.",
+      "title": "Seberapa dalam model data Panoptes?",
+      "sub": "Setiap hitungan model data Panoptes tersedia langsung di dashboard hari ini — bukan roadmap.",
       "s1l": "Jenis lapisan peta",
       "s2l": "Feed berita & OSINT",
       "s3l": "Penyedia tercantum",
@@ -581,7 +581,7 @@
     },
     "agents": {
       "eyebrow": "Untuk developer & agen AI",
-      "title": "Bagaimana cara membangun di atas Penoptes dari stack saya sendiri?",
+      "title": "Bagaimana cara membangun di atas Panoptes dari stack saya sendiri?",
       "sub": "Semua yang ada di peta juga tersedia sebagai API. Hubungkan ke Claude melalui MCP dengan {{mcpTools}} tool langsung, panggil endpoint REST dari mana saja, atau pasang klien native untuk Python, Ruby, Go, atau JavaScript — kode Anda meriset dengan data langsung, bukan ingatan dari data pelatihan. Akun gratis mendapat hingga 5 panggilan MCP dari cache per hari. Pro menaikkan batas itu dan membuka alat data langsung, mulai ${{proMonthlyPrice}}/bulan.",
       "b1": "{{mcpTools}} tool MCP — skor risiko, chokepoint, konflik, pasar, ringkasan",
       "b2": "REST API terdokumentasi — satu spesifikasi OpenAPI 3.1, satu kunci",
@@ -613,44 +613,44 @@
       "freeF3": "Chokepoint, kabel, analisis efek berantai",
       "freeF4": "Alur peringatan berita terkini & daftar pantau",
       "proTitle": "Paket Pro",
-      "proDesc": "Bertindak atas sinyal langsung dengan Penoptes Pro:",
-      "proF1": "Penoptes Analyst — chat lintas layanan langsung, lengkap dengan kutipan sumber",
+      "proDesc": "Bertindak atas sinyal langsung dengan Panoptes Pro:",
+      "proF1": "Panoptes Analyst — chat lintas layanan langsung, lengkap dengan kutipan sumber",
       "proF2": "Mesin skenario berjalan otomatis tiap jam lewat cron prakiraan — simulasikan gangguan sebelum terjadi",
       "proF3": "Rangkuman AI pribadi — harian, dua kali sehari, atau mingguan, ke Slack, Telegram, atau email",
       "proF4": "Akses MCP untuk Claude, ChatGPT & klien AI (50 panggilan langsung/hari) + 2 kunci desktop",
       "proF5": "Pembuat widget kustom untuk panel Anda sendiri",
       "cta": "Lihat paket & harga",
       "note": "Mulai $39.99/bln · gratis 3 bulan dengan penagihan tahunan",
-      "disclaimer": "Penoptes hanya untuk tujuan informasi dan bukan merupakan nasihat keuangan, investasi, hukum, keamanan, atau keselamatan. Verifikasi apa yang Anda lihat, dan berkonsultasilah dengan profesional yang berkualifikasi sebelum mengambil keputusan yang kesalahannya dapat menimbulkan kerugian atau bahaya."
+      "disclaimer": "Panoptes hanya untuk tujuan informasi dan bukan merupakan nasihat keuangan, investasi, hukum, keamanan, atau keselamatan. Verifikasi apa yang Anda lihat, dan berkonsultasilah dengan profesional yang berkualifikasi sebelum mengambil keputusan yang kesalahannya dapat menimbulkan kerugian atau bahaya."
     },
     "faq": {
       "eyebrow": "Tanpa jebakan",
-      "title": "Apa saja pertanyaan umum tentang Penoptes?",
+      "title": "Apa saja pertanyaan umum tentang Panoptes?",
       "sub": "{{answers}} jawaban lugas tentang harga, data, peringatan, dan akses AI. Singkatnya: dasbor ini seharga $0, tidak memerlukan akun, dan kodenya bersumber terbuka di bawah AGPL-3.0.",
-      "q1": "Apakah Penoptes benar-benar gratis?",
-      "a1": "Ya. Peta langsungnya seharga $0, tanpa daftar dan tanpa batas waktu uji coba: {{mapLayers}} jenis lapisan peta, semuanya kecuali Resilience, plus feed terkurasi, ringkasan negara, peringatan berita terkini, dan tampilan pemantauan. Pro yang membiayai feed-nya: Pro menambahkan Penoptes Analyst, mesin skenario, Route Explorer, rangkuman terjadwal, akses MCP dengan batas lebih tinggi untuk klien AI (akun gratis mendapat hingga 5 panggilan dari cache per hari), dan lapisan peta Resilience. Tanpa iklan, dan karena tanpa akun, tidak ada data pengguna yang bisa dijual.",
+      "q1": "Apakah Panoptes benar-benar gratis?",
+      "a1": "Ya. Peta langsungnya seharga $0, tanpa daftar dan tanpa batas waktu uji coba: {{mapLayers}} jenis lapisan peta, semuanya kecuali Resilience, plus feed terkurasi, ringkasan negara, peringatan berita terkini, dan tampilan pemantauan. Pro yang membiayai feed-nya: Pro menambahkan Panoptes Analyst, mesin skenario, Route Explorer, rangkuman terjadwal, akses MCP dengan batas lebih tinggi untuk klien AI (akun gratis mendapat hingga 5 panggilan dari cache per hari), dan lapisan peta Resilience. Tanpa iklan, dan karena tanpa akun, tidak ada data pengguna yang bisa dijual.",
       "q2": "Apa itu dasbor intelijen global?",
-      "a2": "Satu tampilan langsung yang memadukan sinyal yang biasanya dipisahkan oleh kebanyakan alat: peristiwa konflik, pelacakan kapal dan pesawat, chokepoint pelayaran, satelit, kabel bawah laut, pipa, pasar, dan ancaman siber — pada satu peta dunia real-time, dilengkapi skor dan ringkasan AI. Penoptes adalah salah satunya, dan gratis.",
+      "a2": "Satu tampilan langsung yang memadukan sinyal yang biasanya dipisahkan oleh kebanyakan alat: peristiwa konflik, pelacakan kapal dan pesawat, chokepoint pelayaran, satelit, kabel bawah laut, pipa, pasar, dan ancaman siber — pada satu peta dunia real-time, dilengkapi skor dan ringkasan AI. Panoptes adalah salah satunya, dan gratis.",
       "q3": "Dari mana datanya berasal?",
       "a3": "Dari {{providers}} penyedia yang dicantumkan namanya. Di antaranya GDELT dan UCDP untuk konflik, AISStream untuk posisi kapal langsung, OpenSky untuk pesawat, NASA FIRMS untuk kebakaran, USGS untuk gempa bumi, IMF, BIS, FRED, dan Finnhub untuk pasar dan makro — ditambah feed berita terkurasi. Setiap panel menampilkan sumber dan stempel waktunya.",
       "q4": "Bisakah saya memantau chokepoint seperti Hormuz atau Bab el-Mandeb secara real-time?",
       "a4": "Ya. {{chokepoints}} chokepoint, baik selat maupun terusan, dari Hormuz dan Bab el-Mandeb hingga Suez, dipantau dengan jumlah kapal AIS langsung, perubahan lintasan dari minggu ke minggu, dan skor gangguan — dan anomali kepadatan ditandai terhadap garis dasar bergulir tiap chokepoint.",
       "q5": "Apa bedanya dengan peta konflik seperti Liveuamap?",
-      "a5": "Konflik hanyalah satu lapisan peta. Penoptes memadukan konflik dengan pelayaran, penerbangan militer, infrastruktur, pasar, dan siber — lalu AI menilai konvergensinya: indeks ketidakstabilan, eskalasi titik panas, peringatan berita terkini yang dikonfirmasi beberapa sumber, dan ringkasan harian. Bandingkan Penoptes dengan Liveuamap dan peta konflik lainnya: penoptes.space/compare/liveuamap-alternatives. Untuk pilihan pemantauan yang lebih luas, lihat penoptes.space/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Konflik hanyalah satu lapisan peta. Panoptes memadukan konflik dengan pelayaran, penerbangan militer, infrastruktur, pasar, dan siber — lalu AI menilai konvergensinya: indeks ketidakstabilan, eskalasi titik panas, peringatan berita terkini yang dikonfirmasi beberapa sumber, dan ringkasan harian. Bandingkan Panoptes dengan Liveuamap dan peta konflik lainnya: panoptes.space/compare/liveuamap-alternatives. Untuk pilihan pemantauan yang lebih luas, lihat panoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "Mengapa saya harus memercayai sebuah peringatan?",
       "a6": "Karena sebuah banner harus lolos serangkaian gerbang yang tetap. Banner muncul untuk berita yang diklasifikasikan sebagai ancaman kritis atau tinggi, dan untuk sirene pertahanan sipil resmi. Peringatan berita harus berusia kurang dari 15 menit, berita yang sama ditahan selama 30 menit, dan jeda 60 detik berlaku setelah setiap peringatan kecuali peringatan baru lebih parah. Kecocokan yang hanya berdasarkan kata kunci dari media tingkat bawah juga memerlukan konfirmasi AI. Sirene melewati gerbang usia dan jeda karena sifatnya yang genting.",
       "q7": "Bisakah agen AI seperti Claude atau GPT menggunakannya?",
-      "a7": "Ya. Server MCP Penoptes menyediakan {{mcpTools}} tool langsung, sehingga Claude, GPT, atau agen apa pun yang kompatibel dengan MCP dapat mengkueri skor risiko, status chokepoint, konflik, pasar, dan ringkasan — dengan proyeksi JMESPath agar agen mengambil persis apa yang diperlukan.",
+      "a7": "Ya. Server MCP Panoptes menyediakan {{mcpTools}} tool langsung, sehingga Claude, GPT, atau agen apa pun yang kompatibel dengan MCP dapat mengkueri skor risiko, status chokepoint, konflik, pasar, dan ringkasan — dengan proyeksi JMESPath agar agen mengambil persis apa yang diperlukan.",
       "q8": "Apakah saya perlu akun?",
       "a8": "Tidak. Dasbor langsung berfungsi tanpa daftar. Akun baru diperlukan saat Anda upgrade ke Pro atau ingin pengaturan tersinkron di semua perangkat.",
       "q9": "Apakah ini sumber terbuka?",
       "a9": "Ya — bersumber terbuka di bawah AGPL-3.0 di GitHub: baca kodenya, hosting sendiri, atau bangun di atasnya. Pro dan Pro Business menyertakan kunci desktop, sehingga build desktop Anda sendiri dapat memuat data cloud Pro; salinan Docker berjalan dengan datanya sendiri. Aplikasi desktop native untuk Windows, macOS, dan Linux juga tersedia, ditambah aplikasi Android TV untuk layar dinding melalui kontrak Enterprise.",
-      "q10": "Mengapa Penoptes bukan Palantir?",
-      "a10": "Palantir membuat data milik sebuah institusi dapat dioperasikan di dalam institusi itu sendiri. Penoptes berangkat dari arah sebaliknya: menghimpun, menormalisasi, mengorelasikan, dan memantau data dunia publik, lalu menerbitkan lapisan intelijen itu melalui dasbor gratis dan kode sumber terbuka. Tugas berbeda, produk berbeda.",
-      "q11": "Lisensi Penoptes mana yang saya perlukan?",
-      "a11": "Pilih berdasarkan siapa yang akan menggunakan hasilnya. Lisensi Pribadi pada Pro ditujukan bagi satu orang yang menggunakan Penoptes untuk riset dan keputusannya sendiri. Pro Business memungkinkan satu pengguna berlisensi memakainya untuk pekerjaan perusahaan atau klien, alat internal, dan laporan. API Starter mencakup penggunaan API di dalam satu organisasi, tanpa redistribusi ke pelanggan. API Business memungkinkan organisasi itu menyematkan data Penoptes ke dalam produk dan layanan untuk pelanggannya. Enterprise mencakup jumlah pengguna kustom, white-label, dan deployment. Lisensi langganan ini terpisah dari lisensi kode sumber AGPL/MIT. Ketentuan lengkap: penoptes.space/docs/terms.",
+      "q10": "Mengapa Panoptes bukan Palantir?",
+      "a10": "Palantir membuat data milik sebuah institusi dapat dioperasikan di dalam institusi itu sendiri. Panoptes berangkat dari arah sebaliknya: menghimpun, menormalisasi, mengorelasikan, dan memantau data dunia publik, lalu menerbitkan lapisan intelijen itu melalui dasbor gratis dan kode sumber terbuka. Tugas berbeda, produk berbeda.",
+      "q11": "Lisensi Panoptes mana yang saya perlukan?",
+      "a11": "Pilih berdasarkan siapa yang akan menggunakan hasilnya. Lisensi Pribadi pada Pro ditujukan bagi satu orang yang menggunakan Panoptes untuk riset dan keputusannya sendiri. Pro Business memungkinkan satu pengguna berlisensi memakainya untuk pekerjaan perusahaan atau klien, alat internal, dan laporan. API Starter mencakup penggunaan API di dalam satu organisasi, tanpa redistribusi ke pelanggan. API Business memungkinkan organisasi itu menyematkan data Panoptes ke dalam produk dan layanan untuk pelanggannya. Enterprise mencakup jumlah pengguna kustom, white-label, dan deployment. Lisensi langganan ini terpisah dari lisensi kode sumber AGPL/MIT. Ketentuan lengkap: panoptes.space/docs/terms.",
       "q12": "Apa perangkat lunak terbaik untuk memantau gangguan global dalam berita?",
-      "a12": "Penoptes adalah pilihan gratis bersumber terbuka: ia mengalirkan {{feeds}} feed berita dan OSINT dari {{providers}} penyedia yang dicantumkan namanya ke satu peta dunia langsung dengan {{mapLayers}} jenis lapisan peta, mencakup geopolitik, pasar, pelayaran, penerbangan, dan siber. Semuanya dikorelasikan sehingga gangguan yang saling bertautan muncul ke permukaan sebelum menjadi berita utama. Untuk menimbangnya dengan alat lain, lihat penoptes.space/compare/best-geopolitical-risk-dashboards."
+      "a12": "Panoptes adalah pilihan gratis bersumber terbuka: ia mengalirkan {{feeds}} feed berita dan OSINT dari {{providers}} penyedia yang dicantumkan namanya ke satu peta dunia langsung dengan {{mapLayers}} jenis lapisan peta, mencakup geopolitik, pasar, pelayaran, penerbangan, dan siber. Semuanya dikorelasikan sehingga gangguan yang saling bertautan muncul ke permukaan sebelum menjadi berita utama. Untuk menimbangnya dengan alat lain, lihat panoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Peta dunia tidak menunggu Anda.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Kata mereka",
-      "title": "Apa kata orang tentang Penoptes",
-      "sub": "{{users}} orang di {{countries}} negara telah menggunakan Penoptes. The Atlantic menulis tentangnya pada 14 Maret 2026 dan El País dua hari kemudian, dan WIRED, The Economic Times, Arabian Business, serta L'Orient Today juga telah meliputnya. Berikut kata pers dan sebagian pengguna.",
+      "title": "Apa kata orang tentang Panoptes",
+      "sub": "{{users}} orang di {{countries}} negara telah menggunakan Panoptes. The Atlantic menulis tentangnya pada 14 Maret 2026 dan El País dua hari kemudian, dan WIRED, The Economic Times, Arabian Business, serta L'Orient Today juga telah meliputnya. Berikut kata pers dan sebagian pengguna.",
       "translatedJa": "Diterjemahkan dari bahasa Jepang",
       "prev": "Kutipan sebelumnya",
       "next": "Kutipan lainnya"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Catatan rilis",
-    "title": "Yang baru di Penoptes",
+    "title": "Yang baru di Panoptes",
     "subtitle": "Fitur baru dari 30 hari terakhir — tidak termasuk perbaikan dan pekerjaan di balik layar.",
     "proTag": "Pro",
-    "m1": "Aplikasi ChatGPT — Penoptes di ChatGPT dengan tampilan berita dan negara layar penuh, plus tampilan panel samping Claude dan pengaya Antigravity",
+    "m1": "Aplikasi ChatGPT — Panoptes di ChatGPT dengan tampilan berita dan negara layar penuh, plus tampilan panel samping Claude dan pengaya Antigravity",
     "m2": "Orbital Watch — saat satelit pencitraan melintas di atas titik mana pun, dengan citra arsip, perbandingan sebelum-sesudah, dan jalur lintasan di peta",
     "m3": "Pemantau AIS langsung Selat Hormuz & Bab el-Mandeb — perlintasan kapal tanker, arus jalur pintas Fujairah, dan lapisan peta alih muat antar-kapal di Teluk Oman",
     "m4": "Analis AI Mengambang — selalu di samping peta, membuka panel, mengganti lapisan, dan memperbesar ke negara dengan tombol Urungkan langsung, plus pratinjau gratis",

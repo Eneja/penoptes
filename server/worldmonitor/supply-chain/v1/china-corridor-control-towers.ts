@@ -108,7 +108,7 @@ function buildProvenance(
         status: 'known',
         value: {
           id: 'publisher:worldmonitor-derived',
-          name: 'Penoptes derived output',
+          name: 'Panoptes derived output',
           type: 'derived_output',
           registryReference: null,
         },

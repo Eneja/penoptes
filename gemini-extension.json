@@ -1,13 +1,13 @@
 {
   "name": "worldmonitor",
   "version": "2.11.11",
-  "description": "Live global intelligence: source-attributed news, country risk, conflicts, markets, energy and maritime chokepoints from the Penoptes MCP server.",
+  "description": "Live global intelligence: source-attributed news, country risk, conflicts, markets, energy and maritime chokepoints from the Panoptes MCP server.",
   "mcpServers": {
-    "penoptes": {
-      "httpUrl": "https://penoptes.space/mcp"
+    "panoptes": {
+      "httpUrl": "https://panoptes.space/mcp"
     },
     "worldmonitor-docs": {
-      "httpUrl": "https://app.penoptes.space/docs/mcp"
+      "httpUrl": "https://app.panoptes.space/docs/mcp"
     }
   }
 }

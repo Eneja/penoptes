@@ -253,7 +253,7 @@ describe('crawlable live intelligence view models', () => {
       pulse: chokepointPulseRecord(view),
       live: true,
     });
-    const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     document.body.innerHTML = html;
     const passage = document.querySelector('[data-chokepoint-open-status]').textContent;
     assert.match(passage, /IMF PortWatch counted 4 transits/);
@@ -298,7 +298,7 @@ describe('crawlable live intelligence view models', () => {
         pulse,
         live,
       });
-      const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+      const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
       document.body.innerHTML = html;
       assert.equal(document.querySelector('[data-chokepoint-open-status]').textContent, expectedPassage);
       assert.match(
@@ -319,7 +319,7 @@ describe('crawlable live intelligence view models', () => {
     }
 
     // The client hydrate sets the same elements from the same payload.
-    const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     document.body.innerHTML = renderChokepointLiveSection({
       chokepoint: { id: 'hormuz_strait', displayName: 'Strait of Hormuz' },
       pulse: null,
@@ -353,7 +353,7 @@ describe('crawlable live intelligence view models', () => {
     // Pinned after the Oct 18 PortWatch day, so the age is defined.
     const readingAt = Date.parse('2026-11-02T12:00:00Z');
     t.mock.timers.enable({ apis: ['Date'], now: readingAt });
-    const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     document.body.innerHTML = renderChokepointLiveSection({
       chokepoint: { id: 'hormuz_strait', displayName: 'Strait of Hormuz' },
       pulse: null,
@@ -392,7 +392,7 @@ describe('crawlable live intelligence view models', () => {
     }
 
     function answerHeadPage({ withOgTitle = true, answerHead = true, pulse = null } = {}) {
-      const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+      const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
       document.head.innerHTML = [
         `<title>${BUILT_TITLE}</title>`,
         `<meta name="description" content="${BUILT_DESCRIPTION}">`,
@@ -400,7 +400,7 @@ describe('crawlable live intelligence view models', () => {
         `<meta property="og:description" content="${BUILT_DESCRIPTION}">`,
         `<meta name="twitter:title" content="${BUILT_TITLE}">`,
         `<meta name="twitter:description" content="${BUILT_DESCRIPTION}">`,
-        `<script type="application/ld+json">${JSON.stringify({ '@type': 'WebPage', '@id': 'https://app.penoptes.space/chokepoints/strait-of-hormuz/#webpage', dateModified: '2026-10-05', description: BUILT_DESCRIPTION })}</script>`,
+        `<script type="application/ld+json">${JSON.stringify({ '@type': 'WebPage', '@id': 'https://app.panoptes.space/chokepoints/strait-of-hormuz/#webpage', dateModified: '2026-10-05', description: BUILT_DESCRIPTION })}</script>`,
         `<script type="application/ld+json">${JSON.stringify({ '@type': 'Dataset', dateModified: '2026-09-01' })}</script>`,
       ].join('');
       document.body.innerHTML = renderChokepointLiveSection({
@@ -454,7 +454,7 @@ describe('crawlable live intelligence view models', () => {
       for (const key of ['ogTitle', 'twitterTitle']) assert.equal(head[key], expected.title, key);
       assert.deepEqual(head.ld[0], {
         '@type': 'WebPage',
-        '@id': 'https://app.penoptes.space/chokepoints/strait-of-hormuz/#webpage',
+        '@id': 'https://app.panoptes.space/chokepoints/strait-of-hormuz/#webpage',
         dateModified: '2026-11-02',
         description: expected.description,
       });
@@ -529,7 +529,7 @@ describe('crawlable live intelligence view models', () => {
       chokepoint: { id: 'hormuz_strait', displayName: 'Strait of Hormuz' },
       pulse: chokepointPulseRecord(view),
     });
-    const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     document.body.innerHTML = html;
     const passage = document.querySelector('[data-chokepoint-open-status]').textContent;
     assert.match(passage, /counted 4 transits through the Strait of Hormuz on Oct 18, 2026 \(latest published day\)\. The 7-day average is 3\.7 a day\. The Red disruption score/);
@@ -553,10 +553,10 @@ describe('crawlable live intelligence view models', () => {
       chokepoint: { id: 'hormuz_strait', displayName: 'Strait of Hormuz' },
       pulse: chokepointPulseRecord(view),
     });
-    const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     document.body.innerHTML = html;
     const passage = document.querySelector('[data-chokepoint-open-status]').textContent;
-    assert.match(passage, /Source coverage for the Strait of Hormuz is partial\. No IMF PortWatch daily transit count is published for this snapshot\. Penoptes cannot verify operational passage status from this snapshot\./);
+    assert.match(passage, /Source coverage for the Strait of Hormuz is partial\. No IMF PortWatch daily transit count is published for this snapshot\. Panoptes cannot verify operational passage status from this snapshot\./);
     assert.equal(document.querySelector('[data-chokepoint-official-transits]').textContent, '—');
     assert.equal(document.querySelector('[data-chokepoint-official-date]').textContent, '');
     assert.equal(document.querySelector('[data-chokepoint-official-average]').textContent, '—');
@@ -579,7 +579,7 @@ describe('crawlable live intelligence view models', () => {
       chokepoint: { id: 'hormuz_strait', displayName: 'Strait of Hormuz' },
       pulse: legacy,
     });
-    const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     document.body.innerHTML = html;
     assert.doesNotMatch(html, /\b38\b/);
     assert.equal(document.querySelector('[data-chokepoint-official-transits]').textContent, '—');
@@ -668,7 +668,7 @@ describe('crawlable live intelligence view models', () => {
       pulse: babRecord,
       live: true,
     });
-    const { document } = new Window({ url: 'https://app.penoptes.space/chokepoints/bab-el-mandeb/' });
+    const { document } = new Window({ url: 'https://app.panoptes.space/chokepoints/bab-el-mandeb/' });
     document.body.innerHTML = html;
     assert.equal(document.querySelector('[data-chokepoint-live-crossings]').textContent, '66 (30 N / 36 S)');
     assert.equal(document.querySelector('[data-chokepoint-live-oil]').textContent, '9.59 mb/d');
@@ -696,7 +696,7 @@ describe('crawlable live intelligence view models', () => {
         ['hormuz_strait', 'Strait of Hormuz', '24 (13 in / 11 out · 10 dark)', '0.50 mb/d strait + 4.66 mb/d bypass', /Fujairah pipeline.*5\.16 mb\/d/],
         ['bab_el_mandeb', 'Bab el-Mandeb Strait', '66 (30 N / 36 S)', '9.59 mb/d', /30 northbound, 36 southbound/],
       ]) {
-        const win = new Window({ url: `https://app.penoptes.space/chokepoints/${id}/` });
+        const win = new Window({ url: `https://app.panoptes.space/chokepoints/${id}/` });
         win.document.body.innerHTML = renderChokepointLiveSection({
           chokepoint: { id, displayName },
           pulse: null,
@@ -861,7 +861,7 @@ describe('crawlable live intelligence view models', () => {
   it('hydrates a measured PortWatch zero with warnings and movement', async () => {
     // PortWatch published 0 transits for Hormuz on 2026-10-17. An official 0
     // is a measurement and renders as "0"; only an absent day withholds.
-    const window = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const window = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-chokepoint data-chokepoint-id="hormuz_strait" data-chokepoint-name="Strait of Hormuz" data-state="ready">
@@ -1006,7 +1006,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('hydrates formatted warnings when transit coverage is complete', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const window = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-chokepoint data-chokepoint-id="hormuz_strait" data-chokepoint-name="Strait of Hormuz" data-state="ready">
@@ -1080,7 +1080,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('refreshes the passage evidence and score driver together on live update (#7613)', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const window = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-chokepoint data-chokepoint-id="hormuz_strait" data-chokepoint-name="Strait of Hormuz" data-state="ready">
@@ -1154,7 +1154,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('does not hydrate a definitive passage status from partial source coverage', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/chokepoints/taiwan-strait/' });
+    const window = new Window({ url: 'https://app.panoptes.space/chokepoints/taiwan-strait/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-chokepoint data-chokepoint-id="taiwan_strait" data-chokepoint-name="Taiwan Strait" data-state="ready">
@@ -1295,7 +1295,7 @@ describe('crawlable live intelligence view models', () => {
     // The page prints its reading time, and /\b38\b/ below would match a
     // clock minute of :38. Pin the clock so the check sees only data.
     t.mock.timers.enable({ apis: ['Date'], now: NOW });
-    const window = new Window({ url: 'https://app.penoptes.space/chokepoints/strait-of-hormuz/' });
+    const window = new Window({ url: 'https://app.panoptes.space/chokepoints/strait-of-hormuz/' });
     window.document.body.innerHTML = `<section data-live-chokepoint data-chokepoint-id="hormuz_strait"
       data-chokepoint-name="Strait of Hormuz"><p data-chokepoint-open-status></p>
       <strong><span data-chokepoint-official-transits></span><small data-chokepoint-official-date></small></strong>
@@ -1472,7 +1472,7 @@ describe('crawlable live intelligence view models', () => {
       officialLatestTotal: 12,
     });
     assert.match(narrative.passage, /Source coverage for the Taiwan Strait is partial/);
-    assert.match(narrative.passage, /IMF PortWatch counted 12 transits on Aug 30, 2026 \(latest published day\)\. Penoptes cannot verify/);
+    assert.match(narrative.passage, /IMF PortWatch counted 12 transits on Aug 30, 2026 \(latest published day\)\. Panoptes cannot verify/);
     assert.match(narrative.passage, /cannot verify operational passage status/);
     assert.doesNotMatch(narrative.passage, / is (?:open|restricted|effectively closed) /);
     assert.match(narrative.scoreDriver, /Observed score inputs: maximum AIS congestion severity Low\./);
@@ -2168,7 +2168,7 @@ describe('crawlable live intelligence view models', () => {
     const originalFetch = globalThis.fetch;
     const originalWindow = globalThis.window;
     globalThis.window = {
-      location: { href: 'https://app.penoptes.space/tools/natural-hazard-pulse/?country=NO' },
+      location: { href: 'https://app.panoptes.space/tools/natural-hazard-pulse/?country=NO' },
       history: {
         replaceState(_state, _title, url) {
           replacedUrls.push(url);
@@ -2199,7 +2199,7 @@ describe('crawlable live intelligence view models', () => {
     // zone put "GMT+4" next to a "UTC" header on the same page.
     const previousTz = process.env.TZ;
     process.env.TZ = 'Asia/Dubai';
-    const window = new Window({ url: 'https://app.penoptes.space/countries/egypt/' });
+    const window = new Window({ url: 'https://app.panoptes.space/countries/egypt/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-country-risk data-country-code="EG" data-state="ready">
@@ -2255,7 +2255,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('relabels the lede score as the previous reading when a partial refresh drops the combined score', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/countries/egypt/' });
+    const window = new Window({ url: 'https://app.panoptes.space/countries/egypt/' });
     const { document } = window;
     document.body.innerHTML = `
       <p class="lede" data-cii-answer>Egypt's Country Instability Index is <strong>27/100 · Low</strong>, down 2 points over approximately 24 hours, as of <time datetime="2026-08-30T12:00:00.000Z">Aug 30, 2026, 12:00 PM UTC</time>.</p>
@@ -2303,7 +2303,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('labels a failed refresh after a live reading as the last live reading, not the published pulse', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/countries/egypt/' });
+    const window = new Window({ url: 'https://app.panoptes.space/countries/egypt/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-country-risk data-country-code="EG" data-state="ready" data-published-pulse>
@@ -2351,7 +2351,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('preserves SSR country and chokepoint pulse values when live refresh fails', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/countries/ukraine/' });
+    const window = new Window({ url: 'https://app.panoptes.space/countries/ukraine/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-country-risk data-country-code="UA" data-state="ready">
@@ -2422,7 +2422,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('preserves published CII rankings when live refresh fails before hydrate', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/country-instability-index/' });
+    const window = new Window({ url: 'https://app.panoptes.space/country-instability-index/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-cii-ranking data-cii-methodology-version="v8" data-published-pulse data-state="ready">
@@ -2465,7 +2465,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('keeps last loaded CII rankings after a later failed refresh', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/country-instability-index/' });
+    const window = new Window({ url: 'https://app.panoptes.space/country-instability-index/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-cii-ranking data-cii-methodology-version="v8" data-published-pulse data-state="ready">
@@ -2543,7 +2543,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('keeps published CII rows when the live country set does not match', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/country-instability-index/' });
+    const window = new Window({ url: 'https://app.panoptes.space/country-instability-index/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-cii-ranking data-cii-methodology-version="v8" data-published-pulse data-state="ready">
@@ -2601,7 +2601,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('keeps published CII rows when the live methodology does not match', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/country-instability-index/' });
+    const window = new Window({ url: 'https://app.panoptes.space/country-instability-index/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-cii-ranking data-cii-methodology-version="v8" data-published-pulse data-state="ready">
@@ -2665,7 +2665,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('keeps SSR datetime after an undated partial country hydrate so later soft failures preserve sub-signals', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/countries/andorra/' });
+    const window = new Window({ url: 'https://app.panoptes.space/countries/andorra/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-country-risk data-country-code="AD" data-published-pulse data-state="ready">
@@ -2727,7 +2727,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('does not claim a published pulse is shown after a partial hydrate wiped the score', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/countries/ukraine/' });
+    const window = new Window({ url: 'https://app.panoptes.space/countries/ukraine/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-country-risk data-country-code="UA" data-published-pulse data-state="ready">
@@ -2785,7 +2785,7 @@ describe('crawlable live intelligence view models', () => {
   });
 
   it('labels a retained SSR stamp as the published pulse, not a live retrieval', async () => {
-    const window = new Window({ url: 'https://app.penoptes.space/countries/andorra/' });
+    const window = new Window({ url: 'https://app.panoptes.space/countries/andorra/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-country-risk data-country-code="AD" data-published-pulse data-state="ready">
@@ -2999,7 +2999,7 @@ describe('Pentagon Pizza Index live reading', () => {
   });
 
   function pizzaTool() {
-    const window = new Window({ url: 'https://app.penoptes.space/blog/glossary/pentagon-pizza-index/' });
+    const window = new Window({ url: 'https://app.panoptes.space/blog/glossary/pentagon-pizza-index/' });
     const { document } = window;
     document.body.innerHTML = `
       <section class="live-tool" data-live-pizzint data-state="loading">
@@ -3118,7 +3118,7 @@ describe('Pentagon Pizza Index live reading', () => {
   });
 
   function renderedPizzaTool(html) {
-    const window = new Window({ url: 'https://app.penoptes.space/blog/glossary/pentagon-pizza-index/' });
+    const window = new Window({ url: 'https://app.panoptes.space/blog/glossary/pentagon-pizza-index/' });
     window.document.body.innerHTML = html;
     return window.document.querySelector('[data-live-pizzint]');
   }

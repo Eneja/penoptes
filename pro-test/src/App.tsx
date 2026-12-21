@@ -453,7 +453,7 @@ const ProHeroPreview = () => (
     <div className="h-10 px-4 border-b border-wm-border bg-wm-bg flex items-center justify-between gap-3 font-mono text-xs text-wm-muted">
       <span className="inline-flex items-center gap-2 min-w-0">
         <span className="w-2 h-2 rounded-full bg-wm-green shrink-0" aria-hidden="true" />
-        <span className="truncate text-wm-text">Penoptes · {t('nav.pro')}</span>
+        <span className="truncate text-wm-text">Panoptes · {t('nav.pro')}</span>
       </span>
       <span className="hidden sm:block shrink-0 tabular-nums">
         {depthProofStats.providers.toLocaleString('en-US')} {t('welcome.depth.s3l')} · {depthProofStats.mcpTools} {t('welcome.depth.s12l')}
@@ -720,7 +720,7 @@ const LivePreview = () => (
             <source type="image/webp" srcSet={DASHBOARD_SCREENSHOT_WEBP_SRCSET} sizes={LIVE_PREVIEW_IMAGE_SIZES} />
             <img
               src={DASHBOARD_SCREENSHOT_JPG}
-              alt="Penoptes Dashboard"
+              alt="Panoptes Dashboard"
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
               decoding="async"
@@ -920,13 +920,13 @@ const ApiSection = () => (
         <div className="bg-wm-card border border-wm-border rounded-xl overflow-hidden font-mono text-xs sm:text-sm">
           <div className="bg-wm-bg px-4 h-10 border-b border-wm-border flex items-center gap-2">
             <Terminal className="w-4 h-4 text-wm-muted" strokeWidth={1.5} aria-hidden="true" />
-            <span id="api-example-title" className="text-wm-muted text-xs">api.penoptes.space</span>
+            <span id="api-example-title" className="text-wm-muted text-xs">api.panoptes.space</span>
           </div>
           {/* Focusable so keyboard users can scroll the wide example sideways. */}
           <div className="p-6 text-wm-text overflow-x-auto leading-relaxed" tabIndex={0} role="region" aria-labelledby="api-example-title">
             <pre><code>
 <span className="text-wm-blue">curl</span> \<br/>
-{'  '}<span className="text-wm-green">"https://api.penoptes.space/api/intelligence/v1/list-cross-source-signals"</span> \<br/>
+{'  '}<span className="text-wm-green">"https://api.panoptes.space/api/intelligence/v1/list-cross-source-signals"</span> \<br/>
 {'  '}-H <span className="text-wm-green">"X-WorldMonitor-Key: wm_…"</span><br/><br/>
 <span className="text-wm-muted">{"{"}</span><br/>
 {'  '}<span className="text-wm-blue">"signals"</span>: <span className="text-wm-muted">{"["}</span><br/>
@@ -1284,19 +1284,19 @@ const EnterprisePage = () => (
       <div className="flex flex-col md:flex-row items-center justify-between max-w-7xl mx-auto text-xs text-wm-muted font-mono">
         <div className="flex items-center gap-3 mb-4 md:mb-0">
           <img src="/favico/favicon-32x32.png" alt="" width="28" height="28" loading="lazy" className="rounded-full" />
-          <span className="font-display font-medium text-sm leading-none tracking-tight text-wm-text">PENOPTES</span>
+          <span className="font-display font-medium text-sm leading-none tracking-tight text-wm-text">PANOPTES</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-6">
           <a href={DASHBOARD_PATH} className="hover:text-wm-text transition-colors">Dashboard</a>
           <a href={ABOUT_DOCS_PATH} className="hover:text-wm-text transition-colors">About</a>
-          <a href="https://app.penoptes.space/blog/" className="hover:text-wm-text transition-colors">Blog</a>
-          <a href="https://app.penoptes.space/docs/documentation" className="hover:text-wm-text transition-colors">Docs</a>
-          <a href="https://status.penoptes.space/" target="_blank" rel="noreferrer" className="hover:text-wm-text transition-colors">Status</a>
-          <a href="https://github.com/Eneja/penoptes" target="_blank" rel="noreferrer" className="hover:text-wm-text transition-colors">GitHub</a>
+          <a href="https://app.panoptes.space/blog/" className="hover:text-wm-text transition-colors">Blog</a>
+          <a href="https://app.panoptes.space/docs/documentation" className="hover:text-wm-text transition-colors">Docs</a>
+          <a href="https://status.panoptes.space/" target="_blank" rel="noreferrer" className="hover:text-wm-text transition-colors">Status</a>
+          <a href="https://github.com/Eneja/panoptes" target="_blank" rel="noreferrer" className="hover:text-wm-text transition-colors">GitHub</a>
           <a href="https://x.com/worldmonitorai" target="_blank" rel="noreferrer" className="hover:text-wm-text transition-colors">X (Twitter)</a>
           <a href="https://www.youtube.com/@WorldMonitorai" target="_blank" rel="noreferrer" className="hover:text-wm-text transition-colors">YouTube</a>
         </div>
-        <span className="text-xs text-wm-muted mt-4 md:mt-0">&copy; {new Date().getFullYear()} Penoptes</span>
+        <span className="text-xs text-wm-muted mt-4 md:mt-0">&copy; {new Date().getFullYear()} Panoptes</span>
       </div>
       <PressNav />
       {/* This is the pricing page — the footer a buyer sees on the way to

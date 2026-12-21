@@ -62,10 +62,10 @@ describe('shared/mcp-refusal-ui — SHA-256 and URL allowlist', () => {
 
   it('accepts allowlisted first-party upgrade, plans, and billing portal URLs', () => {
     const valid = [
-      'https://app.penoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal',
-      'https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel',
-      'https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness',
-      'https://app.penoptes.space/dashboard?billing=portal',
+      'https://app.panoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal',
+      'https://panoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel',
+      'https://panoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness',
+      'https://app.panoptes.space/dashboard?billing=portal',
     ];
     for (const url of valid) {
       assert.equal(validateMcpRefusalUpgradeUrl(url), url);
@@ -75,16 +75,16 @@ describe('shared/mcp-refusal-ui — SHA-256 and URL allowlist', () => {
   it('rejects untrusted origins, non-allowlisted paths, extra params, and malformed URLs', () => {
     const invalid = [
       'https://evil.example/mcp-upgrade?utm_source=mcp',
-      'http://app.penoptes.space/mcp-upgrade',
+      'http://app.panoptes.space/mcp-upgrade',
       'javascript:alert(1)',
-      'https://app.penoptes.space/dashboard',
-      'https://app.penoptes.space/dashboard?billing=other',
-      'https://app.penoptes.space/dashboard?billing=portal#frag',
-      'https://app.penoptes.space/mcp-upgrade?next=https://evil.example',
-      'https://user:pass@app.penoptes.space/mcp-upgrade',
-      'https://app.penoptes.space:8443/mcp-upgrade',
-      'https://app.penoptes.space/admin',
-      'https://app.penoptes.space//mcp-upgrade',
+      'https://app.panoptes.space/dashboard',
+      'https://app.panoptes.space/dashboard?billing=other',
+      'https://app.panoptes.space/dashboard?billing=portal#frag',
+      'https://app.panoptes.space/mcp-upgrade?next=https://evil.example',
+      'https://user:pass@app.panoptes.space/mcp-upgrade',
+      'https://app.panoptes.space:8443/mcp-upgrade',
+      'https://app.panoptes.space/admin',
+      'https://app.panoptes.space//mcp-upgrade',
       '',
       null,
     ];
@@ -94,14 +94,14 @@ describe('shared/mcp-refusal-ui — SHA-256 and URL allowlist', () => {
   });
 
   it('parses structured refusal metadata and strips disallowed or ChatGPT CTA URLs', () => {
-    const upgradeUrl = 'https://app.penoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal';
+    const upgradeUrl = 'https://app.panoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal';
     const parsed = parseMcpToolRefusal({
       isError: true,
       content: [{ type: 'text', text: 'Pro required.\nUpgrade now.' }],
       _meta: {
         'worldmonitor/refusal': {
           reason: 'upgrade-required',
-          message: 'Live tools require Penoptes Pro.',
+          message: 'Live tools require Panoptes Pro.',
           nextStep: 'Upgrade at the MCP rate.',
           upgradeUrl,
           ctaLabel: 'Upgrade to Pro ($14.99/mo)',
@@ -110,7 +110,7 @@ describe('shared/mcp-refusal-ui — SHA-256 and URL allowlist', () => {
     });
     assert.ok(parsed);
     assert.equal(parsed.reason, 'upgrade-required');
-    assert.equal(parsed.message, 'Live tools require Penoptes Pro.');
+    assert.equal(parsed.message, 'Live tools require Panoptes Pro.');
     assert.equal(parsed.upgradeUrl, upgradeUrl);
     assert.equal(parsed.ctaLabel, 'Upgrade to Pro ($14.99/mo)');
     assert.equal(parsed.terminal, true);
@@ -149,7 +149,7 @@ describe('MCP App static ui:// HTML zero-commerce invariant', () => {
     }
     for (const entry of ['plugin.html', 'country.html', 'market.html']) {
       const root = entry === 'plugin.html' ? 'pluginRoot' : entry === 'country.html' ? 'countryRoot' : 'marketRoot';
-      const shell = buildPluginShell({ origin: 'https://app.penoptes.space', entry, root });
+      const shell = buildPluginShell({ origin: 'https://app.panoptes.space', entry, root });
       for (const pattern of forbidden) {
         assert.doesNotMatch(shell, pattern, `${entry} loader shell leaked ${pattern}`);
       }
@@ -162,14 +162,14 @@ describe('MCP App static ui:// HTML zero-commerce invariant', () => {
 });
 
 describe('inline MCP App shells — refusal cards, ui/open-link, fallback, ChatGPT, and dual-counter usage', () => {
-  const refusalUrl = 'https://app.penoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal';
+  const refusalUrl = 'https://app.panoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal';
   const refusalResult = {
     isError: true,
     content: [{ type: 'text', text: 'Live tools require Pro.' }],
     _meta: {
       'worldmonitor/refusal': {
         reason: 'upgrade-required',
-        message: 'Live tools require Penoptes Pro.',
+        message: 'Live tools require Panoptes Pro.',
         nextStep: 'Free accounts include 5 cached-data calls/day.',
         upgradeUrl: refusalUrl,
         ctaLabel: 'Upgrade to Pro ($14.99/mo)',
@@ -193,7 +193,7 @@ describe('inline MCP App shells — refusal cards, ui/open-link, fallback, ChatG
       });
 
       assert.equal(doc.getElementById('card').style.display, 'none');
-      assert.equal(doc.getElementById('empty').textContent, 'Live tools require Penoptes Pro.');
+      assert.equal(doc.getElementById('empty').textContent, 'Live tools require Panoptes Pro.');
       const cta = doc.querySelector('#refusal-actions button.wm-refusal-cta');
       assert.ok(cta, 'CTA button must render when openLinks is supported');
       assert.equal(cta.textContent, 'Upgrade to Pro ($14.99/mo)');
@@ -247,7 +247,7 @@ describe('inline MCP App shells — refusal cards, ui/open-link, fallback, ChatG
       });
 
       assert.equal(doc.getElementById('card').style.display, 'none');
-      assert.equal(doc.getElementById('empty').textContent, 'Live tools require Penoptes Pro.');
+      assert.equal(doc.getElementById('empty').textContent, 'Live tools require Panoptes Pro.');
       assert.equal(doc.querySelector('#refusal-actions button.wm-refusal-cta'), null);
       assert.equal(doc.querySelector('#refusal-actions input.wm-refusal-url'), null);
     });
@@ -334,11 +334,11 @@ describe('inline MCP App shells — refusal cards, ui/open-link, fallback, ChatG
     assert.equal(win.wmSha256AsciiHex('/caf\u00e9'), '');
 
     const valid = [
-      'https://app.penoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal',
-      'https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel',
-      'https://penoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness',
-      'https://app.penoptes.space/dashboard?billing=portal',
-      'https://app.penoptes.space/dashboard?billing=portal&utm_source=mcp',
+      'https://app.panoptes.space/mcp-upgrade?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal',
+      'https://panoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel',
+      'https://panoptes.space/pro?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness',
+      'https://app.panoptes.space/dashboard?billing=portal',
+      'https://app.panoptes.space/dashboard?billing=portal&utm_source=mcp',
     ];
     for (const url of valid) {
       assert.equal(win.wmValidateRefusalUrl(url), validateMcpRefusalUpgradeUrl(url));
@@ -349,22 +349,22 @@ describe('inline MCP App shells — refusal cards, ui/open-link, fallback, ChatG
       'javascript:alert(1)',
       'data:text/html,<script>alert(1)</script>',
       'https://evil.example/mcp-upgrade?utm_source=mcp',
-      'https://app.penoptes.space.evil.com/mcp-upgrade',
-      'http://app.penoptes.space/mcp-upgrade',
-      'https://user:pass@app.penoptes.space/mcp-upgrade',
-      'https://app.penoptes.space:8443/mcp-upgrade',
-      'https://app.penoptes.space/dashboard',
-      'https://app.penoptes.space/dashboard?billing=other',
-      'https://app.penoptes.space/dashboard?billing=portal#frag',
-      'https://app.penoptes.space/dashboard?billing=portal&next=https://evil.example',
-      'https://app.penoptes.space/mcp-upgrade?next=https://evil.example',
-      'https://app.penoptes.space/mcp-upgrade#bad<script>',
-      'https://app.penoptes.space/admin',
-      'https://app.penoptes.space//mcp-upgrade',
-      'https://app.penoptes.space/pro/../admin',
-      'https://app.penoptes.space/mcp-upgrade?utm_source=' + 'a'.repeat(500),
-      'https://app.penoptes.space/mcp-upgrade\r\nX-Injected: 1',
-      'https://app.penoptes.space/pro\u0000',
+      'https://app.panoptes.space.evil.com/mcp-upgrade',
+      'http://app.panoptes.space/mcp-upgrade',
+      'https://user:pass@app.panoptes.space/mcp-upgrade',
+      'https://app.panoptes.space:8443/mcp-upgrade',
+      'https://app.panoptes.space/dashboard',
+      'https://app.panoptes.space/dashboard?billing=other',
+      'https://app.panoptes.space/dashboard?billing=portal#frag',
+      'https://app.panoptes.space/dashboard?billing=portal&next=https://evil.example',
+      'https://app.panoptes.space/mcp-upgrade?next=https://evil.example',
+      'https://app.panoptes.space/mcp-upgrade#bad<script>',
+      'https://app.panoptes.space/admin',
+      'https://app.panoptes.space//mcp-upgrade',
+      'https://app.panoptes.space/pro/../admin',
+      'https://app.panoptes.space/mcp-upgrade?utm_source=' + 'a'.repeat(500),
+      'https://app.panoptes.space/mcp-upgrade\r\nX-Injected: 1',
+      'https://app.panoptes.space/pro\u0000',
       '',
       null,
       undefined,

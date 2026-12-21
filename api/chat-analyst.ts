@@ -182,7 +182,7 @@ export default async function handler(
 
   // Top-level error boundary. An edge function must never let an exception
   // escape: an uncaught throw becomes an opaque Vercel platform 500 that — for
-  // the cross-origin api.penoptes.space caller — also drops our CORS headers,
+  // the cross-origin api.panoptes.space caller — also drops our CORS headers,
   // so the browser sees an opaque failure rather than a readable status. The
   // pre-stream auth/entitlement lookups (resolvePremiumCallerIdentity) are network-backed
   // and, while individually fail-soft today, this route had NO server-side
@@ -317,7 +317,7 @@ export default async function handler(
     const prevAssistantTurn = [...history].reverse().find((m) => m.role === 'assistant')?.content;
     const retrievalQuery = prevUserTurn ? `${query} ${prevUserTurn}` : query;
 
-    // Canonical Penoptes product/plan/settings help is derived strictly
+    // Canonical Panoptes product/plan/settings help is derived strictly
     // from the user's own query and server-authored product facts — never from
     // untrusted feed text (#3724). This route remains Pro-gated above
     // (`resolvePremiumCallerIdentity`); serving upgrade/plan help here assists

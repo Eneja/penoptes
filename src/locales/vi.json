@@ -760,7 +760,7 @@
         "configured": "Đã cấu hình cài đặt desktop",
         "needsKeys": "Cấu hình khóa API để mở khóa tính năng",
         "some": "Một số tính năng cần khóa API",
-        "pro": "Penoptes Pro đang hoạt động"
+        "pro": "Panoptes Pro đang hoạt động"
       },
       "summary": {
         "desktop": "Chế độ desktop",
@@ -790,9 +790,9 @@
         "OLLAMA_API_URL": "Ví dụ: http://127.0.0.1:11434 (Ollama) hoặc http://127.0.0.1:1234/v1 (LM Studio) — endpoint tương thích OpenAI.",
         "OLLAMA_MODEL": "Ví dụ: llama3.1:8b — thẻ mô hình dùng để tóm tắt."
       },
-      "proCloud": "Các tính năng không có khóa API cục bộ sử dụng dữ liệu đám mây Penoptes.",
-      "skipSetupPro": "Bỏ qua thiết lập: đăng nhập bằng Penoptes Pro để sử dụng dữ liệu đám mây thay vì khóa API của riêng bạn.",
-      "getPro": "Nhận Penoptes Pro"
+      "proCloud": "Các tính năng không có khóa API cục bộ sử dụng dữ liệu đám mây Panoptes.",
+      "skipSetupPro": "Bỏ qua thiết lập: đăng nhập bằng Panoptes Pro để sử dụng dữ liệu đám mây thay vì khóa API của riêng bạn.",
+      "getPro": "Nhận Panoptes Pro"
     },
     "settingsWindow": {
       "validating": "Đang xác thực khóa API...",
@@ -812,7 +812,7 @@
         "apiKey": {
           "title": "Khóa Desktop",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Cho các bản dựng không có đăng nhập. Pro: tạo khóa trong Settings → API Keys trên web; khóa API-plan cũng hoạt động. Dành cho sử dụng cá nhân; các triển khai chia sẻ hoặc công khai cần một API plan. Trợ giúp: penoptes.space/docs/api-keys"
+          "description": "Cho các bản dựng không có đăng nhập. Pro: tạo khóa trong Settings → API Keys trên web; khóa API-plan cũng hoạt động. Dành cho sử dụng cá nhân; các triển khai chia sẻ hoặc công khai cần một API plan. Trợ giúp: panoptes.space/docs/api-keys"
         },
         "dividerOr": "HOẶC",
         "register": {
@@ -830,7 +830,7 @@
         "status": "Trạng thái",
         "duration": "Thời lượng"
       },
-      "shellTitle": "Cài đặt Penoptes",
+      "shellTitle": "Cài đặt Panoptes",
       "shellSearchPlaceholder": "Tìm kiếm cài đặt...",
       "shellCancel": "Hủy",
       "shellSaveClose": "Lưu & Đóng",
@@ -1099,7 +1099,7 @@
       "storageUnavailable": "Phát lại không khả dụng vì trình duyệt này đang chặn lưu trữ trang web. Cho phép dữ liệu trang web cho trang này để bắt đầu lưu ảnh chụp nhanh."
     },
     "pizzint": {
-      "indexSource": "Chỉ số: Penoptes",
+      "indexSource": "Chỉ số: Panoptes",
       "venueSource": "dữ liệu địa điểm:",
       "statusNormal": "BÌNH THƯỜNG",
       "statusNoData": "KHÔNG CÓ DỮ LIỆU",
@@ -1953,7 +1953,7 @@
       "staleReport": "Báo cáo đã cũ",
       "reported": "Số lượng",
       "period": "Kỳ",
-      "movementNote": "Mỗi hàng giữ nguyên nguồn, ngày báo cáo và chỉ số. Số dân tại một thời điểm, số người đến và số sự kiện kiểm soát biên giới là các chỉ số khác nhau. Các nguồn có thể trùng lặp; không cộng số liệu của chúng. Penoptes tạo chế độ xem này từ các nguồn được liên kết; điều này không hàm ý sự chứng thực của nhà cung cấp.",
+      "movementNote": "Mỗi hàng giữ nguyên nguồn, ngày báo cáo và chỉ số. Số dân tại một thời điểm, số người đến và số sự kiện kiểm soát biên giới là các chỉ số khác nhau. Các nguồn có thể trùng lặp; không cộng số liệu của chúng. Panoptes tạo chế độ xem này từ các nguồn được liên kết; điều này không hàm ý sự chứng thực của nhà cung cấp.",
       "recent": "Gần đây",
       "last30Days": "30 ngày qua",
       "newThisWeek": "Mới trong tuần này",
@@ -2354,7 +2354,7 @@
       "tripDays": "Ngày chuyến đi"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Nhà phân tích WM</strong> Nhà phân tích AI với bối cảnh trực tiếp trên các lĩnh vực địa chính trị, thị trường, quân sự và kinh tế. Được hỗ trợ bởi Claude với dữ liệu thời gian thực từ các nguồn cấp Penoptes đang hoạt động."
+      "infoTooltip": "<strong>Nhà phân tích WM</strong> Nhà phân tích AI với bối cảnh trực tiếp trên các lĩnh vực địa chính trị, thị trường, quân sự và kinh tế. Được hỗ trợ bởi Claude với dữ liệu thời gian thực từ các nguồn cấp Panoptes đang hoạt động."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Vị thế ròng hàng tuần cho các nhà giao dịch thương mại, nhà đầu cơ lớn và nhà đầu cơ nhỏ trên các hợp đồng tương lai hàng hóa và tài chính. Nguồn là báo cáo Commitments of Traders từ Ủy ban Thương mại Hợp đồng Tương lai, được công bố vào các ngày thứ Sáu."
@@ -2417,7 +2417,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Phát hành kinh tế vĩ mô được lên lịch: chỉ số giá tiêu dùng, tính bảng lương ngoài nông nghiệp, tổng sản phẩm quốc nội, chỉ số quản lý mua hàng và quyết định ngân hàng trung ương. Hiển thị dự báo so với thực tế so với trước. Các sự kiện tác động cao được làm nổi bật. Nguồn: nhà cung cấp dữ liệu kinh tế."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> Tỷ lệ Penoptes của tín dụng cao lợi nhuận so với Kho bạc dài hạn, được điều chỉnh theo biến động vốn chủ sở hữu và mức chênh lệch cao lợi nhuận: (HYG / TLT) / (VIX × Mức chênh lệch cao lợi nhuận / 100). Đây không phải là Chỉ số Căng thẳng Tài chính của Cục Dự trữ Kansas City. Giá trị 1,5 hoặc cao hơn là căng thẳng thấp; dưới 0,3 là căng thẳng cao.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Tỷ lệ Panoptes của tín dụng cao lợi nhuận so với Kho bạc dài hạn, được điều chỉnh theo biến động vốn chủ sở hữu và mức chênh lệch cao lợi nhuận: (HYG / TLT) / (VIX × Mức chênh lệch cao lợi nhuận / 100). Đây không phải là Chỉ số Căng thẳng Tài chính của Cục Dự trữ Kansas City. Giá trị 1,5 hoặc cao hơn là căng thẳng thấp; dưới 0,3 là căng thẳng cao.",
       "title": "Chỉ Số Áp Lực Tài Chính",
       "usFsiValue": "Giá trị Chỉ số Căng thẳng Tài chính của Mỹ",
       "asOf": "Tính đến {{date}}",
@@ -2505,7 +2505,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> Chỉ báo giá, hoạt động, chính sách và tiền tệ của Mỹ, khu vực euro và Trung Quốc. Trung Quốc yêu cầu tính bao quát hiện tại. Mỗi tile hiển thị nguồn và ngày quan sát của nó."
     },
     "monitors": {
-      "infoTooltip": "<strong>Giám sát từ khóa</strong> Thêm bất kỳ thuật ngữ nào để theo dõi đề cập tin tức thời gian thực từ tất cả nguồn Penoptes. Kết quả cập nhật theo thời gian thực khi các bài viết phù hợp được thu thập."
+      "infoTooltip": "<strong>Giám sát từ khóa</strong> Thêm bất kỳ thuật ngữ nào để theo dõi đề cập tin tức thời gian thực từ tất cả nguồn Panoptes. Kết quả cập nhật theo thời gian thực khi các bài viết phù hợp được thu thập."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Tỷ lệ sinh điện từ năng lượng tái tạo theo khu vực và năm, cộng với công suất lắp đặt của Mỹ cho năng lượng mặt trời, gió và than (MW). Nguồn: World Bank (EG.ELC.RNEW.ZS) và Cơ quan Thông tin Năng lượng Mỹ."
@@ -2747,7 +2747,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Tóm tắt AI hàng ngày qua email hoặc Slack",
-      "tagline": "cộng với Penoptes Analyst, quy tắc cảnh báo và MCP cho Claude",
+      "tagline": "cộng với Panoptes Analyst, quy tắc cảnh báo và MCP cho Claude",
       "cta": "Nhập mã truy cập →",
       "dismiss": "Bỏ qua",
       "promoBadge": "TRUY CẬP",
@@ -2765,7 +2765,7 @@
       "refreshStatus": "Làm mới trạng thái",
       "renewalFailedDesc": "Chúng tôi không thể xác minh quyền truy cập của bạn. Nhập mã truy cập hoặc liên hệ bộ phận hỗ trợ nếu sự cố vẫn tiếp diễn.",
       "manageBilling": "Nhập mã truy cập",
-      "lapsedDesc": "Quyền truy cập Penoptes của bạn đã kết thúc. Nhập mã truy cập để lấy lại quyền truy cập.",
+      "lapsedDesc": "Quyền truy cập Panoptes của bạn đã kết thúc. Nhập mã truy cập để lấy lại quyền truy cập.",
       "resubscribe": "Nhập mã truy cập",
       "billingEmailBouncedMessage": "Email thanh toán gửi tới {{email}} đang bị trả lại. Hãy cập nhật email thanh toán để nhận biên lai và cảnh báo thanh toán.",
       "fixBillingEmail": "Sửa email thanh toán",
@@ -2834,7 +2834,7 @@
           }
         },
         "about": {
-          "heading": "Một điều cuối cùng: bạn sẽ dùng Penoptes để làm gì?",
+          "heading": "Một điều cuối cùng: bạn sẽ dùng Panoptes để làm gì?",
           "body": "Ba câu trả lời nhanh giúp chúng tôi xây dựng những công cụ phù hợp cho bạn. Bỏ qua những câu nào bạn muốn.",
           "confirmCta": "Lưu câu trả lời của tôi",
           "confirming": "Đang lưu…",
@@ -3251,7 +3251,7 @@
       "global": "Chỉ số tháng toàn cầu của FAO"
     },
     "aboutYou": {
-      "title": "Giúp chúng tôi xây dựng Penoptes phù hợp với bạn",
+      "title": "Giúp chúng tôi xây dựng Panoptes phù hợp với bạn",
       "ariaLabel": "Về bạn",
       "progress": "{{current}} trên {{total}}",
       "skip": "Bỏ qua",
@@ -3263,7 +3263,7 @@
       "thanks": "Cảm ơn. Điều này giúp chúng tôi quyết định tiếp theo sẽ xây dựng gì.",
       "questions": {
         "primaryUse": {
-          "label": "Bạn chủ yếu sử dụng Penoptes để làm gì?",
+          "label": "Bạn chủ yếu sử dụng Panoptes để làm gì?",
           "options": {
             "news": "Tin tức và sự kiện thế giới",
             "markets": "Thị trường và giao dịch",
@@ -3305,13 +3305,13 @@
           }
         },
         "alternative": {
-          "label": "Bạn sẽ sử dụng gì nếu Penoptes không tồn tại?",
+          "label": "Bạn sẽ sử dụng gì nếu Panoptes không tồn tại?",
           "placeholder": "Tùy chọn"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Bạn có thích Penoptes?",
+      "title": "Bạn có thích Panoptes?",
       "body": "Một sao trên GitHub giúp những người khác tìm thấy nó.",
       "star": "Sao trên GitHub",
       "dismiss": "Bỏ qua và không hỏi lại"
@@ -3472,7 +3472,7 @@
       "loadingStories": "Đang tải tin từ các nguồn tin…",
       "noStories": "Chưa có câu chuyện nào được 3 cơ quan báo chí trở lên đưa tin.",
       "storyMethodCluster": "Mỗi câu chuyện gom các tiêu đề trong một cụm tin. Chỉ hiện những câu chuyện được 3 cơ quan báo chí khác nhau trở lên đưa tin.",
-      "storyMethodGroups": "Các nhóm cơ quan báo chí lấy từ danh sách nguồn đã được Penoptes xem xét: trước hết là mối liên hệ với nhà nước, sau đó là loại hình báo chí.",
+      "storyMethodGroups": "Các nhóm cơ quan báo chí lấy từ danh sách nguồn đã được Panoptes xem xét: trước hết là mối liên hệ với nhà nước, sau đó là loại hình báo chí.",
       "storyMethodNoCoverage": "\"Không đưa tin\" liệt kê các nhóm đã đưa những tin hiện tại khác nhưng không đưa tin này.",
       "storyMethodWording": "\"Cách diễn đạt khác\" đánh dấu tiêu đề dùng nhiều từ mà không cơ quan nào khác dùng cho cùng câu chuyện. Chỉ so sánh các tiêu đề bằng ngôn ngữ chính của câu chuyện.",
       "coveredBy": "Được đưa tin bởi",
@@ -3661,7 +3661,7 @@
         "copied": "Đã sao chép.",
         "copyFailed": "Sao chép không thành công. Chọn văn bản để sao chép nó."
       },
-      "firstSeenNote": "Đây là ngày chỉ báo sớm nhất có sẵn trên các feed hoặc quan sát Penoptes; nó có thể khác với ngày của nguồn được liệt kê."
+      "firstSeenNote": "Đây là ngày chỉ báo sớm nhất có sẵn trên các feed hoặc quan sát Panoptes; nó có thể khác với ngày của nguồn được liệt kê."
     },
     "nuclear": {
       "types": {
@@ -4797,9 +4797,9 @@
     "followGlobalFontScale": "Sử dụng cài đặt toàn cục",
     "selfHostKey": {
       "heading": "Khóa máy tính để bàn",
-      "description": "Mở khóa Pro trên dashboard này bằng khóa máy tính để bàn của riêng bạn. Tạo một khóa tại penoptes.space trong Cài đặt → Khóa API → Tạo khóa máy tính để bàn.",
-      "relay": "Khóa được gửi đến máy chủ của cài đặt này, sau đó chuyển tiếp yêu cầu Pro của bạn đến Penoptes. Lượng sử dụng được tính vào hạn mức khóa máy tính để bàn của tài khoản bạn, giống như ứng dụng máy tính để bàn.",
-      "trust": "Nếu người khác điều hành cài đặt này, hãy tạo một khóa máy tính để bàn riêng cho nó. Bạn có thể thu hồi nó tại penoptes.space bất kỳ lúc nào.",
+      "description": "Mở khóa Pro trên dashboard này bằng khóa máy tính để bàn của riêng bạn. Tạo một khóa tại panoptes.space trong Cài đặt → Khóa API → Tạo khóa máy tính để bàn.",
+      "relay": "Khóa được gửi đến máy chủ của cài đặt này, sau đó chuyển tiếp yêu cầu Pro của bạn đến Panoptes. Lượng sử dụng được tính vào hạn mức khóa máy tính để bàn của tài khoản bạn, giống như ứng dụng máy tính để bàn.",
+      "trust": "Nếu người khác điều hành cài đặt này, hãy tạo một khóa máy tính để bàn riêng cho nó. Bạn có thể thu hồi nó tại panoptes.space bất kỳ lúc nào.",
       "inputLabel": "Khóa máy tính để bàn",
       "placeholder": "wm_…",
       "save": "Lưu khóa",
@@ -4814,7 +4814,7 @@
       "insecure": "Trang này không sử dụng HTTPS, vì vậy khóa của bạn sẽ được truyền qua mạng mà không mã hóa.",
       "insecureConfirm": "Trang này không sử dụng HTTPS, vì vậy khóa của bạn sẽ được truyền qua mạng mà không mã hóa. Chỉ gửi nó trên mạng mà bạn tin tưởng.",
       "insecureConfirmButton": "Gửi khóa",
-      "staleNote": "Lần kiểm tra cuối cùng không thể kết nối đến Penoptes.",
+      "staleNote": "Lần kiểm tra cuối cùng không thể kết nối đến Panoptes.",
       "disabled": "Người điều hành cài đặt này đã tắt khóa máy tính để bàn.",
       "state": {
         "none": "Không có khóa",
@@ -4831,9 +4831,9 @@
         "active": "Pro đã được mở khóa trong trình duyệt này.",
         "invalid": "Khóa này không hợp lệ hoặc đã bị thu hồi.",
         "not_desktop_key": "Đây là khóa API. Hãy sử dụng khóa máy tính để bàn thay thế.",
-        "over_cap": "Tài khoản có nhiều khóa máy tính để bàn hơn gói dịch vụ cho phép. Thu hồi một khóa tại penoptes.space.",
+        "over_cap": "Tài khoản có nhiều khóa máy tính để bàn hơn gói dịch vụ cho phép. Thu hồi một khóa tại panoptes.space.",
         "lapsed": "Gói Pro của tài khoản không hoạt động.",
-        "unavailable": "Không thể kết nối đến Penoptes để kiểm tra khóa này. Vui lòng thử lại sau."
+        "unavailable": "Không thể kết nối đến Panoptes để kiểm tra khóa này. Vui lòng thử lại sau."
       }
     },
     "productAnalytics": "Phân tích sản phẩm",
@@ -4846,10 +4846,10 @@
     "imageryEvidenceHere": "Bằng chứng ảnh vệ tinh tại đây"
   },
   "shell": {
-    "documentTitle": "Penoptes — Bảng điều khiển tình báo toàn cầu theo thời gian thực",
+    "documentTitle": "Panoptes — Bảng điều khiển tình báo toàn cầu theo thời gian thực",
     "metaDescription": "Nền tảng tình báo toàn cầu thời gian thực. Được đăng trên WIRED. Được sử dụng bởi hơn 2 triệu người trên 190 quốc gia. Xung đột, thị trường, quân sự, tình báo nguồn mở trong một giao diện.",
     "offlineTitle": "Bạn Đang Ngoài Kết Nối",
-    "offlineMessage": "Penoptes cần kết nối internet để cập nhật dữ liệu tình báo real-time.",
+    "offlineMessage": "Panoptes cần kết nối internet để cập nhật dữ liệu tình báo real-time.",
     "offlineRetry": "Thử Lại"
   },
   "widgets": {
@@ -4887,12 +4887,12 @@
     "phaseError": "Lỗi",
     "previewCheckingHeading": "Kết nối trình tạo tiện ích",
     "previewReadyHeading": "Mô tả tiện ích bạn muốn",
-    "previewFetchingHeading": "Đang tìm nạp dữ liệu Penoptes trực tiếp",
+    "previewFetchingHeading": "Đang tìm nạp dữ liệu Panoptes trực tiếp",
     "previewComposingHeading": "Đang soạn bố cục tiện ích",
     "previewErrorHeading": "Bản xem trước cần chú ý",
     "previewCheckingCopy": "Chúng tôi đang xác thực khóa tiện ích của bạn và tính khả dụng của backend trước khi kích hoạt tạo.",
     "previewReadyCopy": "Sử dụng ví dụ nhắc nhở hoặc mô tả chính xác giao diện trực tiếp mà bạn muốn. Bản xem trước sẽ cập nhật tại đây trước khi bạn lưu.",
-    "previewFetchingCopy": "Đại lý đang gọi các endpoint Penoptes được phê duyệt và định hình tập dữ liệu cho tiện ích.",
+    "previewFetchingCopy": "Đại lý đang gọi các endpoint Panoptes được phê duyệt và định hình tập dữ liệu cho tiện ích.",
     "previewComposingCopy": "Bản xem trước đang hiển thị với dữ liệu trực tiếp mới nhất và kiểu bảng điều khiển.",
     "previewErrorCopy": "Khắc phục sự cố, sau đó thử lại. Các tiện ích hiện tại của bạn không bị ảnh hưởng.",
     "createInteractive": "Tạo tiện ích tương tác",
@@ -4921,7 +4921,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Yêu cầu khóa giấy phép Penoptes",
+    "lockedDesc": "Yêu cầu khóa giấy phép Panoptes",
     "signInToUnlock": "Đăng nhập để mở khóa các tính năng cao cấp",
     "signIn": "Đăng nhập để mở khóa",
     "upgradeDesc": "Nhập mã truy cập để có quyền truy cập đầy đủ vào phân tích cao cấp",
@@ -5060,7 +5060,7 @@
       "hotspots": {
         "category": "Tin tức / Điểm nóng",
         "purpose": "Nêu các điểm nóng địa chính trị đang được theo dõi, và nâng mức của chúng khi tin liên quan cùng tín hiệu leo thang hội tụ.",
-        "source": "Sổ điểm nóng của Penoptes, tin tình báo RSS/GDELT, điểm leo thang của điểm nóng, hoạt động quân sự, và bối cảnh bất ổn quốc gia.",
+        "source": "Sổ điểm nóng của Panoptes, tin tình báo RSS/GDELT, điểm leo thang của điểm nóng, hoạt động quân sự, và bối cảnh bất ổn quốc gia.",
         "freshness": "Vị trí điểm nóng được tuyển chọn và đứng yên. Độ mới của nguồn tin được theo dõi riêng. Mức điểm nóng được tính lại khi nguồn tin trên bảng điều khiển làm mới, cách nhau khoảng 10 phút. Hạn thời gian của bản nạp và bộ nhớ đệm cho tình báo GDELT dài hơn.",
         "confidence": "Dùng được như một tín hiệu để xếp ưu tiên. Nếu chưa mở tin gốc và bối cảnh quốc gia, đây không phải kết luận đủ để trích dẫn.",
         "limitations": {
@@ -5107,7 +5107,7 @@
       "conflicts": {
         "category": "Xung đột",
         "purpose": "Hiển thị vùng xung đột đã tuyển và lớp phủ ranh giới địa chính trị, để đặt tín hiệu trực tiếp vào các chiến trường đã biết.",
-        "source": "Sổ vùng xung đột của Penoptes, bối cảnh xung đột UCDP/ACLED, và siêu dữ liệu ranh giới đã được ghi nhận, chẳng hạn DMZ Triều Tiên.",
+        "source": "Sổ vùng xung đột của Panoptes, bối cảnh xung đột UCDP/ACLED, và siêu dữ liệu ranh giới đã được ghi nhận, chẳng hạn DMZ Triều Tiên.",
         "freshness": "Vùng nền được tuyển chọn và đứng yên. Dữ liệu sự kiện xung đột động được theo dõi riêng qua nguồn ACLED/UCDP và tín hiệu tình trạng.",
         "confidence": "Phù hợp để định hướng địa lý. Bản thân lớp này không xác nhận một sự cố đang xảy ra theo thời gian thực.",
         "limitations": {
@@ -5140,7 +5140,7 @@
       "ais": {
         "category": "Hàng hải",
         "purpose": "Hiển thị mật độ tàu và tín hiệu gián đoạn AIS quanh vùng nước chiến lược và điểm nghẽn.",
-        "source": "Bản chụp chuyển tiếp của AISStream, dịch vụ hàng hải của Penoptes, và bộ phân loại gián đoạn điểm nghẽn.",
+        "source": "Bản chụp chuyển tiếp của AISStream, dịch vụ hàng hải của Panoptes, và bộ phân loại gián đoạn điểm nghẽn.",
         "freshness": "Bản chụp chuyển tiếp AIS được dựng lại mỗi 5 giây theo mặc định. Máy chủ có thể giữ bản chụp mật độ nền trong bộ nhớ đệm 5 phút. Lớp bị tắt hoặc lỗi thời khi thiếu thông tin xác thực hoặc kết nối của đường chuyển tiếp.",
         "confidence": "Dùng được để sàng lọc bất thường hàng hải. AIS do tàu tự khai, và tàu có thể tắt tín hiệu.",
         "limitations": {
@@ -5157,7 +5157,7 @@
       "tradeRoutes": {
         "category": "Hàng hải",
         "purpose": "Vẽ các tuyến côngtenơ, năng lượng và hàng rời chính đi qua điểm nghẽn chiến lược, để suy ra đường mà gián đoạn sẽ đi.",
-        "source": "Sổ tuyến thương mại của Penoptes, cùng trạng thái điểm nghẽn chuỗi cung ứng và bản tóm tắt quá cảnh.",
+        "source": "Sổ tuyến thương mại của Panoptes, cùng trạng thái điểm nghẽn chuỗi cung ứng và bản tóm tắt quá cảnh.",
         "freshness": "Hình học tuyến đứng yên. Trạng thái điểm nghẽn được gọi làm ấm mỗi 6 phút. Bản tóm tắt quá cảnh làm mới mỗi 10 phút qua bộ nhớ đệm chuỗi cung ứng và đường chuyển tiếp.",
         "confidence": "Phù hợp làm bối cảnh phơi nhiễm ở mức tuyến. Đây không phải nguồn định tuyến từng tàu.",
         "limitations": {
@@ -5211,7 +5211,7 @@
       "weather": {
         "category": "Thời tiết",
         "purpose": "Hiển thị cảnh báo thời tiết nguy hiểm chính thức còn hiệu lực từ các cơ quan khí tượng quốc gia, gộp vào một nguồn weather:alerts:v1.",
-        "source": "Cục Thời tiết Quốc gia Hoa Kỳ (NWS), Bộ Môi trường và Biến đổi Khí hậu Canada (ECCC), và phần gộp CAP của Trung tâm Thông tin Thời tiết Nguy hiểm của WMO (SWIC), được nạp qua đường chuyển tiếp của Penoptes.",
+        "source": "Cục Thời tiết Quốc gia Hoa Kỳ (NWS), Bộ Môi trường và Biến đổi Khí hậu Canada (ECCC), và phần gộp CAP của Trung tâm Thông tin Thời tiết Nguy hiểm của WMO (SWIC), được nạp qua đường chuyển tiếp của Panoptes.",
         "freshness": "Cảnh báo của NWS, ECCC và SWIC được đường chuyển tiếp nạp mỗi 15 phút, và được giám sát theo hạn độ mới 45 phút.",
         "confidence": "Có thẩm quyền với cảnh báo do các cơ quan quốc gia tham gia ban hành, tùy thời điểm xuất bản ở thượng nguồn. NWS và ECCC được vẽ thành đa giác. Cảnh báo SWIC đã gán mã địa lý được vẽ tại trọng tâm quốc gia của cơ quan ban hành, kèm điểm đánh dấu độ chính xác rõ ràng.",
         "limitations": {
@@ -5228,7 +5228,7 @@
       "canadaRoads": {
         "category": "Giao thông",
         "purpose": "Hiển thị sự cố đường, cảnh báo, tình trạng mặt đường, phong tỏa, thi công và nguy hiểm chính thức tại các khu vực pháp lý Canada được hỗ trợ.",
-        "source": "Nguồn cấp tỉnh Ontario 511, Alberta 511 và Manitoba 511, Hạn chế đường bộ của Thành phố Toronto, và DriveBC Open511, được nạp qua Penoptes.",
+        "source": "Nguồn cấp tỉnh Ontario 511, Alberta 511 và Manitoba 511, Hạn chế đường bộ của Thành phố Toronto, và DriveBC Open511, được nạp qua Panoptes.",
         "freshness": "Ontario, Alberta và Manitoba 511 được nạp mỗi 15 phút và được giám sát theo hạn độ mới 45 phút. Hạn chế của Toronto được nạp mỗi 2 giờ. DriveBC Open511 được nạp mỗi 30 phút.",
         "confidence": "Có thẩm quyền với cơ quan tỉnh và thành phố được hỗ trợ, tùy thời điểm xuất bản ở thượng nguồn và hình học đã đưa lên bản đồ.",
         "limitations": {
@@ -5293,7 +5293,7 @@
       "waterways": {
         "category": "Hàng hải",
         "purpose": "Đánh dấu đường thủy chiến lược và điểm nghẽn, để đọc tín hiệu gián đoạn trên nền địa lý hàng hải cố định.",
-        "source": "Sổ đường thủy chiến lược của Penoptes, với lớp phủ trạng thái điểm nghẽn chuỗi cung ứng từ AIS, cảnh báo NGA và các nguồn dẫn xuất từ PortWatch.",
+        "source": "Sổ đường thủy chiến lược của Panoptes, với lớp phủ trạng thái điểm nghẽn chuỗi cung ứng từ AIS, cảnh báo NGA và các nguồn dẫn xuất từ PortWatch.",
         "freshness": "Vị trí đường thủy đứng yên. Trạng thái điểm nghẽn trực tiếp được gọi làm ấm mỗi 6 phút. Bản tóm tắt quá cảnh làm mới mỗi 10 phút khi đường chuyển tiếp và PortWatch đang bình thường.",
         "confidence": "Cao với địa lý cố định. Độ tin cậy của gián đoạn trực tiếp phụ thuộc các nguồn đi kèm là AIS, NGA và PortWatch.",
         "limitations": {
@@ -5310,7 +5310,7 @@
       "ciiChoropleth": {
         "category": "Rủi ro quốc gia",
         "purpose": "Tô màu quốc gia theo điểm hiện tại của Chỉ số Không ổn định Quốc gia, để phân loại sơ bộ rủi ro chiến lược.",
-        "source": "Dịch vụ chấm điểm Chỉ số Không ổn định Quốc gia của Penoptes, dùng tín hiệu xung đột, bất ổn dân sự, khuyến cáo, mạng, theo dõi tàu, hàng không, sự kiện tự nhiên và tin tức.",
+        "source": "Dịch vụ chấm điểm Chỉ số Không ổn định Quốc gia của Panoptes, dùng tín hiệu xung đột, bất ổn dân sự, khuyến cáo, mạng, theo dõi tàu, hàng không, sự kiện tự nhiên và tin tức.",
         "freshness": "Bộ nhớ đệm điểm rủi ro được gọi làm ấm mỗi 8 phút. seed-meta và health.riskScores cho thấy trạng thái trực tiếp, lỗi thời, một phần hoặc xuống cấp, đối chiếu hạn độ mới 30 phút.",
         "confidence": "Đây là tín hiệu của mô hình tổng hợp, không phải xếp hạng quốc gia chính thức hay dự báo xác suất.",
         "limitations": {
@@ -5343,7 +5343,7 @@
       "cyberIncidents": {
         "category": "Mạng",
         "purpose": "Đánh dấu từng quốc gia nơi có báo cáo về tổ chức bị tấn công trong 7 ngày qua: rò rỉ dữ liệu, ransomware, tấn công DDoS và xâm nhập. Một điểm đánh dấu là nạn nhân, không bao giờ là kẻ tấn công.",
-        "source": "Tiêu đề bản tin tin tức Penoptes được phân loại là mạng. Mô hình ngôn ngữ xác định nạn nhân, quốc gia của nạn nhân và loại tấn công, và mỗi điểm đánh dấu liên kết đến các tiêu đề mà nó bắt nguồn.",
+        "source": "Tiêu đề bản tin tin tức Panoptes được phân loại là mạng. Mô hình ngôn ngữ xác định nạn nhân, quốc gia của nạn nhân và loại tấn công, và mỗi điểm đánh dấu liên kết đến các tiêu đề mà nó bắt nguồn.",
         "freshness": "Trích xuất mỗi 30 phút từ bản tin tin tức hiện tại. Một sự cố tồn tại trong 7 ngày sau báo cáo lần cuối của nó.",
         "confidence": "Hữu ích để biết những tổ chức và quốc gia nào đang xuất hiện trên tin tức với tư cách nạn nhân. Một báo cáo chỉ được giữ lại khi nạn nhân được nêu tên xuất hiện trong tiêu đề hoặc phần tóm tắt.",
         "limitations": {
@@ -5410,9 +5410,9 @@
     "title": "Cài đặt ứng dụng",
     "share": "Trong Safari, chạm vào Chia sẻ (hình vuông có mũi tên hướng lên). Bạn có thể cần mở menu Thêm trước.",
     "add": "Chọn Thêm vào Màn hình chính.",
-    "confirm": "Chạm vào Thêm, rồi mở Penoptes từ Màn hình chính.",
+    "confirm": "Chạm vào Thêm, rồi mở Panoptes từ Màn hình chính.",
     "close": "Đóng",
-    "alertsHint": "Cài đặt Penoptes vào Màn hình chính để nhận cảnh báo trên iPhone hoặc iPad này.",
+    "alertsHint": "Cài đặt Panoptes vào Màn hình chính để nhận cảnh báo trên iPhone hoặc iPad này.",
     "how": "Cách cài đặt"
   },
   "teamDashboards": {
@@ -5666,7 +5666,7 @@
       "placeholder": "Địa điểm hoặc 25.11, 55.14",
       "submit": "Tìm",
       "locate": "Vị trí của tôi",
-      "hint": "Các tọa độ được nhập và vị trí của bạn không bao giờ được gửi đến Penoptes. Các tên địa điểm được nhập sẽ được gửi đến Penoptes và OpenStreetMap Nominatim.",
+      "hint": "Các tọa độ được nhập và vị trí của bạn không bao giờ được gửi đến Panoptes. Các tên địa điểm được nhập sẽ được gửi đến Panoptes và OpenStreetMap Nominatim.",
       "results": "Địa điểm",
       "searching": "Đang tìm…",
       "tooShort": "Nhập ít nhất hai ký tự hoặc tọa độ như 25.11, 55.14.",
@@ -5860,7 +5860,7 @@
     "privacy": {
       "line": "Điểm của bạn chỉ được gửi đến kho lưu trữ ảnh.",
       "more": "Chi tiết",
-      "body": "Các lượt bay qua được tính trên thiết bị này. Để tìm ảnh, trình duyệt của bạn gửi điểm trực tiếp đến Earth Search, Planetary Computer, NASA GIBS và EUMETSAT; Penoptes không nhận được điểm này. Tại một địa điểm được giám sát, Penoptes được yêu cầu bản ghi hằng ngày của địa điểm đó theo ID của địa điểm, không phải điểm của bạn. Tên địa điểm bạn nhập được gửi đến Penoptes và OpenStreetMap Nominatim để tìm kiếm. Liên kết chia sẻ giữ hai chữ số thập phân (0,01°)."
+      "body": "Các lượt bay qua được tính trên thiết bị này. Để tìm ảnh, trình duyệt của bạn gửi điểm trực tiếp đến Earth Search, Planetary Computer, NASA GIBS và EUMETSAT; Panoptes không nhận được điểm này. Tại một địa điểm được giám sát, Panoptes được yêu cầu bản ghi hằng ngày của địa điểm đó theo ID của địa điểm, không phải điểm của bạn. Tên địa điểm bạn nhập được gửi đến Panoptes và OpenStreetMap Nominatim để tìm kiếm. Liên kết chia sẻ giữ hai chữ số thập phân (0,01°)."
     },
     "sources": {
       "heading": "Nguồn ({{count}})",
@@ -5994,7 +5994,7 @@
       "map": "Nhà cung cấp, chủ đề và quả cầu",
       "ai": "Mô hình, bộ nhớ và khung",
       "video": "Chất lượng và tự động phát",
-      "apiKeys": "Khóa cho API Penoptes",
+      "apiKeys": "Khóa cho API Panoptes",
       "embeds": "Widget cho trang web của bạn",
       "aiAgents": "Máy khách MCP được kết nối",
       "about": "Liên kết trang web, điều khoản và quyền riêng tư"
@@ -6031,16 +6031,16 @@
         "desc": "Chúng tôi không thể xác minh gói hiện tại của bạn. Thử lại hoặc xem các gói trong tab mới."
       },
       "free": {
-        "heading": "Penoptes Miễn phí",
+        "heading": "Panoptes Miễn phí",
         "desc": "Gói hiện tại của bạn là Miễn phí. Nhập mã truy cập để có tất cả các panel, phân tích AI và làm mới dữ liệu ưu tiên."
       },
       "portal": {
         "openFailed": "Không thể mở cổng thông tin thanh toán. Vui lòng cho phép cửa sổ bật lên và thử lại.",
-        "unavailable": "Cổng thông tin thanh toán không có sẵn. Gửi email đến support@penoptes.space để được trợ giúp."
+        "unavailable": "Cổng thông tin thanh toán không có sẵn. Gửi email đến support@panoptes.space để được trợ giúp."
       },
       "deletion": {
         "heading": "Xóa tài khoản",
-        "desc": "Xóa vĩnh viễn tài khoản Penoptes này. Quyền truy cập kết thúc ngay lập tức. Khóa API, khóa nhúng và token MCP sẽ ngừng hoạt động. Hồ sơ thanh toán cần cho kế toán, tranh chấp và yêu cầu theo pháp luật được lưu giữ cùng thông tin liên hệ khách hàng có trong đó; các hồ sơ này không còn gắn với tài khoản đăng nhập của bạn, tuy nhiên nhật ký webhook của nhà cung cấp thanh toán được ghi trước khi xóa vẫn giữ các mã định danh đi kèm lúc được gửi. Tùy chọn dashboard và các bí mật lưu trong keychain của hệ điều hành máy tính trên thiết bị này sẽ không bị xóa từ xa.",
+        "desc": "Xóa vĩnh viễn tài khoản Panoptes này. Quyền truy cập kết thúc ngay lập tức. Khóa API, khóa nhúng và token MCP sẽ ngừng hoạt động. Hồ sơ thanh toán cần cho kế toán, tranh chấp và yêu cầu theo pháp luật được lưu giữ cùng thông tin liên hệ khách hàng có trong đó; các hồ sơ này không còn gắn với tài khoản đăng nhập của bạn, tuy nhiên nhật ký webhook của nhà cung cấp thanh toán được ghi trước khi xóa vẫn giữ các mã định danh đi kèm lúc được gửi. Tùy chọn dashboard và các bí mật lưu trong keychain của hệ điều hành máy tính trên thiết bị này sẽ không bị xóa từ xa.",
         "dialogTitle": "Xóa tài khoản này?",
         "dialogCopy": "Không thể hoàn tác thao tác này. Quyền truy cập kết thúc, khóa ngừng hoạt động ngay lập tức và hồ sơ thanh toán được lưu giữ cho kế toán, tranh chấp và yêu cầu theo pháp luật — bao gồm cả thông tin liên hệ có trong đó. Sau đó, hãy đăng xuất trên các thiết bị khác và xóa dữ liệu trang web trên thiết bị này — máy chủ không thể làm những việc đó.",
         "phraseLabel": "Nhập {{phrase}} để xác nhận",
@@ -6121,7 +6121,7 @@
           "statusOff": "Tắt",
           "turnOn": "Bật",
           "turnOff": "Tắt",
-          "description": "Với Enterprise Managed Auth, các thành viên của tổ chức Claude của bạn kết nối Penoptes trong Claude mà không cần đăng nhập riêng. Chỉ sử dụng đăng nhập do Claude cấp; các thành viên có quyền truy cập chỉ đọc.",
+          "description": "Với Enterprise Managed Auth, các thành viên của tổ chức Claude của bạn kết nối Panoptes trong Claude mà không cần đăng nhập riêng. Chỉ sử dụng đăng nhập do Claude cấp; các thành viên có quyền truy cập chỉ đọc.",
           "setupGuide": "Hướng dẫn thiết lập",
           "tenantId": "ID Tenant",
           "copy": "Sao chép",
@@ -6168,10 +6168,10 @@
         "cancelScheduledBody": "Gói đăng ký Pro Monthly của bạn đã được đặt để hủy vào cuối kỳ này. Hãy khôi phục gói trong cổng thông tin thanh toán trước, sau đó chuyển sang Pro Yearly.",
         "openPortal": "Mở cổng thông tin thanh toán",
         "failedTitle": "Chưa xác nhận được việc chuyển đổi",
-        "failedBody": "Chúng tôi không thể xác nhận việc chuyển đổi. Hãy kiểm tra gói của bạn trong cổng thông tin thanh toán trước khi thử lại, hoặc gửi email đến support@penoptes.space.",
+        "failedBody": "Chúng tôi không thể xác nhận việc chuyển đổi. Hãy kiểm tra gói của bạn trong cổng thông tin thanh toán trước khi thử lại, hoặc gửi email đến support@panoptes.space.",
         "accountChangedTitle": "Tài khoản đã thay đổi",
         "accountChangedBody": "Bạn đã đổi tài khoản sau khi nhận báo giá này. Hãy bắt đầu lại từ tài khoản bạn muốn chuyển sang Pro Yearly.",
-        "unavailable": "Hiện chúng tôi không thể tính giá cho việc chuyển đổi. Hãy thử lại sau vài phút, hoặc gửi email đến support@penoptes.space.",
+        "unavailable": "Hiện chúng tôi không thể tính giá cho việc chuyển đổi. Hãy thử lại sau vài phút, hoặc gửi email đến support@panoptes.space.",
         "declinedTitle": "Thanh toán bị từ chối",
         "declinedBody": "Thanh toán của bạn bị từ chối và gói của bạn chưa thay đổi. Cập nhật phương thức thanh toán của bạn trong cổng thông tin thanh toán, sau đó thử lại."
       },

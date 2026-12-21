@@ -2,7 +2,7 @@
 // interactive app shell for the `get_country_brief` tool: the per-country
 // deep-dive companion to the country-risk widget. Renders the LLM-synthesised
 // country intelligence brief as paragraphs, the analytical framework lens (when
-// supplied), the grounding sources, and the Penoptes data points the
+// supplied), the grounding sources, and the Panoptes data points the
 // brief's `[En]` markers cite. Built on the shared shell foundation.
 //
 // Tool result shape (RPC tool — content[0].text JSON). The backing
@@ -48,7 +48,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title" id="title">Country Brief</div>
-    <div class="badge">Penoptes Intelligence</div>
+    <div class="badge">Panoptes Intelligence</div>
   </div>
   <div class="lens" id="lens" style="display:none"></div>
   <div class="empty" id="empty">Waiting for country-brief data…</div>
@@ -60,7 +60,7 @@ const BODY = `
       <div class="sources" id="sources"></div>
     </div>
     <div class="section" id="ev-sec" style="display:none">
-      <div class="sec-label">Penoptes data</div>
+      <div class="sec-label">Panoptes data</div>
       <div id="evidence"></div>
     </div>
     <div class="foot" id="foot"></div>
@@ -133,7 +133,7 @@ const RENDER = `
     function evHttps(u) { var h = httpUrl(u); return h.indexOf("https:") === 0 ? h : ""; }
     function isDigits(value) { return value.length > 0 && value.length <= 2 && String(Number(value)) === value; }
     // Appends claim text to node. A known "[E<n>]" marker becomes a superscript
-    // reference to Penoptes data; a "[<n>]" marker links the numbered
+    // reference to Panoptes data; a "[<n>]" marker links the numbered
     // source row. Unknown markers stay literal text.
     function appendWithRefs(node, text) {
       var pos = 0, cursor = 0;
@@ -261,7 +261,7 @@ const RENDER = `
 `;
 
 export const COUNTRY_BRIEF_APP_HTML = buildAppHtml({
-  title: 'Country Brief — Penoptes',
+  title: 'Country Brief — Panoptes',
   appName: 'worldmonitor-country-brief',
   styles: STYLES,
   body: BODY,

@@ -41,7 +41,7 @@ export interface TravelRiskFeed {
 export const TRAVEL_RISK_FEEDS: readonly TravelRiskFeed[] = [
   { id: 'advisories', key: 'intelligence:advisories:v1', metaKey: 'seed-meta:intelligence:advisories', maxStaleMin: 120, name: 'Government travel advisories (US State Dept, UK FCDO, Australia DFAT Smartraveller, CDC travel notices, US embassy alerts)' },
   { id: 'ucdp', key: 'conflict:ucdp-events:v1', metaKey: 'seed-meta:conflict:ucdp-events', maxStaleMin: 420, honorContentAge: true, name: 'UCDP Georeferenced Event Dataset, candidate events' },
-  { id: 'unrest', key: 'unrest:events:v1', metaKey: 'seed-meta:unrest:events', maxStaleMin: 120, name: 'Penoptes unrest feed (unverified media signals)' },
+  { id: 'unrest', key: 'unrest:events:v1', metaKey: 'seed-meta:unrest:events', maxStaleMin: 120, name: 'Panoptes unrest feed (unverified media signals)' },
   { id: 'earthquakes', key: 'seismology:earthquakes:v1', metaKey: 'seed-meta:seismology:earthquakes', maxStaleMin: 30, name: 'Earthquakes of magnitude 4.5 and above over the past 7 days from USGS, Natural Resources Canada and EMSC' },
   { id: 'natural', key: 'natural:events:v1', metaKey: 'seed-meta:natural:events', maxStaleMin: 120, name: 'Natural events (GDACS, NASA EONET, NOAA NHC)' },
   { id: 'weather', key: 'weather:alerts:v1', metaKey: 'seed-meta:weather:alerts', maxStaleMin: 45, name: 'Weather alerts (US NWS, Environment Canada, WMO SWIC)' },
@@ -53,8 +53,8 @@ export const TRAVEL_RISK_FEEDS: readonly TravelRiskFeed[] = [
 /** Countries the Country Instability Index scores; others get no index read. */
 export const CII_SCORED_CODES: ReadonlySet<string> = new Set(CII_COUNTRY_CODES);
 
-export const CII_SOURCE_NAME = 'Penoptes Country Instability Index, daily history';
-export const HOTSPOT_SOURCE_NAME = 'Penoptes hotspot escalation model';
+export const CII_SOURCE_NAME = 'Panoptes Country Instability Index, daily history';
+export const HOTSPOT_SOURCE_NAME = 'Panoptes hotspot escalation model';
 
 /** Topics no feed behind this draft covers. Each renders as an empty heading for the analyst. */
 export const ANALYST_SECTIONS: readonly string[] = [
@@ -531,7 +531,7 @@ function ucdpBlock(source: SourceSnapshot, trip: TripCountry, window: Window, ca
 
 function unrestBlock(source: SourceSnapshot, trip: TripCountry, window: Window, cap: number): Block {
   const topic = 'Unrest signals';
-  const name = 'Penoptes unrest feed';
+  const name = 'Panoptes unrest feed';
   if (source.status !== 'ok') return unavailableBlock(topic, name, source.reason ?? 'the unrest feed could not be read');
   const events = list(source.value, 'events');
   if (!events) return unavailableBlock(topic, name, 'the unrest feed did not have the expected shape');
@@ -548,7 +548,7 @@ function unrestBlock(source: SourceSnapshot, trip: TripCountry, window: Window, 
       ms,
       finding: {
         text: `Unverified media signal: "${cleanText(event.title)}"${city ? `, ${city}` : ''}.${marker}`,
-        source: outlets.length ? `Penoptes unrest feed, reported by ${outlets.join(', ')}` : 'Penoptes unrest feed',
+        source: outlets.length ? `Panoptes unrest feed, reported by ${outlets.join(', ')}` : 'Panoptes unrest feed',
         observed: isoDate(ms),
         url: httpsUrl(urls[0]),
       },
@@ -556,15 +556,15 @@ function unrestBlock(source: SourceSnapshot, trip: TripCountry, window: Window, 
   });
   const updated = updatedPhrase(source);
   return listBlock(topic, matched, cap, {
-    reported: `${plural(matched.length, 'unverified media signal', 'unverified media signals')} of unrest in ${trip.countryName} dated ${window.from} to ${window.to} (Penoptes unrest feed, ${updated}). These are media reports, not verified incidents.`,
-    none: `No unverified media signal of unrest in ${trip.countryName} dated ${window.from} to ${window.to} (Penoptes unrest feed, ${updated}).`,
+    reported: `${plural(matched.length, 'unverified media signal', 'unverified media signals')} of unrest in ${trip.countryName} dated ${window.from} to ${window.to} (Panoptes unrest feed, ${updated}). These are media reports, not verified incidents.`,
+    none: `No unverified media signal of unrest in ${trip.countryName} dated ${window.from} to ${window.to} (Panoptes unrest feed, ${updated}).`,
   });
 }
 
 function hotspotBlock(source: SourceSnapshot, trip: TripCountry, cap: number): Block {
   const topic = 'Curated hotspots';
   const box = countryBox(trip.countryCode);
-  if (!box) return notCoveredBlock(topic, `Penoptes has no bounding box for ${trip.countryName}, so hotspots cannot be placed in it.`);
+  if (!box) return notCoveredBlock(topic, `Panoptes has no bounding box for ${trip.countryName}, so hotspots cannot be placed in it.`);
   if (source.status !== 'ok') return unavailableBlock(topic, HOTSPOT_SOURCE_NAME, source.reason ?? 'the hotspot model could not be run');
   const hotspots = list(record(source.value)?.data, 'hotspots');
   if (!hotspots) return unavailableBlock(topic, HOTSPOT_SOURCE_NAME, 'the hotspot model returned no hotspot list');
@@ -633,7 +633,7 @@ function ciiBlock(sources: TravelRiskSources, trip: TripCountry): Block {
 function securityBlocks(sources: TravelRiskSources, trip: TripCountry, window: Window, cap: number): Block[] {
   return [
     withOrigin(isolated('Armed conflict events', 'UCDP', () => ucdpBlock(sources.feeds.ucdp, trip, window, cap)), 'UCDP GED', sources.feeds.ucdp),
-    withOrigin(isolated('Unrest signals', 'Penoptes unrest feed', () => unrestBlock(sources.feeds.unrest, trip, window, cap)), 'Penoptes unrest feed', sources.feeds.unrest),
+    withOrigin(isolated('Unrest signals', 'Panoptes unrest feed', () => unrestBlock(sources.feeds.unrest, trip, window, cap)), 'Panoptes unrest feed', sources.feeds.unrest),
     withOrigin(isolated('Curated hotspots', HOTSPOT_SOURCE_NAME, () => hotspotBlock(sources.hotspots, trip, cap)), 'hotspot model', sources.hotspots),
     isolated('Instability index', CII_SOURCE_NAME, () => ciiBlock(sources, trip)),
   ];
@@ -694,7 +694,7 @@ function earthquakeBlock(source: SourceSnapshot, trip: TripCountry, cap: number)
   const topic = 'Earthquakes';
   const name = 'earthquake feed';
   const box = countryBox(trip.countryCode);
-  if (!box) return notCoveredBlock(topic, `Penoptes has no bounding box for ${trip.countryName}, so earthquakes cannot be placed in it.`);
+  if (!box) return notCoveredBlock(topic, `Panoptes has no bounding box for ${trip.countryName}, so earthquakes cannot be placed in it.`);
   if (source.status !== 'ok') return unavailableBlock(topic, name, source.reason ?? 'the earthquake feed could not be read');
   const quakes = list(source.value, 'earthquakes');
   if (!quakes) return unavailableBlock(topic, name, 'the earthquake feed did not have the expected shape');
@@ -727,7 +727,7 @@ function naturalEventBlock(source: SourceSnapshot, trip: TripCountry, cap: numbe
   const topic = NATURAL_TOPIC;
   const name = 'natural event feed';
   const box = countryBox(trip.countryCode);
-  if (!box) return notCoveredBlock(topic, `Penoptes has no bounding box for ${trip.countryName}, so natural events cannot be placed in it.`);
+  if (!box) return notCoveredBlock(topic, `Panoptes has no bounding box for ${trip.countryName}, so natural events cannot be placed in it.`);
   if (source.status !== 'ok') return unavailableBlock(topic, name, source.reason ?? 'the natural event feed could not be read');
   const events = list(source.value, 'events');
   if (!events) return unavailableBlock(topic, name, 'the natural event feed did not have the expected shape');
@@ -943,14 +943,14 @@ function airportBlock(source: SourceSnapshot, trip: TripCountry, cap: number): B
       ms: (severity !== 'normal' && severity !== 'unknown' ? 1e15 : 0) + (ms ?? 0),
       finding: {
         text: `${cleanText(alert.name, 80)}${iata ? ` (${iata})` : ''}: ${cleanText(alert.reason, 120) || 'no status text'}. Severity ${severity}.${marker}`,
-        source: AIRPORT_SOURCE[str(alert.source)] ?? 'Penoptes airport status',
+        source: AIRPORT_SOURCE[str(alert.source)] ?? 'Panoptes airport status',
         observed: isoDate(ms),
         url: null,
       },
     }];
   });
   if (matched.length === 0) {
-    return notCoveredBlock(topic, `Penoptes monitors no airport in ${trip.countryName}.`);
+    return notCoveredBlock(topic, `Panoptes monitors no airport in ${trip.countryName}.`);
   }
   const block = listBlock(topic, matched, cap, {
     reported: `${plural(matched.length, 'monitored airport', 'monitored airports')} in ${trip.countryName}, ${disrupted} reporting delays, closures or restrictions (${updatedPhrase(source)}).`,
@@ -1223,7 +1223,7 @@ export function renderTravelRiskMarkdown(doc: TravelRiskDocument): string {
   const lines: string[] = [`# ${doc.title}`, ''];
   if (doc.taskLabel) lines.push(`Task: ${cleanText(doc.taskLabel, 120)}`, '');
   lines.push(
-    `Retrieved by Penoptes at ${formatTimestamp(doc.retrievedAt)}. Each finding names its source and the date that source gives for it. This draft reports what the feeds hold; it gives no advice and needs analyst review.`,
+    `Retrieved by Panoptes at ${formatTimestamp(doc.retrievedAt)}. Each finding names its source and the date that source gives for it. This draft reports what the feeds hold; it gives no advice and needs analyst review.`,
     '',
     'Itinerary, in travel order:',
     '',

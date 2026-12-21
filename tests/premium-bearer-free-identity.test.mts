@@ -125,11 +125,11 @@ after(() => {
 });
 
 function bearerRequest(token: string): Request {
-  return new Request('https://api.penoptes.space/api/chat-analyst', {
+  return new Request('https://api.panoptes.space/api/chat-analyst', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ query: 'what is happening in the strait of hormuz' }),
@@ -202,8 +202,8 @@ describe('the bearer arm of resolvePremiumCallerIdentity (#5619 follow-up)', () 
     }) as typeof fetch;
     try {
       const token = await signToken({ sub: 'user_widget_policy', plan: 'pro' });
-      const response = await widgetHandler(new Request('https://app.penoptes.space/api/widget-agent', {
-        method: 'POST', headers: { Origin: 'https://app.penoptes.space', Authorization: `Bearer ${token}` }, body: '{"prompt":"private"}',
+      const response = await widgetHandler(new Request('https://app.panoptes.space/api/widget-agent', {
+        method: 'POST', headers: { Origin: 'https://app.panoptes.space', Authorization: `Bearer ${token}` }, body: '{"prompt":"private"}',
       }));
       assert.equal(quotaCalls, 0);
       assert.equal(response.status, 403);
@@ -226,8 +226,8 @@ describe('the bearer arm of resolvePremiumCallerIdentity (#5619 follow-up)', () 
     }) as typeof fetch;
     try {
       const token = await signToken({ sub: 'user_widget_allowed', plan: 'pro' });
-      const response = await widgetHandler(new Request('https://app.penoptes.space/api/widget-agent', {
-        method: 'POST', headers: { Origin: 'https://app.penoptes.space', Authorization: `Bearer ${token}` }, body: '{"prompt":"weather","mode":"create"}',
+      const response = await widgetHandler(new Request('https://app.panoptes.space/api/widget-agent', {
+        method: 'POST', headers: { Origin: 'https://app.panoptes.space', Authorization: `Bearer ${token}` }, body: '{"prompt":"weather","mode":"create"}',
       }));
       assert.equal(response.status, 200, await response.text());
       assert.equal(forwarded, true);
@@ -238,7 +238,7 @@ describe('the bearer arm of resolvePremiumCallerIdentity (#5619 follow-up)', () 
   });
   it('does not replace a retained secondary key scope with a premium bearer', async () => {
     const token = await signToken({ sub: 'user_pro_bearer', plan: 'pro' });
-    const request = new Request('https://api.penoptes.space/api/v2/shipping/webhooks/own/rotate-secret', {
+    const request = new Request('https://api.panoptes.space/api/v2/shipping/webhooks/own/rotate-secret', {
       method: 'POST', headers: { 'X-WorldMonitor-Key': '', 'X-Api-Key': `wm_${'a'.repeat(40)}`, Authorization: `Bearer ${token}` },
     });
     const identity = await resolvePremiumCallerIdentity(request);
@@ -252,8 +252,8 @@ describe('the bearer arm of resolvePremiumCallerIdentity (#5619 follow-up)', () 
     __setWidgetAgentSpendDepsForTests({ checkRateLimit: async () => null, runRedisPipeline: async () => { quotaCalls++; return [{ result: 1 }, { result: 1 }]; } });
     try {
       const token = await signToken({ sub: 'user_widget_expired', plan: 'free' });
-      const response = await widgetHandler(new Request('https://app.penoptes.space/api/widget-agent', {
-        method: 'POST', headers: { Origin: 'https://app.penoptes.space', Authorization: `Bearer ${token}` }, body: '{"prompt":"weather"}',
+      const response = await widgetHandler(new Request('https://app.panoptes.space/api/widget-agent', {
+        method: 'POST', headers: { Origin: 'https://app.panoptes.space', Authorization: `Bearer ${token}` }, body: '{"prompt":"weather"}',
       }));
       assert.equal(quotaCalls, 0);
       assert.equal(response.status, 503);

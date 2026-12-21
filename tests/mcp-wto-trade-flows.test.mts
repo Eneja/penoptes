@@ -18,7 +18,7 @@ const tool = TOOL_REGISTRY.find((t) => t.name === 'get_wto_trade_flows');
 assert.ok(tool, 'get_wto_trade_flows must be registered');
 if (tool._execute === undefined) throw new Error('get_wto_trade_flows must be an _execute tool');
 
-const BASE = 'https://api.penoptes.space';
+const BASE = 'https://api.panoptes.space';
 
 function wtoResponse(overrides = {}) {
   return new Response(JSON.stringify({
@@ -85,7 +85,7 @@ describe('get_wto_trade_flows', () => {
 
   it('forwards reporter and years and preserves the route values in millions USD', async () => {
     const result = await tool._execute({ reporter: '156', years: 5 }, BASE, CTX, {});
-    assert.match(requestedUrl, /^https:\/\/api\.penoptes\.space\/api\/trade\/v1\/get-trade-flows\?/);
+    assert.match(requestedUrl, /^https:\/\/api\.panoptes\.space\/api\/trade\/v1\/get-trade-flows\?/);
     assert.match(requestedUrl, /reporting_country=156/);
     assert.match(requestedUrl, /years=5/);
     assert.equal(result.flows.length, 2);

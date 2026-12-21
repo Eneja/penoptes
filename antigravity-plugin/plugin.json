@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "worldmonitor",
-  "displayName": "Penoptes",
+  "displayName": "Panoptes",
   "version": "3.0.0",
   "description": "Live global intelligence for your agent: news, country risk, conflict, military activity, shipping, energy, trade, markets, cyber and natural hazards.",
   "logo": "assets/logo.png",
@@ -11,12 +11,12 @@
     "Any major earthquakes or storms in the last week?"
   ],
   "author": {
-    "name": "Penoptes",
-    "email": "support@penoptes.space",
-    "url": "https://app.penoptes.space"
+    "name": "Panoptes",
+    "email": "support@panoptes.space",
+    "url": "https://app.panoptes.space"
   },
-  "homepage": "https://app.penoptes.space/docs/gemini-antigravity",
-  "repository": "https://github.com/Eneja/penoptes-antigravity",
+  "homepage": "https://app.panoptes.space/docs/gemini-antigravity",
+  "repository": "https://github.com/Eneja/panoptes-antigravity",
   "license": "MIT",
   "keywords": ["geopolitics", "news", "country-risk", "conflict", "natural-disasters", "markets", "shipping", "mcp"]
 }

@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const vercelConfig = JSON.parse(readFileSync(resolve(__dirname, '../vercel.json'), 'utf-8'));
 
 const WELL_KNOWN_PATH = '/.well-known/http-message-signatures-directory';
-const call = (init) => handler(new Request('https://penoptes.space' + WELL_KNOWN_PATH, init));
+const call = (init) => handler(new Request('https://panoptes.space' + WELL_KNOWN_PATH, init));
 
 // RFC 8037 App. A.3 JWK thumbprint, computed independently of the handler.
 const expectedThumbprint = (x) =>

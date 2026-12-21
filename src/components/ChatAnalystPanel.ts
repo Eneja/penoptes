@@ -216,7 +216,7 @@ export class ChatAnalystPanel extends Panel {
   constructor() {
     super({
       id: 'chat-analyst',
-      title: 'Penoptes Analyst',
+      title: 'Panoptes Analyst',
       premium: 'locked',
       infoTooltip: t('components.chatAnalyst.infoTooltip'),
     });
@@ -368,7 +368,7 @@ export class ChatAnalystPanel extends Panel {
     textarea.className = 'chat-analyst-input panel-input';
     textarea.placeholder = 'Ask the analyst...';
     textarea.rows = 2;
-    textarea.setAttribute('aria-label', 'Ask Penoptes Analyst');
+    textarea.setAttribute('aria-label', 'Ask Panoptes Analyst');
     this.inputEl = textarea;
 
     const sendBtn = h('button', {
@@ -1275,7 +1275,7 @@ export class ChatAnalystPanel extends Panel {
 
   private exportChat(): void {
     if (this.history.length === 0) return;
-    const lines = [`# Penoptes Analyst Session\n*Exported: ${new Date().toISOString()}*\n`];
+    const lines = [`# Panoptes Analyst Session\n*Exported: ${new Date().toISOString()}*\n`];
     for (const msg of this.history) {
       if (msg.role === 'user') {
         lines.push(`\n**You**:\n${exportPlainText(msg.content)}`);
@@ -1371,7 +1371,7 @@ export class ChatAnalystPanel extends Panel {
     const previewBox = h('div', { className: 'chat-locked-preview' });
     const tabList = h('div', { className: 'chat-locked-tabs' });
     tabList.setAttribute('role', 'tablist');
-    tabList.setAttribute('aria-label', 'Penoptes Analyst example briefs');
+    tabList.setAttribute('aria-label', 'Panoptes Analyst example briefs');
 
     // Every sample card sits in one grid cell and one is visible, so the
     // window keeps the height of the tallest card and the tabs do not move

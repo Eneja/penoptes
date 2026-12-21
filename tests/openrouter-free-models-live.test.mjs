@@ -126,8 +126,8 @@ async function requestCompletion(model) {
       ...HEADERS,
       Authorization: `Bearer ${API_KEY}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://penoptes.space',
-      'X-Title': 'Penoptes',
+      'HTTP-Referer': 'https://panoptes.space',
+      'X-Title': 'Panoptes',
     },
     body: JSON.stringify({
       model,

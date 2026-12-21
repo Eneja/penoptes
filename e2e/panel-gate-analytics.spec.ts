@@ -13,7 +13,7 @@ for (const width of [390, 1440]) {
       await context.route('**/*', async route => {
         const url = new URL(route.request().url());
         if (url.hostname === '127.0.0.1' || url.hostname === 'localhost') return route.continue();
-        if (url.origin !== 'https://penoptes.space') return route.abort();
+        if (url.origin !== 'https://panoptes.space') return route.abort();
         const pathname = url.pathname === '/pro' ? '/pro/index.html' : url.pathname;
         const path = resolve('public', pathname.slice(1));
         if (!existsSync(path)) return route.abort();

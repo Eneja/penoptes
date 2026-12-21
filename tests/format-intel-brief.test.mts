@@ -80,7 +80,7 @@ describe('formatIntelBrief markdown and ISO headings', () => {
 describe('formatIntelBrief evidence citations and whole-line headings', () => {
   const evidence = [
     { id: 'E1', label: 'Unsafe link', value: '12', asOf: '2026-09-20T00:00:00.000Z', url: 'javascript:alert(1)' },
-    { id: 'E2', label: 'Fiscal space', value: '28 of 100', asOf: '2026-09-21T00:00:00.000Z', url: 'https://app.penoptes.space/resilience/fi' },
+    { id: 'E2', label: 'Fiscal space', value: '28 of 100', asOf: '2026-09-21T00:00:00.000Z', url: 'https://app.panoptes.space/resilience/fi' },
     { id: 'E3', label: 'Energy <mix>', value: '"quoted"', asOf: '2026-09-21T00:00:00.000Z', url: '' },
   ];
 
@@ -91,7 +91,7 @@ describe('formatIntelBrief evidence citations and whole-line headings', () => {
       'Finland',
       evidence,
     );
-    assert.match(html, /<a href="https:\/\/app\.penoptes\.space\/resilience\/fi"[^>]*class="cb-citation cb-evidence-citation"[^>]*>\[E2\]<\/a>/);
+    assert.match(html, /<a href="https:\/\/app\.panoptes\.space\/resilience\/fi"[^>]*class="cb-citation cb-evidence-citation"[^>]*>\[E2\]<\/a>/);
     assert.match(html, /rel="noopener noreferrer"/);
     assert.match(html, /title="Fiscal space: 28 of 100 \(as of 2026-09-21\)"/);
   });
@@ -171,11 +171,11 @@ describe('renderBriefEvidenceFooter', () => {
   it('lists evidence with label, value, as-of date and a sanitized link', () => {
     const html = renderBriefEvidenceFooter([
       { id: 'E1', label: 'Unsafe <b>', value: '12', asOf: '2026-09-20T00:00:00.000Z', url: 'javascript:alert(1)' },
-      { id: 'E2', label: 'Fiscal space', value: '28 of 100', asOf: '2026-09-21T00:00:00.000Z', url: 'https://app.penoptes.space/resilience/fi' },
+      { id: 'E2', label: 'Fiscal space', value: '28 of 100', asOf: '2026-09-21T00:00:00.000Z', url: 'https://app.panoptes.space/resilience/fi' },
     ], { className: 'cb-brief-sources cb-brief-evidence' });
     assert.match(html, /<details class="cb-brief-sources cb-brief-evidence">/);
-    assert.match(html, /<summary>Penoptes data \(2\)<\/summary>/);
-    assert.match(html, /<a href="https:\/\/app\.penoptes\.space\/resilience\/fi" target="_blank" rel="noopener noreferrer">Fiscal space<\/a>/);
+    assert.match(html, /<summary>Panoptes data \(2\)<\/summary>/);
+    assert.match(html, /<a href="https:\/\/app\.panoptes\.space\/resilience\/fi" target="_blank" rel="noopener noreferrer">Fiscal space<\/a>/);
     assert.match(html, /28 of 100/);
     assert.match(html, /2026-09-21/);
     assert.match(html, /\[E2\]/);

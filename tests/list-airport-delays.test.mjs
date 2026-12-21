@@ -104,7 +104,7 @@ beforeEach(() => {
 const FAA_SAMPLE = 'JFK';            // in FAA_AIRPORTS
 const INTL_SAMPLE = 'LHR';           // in AVIATIONSTACK_AIRPORTS
 const NOTAM_ONLY_SAMPLE = 'IKA';     // Tehran Imam Khomeini — not in either AS or FAA
-const context = () => ({ request: new Request('https://penoptes.space/api/aviation/v1/list-airport-delays') });
+const context = () => ({ request: new Request('https://panoptes.space/api/aviation/v1/list-airport-delays') });
 
 describe('listAirportDelays handler — coverage gating (#3707)', () => {
   it('rejects declared filters because the seed snapshot has no filtered contract', async () => {
@@ -116,7 +116,7 @@ describe('listAirportDelays handler — coverage gating (#3707)', () => {
 
   it('both caches MISS → every monitored airport emits severity=UNKNOWN', async () => {
     // No cache set.
-    const request = new Request('https://penoptes.space/api/aviation/v1/list-airport-delays');
+    const request = new Request('https://panoptes.space/api/aviation/v1/list-airport-delays');
     const resp = await listAirportDelays({ request }, {});
     assert.ok(Array.isArray(resp.alerts) && resp.alerts.length > 0, 'must return some rows');
 
@@ -310,7 +310,7 @@ describe('listAirportDelays handler — coverage gating (#3707)', () => {
     it(`marks ${name} as unavailable instead of cacheable coverage`, async () => {
       cacheStore.set('aviation:delays:faa:v1', faa);
       cacheStore.set('aviation:delays:intl:v3', intl);
-      const request = new Request('https://penoptes.space/api/aviation/v1/list-airport-delays');
+      const request = new Request('https://panoptes.space/api/aviation/v1/list-airport-delays');
 
       const response = await listAirportDelays({ request }, {});
       assert.equal(drainResponseHeaders(request)?.['X-No-Cache'], '1');

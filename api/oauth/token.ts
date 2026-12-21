@@ -1233,7 +1233,7 @@ async function handleJwtBearer(
   const workspace = await resolveWorkspace(pre.claims.iss, pre.claims.audTenant);
   if (workspace.kind === 'transient') return temporaryAuthFailure();
   // One description for an unknown issuer and a bad signature: an unsigned
-  // request must not learn which issuers a Penoptes workspace trusts.
+  // request must not learn which issuers a Panoptes workspace trusts.
   if (workspace.kind === 'not_found') return emaInvalidGrant(EMA_UNVERIFIED_DESCRIPTION);
 
   const fetchIssuerKeys = deps.fetchIssuerKeys ?? ((...args: Parameters<typeof fetch>) => globalThis.fetch(...args));
@@ -1253,7 +1253,7 @@ async function handleJwtBearer(
   const resource = params.get('resource');
   if (resource !== null && !isPublishedMcpResource(resource)) {
     return jsonResp(
-      { error: 'invalid_target', error_description: 'resource is not a Penoptes MCP server' },
+      { error: 'invalid_target', error_description: 'resource is not a Panoptes MCP server' },
       400,
     );
   }
@@ -1303,8 +1303,8 @@ async function handleJwtBearer(
   if (exchange.kind === 'refused') {
     return emaInvalidGrant(
       exchange.reason === 'not_entitled'
-        ? 'The member\'s Penoptes account has no MCP access'
-        : 'No member of this workspace has a verified Penoptes account with this email',
+        ? 'The member\'s Panoptes account has no MCP access'
+        : 'No member of this workspace has a verified Panoptes account with this email',
     );
   }
 

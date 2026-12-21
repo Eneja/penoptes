@@ -1,4 +1,4 @@
-// penoptes.space has no ACLED credentials or licence, so it holds no ACLED
+// panoptes.space has no ACLED credentials or licence, so it holds no ACLED
 // data (#9286, #9266). The unrest feed is GDELT alone, and the CII Conflict and
 // Unrest components read GDELT terms while ACLED returns no events. Public docs
 // must not describe ACLED as a hosted source, and must not describe a
@@ -45,12 +45,12 @@ function assertNoFalseClaims(label, text) {
   }
 }
 
-describe('docs do not describe ACLED as a penoptes.space source', () => {
+describe('docs do not describe ACLED as a panoptes.space source', () => {
   for (const lang of ['en', 'zh']) {
-    it(`data-sources catalog (${lang}) states that penoptes.space holds no ACLED data`, () => {
+    it(`data-sources catalog (${lang}) states that panoptes.space holds no ACLED data`, () => {
       const text = readDataSourcesDocs(lang);
       assertNoFalseClaims(`data-sources (${lang})`, text);
-      const holdsNone = lang === 'zh' ? /penoptes\.space 不持有任何 ACLED 数据/ : /penoptes\.space holds no ACLED data/;
+      const holdsNone = lang === 'zh' ? /panoptes\.space 不持有任何 ACLED 数据/ : /panoptes\.space holds no ACLED data/;
       assert.match(text, holdsNone);
     });
   }

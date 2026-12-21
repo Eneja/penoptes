@@ -8,7 +8,7 @@ import { setTrustedHtml } from '@/utils/dom-utils';
 import { CITATION_MARKER_RE, auditCitationMarkers, parseCitations, stripCitationMarkers, trimPartialCitationMarker } from '../../shared/analyst-citations';
 import type { AnalystCitation } from '../../shared/analyst-citations';
 
-// #11958: the Penoptes Analyst answer goes through marked + DOMPurify (no <a>
+// #11958: the Panoptes Analyst answer goes through marked + DOMPurify (no <a>
 // allowed), then its [n] markers are linked to the server-sent list. Nothing
 // the model writes may become an href.
 

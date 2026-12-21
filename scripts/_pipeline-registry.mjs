@@ -1,7 +1,7 @@
 // @ts-check
 //
 // Shared utility module for the oil & gas pipeline registries used by the
-// Penoptes Energy. NOT an entry point — see seed-pipelines-gas.mjs and
+// Panoptes Energy. NOT an entry point — see seed-pipelines-gas.mjs and
 // seed-pipelines-oil.mjs for the two runSeed invocations. These are split
 // because runSeed() hard-exits the process on its terminal paths (_seed-utils
 // has ~9 process.exit sites), so two runSeed calls in one process would leave

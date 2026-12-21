@@ -3,7 +3,7 @@ import { InternalMcpToolError, type ReaderDeps } from './readouts';
 const RESEND_API_BASE = 'https://api.resend.com';
 const RESEND_UA = 'worldmonitor-edge/1.0 (internal-mcp-resend)';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const DEFAULT_OWNER_EMAILS = ['elie@penoptes.space'];
+const DEFAULT_OWNER_EMAILS = ['elie@panoptes.space'];
 const MAX_RESEND_LIST_PAGES = 5;
 const RESEND_PAGE_SIZE = 100;
 

@@ -23,17 +23,17 @@ export const config = { runtime: 'edge' };
 const CODE_TTL_SECONDS = 600;
 const CLIENT_TTL_SECONDS = 90 * 24 * 3600; // 90-day sliding reset
 
-// First-party origin allowlist for the consent POST: the penoptes.space apex
+// First-party origin allowlist for the consent POST: the panoptes.space apex
 // plus any single-label subdomain (www, api, tech, finance, …), matching the
 // host-derived OAuth metadata (api/_agent-metadata.ts resolveMetadataOrigin).
 // The consent page is served host-derived, so its native form submit (action is
-// api.penoptes.space) and its JS same-origin fetch both arrive with a
-// first-party Origin — which, before this, only matched api.penoptes.space and
+// api.panoptes.space) and its JS same-origin fetch both arrive with a
+// first-party Origin — which, before this, only matched api.panoptes.space and
 // 403'd the www/apex discovery flow. Foreign origins are still rejected; the
 // single-use CSRF nonce (server-stored, the source of every authoritative value)
 // is the primary protection, this is defense-in-depth. Anchored, so it rejects
-// penoptes.space.evil.example, evilpenoptes.space, and any :port.
-const WM_ORIGIN = /^https:\/\/(?:[a-z0-9-]+\.)?penoptes\.space$/;
+// panoptes.space.evil.example, evilpanoptes.space, and any :port.
+const WM_ORIGIN = /^https:\/\/(?:[a-z0-9-]+\.)?panoptes\.space$/;
 
 // RFC 9207 issuer for a flow starting on this request: the host-derived AS
 // metadata `issuer`, which named this host's /oauth/authorize. Mirrors
@@ -41,11 +41,11 @@ const WM_ORIGIN = /^https:\/\/(?:[a-z0-9-]+\.)?penoptes\.space$/;
 // import TypeScript); tests/oauth-authorize-iss.test.mjs pins the two together.
 // Captured on GET into the nonce because the authorization response can leave
 // from another host: the native consent submit and the Pro flow both land on
-// api.penoptes.space.
+// api.panoptes.space.
 export function resolveAuthorizationIssuer(req) {
   const host = (req.headers.get('host') ?? new URL(req.url).host).toLowerCase();
   const origin = `https://${host}`;
-  return WM_ORIGIN.test(origin) ? origin : 'https://penoptes.space';
+  return WM_ORIGIN.test(origin) ? origin : 'https://panoptes.space';
 }
 
 let _rl = null;
@@ -141,7 +141,7 @@ function clientRedirectStillAllowed(client, redirectUri) {
     && (client.cimd || isAllowedRedirectUri(redirectUri));
 }
 
-// The grant page (penoptes.space/mcp-grant) is where a browser signs in and
+// The grant page (panoptes.space/mcp-grant) is where a browser signs in and
 // approves. OpenAI's app review rejects plan offers inside ChatGPT, so a
 // ChatGPT sign-in names no plan; `surface` only changes the grant page's copy
 // and carries no client data.
@@ -159,29 +159,29 @@ function promptAsksForCreate(prompt) {
 
 function grantPageUrl(nonce, redirectUri, create = false) {
   const chatgpt = redirectDisplayHost(redirectUri) === 'chatgpt.com';
-  return `https://penoptes.space/mcp-grant?nonce=${encodeURIComponent(nonce)}${chatgpt ? '&surface=chatgpt' : ''}${create ? '&prompt=create' : ''}`;
+  return `https://panoptes.space/mcp-grant?nonce=${encodeURIComponent(nonce)}${chatgpt ? '&surface=chatgpt' : ''}${create ? '&prompt=create' : ''}`;
 }
 
-// The binding cookie is scoped to Domain=penoptes.space only on our own hosts
+// The binding cookie is scoped to Domain=panoptes.space only on our own hosts
 // (_browser-binding.js), so only there can the grant page redeem the nonce.
 function grantPageCanRedeem(req) {
   const host = (req.headers.get('host') ?? new URL(req.url).host).toLowerCase().replace(/:\d+$/, '');
-  return host === 'penoptes.space' || host.endsWith('.penoptes.space');
+  return host === 'panoptes.space' || host.endsWith('.panoptes.space');
 }
 
 function htmlError(title, detail) {
-  return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Error &#x2014; Penoptes MCP</title>
+  return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Error &#x2014; Panoptes MCP</title>
 <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:ui-monospace,'SF Mono','Cascadia Code',monospace;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}.wm-logo{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem;text-decoration:none}.wm-logo svg{color:#2d8a6e}.wm-logo-text{font-size:.75rem;color:#555;letter-spacing:.1em;text-transform:uppercase}.card{width:100%;max-width:420px;background:#111;border:1px solid #1e1e1e;padding:2rem}h1{font-size:.95rem;font-weight:600;color:#ef4444;margin-bottom:.75rem;letter-spacing:.02em}p{font-size:.85rem;color:#666;line-height:1.6}.back{display:inline-block;margin-top:1.5rem;font-size:.75rem;color:#444;text-decoration:none;letter-spacing:.03em}.back:hover{color:#888}.footer{margin-top:1.5rem;font-size:.7rem;color:#2a2a2a;text-align:center}.footer a{color:#333;text-decoration:none}.footer a:hover{color:#555}</style></head>
-<body><a href="https://app.penoptes.space" class="wm-logo" target="_blank" rel="noopener">${GLOBE_SVG}<span class="wm-logo-text">Penoptes MCP</span></a>
+<body><a href="https://app.panoptes.space" class="wm-logo" target="_blank" rel="noopener">${GLOBE_SVG}<span class="wm-logo-text">Panoptes MCP</span></a>
 <div class="card"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(detail)}</p><a href="#" id="back" class="back">&#8592; go back</a></div>
 <script>document.getElementById('back').addEventListener('click',function(e){e.preventDefault();history.back();});</script>
-<p class="footer"><a href="https://app.penoptes.space" target="_blank" rel="noopener">penoptes.space</a></p>
+<p class="footer"><a href="https://app.panoptes.space" target="_blank" rel="noopener">panoptes.space</a></p>
 </body></html>`, { status: 400, headers: PAGE_HEADERS });
 }
 
 // Exported for unit tests (tests/oauth-authorize.test.mjs).
 //
-// On penoptes.space hosts a browser normally sees this page only as the
+// On panoptes.space hosts a browser normally sees this page only as the
 // API-key view (`apiKeyMode`, GET ?nonce=<n>, linked from /mcp-grant): the
 // authorize GET itself redirects to the grant page. Elsewhere (preview
 // deployments, where the grant page cannot read the binding cookie) it is the
@@ -215,12 +215,12 @@ export function consentPage(params, nonce, errorMsg = '', { apiKeyMode = false }
   const chatgpt = redirectHost === 'chatgpt.com';
   const proCtaHref = grantPageUrl(nonce, redirect_uri, params.prompt_create === true);
   const ctaNote = emaSetup
-    ? 'Only an admin of your Penoptes Enterprise account can approve.'
+    ? 'Only an admin of your Panoptes Enterprise account can approve.'
     : chatgpt ? 'Sign-up is by invitation.' : 'Sign-up is by invitation. An access code unlocks the full toolset.';
   const headline = emaSetup ? `${client_name} wants to set up Enterprise Managed Auth` : `${client_name} wants access`;
   const scopeItems = emaSetup
     ? `<li>Turn on Enterprise Managed Auth for your Enterprise account</li>
-<li>Let your Claude organization sign members in to Penoptes without a separate sign-in</li>
+<li>Let your Claude organization sign members in to Panoptes without a separate sign-in</li>
 <li>Replace any Claude issuers your account trusts today</li>`
     : `<li>Intelligence data from 1396 attributed providers</li>
 <li>Real-time news &amp; events</li>
@@ -228,11 +228,11 @@ export function consentPage(params, nonce, errorMsg = '', { apiKeyMode = false }
 <li>Weather alerts, earthquakes &amp; natural disasters</li>
 <li>Geopolitical risk indicators &amp; conflict data</li>
 <li>Markets: stocks, commodities, crypto &amp; FX</li>`;
-  const keyHint = chatgpt ? '' : '\n<p class="hint">No key? <a href="https://app.penoptes.space/access" target="_blank" rel="noopener">Enter one at app.penoptes.space/access &#x2192;</a></p>';
-  const footerKeyLink = chatgpt ? '' : ' &middot; <a href="https://app.penoptes.space/access" target="_blank" rel="noopener">Get an API key &#x2192;</a>';
+  const keyHint = chatgpt ? '' : '\n<p class="hint">No key? <a href="https://app.panoptes.space/access" target="_blank" rel="noopener">Enter one at app.panoptes.space/access &#x2192;</a></p>';
+  const footerKeyLink = chatgpt ? '' : ' &middot; <a href="https://app.panoptes.space/access" target="_blank" rel="noopener">Get an API key &#x2192;</a>';
   return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Authorize &#x2014; Penoptes MCP</title>
+<title>Authorize &#x2014; Panoptes MCP</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:ui-monospace,'SF Mono','Cascadia Code',monospace;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
@@ -272,7 +272,7 @@ button:disabled{opacity:.5;cursor:default}
 .footer a:hover{color:#555}
 </style></head>
 <body>
-<a href="https://app.penoptes.space" class="wm-logo" target="_blank" rel="noopener">${GLOBE_SVG}<span class="wm-logo-text">Penoptes MCP</span></a>
+<a href="https://app.panoptes.space" class="wm-logo" target="_blank" rel="noopener">${GLOBE_SVG}<span class="wm-logo-text">Panoptes MCP</span></a>
 <div class="card">
 <div class="client-hd">
 <div class="client-name">${escapeHtml(headline)}</div>
@@ -285,9 +285,9 @@ ${clientHostLine}
 ${scopeItems}
 </ul>
 <hr>${apiKeyMode ? '' : `
-<a id="pc" class="pro-cta" href="${escapeHtml(proCtaHref)}">Sign in to Penoptes</a>
+<a id="pc" class="pro-cta" href="${escapeHtml(proCtaHref)}">Sign in to Panoptes</a>
 <p class="cta-note">${ctaNote}</p>`}${emaSetup ? '' : `
-${apiKeyMode ? '' : '<div class="disclosure" id="dt"><a id="tk" role="button" tabindex="0">Use API key instead</a></div>\n'}<form id="cf" method="POST" action="https://api.penoptes.space/oauth/authorize" style="${apiKeyMode ? '' : 'display:none;margin-top:1.25rem'}">
+${apiKeyMode ? '' : '<div class="disclosure" id="dt"><a id="tk" role="button" tabindex="0">Use API key instead</a></div>\n'}<form id="cf" method="POST" action="https://api.panoptes.space/oauth/authorize" style="${apiKeyMode ? '' : 'display:none;margin-top:1.25rem'}">
 <input type="hidden" name="_nonce" id="nn" value="${escapeHtml(nonce)}">
 <input type="hidden" name="_js" id="jf" value="">
 <label for="api_key">API Key</label>
@@ -295,9 +295,9 @@ ${apiKeyMode ? '' : '<div class="disclosure" id="dt"><a id="tk" role="button" ta
 <p class="error" id="ke"${errorMsg ? '' : ' style="display:none"'}>${errorMsg ? escapeHtml(errorMsg) : ''}</p>
 <button type="submit" id="ab">Authorize</button>
 </form>${apiKeyMode ? `
-<div class="disclosure"><a id="pc" href="${escapeHtml(proCtaHref)}">Sign in with your Penoptes account instead</a></div>` : ''}`}
+<div class="disclosure"><a id="pc" href="${escapeHtml(proCtaHref)}">Sign in with your Panoptes account instead</a></div>` : ''}`}
 </div>
-<p class="footer"><a href="https://app.penoptes.space" target="_blank" rel="noopener">penoptes.space</a>${footerKeyLink}</p>
+<p class="footer"><a href="https://app.panoptes.space" target="_blank" rel="noopener">panoptes.space</a>${footerKeyLink}</p>
 <script>(function(){function showForm(){var f=document.getElementById('cf');if(f)f.style.display='';var d=document.getElementById('dt');if(d)d.style.display='none';var k=document.getElementById('api_key');if(k){k.required=true;try{k.focus();}catch(e){}}}var em=document.getElementById('ke');if(em&&em.textContent&&em.textContent.length>0){showForm();}if(window.location.hash==='#api-key'){showForm();}var tk=document.getElementById('tk');if(tk){tk.addEventListener('click',function(e){e.preventDefault();showForm();});tk.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showForm();}});}var cf=document.getElementById('cf');if(cf){cf.addEventListener('submit',function(e){e.preventDefault();var jf=document.getElementById('jf');if(jf)jf.value='1';var b=document.getElementById('ab');b.disabled=true;b.textContent='Authorizing…';var d=new URLSearchParams(new FormData(e.target));fetch('/oauth/authorize',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d}).then(function(r){var c=r.headers.get('Content-Type')||'';if(c.indexOf('json')>=0)return r.json().then(function(j){if(j.location){window.location.replace(j.location);return;}if(j.error==='invalid_key'||j.error==='temporarily_unavailable'){var n=document.getElementById('nn');if(n)n.value=j.nonce||'';var pc=document.getElementById('pc');if(pc&&j.nonce)pc.href=pc.href.replace(/nonce=[^&]*/,'nonce='+encodeURIComponent(j.nonce));var em2=document.getElementById('ke');if(em2){em2.textContent=j.message||'Invalid API key. Please check and try again.';em2.style.display='';}showForm();}b.disabled=false;b.textContent='Authorize';});return r.text().then(function(h){document.open();document.write(h);document.close();});}).catch(function(){b.disabled=false;b.textContent='Authorize';});});}})();</script>
 </body></html>`, { status: 200, headers: PAGE_HEADERS });
 }
@@ -369,7 +369,7 @@ export default async function handler(req) {
   if (method === 'POST') {
     // Origin validation: allow the hosts that actually serve the app (the consent
     // page is served host-derived — apex/www/api/variant — so a same-origin JS
-    // fetch or the native form POST to api.penoptes.space arrives with any of
+    // fetch or the native form POST to api.panoptes.space arrives with any of
     // those Origins), plus absent origin (server/CLI) and 'null' (WebView with
     // opaque/sandboxed origin). The enumerated list, not WM_ORIGIN's any-label
     // wildcard: vendor CNAMEs such as clerk.* are not ours to trust. CSRF nonce
@@ -504,7 +504,7 @@ export default async function handler(req) {
       return htmlError('Session Mismatch', 'This authorization was started in a different browser. Please start over from your MCP client in this browser.');
     }
 
-    // Express setup needs an admin's Penoptes sign-in (/mcp-grant); an API
+    // Express setup needs an admin's Panoptes sign-in (/mcp-grant); an API
     // key proves no account role.
     if (nonceData.requested_scope === EMA_SETUP_SCOPE) {
       return htmlError('Sign-In Required', 'Enterprise Managed Auth setup needs an Enterprise account admin to sign in. Start setup again from Claude.');

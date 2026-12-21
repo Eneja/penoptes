@@ -1,6 +1,6 @@
 {
   "capturedAt": "2026-11-02T09:49:57.085Z",
-  "url": "https://app.penoptes.space/api/supply-chain/v1/get-chokepoint-status",
+  "url": "https://app.panoptes.space/api/supply-chain/v1/get-chokepoint-status",
   "body": {
     "chokepoints": [
       {

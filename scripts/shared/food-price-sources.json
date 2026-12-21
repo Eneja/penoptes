@@ -541,7 +541,7 @@
     "maxFetchAgeDays": 45,
     "maxContentAgeDays": 100,
     "fetchBudgetMs": 45000,
-    "attribution": "General Authority for Statistics (GASTAT), Kingdom of Saudi Arabia, monthly average prices of goods and services, food and beverages. Official source credited under the GASTAT Use Policy; Penoptes tidies item labels and units. Kingdom-wide averages in SAR; some items are named brands."
+    "attribution": "General Authority for Statistics (GASTAT), Kingdom of Saudi Arabia, monthly average prices of goods and services, food and beverages. Official source credited under the GASTAT Use Policy; Panoptes tidies item labels and units. Kingdom-wide averages in SAR; some items are named brands."
   },
   {
     "id": "insee",

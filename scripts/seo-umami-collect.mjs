@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Collect referral aggregates for penoptes.space from the self-hosted Umami
+ * Collect referral aggregates for panoptes.space from the self-hosted Umami
  * API, and write a dated snapshot plus a markdown summary beside the Search
  * Console and Bing snapshots (#10024).
  *
@@ -63,7 +63,7 @@ import { markdownCell, percent, queryCell } from './seo-gsc-collect.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const UMAMI_ORIGIN = 'https://abacus.penoptes.space';
+const UMAMI_ORIGIN = 'https://abacus.panoptes.space';
 /** The tracked site, as `UMAMI_WEBSITE_ID` in src/services/analytics.ts. */
 export const UMAMI_WEBSITE_ID = 'e8800335-c853-46a8-8497-c993ed2f58bc';
 export const ENDPOINTS = Object.freeze({
@@ -187,7 +187,7 @@ const GOOGLE_SEARCH_AI_REASON = 'Google AI Overviews and AI Mode send the same g
  * except the `google.<tld>` and `yandex.<tld>` patterns, which name a TLD set.
  */
 const FAMILY_RULES = Object.freeze([
-  ['internal', ['penoptes.space', 'localhost', '127.0.0.1', 'local']],
+  ['internal', ['panoptes.space', 'localhost', '127.0.0.1', 'local']],
   ['chatgpt', ['chatgpt.com', 'chat.openai.com']],
   ['perplexity', ['perplexity.ai']],
   ['claude', ['claude.ai']],
@@ -268,7 +268,7 @@ const UNMAPPED_PATH_PLACEHOLDER = '/unmapped';
 function classifyRawLandingPath(path) {
   if (path === '') return OTHER_FAMILY;
   try {
-    return classifyUrl(`https://app.penoptes.space${path}`).family;
+    return classifyUrl(`https://app.panoptes.space${path}`).family;
   } catch {
     return OTHER_FAMILY;
   }

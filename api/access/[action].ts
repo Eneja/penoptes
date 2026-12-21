@@ -1,5 +1,5 @@
 /**
- * Penoptes access endpoints.
+ * Panoptes access endpoints.
  *
  * GET  /api/access/config  public Clerk publishable key for the access pages
  * GET  /api/access/status  who the caller is and whether they have access
@@ -15,7 +15,7 @@ import {
   decideAccess,
   userHasAccess,
   validateGuestKey,
-} from '../../server/_shared/penoptes-access';
+} from '../../server/_shared/panoptes-access';
 // @ts-expect-error JS module without declarations.
 import { checkRateLimit } from '../_rate-limit.js';
 
@@ -59,12 +59,12 @@ async function convexAccess(payload: Record<string, unknown>): Promise<{ status:
   const secret = process.env.CONVEX_SERVER_SHARED_SECRET ?? '';
   if (!siteUrl || !secret) return { status: 503, body: { error: 'Access service is not configured' } };
   try {
-    const response = await fetch(`${siteUrl}/api/internal-penoptes-access`, {
+    const response = await fetch(`${siteUrl}/api/internal-panoptes-access`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-convex-shared-secret': secret,
-        'User-Agent': 'penoptes-access/1.0',
+        'User-Agent': 'panoptes-access/1.0',
       },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(8_000),
@@ -78,7 +78,7 @@ async function convexAccess(payload: Record<string, unknown>): Promise<{ status:
 
 function guestCookie(request: Request, value: string, maxAge: number): string {
   const host = (request.headers.get('host') ?? new URL(request.url).hostname).toLowerCase().split(':')[0] ?? '';
-  const domain = host === 'penoptes.space' || host.endsWith('.penoptes.space') ? '; Domain=.penoptes.space' : '';
+  const domain = host === 'panoptes.space' || host.endsWith('.panoptes.space') ? '; Domain=.panoptes.space' : '';
   const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
   return `${GUEST_KEY_COOKIE}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}${domain}; HttpOnly${secure}; SameSite=Lax`;
 }
@@ -111,7 +111,7 @@ export default async function handler(request: Request): Promise<Response> {
   if (!sameOrigin(request)) return json({ error: 'Cross-site request refused' }, 403);
 
   const limited = await checkRateLimit(request, {}, {
-    scope: `penoptes-access-${action}`,
+    scope: `panoptes-access-${action}`,
     limit: 20,
     window: '60 s',
   });

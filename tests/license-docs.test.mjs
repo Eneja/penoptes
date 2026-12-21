@@ -52,7 +52,7 @@ describe('project license docs', () => {
     const license = readFileSync(join(root, 'LICENSE'), 'utf8');
     const firstContentLine = license.split('\n').find((line) => line.trim().length > 0);
     const agplEnd = license.indexOf('END OF TERMS AND CONDITIONS');
-    const projectHeader = license.indexOf('Penoptes — Real-time global intelligence dashboard');
+    const projectHeader = license.indexOf('Panoptes — Real-time global intelligence dashboard');
     const projectCopyright = license.indexOf('Copyright (C) 2026 Elie Habib');
     const projectNotice = license.indexOf('\nThis program is free software:');
 
@@ -94,7 +94,7 @@ describe('project license docs', () => {
     );
     assert.match(
       license,
-      /does not grant rights to use the Penoptes name, logo, visual identity, or official project branding/i,
+      /does not grant rights to use the Panoptes name, logo, visual identity, or official project branding/i,
       'license docs must separate trademark rights from AGPL code rights',
     );
   });
@@ -159,8 +159,8 @@ describe('project license docs', () => {
     for (const { relativePath, sourceNoticePattern } of documents) {
       const text = readFileSync(join(root, relativePath), 'utf8');
 
-      assert.match(text, /(?:Attribution to Penoptes|Penoptes attribution) is optional/i);
-      assert.match(text, /"Source: Penoptes" or "via Penoptes" is sufficient/i);
+      assert.match(text, /(?:Attribution to Panoptes|Panoptes attribution) is optional/i);
+      assert.match(text, /"Source: Panoptes" or "via Panoptes" is sufficient/i);
       assert.match(text, sourceNoticePattern);
     }
   });

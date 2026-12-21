@@ -38,9 +38,9 @@ process.env.WIDGET_AGENT_HEALTH_TIMEOUT_MS = '50';
 process.env.WIDGET_AGENT_CONNECT_TIMEOUT_MS = '50';
 
 const ENVELOPE_URL_PREFIX = 'https://sentry.test/api/12345/envelope';
-const RELAY_POST_URL = 'https://proxy.penoptes.space/widget-agent';
-const RELAY_HEALTH_URL = 'https://proxy.penoptes.space/widget-agent/health';
-const ORIGIN = 'https://app.penoptes.space';
+const RELAY_POST_URL = 'https://proxy.panoptes.space/widget-agent';
+const RELAY_HEALTH_URL = 'https://proxy.panoptes.space/widget-agent/health';
+const ORIGIN = 'https://app.panoptes.space';
 
 const { default: handler, __setWidgetAgentSpendDepsForTests } = await import('../api/widget-agent.ts');
 __setWidgetAgentSpendDepsForTests({
@@ -119,7 +119,7 @@ function installFetch(behaviour: RelayBehaviour): { envelopeHits: () => number }
 }
 
 function postRequest(): Request {
-  return new Request('https://app.penoptes.space/api/widget-agent', {
+  return new Request('https://app.panoptes.space/api/widget-agent', {
     method: 'POST',
     headers: {
       Origin: ORIGIN,
@@ -131,7 +131,7 @@ function postRequest(): Request {
 }
 
 function getRequest(): Request {
-  return new Request('https://app.penoptes.space/api/widget-agent', {
+  return new Request('https://app.panoptes.space/api/widget-agent', {
     method: 'GET',
     headers: { Origin: ORIGIN, 'X-WorldMonitor-Key': 'browser-test-key' },
   });
@@ -149,7 +149,7 @@ describe('widget-agent relay failure boundary (#7204)', () => {
   it('answers a rejected relay POST with a CORS-correct 503, not an opaque throw', async () => {
     const { envelopeHits } = installFetch({
       kind: 'reject',
-      error: Object.assign(new Error('getaddrinfo ENOTFOUND proxy.penoptes.space'), { name: 'TypeError' }),
+      error: Object.assign(new Error('getaddrinfo ENOTFOUND proxy.panoptes.space'), { name: 'TypeError' }),
     });
 
     const res = await run(postRequest());

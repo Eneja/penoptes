@@ -596,7 +596,7 @@ export const DASHBOARD_SEARCH_TITLE_MAX_CHARS = 160;
 export const DASHBOARD_SEARCH_SUBTITLE_MAX_CHARS = 180;
 
 export const WEBMCP_UNSUPPORTED_CANCELLATION_MESSAGE =
-  'This browser cannot cancel work already running in the page, so Penoptes '
+  'This browser cannot cancel work already running in the page, so Panoptes '
   + 'will not run tools whose effects can outlive cancellation. Read-only and '
   + 'reversible view-state dashboard tools still work.';
 
@@ -833,43 +833,43 @@ export function createWebMcpBindingsGate(
 }
 
 export const TOOL_FAILURE_MESSAGES: Record<WebMcpSpaToolName, string> = {
-  openCountryBrief: 'Penoptes could not open that country brief.',
-  openSearch: 'Penoptes could not open search.',
-  get_dashboard_context: 'Penoptes could not read dashboard context.',
-  list_map_layers: 'Penoptes could not list map layers.',
-  list_dashboard_panels: 'Penoptes could not list dashboard panels.',
-  switch_monitor: 'Penoptes could not switch monitors.',
-  open_settings: 'Penoptes could not open settings.',
-  open_alerts: 'Penoptes could not open alerts.',
-  open_dashboard_panel: 'Penoptes could not open that dashboard panel.',
-  set_panel_enabled: 'Penoptes could not update that dashboard panel.',
-  get_panel_layout: 'Penoptes could not read the panel layout.',
-  set_panel_collapsed: 'Penoptes could not update that panel collapse state.',
-  move_panel: 'Penoptes could not move that panel.',
-  set_panel_fullscreen: 'Penoptes could not update that panel fullscreen state.',
-  set_map_view: 'Penoptes could not move the map.',
-  set_map_layers: 'Penoptes could not update map layers.',
-  set_time_range: 'Penoptes could not set the map time range.',
-  focus_country: 'Penoptes could not focus that country.',
-  set_map_mode: 'Penoptes could not switch the map mode.',
-  search_dashboard: 'Penoptes could not search the dashboard.',
-  open_search_result: 'Penoptes could not open that search result.',
-  list_dashboard_tabs: 'Penoptes could not list dashboard tabs.',
-  select_dashboard_tab: 'Penoptes could not select that dashboard tab.',
-  create_dashboard_tab: 'Penoptes could not create that dashboard tab.',
-  rename_dashboard_tab: 'Penoptes could not rename that dashboard tab.',
-  delete_dashboard_tab: 'Penoptes could not delete that dashboard tab.',
-  list_mission_presets: 'Penoptes could not list mission presets.',
-  apply_mission_preset: 'Penoptes could not apply that mission preset.',
-  open_mission_picker: 'Penoptes could not open the mission picker.',
-  list_followed_countries: 'Penoptes could not list followed countries.',
-  set_country_followed: 'Penoptes could not update that followed country.',
-  get_access_context: 'Penoptes could not read access context.',
-  open_sign_in: 'Penoptes could not open sign-in.',
-  open_investigation: 'Penoptes could not open that investigation War Room.',
-  pin_investigation_panel: 'Penoptes could not update that pinned investigation.',
-  set_investigation_tripwire: 'Penoptes could not update that tripwire subscription.',
-  vote_investigation: 'Penoptes could not submit that investigation vote.',
+  openCountryBrief: 'Panoptes could not open that country brief.',
+  openSearch: 'Panoptes could not open search.',
+  get_dashboard_context: 'Panoptes could not read dashboard context.',
+  list_map_layers: 'Panoptes could not list map layers.',
+  list_dashboard_panels: 'Panoptes could not list dashboard panels.',
+  switch_monitor: 'Panoptes could not switch monitors.',
+  open_settings: 'Panoptes could not open settings.',
+  open_alerts: 'Panoptes could not open alerts.',
+  open_dashboard_panel: 'Panoptes could not open that dashboard panel.',
+  set_panel_enabled: 'Panoptes could not update that dashboard panel.',
+  get_panel_layout: 'Panoptes could not read the panel layout.',
+  set_panel_collapsed: 'Panoptes could not update that panel collapse state.',
+  move_panel: 'Panoptes could not move that panel.',
+  set_panel_fullscreen: 'Panoptes could not update that panel fullscreen state.',
+  set_map_view: 'Panoptes could not move the map.',
+  set_map_layers: 'Panoptes could not update map layers.',
+  set_time_range: 'Panoptes could not set the map time range.',
+  focus_country: 'Panoptes could not focus that country.',
+  set_map_mode: 'Panoptes could not switch the map mode.',
+  search_dashboard: 'Panoptes could not search the dashboard.',
+  open_search_result: 'Panoptes could not open that search result.',
+  list_dashboard_tabs: 'Panoptes could not list dashboard tabs.',
+  select_dashboard_tab: 'Panoptes could not select that dashboard tab.',
+  create_dashboard_tab: 'Panoptes could not create that dashboard tab.',
+  rename_dashboard_tab: 'Panoptes could not rename that dashboard tab.',
+  delete_dashboard_tab: 'Panoptes could not delete that dashboard tab.',
+  list_mission_presets: 'Panoptes could not list mission presets.',
+  apply_mission_preset: 'Panoptes could not apply that mission preset.',
+  open_mission_picker: 'Panoptes could not open the mission picker.',
+  list_followed_countries: 'Panoptes could not list followed countries.',
+  set_country_followed: 'Panoptes could not update that followed country.',
+  get_access_context: 'Panoptes could not read access context.',
+  open_sign_in: 'Panoptes could not open sign-in.',
+  open_investigation: 'Panoptes could not open that investigation War Room.',
+  pin_investigation_panel: 'Panoptes could not update that pinned investigation.',
+  set_investigation_tripwire: 'Panoptes could not update that tripwire subscription.',
+  vote_investigation: 'Panoptes could not submit that investigation vote.',
 };
 
 export class SafeWebMcpError extends Error {
@@ -1032,7 +1032,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.openSearch,
       title: 'Open Search',
       description:
-        'Open the global search command palette so the user can find countries, signals, alerts, and other entities tracked by Penoptes.',
+        'Open the global search command palette so the user can find countries, signals, alerts, and other entities tracked by Panoptes.',
       inputSchema: {
         type: 'object',
         properties: {},
@@ -1193,7 +1193,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.openDashboardPanel,
       title: 'Open Dashboard Panel',
       description:
-        'Open and scroll to an already-live, currently enabled dashboard panel through the same entitlement-aware control path used by Penoptes. For the commodities panel, tab can also select commodities, physical, fx, or xau through the same tab path used by a person. Disabled panels return panel_disabled. Use set_panel_enabled to change whether a catalog panel is enabled; this tool does not enable panels itself.',
+        'Open and scroll to an already-live, currently enabled dashboard panel through the same entitlement-aware control path used by Panoptes. For the commodities panel, tab can also select commodities, physical, fx, or xau through the same tab path used by a person. Disabled panels return panel_disabled. Use set_panel_enabled to change whether a catalog panel is enabled; this tool does not enable panels itself.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -1406,7 +1406,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.setMapLayers,
       title: 'Set Map Layers',
       description:
-        'Enable or disable explicit visible map layers through Penoptes’s variant, renderer, and entitlement-aware control path.',
+        'Enable or disable explicit visible map layers through Panoptes’s variant, renderer, and entitlement-aware control path.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -1494,7 +1494,7 @@ export function buildWebMcpTools(
       name: WEBMCP_SPA_TOOL.searchDashboard,
       title: 'Search Dashboard',
       description:
-        'Search the current Penoptes country, signal, map, panel, finance, and action indexes without opening the command palette or changing the dashboard. executable is true only when live dashboard state and this host’s cancellation support both allow the bound effect.',
+        'Search the current Panoptes country, signal, map, panel, finance, and action indexes without opening the command palette or changing the dashboard. executable is true only when live dashboard state and this host’s cancellation support both allow the bound effect.',
       inputSchema: {
         type: 'object',
         properties: {

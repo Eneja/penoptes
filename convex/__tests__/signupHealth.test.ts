@@ -472,7 +472,7 @@ describe("checkSignupCollapse", () => {
       notified: "alert",
     });
     expect(bodies).toHaveLength(1);
-    expect(bodies[0].to).toEqual(["elie@penoptes.space"]);
+    expect(bodies[0].to).toEqual(["elie@panoptes.space"]);
     expect(bodies[0].subject).toContain("Sign-ups collapsed");
     expect(bodies[0].html).toMatch(/^<!DOCTYPE html>/);
     expect(bodies[0].html).toContain("2 new accounts");
@@ -592,7 +592,7 @@ describe("checkSignupCollapse", () => {
     const t = convexTest(schema, modules);
     await seedUsers(t, windowEnd, 24, 1);
     await t.run((ctx) => ctx.db.insert("emailSuppressions", {
-      normalizedEmail: "elie@penoptes.space",
+      normalizedEmail: "elie@panoptes.space",
       reason: "bounce",
       suppressedAt: NOW - DAY,
     }));

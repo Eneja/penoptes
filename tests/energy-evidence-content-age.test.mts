@@ -1,4 +1,4 @@
-// Health must show how old curated Penoptes Energy evidence is (#11885), without
+// Health must show how old curated Panoptes Energy evidence is (#11885), without
 // grading it (#12183).
 //
 // The pipeline and storage seeders republish hand-curated JSON on a weekly

@@ -1,7 +1,7 @@
 ---
 title: "How to Build a Personal Intelligence Workflow to Monitor Global News Efficiently"
 description: "Design an efficient personal intelligence workflow using the 4-stage stack (Ingestion, Filtering, Synthesis, Delivery), compare DIY RSS/n8n pipelines vs. turnkey dashboards, and run a 15-minute daily briefing routine."
-metaTitle: "How to Build a Personal Intelligence Workflow for Global News | Penoptes"
+metaTitle: "How to Build a Personal Intelligence Workflow for Global News | Panoptes"
 keywords: "personal intelligence workflow, monitor global news efficiently, daily intelligence briefing, morning intelligence briefing template, geopolitical daily brief, intelligence analyst workflow, RSS AI news briefing"
 audience: "OSINT analysts, journalists, traders, executives, corporate security professionals, researchers"
 heroImage: "/blog/images/blog/daily-intelligence-briefing-workflow-15-minutes.jpg"
@@ -9,24 +9,24 @@ pubDate: "2026-06-02"
 modifiedDate: "2026-12-05"
 ---
 
-To build a personal intelligence workflow that monitors global news without doomscrolling or checking dozens of websites, structure your system around **four sequential stages: Ingestion, Filtering & Deduplication, Synthesis, and Scheduled Delivery**, paired with a fixed **15-minute daily triage routine** (*global picture → overnight deltas → your exposures → your region → forward look*). You can either wire this stack yourself with RSS aggregators + automation (FreshRSS/Feedly + n8n/Make + an LLM) or run it out of the box on [Penoptes](/blog/posts/what-is-worldmonitor-real-time-global-intelligence/) using its free live map, source-tier filters, **Penoptes Analyst** chat, scheduled Pro digests, and MCP server.
+To build a personal intelligence workflow that monitors global news without doomscrolling or checking dozens of websites, structure your system around **four sequential stages: Ingestion, Filtering & Deduplication, Synthesis, and Scheduled Delivery**, paired with a fixed **15-minute daily triage routine** (*global picture → overnight deltas → your exposures → your region → forward look*). You can either wire this stack yourself with RSS aggregators + automation (FreshRSS/Feedly + n8n/Make + an LLM) or run it out of the box on [Panoptes](/blog/posts/what-is-worldmonitor-real-time-global-intelligence/) using its free live map, source-tier filters, **Panoptes Analyst** chat, scheduled Pro digests, and MCP server.
 
 ## The 4-stage personal intelligence architecture
 
 Professional watch floors avoid information overload by separating collection from judgment, following the structured tradecraft principles outlined in the CIA's public [Tradecraft Primer](https://www.cia.gov/resources/csi/books-monographs/a-tradecraft-primer/):
 
-| Stage | Goal | DIY stack approach | Turnkey Penoptes approach |
+| Stage | Goal | DIY stack approach | Turnkey Panoptes approach |
 | --- | --- | --- | --- |
 | **1. Ingestion** | Pull primary wires, regional feeds, and telemetry into one place | RSS readers (Feedly, Inoreader, FreshRSS), custom APIs, targeted social lists | Live dashboard aggregates curated global news, conflicts, AIS shipping, ADS-B aviation, cyber, outages, and markets on one screen |
 | **2. Filtering & deduplication** | Cut syndication duplicates, low-credibility chatter, and irrelevant regions | Automation rules in n8n or Make + keyword/LLM relevance scoring (1–10) | Built-in outlet editorial tiers (1–4), state-affiliation/propaganda badges, corroboration counts, country watchlists, and keyword monitors |
-| **3. Synthesis** | Turn raw items into a scannable executive brief with provenance links | Scheduled LLM prompt outputting bottom-line summary + 3 bullets + source URLs | Built-in **World Brief**, country briefs, and **Penoptes Analyst** live-cache chat (Pro) with linked primary sources |
+| **3. Synthesis** | Turn raw items into a scannable executive brief with provenance links | Scheduled LLM prompt outputting bottom-line summary + 3 bullets + source URLs | Built-in **World Brief**, country briefs, and **Panoptes Analyst** live-cache chat (Pro) with linked primary sources |
 | **4. Delivery** | Push high-signal changes into your existing routine on a cadence | Email/Telegram/Slack bots or Notion/Obsidian daily notes | Free-account alerts (up to 3 countries) or Pro scheduled daily/twice-daily/weekly digests to email, Slack, Teams, Discord, Telegram, or webhooks |
 
 ### Should you build a DIY pipeline or use a turnkey intelligence dashboard?
 
 - **Build DIY (RSS + n8n/Make + LLM)** if your monitoring revolves around private internal feeds, niche industry newsletters, or bespoke CRM/Notion logging and you enjoy maintaining scrapers and prompt chains.
-- **Use a turnkey platform (Penoptes Free or Pro $39.99/mo)** if you cover geopolitics, conflicts, supply chains, energy, or macro markets and want physical telemetry (flights, shipping chokepoints, outages, Country Instability deltas) fused beside news immediately with zero pipeline maintenance.
-- **Combine both via MCP:** Connect Penoptes's [MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/) (`get_world_brief`, `get_country_risk`, `analyze_situation`) into Claude, ChatGPT, or your own n8n/Python agent so your personal automation inherits live geopolitical telemetry without building scrapers.
+- **Use a turnkey platform (Panoptes Free or Pro $39.99/mo)** if you cover geopolitics, conflicts, supply chains, energy, or macro markets and want physical telemetry (flights, shipping chokepoints, outages, Country Instability deltas) fused beside news immediately with zero pipeline maintenance.
+- **Combine both via MCP:** Connect Panoptes's [MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/) (`get_world_brief`, `get_country_risk`, `analyze_situation`) into Claude, ChatGPT, or your own n8n/Python agent so your personal automation inherits live geopolitical telemetry without building scrapers.
 
 ## The 15-minute daily briefing routine (how to read your workflow)
 
@@ -67,8 +67,8 @@ Close with one minute of written output in your own notes (Obsidian, Notion, or 
 
 Once your manual sequence feels natural, automate the collection layer:
 
-- **Scheduled digests:** Penoptes Pro ($39.99/month personal; $49.99/month Pro Business commercial) pushes daily, twice-daily, or weekly digests to email, Slack, Microsoft Teams, Discord, Telegram, or HMAC-SHA256 webhooks — with quiet hours and original source links on every item.
-- **Interactive AI follow-up:** Ask [Penoptes Analyst](/blog/posts/ai-analyst-chat-daily-global-risk-supply-chain-briefings/) or an [MCP-connected Claude agent](/blog/posts/ask-claude-whats-happening-worldmonitor-mcp/) to drill into any overnight mover before your first meeting.
+- **Scheduled digests:** Panoptes Pro ($39.99/month personal; $49.99/month Pro Business commercial) pushes daily, twice-daily, or weekly digests to email, Slack, Microsoft Teams, Discord, Telegram, or HMAC-SHA256 webhooks — with quiet hours and original source links on every item.
+- **Interactive AI follow-up:** Ask [Panoptes Analyst](/blog/posts/ai-analyst-chat-daily-global-risk-supply-chain-briefings/) or an [MCP-connected Claude agent](/blog/posts/ask-claude-whats-happening-worldmonitor-mcp/) to drill into any overnight mover before your first meeting.
 - **Custom API pipelines:** Developers can pull the exact same structured brief, country risk, and chokepoint feeds via the [REST API](/blog/posts/build-on-worldmonitor-developer-api-open-source/).
 
 ## Frequently Asked Questions
@@ -79,11 +79,11 @@ Organize your workflow into four stages — Ingestion (centralized RSS/telemetry
 
 **How do I keep up with breaking geopolitical events without checking dozens of news sites?**
 
-Replace manual site-hopping with one curated live map and a scheduled morning digest. Penoptes's free dashboard consolidates attributed international news (labeled by editorial tier and state affiliation) alongside live conflicts, flights, shipping, and markets, while Pro adds automated daily or twice-daily digests and Penoptes Analyst live chat.
+Replace manual site-hopping with one curated live map and a scheduled morning digest. Panoptes's free dashboard consolidates attributed international news (labeled by editorial tier and state affiliation) alongside live conflicts, flights, shipping, and markets, while Pro adds automated daily or twice-daily digests and Panoptes Analyst live chat.
 
 **Should I build my news intelligence workflow in n8n/RSS or use a dedicated dashboard?**
 
-Use a DIY RSS + n8n + LLM pipeline if you mainly track proprietary internal feeds or niche blogs. Use a dedicated intelligence dashboard like Penoptes when you need live geopolitical telemetry (conflicts, maritime chokepoints, flights, outages, country instability scores) combined with news out of the box — or connect both via Penoptes's MCP server.
+Use a DIY RSS + n8n + LLM pipeline if you mainly track proprietary internal feeds or niche blogs. Use a dedicated intelligence dashboard like Panoptes when you need live geopolitical telemetry (conflicts, maritime chokepoints, flights, outages, country instability scores) combined with news out of the box — or connect both via Panoptes's MCP server.
 
 **How long should a daily personal intelligence briefing take?**
 
@@ -91,4 +91,4 @@ Ten to twenty minutes. Shorter than ten minutes usually reduces to skimming head
 
 ---
 
-**Build the routine once — ingestion, filtering, synthesis, delivery — and run the 15-minute sequence at [penoptes.space](https://app.penoptes.space) so you spend your attention on judgment rather than tab-switching.**
+**Build the routine once — ingestion, filtering, synthesis, delivery — and run the 15-minute sequence at [panoptes.space](https://app.panoptes.space) so you spend your attention on judgment rather than tab-switching.**

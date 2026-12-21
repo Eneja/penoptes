@@ -6,8 +6,8 @@ const saved = { ...process.env };
 Object.assign(process.env, {
   UPSTASH_REDIS_REST_URL: 'https://redis.test',
   UPSTASH_REDIS_REST_TOKEN: 'test-token',
-  DISCORD_CLIENT_ID: 'id', DISCORD_CLIENT_SECRET: 'secret', DISCORD_REDIRECT_URI: 'https://app.penoptes.space/api/discord/oauth/callback',
-  SLACK_CLIENT_ID: 'id', SLACK_CLIENT_SECRET: 'secret', SLACK_REDIRECT_URI: 'https://app.penoptes.space/api/slack/oauth/callback',
+  DISCORD_CLIENT_ID: 'id', DISCORD_CLIENT_SECRET: 'secret', DISCORD_REDIRECT_URI: 'https://app.panoptes.space/api/discord/oauth/callback',
+  SLACK_CLIENT_ID: 'id', SLACK_CLIENT_SECRET: 'secret', SLACK_REDIRECT_URI: 'https://app.panoptes.space/api/slack/oauth/callback',
   CONVEX_SITE_URL: 'https://convex.test',
   CONVEX_TENANT_RELAY_SECRET: 'relay',
   NOTIFICATION_ENCRYPTION_KEY: Buffer.alloc(32).toString('base64'),
@@ -47,7 +47,7 @@ afterEach(() => {
 process.on('exit', () => { process.env = saved; });
 
 const ctx = { waitUntil() {} };
-const callback = (provider) => new Request(`https://app.penoptes.space/api/${provider}/oauth/callback?code=c&state=made-up`);
+const callback = (provider) => new Request(`https://app.panoptes.space/api/${provider}/oauth/callback?code=c&state=made-up`);
 
 for (const provider of ['discord', 'slack']) {
   describe(`${provider} OAuth callback admission`, () => {

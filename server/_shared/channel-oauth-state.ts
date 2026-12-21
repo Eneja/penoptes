@@ -28,7 +28,7 @@ export interface ChannelOAuthState {
 
 const COOKIE_MAX_AGE_SECONDS = 600; // matches the state TTL
 const BIND_VALUE_RE = /^[A-Za-z0-9_-]{43}$/;
-const DEFAULT_OPENER_ORIGIN = 'https://penoptes.space';
+const DEFAULT_OPENER_ORIGIN = 'https://panoptes.space';
 
 export function channelOAuthCookieName(provider: ChannelOAuthProvider): string {
   return `__Secure-wm_${provider}_oauth`;
@@ -51,7 +51,7 @@ function hashBindValue(provider: ChannelOAuthProvider, value: string): Promise<s
 
 function cookieDomainAttr(req: Request): string {
   const host = (req.headers.get('host') ?? new URL(req.url).host).toLowerCase().replace(/:\d+$/, '');
-  return host === 'penoptes.space' || host.endsWith('.penoptes.space') ? '; Domain=penoptes.space' : '';
+  return host === 'panoptes.space' || host.endsWith('.panoptes.space') ? '; Domain=panoptes.space' : '';
 }
 
 /** The trusted app origin that called `start`. */

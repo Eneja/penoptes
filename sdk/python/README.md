@@ -1,8 +1,8 @@
 # worldmonitor-sdk
 
-Official Python SDK for the [Penoptes](https://penoptes.space) global-intelligence API — country briefs, risk scores, conflict / cyber / market / news feeds, and every MCP tool, without writing an HTTP integration.
+Official Python SDK for the [Panoptes](https://panoptes.space) global-intelligence API — country briefs, risk scores, conflict / cyber / market / news feeds, and every MCP tool, without writing an HTTP integration.
 
-Stdlib-only (zero dependencies), MCP-first: the same design as the official [`worldmonitor` npm CLI](https://www.npmjs.com/package/worldmonitor). The [MCP server](https://app.penoptes.space/docs/mcp-overview) is the live, documented agent surface; a small REST escape hatch rounds it out.
+Stdlib-only (zero dependencies), MCP-first: the same design as the official [`worldmonitor` npm CLI](https://www.npmjs.com/package/worldmonitor). The [MCP server](https://app.panoptes.space/docs/mcp-overview) is the live, documented agent surface; a small REST escape hatch rounds it out.
 
 ## Install
 
@@ -24,7 +24,7 @@ client.call_tool("get_market_data", asset_class="crypto")  # any MCP tool
 client.get("/api/health")                    # raw REST GET
 ```
 
-`get_sources` is the sole credential-free, daily-quota-free data tool; anonymous calls use a separate fail-closed 10/minute/IP ceiling. Every other data-bearing `tools/call` needs an API key — get one at [app.penoptes.space/access](https://app.penoptes.space/access). Listing tools, prompts, and resources is public.
+`get_sources` is the sole credential-free, daily-quota-free data tool; anonymous calls use a separate fail-closed 10/minute/IP ceiling. Every other data-bearing `tools/call` needs an API key — get one at [app.panoptes.space/access](https://app.panoptes.space/access). Listing tools, prompts, and resources is public.
 
 ## Server-side projection
 
@@ -34,7 +34,7 @@ Every tool accepts an optional `jmespath` argument that projects the response se
 client.world_brief(jmespath="hotspots[].name")
 ```
 
-See the [JMESPath guide](https://app.penoptes.space/docs/mcp-jmespath) for worked examples.
+See the [JMESPath guide](https://app.panoptes.space/docs/mcp-jmespath) for worked examples.
 
 ## Errors
 
@@ -48,8 +48,8 @@ Both derive from `worldmonitor_sdk.WorldMonitorError`.
 | Constructor arg | Environment variable | Default |
 | --- | --- | --- |
 | `api_key` | `WORLDMONITOR_API_KEY` (or `WM_API_KEY`) | — |
-| `base_url` | `WORLDMONITOR_BASE_URL` | `https://api.penoptes.space` |
-| `mcp_url` | `WORLDMONITOR_MCP_URL` | `https://penoptes.space/mcp` |
+| `base_url` | `WORLDMONITOR_BASE_URL` | `https://api.panoptes.space` |
+| `mcp_url` | `WORLDMONITOR_MCP_URL` | `https://panoptes.space/mcp` |
 | `timeout` | — | `30.0` seconds |
 
-The source lives in [`sdk/python/`](https://github.com/Eneja/penoptes/tree/main/sdk/python) in the main repository. Docs: [penoptes.space/docs/sdks](https://app.penoptes.space/docs/sdks). License: MIT (thin client; the Penoptes platform itself remains AGPL-3.0).
+The source lives in [`sdk/python/`](https://github.com/Eneja/panoptes/tree/main/sdk/python) in the main repository. Docs: [panoptes.space/docs/sdks](https://app.panoptes.space/docs/sdks). License: MIT (thin client; the Panoptes platform itself remains AGPL-3.0).

@@ -67,7 +67,7 @@ const BING_ENDPOINT = 'https://ssl.bing.com/webmaster/api.svc/json';
  * the apex homepage URL, so page URLs are written without their scheme and
  * this exact string never needs to reach the output.
  */
-const BING_SITE_URL = 'https://penoptes.space/';
+const BING_SITE_URL = 'https://panoptes.space/';
 const METHODS = Object.freeze({
   traffic: 'GetRankAndTrafficStats',
   queries: 'GetQueryStats',

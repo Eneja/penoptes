@@ -1,22 +1,22 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Penoptes Intelligence Concierge",
-  "description": "Agent-facing concierge for Penoptes's live global-intelligence platform. Send a natural-language description of the data you need (markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy) and it routes you to the best-fit Penoptes MCP tools and REST operations, with auth guidance and a live data-freshness probe. The concierge itself is anonymous and quota-free; the data tools it routes to are served by the Penoptes MCP server.",
-  "url": "https://app.penoptes.space/a2a",
+  "name": "Panoptes Intelligence Concierge",
+  "description": "Agent-facing concierge for Panoptes's live global-intelligence platform. Send a natural-language description of the data you need (markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy) and it routes you to the best-fit Panoptes MCP tools and REST operations, with auth guidance and a live data-freshness probe. The concierge itself is anonymous and quota-free; the data tools it routes to are served by the Panoptes MCP server.",
+  "url": "https://app.panoptes.space/a2a",
   "preferredTransport": "JSONRPC",
   "supportedInterfaces": [
     {
-      "url": "https://app.penoptes.space/a2a",
+      "url": "https://app.panoptes.space/a2a",
       "protocolBinding": "JSONRPC",
       "protocolVersion": "0.3"
     }
   ],
   "version": "1.0.0",
-  "iconUrl": "https://penoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
-  "documentationUrl": "https://app.penoptes.space/docs/documentation",
+  "iconUrl": "https://panoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
+  "documentationUrl": "https://app.panoptes.space/docs/documentation",
   "provider": {
-    "organization": "Penoptes",
-    "url": "https://app.penoptes.space"
+    "organization": "Panoptes",
+    "url": "https://app.panoptes.space"
   },
   "capabilities": {
     "streaming": false,
@@ -30,7 +30,7 @@
     {
       "id": "route-to-tool",
       "name": "Capability discovery and tool routing",
-      "description": "Describe the intelligence data you need in plain language; returns the best-fit Penoptes MCP tools (from the live 100-tool catalog) plus the MCP/REST endpoints and auth needed to call them.",
+      "description": "Describe the intelligence data you need in plain language; returns the best-fit Panoptes MCP tools (from the live 100-tool catalog) plus the MCP/REST endpoints and auth needed to call them.",
       "tags": ["discovery", "routing", "mcp", "geopolitics", "markets", "supply-chain"],
       "examples": [
         "Which tool gives live shipping chokepoint status?",
@@ -41,7 +41,7 @@
     {
       "id": "check-data-freshness",
       "name": "Data freshness probe",
-      "description": "Ask whether Penoptes's data is fresh; returns the live seed-meta freshness envelope (cached_at + staleness) from the public, quota-free health surface.",
+      "description": "Ask whether Panoptes's data is fresh; returns the live seed-meta freshness envelope (cached_at + staleness) from the public, quota-free health surface.",
       "tags": ["health", "freshness", "monitoring"],
       "examples": ["Is the market data fresh right now?"]
     }

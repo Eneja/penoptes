@@ -4,8 +4,8 @@
  * VARIANT_PANEL_OVERRIDES renames shared panels per variant (finance's
  * insights panel is "AI Market Insights"). The panel header, the Settings
  * panel list and the search command deck each resolved the generic
- * `panels.<key>` locale string instead, so finance.penoptes.space and
- * energy.penoptes.space read "AI INSIGHTS" everywhere.
+ * `panels.<key>` locale string instead, so finance.panoptes.space and
+ * energy.panoptes.space read "AI INSIGHTS" everywhere.
  */
 
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';

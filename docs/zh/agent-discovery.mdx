@@ -1,22 +1,22 @@
 ---
 title: "智能体发现"
-description: "只需将任何 AI 智能体、代码生成工具或 MCP 客户端指向 penoptes.space 根 URL，即可通过标准化的 well-known 发现机制自动定位全部 REST API、OpenAPI 规范、MCP 服务器与 OAuth 端点，实现零配置的智能体集成、自动化调用与工具链接入。"
+description: "只需将任何 AI 智能体、代码生成工具或 MCP 客户端指向 panoptes.space 根 URL，即可通过标准化的 well-known 发现机制自动定位全部 REST API、OpenAPI 规范、MCP 服务器与 OAuth 端点，实现零配置的智能体集成、自动化调用与工具链接入。"
 ---
 
-Penoptes 的构建理念是**智能体原生**。一个自主智能体——Claude、Cursor、MCP 客户端，或你自己的 LangChain / LangGraph 工作流——可以从一个根 URL 开始，发现它所需的一切：REST 架构、MCP 传输、OAuth 流程、技能包和人类可读的简报。
+Panoptes 的构建理念是**智能体原生**。一个自主智能体——Claude、Cursor、MCP 客户端，或你自己的 LangChain / LangGraph 工作流——可以从一个根 URL 开始，发现它所需的一切：REST 架构、MCP 传输、OAuth 流程、技能包和人类可读的简报。
 
-无需任何先验知识。只需 `GET https://app.penoptes.space/`。
+无需任何先验知识。只需 `GET https://app.panoptes.space/`。
 
 ## 唯一需要记住的 URL
 
 ```
-https://app.penoptes.space/
+https://app.panoptes.space/
 ```
 
 HTTP 响应携带一个 [RFC 8288](https://datatracker.ietf.org/doc/html/rfc8288) `Link:` 头部，其 `rel` 值指向下方每一个机器可读的接口。一个跟随链接的智能体无需硬编码任何路径即可解析全貌。
 
 ```bash
-curl -sI https://app.penoptes.space/ | grep -i '^link:'
+curl -sI https://app.panoptes.space/ | grep -i '^link:'
 ```
 
 你会看到类似以下的条目：
@@ -29,7 +29,7 @@ Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+j
       </api/health?compact=1>; rel="status"; type="application/json",
       </.well-known/oauth-protected-resource>; rel="...oauth-protected-resource",
       </.well-known/oauth-authorization-server>; rel="...oauth-authorization-server",
-      </.well-known/mcp/server-card.json>; rel="mcp-server-card"; anchor="https://penoptes.space/mcp",
+      </.well-known/mcp/server-card.json>; rel="mcp-server-card"; anchor="https://panoptes.space/mcp",
       </.well-known/agent-skills/index.json>; rel="agent-skills-index"; type="application/json"
 ```
 
@@ -37,23 +37,23 @@ Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+j
 
 | 端点 | 标准 | 返回内容 |
 |---|---|---|
-| [`/.well-known/api-catalog`](https://penoptes.space/.well-known/api-catalog) | [RFC 9727](https://datatracker.ietf.org/doc/html/rfc9727) | JSON 链接集，打包了所有其他发现 URL——如果你只想要一次请求和一张地图，从这里开始 |
-| [`/openapi.yaml`](https://app.penoptes.space/openapi.yaml) | OpenAPI 3.1 | 单一打包规范，覆盖**所有** REST 服务（Conflict、Resilience、Market、Economic、Maritime、Aviation、Climate……）——可喂给任何代码生成器 |
-| [`/openapi.json`](https://app.penoptes.space/openapi.json) | OpenAPI 3.1 | 压缩 JSON 打包，面向只解析 JSON 的工具与扫描器。操作、参数、请求体与响应与 `/openapi.yaml` 完全一致；为控制在扫描器的响应体大小上限内，共享结构以 `$ref` 合并，并省略任何操作都无法引用到的组件 schema |
-| [`/.well-known/mcp/server-card.json`](https://penoptes.space/.well-known/mcp/server-card.json) | MCP | 传输方式（`streamableHttp`）、端点、OAuth 资源、作用域、流式、能力标志 |
-| [`/.well-known/mcp/server.json`](https://penoptes.space/.well-known/mcp/server.json) | MCP | 与 `server-card.json` 相同的载荷，使用较新的 well-known 文件名。这**不是**仓库根目录的 MCP 注册表 `server.json` |
+| [`/.well-known/api-catalog`](https://panoptes.space/.well-known/api-catalog) | [RFC 9727](https://datatracker.ietf.org/doc/html/rfc9727) | JSON 链接集，打包了所有其他发现 URL——如果你只想要一次请求和一张地图，从这里开始 |
+| [`/openapi.yaml`](https://app.panoptes.space/openapi.yaml) | OpenAPI 3.1 | 单一打包规范，覆盖**所有** REST 服务（Conflict、Resilience、Market、Economic、Maritime、Aviation、Climate……）——可喂给任何代码生成器 |
+| [`/openapi.json`](https://app.panoptes.space/openapi.json) | OpenAPI 3.1 | 压缩 JSON 打包，面向只解析 JSON 的工具与扫描器。操作、参数、请求体与响应与 `/openapi.yaml` 完全一致；为控制在扫描器的响应体大小上限内，共享结构以 `$ref` 合并，并省略任何操作都无法引用到的组件 schema |
+| [`/.well-known/mcp/server-card.json`](https://panoptes.space/.well-known/mcp/server-card.json) | MCP | 传输方式（`streamableHttp`）、端点、OAuth 资源、作用域、流式、能力标志 |
+| [`/.well-known/mcp/server.json`](https://panoptes.space/.well-known/mcp/server.json) | MCP | 与 `server-card.json` 相同的载荷，使用较新的 well-known 文件名。这**不是**仓库根目录的 MCP 注册表 `server.json` |
 | `/mcp/server-card` | MCP server-card 扩展 | 与 `server-card.json` 相同的载荷，位于每个服务器的位置（`<server URL>/server-card`）。在 `www` 上同样可用，并指向规范的 apex 传输地址 |
-| [`/.well-known/oauth-authorization-server`](https://api.penoptes.space/.well-known/oauth-authorization-server) | [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) | OAuth 2.1 授权服务器元数据（PKCE、DCR、令牌端点） |
-| [`/.well-known/oauth-protected-resource`](https://penoptes.space/.well-known/oauth-protected-resource) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | 其 `resource` 为站点源站本身（而非 MCP 端点）的资源元数据 |
-| [`/.well-known/oauth-protected-resource/mcp`](https://penoptes.space/.well-known/oauth-protected-resource/mcp) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | MCP 端点的资源元数据，其 `resource` 为 `https://penoptes.space/mcp`（已部署的 `/api/mcp` 路由在对应路径下有各自的文档） |
-| [`/.well-known/mcp/docs-server-card.json`](https://penoptes.space/.well-known/mcp/docs-server-card.json) | MCP | `/docs/mcp` 处**文档** MCP 服务器的服务器卡片（见下文）——与上面的数据服务器卡片相互独立 |
-| [`/.well-known/agent-card.json`](https://penoptes.space/.well-known/agent-card.json) | [A2A](https://a2a-protocol.org) | `/a2a` JSON-RPC 接待智能体的 Agent Card（见下文）——传输方式、协议版本、技能，无需认证 |
-| [`/.well-known/http-message-signatures-directory`](https://penoptes.space/.well-known/http-message-signatures-directory) | [RFC 9421](https://datatracker.ietf.org/doc/html/rfc9421) / Web Bot Auth | Ed25519 公钥目录（`application/http-message-signatures-directory+json`），供第三方验证源自 Penoptes 的签名自动化请求。密钥携带滚动 24 小时 `nbf`/`exp` 窗口；缓存 `public, max-age=3600` |
-| [`/.well-known/agent-skills/index.json`](https://penoptes.space/.well-known/agent-skills/index.json) | （自定义） | 预打包智能体技能索引（`fetch-country-brief`、`fetch-resilience-score`……）——每个技能都是一份自包含的配方 |
-| [`/plugin.json`](https://app.penoptes.space/plugin.json) | [Agent Plugins 1.0.0](https://agent-plugins.org/specification) | Penoptes 智能体插件清单（`name: worldmonitor`）。GitHub 仓库即插件包：根目录 `plugin.json`、`mcp.json` 与常规 `skills/*/SKILL.md` 文件（不是 git 符号链接——Windows 检出和 zip 解压仍能得到 YAML 前置元数据）。插件配方与 well-known 目录一致，只是 REST 示例使用公开站点源 `https://app.penoptes.space` |
-| [`/llms.txt`](https://app.penoptes.space/llms.txt) | [llmstxt.org](https://llmstxt.org) | LLM 友好的 markdown 简报——概述、能力、链接 |
-| [`/llms-full.txt`](https://app.penoptes.space/llms-full.txt) | （扩展） | 完整 LLM 语料：产品简报，外加内联的术语表、咽喉点方法论与解说、国家韧性指数方法论、更正日志，以及已发布的排名快照 |
-| [`/api/health?compact=1`](https://api.penoptes.space/api/health?compact=1) | （自定义） | 公开平台可用性，以及按密钥的问题、种子新鲜度和记录计数——智能体可据此门控抓取 |
+| [`/.well-known/oauth-authorization-server`](https://api.panoptes.space/.well-known/oauth-authorization-server) | [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) | OAuth 2.1 授权服务器元数据（PKCE、DCR、令牌端点） |
+| [`/.well-known/oauth-protected-resource`](https://panoptes.space/.well-known/oauth-protected-resource) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | 其 `resource` 为站点源站本身（而非 MCP 端点）的资源元数据 |
+| [`/.well-known/oauth-protected-resource/mcp`](https://panoptes.space/.well-known/oauth-protected-resource/mcp) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | MCP 端点的资源元数据，其 `resource` 为 `https://panoptes.space/mcp`（已部署的 `/api/mcp` 路由在对应路径下有各自的文档） |
+| [`/.well-known/mcp/docs-server-card.json`](https://panoptes.space/.well-known/mcp/docs-server-card.json) | MCP | `/docs/mcp` 处**文档** MCP 服务器的服务器卡片（见下文）——与上面的数据服务器卡片相互独立 |
+| [`/.well-known/agent-card.json`](https://panoptes.space/.well-known/agent-card.json) | [A2A](https://a2a-protocol.org) | `/a2a` JSON-RPC 接待智能体的 Agent Card（见下文）——传输方式、协议版本、技能，无需认证 |
+| [`/.well-known/http-message-signatures-directory`](https://panoptes.space/.well-known/http-message-signatures-directory) | [RFC 9421](https://datatracker.ietf.org/doc/html/rfc9421) / Web Bot Auth | Ed25519 公钥目录（`application/http-message-signatures-directory+json`），供第三方验证源自 Panoptes 的签名自动化请求。密钥携带滚动 24 小时 `nbf`/`exp` 窗口；缓存 `public, max-age=3600` |
+| [`/.well-known/agent-skills/index.json`](https://panoptes.space/.well-known/agent-skills/index.json) | （自定义） | 预打包智能体技能索引（`fetch-country-brief`、`fetch-resilience-score`……）——每个技能都是一份自包含的配方 |
+| [`/plugin.json`](https://app.panoptes.space/plugin.json) | [Agent Plugins 1.0.0](https://agent-plugins.org/specification) | Panoptes 智能体插件清单（`name: worldmonitor`）。GitHub 仓库即插件包：根目录 `plugin.json`、`mcp.json` 与常规 `skills/*/SKILL.md` 文件（不是 git 符号链接——Windows 检出和 zip 解压仍能得到 YAML 前置元数据）。插件配方与 well-known 目录一致，只是 REST 示例使用公开站点源 `https://app.panoptes.space` |
+| [`/llms.txt`](https://app.panoptes.space/llms.txt) | [llmstxt.org](https://llmstxt.org) | LLM 友好的 markdown 简报——概述、能力、链接 |
+| [`/llms-full.txt`](https://app.panoptes.space/llms-full.txt) | （扩展） | 完整 LLM 语料：产品简报，外加内联的术语表、咽喉点方法论与解说、国家韧性指数方法论、更正日志，以及已发布的排名快照 |
+| [`/api/health?compact=1`](https://api.panoptes.space/api/health?compact=1) | （自定义） | 公开平台可用性，以及按密钥的问题、种子新鲜度和记录计数——智能体可据此门控抓取 |
 
 头部可发现的静态资产（`.well-known/*`、`/openapi.yaml`、`/openapi.json`、`/plugin.json`）提供 `Access-Control-Allow-Origin: *`，并以 `public, max-age=3600` 缓存——可以安全地记忆化。`/api/health?compact=1` 使用常规 API CORS 允许列表，且**未**缓存（`private, no-store`），因为它反映实时种子新鲜度；智能体在需要基于数据可用性进行门控时应每次重新请求。顶层 `HEALTHY` 表示平台可用，可以与受控的数据源警告同时出现。严格的数据质量门控必须检查 `summary.warn` 和 `problems`，不能只检查顶层状态。
 
@@ -66,7 +66,7 @@ Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+j
 [NLWeb](https://github.com/microsoft/NLWeb) 风格的前门：发送一个问题，返回能回答它的 MCP 工具。接受 `query`（最长 2048 字符），可通过 JSON body、表单 body 或 `?query=` 传入；可选 `mode`（默认 `"list"`）、`query_id` 和 `streaming`（也可由 `Accept: text/event-stream` 触发）。
 
 ```bash
-curl -s https://app.penoptes.space/ask -H 'Content-Type: application/json' \
+curl -s https://app.panoptes.space/ask -H 'Content-Type: application/json' \
   -d '{"query": "台湾附近是否有异常军事空中活动？"}'
 ```
 
@@ -95,12 +95,12 @@ curl -s https://app.penoptes.space/ask -H 'Content-Type: application/json' \
 ```bash
 # 1. Discover the bundled OpenAPI URL (linkset[0] enumerates every API via
 #    RFC 9727 `item` links; select the REST API context object by anchor)
-curl -s https://penoptes.space/.well-known/api-catalog \
-  | jq -r '.linkset[] | select(.anchor == "https://api.penoptes.space/")."service-desc"[0].href'
-# → https://app.penoptes.space/openapi.yaml
+curl -s https://panoptes.space/.well-known/api-catalog \
+  | jq -r '.linkset[] | select(.anchor == "https://api.panoptes.space/")."service-desc"[0].href'
+# → https://app.panoptes.space/openapi.yaml
 
 # 2. Generate clients
-curl -s https://app.penoptes.space/openapi.yaml -o worldmonitor.openapi.yaml
+curl -s https://app.panoptes.space/openapi.yaml -o worldmonitor.openapi.yaml
 npx @openapitools/openapi-generator-cli generate \
   -i worldmonitor.openapi.yaml -g typescript-fetch -o ./client
 ```
@@ -111,12 +111,12 @@ npx @openapitools/openapi-generator-cli generate \
 
 ```bash
 # 1. Read the server card — this is the canonical descriptor for MCP
-curl -s https://penoptes.space/.well-known/mcp/server-card.json
-# → endpoint (https://penoptes.space/mcp), transport, OAuth scopes,
-#   streaming support, and authorization_servers: ["https://api.penoptes.space"]
+curl -s https://panoptes.space/.well-known/mcp/server-card.json
+# → endpoint (https://panoptes.space/mcp), transport, OAuth scopes,
+#   streaming support, and authorization_servers: ["https://api.panoptes.space"]
 
 # 2. Fetch authorization-server metadata from that host
-curl -s https://api.penoptes.space/.well-known/oauth-authorization-server
+curl -s https://api.panoptes.space/.well-known/oauth-authorization-server
 # → token / authorize / registration endpoints, PKCE required, etc.
 ```
 
@@ -125,7 +125,7 @@ curl -s https://api.penoptes.space/.well-known/oauth-authorization-server
 或者完全跳过手动流程——大多数客户端（Claude Desktop、claude.ai、Cursor、MCP Inspector、Claude Code）直接接受 MCP URL 并自动运行发现 + OAuth：
 
 ```
-https://penoptes.space/mcp
+https://panoptes.space/mcp
 ```
 
 有关客户端特定的配置片段，请参见 [MCP Server](/zh/mcp-overview)。
@@ -135,11 +135,11 @@ https://penoptes.space/mcp
 如果你不想用 OAuth，REST 端点和 MCP 端点接受用户 API 密钥或运营商签发的企业密钥，置于 `X-WorldMonitor-Key` 中：
 
 ```bash
-curl -s https://api.penoptes.space/api/resilience/v1/get-resilience-ranking \
+curl -s https://api.panoptes.space/api/resilience/v1/get-resilience-ranking \
   -H "X-WorldMonitor-Key: $WM_KEY"
 ```
 
-PRO 订阅者可从 [penoptes.space/pro](https://app.penoptes.space/access) 获取密钥。请参见[身份验证](/zh/usage-auth)。
+PRO 订阅者可从 [panoptes.space/pro](https://app.panoptes.space/access) 获取密钥。请参见[身份验证](/zh/usage-auth)。
 
 ### 即插即用智能体技能
 
@@ -147,7 +147,7 @@ PRO 订阅者可从 [penoptes.space/pro](https://app.penoptes.space/access) 获�
 
 ## 为什么这很重要
 
-重点不在于新颖性——RFC 8414、8288、9727、9728 都很旧了。重点在于 Penoptes 的**每一个**接口（REST、MCP、OAuth、技能、LLM 简报）都可通过众所周知的约定从一个根 URL 访问，无需带外设置。一个智能体可以：
+重点不在于新颖性——RFC 8414、8288、9727、9728 都很旧了。重点在于 Panoptes 的**每一个**接口（REST、MCP、OAuth、技能、LLM 简报）都可通过众所周知的约定从一个根 URL 访问，无需带外设置。一个智能体可以：
 
 - 无需阅读我们的文档即可发现 API。
 - 无需我们告知使用哪个 OAuth 流程即可完成身份验证。

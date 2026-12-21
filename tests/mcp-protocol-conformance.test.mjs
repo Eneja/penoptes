@@ -156,7 +156,7 @@ describe('api/mcp.ts — protocol conformance lifecycle (in-process)', () => {
     // stateless catalog reads stay public on the transport — both WITHOUT
     // touching any dep, proving they bypass the auth wall cleanly.
     const step1bInit = await mcpHandler(
-      new Request('https://penoptes.space/.well-known/mcp', {
+      new Request('https://panoptes.space/.well-known/mcp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jsonrpc: '2.0', id: '1b', method: 'initialize', params: initParams }),

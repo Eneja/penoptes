@@ -316,7 +316,7 @@ async function renderSsrRoots() {
         locale,
         copy,
         html: rewriteBuiltAssetUrls(html, DASHBOARD_SCREENSHOT_ASSETS, `welcome ${locale.id}`),
-        markdown: locale.isDefault ? htmlToMarkdown(html, 'Penoptes') : null,
+        markdown: locale.isDefault ? htmlToMarkdown(html, 'Panoptes') : null,
       });
     }
     const { renderProFirstViewport, PRO_CONTENT_SLOT } = await server.ssrLoadModule('/src/pro-first-viewport-prerender.tsx');
@@ -506,6 +506,6 @@ const supplement = agentContext
   .join('\n\n');
 writeFileSync(
   resolve(__dirname, '../public/pro/home.md'),
-  `${metadata[0].replace('https://app.penoptes.space/home.md', 'https://app.penoptes.space/')}\n${welcomeMarkdown}\n\n${supplement}\n`,
+  `${metadata[0].replace('https://app.panoptes.space/home.md', 'https://app.panoptes.space/')}\n${welcomeMarkdown}\n\n${supplement}\n`,
   'utf8',
 );

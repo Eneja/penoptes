@@ -44,7 +44,7 @@ const HOST_TAIL = '\\.*(?::\\d+)?';
 // Longest first so `/.well-known/mcp.json` is not read as `/.well-known/mcp`.
 const PATHS = [...MCP_PRODUCT_PATHS].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|');
 const ALIASES = MCP_PRODUCTION_ALIAS_LABELS.map(caseless).join('|');
-const APEX = caseless('penoptes.space');
+const APEX = caseless('panoptes.space');
 const SCHEME = '[hH][tT][tT][pP][sS]?://';
 // The policy matches the path exactly, so a longer path such as
 // `/.well-known/mcp/docs-server-card.json` or `/mcp-server.md` is a different
@@ -66,7 +66,7 @@ const WRONG_MCP_URLS = [
   },
   {
     label: 'a host spelling that is not the canonical one (case, port or trailing dot)',
-    re: new RegExp(`[hH][tT][tT][pP][sS]://(?!penoptes\\.space/)${APEX}${HOST_TAIL}/mcp${PATH_END}`, 'g'),
+    re: new RegExp(`[hH][tT][tT][pP][sS]://(?!panoptes\\.space/)${APEX}${HOST_TAIL}/mcp${PATH_END}`, 'g'),
   },
 ];
 
@@ -98,7 +98,7 @@ describe('wrong-MCP-URL matcher', () => {
   it('flags every alias host on every MCP product path', () => {
     for (const label of MCP_PRODUCTION_ALIAS_LABELS) {
       for (const path of MCP_PRODUCT_PATHS) {
-        const url = `https://${label}.penoptes.space${path}`;
+        const url = `https://${label}.panoptes.space${path}`;
         assert.deepEqual(findWrongMcpUrls(`Add ${url} as a connector.`).map((h) => h.url), [url]);
       }
     }
@@ -106,11 +106,11 @@ describe('wrong-MCP-URL matcher', () => {
 
   it('flags alias hosts in any case, with a port or a trailing dot, as the server normalizes them', () => {
     for (const url of [
-      'https://WWW.penoptes.space/mcp',
-      'https://www.Penoptes.Space/mcp',
-      'https://app.penoptes.space:443/mcp',
-      'https://api.penoptes.space./mcp',
-      'HTTPS://Energy.penoptes.space:8443/api/mcp',
+      'https://WWW.panoptes.space/mcp',
+      'https://www.Panoptes.Space/mcp',
+      'https://app.panoptes.space:443/mcp',
+      'https://api.panoptes.space./mcp',
+      'HTTPS://Energy.panoptes.space:8443/api/mcp',
     ]) {
       assert.deepEqual(findWrongMcpUrls(`Connect to ${url}.`).map((h) => h.url), [url], url);
     }
@@ -118,32 +118,32 @@ describe('wrong-MCP-URL matcher', () => {
 
   it('flags a non-canonical spelling of the apex endpoint itself', () => {
     for (const url of [
-      'https://Penoptes.Space/mcp',
-      'https://penoptes.space:443/mcp',
-      'https://penoptes.space./mcp',
-      'https://penoptes.space:443/api/mcp',
-      'HTTPS://penoptes.space:8443/mcp',
-      'Https://penoptes.space./mcp',
+      'https://Panoptes.Space/mcp',
+      'https://panoptes.space:443/mcp',
+      'https://panoptes.space./mcp',
+      'https://panoptes.space:443/api/mcp',
+      'HTTPS://panoptes.space:8443/mcp',
+      'Https://panoptes.space./mcp',
     ]) {
       assert.ok(findWrongMcpUrls(`"url": "${url}"`).length > 0, url);
     }
   });
 
   it('flags the internal /api/mcp path and plain http', () => {
-    assert.equal(findWrongMcpUrls('"url": "https://penoptes.space/api/mcp"').length, 1);
-    assert.equal(findWrongMcpUrls('connect to http://penoptes.space/mcp.').length, 1);
-    assert.equal(findWrongMcpUrls('url = "https://app.penoptes.space/mcp?x=1"').length, 1);
+    assert.equal(findWrongMcpUrls('"url": "https://panoptes.space/api/mcp"').length, 1);
+    assert.equal(findWrongMcpUrls('connect to http://panoptes.space/mcp.').length, 1);
+    assert.equal(findWrongMcpUrls('url = "https://app.panoptes.space/mcp?x=1"').length, 1);
   });
 
   it('leaves the canonical endpoint and longer paths alone', () => {
     for (const text of [
       `"url": "${MCP_CANONICAL_ENDPOINT}"`,
       `Connect to ${MCP_CANONICAL_ENDPOINT}.`,
-      'https://app.penoptes.space/mcp-server.md',
-      'https://app.penoptes.space/.well-known/mcp/docs-server-card.json',
-      'https://app.penoptes.space/docs/mcp',
-      'https://penoptes.space/mcp/oauth',
-      'https://penoptes.space/.well-known/mcp.json',
+      'https://app.panoptes.space/mcp-server.md',
+      'https://app.panoptes.space/.well-known/mcp/docs-server-card.json',
+      'https://app.panoptes.space/docs/mcp',
+      'https://panoptes.space/mcp/oauth',
+      'https://panoptes.space/.well-known/mcp.json',
     ]) {
       assert.deepEqual(findWrongMcpUrls(text), [], text);
     }
@@ -161,7 +161,7 @@ describe('published MCP URLs are the canonical endpoint (#9722)', () => {
         continue; // deleted in the working tree, or a submodule path
       }
       // Case-insensitive, like the matcher: `WorldMonitor.App/mcp` is the same host.
-      if (!/penoptes\.space/i.test(text)) continue;
+      if (!/panoptes\.space/i.test(text)) continue;
       text.split('\n').forEach((line, index) => {
         for (const hit of findWrongMcpUrls(line)) {
           offenders.push(`  ${file}:${index + 1}  ${hit.url}  (${hit.label})`);
@@ -180,7 +180,7 @@ describe('published MCP URLs are the canonical endpoint (#9722)', () => {
   // must carry the canonical endpoint itself, not merely avoid a wrong one.
   it('connector setup surfaces carry the canonical endpoint', () => {
     const plugin = JSON.parse(readFileSync(join(ROOT, 'claude-plugin/.mcp.json'), 'utf8'));
-    assert.equal(plugin.mcpServers.penoptes.url, MCP_CANONICAL_ENDPOINT);
+    assert.equal(plugin.mcpServers.panoptes.url, MCP_CANONICAL_ENDPOINT);
 
     const registry = JSON.parse(readFileSync(join(ROOT, 'server.json'), 'utf8'));
     assert.ok(registry.remotes?.length, 'server.json lists its remotes');

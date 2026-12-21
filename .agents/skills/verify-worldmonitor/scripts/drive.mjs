@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Penoptes verification driver.
+ * Panoptes verification driver.
  *
  *   node .agents/skills/verify-worldmonitor/scripts/drive.mjs <step.mjs> [--name <label>]
  *

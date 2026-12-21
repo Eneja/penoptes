@@ -93,14 +93,14 @@ function makeGateway() {
 }
 
 function userKeyRequest() {
-  return new Request("https://app.penoptes.space/api/news/v1/list-feed-digest", {
+  return new Request("https://app.panoptes.space/api/news/v1/list-feed-digest", {
     method: "GET",
     headers: { "X-Api-Key": "wm_test_starter_key" },
   });
 }
 
 function mixedEnterpriseRequest(sessionToken: string) {
-  return new Request("https://app.penoptes.space/api/news/v1/list-feed-digest", {
+  return new Request("https://app.panoptes.space/api/news/v1/list-feed-digest", {
     method: "GET",
     headers: {
       "X-WorldMonitor-Key": sessionToken,
@@ -349,7 +349,7 @@ test('cyber network responses stay no-store so provider disablement takes effect
     method: 'GET', path: '/api/cyber/v1/get-network-info',
     handler: async () => Response.json({ status: 'disabled', ip: '1.1.1.1', asns: [] }),
   }]);
-  const response = await gateway(new Request('https://app.penoptes.space/api/cyber/v1/get-network-info?ip=1.1.1.1', {
+  const response = await gateway(new Request('https://app.panoptes.space/api/cyber/v1/get-network-info?ip=1.1.1.1', {
     headers: { 'X-Api-Key': 'wm_test_starter_key' },
   }), ctx);
   expect(response.status).toBe(200);

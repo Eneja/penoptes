@@ -312,12 +312,12 @@ const INVESTIGATION_WAR_ROOM_PANEL_KEY = 'investigation-war-room';
 
 
 export const VARIANT_SWITCHER_DASHBOARD_URLS = {
-  full: 'https://app.penoptes.space/dashboard',
-  tech: 'https://tech.penoptes.space/dashboard',
-  finance: 'https://finance.penoptes.space/dashboard',
-  commodity: 'https://commodity.penoptes.space/dashboard',
-  energy: 'https://energy.penoptes.space/dashboard',
-  happy: 'https://happy.penoptes.space/dashboard',
+  full: 'https://app.panoptes.space/dashboard',
+  tech: 'https://tech.panoptes.space/dashboard',
+  finance: 'https://finance.panoptes.space/dashboard',
+  commodity: 'https://commodity.panoptes.space/dashboard',
+  energy: 'https://energy.panoptes.space/dashboard',
+  happy: 'https://happy.panoptes.space/dashboard',
 } as const;
 
 export function variantSwitcherHref(
@@ -919,7 +919,7 @@ export class PanelLayoutManager implements AppModule {
   }
 
   /**
-   * Open Penoptes Analyst (chat-analyst) in place via the floating HUD window/sheet,
+   * Open Panoptes Analyst (chat-analyst) in place via the floating HUD window/sheet,
    * awaiting or retrying the lazy HUD chunk when needed, and falling back to
    * scrolling the grid slot when the HUD cannot mount.
    */
@@ -1897,8 +1897,8 @@ export class PanelLayoutManager implements AppModule {
               <span class="variant-label">Good News</span>
             </a>`;
       })()}</div>
-          <span class="logo">PENOPTES</span><span class="logo-mobile">Penoptes</span><span class="version">v${__APP_VERSION__}</span>${BETA_MODE ? '<span class="beta-badge">BETA</span>' : ''}
-          <a href="https://github.com/Eneja/penoptes" target="_blank" rel="noopener" class="github-link" title="${t('header.viewOnGitHub')}" aria-label="${t('header.viewOnGitHub')}">
+          <span class="logo">PANOPTES</span><span class="logo-mobile">Panoptes</span><span class="version">v${__APP_VERSION__}</span>${BETA_MODE ? '<span class="beta-badge">BETA</span>' : ''}
+          <a href="https://github.com/Eneja/panoptes" target="_blank" rel="noopener" class="github-link" title="${t('header.viewOnGitHub')}" aria-label="${t('header.viewOnGitHub')}">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           </a>
           <button class="mobile-settings-btn" id="mobileSettingsBtn" title="${t('header.settings')}" aria-label="${t('header.settings')}">
@@ -1943,7 +1943,7 @@ export class PanelLayoutManager implements AppModule {
       <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
       <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
         <div class="mobile-menu-header">
-          <span class="mobile-menu-title">PENOPTES</span>
+          <span class="mobile-menu-title">PANOPTES</span>
           <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -2074,10 +2074,10 @@ export class PanelLayoutManager implements AppModule {
           <span class="mobile-tab-icon" aria-hidden="true">•••</span><span>More</span>
         </button>
       </nav>
-      <footer class="site-footer" aria-label="Penoptes status">
+      <footer class="site-footer" aria-label="Panoptes status">
         <span class="site-footer-meta">
           <span class="site-footer-version">v${__APP_VERSION__}</span>
-          <span class="site-footer-copy">&copy; ${new Date().getFullYear()} Penoptes</span>
+          <span class="site-footer-copy">&copy; ${new Date().getFullYear()} Panoptes</span>
           ${this.ctx.isDesktopApp ? '' : `<span id="footerDownloadMount"></span>`}
         </span>
       </footer>
@@ -3644,7 +3644,7 @@ export class PanelLayoutManager implements AppModule {
   }
 
   /**
-   * Settings handoff from Penoptes Analyst. On phones the Analyst sheet stays open
+   * Settings handoff from Panoptes Analyst. On phones the Analyst sheet stays open
    * underneath Settings (focus trap suspended) so closing Settings returns to
    * the conversation instead of discarding it (#11637).
    */
@@ -3659,14 +3659,14 @@ export class PanelLayoutManager implements AppModule {
       return this.ctx.unifiedSettings.open('account');
     }
     if (typeof window !== 'undefined') {
-      window.open('https://app.penoptes.space/access', '_blank', 'noopener,noreferrer');
+      window.open('https://app.panoptes.space/access', '_blank', 'noopener,noreferrer');
       return true;
     }
     return false;
   }
 
   /**
-   * Make room for a Penoptes Analyst map action: on phones the sheet peeks and a
+   * Make room for a Panoptes Analyst map action: on phones the sheet peeks and a
    * collapsed map is expanded and scrolled into view. Returns the Undo hook
    * that puts the map, the #main scroll offset, and the window placement back.
    */

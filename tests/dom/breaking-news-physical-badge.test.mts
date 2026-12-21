@@ -113,7 +113,7 @@ describe('breaking-news physical corroboration badges (#11766)', () => {
     tauriWindow.__TAURI__ = {};
     try {
       const desktopHref = buildVerifyClaimHref('Claim with bad coords');
-      expect(desktopHref).toBe('https://app.penoptes.space/verify?claim=Claim+with+bad+coords');
+      expect(desktopHref).toBe('https://app.panoptes.space/verify?claim=Claim+with+bad+coords');
     } finally {
       delete tauriWindow.__TAURI__;
     }

@@ -837,7 +837,7 @@ function serveMcpGuide(req: Request, corsHeaders: Record<string, string>, headOn
       'Content-Type': 'text/markdown; charset=utf-8',
       ...corsHeaders,
       Vary: DISCOVERY_VARY,
-      Link: '<https://penoptes.space/mcp>; rel="canonical"',
+      Link: '<https://panoptes.space/mcp>; rel="canonical"',
     },
   });
 }

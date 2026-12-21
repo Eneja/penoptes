@@ -56,7 +56,7 @@ describe('ListCrossSourceSignals public contract', () => {
       return new Response(JSON.stringify({ result: JSON.stringify(payload) }));
     });
 
-    const response = await routeHandler()(new Request('https://penoptes.space/api/intelligence/v1/list-cross-source-signals'));
+    const response = await routeHandler()(new Request('https://panoptes.space/api/intelligence/v1/list-cross-source-signals'));
     const body = await response.json();
 
     assert.equal(response.status, 200);
@@ -85,7 +85,7 @@ describe('ListCrossSourceSignals public contract', () => {
       new Response(JSON.stringify({ result: JSON.stringify(payload) }))
     ));
 
-    const response = await routeHandler()(new Request('https://penoptes.space/api/intelligence/v1/list-cross-source-signals'));
+    const response = await routeHandler()(new Request('https://panoptes.space/api/intelligence/v1/list-cross-source-signals'));
     const body = await response.json();
 
     assert.equal(response.status, 200);
@@ -110,7 +110,7 @@ describe('ListCrossSourceSignals malformed cache records', () => {
       compositeCount: 1,
     };
     mock.method(globalThis, 'fetch', async () => Response.json({ result: JSON.stringify(payload) }));
-    const response = await routeHandler()(new Request('https://penoptes.space/api/intelligence/v1/list-cross-source-signals'));
+    const response = await routeHandler()(new Request('https://panoptes.space/api/intelligence/v1/list-cross-source-signals'));
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), {
       signals: [{ id: 'signal:5', ...payload.signals[5] }],
@@ -121,7 +121,7 @@ describe('ListCrossSourceSignals malformed cache records', () => {
 
   it('uses zero for missing detection time rather than marking a cached row as newly detected', async () => {
     mock.method(globalThis, 'fetch', async () => Response.json({ result: JSON.stringify({ signals: [{}] }) }));
-    const response = await routeHandler()(new Request('https://penoptes.space/api/intelligence/v1/list-cross-source-signals'));
+    const response = await routeHandler()(new Request('https://panoptes.space/api/intelligence/v1/list-cross-source-signals'));
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), {
       signals: [{
@@ -138,7 +138,7 @@ describe('ListCrossSourceSignals malformed cache records', () => {
     mock.method(globalThis, 'fetch', async () => Response.json({
       result: '{"signals":[{"severityScore":1e400,"detectedAt":1e400,"signalCount":1e400}],"evaluatedAt":1e400,"compositeCount":-1e400}',
     }));
-    const response = await routeHandler()(new Request('https://penoptes.space/api/intelligence/v1/list-cross-source-signals'));
+    const response = await routeHandler()(new Request('https://panoptes.space/api/intelligence/v1/list-cross-source-signals'));
     assert.equal(response.status, 200);
     const body = await response.json();
     assert.equal(body.signals[0].severityScore, 0);
@@ -151,7 +151,7 @@ describe('ListCrossSourceSignals malformed cache records', () => {
   for (const payload of [null, { signals: [] }, { signals: [null, 1, false, []] }]) {
     it(`returns the empty contract for ${JSON.stringify(payload)}`, async () => {
       mock.method(globalThis, 'fetch', async () => Response.json({ result: payload === null ? null : JSON.stringify(payload) }));
-      const response = await routeHandler()(new Request('https://penoptes.space/api/intelligence/v1/list-cross-source-signals'));
+      const response = await routeHandler()(new Request('https://panoptes.space/api/intelligence/v1/list-cross-source-signals'));
       if (payload === null) {
         assert.equal(response.status, 503);
         assert.equal(response.headers.get('Cache-Control'), 'no-store');

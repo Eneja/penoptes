@@ -23,7 +23,7 @@ import { LEGAL_DOCUMENT_DIGESTS } from '../shared/legal.ts';
 // suite as a side effect of this one.
 
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const WWW_ORIGIN = 'https://app.penoptes.space';
+const WWW_ORIGIN = 'https://app.panoptes.space';
 
 function readRepo(relative) {
   return readFileSync(join(repoRoot, relative), 'utf8');
@@ -97,7 +97,7 @@ function variantHosts() {
     .filter((rule) => rule.source === '/dashboard' && rule.has)
     .map((rule) => rule.has.find((condition) => condition.type === 'host')?.value);
   assert.ok(hosts.length >= 5, `expected the variant hosts, got ${JSON.stringify(hosts)}`);
-  for (const host of hosts) assert.match(host, /^[a-z]+\.penoptes\.space$/);
+  for (const host of hosts) assert.match(host, /^[a-z]+\.panoptes\.space$/);
   return hosts;
 }
 
@@ -111,7 +111,7 @@ const vercelConfig = JSON.parse(readRepo('vercel.json'));
  * to ride a real legal revision rather than an SEO pass. Only the
  * redirect-source rule is waived: an index-noise key or a bare variant host in
  * these documents still fails. Residual as of #8603: docs/terms.mdx links
- * https://app.penoptes.space/docs, a 308 to /docs/documentation.
+ * https://app.panoptes.space/docs, a 308 to /docs/documentation.
  *
  * The four English paths only. shared/legal.ts records a digest for exactly
  * those, and tests/legal-version.test.mts iterates the same keys, so the
@@ -197,7 +197,7 @@ function isTrailingSlashRedirect(rule) {
 function slashlessRedirectForms(routes) {
   const forms = new Set();
   for (const rule of vercelConfig.redirects) {
-    if (!ruleAppliesToHost(rule, 'app.penoptes.space')) continue;
+    if (!ruleAppliesToHost(rule, 'app.panoptes.space')) continue;
     if (!isTrailingSlashRedirect(rule)) continue;
     if (!rule.source.includes(':')) {
       forms.add(rule.source);
@@ -234,7 +234,7 @@ function generatedRoutes(outDir) {
  * 404s (this repo has three), an ignored file is never built even when listed,
  * and a file outside the nav is still served: on 2026-10-21 all six unlisted,
  * unignored pages (cross-border-movements, country-history-operations and four
- * more) answered 200 on app.penoptes.space, and sampled ignored pages
+ * more) answered 200 on app.panoptes.space, and sampled ignored pages
  * answered 404. .mintignore holds only exact paths and `dir/` prefixes.
  */
 function docsRoutes() {
@@ -340,7 +340,7 @@ function* corpusHrefs(outDir) {
       } catch {
         continue;
       }
-      if (!/(^|\.)penoptes\.space$/.test(url.hostname)) continue;
+      if (!/(^|\.)panoptes\.space$/.test(url.hostname)) continue;
       yield { page, href, url };
     }
   }
@@ -349,7 +349,7 @@ function* corpusHrefs(outDir) {
 /**
  * Markdown links and raw anchors in an authored source file. Fenced and
  * inline-code URLs are deliberately NOT matched: a fenced
- * `https://tech.penoptes.space` in the WebMCP allow-list, or a `/tmp/x.json`
+ * `https://tech.panoptes.space` in the WebMCP allow-list, or a `/tmp/x.json`
  * in a shell example, is documentation OF a string, not a link to it, and
  * rewriting it would falsify the document. That is also the structural limit of
  * this gate — most of the harvested 404 family in #8602 came out of fences,
@@ -386,7 +386,7 @@ function authoredLinkTargets(source) {
 
 // `[hH]ref` also catches suffixed keys such as TaskRoutes' `workflowHref:`, which a
 // lowercase-only match skipped while the links shipped unscanned.
-const WELCOME_HREF = /[hH]ref[=:]\s*[{`'"]*((?:\$\{DASHBOARD_PATH\}|DASHBOARD_PATH|https:\/\/[a-z.]*penoptes\.space|\/)(?:[^`'"\s,}]|\s*\+\s*['"][^'"]*['"])*)/g;
+const WELCOME_HREF = /[hH]ref[=:]\s*[{`'"]*((?:\$\{DASHBOARD_PATH\}|DASHBOARD_PATH|https:\/\/[a-z.]*panoptes\.space|\/)(?:[^`'"\s,}]|\s*\+\s*['"][^'"]*['"])*)/g;
 
 /** Turn a welcome JSX href into the URL a browser would open. */
 function expandWelcomeHref(raw) {
@@ -436,7 +436,7 @@ function linkViolations({ page, href, url }, context, { waiveRedirectRule = fals
   ) {
     violations.push(`${where} — links a bare variant host (308 to /dashboard); link the /dashboard path directly`);
   }
-  // Penoptes keeps the marketing, blog and crawlable corpus sources for a
+  // Panoptes keeps the marketing, blog and crawlable corpus sources for a
   // future marketing site, but the app redirects those routes to /dashboard or
   // /access. Links to them inside those retained sources are intentional.
   const retiredRoute = vercelConfig.redirects.some((rule) => redirectRuleMatches(rule, url)
@@ -459,7 +459,7 @@ function linkViolations({ page, href, url }, context, { waiveRedirectRule = fals
     || (routes.has(`${url.pathname}/`) && !slashlessCorpusForms.has(url.pathname));
   // Variant and api hosts serve a different application from a different
   // route table, so only www hrefs are resolved against the www route set.
-  if (!retiredRoute && url.hostname === 'app.penoptes.space' && modelsRoutesUnder(url.pathname) && !publishedRoute) {
+  if (!retiredRoute && url.hostname === 'app.panoptes.space' && modelsRoutesUnder(url.pathname) && !publishedRoute) {
     violations.push(`${where} — resolves to no published route (404)`);
   }
   return violations;
@@ -639,7 +639,7 @@ describe('internal links never redirect or 404 (#8603)', () => {
       const source = readRepo(file);
       // Mintlify resolves a root-relative link in an .mdx against the docs
       // base path, so `[Terms](/terms)` renders as href="/docs/terms" (probed
-      // on app.penoptes.space/docs/dpa, 2026-09-24). Judging those against
+      // on app.panoptes.space/docs/dpa, 2026-09-24). Judging those against
       // the site root would report every one of them as a redirect it is not.
       // A public/ artifact is served from the root, so it needs no such shift.
       const base = file.startsWith('docs/') ? `${WWW_ORIGIN}/docs/` : WWW_ORIGIN;
@@ -650,7 +650,7 @@ describe('internal links never redirect or 404 (#8603)', () => {
         } catch {
           continue;
         }
-        if (!/(^|\.)penoptes\.space$/.test(url.hostname)) continue;
+        if (!/(^|\.)panoptes\.space$/.test(url.hostname)) continue;
         violations.push(...linkViolations(
           { page: file, href: target, url },
           context,
@@ -704,7 +704,7 @@ describe('internal links never redirect or 404 (#8603)', () => {
         } catch {
           continue;
         }
-        if (!/(^|\.)penoptes\.space$/.test(url.hostname)) continue;
+        if (!/(^|\.)panoptes\.space$/.test(url.hostname)) continue;
         scanned += 1;
         violations.push(...linkViolations(
           { page: file, href: target, url },
@@ -719,7 +719,7 @@ describe('internal links never redirect or 404 (#8603)', () => {
     // twelve dashboard CTAs by shape; this pins every welcome href by URL
     // semantics, which is what catches a bare variant host or a redirect
     // source that a tail-only shape check cannot see.
-    // 41 welcome-section hrefs (the live strip's Pentagon Pizza Index link is the 41st), 12 Footer anchors (including status.penoptes.space
+    // 41 welcome-section hrefs (the live strip's Pentagon Pizza Index link is the 41st), 12 Footer anchors (including status.panoptes.space
     // and the author byline),
     // and the 5 LEGAL_FOOTER_LINKS paths. Exact, so a footer href that drops
     // out of the scan does not hide behind the section count.
@@ -746,7 +746,7 @@ describe('internal links never redirect or 404 (#8603)', () => {
       ['/dashboard?utm_id=abc', /utm_\* query key\(s\) utm_id that middleware strips by prefix/],
       // Legacy root deep link: pathname `/` plus any bounded map-state key.
       ['/?country=US', /legacy root deep link \(country\)/],
-      ['https://tech.penoptes.space', /links a bare variant host/],
+      ['https://tech.panoptes.space', /links a bare variant host/],
       ['/docs', /matches a vercel\.json redirect/],
       ['/api-reference/supplychainservice/listfuelshortages', /matches a vercel\.json redirect/],
       // `:match*` is zero or more segments. A pattern that requires the slash
@@ -754,7 +754,7 @@ describe('internal links never redirect or 404 (#8603)', () => {
       ['/api-reference', /matches a vercel\.json redirect/],
       ['/zh', /matches a vercel\.json redirect/],
       ['/zh/terms', /matches a vercel\.json redirect/],
-      ['https://api.penoptes.space', /matches a vercel\.json redirect/],
+      ['https://api.panoptes.space', /matches a vercel\.json redirect/],
       ['/corrections', /rootless docs path 308s to \/docs\/corrections/],
       ['/docs/not-a-page', /resolves to no published route \(404\)/],
       ['/docs/roadmap-pro', /resolves to no published route \(404\)/],
@@ -776,8 +776,8 @@ describe('internal links never redirect or 404 (#8603)', () => {
       '/dashboard',
       '/dashboard?country=NO&expanded=1',
       '/pro?wm_content_source=worldmonitor-use-cases',
-      'https://tech.penoptes.space/dashboard',
-      'https://tech.penoptes.space/?mode=agent',
+      'https://tech.panoptes.space/dashboard',
+      'https://tech.panoptes.space/?mode=agent',
       '/countries/norway/',
       '/docs/algorithms',
       '/docs/cross-border-movements',

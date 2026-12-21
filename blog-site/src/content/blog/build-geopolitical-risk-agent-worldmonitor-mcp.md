@@ -1,8 +1,8 @@
 ---
-title: "Build a Geopolitical Risk Agent with Penoptes MCP"
-description: "Give Claude, Cursor, or your own AI agent live conflict, market, maritime, aviation, and country-risk context through Penoptes's MCP server."
-metaTitle: "Build a Geopolitical Risk Agent with Penoptes MCP"
-keywords: "geopolitical risk agent, MCP intelligence server, Penoptes MCP, AI agent geopolitical data, real-time intelligence MCP"
+title: "Build a Geopolitical Risk Agent with Panoptes MCP"
+description: "Give Claude, Cursor, or your own AI agent live conflict, market, maritime, aviation, and country-risk context through Panoptes's MCP server."
+metaTitle: "Build a Geopolitical Risk Agent with Panoptes MCP"
+keywords: "geopolitical risk agent, MCP intelligence server, Panoptes MCP, AI agent geopolitical data, real-time intelligence MCP"
 audience: "AI builders, developers, risk analysts, agent engineers"
 heroImage: "/blog/images/blog/build-geopolitical-risk-agent-worldmonitor-mcp.jpg"
 pubDate: "2026-06-10"
@@ -11,7 +11,7 @@ modifiedDate: "2026-12-01"
 
 A geopolitical risk agent is an AI assistant that can answer live risk questions with current data instead of memory. It should know which countries are deteriorating, which chokepoints are stressed, which markets are moving, which flights or ships matter, and whether its data is fresh enough to trust.
 
-Penoptes is built for that pattern. The [MCP server](https://app.penoptes.space/docs/mcp-overview) exposes the same intelligence stack that powers the dashboard through the [Model Context Protocol](https://modelcontextprotocol.io), so compatible clients can call live tools rather than scrape pages or paste screenshots into a chat window. If you want a no-code version first, start with [asking Claude what is happening in the world](/blog/posts/ask-claude-whats-happening-worldmonitor-mcp/); if you need deterministic backend jobs, use the [developer API overview](/blog/posts/build-on-worldmonitor-developer-api-open-source/) alongside MCP.
+Panoptes is built for that pattern. The [MCP server](https://app.panoptes.space/docs/mcp-overview) exposes the same intelligence stack that powers the dashboard through the [Model Context Protocol](https://modelcontextprotocol.io), so compatible clients can call live tools rather than scrape pages or paste screenshots into a chat window. If you want a no-code version first, start with [asking Claude what is happening in the world](/blog/posts/ask-claude-whats-happening-worldmonitor-mcp/); if you need deterministic backend jobs, use the [developer API overview](/blog/posts/build-on-worldmonitor-developer-api-open-source/) alongside MCP.
 
 This guide shows one practical build: a risk agent that can brief a country, check route exposure, summarize conflict signals, and return a source-aware answer.
 
@@ -28,7 +28,7 @@ Start with a narrow job. A useful geopolitical risk agent does not need to "moni
 The common pattern is the same every time:
 
 1. Identify the country, route, market, or scenario.
-2. Pull structured data from Penoptes.
+2. Pull structured data from Panoptes.
 3. Keep freshness and uncertainty visible.
 4. Ask the model to synthesize, not invent.
 5. Return a decision-ready brief with next checks.
@@ -37,9 +37,9 @@ The common pattern is the same every time:
 
 REST APIs are best when your application already knows which endpoint it wants. MCP is best when an AI client needs to discover tools, inspect schemas, and decide which calls to make for a user request.
 
-Penoptes exposes both. The [API reference](https://app.penoptes.space/docs/api-reference) is better for codegen, dashboards, and pipelines. MCP is better for Claude Desktop, Claude web, Cursor, MCP Inspector, and custom agent runtimes that already understand tool calling.
+Panoptes exposes both. The [API reference](https://app.panoptes.space/docs/api-reference) is better for codegen, dashboards, and pipelines. MCP is better for Claude Desktop, Claude web, Cursor, MCP Inspector, and custom agent runtimes that already understand tool calling.
 
-The current Penoptes MCP server exposes:
+The current Panoptes MCP server exposes:
 
 | Surface | What it gives the agent |
 |---|---|
@@ -53,21 +53,21 @@ The current Penoptes MCP server exposes:
 For most clients, the entire setup is one URL:
 
 ```text
-https://penoptes.space/mcp
+https://panoptes.space/mcp
 ```
 
-Claude Desktop, Claude web, Cursor, MCP Inspector, and similar clients can use that URL and run discovery automatically. Penoptes's MCP docs also include client-specific snippets for Claude Desktop and Cursor.
+Claude Desktop, Claude web, Cursor, MCP Inspector, and similar clients can use that URL and run discovery automatically. Panoptes's MCP docs also include client-specific snippets for Claude Desktop and Cursor.
 
 For a server-side script, call the JSON-RPC endpoint directly with an API key:
 
 ```bash
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-The MCP authorization spec treats protected MCP servers as OAuth resource servers. Penoptes follows that direction with OAuth metadata and a direct API-key path for server-side integrations.
+The MCP authorization spec treats protected MCP servers as OAuth resource servers. Panoptes follows that direction with OAuth metadata and a direct API-key path for server-side integrations.
 
 ## Use a tool plan, not a giant prompt
 
@@ -95,7 +95,7 @@ For a route-risk check, use:
 
 ## Ask for compact payloads
 
-Penoptes tools support [JMESPath projection](https://app.penoptes.space/docs/mcp-jmespath) where useful. That matters because intelligence payloads can get large, and agents perform better when they receive the exact fields needed for the task.
+Panoptes tools support [JMESPath projection](https://app.panoptes.space/docs/mcp-jmespath) where useful. That matters because intelligence payloads can get large, and agents perform better when they receive the exact fields needed for the task.
 
 Example: ask for only the country score, advisory state, component breakdown, and freshness fields:
 
@@ -113,7 +113,7 @@ The model now has enough to reason without being flooded by every supporting fie
 Use a system or developer instruction like this:
 
 ```text
-You are a geopolitical risk analyst. Use Penoptes tools before answering live risk questions. Prefer country risk, conflict events, chokepoint status, market data, and news intelligence over memory. Always report data freshness when fields include cached_at or stale. Separate observed signals from interpretation. Do not turn model confidence into event probability.
+You are a geopolitical risk analyst. Use Panoptes tools before answering live risk questions. Prefer country risk, conflict events, chokepoint status, market data, and news intelligence over memory. Always report data freshness when fields include cached_at or stale. Separate observed signals from interpretation. Do not turn model confidence into event probability.
 ```
 
 That last sentence matters. A model's confidence in an analysis is not the same as the probability that an event will happen. Keep them separate in the final brief.
@@ -171,15 +171,15 @@ Once the basic agent works, add one of these workflows:
 **What is a geopolitical risk agent?**
 A geopolitical risk agent is an AI assistant that uses live data tools to monitor country risk, conflicts, markets, transport, cyber, and infrastructure signals, then turns those signals into an operational brief.
 
-**Does Penoptes MCP replace the REST API?**
+**Does Panoptes MCP replace the REST API?**
 No. MCP is best for AI clients that need tool discovery and live context. The REST API and bundled OpenAPI spec are better for dashboards, codegen, scheduled jobs, and data pipelines.
 
-**Can I use Penoptes MCP without pasting an API key into Claude?**
-Yes. Free and paid Penoptes accounts can connect through OAuth in supported MCP clients: a free account gets up to 5 cached-data calls a day (and `get_sources` needs no account), while paid plans unlock the full tool catalog and higher daily limits. Server-side scripts on API and Enterprise plans can also use `X-WorldMonitor-Key`.
+**Can I use Panoptes MCP without pasting an API key into Claude?**
+Yes. Free and paid Panoptes accounts can connect through OAuth in supported MCP clients: a free account gets up to 5 cached-data calls a day (and `get_sources` needs no account), while paid plans unlock the full tool catalog and higher daily limits. Server-side scripts on API and Enterprise plans can also use `X-WorldMonitor-Key`.
 
 **How do I avoid hallucinated intelligence?**
-Force the agent to call structured Penoptes tools first, preserve freshness fields, separate observations from interpretation, and ask for next checks instead of unsupported certainty.
+Force the agent to call structured Panoptes tools first, preserve freshness fields, separate observations from interpretation, and ask for next checks instead of unsupported certainty.
 
 ---
 
-**Start with the [MCP quickstart](https://app.penoptes.space/docs/mcp-quickstart), then build your first country briefing agent on top of `get_country_risk`, `get_conflict_events`, and `get_news_intelligence`.**
+**Start with the [MCP quickstart](https://app.panoptes.space/docs/mcp-quickstart), then build your first country briefing agent on top of `get_country_risk`, `get_conflict_events`, and `get_news_intelligence`.**

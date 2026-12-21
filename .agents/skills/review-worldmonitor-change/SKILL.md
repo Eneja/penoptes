@@ -1,11 +1,11 @@
 ---
 name: review-worldmonitor-change
-description: Review a Penoptes diff or PR with the repo's review lenses (TypeScript quality, security, performance, architecture, simplicity) and its key code patterns. Use when asked to review a change, self-review before opening a PR, or check a branch against Penoptes conventions. Read-only unless the user asks for fixes.
+description: Review a Panoptes diff or PR with the repo's review lenses (TypeScript quality, security, performance, architecture, simplicity) and its key code patterns. Use when asked to review a change, self-review before opening a PR, or check a branch against Panoptes conventions. Read-only unless the user asks for fixes.
 metadata:
   internal: true
 ---
 
-# Review a Penoptes change
+# Review a Panoptes change
 
 Ported from `compound-engineering.local.md`, which configures the compound-engineering review agents for this repo. A standalone review is read-only: report findings, do not edit, push, request reviewers, or invoke review automation unless asked.
 

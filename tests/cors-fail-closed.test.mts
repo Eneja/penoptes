@@ -35,8 +35,8 @@ function stripComments(source: string): string {
 }
 
 const corsRequest = () =>
-  new Request('https://api.penoptes.space/api/notification-channels', {
-    headers: { Origin: 'https://penoptes.space' },
+  new Request('https://api.panoptes.space/api/notification-channels', {
+    headers: { Origin: 'https://panoptes.space' },
   });
 
 const exposedHeaders = (headers: Record<string, string>) =>
@@ -48,16 +48,16 @@ const CORS_SURFACES: Array<[string, () => Record<string, string>]> = [
   ['server/cors.ts getCorsHeaders', () => getCorsHeaders(corsRequest())],
   ['api/_cors.js getCorsHeaders', () => getCorsHeadersJs(corsRequest())],
   ['api/_cors.js getPublicCorsHeaders', () => getPublicCorsHeadersJs()],
-  ['workers/api-cors-preflight buildCorsHeaders', () => buildCorsHeadersWorker('https://penoptes.space')],
+  ['workers/api-cors-preflight buildCorsHeaders', () => buildCorsHeadersWorker('https://panoptes.space')],
 ];
 
 describe('cors helper', () => {
   it('returns headers for a well-formed request', () => {
-    const req = new Request('https://penoptes.space/x', {
-      headers: { Origin: 'https://penoptes.space' },
+    const req = new Request('https://panoptes.space/x', {
+      headers: { Origin: 'https://panoptes.space' },
     });
     const headers = getCorsHeaders(req);
-    assert.equal(headers['Access-Control-Allow-Origin'], 'https://penoptes.space');
+    assert.equal(headers['Access-Control-Allow-Origin'], 'https://panoptes.space');
     assert.match(
       headers['Access-Control-Allow-Headers'],
       /(?:^|,\s*)Idempotency-Key(?:,|$)/,
@@ -120,7 +120,7 @@ describe('isAllowedOrigin — Vercel preview origins', () => {
   // Origin for the JS twin (api/_cors.js exports isDisallowedOrigin, not the
   // bare predicate) — same allow/deny outcome proves both files stay in sync.
   const allowedByJsTwin = (origin: string) =>
-    !isDisallowedOriginJs(new Request('https://penoptes.space/x', { headers: { Origin: origin } }));
+    !isDisallowedOriginJs(new Request('https://panoptes.space/x', { headers: { Origin: origin } }));
 
   const withPreviewEnv = (fn: () => void) => {
     const keys = ['VERCEL_ENV', 'VERCEL_URL', 'VERCEL_BRANCH_URL'] as const;
@@ -173,13 +173,13 @@ describe('isAllowedOrigin — Vercel preview origins', () => {
   });
 
   const ALLOWED = [
-    ['apex production origin', 'https://penoptes.space'],
-    ['production subdomain', 'https://tech.penoptes.space'],
-    ['trailing-dot FQDN apex (#6411)', 'https://penoptes.space.'],
-    ['trailing-dot FQDN subdomain (#6411)', 'https://tech.penoptes.space.'],
-    ['Google Translate www proxy (#6411)', 'https://app-penoptes-space.translate.goog'],
-    ['Google Translate apex proxy (#6411)', 'https://penoptes-space.translate.goog'],
-    ['Google Translate tech proxy (#6411)', 'https://tech-penoptes-space.translate.goog'],
+    ['apex production origin', 'https://panoptes.space'],
+    ['production subdomain', 'https://tech.panoptes.space'],
+    ['trailing-dot FQDN apex (#6411)', 'https://panoptes.space.'],
+    ['trailing-dot FQDN subdomain (#6411)', 'https://tech.panoptes.space.'],
+    ['Google Translate www proxy (#6411)', 'https://app-panoptes-space.translate.goog'],
+    ['Google Translate apex proxy (#6411)', 'https://panoptes-space.translate.goog'],
+    ['Google Translate tech proxy (#6411)', 'https://tech-panoptes-space.translate.goog'],
   ];
 
   const REJECTED = [
@@ -192,7 +192,7 @@ describe('isAllowedOrigin — Vercel preview origins', () => {
     ['suffix-spoofed eliewm origin', 'https://worldmonitor-git-feature-eliewm.vercel.app.evil.com'],
     ['dead personal-scope preview (post-migration)', 'https://worldmonitor-feature-elie-abc123.vercel.app'],
     ['unrelated translate.goog host', 'https://evil-example-com.translate.goog'],
-    ['hyphen-encoded lookalike translate host', 'https://evil--penoptes-space.translate.goog'],
+    ['hyphen-encoded lookalike translate host', 'https://evil--panoptes-space.translate.goog'],
     ['trailing-dot unrelated origin', 'https://evil.example.com.'],
   ];
 
@@ -279,7 +279,7 @@ describe('RFC 9745 / RFC 8594 lifecycle headers are readable cross-origin', () =
  * The per-header suites above only guard the headers someone remembered to
  * list. #9140 added X-Wm-Upstream-Timeout to api/_cors.js and server/cors.ts
  * but not to the Worker, which overwrites Expose-Headers on every
- * api.penoptes.space response. Browsers could not read the marker, so
+ * api.panoptes.space response. Browsers could not read the marker, so
  * premium-fetch kept reporting relayed MCP timeouts (Sentry WORLDMONITOR-17A).
  * Every surface must expose exactly the set api/_cors.js does.
  */
@@ -295,7 +295,7 @@ describe('every CORS surface exposes the same header set', () => {
 /**
  * Same drift on the request side: the MCP 2026-07-28 metadata headers
  * (Mcp-Method, Mcp-Name) reached api/_cors.js only, so the Worker's preflight
- * on api.penoptes.space refused browser MCP clients that sent them.
+ * on api.panoptes.space refused browser MCP clients that sent them.
  * Every surface must allow exactly the set api/_cors.js does.
  */
 describe('every CORS surface allows the same request header set', () => {
@@ -346,7 +346,7 @@ describe('CORS triplet parity — Google Translate + trailing-dot helpers stay i
         `${rel} must decode Google's -- hyphen escape before matching`,
       );
       assert.ok(
-        !source.includes('(?:[a-z0-9-]+-)*penoptes-space\\.translate\\.goog'),
+        !source.includes('(?:[a-z0-9-]+-)*panoptes-space\\.translate\\.goog'),
         `${rel} must not use the suffix-only Translate pattern (hyphen bypass)`,
       );
     });
@@ -367,14 +367,14 @@ describe('CORS triplet parity — Google Translate + trailing-dot helpers stay i
 
 describe('bounded CORS Origin validation (#9315)', () => {
   const surfaces = [
-    ['API', (origin: string) => !isDisallowedOriginJs(new Request('https://api.penoptes.space/x', { headers: { Origin: origin } }))],
+    ['API', (origin: string) => !isDisallowedOriginJs(new Request('https://api.panoptes.space/x', { headers: { Origin: origin } }))],
     ['gateway', isAllowedOrigin],
     ['Worker', isAllowedOriginWorker],
   ] as const;
 
   for (const [surface, allows] of surfaces) {
     it(`${surface} accepts 300 bytes and rejects 301 bytes before normalization`, () => {
-      for (const base of ['https://penoptes.space', 'https://penoptes-space.translate.goog']) {
+      for (const base of ['https://panoptes.space', 'https://panoptes-space.translate.goog']) {
         const atLimit = base + '.'.repeat(300 - base.length);
         assert.equal(allows(atLimit), true);
         assert.equal(allows(`${atLimit}.`), false);
@@ -382,16 +382,16 @@ describe('bounded CORS Origin validation (#9315)', () => {
     });
 
     it(`${surface} limits UTF-8 bytes rather than only code units`, () => {
-      const origin = 'https://penoptes.space' + '\u00ad'.repeat(140) + '.';
+      const origin = 'https://panoptes.space' + '\u00ad'.repeat(140) + '.';
       assert.ok(origin.length < 300);
       assert.ok(new TextEncoder().encode(origin).byteLength > 300);
       assert.equal(allows(origin), false);
     });
 
     it(`${surface} preserves raw trailing-dot origins and rejects internal empty labels`, () => {
-      for (const origin of ['https://penoptes.space...', 'https://tech-penoptes-space.translate.goog...']) {
+      for (const origin of ['https://panoptes.space...', 'https://tech-panoptes-space.translate.goog...']) {
         assert.equal(allows(origin), true);
-        const req = new Request('https://api.penoptes.space/x', { headers: { Origin: origin } });
+        const req = new Request('https://api.panoptes.space/x', { headers: { Origin: origin } });
         for (const headers of [getCorsHeaders(req), getCorsHeadersJs(req), buildCorsHeadersWorker(origin)]) {
           assert.equal(headers['Access-Control-Allow-Origin'], origin);
         }
@@ -409,8 +409,8 @@ describe('bounded CORS Origin validation (#9315)', () => {
   }
 
   it('rejects oversized origins before URL parsing in all three implementations', () => {
-    const origin = 'https://penoptes.space' + '.'.repeat(300);
-    const req = new Request('https://api.penoptes.space/x', { headers: { Origin: origin } });
+    const origin = 'https://panoptes.space' + '.'.repeat(300);
+    const req = new Request('https://api.panoptes.space/x', { headers: { Origin: origin } });
     const OriginalURL = globalThis.URL;
     let parses = 0;
     globalThis.URL = class extends OriginalURL {
@@ -430,12 +430,12 @@ describe('bounded CORS Origin validation (#9315)', () => {
   });
 
   it('Worker keeps oversized preflight denials readable without granting successful responses', async () => {
-    const origin = 'https://penoptes.space' + '.'.repeat(300);
-    const req = new Request('https://api.penoptes.space/api/test', { method: 'OPTIONS', headers: { Origin: origin } });
+    const origin = 'https://panoptes.space' + '.'.repeat(300);
+    const req = new Request('https://api.panoptes.space/api/test', { method: 'OPTIONS', headers: { Origin: origin } });
     const response = await corsWorker.fetch(req, {}, {});
     assert.equal(response.status, 204);
     assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
-    assert.equal(buildCorsHeadersWorker(origin)['Access-Control-Allow-Origin'], 'https://penoptes.space');
+    assert.equal(buildCorsHeadersWorker(origin)['Access-Control-Allow-Origin'], 'https://panoptes.space');
   });
 });
 
@@ -463,7 +463,7 @@ describe('CORS triplet parity — no vercel.app name pattern in any twin', () =>
     const origin = 'https://worldmonitor-attacker-eliewm.vercel.app';
     assert.equal(isAllowedOriginWorker(origin), false);
     const headers = buildCorsHeadersWorker(origin);
-    assert.equal(headers['Access-Control-Allow-Origin'], 'https://penoptes.space');
+    assert.equal(headers['Access-Control-Allow-Origin'], 'https://panoptes.space');
   });
 });
 
@@ -471,7 +471,7 @@ describe('CORS Worker superset invariant — edge allowlist ⊇ function allowli
   // The api-cors-preflight Worker (workers/api-cors-preflight) short-circuits
   // OPTIONS preflights at the edge, so its allowlist MUST be a superset of
   // api/_cors.js. If the Worker rejects an origin the function would accept,
-  // the preflight echoes the canonical penoptes.space fallback and the
+  // the preflight echoes the canonical panoptes.space fallback and the
   // browser blocks the request before it reaches Vercel.
   //
   // The Worker suites also run in test:data. This cross-boundary check catches
@@ -480,17 +480,17 @@ describe('CORS Worker superset invariant — edge allowlist ⊇ function allowli
   // Localhost/127 are intentionally omitted: they are DEV-only on the function
   // side (NODE_ENV-gated) and never reach the prod-only Worker.
   const fnAllows = (origin: string) =>
-    !isDisallowedOriginJs(new Request('https://penoptes.space/x', { headers: { Origin: origin } }));
+    !isDisallowedOriginJs(new Request('https://panoptes.space/x', { headers: { Origin: origin } }));
 
   const PROD_ORIGINS = [
-    'https://penoptes.space',
-    'https://app.penoptes.space',
-    'https://tech.penoptes.space',
-    'https://penoptes.space.',
-    'https://tech.penoptes.space.',
-    'https://app-penoptes-space.translate.goog',
-    'https://penoptes-space.translate.goog',
-    'https://tech-penoptes-space.translate.goog',
+    'https://panoptes.space',
+    'https://app.panoptes.space',
+    'https://tech.panoptes.space',
+    'https://panoptes.space.',
+    'https://tech.panoptes.space.',
+    'https://app-panoptes-space.translate.goog',
+    'https://panoptes-space.translate.goog',
+    'https://tech-panoptes-space.translate.goog',
     'tauri://localhost',
     'asset://localhost',
     // Negatives — the function rejects these, so the superset assertion is a
@@ -502,7 +502,7 @@ describe('CORS Worker superset invariant — edge allowlist ⊇ function allowli
     'https://worldmonitor-feature-elie-abc123.vercel.app',
     'https://evil.com',
     'https://evil-example-com.translate.goog',
-    'https://evil--penoptes-space.translate.goog',
+    'https://evil--panoptes-space.translate.goog',
   ];
 
   for (const origin of PROD_ORIGINS) {
@@ -511,7 +511,7 @@ describe('CORS Worker superset invariant — edge allowlist ⊇ function allowli
         assert.equal(
           isAllowedOriginWorker(origin),
           true,
-          `Worker rejects ${origin} that api/_cors.js accepts — its OPTIONS preflight will echo the penoptes.space fallback and the browser will block it`,
+          `Worker rejects ${origin} that api/_cors.js accepts — its OPTIONS preflight will echo the panoptes.space fallback and the browser will block it`,
         );
       }
     });
@@ -574,7 +574,7 @@ describe('gateway CORS error path (issue #3705)', () => {
 // sibling hosts must not inherit credentialed CORS access from the DNS suffix.
 describe('credentialed CORS app-host boundary', () => {
   const checks = [
-    ['Edge', (origin: string) => !isDisallowedOriginJs(new Request('https://api.penoptes.space/x', { headers: { Origin: origin } }))],
+    ['Edge', (origin: string) => !isDisallowedOriginJs(new Request('https://api.panoptes.space/x', { headers: { Origin: origin } }))],
     ['gateway', isAllowedOrigin],
     ['Worker', isAllowedOriginWorker],
   ] as const;
@@ -588,16 +588,16 @@ describe('credentialed CORS app-host boundary', () => {
       }
     });
     it(`${surface} rejects non-default ports on translated app origins`, () => {
-      assert.equal(allows('https://penoptes-space.translate.goog:8443'), false);
-      assert.equal(allows('https://tech-penoptes-space.translate.goog.:8443'), false);
-      assert.equal(allows('https://penoptes-space.translate.goog:443'), true);
+      assert.equal(allows('https://panoptes-space.translate.goog:8443'), false);
+      assert.equal(allows('https://tech-panoptes-space.translate.goog.:8443'), false);
+      assert.equal(allows('https://panoptes-space.translate.goog:443'), true);
     });
     it(`${surface} rejects vendor, unknown and nested hosts including translated forms`, () => {
       for (const label of ['clerk.', 'abacus.', 'unknown.', 'nested.tech.']) {
-        const host = `${label}penoptes.space`;
+        const host = `${label}panoptes.space`;
         for (const origin of [`https://${host}`, `https://${host}.`, `https://${host.replaceAll('.', '-')}.translate.goog`]) {
           assert.equal(allows(origin), false, origin);
-          const request = new Request('https://api.penoptes.space/x', { headers: { Origin: origin } });
+          const request = new Request('https://api.panoptes.space/x', { headers: { Origin: origin } });
           for (const headers of [getCorsHeaders(request), getCorsHeadersJs(request), buildCorsHeadersWorker(origin)]) {
             assert.notEqual(headers['Access-Control-Allow-Origin'], origin, 'successful responses must not grant the refused origin');
           }

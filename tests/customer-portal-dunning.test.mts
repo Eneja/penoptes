@@ -30,7 +30,7 @@ it('GET with a portal token 302s to the minted Dodo URL', async () => {
     relayBody = body;
     return Response.json({ portal_url: 'https://customer.dodopayments.com/session/abc' });
   });
-  const res = await handler(new Request('https://penoptes.space/api/customer-portal?t=v1.user_x.1.sig&next=https://evil.example'));
+  const res = await handler(new Request('https://panoptes.space/api/customer-portal?t=v1.user_x.1.sig&next=https://evil.example'));
   assert.equal(res.status, 302);
   assert.equal(res.headers.get('Location'), 'https://customer.dodopayments.com/session/abc');
   assert.equal(res.headers.get('Cache-Control'), 'no-store');
@@ -40,9 +40,9 @@ it('GET with a portal token 302s to the minted Dodo URL', async () => {
 
 it('GET with an invalid portal token sends the user to sign-in, not a query redirect', async () => {
   mockInfra(() => Response.json({ error: 'INVALID_PORTAL_TOKEN' }, { status: 401 }));
-  const res = await handler(new Request('https://penoptes.space/api/customer-portal?t=forged&redirect=https://evil.example'));
+  const res = await handler(new Request('https://panoptes.space/api/customer-portal?t=forged&redirect=https://evil.example'));
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('Location'), 'https://app.penoptes.space/dashboard?billing=portal');
+  assert.equal(res.headers.get('Location'), 'https://app.panoptes.space/dashboard?billing=portal');
 });
 
 it('GET without a token or session requires sign-in and does not call the relay', async () => {
@@ -51,17 +51,17 @@ it('GET without a token or session requires sign-in and does not call the relay'
     relayCalls += 1;
     return Response.json({ portal_url: 'https://customer.dodopayments.com/x' });
   });
-  const res = await handler(new Request('https://penoptes.space/api/customer-portal?next=https://evil.example'));
+  const res = await handler(new Request('https://panoptes.space/api/customer-portal?next=https://evil.example'));
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('Location'), 'https://app.penoptes.space/dashboard?billing=portal');
+  assert.equal(res.headers.get('Location'), 'https://app.panoptes.space/dashboard?billing=portal');
   assert.equal(relayCalls, 0);
 });
 
 it('GET refuses to redirect to a non-Dodo portal_url and falls back to the dashboard', async () => {
   mockInfra(() => Response.json({ portal_url: 'https://evil.example/phish' }));
-  const res = await handler(new Request('https://penoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
+  const res = await handler(new Request('https://panoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('Location'), 'https://app.penoptes.space/dashboard?billing=portal');
+  assert.equal(res.headers.get('Location'), 'https://app.panoptes.space/dashboard?billing=portal');
 });
 
 for (const [label, status, body, loggedReason] of [
@@ -76,9 +76,9 @@ for (const [label, status, body, loggedReason] of [
     const originalError = console.error;
     console.error = (...args: unknown[]) => { errors.push(args); };
     try {
-      const res = await handler(new Request('https://penoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
+      const res = await handler(new Request('https://panoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
       assert.equal(res.status, 302);
-      assert.equal(res.headers.get('Location'), 'https://app.penoptes.space/dashboard?billing=portal');
+      assert.equal(res.headers.get('Location'), 'https://app.panoptes.space/dashboard?billing=portal');
     } finally {
       console.error = originalError;
     }
@@ -89,9 +89,9 @@ for (const [label, status, body, loggedReason] of [
 
 it('GET email click when the relay fetch throws lands on the dashboard', async () => {
   mockInfra(() => { throw new TypeError('network down'); });
-  const res = await handler(new Request('https://penoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
+  const res = await handler(new Request('https://panoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('Location'), 'https://app.penoptes.space/dashboard?billing=portal');
+  assert.equal(res.headers.get('Location'), 'https://app.panoptes.space/dashboard?billing=portal');
 });
 
 async function signedBearer(sub: string) {
@@ -117,7 +117,7 @@ it('GET with a valid Clerk bearer mints a session for that user', async () => {
     relayBody = JSON.parse(String(init?.body));
     return Response.json({ portal_url: 'https://customer.dodopayments.com/session/bearer' });
   };
-  const res = await handler(new Request('https://penoptes.space/api/customer-portal', {
+  const res = await handler(new Request('https://panoptes.space/api/customer-portal', {
     headers: { Authorization: `Bearer ${token}` },
   }));
   assert.equal(res.status, 302);
@@ -131,11 +131,11 @@ it('GET with an invalid Clerk bearer goes to sign-in without calling the relay',
     relayCalls += 1;
     return Response.json({ portal_url: 'https://customer.dodopayments.com/x' });
   });
-  const res = await handler(new Request('https://penoptes.space/api/customer-portal', {
+  const res = await handler(new Request('https://panoptes.space/api/customer-portal', {
     headers: { Authorization: 'Bearer not-a-jwt' },
   }));
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('Location'), 'https://app.penoptes.space/dashboard?billing=portal');
+  assert.equal(res.headers.get('Location'), 'https://app.panoptes.space/dashboard?billing=portal');
   assert.equal(relayCalls, 0);
 });
 
@@ -161,7 +161,7 @@ it('GET caps one token replayed from many IPs, then lands on sign-in without the
   for (let i = 0; i < 7; i++) {
     // A token of its own: the limiter caches blocked identifiers in memory,
     // so reusing the shared fixture token would block later tests.
-    const res = await handler(new Request('https://penoptes.space/api/customer-portal?t=v1.user_replay.1.sig', {
+    const res = await handler(new Request('https://panoptes.space/api/customer-portal?t=v1.user_replay.1.sig', {
       headers: { 'x-real-ip': `198.51.100.${i + 1}` },
     }));
     assert.equal(res.status, 302);
@@ -169,8 +169,8 @@ it('GET caps one token replayed from many IPs, then lands on sign-in without the
   }
   assert.equal(relayCalls, 5);
   assert.deepEqual(locations.slice(5), [
-    'https://app.penoptes.space/dashboard?billing=portal',
-    'https://app.penoptes.space/dashboard?billing=portal',
+    'https://app.panoptes.space/dashboard?billing=portal',
+    'https://app.panoptes.space/dashboard?billing=portal',
   ]);
 });
 
@@ -185,6 +185,6 @@ it('GET relay call carries a User-Agent', async () => {
     ua = new Headers(init?.headers).get('User-Agent');
     return Response.json({ portal_url: 'https://customer.dodopayments.com/session/abc' });
   };
-  await handler(new Request('https://penoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
+  await handler(new Request('https://panoptes.space/api/customer-portal?t=v1.user_x.1.sig'));
   assert.match(String(ua), /^worldmonitor-customer-portal-edge\//);
 });

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "Cloudflare Worker that owns CORS for api.penoptes.space",
+  "description": "Cloudflare Worker that owns CORS for api.panoptes.space",
   "scripts": {
     "deploy": "wrangler deploy",
     "deploy:dry-run": "wrangler deploy --dry-run --outdir=dist",

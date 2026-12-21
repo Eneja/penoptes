@@ -131,7 +131,7 @@ describe('weekly freeze of the Pizza Index', () => {
     };
   }
 
-  const args = (rootDir) => ({ token: 't', base: 'https://app.penoptes.space', authOpts: {}, rootDir, now: NOW });
+  const args = (rootDir) => ({ token: 't', base: 'https://app.panoptes.space', authOpts: {}, rootDir, now: NOW });
 
   it('captures the current level when one exists', async () => {
     serve(livePayload());

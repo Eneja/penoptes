@@ -1,7 +1,7 @@
 ---
 title: "MCP 工具：信号与核查"
 sidebarTitle: "信号与核查"
-description: "Penoptes MCP 工具参考：事件分类、实体抽取、声明核查、社交与异常信号。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
+description: "Panoptes MCP 工具参考：事件分类、实体抽取、声明核查、社交与异常信号。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
 ---
 
 本页属于 [MCP 工具参考](/zh/mcp-tools-reference)，该索引列出全部工具。连接、认证、套餐与错误见 [MCP Server 概览](/zh/mcp-overview)。
@@ -10,7 +10,7 @@ description: "Penoptes MCP 工具参考：事件分类、实体抽取、声明�
 
 ### `classify_event`
 
-通过枚举校验的 Penoptes 事件分类器，将提供的新闻标题或短文本分类为威胁类别和严重性。分类器为 temperature-0、按标题缓存 24 小时，且只会返回固定类别/级别枚举中的值 —— 绝不返回自由格式的 LLM 输出。无法产生枚举有效结果时 `classification` 为 `null`。
+通过枚举校验的 Panoptes 事件分类器，将提供的新闻标题或短文本分类为威胁类别和严重性。分类器为 temperature-0、按标题缓存 24 小时，且只会返回固定类别/级别枚举中的值 —— 绝不返回自由格式的 LLM 输出。无法产生枚举有效结果时 `classification` 为 `null`。
 
 **参数（工具专用）：**
 
@@ -25,7 +25,7 @@ description: "Penoptes MCP 工具参考：事件分类、实体抽取、声明�
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -56,7 +56,7 @@ curl -s https://penoptes.space/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -70,9 +70,9 @@ curl -s https://penoptes.space/mcp \
 
 ### `verify_claim`
 
-针对一条说法或标题的证据卡。在最新标题中找出报道同一事件的话题簇（一个事件常分布在多个簇中），并基于匹配簇给出 Penoptes 的覆盖判定。`variant: full`（默认）检索 Penoptes 信息源缓存中的所有最新标题（每个信息源最多 30 条），而不只是仪表板摘要提供的标题；与说法共享实义词最多的 100 条标题参与聚类。`tech` 变体检索其摘要。当簇中某条标题包含说法中至少一半的实义词且至少两个时即视为匹配；最多保留匹配度最高的 8 个簇。判定由 `assessCorroboration` 对所有匹配标题计算，因此同一发布方的转载源只计一次。
+针对一条说法或标题的证据卡。在最新标题中找出报道同一事件的话题簇（一个事件常分布在多个簇中），并基于匹配簇给出 Panoptes 的覆盖判定。`variant: full`（默认）检索 Panoptes 信息源缓存中的所有最新标题（每个信息源最多 30 条），而不只是仪表板摘要提供的标题；与说法共享实义词最多的 100 条标题参与聚类。`tech` 变体检索其摘要。当簇中某条标题包含说法中至少一半的实义词且至少两个时即视为匹配；最多保留匹配度最高的 8 个簇。判定由 `assessCorroboration` 对所有匹配标题计算，因此同一发布方的转载源只计一次。
 
-返回 `found`、`state`（覆盖判定；已检索摘要但没有任何报道时为 `not-found`；摘要为空或不可用、未进行检索时为 `unknown` 且 `found: false`）、`corroboration`（`single-publisher`、`tier4-only`、`corroborated`、`unknown`）、带声明层级的 `publishers` 名单、最多 10 条带来源溯源信息的匹配 `headlines`、最佳匹配的 `credibilityScore`、`firstSeen` / `lastUpdated`，以及 `figures`：用简报溯源规则核对说法中的数字和日期是否出现在匹配标题中。`figures.ungrounded` 列出没有任何匹配标题提及的数字，并不表示该数字错误。`found: false` 表示没有匹配：`state` 为 `not-found` 时，该说法不在 Penoptes 当前的来源中；为 `unknown` 时，表示未进行检索。它绝不表示该说法为假。每个响应都带有相同的 `caveat`：衡量的是覆盖情况，而非准确性。
+返回 `found`、`state`（覆盖判定；已检索摘要但没有任何报道时为 `not-found`；摘要为空或不可用、未进行检索时为 `unknown` 且 `found: false`）、`corroboration`（`single-publisher`、`tier4-only`、`corroborated`、`unknown`）、带声明层级的 `publishers` 名单、最多 10 条带来源溯源信息的匹配 `headlines`、最佳匹配的 `credibilityScore`、`firstSeen` / `lastUpdated`，以及 `figures`：用简报溯源规则核对说法中的数字和日期是否出现在匹配标题中。`figures.ungrounded` 列出没有任何匹配标题提及的数字，并不表示该数字错误。`found: false` 表示没有匹配：`state` 为 `not-found` 时，该说法不在 Panoptes 当前的来源中；为 `unknown` 时，表示未进行检索。它绝不表示该说法为假。每个响应都带有相同的 `caveat`：衡量的是覆盖情况，而非准确性。
 
 `factChecks` 引用事实核查机构已就相似说法发布的评级。WorldMonitor 不对说法作出评级，只像引用通讯社报道一样注明出处地引用这些评级。每一项给出事实核查机构（`publisher`、`site`）、其原样评级 `rating`、发布日期 `reviewedAt`、链接 `url` 以及其所评级的说法 `claimReviewed`，并以 `label` 引出：这是对相似说法的事实核查，而非对本说法的核查。规则如下：
 
@@ -92,7 +92,7 @@ curl -s https://penoptes.space/mcp \
 |------|------|-------------|
 | `claim` | string | 要核查的说法或标题，最多 300 个字符。必填。 |
 | `variant` | `string: full / tech` | 要搜索的标题摘要变体。默认为 `full`。 |
-| `include_physical` | boolean | 为 `true` 时同时查询 Penoptes 物理传感器数据源（`orbital`、`thermal`、`maritime`、`aviation`、`outage`、`seismic`）与媒体溯源，并在卡片中返回 `physical` 块。可选，默认为 `false`。 |
+| `include_physical` | boolean | 为 `true` 时同时查询 Panoptes 物理传感器数据源（`orbital`、`thermal`、`maritime`、`aviation`、`outage`、`seismic`）与媒体溯源，并在卡片中返回 `physical` 块。可选，默认为 `false`。 |
 | `lat` | number | 启用 `include_physical` 时可选的目标纬度（十进制度，范围 `-90` 至 `90`）。显式传入 `lat` 与 `lon` 时位置置信度为 `1.0`。 |
 | `lon` | number | 启用 `include_physical` 时可选的目标经度（十进制度，范围 `-180` 至 `180`）。 |
 | `claimed_at_ms` | integer | 启用 `include_physical` 时可选的事件发生时间戳（Unix 毫秒，允许范围 `2000-01-01T00:00:00Z` 至 `now + 24h`）。 |
@@ -106,7 +106,7 @@ curl -s https://penoptes.space/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -117,7 +117,7 @@ curl -s https://penoptes.space/mcp \
 ```
 
 ```bash 附加物理传感器核查
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -157,7 +157,7 @@ curl -s https://penoptes.space/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -187,7 +187,7 @@ r/worldnews 与 r/geopolitics 中 `velocityScore`（得分对数 × 点赞率 ×
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -212,13 +212,13 @@ curl -s https://penoptes.space/mcp \
 | `account` | string | 否 | 可选账号 handle（不含 @） |
 
 - **API 端点：** `GET /api/intelligence/v1/list-x-feed`
-- **类型：** 实时 RPC — 每次调用代理对 Penoptes API 的请求。Edge 运行时超时：**10.0s**。
+- **类型：** 实时 RPC — 每次调用代理对 Panoptes API 的请求。Edge 运行时超时：**10.0s**。
 - **内容政策：** 帖文正文为 R4。MCP/embed 合作方仅获得事实 + 永久链接。
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -250,7 +250,7 @@ curl -s https://penoptes.space/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

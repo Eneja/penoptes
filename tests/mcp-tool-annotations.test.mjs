@@ -61,7 +61,7 @@ describe('api/mcp.ts — per-tool annotations coverage (v1.7.0)', () => {
   // a future buildPublicTool change that drops a hint fails here, not later
   // in a client-side parser.
   it('tools/list emits all four annotation hints on every tool', async () => {
-    const res = await mod.default(new Request('https://penoptes.space/mcp', {
+    const res = await mod.default(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
@@ -92,7 +92,7 @@ describe('api/mcp.ts — per-tool annotations coverage (v1.7.0)', () => {
   // The Claude Connectors Directory requires a `title` on every tool and
   // flags any tool without one before submission.
   it('tools/list emits a distinct human-readable title on every tool', async () => {
-    const res = await mod.default(new Request('https://penoptes.space/mcp', {
+    const res = await mod.default(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
@@ -118,7 +118,7 @@ describe('api/mcp.ts — per-tool annotations coverage (v1.7.0)', () => {
   });
 
   it('tools/list marks company intelligence as read-only and open-world for SEC filings search', async () => {
-    const res = await mod.default(new Request('https://penoptes.space/mcp', {
+    const res = await mod.default(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),

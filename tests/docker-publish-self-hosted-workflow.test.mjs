@@ -98,7 +98,7 @@ test('the workflow keeps docker-publish.yml\'s safeguards for unattended publish
   const smokeBuild = job.steps.find((s) => s.name?.startsWith('Build the amd64 image'));
   assert.ok(job.steps.indexOf(smokeBuild) < job.steps.indexOf(smoke));
   assert.ok(job.steps.indexOf(smoke) < job.steps.findIndex((s) => s.with?.push === true), 'smoke must precede the push');
-  assert.equal(job.strategy.matrix.include.filter((l) => l.smoke).map((l) => l.image).join(), 'penoptes-selfhosted');
+  assert.equal(job.strategy.matrix.include.filter((l) => l.smoke).map((l) => l.image).join(), 'panoptes-selfhosted');
 
   const report = selfHosted.jobs['report-failure'];
   assert.equal(report.needs, 'docker');

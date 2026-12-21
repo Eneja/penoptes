@@ -22,7 +22,7 @@ tags: [scroll-handler, viewport-prime, showloading, cachettlms-zero, circuit-bre
 
 ## Problem
 
-On the penoptes.space dashboard, scrolling made exactly two panels — **China Logistics Corridors** and **China Activity Nowcast** — flicker back to the loading radar. Every scroll event replaced their rendered content with the spinner for the duration of a full RPC round-trip, and the flicker only stopped when the user stopped scrolling. No other panel behaved this way.
+On the panoptes.space dashboard, scrolling made exactly two panels — **China Logistics Corridors** and **China Activity Nowcast** — flicker back to the loading radar. Every scroll event replaced their rendered content with the spinner for the duration of a full RPC round-trip, and the flicker only stopped when the user stopped scrolling. No other panel behaved this way.
 
 The bug sits at the intersection of three independently reasonable design decisions:
 

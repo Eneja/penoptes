@@ -36,8 +36,8 @@ function installRedis(revoked) {
   };
 }
 
-const request = () => new Request('https://penoptes.space/api/bootstrap?keys=cyberIncidents&public=1', {
-  headers: { origin: 'https://penoptes.space' },
+const request = () => new Request('https://panoptes.space/api/bootstrap?keys=cyberIncidents&public=1', {
+  headers: { origin: 'https://panoptes.space' },
 });
 
 beforeEach(() => {

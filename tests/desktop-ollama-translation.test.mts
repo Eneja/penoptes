@@ -11,7 +11,7 @@ const payload = {
   provider: 'ollama', headlines: ['Breaking news'], mode: 'translate', variant: 'de', lang: '',
 };
 
-test('desktop Ollama translation uses native transport auth without a Penoptes key', async () => {
+test('desktop Ollama translation uses native transport auth without a Panoptes key', async () => {
   const originalEnv = { ...process.env };
   const nativeFetch = globalThis.fetch;
   const root = await mkdtemp(join(tmpdir(), 'desktop-translate-'));
@@ -93,7 +93,7 @@ test('desktop Ollama translation uses native transport auth without a Penoptes k
 
     for (const mode of ['', 'docker']) {
       process.env.LOCAL_API_MODE = mode;
-      const cloud = await newsGateway(new Request(`https://api.penoptes.space${route}`, {
+      const cloud = await newsGateway(new Request(`https://api.panoptes.space${route}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'LOCAL_API_MODE': 'tauri-sidecar' },
         body: JSON.stringify(payload),
       }));

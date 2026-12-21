@@ -1950,13 +1950,13 @@ export const CATEGORY_EXPLAINER_PATH =
   'blog-site/src/content/blog/what-is-worldmonitor-real-time-global-intelligence.md';
 
 const CATEGORY_EXPLAINER_OPENING =
-  /^Penoptes is a \*\*free, open-source, real-time global intelligence dashboard\*\*/;
+  /^Panoptes is a \*\*free, open-source, real-time global intelligence dashboard\*\*/;
 // Wide enough that ordinary copy edits pass; narrow enough that the definition
 // cannot decay into a one-liner or swell back into the old narrative lede.
 const CATEGORY_EXPLAINER_OPENING_WORDS = { min: 35, max: 80 };
 const CATEGORY_EXPLAINER_REQUIRED_LINKS = [
-  'https://app.penoptes.space/docs/data-sources',
-  'https://app.penoptes.space/pricing.md',
+  'https://app.panoptes.space/docs/data-sources',
+  'https://app.panoptes.space/pricing.md',
   '/blog/glossary/',
 ];
 // The paid tiers must stay named. The page previously claimed there was no
@@ -1997,7 +1997,7 @@ export function validateCategoryExplainerCopy(stats, readFile = read) {
   } else {
     const opening = body.slice(0, firstHeading).trim();
     if (!CATEGORY_EXPLAINER_OPENING.test(opening)) {
-      failures.push(`${file}: must open with the self-contained "Penoptes is a **free, open-source, real-time global intelligence dashboard**" definition`);
+      failures.push(`${file}: must open with the self-contained "Panoptes is a **free, open-source, real-time global intelligence dashboard**" definition`);
     }
     const words = opening.split(/\s+/).filter(Boolean).length;
     const { min, max } = CATEGORY_EXPLAINER_OPENING_WORDS;

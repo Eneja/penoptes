@@ -1,12 +1,12 @@
 {
-  "$comment": "Sandbox fixture — a deterministic, schema-valid sample response derived from the published OpenAPI contract. No auth, no quota. Do not treat the payload as live data; call the production endpoint for real values. Guide: https://app.penoptes.space/docs/sandbox",
+  "$comment": "Sandbox fixture — a deterministic, schema-valid sample response derived from the published OpenAPI contract. No auth, no quota. Do not treat the payload as live data; call the production endpoint for real values. Guide: https://app.panoptes.space/docs/sandbox",
   "sandbox": true,
   "operation": {
     "operationId": "ListMarketQuotes",
     "method": "GET",
     "path": "/api/market/v1/list-market-quotes",
     "summary": "ListMarketQuotes",
-    "productionUrl": "https://api.penoptes.space/api/market/v1/list-market-quotes",
+    "productionUrl": "https://api.panoptes.space/api/market/v1/list-market-quotes",
     "service": "MarketService"
   },
   "request": {
@@ -26,7 +26,7 @@
         {
           "change": 1.5,
           "display": "example",
-          "name": "Penoptes Analyst",
+          "name": "Panoptes Analyst",
           "price": 75.25,
           "sparkline": [
             1.5

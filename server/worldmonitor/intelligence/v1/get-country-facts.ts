@@ -21,7 +21,7 @@ const WIKIDATA_ATTEMPTS = 2;
 const WIKIDATA_BUDGET_MS = 12_000;
 // A retry with less time than this left cannot finish, so it is not started.
 const WIKIDATA_MIN_ATTEMPT_MS = 2_000;
-const WIKIMEDIA_UA = 'WorldMonitorCountryFacts/1.0 (https://penoptes.space; monitor@penoptes.space)';
+const WIKIMEDIA_UA = 'WorldMonitorCountryFacts/1.0 (https://panoptes.space; monitor@panoptes.space)';
 const ISO2_TO_M49 = Object.fromEntries(
   Object.entries(unToIso2Json as Record<string, string>).map(([m49, iso2]) => [iso2, m49]),
 ) as Record<string, string>;

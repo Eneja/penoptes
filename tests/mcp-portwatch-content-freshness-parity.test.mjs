@@ -838,7 +838,7 @@ describe('#6095 — health, seed-health, and MCP agree on every marker outcome',
       return new Response(JSON.stringify(results), { status: 200 });
     };
     try {
-      const res = await handleSeedHealth(new Request('https://api.penoptes.space/api/seed-health', {
+      const res = await handleSeedHealth(new Request('https://api.panoptes.space/api/seed-health', {
         headers: { 'X-WorldMonitor-Key': SEED_HEALTH_OPERATOR_KEY },
       }), { now });
       const entry = (await res.json()).seeds?.[PORTWATCH_SEED_DOMAIN];

@@ -98,7 +98,7 @@ const BOOTSTRAP = [
   { key: "insights", group: "News & Forecasts", holds: "AI world brief: summary text, 8 story lines, source headlines with publish times" },
   { key: "gdeltIntel", group: "News & Forecasts", holds: "GDELT articles for 6 topics: military, cyber, nuclear, sanctions, intelligence, maritime" },
   { key: "predictions", group: "News & Forecasts", holds: "Polymarket: 25 geopolitical, 25 tech, 25 finance markets; yes price %, volume, end date" },
-  { key: "forecasts", group: "News & Forecasts", holds: "14 Penoptes forecasts: domain, probability, confidence, summary" },
+  { key: "forecasts", group: "News & Forecasts", holds: "14 Panoptes forecasts: domain, probability, confidence, summary" },
   { key: "correlationCards", group: "News & Forecasts", holds: "Cross-domain signal cards (military, escalation, economic, disaster): title, score, countries" },
   { key: "crossSourceSignals", group: "News & Forecasts", holds: "27 cross-source signals by theater: type, severity score, summary, detected time" },
   { key: "socialVelocity", group: "News & Forecasts", holds: "30 fast-rising Reddit posts (r/worldnews…): title, score, comments, velocity score" },
@@ -175,7 +175,7 @@ const RPCS = [
   { path: "/api/intelligence/v1/list-gps-interference", group: "Conflict & Security", params: "region (optional)", holds: "GPS jamming (gpsjam.org): counts of high/medium interference hexes, hexes with lat/lon and level" },
   { path: "/api/climate/v1/list-air-quality-data", group: "Disasters & Climate", params: "", holds: "~6,300 air quality stations, worst AQI first (OpenAQ): city, country, PM2.5, AQI, risk level" },
   { path: "/api/climate/v1/list-reservoir-levels", group: "Disasters & Climate", params: "", holds: "Strategic reservoirs and lakes (ICESat-2 ATL13/ATL06 lidar): latest level, 30/90/365-day change, seasonal anomaly, status, 36-month series" },
-  { path: "/api/news/v1/list-feed-digest", group: "News & Forecasts", params: "variant (full|tech|finance|happy|commodity), lang (en, fr, ar…)", holds: "Latest headlines grouped by category from the Penoptes RSS pool: title, source, link, time" },
+  { path: "/api/news/v1/list-feed-digest", group: "News & Forecasts", params: "variant (full|tech|finance|happy|commodity), lang (en, fr, ar…)", holds: "Latest headlines grouped by category from the Panoptes RSS pool: title, source, link, time" },
   { path: "/api/news/v1/list-country-headlines", group: "News & Forecasts", params: "country_codes (ISO2, required, one per call)", holds: "Up to 5 recent headlines for a country: source, title, link, publish time" },
   { path: "/api/intelligence/v1/search-gdelt-documents", group: "News & Forecasts", params: "query (required), max_records (default 10, max 20)", holds: "GDELT news article search: title, url, source, date, language, tone" },
   { path: "/api/intelligence/v1/get-gdelt-topic-timeline", group: "News & Forecasts", params: "topic (required: military|cyber|nuclear|sanctions|intelligence|maritime)", holds: "GDELT tone and article-volume timelines for one topic: dated points" },
@@ -229,7 +229,7 @@ const EXCLUDED_BOOTSTRAP_KEYS = {
 const EXCLUDED_RPC_ROUTES = {
   '/api/cyber/v1/get-network-info': 'Opt-in passive lookup for an arbitrary public IP; requires provider authorization and attribution in the Cyber Threat popup',
   '/api/maritime/v1/list-ukmto-incidents': 'Publisher claims requiring source attribution and freshness; use the UKMTO panel',
-  '/api/supply-chain/v1/get-hormuz-monitor': 'Hormuz bypass and Gulf of Oman STS overlay requiring CC BY 4.0 attribution; use the Hormuz Tracker panel or Penoptes Energy map',
+  '/api/supply-chain/v1/get-hormuz-monitor': 'Hormuz bypass and Gulf of Oman STS overlay requiring CC BY 4.0 attribution; use the Hormuz Tracker panel or Panoptes Energy map',
   "/api/displacement/v1/get-cross-border-movements": "Requires source attribution and per-source freshness; use the cross-border displacement panel",
   "/api/intelligence/v1/get-country-history": "Daily archive is planned and activation-gated; use the country history panel after activation",
   "/api/intelligence/v1/get-country-signal-observations": "Requires an authenticated country panel; unavailable to the anonymous widget session",
@@ -422,7 +422,7 @@ const EXCLUDED_RPC_ROUTES = {
 
 const BOOTSTRAP_KEYS = new Set(BOOTSTRAP.map(entry => entry.key));
 const RPC_PATHS = new Set(RPCS.map(entry => entry.path));
-const API_ORIGIN = 'https://api.penoptes.space';
+const API_ORIGIN = 'https://api.panoptes.space';
 
 const byGroup = (entries, line) => GROUPS
   .map(group => [group, entries.filter(entry => entry.group === group)])

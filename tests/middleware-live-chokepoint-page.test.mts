@@ -11,7 +11,7 @@ import {
 } from '../scripts/crawlable-chokepoint-live.mjs';
 import { isPublicSharedRpcRequest } from '../src/shared/public-rpc-cache.ts';
 
-const PAGE_URL = 'https://app.penoptes.space/chokepoints/strait-of-hormuz/';
+const PAGE_URL = 'https://app.panoptes.space/chokepoints/strait-of-hormuz/';
 const BUILT_URL = `${PAGE_URL}?wm-built=1`;
 const HORMUZ = {
   id: 'hormuz_strait',
@@ -375,7 +375,7 @@ describe('replaceChokepointLiveSection', () => {
 
 describe('chokepoint status public shape', () => {
   it('accepts only the bare public marker', () => {
-    const base = 'https://app.penoptes.space/api/supply-chain/v1/get-chokepoint-status';
+    const base = 'https://app.panoptes.space/api/supply-chain/v1/get-chokepoint-status';
     assert.equal(isPublicSharedRpcRequest(`${base}?public=1`), true);
     assert.equal(isPublicSharedRpcRequest(`${base}?public=1&x=1`), false);
     assert.equal(isPublicSharedRpcRequest(base), false);

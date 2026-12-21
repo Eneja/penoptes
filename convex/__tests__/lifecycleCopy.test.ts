@@ -52,10 +52,10 @@ describe("signup lifecycle copy and competitor overlap checker (#11549)", () => 
       expect(built.subject.length).toBeGreaterThan(8);
       expect(built.preheader.length).toBeGreaterThan(8);
       expect(built.html).toContain("<!DOCTYPE html>");
-      expect(built.html).toContain("PENOPTES");
+      expect(built.html).toContain("PANOPTES");
       expect(built.html).toContain(SAMPLE_UNSUBSCRIBE_URL);
       expect(built.text).toContain(SAMPLE_UNSUBSCRIBE_URL);
-      expect(built.ctaUrl).toMatch(/^https:\/\/app\.penoptes\.space\//);
+      expect(built.ctaUrl).toMatch(/^https:\/\/app\.panoptes\.space\//);
       expect(built.ctaUrl).toContain(`utm_content=${stage}`);
       expect(built.html).not.toMatch(/[?&](?:ref|wm_referral)=/i);
       expect(built.text).not.toMatch(/[?&](?:ref|wm_referral)=/i);

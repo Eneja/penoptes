@@ -6,12 +6,12 @@ import { isPublicSharedRpcRequest } from '../src/shared/public-rpc-cache.ts';
 import { PIZZINT_LEVEL_LABELS } from '../scripts/crawlable-live-tools.mjs';
 import { MAX_PUBLISHED_PIZZA_INDEX_AGE_MS, pizzaIndexLiveMeta, renderPizzaIndexSection } from '../scripts/live-pages/pentagon-pizza-index.mjs';
 
-const PAGE_URL = 'https://app.penoptes.space/blog/glossary/pentagon-pizza-index/';
+const PAGE_URL = 'https://app.panoptes.space/blog/glossary/pentagon-pizza-index/';
 const BUILT_URL = `${PAGE_URL}?wm-built=1`;
-const STATUS_BASE = 'https://app.penoptes.space/api/intelligence/v1/get-pizzint-status';
+const STATUS_BASE = 'https://app.panoptes.space/api/intelligence/v1/get-pizzint-status';
 const START = '<!--wm-live:pentagon-pizza-index-->';
 const END = '<!--/wm-live:pentagon-pizza-index-->';
-const STATIC_TITLE = 'Pentagon Pizza Index: Live Tracker &amp; Method | Penoptes';
+const STATIC_TITLE = 'Pentagon Pizza Index: Live Tracker &amp; Method | Panoptes';
 const STATIC_DESC = 'Live Pentagon Pizza Index: the current DEFCON-style level from pizza-shop busyness near the Pentagon, how the index is scored, and why it is not a forecast.';
 
 // The blog build ships the loading state when no reading is published, and
@@ -196,7 +196,7 @@ describe('live Pentagon Pizza Index page HTML', () => {
     const calls = stubFetch(route(() => Response.json(statusPayload())));
     assert.equal(await middleware(pageRequest('GET', BUILT_URL)), undefined);
     assert.equal(await middleware(pageRequest('HEAD')), undefined);
-    assert.equal(await middleware(pageRequest('GET', 'https://app.penoptes.space/blog/glossary/osint/')), undefined);
+    assert.equal(await middleware(pageRequest('GET', 'https://app.panoptes.space/blog/glossary/osint/')), undefined);
     assert.equal(calls.length, 0);
   });
 });

@@ -16,8 +16,8 @@ import { buildBootstrapTierEnvelope } from '../../shared/bootstrap-tier-envelope
 // Shared with the origin-handler and deployed-URL guards — see index.test.mjs.
 import { assertPublicBootstrapCorsHeaders } from '../../tests/helpers/public-bootstrap-contract.mjs';
 
-const FAST_URL = 'https://api.penoptes.space/api/bootstrap?tier=fast&public=1';
-const SLOW_URL = 'https://api.penoptes.space/api/bootstrap?tier=slow&public=1';
+const FAST_URL = 'https://api.panoptes.space/api/bootstrap?tier=fast&public=1';
+const SLOW_URL = 'https://api.panoptes.space/api/bootstrap?tier=slow&public=1';
 
 const payloadFor = (tier) => ({ data: { [`${tier}-key`]: { v: 1 } }, missing: [`${tier}-missing`] });
 const envelopeFor = (tier, ageMs = 0, payload = payloadFor(tier)) =>
@@ -54,7 +54,7 @@ function makeCtx() {
   const waits = [];
   return { ctx: { waitUntil: (p) => waits.push(p) }, waits };
 }
-const req = (url, method = 'GET') => new Request(url, { method, headers: { Origin: 'https://penoptes.space' } });
+const req = (url, method = 'GET') => new Request(url, { method, headers: { Origin: 'https://panoptes.space' } });
 const corsOf = (r) => Object.fromEntries([...r.headers].filter(([k]) => k.startsWith('access-control') || k === 'vary'));
 
 test('serve=all: public-tier GET is served from KV, not origin, with the payload body', async () => {
@@ -102,7 +102,7 @@ test('KV-served public bootstrap carries the same deprecation policy Link as ori
     const served = await worker.fetch(req(FAST_URL), makeEnv({ serve: 'all', kvValue: envelopeFor('fast') }), makeCtx().ctx);
     assert.equal(served.headers.get('X-WorldMonitor-Bootstrap-Source'), 'kv');
     assert.match(served.headers.get('link') ?? '', /rel="deprecation"/);
-    assert.match(served.headers.get('link') ?? '', /https:\/\/app\.penoptes\.space\/api-versioning\.md/);
+    assert.match(served.headers.get('link') ?? '', /https:\/\/app\.panoptes\.space\/api-versioning\.md/);
     assert.equal(
       served.headers.get('link'),
       passthru.headers.get('link'),
@@ -133,7 +133,7 @@ test('a disallowed Origin is still KV-served, but under the credentialed fallbac
     assert.equal(res.headers.get('X-WorldMonitor-Bootstrap-Source'), 'kv', 'still served from KV');
     assert.equal(res.headers.get('X-Origin'), null, 'origin was not enlisted');
     assert.equal(
-      res.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space',
+      res.headers.get('Access-Control-Allow-Origin'), 'https://panoptes.space',
       'the canonical fallback echo is what denies the browser read',
     );
     assert.equal(res.headers.get('Access-Control-Allow-Credentials'), 'true');
@@ -249,10 +249,10 @@ test('non-servable requests never serve from KV (predicate + method gating)', as
     const env = makeEnv({ serve: 'all', get: async (tier) => envelopeFor(tier) });
     for (const [url, method, why] of [
       [FAST_URL, 'POST', 'non-GET'],
-      ['https://api.penoptes.space/api/bootstrap?tier=fast', 'GET', 'no public=1'],
-      ['https://api.penoptes.space/api/bootstrap?tier=bogus&public=1', 'GET', 'unknown tier'],
-      ['https://api.penoptes.space/api/bootstrap?tier=fast&public=1&x=1', 'GET', 'extra param'],
-      ['https://api.penoptes.space/api/health', 'GET', 'wrong path'],
+      ['https://api.panoptes.space/api/bootstrap?tier=fast', 'GET', 'no public=1'],
+      ['https://api.panoptes.space/api/bootstrap?tier=bogus&public=1', 'GET', 'unknown tier'],
+      ['https://api.panoptes.space/api/bootstrap?tier=fast&public=1&x=1', 'GET', 'extra param'],
+      ['https://api.panoptes.space/api/health', 'GET', 'wrong path'],
     ]) {
       const res = await worker.fetch(req(url, method), env, makeCtx().ctx);
       assert.equal(res.headers.get('X-WorldMonitor-Bootstrap-Source'), null, `${method} ${url} (${why})`);

@@ -1,6 +1,6 @@
-# Penoptes for Antigravity
+# Panoptes for Antigravity
 
-Penoptes is a real-time global intelligence platform. It tracks armed conflict, military activity, shipping, energy, trade, markets, cyber threats, natural hazards and public health worldwide, from official, scientific, market and news sources. This plugin connects your Antigravity agent to the full Penoptes tool catalog, which your agent reads, cross-checks, models and maps. The tools report when each reading was observed and flag stale or missing data, and the skills tell your agent to pass that on.
+Panoptes is a real-time global intelligence platform. It tracks armed conflict, military activity, shipping, energy, trade, markets, cyber threats, natural hazards and public health worldwide, from official, scientific, market and news sources. This plugin connects your Antigravity agent to the full Panoptes tool catalog, which your agent reads, cross-checks, models and maps. The tools report when each reading was observed and flag stale or missing data, and the skills tell your agent to pass that on.
 
 ## What your agent can do
 
@@ -23,8 +23,8 @@ The six skills below cover the most common questions with tested step-by-step in
 
 **MCP servers** (`mcp_config.json`, Streamable HTTP):
 
-- `worldmonitor`: `https://penoptes.space/mcp`, the live data tools and interactive MCP Apps (`io.modelcontextprotocol/ui`). Sign in with your Penoptes account through OAuth.
-- `worldmonitor-docs`: `https://app.penoptes.space/docs/mcp`, public documentation search. No sign-in.
+- `worldmonitor`: `https://panoptes.space/mcp`, the live data tools and interactive MCP Apps (`io.modelcontextprotocol/ui`). Sign in with your Panoptes account through OAuth.
+- `worldmonitor-docs`: `https://app.panoptes.space/docs/mcp`, public documentation search. No sign-in.
 
 **Interactive MCP Apps (Antigravity App):**
 
@@ -53,21 +53,21 @@ agy plugin install worldmonitor@antigravity-plugins-partners
 From GitHub:
 
 ```
-agy plugin install https://github.com/Eneja/penoptes-antigravity
+agy plugin install https://github.com/Eneja/panoptes-antigravity
 ```
 
-Then sign in: open `/plugin`, expand worldmonitor under Installed, and choose Sign in. Antigravity runs Penoptes's OAuth flow in your browser.
+Then sign in: open `/plugin`, expand worldmonitor under Installed, and choose Sign in. Antigravity runs Panoptes's OAuth flow in your browser.
 
 ## Account and access
 
-A free account can use the cached-data tools within a small daily allowance. The AI-written world brief, country assessments and country risk scores need a Penoptes subscription. When a tool is not available on your account, the skills say which part could not load and answer with what did. Plans and limits: https://app.penoptes.space/docs/mcp-overview
+A free account can use the cached-data tools within a small daily allowance. The AI-written world brief, country assessments and country risk scores need a Panoptes subscription. When a tool is not available on your account, the skills say which part could not load and answer with what did. Plans and limits: https://app.panoptes.space/docs/mcp-overview
 
 ## What the plugin runs and sends
 
 - No hooks, scripts, local servers or executables. The plugin contains only `plugin.json`, `mcp_config.json`, this README, the license, the logo and the skill files.
-- Antigravity sends tool calls, with the arguments shown in each skill (country codes, chokepoint names, coordinates, filters), to `https://penoptes.space/mcp` over HTTPS.
-- Sign-in uses Penoptes's OAuth flow. The plugin never asks for, stores or reads an API key or any other credential from your machine.
-- Nearly every tool only reads. Three investigation actions write to your Penoptes account, and only when you ask: pinning, following and voting. They need the `mcp:write` scope. `report_issue` sends a bug or data report to the Penoptes maintainers when you ask; it needs no sign-in or `mcp:write` scope and changes nothing on your account. The plugin does not trade, publish, send messages or change account settings.
+- Antigravity sends tool calls, with the arguments shown in each skill (country codes, chokepoint names, coordinates, filters), to `https://panoptes.space/mcp` over HTTPS.
+- Sign-in uses Panoptes's OAuth flow. The plugin never asks for, stores or reads an API key or any other credential from your machine.
+- Nearly every tool only reads. Three investigation actions write to your Panoptes account, and only when you ask: pinning, following and voting. They need the `mcp:write` scope. `report_issue` sends a bug or data report to the Panoptes maintainers when you ask; it needs no sign-in or `mcp:write` scope and changes nothing on your account. The plugin does not trade, publish, send messages or change account settings.
 
 ## Limits of the data
 
@@ -75,11 +75,11 @@ Sources can be partial, delayed or temporarily unavailable, and the tools report
 
 ## Links
 
-- Setup guide: https://app.penoptes.space/docs/gemini-antigravity
-- Privacy: https://app.penoptes.space/docs/privacy
-- Terms: https://app.penoptes.space/docs/terms
-- Support: support@penoptes.space
+- Setup guide: https://app.panoptes.space/docs/gemini-antigravity
+- Privacy: https://app.panoptes.space/docs/privacy
+- Terms: https://app.panoptes.space/docs/terms
+- Support: support@panoptes.space
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The license covers the files in this plugin. The Penoptes service and its source code, at https://github.com/Eneja/penoptes, are licensed separately under AGPL-3.0-only. The license does not grant rights to use the Penoptes name or logo except to identify this plugin.
+MIT. See [LICENSE](LICENSE). The license covers the files in this plugin. The Panoptes service and its source code, at https://github.com/Eneja/panoptes, are licensed separately under AGPL-3.0-only. The license does not grant rights to use the Panoptes name or logo except to identify this plugin.

@@ -23,7 +23,7 @@ const wire = (value, reshaped = false) => ({
   structuredContent: buildStructuredContent(value, { reshaped, rider: null }),
 });
 async function mount(result) {
-  const win = new Window({ url: 'https://penoptes.space/' });
+  const win = new Window({ url: 'https://panoptes.space/' });
   windows.push(win);
   win.document.write(WORLD_BRIEF_APP_HTML);
   win.eval(win.document.querySelector('script').textContent);

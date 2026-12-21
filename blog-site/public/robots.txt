@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://app.penoptes.space/blog/sitemap-index.xml
+Sitemap: https://app.panoptes.space/blog/sitemap-index.xml

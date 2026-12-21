@@ -1,8 +1,8 @@
 // Configuration exports
 // For variant-specific builds, set VITE_VARIANT environment variable
-// VITE_VARIANT=tech → tech.penoptes.space (tech-focused)
-// VITE_VARIANT=full → penoptes.space (geopolitical)
-// VITE_VARIANT=finance → finance.penoptes.space (markets/trading)
+// VITE_VARIANT=tech → tech.panoptes.space (tech-focused)
+// VITE_VARIANT=full → panoptes.space (geopolitical)
+// VITE_VARIANT=finance → finance.panoptes.space (markets/trading)
 
 export { SITE_VARIANT } from './variant';
 

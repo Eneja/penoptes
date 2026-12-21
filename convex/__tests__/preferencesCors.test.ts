@@ -5,26 +5,26 @@ import schema from "../schema";
 const modules = import.meta.glob("../**/*.ts");
 afterEach(() => vi.unstubAllEnvs());
 const appOrigins = ["", "www.", "app.", "api.", "tech.", "finance.", "commodity.", "happy.", "energy."]
-  .map(host => `https://${host}penoptes.space`);
+  .map(host => `https://${host}panoptes.space`);
 const trusted = [...appOrigins,
   "https://worldmonitor-git-test-eliewm.vercel.app",
   "https://worldmonitor-abc123-eliewm.vercel.app",
   "tauri://localhost", "asset://localhost", "http://tauri.localhost",
   "https://tauri.localhost:444", "http://main.tauri.localhost",
-  "https://tech.penoptes.space.", "https://app-penoptes-space.translate.goog",
+  "https://tech.panoptes.space.", "https://app-panoptes-space.translate.goog",
 ];
 const denied = [
-  "https://clerk.penoptes.space", "https://abacus.penoptes.space",
-  "https://unknown.penoptes.space", "http://tech.penoptes.space",
-  "https://penoptes.space:8443", "https://penoptes.space.evil.test",
-  "https://evil.test/penoptes.space", "https://penoptes.space/path",
-  "https://user:pass@tech.penoptes.space", "https://tech.penoptes.space?query=1",
+  "https://clerk.panoptes.space", "https://abacus.panoptes.space",
+  "https://unknown.panoptes.space", "http://tech.panoptes.space",
+  "https://panoptes.space:8443", "https://panoptes.space.evil.test",
+  "https://evil.test/panoptes.space", "https://panoptes.space/path",
+  "https://user:pass@tech.panoptes.space", "https://tech.panoptes.space?query=1",
   "https://worldmonitor-abc-other.vercel.app", "https://evil.vercel.app",
   "https://tauri.localhost.evil.test", "https://localhost:99999",
-  "not-an-origin.penoptes.space", "null", "", "https://tech.penoptes.space#fragment",
-  "https://clerk-penoptes-space.translate.goog", "https://abacus-penoptes-space.translate.goog",
-  "https://evil--penoptes-space.translate.goog", "https://penoptes.space./path",
-  "https://user:pass@penoptes.space.", "https://penoptes.space.:8443",
+  "not-an-origin.panoptes.space", "null", "", "https://tech.panoptes.space#fragment",
+  "https://clerk-panoptes-space.translate.goog", "https://abacus-panoptes-space.translate.goog",
+  "https://evil--panoptes-space.translate.goog", "https://panoptes.space./path",
+  "https://user:pass@panoptes.space.", "https://panoptes.space.:8443",
 ];
 
 test.each(trusted)("allows supported preference origin %s", async origin => {
@@ -64,7 +64,7 @@ test("trusted origin still needs identity; authenticated write retains CORS and 
   const t = convexTest(schema, modules);
   const init = {
     method: "POST" as const,
-    headers: { Origin: "https://tech.penoptes.space", "Content-Type": "application/json" },
+    headers: { Origin: "https://tech.panoptes.space", "Content-Type": "application/json" },
     body: JSON.stringify({ variant: "full", data: { theme: "dark" }, expectedSyncVersion: 0 }),
   };
   expect((await t.fetch("/api/user-prefs", init)).status).toBe(401);
@@ -78,7 +78,7 @@ test("CORS refusal does not replace explicit bearer identity authorization", asy
   const t = convexTest(schema, modules);
   const response = await t.withIdentity({ subject: "cors-buyer" }).fetch("/api/user-prefs", {
     method: "POST",
-    headers: { Origin: "https://clerk.penoptes.space", "Content-Type": "application/json" },
+    headers: { Origin: "https://clerk.panoptes.space", "Content-Type": "application/json" },
     body: JSON.stringify({ variant: "full", data: { theme: "dark" }, expectedSyncVersion: 0 }),
   });
   expect(response.status).toBe(200);

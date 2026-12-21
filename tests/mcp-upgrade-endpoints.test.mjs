@@ -109,13 +109,13 @@ describe('isChatGptOAuthGrant', () => {
 describe('GET /api/internal/mcp-upgrade-context', () => {
   it('enforces GET, auth, strict same-origin no-store headers, and tighter ?fresh=1 rate policy', async () => {
     const { deps } = makeContextDeps();
-    const post = await mcpUpgradeContextHandler(new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context', { method: 'POST' }), deps);
+    const post = await mcpUpgradeContextHandler(new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context', { method: 'POST' }), deps);
     assert.equal(post.status, 405);
     assert.equal(post.headers.get('Access-Control-Allow-Origin'), null);
     assert.equal(post.headers.get('Cache-Control'), 'no-store');
 
     const unauth = await mcpUpgradeContextHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context'),
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context'),
       makeContextDeps({ resolveSession: async () => null }).deps,
     );
     assert.equal(unauth.status, 401);
@@ -131,7 +131,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
     // 1. Redis marker
     const r1 = makeContextDeps({ redisEntries: [[mcpEligibleUserKey(USER_ID), '1']] });
     const res1 = await mcpUpgradeContextHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context?utm_content=refusal'),
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context?utm_content=refusal'),
       r1.deps,
     );
     assert.equal(res1.status, 200);
@@ -150,7 +150,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
     // 2. Convex /relay/mcp-grant-status
     const r2 = makeContextDeps({ queryMcpGrantStatus: async () => ({ ok: true, hasNonChatGptMcpGrant: true }) });
     const res2 = await mcpUpgradeContextHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context?utm_content=allowance'),
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context?utm_content=allowance'),
       r2.deps,
     );
     const body2 = await res2.json();
@@ -166,7 +166,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
       ],
     });
     const res3 = await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`, {
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`, {
         headers: { Cookie: `${OAUTH_BIND_COOKIE}=${BIND_SECRET}` },
       }),
       r3.deps,
@@ -175,7 +175,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
     assert.equal(body3.status, 'eligible');
     assert.equal(body3.proof, 'oauth_nonce');
     assert.equal(body3.nonceLive, true);
-    assert.equal(body3.nonceReturnUrl, `https://penoptes.space/mcp-grant?nonce=${nonce}`);
+    assert.equal(body3.nonceReturnUrl, `https://panoptes.space/mcp-grant?nonce=${nonce}`);
     assert.equal(body3.clientName, 'Claude');
   });
 
@@ -183,7 +183,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
     // Non-MCP visitor (AE4)
     const { deps } = makeContextDeps();
     const noMcp = await (await mcpUpgradeContextHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context'),
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context'),
       deps,
     )).json();
     assert.equal(noMcp.status, 'ineligible_no_mcp_connection');
@@ -198,7 +198,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
       ],
     });
     const spoofedBody = await (await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}`, {
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}`, {
         headers: { Cookie: `${OAUTH_BIND_COOKIE}=${'B'.repeat(43)}` },
       }),
       spoofed.deps,
@@ -215,7 +215,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
       ],
     });
     const cgBody = await (await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${cgNonce}`, {
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${cgNonce}`, {
         headers: { Cookie: `${OAUTH_BIND_COOKIE}=${BIND_SECRET}` },
       }),
       cg.deps,
@@ -233,7 +233,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
       ],
     });
     const cimdBody = await (await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${cimdNonce}`, {
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${cimdNonce}`, {
         headers: { Cookie: `${OAUTH_BIND_COOKIE}=${BIND_SECRET}` },
       }),
       cimd.deps,
@@ -251,7 +251,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
       ],
     });
     const badDcrBody = await (await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${badDcrNonce}`, {
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${badDcrNonce}`, {
         headers: { Cookie: `${OAUTH_BIND_COOKIE}=${BIND_SECRET}` },
       }),
       badDcr.deps,
@@ -269,7 +269,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
         }),
       });
       const res = await mcpUpgradeContextHandler(
-        new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context?fresh=1'),
+        new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context?fresh=1'),
         ctx.deps,
       );
       assert.equal(res.status, 200);
@@ -280,7 +280,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
     }
 
     const paused = await (await mcpUpgradeContextHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context'),
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context'),
       makeContextDeps({
         getEntitlements: async () => ({
           planKey: 'pro_monthly',
@@ -294,7 +294,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
     assert.match(paused.billingPortalUrl, /\/access/);
 
     const verifying = await mcpUpgradeContextHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-context'),
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-context'),
       makeContextDeps({
         getEntitlements: async () => ({
           planKey: 'pro_monthly',
@@ -326,7 +326,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
 
     // Browser 1 (with the OAuth binding cookie) proves eligibility via the nonce only.
     const res1 = await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`, {
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`, {
         headers: { Cookie: `${OAUTH_BIND_COOKIE}=${BIND_SECRET}` },
       }),
       deps,
@@ -340,7 +340,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
 
     // Browser 2 before any approval: no cookie, no marker -> not eligible.
     const res2 = await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`),
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`),
       deps,
     );
     assert.equal((await res2.json()).status, 'ineligible_no_mcp_connection');
@@ -348,7 +348,7 @@ describe('GET /api/internal/mcp-upgrade-context', () => {
     // The grant mint writes the marker on approval; browser 2 then passes via redis_marker.
     redis.set(mcpEligibleUserKey(USER_ID), '1');
     const res3 = await mcpUpgradeContextHandler(
-      new Request(`https://app.penoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`),
+      new Request(`https://app.panoptes.space/api/internal/mcp-upgrade-context?nonce=${nonce}&utm_content=mcp-grant`),
       deps,
     );
     assert.equal(res3.status, 200);
@@ -364,7 +364,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       redisEntries: [[mcpEligibleUserKey(USER_ID), '1']],
     });
     const res = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: {
           Authorization: 'Bearer clerk-jwt',
@@ -403,7 +403,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
         ['oauth:client:cid_claude', { client_name: 'Claude', redirect_uris: [callback] }],
       ],
     });
-    const response = await mcpUpgradeCheckoutHandler(new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+    const response = await mcpUpgradeCheckoutHandler(new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
       method: 'POST',
       headers: {
         Authorization: 'Bearer clerk-jwt',
@@ -420,7 +420,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
     // Inactive Clerk session -> 401
     const inactive = makeCheckoutDeps({ verifySessionActive: async () => 'inactive', redisEntries: [[mcpEligibleUserKey(USER_ID), '1']] });
     const rInactive = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -432,7 +432,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
     // Non-MCP visitor -> 403
     const noMcp = makeCheckoutDeps();
     const rNoMcp = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -450,7 +450,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       ),
     });
     const rBlocked = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -468,7 +468,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       fetch: async () => Response.json({ error: 'CHECKOUT_RATE_LIMITED' }, { status: 429, headers: { 'Retry-After': '30' } }),
     });
     const r429 = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -487,7 +487,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       }),
     });
     const rPaid = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -508,7 +508,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       }),
     });
     const rFailedPay = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -537,7 +537,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       },
     });
     const rReplay = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt', 'Idempotency-Key': 'idem-replay-1' },
       }),
@@ -561,7 +561,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       }),
     });
     const rConflict = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout?utm_content=mcp-grant', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout?utm_content=mcp-grant', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt', 'Idempotency-Key': 'idem-conflict-1' },
       }),
@@ -586,7 +586,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       },
     });
     const rCreated = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt', 'Idempotency-Key': 'idem-create-1' },
       }),
@@ -603,7 +603,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
     // 1. Created (200) forwarding body.surface
     const ok = makeCheckoutDeps({ redisEntries: [[mcpEligibleUserKey(USER_ID), '1']] });
     const rOk = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt', 'Content-Type': 'application/json' },
         body: JSON.stringify({ surface: 'mcp-grant' }),
@@ -623,7 +623,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
     // 2. Ineligible (403) with unknown surface normalized to 'other'
     const inelig = makeCheckoutDeps();
     const rInelig = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt', 'Content-Type': 'application/json' },
         body: JSON.stringify({ surface: 'untrusted-utm' }),
@@ -644,7 +644,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       }),
     });
     const rBlocked = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout?utm_content=refusal', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout?utm_content=refusal', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -660,7 +660,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       checkRateLimit: async () => Response.json({ error: 'RATE_LIMITED' }, { status: 429 }),
     });
     const rLimited = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout?utm_content=refusal', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout?utm_content=refusal', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -676,7 +676,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       checkRateLimit: async () => Response.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 }),
     });
     const rLimiterOutage = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout?utm_content=refusal', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout?utm_content=refusal', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),
@@ -692,7 +692,7 @@ describe('POST /api/internal/mcp-upgrade-checkout', () => {
       fetch: async () => Response.json({ error: 'BOOM' }, { status: 500 }),
     });
     const rUnavail = await mcpUpgradeCheckoutHandler(
-      new Request('https://app.penoptes.space/api/internal/mcp-upgrade-checkout', {
+      new Request('https://app.panoptes.space/api/internal/mcp-upgrade-checkout', {
         method: 'POST',
         headers: { Authorization: 'Bearer jwt' },
       }),

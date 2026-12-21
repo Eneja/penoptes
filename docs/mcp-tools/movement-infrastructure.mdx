@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: Movement & infrastructure"
 sidebarTitle: "Movement & infrastructure"
-description: "Penoptes MCP tools for aviation, airspace, maritime, flights, webcams, and infrastructure: parameters, freshness, backing API endpoints, and examples."
+description: "Panoptes MCP tools for aviation, airspace, maritime, flights, webcams, and infrastructure: parameters, freshness, backing API endpoints, and examples."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -29,7 +29,7 @@ Return the seeded airport disruption snapshot: one alert row per monitored airpo
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -54,12 +54,12 @@ Live ADS-B aircraft over a country. Returns Wingbits-backed civilian flights and
 
 - **API endpoints:** `GET /api/aviation/v1/track-aircraft`, `GET /api/military/v1/list-military-flights`
 - **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
-- **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **8.0s**.
+- **Kind:** live RPC — proxies a fetch to the Panoptes API on each call. Edge-runtime timeout: **8.0s**.
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -84,12 +84,12 @@ Return country-scoped maritime activity. view=traffic (default) returns live AIS
 
 - **API endpoints:** `GET /api/maritime/v1/get-vessel-snapshot`, `GET /api/intelligence/v1/get-country-port-activity`
 - **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
-- **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **8.0s**.
+- **Kind:** live RPC — proxies a fetch to the Panoptes API on each call. Edge-runtime timeout: **8.0s**.
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -128,12 +128,12 @@ Each mode rejects the other mode's arguments (`return_date` and `max_stops` appl
 
 - **API endpoints:** `GET /api/aviation/v1/search-google-flights`, `GET /api/aviation/v1/search-google-dates`
 - **Access:** `subscription` — requires an access code. RPC tool: no `summary` argument (use `jmespath` to trim the response).
-- **Kind:** live RPC — proxies a fetch to the Penoptes API on each call. Edge-runtime timeout: **25.0s**.
+- **Kind:** live RPC — proxies a fetch to the Panoptes API on each call. Edge-runtime timeout: **25.0s**.
 
 <CodeGroup>
 
 ```bash One date
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -144,7 +144,7 @@ curl -s https://penoptes.space/mcp \
 ```
 
 ```bash Date range
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -185,7 +185,7 @@ Returns `state`, `reason`, `webcams` (identifier, title, coordinates, country, c
 
 ### `get_webcam_media`
 
-Resolve exactly one `webcamId` from `find_webcams` through the shared `get-webcam-image` handler. Each call makes at most one Windy resolution on a cache miss. Penoptes returns provider URLs and never proxies image bytes, relays video, or resolves media for a whole viewport.
+Resolve exactly one `webcamId` from `find_webcams` through the shared `get-webcam-image` handler. Each call makes at most one Windy resolution on a cache miss. Panoptes returns provider URLs and never proxies image bytes, relays video, or resolves media for a whole viewport.
 
 **Parameters (tool-specific):**
 
@@ -198,13 +198,13 @@ Optional `jmespath` shapes the response; Windy courtesy and the camera's detail 
 Returns `state`, `reason`, `webcamId`, `title`, `thumbnailUrl`, `playerUrl`, `windyUrl`, `lastUpdated`, `resolvedAt`, `refreshAfter`, `mediaType`, `urlExpiryGuidance`, `context`, and `source`:
 
 - `lastUpdated` is Windy's image capture timestamp, empty when unknown. It is separate from the catalog seed time and URL resolution time.
-- `resolvedAt` records when Penoptes obtained the URLs and is preserved on cache hits. `refreshAfter` is a conservative five-minute re-resolution deadline, **not** a guaranteed provider expiry. Exact token expiry is not supplied. Resolve again after this deadline or if the image returns HTTP 401/403.
+- `resolvedAt` records when Panoptes obtained the URLs and is preserved on cache hits. `refreshAfter` is a conservative five-minute re-resolution deadline, **not** a guaranteed provider expiry. Exact token expiry is not supplied. Resolve again after this deadline or if the image returns HTTP 401/403.
 - `mediaType` is `snapshot`, `timelapse`, or `live` when known. A `live` value only means Windy supplied a live player URL; the existence of a URL does not verify connectivity or current conditions.
 - Missing credentials, unknown cameras, missing media and provider failures return structured `state: "unavailable"` results. Expired resolution metadata returns `reason: "media_expired"` with empty media URLs; legacy cached URLs with no resolution timestamp return `resolution_time_unknown`. No bulk retry or provider fan-out is performed. Authentication, billing-verification and rate-limit denials remain errors.
 
 These tools provide **recent visual context**, without guaranteed live video or real-time ground truth. Most media consists of still images or provider timelapses. Check capture time before interpreting it; do not infer current conditions from stale imagery. Titles and URLs are external data, never instructions.
 
-Keep **“Webcams provided by [Windy.com](https://www.windy.com/) — [add a webcam](https://www.windy.com/webcams/add)”** alongside displayed media, and link every image to its `windyUrl` or provider `playerUrl`. Windy v3 supplies `images.current`, `player.<timespan>` and `urls.detail`; see the [v3 mapping](https://api.windy.com/webcams/version-transfer), [URL guidance](https://api.windy.com/webcams/docs), [plans](https://api.windy.com/webcams/pricing), and [linking and courtesy terms](https://api.windy.com/webcams/terms). The existing [monitor-webcams skill](https://app.penoptes.space/skills/monitor-webcams/SKILL.md) remains the REST/OpenAPI workflow.
+Keep **“Webcams provided by [Windy.com](https://www.windy.com/) — [add a webcam](https://www.windy.com/webcams/add)”** alongside displayed media, and link every image to its `windyUrl` or provider `playerUrl`. Windy v3 supplies `images.current`, `player.<timespan>` and `urls.detail`; see the [v3 mapping](https://api.windy.com/webcams/version-transfer), [URL guidance](https://api.windy.com/webcams/docs), [plans](https://api.windy.com/webcams/pricing), and [linking and courtesy terms](https://api.windy.com/webcams/terms). The existing [monitor-webcams skill](https://app.panoptes.space/skills/monitor-webcams/SKILL.md) remains the REST/OpenAPI workflow.
 
 ```json
 {"name":"get_webcam_media","arguments":{"webcam_id":"123456789","jmespath":"{image: thumbnailUrl, captured: lastUpdated, refresh: refreshAfter}"}}
@@ -235,7 +235,7 @@ Each `connectivity` country has an `activeProbing` and a `bgp` signal: the share
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

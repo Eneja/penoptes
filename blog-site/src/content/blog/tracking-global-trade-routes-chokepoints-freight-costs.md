@@ -1,7 +1,7 @@
 ---
-title: "Monitor Shipping Chokepoint Risk with Penoptes"
+title: "Monitor Shipping Chokepoint Risk with Panoptes"
 description: "Compare shipping chokepoint observations, conflict context and freight benchmarks. Learn to separate measured transits, modeled flow and missing coverage."
-metaTitle: "Monitor Shipping Chokepoint Risk with Penoptes"
+metaTitle: "Monitor Shipping Chokepoint Risk with Panoptes"
 keywords: "chokepoint monitoring, Strait of Hormuz shipping, freight index dashboard, BDI Baltic Dry Index, SCFI container rates, supply chain disruption tracker, trade route intelligence"
 audience: "Supply chain professionals, commodity traders, logistics analysts, maritime intelligence, geopolitical risk analysts"
 heroImage: "/blog/images/blog/hormuz-chokepoint-crisis.png"
@@ -9,7 +9,7 @@ pubDate: "2026-03-15"
 modifiedDate: "2026-11-17"
 ---
 
-To monitor a shipping chokepoint, compare its dated traffic observations with nearby disruption reports and relevant freight benchmarks. Penoptes brings these inputs together, but each answers a different question. A risk score is not a percentage of physical closure, and a freight index is not a quote for your shipment.
+To monitor a shipping chokepoint, compare its dated traffic observations with nearby disruption reports and relevant freight benchmarks. Panoptes brings these inputs together, but each answers a different question. A risk score is not a percentage of physical closure, and a freight index is not a quote for your shipment.
 
 *Cover: an archived dashboard image. Displayed readings and interface details are illustrative, not current observations.*
 
@@ -27,7 +27,7 @@ A response retrieved today can contain an older publisher observation. Name the 
 
 ## Follow one corridor through the dashboard
 
-1. Choose a waterway relevant to an actual route, such as the [Suez Canal](https://app.penoptes.space/chokepoints/suez-canal/) or [Strait of Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/).
+1. Choose a waterway relevant to an actual route, such as the [Suez Canal](https://app.panoptes.space/chokepoints/suez-canal/) or [Strait of Hormuz](https://app.panoptes.space/chokepoints/strait-of-hormuz/).
 2. Read its published evidence and dates before interpreting the headline score.
 3. Inspect available traffic and transit history. Confirm the period and whether the series covers the question you are asking.
 4. Check attributed reporting about restrictions, infrastructure or nearby conflict. Separate a reported threat from an observed operational change.
@@ -56,9 +56,9 @@ Monitoring and planning tools are available to accounts with an access code. Rou
 
 For planning, continue with the [supply-chain stress-test workflow](/blog/posts/stress-test-supply-chain-scenario-engine-worldmonitor/). It explains why relative exposure scores are not monetary losses. For basic terminology, use [What is a maritime chokepoint?](/blog/posts/what-is-a-maritime-chokepoint/).
 
-The public [chokepoint methodology](https://github.com/Eneja/penoptes/blob/5c50df116c/docs/methodology/chokepoints.mdx) documents the behavior behind this guide.
+The public [chokepoint methodology](https://github.com/Eneja/panoptes/blob/5c50df116c/docs/methodology/chokepoints.mdx) documents the behavior behind this guide.
 
-For a regional watchlist, inspect the [Kerch Strait](https://app.penoptes.space/chokepoints/kerch-strait/) and [Bosporus](https://app.penoptes.space/chokepoints/bosporus-strait/) for Black Sea context; [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/) and the [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/) for Red Sea route alternatives; and the [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/), [Dover Strait](https://app.penoptes.space/chokepoints/dover-strait/) and [Strait of Gibraltar](https://app.penoptes.space/chokepoints/strait-of-gibraltar/) where they match your exposure. These pages have separate evidence and coverage; they are not interchangeable measurements.
+For a regional watchlist, inspect the [Kerch Strait](https://app.panoptes.space/chokepoints/kerch-strait/) and [Bosporus](https://app.panoptes.space/chokepoints/bosporus-strait/) for Black Sea context; [Bab el-Mandeb](https://app.panoptes.space/chokepoints/bab-el-mandeb/) and the [Cape of Good Hope](https://app.panoptes.space/chokepoints/cape-of-good-hope/) for Red Sea route alternatives; and the [Taiwan Strait](https://app.panoptes.space/chokepoints/taiwan-strait/), [Dover Strait](https://app.panoptes.space/chokepoints/dover-strait/) and [Strait of Gibraltar](https://app.panoptes.space/chokepoints/strait-of-gibraltar/) where they match your exposure. These pages have separate evidence and coverage; they are not interchangeable measurements.
 
 ## Frequently Asked Questions
 
@@ -76,6 +76,6 @@ The dashboard provides available benchmarks with their own publication periods. 
 
 **Who can use the monitoring and planning actions?**
 
-Penoptes is private and invite-only. Monitoring, planning, integration and export capabilities are available to invited users with an access code.
+Panoptes is private and invite-only. Monitoring, planning, integration and export capabilities are available to invited users with an access code.
 
 Choose one [waterway](/chokepoints/suez-canal/) and record its evidence dates before drawing a conclusion.

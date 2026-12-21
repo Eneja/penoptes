@@ -107,7 +107,7 @@ const MAX_TOP_QUERIES = 20;
 const MAX_NON_BRAND_QUERIES = 500;
 const MAX_QUERY_PAGE_QUERIES = 500;
 const MAX_PAGES_PER_QUERY = 10;
-const QUERY_PAGE_HOST = 'app.penoptes.space';
+const QUERY_PAGE_HOST = 'app.panoptes.space';
 const MAX_LOW_CLICK_QUERIES_IN_SUMMARY = 30;
 const LOW_CLICK_CTR = 0.05;
 /**
@@ -129,7 +129,7 @@ const PAGE_FAMILY_SCHEMA_VERSION = 2;
 const WINDOW_DAYS = Object.freeze({ '28d': 28, '90d': 90 });
 
 /**
- * Queries that name Penoptes itself. The recorded research under
+ * Queries that name Panoptes itself. The recorded research under
  * docs/research/seo-ai-visibility/ observed the upstream World Monitor site,
  * so queries naming World Monitor, including its misspellings and the
  * Japanese name that reach the top of the query report, count as brand too. Everything else is
@@ -150,7 +150,7 @@ const WINDOW_DAYS = Object.freeze({ '28d': 28, '90d': 90 });
  * The first alternative stays unbounded so every query it matched before
  * (worldmonitorapp, world monitoring) is still brand.
  */
-export const BRAND_QUERY_PATTERN = 'penoptes|(world|word|wolrd|wrold)[ ._-]*monitor|(world|word|wolrd|wrold|worl|wold|wordl)[ ._-]*mon((i|o|a|in|ti)t(o|e|i|a|io|oe|eu|p)?|t(o|e|i|a|io|oe|eu|p))r(o|s|ing)?(app)?(\\P{L}|$)|ワールドモニター';
+export const BRAND_QUERY_PATTERN = 'panoptes|(world|word|wolrd|wrold)[ ._-]*monitor|(world|word|wolrd|wrold|worl|wold|wordl)[ ._-]*mon((i|o|a|in|ti)t(o|e|i|a|io|oe|eu|p)?|t(o|e|i|a|io|oe|eu|p))r(o|s|ing)?(app)?(\\P{L}|$)|ワールドモニター';
 const BRAND_QUERY_REGEX = new RegExp(BRAND_QUERY_PATTERN, 'iu');
 export const isBrandQuery = (query) => BRAND_QUERY_REGEX.test(String(query ?? ''));
 const BRAND_FILTER_EXPRESSION = `(?i)${BRAND_QUERY_PATTERN}`;
@@ -189,8 +189,8 @@ const QUERY_PAGE_VIEW = 'queryNonBrandPage';
  * the top queries: in every snapshot from 2026-09-25 to 2026-11-03 none of
  * the 25 reached the top 20.
  *
- * Probed live on 2026-11-09: `equals` ignores case ("Penoptes" and
- * "PENOPTES" both return the row keyed "penoptes") but not spacing
+ * Probed live on 2026-11-09: `equals` ignores case ("Panoptes" and
+ * "PANOPTES" both return the row keyed "panoptes") but not spacing
  * (a leading or doubled space returns nothing). The expression is therefore
  * the reviewed text trimmed, with inner whitespace collapsed, and lowercased
  * to the form Google stores.
@@ -1950,7 +1950,7 @@ function repositoryRevision() {
  * we saw, the snapshot says so and refuses to treat the sampled share as the
  * population share.
  */
-const WATCHED_HOST = 'app.penoptes.space';
+const WATCHED_HOST = 'app.panoptes.space';
 const WATCHED_PATH_PATTERN = /^\/[a-z0-9\-/]*$/;
 
 /** Validate the committed watch list: a few site paths, each with a label. */
@@ -2739,7 +2739,7 @@ function renderSearchTotals(performance, { previousSnapshot = null } = {}) {
     .filter((row) => row.impressions > 0 && row.clicks / row.impressions < LOW_CLICK_CTR)
     .slice(0, MAX_LOW_CLICK_QUERIES_IN_SUMMARY);
   for (const row of lowClick) {
-    const page = row.page === null ? 'n/a' : markdownCell(row.page.replace(/^https:\/\/(app\.penoptes\.space|www\.worldmonitor\.app)/, '') || '/');
+    const page = row.page === null ? 'n/a' : markdownCell(row.page.replace(/^https:\/\/(app\.panoptes\.space|www\.worldmonitor\.app)/, '') || '/');
     const desktop = row.desktopShare === null ? 'n/a' : `${Math.round(row.desktopShare * 100)}%`;
     lines.push(`| ${queryCell(row.query)} | ${page} | ${row.impressions} | ${row.clicks} | ${percent(row.clicks / row.impressions)} | ${row.position === null ? 'n/a' : row.position.toFixed(1)} | ${desktop} | ${row.likelyAutomated ? 'yes' : 'no'} |`);
   }
@@ -3269,9 +3269,9 @@ const DEFAULT_QUERY_SET = 'docs/research/seo-ai-visibility/query-set.json';
 const WATCH_LIST = 'docs/research/seo-ai-visibility/watched-pages.json';
 
 const LIVE_SITEMAPS = Object.freeze([
-  'https://app.penoptes.space/sitemap-main.xml',
-  'https://app.penoptes.space/blog/sitemap-index.xml',
-  'https://app.penoptes.space/docs/sitemap.xml',
+  'https://app.panoptes.space/sitemap-main.xml',
+  'https://app.panoptes.space/blog/sitemap-index.xml',
+  'https://app.panoptes.space/docs/sitemap.xml',
 ]);
 
 function findPreviousGscSnapshot(outDir, date) {

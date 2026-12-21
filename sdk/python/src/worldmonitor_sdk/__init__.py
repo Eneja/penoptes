@@ -1,8 +1,8 @@
-"""Official Python SDK for the Penoptes global-intelligence API.
+"""Official Python SDK for the Panoptes global-intelligence API.
 
 Dependency-free (stdlib only), MCP-first — the same design as the
 ``worldmonitor`` npm CLI this mirrors (``cli/`` in the main repository).
-The MCP server (https://penoptes.space/mcp) is the live, documented agent
+The MCP server (https://panoptes.space/mcp) is the live, documented agent
 surface: ``tools/list`` is public. ``get_sources`` is the only data tool that
 can be called without a key; the other ``tools/call`` operations authenticate
 with a user API key. A small REST escape hatch (``get``/``health``) rounds it
@@ -32,13 +32,13 @@ __version__ = "0.1.2"
 
 # Cloudflare's WAF challenges generic library User-Agents (python-requests,
 # python-urllib, curl, empty) on the API edge, so we always identify ourselves.
-USER_AGENT = "worldmonitor-python/%s (+https://penoptes.space)" % __version__
+USER_AGENT = "worldmonitor-python/%s (+https://panoptes.space)" % __version__
 
-DEFAULT_BASE_URL = "https://api.penoptes.space"
-DEFAULT_MCP_URL = "https://penoptes.space/mcp"
+DEFAULT_BASE_URL = "https://api.panoptes.space"
+DEFAULT_MCP_URL = "https://panoptes.space/mcp"
 
 # Header the API accepts for a user-issued key (alias: X-Api-Key).
-_AUTH_HEADER_NAME_PARTS = ("X", "Penoptes", "Key")
+_AUTH_HEADER_NAME_PARTS = ("X", "Panoptes", "Key")
 API_KEY_HEADER = "-".join(_AUTH_HEADER_NAME_PARTS)
 
 # JSON-RPC error code the MCP server returns when a call needs authentication.
@@ -46,7 +46,7 @@ MCP_AUTH_ERROR_CODE = -32001
 
 AUTH_HINT = (
     "Hint: this call needs a key - pass api_key= or set WORLDMONITOR_API_KEY "
-    "(get one at https://app.penoptes.space/access)."
+    "(get one at https://app.panoptes.space/access)."
 )
 
 DEFAULT_TIMEOUT = 30.0
@@ -151,7 +151,7 @@ def _default_transport(request, timeout):
 
 
 class Client:
-    """Thin client for the Penoptes MCP server and REST API.
+    """Thin client for the Panoptes MCP server and REST API.
 
     All keyword arguments are optional; unset values fall back to the
     ``WORLDMONITOR_API_KEY`` (or ``WM_API_KEY``), ``WORLDMONITOR_BASE_URL``,

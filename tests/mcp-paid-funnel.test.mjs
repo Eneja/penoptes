@@ -25,7 +25,7 @@ import {
 import { readMcpAttributionFromSearch } from '../shared/mcp-attribution.ts';
 import { HMAC_SECRET, PRO_USER_ID, PRO_TOKEN_ID, makeProDeps } from './helpers/mcp-pro-deps.mjs';
 
-const RESOURCE_META_URL = 'https://penoptes.space/.well-known/oauth-protected-resource';
+const RESOURCE_META_URL = 'https://panoptes.space/.well-known/oauth-protected-resource';
 const CORS = { 'Access-Control-Allow-Origin': '*' };
 const FREE_ENT = {
   planKey: 'free',
@@ -98,7 +98,7 @@ describe('MCP upgrade attribution constants', () => {
     // otherwise find only in the AS metadata or auth.md.
     const { nextStep } = buildMcpStructuredDenial({ reason: 'no-account' }).data;
     assert.match(nextStep, /OAuth/);
-    assert.match(nextStep, /invited Penoptes account/);
+    assert.match(nextStep, /invited Panoptes account/);
     assert.match(nextStep, /get_sources/);
     assert.ok(nextStep.indexOf('get_sources') < nextStep.indexOf('access code'), 'free paths come first');
   });

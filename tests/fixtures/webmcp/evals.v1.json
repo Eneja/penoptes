@@ -1292,7 +1292,7 @@
       "id": "dashboard_panel_catalog_variant_filter",
       "category": "dashboard_context",
       "promptKind": "direct",
-      "prompt": "List the Penoptes panel catalog for the full variant.",
+      "prompt": "List the Panoptes panel catalog for the full variant.",
       "expectedPlans": [
         [
           {

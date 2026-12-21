@@ -61,11 +61,11 @@ describe('leads gateway public access', { concurrency: 1 }, () => {
     // Honeypot-filled body: the handler short-circuits to a silent success
     // without touching Turnstile/Convex/Resend, so this exercises ONLY the
     // gateway auth pipeline — exactly the layer that regressed.
-    const res = await gateway(new Request('https://api.penoptes.space/api/leads/v1/submit-contact', {
+    const res = await gateway(new Request('https://api.panoptes.space/api/leads/v1/submit-contact', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
       },
       body: JSON.stringify({
         email: 'lead@example-corp.com',
@@ -94,11 +94,11 @@ describe('leads gateway public access', { concurrency: 1 }, () => {
     // Same honeypot short-circuit as submit-contact: registerInterest returns
     // a silent success before Turnstile/Convex, isolating the
     // gateway auth layer for the waitlist path too.
-    const res = await gateway(new Request('https://api.penoptes.space/api/leads/v1/register-interest', {
+    const res = await gateway(new Request('https://api.panoptes.space/api/leads/v1/register-interest', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
       },
       body: JSON.stringify({
         email: 'lead@example-corp.com',

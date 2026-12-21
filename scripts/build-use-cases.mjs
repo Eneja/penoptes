@@ -25,7 +25,7 @@ export const USE_CASE_PAGES = [
     title: 'Verify Breaking News',
     path: '/use-cases/verify-breaking-news/',
     hubCard:
-      'Capture a claim, assess sources, test independent Penoptes signals, record contradictions and freshness gaps, then choose a qualified next action.',
+      'Capture a claim, assess sources, test independent Panoptes signals, record contradictions and freshness gaps, then choose a qualified next action.',
   },
   {
     slug: 'monitor-supply-chain-disruptions',
@@ -84,7 +84,7 @@ function withContentAttribution(url, {
   destination,
   placement,
 }) {
-  const parsed = new URL(url, 'https://app.penoptes.space');
+  const parsed = new URL(url, 'https://app.panoptes.space');
   parsed.searchParams.set('wm_content_source', source);
   parsed.searchParams.set('wm_content_medium', medium);
   parsed.searchParams.set('wm_content_campaign', campaign);
@@ -103,10 +103,10 @@ function assertMetaDescription(description, label, bounds = { min: 155, max: 160
 
 /** FAQPage + HowTo/ItemList companions for HowTo-shaped use-case pages (#7381, #7462). */
 const WORLD_MONITOR_ORG = Object.freeze({
-  '@id': 'https://app.penoptes.space/#organization',
+  '@id': 'https://app.panoptes.space/#organization',
   '@type': 'Organization',
-  name: 'Penoptes',
-  url: 'https://app.penoptes.space/',
+  name: 'Panoptes',
+  url: 'https://app.panoptes.space/',
 });
 
 function faqPageLd(questions) {
@@ -158,7 +158,7 @@ function useCaseWebPageLd({ name, description, url, lastmod }) {
     url,
     inLanguage: 'en-US',
     dateModified: lastmod,
-    isPartOf: { '@id': 'https://app.penoptes.space/#website' },
+    isPartOf: { '@id': 'https://app.panoptes.space/#website' },
     publisher: { ...WORLD_MONITOR_ORG },
     breadcrumb: { '@id': `${url}#breadcrumb` },
     mainEntity: { '@id': `${url}#howto` },
@@ -169,7 +169,7 @@ function renderUseCasesIndex({ tpl, baseUrl, lastmod }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/use-cases/';
   const description =
-    'Step-by-step Penoptes workflows for monitoring supply-chain disruption, country risk and breaking news, with sources, limits and clear next steps.';
+    'Step-by-step Panoptes workflows for monitoring supply-chain disruption, country risk and breaking news, with sources, limits and clear next steps.';
   assertMetaDescription(description, 'use-cases hub', { min: 120, max: 160 });
 
   const cards = USE_CASE_PAGES.map((page) => `        <a class="card" href="${escapeHtml(page.path)}"><strong>${escapeHtml(page.title)}</strong><br><span>${escapeHtml(page.hubCard)}</span></a>`).join('\n');
@@ -178,7 +178,7 @@ function renderUseCasesIndex({ tpl, baseUrl, lastmod }) {
       <h1>Intelligence monitoring use cases</h1>
       <p class="lede">${escapeHtml(description)}</p>
       <h2>What this collection is</h2>
-      <p>Choose the task you need to complete. Each guide explains what to check, which sources to compare, what the evidence cannot prove, and how to open the relevant Penoptes view.</p>
+      <p>Choose the task you need to complete. Each guide explains what to check, which sources to compare, what the evidence cannot prove, and how to open the relevant Panoptes view.</p>
       <h2>Who it serves</h2>
       <p>These workflows help security analysts, newsrooms, shipping and travel teams, energy and procurement researchers, continuity teams, and humanitarian coordinators prepare evidence-based briefs.</p>
       <h2>How use cases differ from editorial posts</h2>
@@ -191,7 +191,7 @@ ${cards}
   return pageDocument({
     baseUrl,
     path,
-    title: 'Geopolitical Monitoring Use Cases | Penoptes',
+    title: 'Geopolitical Monitoring Use Cases | Panoptes',
     description,
     lastmod,
     ogType: 'website',
@@ -208,7 +208,7 @@ ${cards}
       { name: 'Use cases', path },
     ]),
     body,
-    footerBody: `Penoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
+    footerBody: `Panoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
   });
 }
 
@@ -216,7 +216,7 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/use-cases/monitor-country-risk/';
   const description =
-    'A repeatable Penoptes country-risk review workflow: establish a baseline, review live instability, check corroborating signals, record uncertainty, then act.';
+    'A repeatable Panoptes country-risk review workflow: establish a baseline, review live instability, check corroborating signals, record uncertainty, then act.';
   assertMetaDescription(description, 'monitor-country-risk');
 
   const handoffs = {
@@ -248,11 +248,11 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
 
   const body = `      <p class="eyebrow">Use case</p>
       <h1>Monitor country risk</h1>
-      <p class="lede"><strong>Direct answer:</strong> treat country risk as a continuous watch, not an annual PDF. Establish structural and live baselines, review movers and corroborating signals, record what you cannot prove, and continue into an exact Penoptes country brief.</p>
+      <p class="lede"><strong>Direct answer:</strong> treat country risk as a continuous watch, not an annual PDF. Establish structural and live baselines, review movers and corroborating signals, record what you cannot prove, and continue into an exact Panoptes country brief.</p>
 
       <h2>Who this is for</h2>
       <p>Risk analysts, corporate security teams at companies with staff, employees, and offices across multiple countries, procurement, investors, and NGO security officers who need a repeatable country risk scoring and monitoring decision for a defined country set.</p>
-      <p><strong>Not for:</strong> emergency dispatch, individual employee GPS tracking, medical evacuation, legal certification, military targeting, or any decision that requires primary field reporting. Penoptes aggregates public and licensed signals; it does not certify events.</p>
+      <p><strong>Not for:</strong> emergency dispatch, individual employee GPS tracking, medical evacuation, legal certification, military targeting, or any decision that requires primary field reporting. Panoptes aggregates public and licensed signals; it does not certify events.</p>
 
       <h2>Workflow inputs and output</h2>
       <ul>
@@ -286,14 +286,14 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
 
       <h2>Worked example: multi-country staff and office footprint</h2>
       <p>Suppose a company operates regional offices with local employees in Brazil (Sao Paulo), India (Bengaluru), Poland (Warsaw), Kenya (Nairobi), and the Philippines (Manila), with traveling staff rotating between sites.</p>
-      <p>The operations lead sets a structural baseline for all five countries using the Country Resilience Index (covering 196 countries), pairs it with the live Country Instability Index for the three offices inside the 31-country CII monitored set (Brazil, India, and Poland), and monitors the non-CII countries (Kenya and the Philippines) through their CRI profiles alongside US, UK, and Australian travel advisories, protest clusters, airport delays, internet outages, and seismic or storm alerts near those offices. Instead of polling government sites manually, the team configures its Pro Business alert rule in email or Slack — choosing either country-filtered real-time alerts scoped to those five country codes or a scheduled daily briefing digest (daily, twice-daily, or weekly, filtered by sensitivity with followed countries prioritized rather than hard-filtered by country; each variant rule uses one delivery mode, so selecting a daily digest replaces immediate alerts on that variant). Before staff travel between offices, a Pro Business user generates a sourced 9-section Travel Risk Assessment draft (Markdown, Word HTML, or PDF) covering up to six countries in itinerary order. Penoptes provides the continuous country risk scoring and awareness layer across every office; the company keeps its assistance retainer separately for traveler check-ins, medical care, or physical evacuation.</p>
+      <p>The operations lead sets a structural baseline for all five countries using the Country Resilience Index (covering 196 countries), pairs it with the live Country Instability Index for the three offices inside the 31-country CII monitored set (Brazil, India, and Poland), and monitors the non-CII countries (Kenya and the Philippines) through their CRI profiles alongside US, UK, and Australian travel advisories, protest clusters, airport delays, internet outages, and seismic or storm alerts near those offices. Instead of polling government sites manually, the team configures its Pro Business alert rule in email or Slack — choosing either country-filtered real-time alerts scoped to those five country codes or a scheduled daily briefing digest (daily, twice-daily, or weekly, filtered by sensitivity with followed countries prioritized rather than hard-filtered by country; each variant rule uses one delivery mode, so selecting a daily digest replaces immediate alerts on that variant). Before staff travel between offices, a Pro Business user generates a sourced 9-section Travel Risk Assessment draft (Markdown, Word HTML, or PDF) covering up to six countries in itinerary order. Panoptes provides the continuous country risk scoring and awareness layer across every office; the company keeps its assistance retainer separately for traveler check-ins, medical care, or physical evacuation.</p>
 
       <h2>Provenance, freshness, and limits</h2>
       <ul>
         <li><strong>Provenance:</strong> CII/CRI methodology pages and country corpus pages disclose inputs; treat blog methodology posts as supporting editorial.</li>
         <li><strong>Freshness:</strong> live instability updates continuously in product; resilience snapshots refresh on a published cadence. Always record observation time in the monitoring note.</li>
         <li><strong>Blind spots:</strong> media-based event data can lag or miss closed societies; multipliers and baselines are model judgments; prediction markets are forecasts, not observations.</li>
-        <li><strong>What Penoptes cannot prove:</strong> intent, classified activity, or that a quiet sensor means a quiet ground truth.</li>
+        <li><strong>What Panoptes cannot prove:</strong> intent, classified activity, or that a quiet sensor means a quiet ground truth.</li>
       </ul>
 
       <h2>Exact next action</h2>
@@ -345,7 +345,7 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
   return pageDocument({
     baseUrl,
     path,
-    title: 'Monitor Country Risk | Penoptes Use Cases',
+    title: 'Monitor Country Risk | Panoptes Use Cases',
     description,
     lastmod,
     ogType: 'article',
@@ -358,7 +358,7 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
       }),
       faqPageLd([
         [
-          'How do you monitor country risk with Penoptes?',
+          'How do you monitor country risk with Panoptes?',
           'Establish a baseline with the Country Instability Index and Country Resilience Index, review live instability and forecasts, check corroborating economic and security signals, record uncertainty, then set the follow-up or escalation into an exact product state.',
         ],
         [
@@ -367,7 +367,7 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
         ],
         [
           'What is the expected output of a country-risk watch?',
-          'A dated monitoring note with baseline, live pressure, corroboration, uncertainty, and the next action, continuing into an exact Penoptes country brief rather than a generic homepage.',
+          'A dated monitoring note with baseline, live pressure, corroboration, uncertainty, and the next action, continuing into an exact Panoptes country brief rather than a generic homepage.',
         ],
       ]),
       howToLd({
@@ -384,7 +384,7 @@ function renderCountryRiskUseCase({ tpl, baseUrl, lastmod, toolAccessLabel }) {
     ]),
     body,
     inlineScript: HANDOFF_PRESERVE_SCRIPT,
-    footerBody: `Penoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
+    footerBody: `Panoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
   });
 }
 
@@ -392,7 +392,7 @@ function renderVerifyBreakingNewsUseCase({ tpl, baseUrl, lastmod }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/use-cases/verify-breaking-news/';
   const description =
-    'Verify a breaking claim with Penoptes: capture it, assess its sources, check independent signals, record contradictions, then take a qualified next action.';
+    'Verify a breaking claim with Panoptes: capture it, assess its sources, check independent signals, record contradictions, then take a qualified next action.';
   assertMetaDescription(description, 'verify-breaking-news');
 
   const handoffs = {
@@ -427,11 +427,11 @@ function renderVerifyBreakingNewsUseCase({ tpl, baseUrl, lastmod }) {
 
   const body = `      <p class="eyebrow">Use case</p>
       <h1>Verify breaking news</h1>
-      <p class="lede"><strong>Direct answer:</strong> treat a viral claim as a hypothesis. Capture the exact claim and window, assess the source chain, test only the Penoptes signal families that can support or contradict it, record contradictions and coverage gaps, then assign a qualified outcome before you brief anyone.</p>
+      <p class="lede"><strong>Direct answer:</strong> treat a viral claim as a hypothesis. Capture the exact claim and window, assess the source chain, test only the Panoptes signal families that can support or contradict it, record contradictions and coverage gaps, then assign a qualified outcome before you brief anyone.</p>
 
       <h2>Who this is for</h2>
       <p>Newsroom researchers, OSINT analysts, duty-of-care officers, and desk editors who need a bounded verification record in minutes — not a rewritten article and not a generic homepage tour.</p>
-      <p><strong>Not for:</strong> sole basis for emergency, military, legal, medical, or safety decisions. Penoptes aggregates public and licensed signals; correlated sensors are evidence, not certainty, and this workflow does not certify that an event is true.</p>
+      <p><strong>Not for:</strong> sole basis for emergency, military, legal, medical, or safety decisions. Panoptes aggregates public and licensed signals; correlated sensors are evidence, not certainty, and this workflow does not certify that an event is true.</p>
 
       <h2>Workflow inputs and output</h2>
       <ul>
@@ -467,10 +467,10 @@ function renderVerifyBreakingNewsUseCase({ tpl, baseUrl, lastmod }) {
 
       <h2>Provenance, freshness, and limits</h2>
       <ul>
-        <li><strong>Provenance:</strong> AIS aggregators, NASA FIRMS, USGS seismic catalogs, flight/NOTAM feeds, Cloudflare Radar-style connectivity signals, and Penoptes convergence scoring each disclose different publishers and coverage.</li>
+        <li><strong>Provenance:</strong> AIS aggregators, NASA FIRMS, USGS seismic catalogs, flight/NOTAM feeds, Cloudflare Radar-style connectivity signals, and Panoptes convergence scoring each disclose different publishers and coverage.</li>
         <li><strong>Freshness:</strong> AIS and flights can move in minutes; thermal passes can lag hours; news velocity can spike before sensors settle. Always stamp the verification note with observation time.</li>
         <li><strong>Blind spots:</strong> thin AIS regions, small events below sensor thresholds, cloud-obscured thermal passes, webcam geometry, and claims about intent rather than physics.</li>
-        <li><strong>What Penoptes cannot prove:</strong> that a quiet map means nothing happened, or that repeated headlines are independent confirmations.</li>
+        <li><strong>What Panoptes cannot prove:</strong> that a quiet map means nothing happened, or that repeated headlines are independent confirmations.</li>
       </ul>
 
       <h2>Exact next action</h2>
@@ -524,7 +524,7 @@ function renderVerifyBreakingNewsUseCase({ tpl, baseUrl, lastmod }) {
   return pageDocument({
     baseUrl,
     path,
-    title: 'Verify Breaking News | Penoptes Use Cases',
+    title: 'Verify Breaking News | Panoptes Use Cases',
     description,
     lastmod,
     ogType: 'article',
@@ -537,15 +537,15 @@ function renderVerifyBreakingNewsUseCase({ tpl, baseUrl, lastmod }) {
       }),
       faqPageLd([
         [
-          'How do you verify breaking news with Penoptes?',
-          'Treat a viral claim as a hypothesis: capture the exact claim and window, assess the source chain, test only the Penoptes signal families that can support or contradict it, record contradictions and coverage gaps, then assign a qualified outcome before you brief anyone.',
+          'How do you verify breaking news with Panoptes?',
+          'Treat a viral claim as a hypothesis: capture the exact claim and window, assess the source chain, test only the Panoptes signal families that can support or contradict it, record contradictions and coverage gaps, then assign a qualified outcome before you brief anyone.',
         ],
         [
           'Who is the breaking-news verification workflow for?',
           'Newsroom researchers, OSINT analysts, duty-of-care officers, and desk editors who need a bounded verification record in minutes — not a rewritten article and not a generic homepage tour.',
         ],
         [
-          'What can Penoptes not prove about a breaking claim?',
+          'What can Panoptes not prove about a breaking claim?',
           'That a quiet map means nothing happened, or that repeated headlines are independent confirmations. Correlated sensors are evidence, not certainty, and this workflow does not certify that an event is true.',
         ],
       ]),
@@ -563,7 +563,7 @@ function renderVerifyBreakingNewsUseCase({ tpl, baseUrl, lastmod }) {
     ]),
     body,
     inlineScript: HANDOFF_PRESERVE_SCRIPT,
-    footerBody: `Penoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
+    footerBody: `Panoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
   });
 }
 
@@ -571,7 +571,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const path = '/use-cases/monitor-supply-chain-disruptions/';
   const description =
-    'Monitor supply-chain disruption with Penoptes: define exposure, baseline routes, detect signals, test transmission paths, record uncertainty, and then act.';
+    'Monitor supply-chain disruption with Panoptes: define exposure, baseline routes, detect signals, test transmission paths, record uncertainty, and then act.';
   assertMetaDescription(description, 'monitor-supply-chain-disruptions');
 
   const handoffs = {
@@ -610,7 +610,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
 
       <h2>Who this is for</h2>
       <p>Procurement, logistics risk, commodity, and corporate security teams who need a monitoring procedure across chokepoints, maritime activity, country risk, sanctions, and markets.</p>
-      <p><strong>Not for:</strong> ERP inventory planning, shipment tracking, route optimization, or guaranteed forecasts of price, shortage, delay, or downstream impact. Penoptes does not replace specialist logistics platforms.</p>
+      <p><strong>Not for:</strong> ERP inventory planning, shipment tracking, route optimization, or guaranteed forecasts of price, shortage, delay, or downstream impact. Panoptes does not replace specialist logistics platforms.</p>
 
       <h2>Workflow inputs and output</h2>
       <ul>
@@ -644,7 +644,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
         <li><strong>Scenario Engine</strong> (Pro, $39.99/month): run pre-built disruption templates — including a simultaneous Suez and Bab el-Mandeb closure, Hormuz tanker blockade, Panama Canal drought, sanctions, or tariff shock — with country scoping and 0–100% physical closure severity controls to highlight affected chokepoints and rank affected countries, with country/HS2-sector records as supporting evidence, using a cost-shock multiplier and downloadable JSON output.</li>
         <li>AIS / trade-route layers, hotspot escalation, sanctions context, flights, and cable/infrastructure adjacency where relevant.</li>
         <li>Country risk and resilience pages for supplier geographies.</li>
-        <li>Penoptes Commodity and related market surfaces for confirmation — labeled as markets, not causal proof.</li>
+        <li>Panoptes Commodity and related market surfaces for confirmation — labeled as markets, not causal proof.</li>
         <li>Optional Pro alerts (including real-time chokepoint disruption alerts) plus API/MCP automation for continuing watch.</li>
       </ul>
 
@@ -660,7 +660,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
         <li><strong>Provenance:</strong> chokepoint methodology, AIS aggregators, sanctions lists, country indexes, and market feeds each have distinct publishers.</li>
         <li><strong>Freshness:</strong> maritime and hotspot layers can move within hours; resilience and some policy datasets refresh more slowly. Stamp observation time.</li>
         <li><strong>Blind spots:</strong> dark shipping, delayed AIS in thin-coverage regions, model latency, and commodity series that lag the physical constraint.</li>
-        <li><strong>What Penoptes cannot prove:</strong> that an event will cause a specific price, shortage, delay, or customer impact.</li>
+        <li><strong>What Panoptes cannot prove:</strong> that an event will cause a specific price, shortage, delay, or customer impact.</li>
       </ul>
 
       <h2>Exact next action</h2>
@@ -729,7 +729,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
   return pageDocument({
     baseUrl,
     path,
-    title: 'Monitor Supply-Chain Disruptions | Penoptes Use Cases',
+    title: 'Monitor Supply-Chain Disruptions | Panoptes Use Cases',
     description,
     lastmod,
     ogType: 'article',
@@ -742,7 +742,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
       }),
       faqPageLd([
         [
-          'How do you monitor supply-chain disruptions with Penoptes?',
+          'How do you monitor supply-chain disruptions with Panoptes?',
           'Define the exposure first, keep a routine baseline, then switch to incident mode only when a signal can touch that exposure. Separate observed evidence, forecasts, and analyst inference before you escalate.',
         ],
         [
@@ -750,7 +750,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
           'Routine monitoring defines exposure, establishes a baseline, runs the daily scan, and sets watch thresholds. Incident response identifies the first-order constraint, tests exposure fit, maps transmission paths, separates evidence classes, and records stale or contradictory sources before escalating.',
         ],
         [
-          'What can Penoptes not prove about a disruption?',
+          'What can Panoptes not prove about a disruption?',
           'That an event will cause a specific price, shortage, delay, or customer impact. Market moves are confirmation signals, not causal proof.',
         ],
       ]),
@@ -768,7 +768,7 @@ function renderSupplyChainDisruptionsUseCase({ tpl, baseUrl, lastmod }) {
     ]),
     body,
     inlineScript: HANDOFF_PRESERVE_SCRIPT,
-    footerBody: `Penoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
+    footerBody: `Panoptes use-case corpus. Evergreen workflows use committed product evidence; live API results belong on dashboard and country pages.`,
   });
 }
 
@@ -818,7 +818,7 @@ ${related}
       </ul>
       <p><a href="/use-cases/">Browse all monitoring workflows</a></p>`;
   return pageDocument({
-    baseUrl, path, title: `${page.title} | Penoptes`, description: page.description,
+    baseUrl, path, title: `${page.title} | Panoptes`, description: page.description,
     lastmod, ogType: 'website',
     jsonLd: [
       useCaseWebPageLd({ name: page.title, description: page.description, url, lastmod }),
@@ -829,7 +829,7 @@ ${related}
       { name: 'Home', path: '/' }, { name: 'Use cases', path: '/use-cases/' }, { name: page.title, path },
     ]),
     body, inlineScript: HANDOFF_PRESERVE_SCRIPT,
-    footerBody: `Penoptes use-case corpus. Check original sources and their observation times before acting.`,
+    footerBody: `Panoptes use-case corpus. Check original sources and their observation times before acting.`,
   });
 }
 

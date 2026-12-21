@@ -2,7 +2,7 @@
  * Horizontal Intelligence Beats — canonical registry and plan caps.
  *
  * Unlike country follows (vertical geography), beats track cross-border
- * functional domains powered by Penoptes's proprietary telemetry,
+ * functional domains powered by Panoptes's proprietary telemetry,
  * chokepoints, orbital imagery, and correlation findings.
  *
  * Plan ladder:

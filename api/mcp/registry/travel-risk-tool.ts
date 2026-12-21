@@ -398,7 +398,7 @@ const OUTPUT_SCHEMA = {
       properties: {
         title: { type: 'string' },
         taskLabel: { type: ['string', 'null'] },
-        retrievedAt: { type: 'string', description: 'When Penoptes read the sources, ISO 8601.' },
+        retrievedAt: { type: 'string', description: 'When Panoptes read the sources, ISO 8601.' },
         trip: {
           type: 'object',
           required: ['dateFrom', 'dateTo', 'countries'],

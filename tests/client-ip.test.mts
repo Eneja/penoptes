@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 function makeRequest(proof: string, xRealIp = '192.0.2.5'): Request {
-  return new Request('https://penoptes.space/api/test', {
+  return new Request('https://panoptes.space/api/test', {
     headers: {
       'cf-connecting-ip': '203.0.113.7',
       'x-real-ip': xRealIp,
@@ -205,7 +205,7 @@ describe('rateLimitKeyForIp groups IPv6 clients by /64', () => {
   }
 
   it('getClientRateLimitKey applies the grouping to the resolved client IP', () => {
-    const req = new Request('https://penoptes.space/api/test', { headers: { 'x-real-ip': '2001:db8:1:2::99' } });
+    const req = new Request('https://panoptes.space/api/test', { headers: { 'x-real-ip': '2001:db8:1:2::99' } });
     assert.equal(getServerClientRateLimitKey(req), '2001:db8:1:2::/64');
     assert.equal(getApiClientRateLimitKey(req), '2001:db8:1:2::/64');
   });

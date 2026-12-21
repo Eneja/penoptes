@@ -146,7 +146,7 @@ describe('App followed-countries cap-drop toast', () => {
     currentToast()!.querySelector<HTMLButtonElement>('[data-action="upgrade"]')!.click();
 
     expect(openExternalUrl).toHaveBeenCalledTimes(1);
-    expect(openExternalUrl).toHaveBeenCalledWith('https://app.penoptes.space/access');
+    expect(openExternalUrl).toHaveBeenCalledWith('https://app.panoptes.space/access');
     expect(new URL(openExternalUrl.mock.calls[0]![0]).protocol).toBe('https:');
     expect(currentToast()).toBeNull();
     expect(Reflect.get(app, 'followedCountriesCapDropToastTimer')).toBeNull();

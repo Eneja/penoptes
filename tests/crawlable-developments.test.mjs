@@ -416,7 +416,7 @@ describe('energy grounding in the actual corpus gate', () => {
   });
 
   it('rejects alternate wording, ids, sections, companions and conservative-policy controls', () => {
-    const companion = { id: 'E5', kind: 'chokepoint', value: '', factText: 'The Taiwan Strait is a shipping chokepoint Penoptes tracks for China.' };
+    const companion = { id: 'E5', kind: 'chokepoint', value: '', factText: 'The Taiwan Strait is a shipping chokepoint Panoptes tracks for China.' };
     const bad = [
       "China has a net energy import dependency of 24%, so its export control list may affect global supply chains. [1][E4]",
       `${energy.factText} [1][E4]`,
@@ -459,7 +459,7 @@ describe('evidence-grounded briefs', () => {
     { id: 'E1', kind: 'resilience-dimension', label: 'Fiscal space', value: '28 of 100', asOf: '2026-08-29T00:00:00.000Z',
       factText: "Egypt's fiscal space scores 28 of 100 in the Country Resilience Index (Aug 29, 2026 snapshot)." },
     { id: 'E2', kind: 'chokepoint', label: 'Suez Canal', value: 'Suez Canal', asOf: '2026-09-21T00:00:00.000Z',
-      factText: 'Egypt is linked to the Suez Canal chokepoint.', url: 'https://app.penoptes.space/chokepoints/suez-canal/' },
+      factText: 'Egypt is linked to the Suez Canal chokepoint.', url: 'https://app.panoptes.space/chokepoints/suez-canal/' },
   ];
   const brief = (text) => ({ text, sources, evidence });
 
@@ -517,7 +517,7 @@ describe('evidence-grounded briefs', () => {
       { title: 'Côte d’Ivoire court reduces charges', source: 'BBC', url: 'https://bbc.com/ci' },
     ];
     const ciEvidence = [{ id: 'E1', kind: 'advisory', label: 'Travel advisory', value: 'Exercise Increased Caution', asOf: '2026-09-21T00:00:00.000Z',
-      factText: 'The most severe government travel advisory Penoptes tracks for Côte d’Ivoire is Exercise Increased Caution.' }];
+      factText: 'The most severe government travel advisory Panoptes tracks for Côte d’Ivoire is Exercise Increased Caution.' }];
     const text = 'SITUATION NOW\nCôte d’Ivoire signs LNG import deal [1]\n\nWHAT THIS MEANS FOR CÔTE D’IVOIRE\nCôte d’Ivoire signs LNG import deal while its travel advisory is Exercise Increased Caution. [1][E1]';
     assert.equal(briefCitationGroundingGap({ text, sources: ciSources, evidence: ciEvidence }, { countryCode: 'CI' }), null);
     assert.deepEqual(parseBriefSections(text, { countryCode: 'CI' }).map((section) => section.key), ['situation', 'implications']);

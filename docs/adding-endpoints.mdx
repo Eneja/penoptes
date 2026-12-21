@@ -1,8 +1,8 @@
 ---
 title: "Adding API Endpoints"
-description: "All JSON API endpoints in Penoptes must use sebuf. This guide walks through adding a new RPC to an existing service and adding an entirely new service."
+description: "All JSON API endpoints in Panoptes must use sebuf. This guide walks through adding a new RPC to an existing service and adding an entirely new service."
 ---
-All JSON API endpoints in Penoptes **must** use sebuf. Do not create standalone `api/*.js` or `api/*.ts` files for new data APIs — the legacy pattern is deprecated and being removed.
+All JSON API endpoints in Panoptes **must** use sebuf. Do not create standalone `api/*.js` or `api/*.ts` files for new data APIs — the legacy pattern is deprecated and being removed.
 
 This guide walks through adding a new RPC to an existing service and adding an entirely new service.
 
@@ -396,7 +396,7 @@ The MCP reference docs render the current `_apiPaths` coverage table in [MCP Ove
 6. **Tool contract.** State the access class and all four annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`). Name the downstream path. A free-tier tool must reach no credentialed downstream, so any exception has to be stated and pinned by test. Say how the tool obtains the caller's IP, user agent, and request id, because `_execute` does not receive the request.
 7. **Re-open conditions.** Which future changes invalidate the record?
 
-[`agent-feedback-threat-model.md`](https://github.com/Eneja/penoptes/blob/main/docs/architecture/agent-feedback-threat-model.md) is the first such record and a worked example. A second mutating tool needs its own record; it does not inherit an existing one or its exceptions.
+[`agent-feedback-threat-model.md`](https://github.com/Eneja/panoptes/blob/main/docs/architecture/agent-feedback-threat-model.md) is the first such record and a worked example. A second mutating tool needs its own record; it does not inherit an existing one or its exceptions.
 
 ## Proto conventions
 

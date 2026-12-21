@@ -7,7 +7,7 @@ function makeRequest(origin) {
   if (origin !== null) {
     headers.set('origin', origin);
   }
-  return new Request('https://penoptes.space/api/test', { headers });
+  return new Request('https://panoptes.space/api/test', { headers });
 }
 
 test('allows desktop Tauri origins', () => {
@@ -28,11 +28,11 @@ test('allows desktop Tauri origins', () => {
   }
 });
 
-test('allows Google Translate proxy origins of penoptes.space (#6411)', () => {
+test('allows Google Translate proxy origins of panoptes.space (#6411)', () => {
   const origins = [
-    'https://app-penoptes-space.translate.goog',
-    'https://penoptes-space.translate.goog',
-    'https://tech-penoptes-space.translate.goog',
+    'https://app-panoptes-space.translate.goog',
+    'https://panoptes-space.translate.goog',
+    'https://tech-panoptes-space.translate.goog',
   ];
 
   for (const origin of origins) {
@@ -47,10 +47,10 @@ test('allows Google Translate proxy origins of penoptes.space (#6411)', () => {
 test('rejects unrelated translate.goog hosts', () => {
   const rejected = [
     'https://evil-example-com.translate.goog',
-    // Google encodes literal hyphens as `--`. evil-penoptes.space must NOT
-    // match a naive *-penoptes-space.translate.goog suffix check (#6411).
-    'https://evil--penoptes-space.translate.goog',
-    'https://notpenoptes-space.translate.goog',
+    // Google encodes literal hyphens as `--`. evil-panoptes.space must NOT
+    // match a naive *-panoptes-space.translate.goog suffix check (#6411).
+    'https://evil--panoptes-space.translate.goog',
+    'https://notpanoptes-space.translate.goog',
   ];
   for (const origin of rejected) {
     assert.equal(isDisallowedOrigin(makeRequest(origin)), true, `must reject ${origin}`);
@@ -59,9 +59,9 @@ test('rejects unrelated translate.goog hosts', () => {
 
 test('allows trailing-dot FQDN form of first-party origins (#6411)', () => {
   const origins = [
-    'https://penoptes.space.',
-    'https://tech.penoptes.space.',
-    'https://app.penoptes.space.',
+    'https://panoptes.space.',
+    'https://tech.panoptes.space.',
+    'https://app.panoptes.space.',
   ];
 
   for (const origin of origins) {
@@ -83,7 +83,7 @@ test('rejects unrelated external origins', () => {
   const req = makeRequest('https://evil.example.com');
   assert.equal(isDisallowedOrigin(req), true);
   const cors = getCorsHeaders(req);
-  assert.equal(cors['Access-Control-Allow-Origin'], 'https://penoptes.space');
+  assert.equal(cors['Access-Control-Allow-Origin'], 'https://panoptes.space');
   assert.equal(cors['Access-Control-Allow-Credentials'], 'true');
 });
 
@@ -103,7 +103,7 @@ test('requests without origin remain allowed', () => {
 });
 
 test('CORS allow headers include MCP transport headers', () => {
-  const privateCors = getCorsHeaders(makeRequest('https://penoptes.space'));
+  const privateCors = getCorsHeaders(makeRequest('https://panoptes.space'));
   const publicCors = getPublicCorsHeaders('POST, GET, OPTIONS');
 
   for (const cors of [privateCors, publicCors]) {

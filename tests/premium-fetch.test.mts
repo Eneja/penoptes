@@ -41,20 +41,20 @@ function sentHeaders(callIndex = 0): Headers {
 // injection is now path-gated. Using `some-premium-rpc` (a non-existent
 // path) made every "Clerk Bearer attached" assertion silently fail under
 // the new logic. See PREMIUM_RPC_PATHS in src/shared/premium-paths.ts.
-const TARGET = 'https://api.penoptes.space/api/economic/v1/list-global-tenders';
+const TARGET = 'https://api.panoptes.space/api/economic/v1/list-global-tenders';
 // A real PUBLIC path used to verify the path-gating bypass: hits below
 // fetch the same way but should NOT see Bearer attached.
-const PUBLIC_TARGET = 'https://api.penoptes.space/api/economic/v1/get-fred-series-batch';
+const PUBLIC_TARGET = 'https://api.panoptes.space/api/economic/v1/get-fred-series-batch';
 const PREMIUM_INSIDER_TRANSACTIONS_TARGET =
-  'https://api.penoptes.space/api/market/v1/get-insider-transactions?symbol=AAPL';
+  'https://api.panoptes.space/api/market/v1/get-insider-transactions?symbol=AAPL';
 const PRO_FRESH_MARKET_TARGET =
-  'https://api.penoptes.space/api/market/v1/list-market-quotes?symbols=AAPL';
+  'https://api.panoptes.space/api/market/v1/list-market-quotes?symbols=AAPL';
 // A MarketService method that is genuinely PREMIUM (tier-gated), not merely
 // Pro-fresh. MarketServiceClient wraps proFreshRpcFetch rather than
 // premiumFetch, so this path exercises the branch that keeps browser Pro users
 // authenticated on the physical-metals routes (#6436/#6448).
 const PREMIUM_MARKET_TARGET =
-  'https://api.penoptes.space/api/market/v1/get-physical-premiums';
+  'https://api.panoptes.space/api/market/v1/get-physical-premiums';
 
 // ---------------------------------------------------------------------------
 // Suite
@@ -275,7 +275,7 @@ describe('premiumFetch', () => {
   });
 
   it('country history attaches paid credentials while retaining anonymous session recovery', async () => {
-    const target = 'https://api.penoptes.space/api/intelligence/v1/get-country-history?country=US&days=90';
+    const target = 'https://api.panoptes.space/api/intelligence/v1/get-country-history?country=US&days=90';
     setup({ clerkToken: 'history-clerk-token' });
     await proFreshRpcFetch(target);
     assert.equal(sentHeaders().get('Authorization'), 'Bearer history-clerk-token');
@@ -372,7 +372,7 @@ describe('premiumFetch', () => {
   // src/services/premium-intent.ts), so the path check cannot cover them.
   // -------------------------------------------------------------------------
 
-  const FORCE_PREMIUM_TARGET = 'https://api.penoptes.space/api/news/v1/summarize-article';
+  const FORCE_PREMIUM_TARGET = 'https://api.panoptes.space/api/news/v1/summarize-article';
 
   function fallbackInit(callIndex = 0): RequestInit | undefined {
     return fetchMock.mock.calls[callIndex].arguments[1] as RequestInit | undefined;
@@ -773,14 +773,14 @@ describe('reportServerError', () => {
       status: 504,
       headers: { 'Content-Type': 'application/json', 'X-Wm-Upstream-Timeout': '1' },
     });
-    reportServerError(res, 'https://api.penoptes.space/api/mcp-proxy', enqueue);
+    reportServerError(res, 'https://api.panoptes.space/api/mcp-proxy', enqueue);
     assert.equal(calls.length, 0, 'an upstream MCP timeout is not an origin 5xx');
   });
 
   it('still reports an unmarked 504 from the proxy path', () => {
     const { calls, enqueue } = makeSpy();
     const res = new Response('', { status: 504 });
-    reportServerError(res, 'https://api.penoptes.space/api/mcp-proxy', enqueue);
+    reportServerError(res, 'https://api.panoptes.space/api/mcp-proxy', enqueue);
     assert.equal(calls.length, 1);
     assert.equal(calls[0].msg, 'API 504: /api/mcp-proxy');
   });
@@ -861,7 +861,7 @@ describe('reportServerError', () => {
   it('separates the same status across different paths', () => {
     assert.notDeepEqual(
       fingerprintOf(new Response('cf', { status: 520 }), PUBLIC_TARGET),
-      fingerprintOf(new Response('cf', { status: 520 }), 'https://app.penoptes.space/api/news/v1/summarize-article'),
+      fingerprintOf(new Response('cf', { status: 520 }), 'https://app.panoptes.space/api/news/v1/summarize-article'),
       'per-path grouping is what makes the issue title actionable',
     );
   });

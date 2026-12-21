@@ -328,7 +328,7 @@
         "configured": "Skrivbordsinställningar konfigurerade",
         "needsKeys": "Konfigurera API-nycklar för att låsa upp funktioner",
         "some": "Vissa funktioner behöver API-nycklar",
-        "pro": "Penoptes Pro är aktivt"
+        "pro": "Panoptes Pro är aktivt"
       },
       "summary": {
         "desktop": "Skrivbordsläge",
@@ -358,9 +358,9 @@
         "OLLAMA_API_URL": "t.ex. http://127.0.0.1:11434 (Ollama) eller http://127.0.0.1:1234/v1 (LM Studio) — OpenAI-kompatibel slutpunkt.",
         "OLLAMA_MODEL": "t.ex. llama3.1:8b — modelltagg för sammanfattningar."
       },
-      "proCloud": "Funktioner utan lokal API-nyckel använder Penoptes cloud-data.",
-      "skipSetupPro": "Hoppa över installationen: logga in med Penoptes Pro för att använda cloud-data istället för dina egna API-nycklar.",
-      "getPro": "Skaffa Penoptes Pro"
+      "proCloud": "Funktioner utan lokal API-nyckel använder Panoptes cloud-data.",
+      "skipSetupPro": "Hoppa över installationen: logga in med Panoptes Pro för att använda cloud-data istället för dina egna API-nycklar.",
+      "getPro": "Skaffa Panoptes Pro"
     },
     "countryBrief": {
       "infra": {
@@ -407,7 +407,7 @@
       "logCleared": "Loggen rensad.",
       "worldMonitor": {
         "apiKey": {
-          "description": "För versioner utan inloggning. Pro: skapa en under Settings → API Keys på webben; API-plannycklar fungerar också. För eget bruk; delade eller offentliga distributioner kräver en API-plan. Hjälp: penoptes.space/docs/api-keys",
+          "description": "För versioner utan inloggning. Pro: skapa en under Settings → API Keys på webben; API-plannycklar fungerar också. För eget bruk; delade eller offentliga distributioner kräver en API-plan. Hjälp: panoptes.space/docs/api-keys",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
           "title": "Skrivbordsnyckel"
         },
@@ -420,7 +420,7 @@
           "description": "Pro fungerar här när du loggar in från huvudfönstret. Ingen nyckel behövs."
         }
       },
-      "shellTitle": "Penoptes-inställningar",
+      "shellTitle": "Panoptes-inställningar",
       "shellSearchPlaceholder": "Sök inställningar...",
       "shellCancel": "Avbryt",
       "shellSaveClose": "Spara & Stäng",
@@ -907,7 +907,7 @@
       "info": "INFO"
     },
     "pizzint": {
-      "indexSource": "Index: Penoptes",
+      "indexSource": "Index: Panoptes",
       "venueSource": "platsdata:",
       "statusNormal": "NORMALT",
       "statusNoData": "INGA DATA",
@@ -1251,7 +1251,7 @@
       "staleReport": "Inaktuell rapport",
       "reported": "Antal",
       "period": "Period",
-      "movementNote": "Varje rad behåller sin källa, sitt rapportdatum och sitt mått. Bestånd, ankomster och gränskontrollhändelser är olika mått. Källor kan överlappa; summera inte deras antal. Penoptes tar fram denna vy från de länkade källorna; det innebär inget stöd från leverantörerna.",
+      "movementNote": "Varje rad behåller sin källa, sitt rapportdatum och sitt mått. Bestånd, ankomster och gränskontrollhändelser är olika mått. Källor kan överlappa; summera inte deras antal. Panoptes tar fram denna vy från de länkade källorna; det innebär inget stöd från leverantörerna.",
       "recent": "Nyligen",
       "last30Days": "Senaste 30 dagarna",
       "newThisWeek": "Nytt denna vecka",
@@ -1935,7 +1935,7 @@
       "tripDays": "Resedagar"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Penoptes Analytiker</strong> AI-analytiker med livekontext inom geopolitiska, marknads-, militära och ekonomiska domäner. Drivs av Claude med realtidsdata injicerade från aktiva Penoptes-flöden."
+      "infoTooltip": "<strong>Panoptes Analytiker</strong> AI-analytiker med livekontext inom geopolitiska, marknads-, militära och ekonomiska domäner. Drivs av Claude med realtidsdata injicerade från aktiva Panoptes-flöden."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures-positionering</strong> Veckovisa nettopositoner för kommersiella handlare, stora spekulanter och små handlare över råvaru- och finansfutures. Källan är Commodity Futures Trading Commission Commitments of Traders-rapport, publicerad på fredagar."
@@ -1998,7 +1998,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Schemalagda makroekonomiska releaser: konsumentprisindex, icke-jordbruksanställning, bruttonationalprodukt, inköpschefindex och centralbanksbeslut. Visar prognos kontra faktisk kontra tidigare. Höggravitetsfall markerade. Källa: ekonomisk dataproviders."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes-kvoten av högavkastningskrediter till långa statsobligationer, justerad för aktievolatilitet och högavkastningsspread: (HYG / TLT) / (VIX × högavkastningsspread / 100). Detta är inte Kansas City Feds Financial Stress Index. En avläsning på 1,5 eller högre är låg stress; under 0,3 är hög stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Panoptes-kvoten av högavkastningskrediter till långa statsobligationer, justerad för aktievolatilitet och högavkastningsspread: (HYG / TLT) / (VIX × högavkastningsspread / 100). Detta är inte Kansas City Feds Financial Stress Index. En avläsning på 1,5 eller högre är låg stress; under 0,3 är hög stress.",
       "title": "Finansiell stressindikator",
       "usFsiValue": "US Financial Stress Indicator-värde",
       "asOf": "Per {{date}}",
@@ -2086,7 +2086,7 @@
       "infoTooltip": "<strong>Makroindikatorer</strong> USA, euroområdet och Kina priser, aktivitet, politik och valutaindikatorer. Kina kräver aktuell bevakning. Varje ruta visar sin källa och observationsdatum."
     },
     "monitors": {
-      "infoTooltip": "<strong>Nyckelordsmonitorer</strong> Lägg till valfri term för att spåra omnämnanden i nyheter i realtid från alla Penoptes-källor. Resultaten uppdateras i realtid allt eftersom matchande artiklar importeras."
+      "infoTooltip": "<strong>Nyckelordsmonitorer</strong> Lägg till valfri term för att spåra omnämnanden i nyheter i realtid från alla Panoptes-källor. Resultaten uppdateras i realtid allt eftersom matchande artiklar importeras."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Andel elproduktion från förnybar energi efter region och år, plus USA installerad kapacitet för sol, vind och kol (MW). Källor: World Bank (EG.ELC.RNEW.ZS) och US Energy Information Administration."
@@ -2328,7 +2328,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Dagliga AI-briefer via mejl eller Slack",
-      "tagline": "plus Penoptes Analyst, varningsregler och MCP för Claude",
+      "tagline": "plus Panoptes Analyst, varningsregler och MCP för Claude",
       "cta": "Ange åtkomstkod →",
       "dismiss": "Stäng",
       "promoBadge": "ÅTKOMST",
@@ -2346,7 +2346,7 @@
       "refreshStatus": "Uppdatera status",
       "renewalFailedDesc": "Vi kunde inte verifiera din åtkomst. Ange en åtkomstkod eller kontakta supporten om problemet kvarstår.",
       "manageBilling": "Ange åtkomstkod",
-      "lapsedDesc": "Din åtkomst till Penoptes har upphört. Ange en åtkomstkod för att få åtkomst igen.",
+      "lapsedDesc": "Din åtkomst till Panoptes har upphört. Ange en åtkomstkod för att få åtkomst igen.",
       "resubscribe": "Ange åtkomstkod",
       "billingEmailBouncedMessage": "Faktureringsmejl till {{email}} studsar. Uppdatera din faktureringsadress så att du får kvitton och betalningsaviseringar.",
       "fixBillingEmail": "Rätta faktureringsmejl",
@@ -2415,7 +2415,7 @@
           }
         },
         "about": {
-          "heading": "En sista sak: vad ska du använda Penoptes till?",
+          "heading": "En sista sak: vad ska du använda Panoptes till?",
           "body": "Tre snabba svar hjälper oss att bygga rätt verktyg för dig. Hoppa över de du vill.",
           "confirmCta": "Spara mina svar",
           "confirming": "Sparar…",
@@ -2832,7 +2832,7 @@
       "global": "FAO:s globala månadsindex"
     },
     "aboutYou": {
-      "title": "Hjälp oss bygga Penoptes för dig",
+      "title": "Hjälp oss bygga Panoptes för dig",
       "ariaLabel": "Om dig",
       "progress": "{{current}} av {{total}}",
       "skip": "Hoppa över",
@@ -2844,7 +2844,7 @@
       "thanks": "Tack. Det hjälper oss att bestämma vad vi ska bygga härnäst.",
       "questions": {
         "primaryUse": {
-          "label": "Vad använder du huvudsakligen Penoptes till?",
+          "label": "Vad använder du huvudsakligen Panoptes till?",
           "options": {
             "news": "Nyheter och världshändelser",
             "markets": "Marknader och handel",
@@ -2886,13 +2886,13 @@
           }
         },
         "alternative": {
-          "label": "Vad skulle du använda om Penoptes inte fanns?",
+          "label": "Vad skulle du använda om Panoptes inte fanns?",
           "placeholder": "Valfritt"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Gillar du Penoptes?",
+      "title": "Gillar du Panoptes?",
       "body": "En stjärna på GitHub hjälper andra att hitta den.",
       "star": "Stjärnmärk på GitHub",
       "dismiss": "Dölj och fråga inte igen"
@@ -3053,7 +3053,7 @@
       "loadingStories": "Läser in bevakning från nyhetsflödena…",
       "noStories": "Ingen nyhet har ännu bevakats av 3 eller fler medier.",
       "storyMethodCluster": "Varje nyhet samlar rubrikerna i ett nyhetskluster. Endast nyheter som bevakats av 3 eller fler olika medier visas.",
-      "storyMethodGroups": "Mediegrupperna kommer från Penoptes granskade källista: först statlig anknytning, sedan medietyp.",
+      "storyMethodGroups": "Mediegrupperna kommer från Panoptes granskade källista: först statlig anknytning, sedan medietyp.",
       "storyMethodNoCoverage": "”Ingen bevakning” visar grupper som bevakade andra aktuella nyheter men inte denna.",
       "storyMethodWording": "”Annan ordalydelse” markerar en rubrik som använder flera ord som inget annat medium använde för samma nyhet. Endast rubriker på nyhetens huvudspråk jämförs.",
       "coveredBy": "Bevakad av",
@@ -3233,7 +3233,7 @@
         "copied": "Kopierad.",
         "copyFailed": "Kopiering misslyckades. Markera texten för att kopiera den."
       },
-      "firstSeenNote": "Detta är det tidigaste tillgängliga indikatordatumet från feeds eller Penoptes observationer; det kan skilja sig från det angivna källdatumet."
+      "firstSeenNote": "Detta är det tidigaste tillgängliga indikatordatumet från feeds eller Panoptes observationer; det kan skilja sig från det angivna källdatumet."
     },
     "nuclear": {
       "types": {
@@ -4797,9 +4797,9 @@
     "followGlobalFontScale": "Använd global",
     "selfHostKey": {
       "heading": "Skrivbordsnyckel",
-      "description": "Lås upp Pro på denna dashboard med din egen skrivbordsnyckel. Skapa en på penoptes.space under Inställningar → API-nycklar → Skapa skrivbordsnyckel.",
-      "relay": "Nyckeln går till denna installations server, som vidarebefordrar dina Pro-förfrågningar till Penoptes. Användningen räknas mot ditt kontos skrivbordsnyckelgräns, precis som i skrivbordsappen.",
-      "trust": "Om någon annan kör denna installation skapar du en separat skrivbordsnyckel för den. Du kan återkalla den på penoptes.space när som helst.",
+      "description": "Lås upp Pro på denna dashboard med din egen skrivbordsnyckel. Skapa en på panoptes.space under Inställningar → API-nycklar → Skapa skrivbordsnyckel.",
+      "relay": "Nyckeln går till denna installations server, som vidarebefordrar dina Pro-förfrågningar till Panoptes. Användningen räknas mot ditt kontos skrivbordsnyckelgräns, precis som i skrivbordsappen.",
+      "trust": "Om någon annan kör denna installation skapar du en separat skrivbordsnyckel för den. Du kan återkalla den på panoptes.space när som helst.",
       "inputLabel": "Skrivbordsnyckel",
       "placeholder": "wm_…",
       "save": "Spara nyckel",
@@ -4814,7 +4814,7 @@
       "insecure": "Den här sidan använder inte HTTPS, så din nyckel kommer att skickas okrypterad över nätverket.",
       "insecureConfirm": "Den här sidan använder inte HTTPS, så din nyckel kommer att skickas okrypterad över nätverket. Skicka den endast på ett nätverk du litar på.",
       "insecureConfirmButton": "Skicka nyckel",
-      "staleNote": "Den senaste kontrollen kunde inte nå Penoptes.",
+      "staleNote": "Den senaste kontrollen kunde inte nå Panoptes.",
       "disabled": "Operatören av denna installation har inaktiverat skrivbordsnycklar.",
       "state": {
         "none": "Ingen nyckel",
@@ -4831,9 +4831,9 @@
         "active": "Pro är upplåst i denna webbläsare.",
         "invalid": "Denna nyckel är inte giltig eller har återkallats.",
         "not_desktop_key": "Detta är en API-nyckel. Använd en skrivbordsnyckel istället.",
-        "over_cap": "Kontot har fler skrivbordsnycklar än vad planen tillåter. Återkalla en på penoptes.space.",
+        "over_cap": "Kontot har fler skrivbordsnycklar än vad planen tillåter. Återkalla en på panoptes.space.",
         "lapsed": "Kontots Pro-plan är inte aktiv.",
-        "unavailable": "Kunde inte nå Penoptes för att verifiera denna nyckel. Försök igen senare."
+        "unavailable": "Kunde inte nå Panoptes för att verifiera denna nyckel. Försök igen senare."
       }
     },
     "productAnalytics": "Produktanalys",
@@ -4846,10 +4846,10 @@
     "imageryEvidenceHere": "Bildbevis här"
   },
   "shell": {
-    "documentTitle": "Penoptes — Realtidsinstrumentpanel för global underrättelse",
+    "documentTitle": "Panoptes — Realtidsinstrumentpanel för global underrättelse",
     "metaDescription": "Realtidsplattform för global underrättelseanalys. Presenterad i WIRED. Används av 2M+ människor i 190 länder. Konflikter, marknader, militär och öppen källkodsunderrättelser i en vy.",
     "offlineTitle": "Du är offline",
-    "offlineMessage": "Penoptes kräver en internetanslutning för realtidsunderrättelsedata.",
+    "offlineMessage": "Panoptes kräver en internetanslutning för realtidsunderrättelsedata.",
     "offlineRetry": "Försök igen"
   },
   "widgets": {
@@ -4887,12 +4887,12 @@
     "phaseError": "Fel",
     "previewCheckingHeading": "Ansluter widgetbyggaren",
     "previewReadyHeading": "Beskriv den widget du vill ha",
-    "previewFetchingHeading": "Hämtar live Penoptes-data",
+    "previewFetchingHeading": "Hämtar live Panoptes-data",
     "previewComposingHeading": "Komponerar widgetlayouten",
     "previewErrorHeading": "Förhandsvisningen behöver uppmärksamhet",
     "previewCheckingCopy": "Vi validerar din widgetnyckel och servergränssnittsåtkomst innan vi aktiverar generering.",
     "previewReadyCopy": "Använd ett frågeexempel eller beskriv den exakta livevy du vill ha. Förhandsvisningen uppdateras här innan du sparar den.",
-    "previewFetchingCopy": "Agenten anropar godkända Penoptes-slutpunkter och formar datasetet för widgeten.",
+    "previewFetchingCopy": "Agenten anropar godkända Panoptes-slutpunkter och formar datasetet för widgeten.",
     "previewComposingCopy": "Förhandsvisningen renderas med de senaste livedata och instrumentpanelsstilen.",
     "previewErrorCopy": "Åtgärda problemet och försök sedan igen. Dina befintliga widgetar påverkas inte.",
     "createInteractive": "Skapa interaktiv widget",
@@ -4921,7 +4921,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Kräver en Penoptes-licensnyckel",
+    "lockedDesc": "Kräver en Panoptes-licensnyckel",
     "signInToUnlock": "Logga in för att låsa upp premiumfunktioner",
     "signIn": "Logga in för att låsa upp",
     "upgradeDesc": "Ange åtkomstkod för fullständig åtkomst till premiumanalys",
@@ -5060,7 +5060,7 @@
       "hotspots": {
         "category": "Nyheter / hotspots",
         "purpose": "Lyfter bevakade geopolitiska hotspots och höjer deras nivå när relaterade nyheter och eskaleringssignaler sammanfaller.",
-        "source": "Penoptes hotspotregister, RSS/GDELT-nyhetsunderrättelser, poängsättning av hotspot-eskalering, militär aktivitet och landets instabilitetskontext.",
+        "source": "Panoptes hotspotregister, RSS/GDELT-nyhetsunderrättelser, poängsättning av hotspot-eskalering, militär aktivitet och landets instabilitetskontext.",
         "freshness": "Hotspot-positionerna är kuraterade och statiska. Nyhetsflödenas aktualitet följs separat. Hotspot-nivåerna räknas om när instrumentpanelens nyhetsflöden uppdateras, ungefär var 10:e minut. GDELT-underrättelser har en längre budget för inmatning och cache.",
         "confidence": "Användbart som signal för en första sortering. Utan de underliggande nyheterna och landets kontext är det inte ett påstående att citera.",
         "limitations": {
@@ -5107,7 +5107,7 @@
       "conflicts": {
         "category": "Konflikt",
         "purpose": "Visar kuraterade konfliktzoner och geopolitiska gränsöverlägg så att livesignaler kan läsas mot kända konfliktområden.",
-        "source": "Penoptes register över konfliktzoner, UCDP/ACLED-konfliktkontext och dokumenterade gränsmetadata, till exempel den koreanska DMZ.",
+        "source": "Panoptes register över konfliktzoner, UCDP/ACLED-konfliktkontext och dokumenterade gränsmetadata, till exempel den koreanska DMZ.",
         "freshness": "Baszonerna är kuraterade och statiska. Dynamiska konflikthändelser följs separat via ACLED/UCDP-flöden och statussignaler.",
         "confidence": "Bra för geografisk orientering. Det bekräftar inte i sig en händelse i realtid.",
         "limitations": {
@@ -5140,7 +5140,7 @@
       "ais": {
         "category": "Maritim",
         "purpose": "Visar fartygsdensitet och AIS-störningssignaler kring strategiska vatten och flaskhalsar.",
-        "source": "Ögonblicksbilder från AISStream-reläet, Penoptes maritima tjänst och klassificerare för flaskhalsstörningar.",
+        "source": "Ögonblicksbilder från AISStream-reläet, Panoptes maritima tjänst och klassificerare för flaskhalsstörningar.",
         "freshness": "AIS-reläets ögonblicksbilder byggs om var 5:e sekund som standard. Servern kan cacha basdensitetens ögonblicksbild i 5 minuter. Lagret är avstängt eller inaktuellt när reläets inloggning eller anslutning saknas.",
         "confidence": "Användbart för att sålla marina avvikelser. AIS rapporteras av fartygen själva, och fartyg kan släcka sändningen.",
         "limitations": {
@@ -5157,7 +5157,7 @@
       "tradeRoutes": {
         "category": "Maritim",
         "purpose": "Ritar större container-, energi- och bulkleder genom strategiska flaskhalsar, så att störningsvägar kan följas.",
-        "source": "Penoptes register över handelsrutter samt flaskhalsstatus och transitsammanfattningar i försörjningskedjan.",
+        "source": "Panoptes register över handelsrutter samt flaskhalsstatus och transitsammanfattningar i försörjningskedjan.",
         "freshness": "Ruttgeometrin är statisk. Flaskhalsstatus hålls igång med en förfrågan var 6:e minut. Transitsammanfattningar uppdateras var 10:e minut via försörjningskedjans cache och relävägar.",
         "confidence": "Bra som exponering på ruttnivå. Det är inte ett flöde för dirigering av enskilda fartyg.",
         "limitations": {
@@ -5211,7 +5211,7 @@
       "weather": {
         "category": "Väder",
         "purpose": "Visar aktiva officiella varningar för svåra väderförhållanden från nationella vädertjänster, sammanslagna i ett flöde weather:alerts:v1.",
-        "source": "USA:s National Weather Service (NWS), Environment and Climate Change Canada (ECCC) och CAP-aggregering från WMO Severe Weather Information Centre (SWIC), inmatade via Penoptes-reläet.",
+        "source": "USA:s National Weather Service (NWS), Environment and Climate Change Canada (ECCC) och CAP-aggregering från WMO Severe Weather Information Centre (SWIC), inmatade via Panoptes-reläet.",
         "freshness": "Varningar från NWS, ECCC och SWIC matas in var 15:e minut av reläet och bevakas mot en aktualitetsbudget på 45 minuter.",
         "confidence": "Auktoritativt för varningar som de deltagande nationella tjänsterna utfärdar, med förbehåll för källans publiceringstid. NWS och ECCC ritas som polygoner. Geokodade SWIC-varningar ritas vid den utfärdande tjänstens landscentroid, med en uttrycklig precisionsmarkör.",
         "limitations": {
@@ -5228,7 +5228,7 @@
       "canadaRoads": {
         "category": "Transport",
         "purpose": "Visar officiella väghändelser, varningar, tillstånd, avstängningar, vägarbeten och faror i de kanadensiska jurisdiktioner som stöds.",
-        "source": "Provinsflödena Ontario 511, Alberta 511 och Manitoba 511, City of Toronto Road Restrictions och DriveBC Open511, inmatade via Penoptes.",
+        "source": "Provinsflödena Ontario 511, Alberta 511 och Manitoba 511, City of Toronto Road Restrictions och DriveBC Open511, inmatade via Panoptes.",
         "freshness": "Ontario 511, Alberta 511 och Manitoba 511 matas in var 15:e minut och bevakas mot en aktualitetsbudget på 45 minuter. Begränsningar i Toronto matas in var 2:e timme. DriveBC Open511 matas in var 30:e minut.",
         "confidence": "Auktoritativt för de provinsiella och kommunala utgivare som stöds, med förbehåll för källans publiceringstid och den karterade geometrin.",
         "limitations": {
@@ -5293,7 +5293,7 @@
       "waterways": {
         "category": "Maritim",
         "purpose": "Markerar strategiska vattenvägar och flaskhalsar så att störningssignaler kan läsas mot den fasta maritima geografin.",
-        "source": "Penoptes register över strategiska vattenvägar med statusöverlägg för försörjningskedjans flaskhalsar från AIS, NGA-varningar och flöden som härleds från PortWatch.",
+        "source": "Panoptes register över strategiska vattenvägar med statusöverlägg för försörjningskedjans flaskhalsar från AIS, NGA-varningar och flöden som härleds från PortWatch.",
         "freshness": "Vattenvägarnas lägen är statiska. Live-status för flaskhalsar hålls igång med en förfrågan var 6:e minut. Transitsammanfattningar uppdateras var 10:e minut när vägen via relä och PortWatch fungerar.",
         "confidence": "Hög för den fasta geografin. Tillförlitligheten för en live-störning beror på de medföljande flödena AIS, NGA och PortWatch.",
         "limitations": {
@@ -5310,7 +5310,7 @@
       "ciiChoropleth": {
         "category": "Landsrisk",
         "purpose": "Färgar länder efter det aktuella värdet i Country Instability Index, för en bred första sortering av strategisk risk.",
-        "source": "Penoptes poängtjänst för Country Instability Index använder signaler från konflikt, oroligheter, råd, cyber, fartygsspårning, flyg, naturhändelser och nyheter.",
+        "source": "Panoptes poängtjänst för Country Instability Index använder signaler från konflikt, oroligheter, råd, cyber, fartygsspårning, flyg, naturhändelser och nyheter.",
         "freshness": "Cachen för riskpoäng hålls igång med en förfrågan var 8:e minut. seed-meta och health.riskScores visar tillståndet live, inaktuellt, partiellt eller degraderat mot en aktualitetsbudget på 30 minuter.",
         "confidence": "En sammansatt modellsignal. Det är inte ett officiellt landsbetyg och inte en sannolikhetsprognos.",
         "limitations": {
@@ -5343,7 +5343,7 @@
       "cyberIncidents": {
         "category": "Cyber",
         "purpose": "Markerar varje land där en organisation rapporterats attackerad under de senaste 7 dagarna: dataläckor, ransomware, DDoS-attacker och intrång. En markör representerar offret, aldrig angriparen.",
-        "source": "Rubriker i Penoptes' nyhetssammanfattning som klassats som cyber. En språkmodell identifierar offret, dess land och attacktypen, och varje markör länkar till rubrikerna den kommer från.",
+        "source": "Rubriker i Panoptes' nyhetssammanfattning som klassats som cyber. En språkmodell identifierar offret, dess land och attacktypen, och varje markör länkar till rubrikerna den kommer från.",
         "freshness": "Extraheras var 30:e minut ur den aktuella nyhetssammanfattningen. En incident ligger kvar i 7 dagar efter den senaste rapporten.",
         "confidence": "Bra för att se vilka organisationer och länder som är i nyheterna som offer. En rapport behålls bara när det namngivna offret förekommer i rubriken eller dess sammanfattning.",
         "limitations": {
@@ -5410,9 +5410,9 @@
     "title": "Installera app",
     "share": "Tryck på Dela i Safari (fyrkanten med en uppåtpil). Du kan behöva öppna menyn Mer först.",
     "add": "Välj Lägg till på hemskärmen.",
-    "confirm": "Tryck på Lägg till och öppna Penoptes från hemskärmen.",
+    "confirm": "Tryck på Lägg till och öppna Panoptes från hemskärmen.",
     "close": "Stäng",
-    "alertsHint": "Installera Penoptes på hemskärmen för att få aviseringar på denna iPhone eller iPad.",
+    "alertsHint": "Installera Panoptes på hemskärmen för att få aviseringar på denna iPhone eller iPad.",
     "how": "Så installerar du"
   },
   "teamDashboards": {
@@ -5666,7 +5666,7 @@
       "placeholder": "Plats eller 25.11, 55.14",
       "submit": "Sök",
       "locate": "Min plats",
-      "hint": "Skrivna koordinater och din plats skickas aldrig till Penoptes. Skrivna ortnamn skickas till Penoptes och OpenStreetMap Nominatim.",
+      "hint": "Skrivna koordinater och din plats skickas aldrig till Panoptes. Skrivna ortnamn skickas till Panoptes och OpenStreetMap Nominatim.",
       "results": "Platser",
       "searching": "Söker…",
       "tooShort": "Ange minst två tecken, eller koordinater som 25.11, 55.14.",
@@ -5860,7 +5860,7 @@
     "privacy": {
       "line": "Din punkt skickas endast till bildarkiven.",
       "more": "Detaljer",
-      "body": "Passager beräknas på denna enhet. För att hitta bilder skickar din webbläsare punkten direkt till Earth Search, Planetary Computer, NASA GIBS och EUMETSAT; Penoptes tar inte emot den. På en övervakad plats tillfrågas Penoptes om platsens dagliga register via platsens ID, inte din punkt. Ett inskrivet ortnamn skickas till Penoptes och OpenStreetMap Nominatim för att hittas. Delade länkar behåller två decimaler (0,01°)."
+      "body": "Passager beräknas på denna enhet. För att hitta bilder skickar din webbläsare punkten direkt till Earth Search, Planetary Computer, NASA GIBS och EUMETSAT; Panoptes tar inte emot den. På en övervakad plats tillfrågas Panoptes om platsens dagliga register via platsens ID, inte din punkt. Ett inskrivet ortnamn skickas till Panoptes och OpenStreetMap Nominatim för att hittas. Delade länkar behåller två decimaler (0,01°)."
     },
     "sources": {
       "heading": "Källor ({{count}})",
@@ -5994,7 +5994,7 @@
       "map": "Leverantör, tema och globus",
       "ai": "Modeller, minne och ramverk",
       "video": "Kvalitet och autoplay",
-      "apiKeys": "Nycklar för Penoptes API",
+      "apiKeys": "Nycklar för Panoptes API",
       "embeds": "Widgets för din egen webbplats",
       "aiAgents": "Anslutna MCP-klienter",
       "about": "Webbplatslinks, villkor och sekretess"
@@ -6031,16 +6031,16 @@
         "desc": "Vi kunde inte verifiera din aktuella plan. Försök igen eller visa planer i en ny flik."
       },
       "free": {
-        "heading": "Penoptes Gratis",
+        "heading": "Panoptes Gratis",
         "desc": "Din aktuella plan är Gratis. Ange en åtkomstkod för alla paneler, AI-analys och prioriterad datauppdatering."
       },
       "portal": {
         "openFailed": "Kunde inte öppna faktureringsportalen. Tillåt popup-fönster och försök igen.",
-        "unavailable": "Faktureringsportalen är inte tillgänglig. Mejla support@penoptes.space för hjälp."
+        "unavailable": "Faktureringsportalen är inte tillgänglig. Mejla support@panoptes.space för hjälp."
       },
       "deletion": {
         "heading": "Radera konto",
-        "desc": "Radera detta Penoptes-konto permanent. Åtkomsten upphör omedelbart. API-nycklar, embed-nycklar och MCP-tokens slutar fungera. Faktureringsposter som krävs för bokföring, tvister och lagliga förfrågningar sparas tillsammans med de kundkontaktuppgifter de innehåller; de kopplas inte längre till ditt inloggningskonto, men webhook-loggar från betalningsleverantören som skrevs före raderingen behåller de identifierare de levererades med. Inställningar för instrumentpanelen och skrivbordsappens hemligheter i nyckelringen på den här enheten raderas inte på distans.",
+        "desc": "Radera detta Panoptes-konto permanent. Åtkomsten upphör omedelbart. API-nycklar, embed-nycklar och MCP-tokens slutar fungera. Faktureringsposter som krävs för bokföring, tvister och lagliga förfrågningar sparas tillsammans med de kundkontaktuppgifter de innehåller; de kopplas inte längre till ditt inloggningskonto, men webhook-loggar från betalningsleverantören som skrevs före raderingen behåller de identifierare de levererades med. Inställningar för instrumentpanelen och skrivbordsappens hemligheter i nyckelringen på den här enheten raderas inte på distans.",
         "dialogTitle": "Radera det här kontot?",
         "dialogCopy": "Detta kan inte ångras. Åtkomsten upphör, nycklar slutar fungera omedelbart och faktureringsposter sparas för bokföring, tvister och lagliga förfrågningar – inklusive de kontaktuppgifter de innehåller. Logga ut på andra enheter och rensa sedan den här enhetens webbplatsdata – det ligger utanför serverns räckvidd.",
         "phraseLabel": "Skriv {{phrase}} för att bekräfta",
@@ -6121,7 +6121,7 @@
           "statusOff": "Av",
           "turnOn": "Slå på",
           "turnOff": "Slå av",
-          "description": "Med Enterprise Managed Auth kan medlemmar i din Claude-organisation ansluta Penoptes i Claude utan separat inloggning. Endast Claude-utfärdade inloggningar; medlemmar får skrivskyddad åtkomst.",
+          "description": "Med Enterprise Managed Auth kan medlemmar i din Claude-organisation ansluta Panoptes i Claude utan separat inloggning. Endast Claude-utfärdade inloggningar; medlemmar får skrivskyddad åtkomst.",
           "setupGuide": "Konfigurationsguide",
           "tenantId": "Klientorganisations-ID",
           "copy": "Kopiera",
@@ -6168,10 +6168,10 @@
         "cancelScheduledBody": "Ditt Pro Monthly-abonnemang är uppsagt och upphör vid slutet av den här perioden. Återuppta det först i faktureringsportalen och byt sedan till Pro Yearly.",
         "openPortal": "Öppna faktureringsportalen",
         "failedTitle": "Bytet är inte bekräftat",
-        "failedBody": "Vi kunde inte bekräfta bytet. Kontrollera din plan i faktureringsportalen innan du försöker igen, eller mejla support@penoptes.space.",
+        "failedBody": "Vi kunde inte bekräfta bytet. Kontrollera din plan i faktureringsportalen innan du försöker igen, eller mejla support@panoptes.space.",
         "accountChangedTitle": "Kontot har bytts",
         "accountChangedBody": "Du bytte konto efter den här prisuppgiften. Starta bytet igen från det konto som du vill flytta till Pro Yearly.",
-        "unavailable": "Vi kan inte räkna ut priset för bytet just nu. Försök igen om några minuter, eller mejla support@penoptes.space.",
+        "unavailable": "Vi kan inte räkna ut priset för bytet just nu. Försök igen om några minuter, eller mejla support@panoptes.space.",
         "declinedTitle": "Betalningen nekades",
         "declinedBody": "Din betalning nekades och din plan har inte ändrats. Uppdatera din betalningsmetod i faktureringsportalen och försök sedan igen."
       },

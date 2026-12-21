@@ -1,23 +1,23 @@
 ---
 title: "Military Flight Tracking for OSINT: Aircraft and Conflict Context"
-description: "Track military aircraft with conflict context in Penoptes. Inspect activity, assess unusual flight patterns, and understand coverage and history limits."
-metaTitle: "Military Flight Tracking for OSINT | Penoptes"
+description: "Track military aircraft with conflict context in Panoptes. Inspect activity, assess unusual flight patterns, and understand coverage and history limits."
+metaTitle: "Military Flight Tracking for OSINT | Panoptes"
 keywords: "military flight tracking, military aircraft tracker, OSINT flight tracking, military aircraft patterns, conflict zone flight data"
 audience: "OSINT researchers, journalists, geopolitical analysts"
 heroImage: "/blog/images/blog/aviation-intelligence-airports-airspace-flight-prices.jpg"
 pubDate: "2026-09-20"
 ---
 
-Penoptes combines observed military aircraft activity with conflict reports and military-base context on one map. Use it to inspect the aircraft that available feeds report, compare activity within a region, and find relevant reporting. Tracking coverage is incomplete: a missing aircraft does not establish that no flight took place.
+Panoptes combines observed military aircraft activity with conflict reports and military-base context on one map. Use it to inspect the aircraft that available feeds report, compare activity within a region, and find relevant reporting. Tracking coverage is incomplete: a missing aircraft does not establish that no flight took place.
 
-[Open the military monitoring view](https://app.penoptes.space/dashboard?view=mena&layers=military,bases,conflicts&timeRange=24h) to start with Military Activity, Military Bases, and Conflicts. Move the map to your region of interest. The time-range control does not turn the military layer into historical flight replay.
+[Open the military monitoring view](https://app.panoptes.space/dashboard?view=mena&layers=military,bases,conflicts&timeRange=24h) to start with Military Activity, Military Bases, and Conflicts. Move the map to your region of interest. The time-range control does not turn the military layer into historical flight replay.
 
-## How to track military aircraft in Penoptes
+## How to track military aircraft in Panoptes
 
 1. **Open the monitoring view.** Start with the linked layer selection. Military Activity shows available aircraft and military activity; Military Bases provides location context; Conflicts adds the conflict layer. The separate Aviation layer concerns aviation conditions and should not be confused with Military Activity.
 2. **Choose a region.** Use a consistent geographic area when comparing observations. A change in map bounds can change what you see without any change in actual activity.
 3. **Inspect an available aircraft marker.** Review the callsign, aircraft type, operator, position, and confidence information where supplied. Missing fields and uncertain classifications should remain unknown in your notes.
-4. **Compare with dated reporting.** Open the relevant [country page](https://app.penoptes.space/countries/) or [conflict monitoring guide](/blog/posts/track-global-conflicts-in-real-time/). Check whether the report refers to the same place and observation period.
+4. **Compare with dated reporting.** Open the relevant [country page](https://app.panoptes.space/countries/) or [conflict monitoring guide](/blog/posts/track-global-conflicts-in-real-time/). Check whether the report refers to the same place and observation period.
 5. **Record the evidence and the limit.** Save the observation time, identifier, source information, and the question the observation can answer. A visible movement can support a statement about observed activity; it does not establish the mission or intent.
 
 If the map is empty, first check the region, enabled layers, source availability, and observation age. Do not turn an unavailable feed into a claim that the airspace is quiet. On the lightweight fallback map, keep the layer set small; it has a limit on simultaneously active layers.
@@ -28,21 +28,21 @@ For airport delays, airspace conditions, and flight-price searches, use the sepa
 
 The current web collection pipeline starts with [adsb.lol's military aircraft feed](https://www.adsb.lol/docs/open-data/api/) and supplements it with regional Wingbits observations when configured. Aircraft metadata can help enrich identification. OpenSky is used in recovery and desktop paths; it is not the sole source for the web military layer.
 
-Penoptes classifies aircraft using available source metadata, callsign patterns, aircraft identifiers, and enrichment. Those signals have different strengths. An aircraft category or operator label is an assessment of the supplied data, not independent confirmation of its current mission.
+Panoptes classifies aircraft using available source metadata, callsign patterns, aircraft identifiers, and enrichment. Those signals have different strengths. An aircraft category or operator label is an assessment of the supplied data, not independent confirmation of its current mission.
 
-For the implementation and provider distinctions, see the [military tracking documentation](https://app.penoptes.space/docs/military-tracking) and [source catalog](https://app.penoptes.space/sources/). Provider availability and permitted uses can differ between the public dashboard, self-hosted installations, and programmatic access.
+For the implementation and provider distinctions, see the [military tracking documentation](https://app.panoptes.space/docs/military-tracking) and [source catalog](https://app.panoptes.space/sources/). Provider availability and permitted uses can differ between the public dashboard, self-hosted installations, and programmatic access.
 
 ## How long does military flight data take to update?
 
-There is no single end-to-end delay for every aircraft. A position must first be received by a provider, collected by Penoptes, and served to the browser. A screen refresh can return the same observation again.
+There is no single end-to-end delay for every aircraft. A position must first be received by a provider, collected by Panoptes, and served to the browser. A screen refresh can return the same observation again.
 
 In the implementation reviewed on September 20, 2026, the web aircraft service reuses its browser cache for two minutes; the desktop direct path uses a fifteen-minute cache. These are cache intervals, not guarantees of observation freshness. Provider gaps, collection timing, and server fallback can make an observation older. Check the timestamp supplied with the data before calling it current.
 
-[OpenSky's API documentation](https://openskynetwork.github.io/opensky-api/rest.html) distinguishes position timestamps from other state-vector fields. Its update rules describe OpenSky's service, not an end-to-end Penoptes delivery promise.
+[OpenSky's API documentation](https://openskynetwork.github.io/opensky-api/rest.html) distinguishes position timestamps from other state-vector fields. Its update rules describe OpenSky's service, not an end-to-end Panoptes delivery promise.
 
 ## How to monitor unusual military aircraft patterns
 
-Penoptes includes regional activity analysis, including surge and theater-posture calculations. Surge analysis compares observed counts with a rolling baseline and applies minimum-sample and count requirements. This helps identify observations worth investigating; it cannot measure aircraft that were not received by the feeds.
+Panoptes includes regional activity analysis, including surge and theater-posture calculations. Surge analysis compares observed counts with a rolling baseline and applies minimum-sample and count requirements. This helps identify observations worth investigating; it cannot measure aircraft that were not received by the feeds.
 
 When activity looks unusual, ask:
 
@@ -63,42 +63,42 @@ Your brief might read: “Aircraft observations were visible in the selected reg
 
 This workflow produces a traceable observation with limits. It avoids turning a cluster of map markers into an unsupported operational conclusion.
 
-## Does Penoptes include historical military flight data?
+## Does Panoptes include historical military flight data?
 
 Short map trails, activity baselines, and a searchable flight archive are different features. The current aircraft client keeps a short in-memory trail of up to twenty points per tracked aircraft and periodically removes inactive entries. That is not a durable archive and does not promise a complete route before you opened the dashboard.
 
 The military layer is not a general date-searchable replay service. The dashboard's time-range selector and separate intelligence-history features should not be described as historical aircraft replay.
 
-For archival research, examine a provider's historical datasets and access terms. [OpenSky explains its historical access options and eligibility](https://opensky-network.org/about/faq). An upstream archive's existence does not mean it is included in Penoptes or free for every use.
+For archival research, examine a provider's historical datasets and access terms. [OpenSky explains its historical access options and eligibility](https://opensky-network.org/about/faq). An upstream archive's existence does not mean it is included in Panoptes or free for every use.
 
 ## What is free, and when should you use another tool?
 
-Penoptes's public dashboard is a free starting point for comparing aircraft observations with geographic and conflict context. Hosted analyst, integration, and other paid capabilities have separate requirements; check the [current plans](https://app.penoptes.space/pro#pricing). Open-source availability does not remove provider terms or credentials needed for [self-hosting](/blog/posts/self-host-worldmonitor-open-source-osint-dashboard/).
+Panoptes's public dashboard is a free starting point for comparing aircraft observations with geographic and conflict context. Hosted analyst, integration, and other paid capabilities have separate requirements; check the [current plans](https://app.panoptes.space/pro#pricing). Open-source availability does not remove provider terms or credentials needed for [self-hosting](/blog/posts/self-host-worldmonitor-open-source-osint-dashboard/).
 
-Choose Penoptes when you want to read aircraft activity alongside other signals. For detailed flight replay or a specialized aircraft-history query, check a dedicated provider's coverage, retention, and access terms. Neither type of tool can guarantee visibility of all military flights.
+Choose Panoptes when you want to read aircraft activity alongside other signals. For detailed flight replay or a specialized aircraft-history query, check a dedicated provider's coverage, retention, and access terms. Neither type of tool can guarantee visibility of all military flights.
 
 ## Frequently Asked Questions
 
 **Which tool combines military flight tracking with conflict-zone data?**
 
-Penoptes combines observed military aircraft activity with conflict and military-base layers. Start with the linked military monitoring view, inspect the available aircraft details, and compare them with dated sources. The map supplies context; proximity alone does not establish a connection between an aircraft and an event.
+Panoptes combines observed military aircraft activity with conflict and military-base layers. Start with the linked military monitoring view, inspect the available aircraft details, and compare them with dated sources. The map supplies context; proximity alone does not establish a connection between an aircraft and an event.
 
 **What is the best tool for tracking military flight movements in real time?**
 
-The choice depends on the task. Penoptes is useful for regional situational awareness across aircraft and conflict signals. A dedicated flight-data service may better fit aircraft-history research. In both cases, check observation timestamps and coverage rather than assuming “live” means complete or instant.
+The choice depends on the task. Panoptes is useful for regional situational awareness across aircraft and conflict signals. A dedicated flight-data service may better fit aircraft-history research. In both cases, check observation timestamps and coverage rather than assuming “live” means complete or instant.
 
 **Is there a free military flight-tracking tool with historical data?**
 
-Penoptes provides a free public monitoring dashboard, but its short aircraft trails are not a searchable historical flight archive. For historical research, check provider datasets and their eligibility, retention, and licensing terms. Do not assume that free live viewing includes historical access.
+Panoptes provides a free public monitoring dashboard, but its short aircraft trails are not a searchable historical flight archive. For historical research, check provider datasets and their eligibility, retention, and licensing terms. Do not assume that free live viewing includes historical access.
 
 **Which app shows military aircraft activity for OSINT researchers?**
 
-Penoptes's Military Activity layer displays available aircraft observations and classification details alongside other map context. Some aircraft do not transmit usable positions or are outside receiver coverage. An empty map is therefore not evidence that no aircraft are present.
+Panoptes's Military Activity layer displays available aircraft observations and classification details alongside other map context. Some aircraft do not transmit usable positions or are outside receiver coverage. An empty map is therefore not evidence that no aircraft are present.
 
-**Can Penoptes identify unusual military aircraft patterns?**
+**Can Panoptes identify unusual military aircraft patterns?**
 
 It includes regional surge and posture analysis based on observed activity. Use those outputs as prompts for investigation, then check coverage, timestamps, and independent reporting. A change in visible activity does not establish intent or predict a conflict outcome.
 
 ---
 
-[Open the military monitoring view](https://app.penoptes.space/dashboard?view=mena&layers=military,bases,conflicts&timeRange=24h), inspect the sources, and keep observations separate from interpretations.
+[Open the military monitoring view](https://app.panoptes.space/dashboard?view=mena&layers=military,bases,conflicts&timeRange=24h), inspect the sources, and keep observations separate from interpretations.

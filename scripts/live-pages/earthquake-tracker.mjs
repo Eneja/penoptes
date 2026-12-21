@@ -72,14 +72,14 @@ export function earthquakeTrackerRecord(payload, now = Date.now()) {
 }
 
 function answerText(record) {
-  if (!record) return 'Penoptes has no current earthquake feed reading. Seismic events older than 24 hours without updates are withheld.';
+  if (!record) return 'Panoptes has no current earthquake feed reading. Seismic events older than 24 hours without updates are withheld.';
   const top = record.strongest;
   const day = record.dayStrongest;
   const siteNote = record.nearTestSiteCount > 0
     ? ` ${record.nearTestSiteCount} ${record.nearTestSiteCount === 1 ? 'event' : 'events'} in the past 7 days occurred within 100 km of a known nuclear test site.`
     : ' None of the past 7 days of events occurred within 100 km of monitored nuclear test sites.';
   const dayNoun = record.dayCount === 1 ? 'earthquake' : 'earthquakes';
-  return `Latest M4.5+ event ${formatStaticDateTime(record.asOf)}: ${record.dayCount} M4.5+ ${dayNoun} in the last 24 hours, strongest M${day.magnitude.toFixed(1)} — ${day.place}. Over the past 7 days Penoptes lists ${record.total} (${record.m5Count} at M5.0+, ${record.m6Count} at M6.0+). Strongest in the past 7 days: M${top.magnitude.toFixed(1)} — ${top.place}.${siteNote}`;
+  return `Latest M4.5+ event ${formatStaticDateTime(record.asOf)}: ${record.dayCount} M4.5+ ${dayNoun} in the last 24 hours, strongest M${day.magnitude.toFixed(1)} — ${day.place}. Over the past 7 days Panoptes lists ${record.total} (${record.m5Count} at M5.0+, ${record.m6Count} at M6.0+). Strongest in the past 7 days: M${top.magnitude.toFixed(1)} — ${top.place}.${siteNote}`;
 }
 
 function bodyHtml(record) {
@@ -117,7 +117,7 @@ export const earthquakeTrackerPage = Object.freeze({
   slug: 'earthquake-tracker',
   path: '/tools/earthquake-tracker/',
   statusPath: '/api/seismology/v1/list-earthquakes?public=1',
-  title: 'Live Earthquake Tracker Today: USGS Map | Penoptes',
+  title: 'Live Earthquake Tracker Today: USGS Map | Panoptes',
   h1: 'Live earthquake tracker today',
   question: 'Where are major earthquakes happening around the world right now?',
   // exp-2026-12-tools-live-titles freezes these descriptions until 2027-01-11, so
@@ -131,7 +131,7 @@ export const earthquakeTrackerPage = Object.freeze({
     const dayMag = `M${record.dayStrongest.magnitude.toFixed(1)}`;
     const candidates = [
       `Live Earthquakes Today: ${record.dayCount} M4.5+ in 24h (Peak ${dayMag})`,
-      `Live Earthquakes Today: Peak ${dayMag} | Penoptes`,
+      `Live Earthquakes Today: Peak ${dayMag} | Panoptes`,
     ];
     const title = (candidates.find((t) => t.length <= 60) ?? candidates.at(-1)).slice(0, 60);
     const head = `Last 24 hours: ${record.dayCount} M4.5+ earthquakes (${record.dayM6Count} M6.0+)`;

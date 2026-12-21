@@ -82,7 +82,7 @@ import {
 import { PREMIUM_RPC_PATHS } from '../../src/shared/premium-paths';
 
 const ctx = (headers: Record<string, string> = {}): ServerContext => ({
-  request: new Request('https://app.penoptes.space/api/investigations/v1/list-investigations', {
+  request: new Request('https://app.panoptes.space/api/investigations/v1/list-investigations', {
     headers,
   }),
   headers,

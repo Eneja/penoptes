@@ -91,7 +91,7 @@ afterEach(() => {
 });
 async function request(key = KEY, name = 'X-WorldMonitor-Key', withCookie = true, query = '') {
   const { token } = await issueSessionToken();
-  return handler(new Request(`https://penoptes.space/api/telegram-feed${query}`,  { headers: {
+  return handler(new Request(`https://panoptes.space/api/telegram-feed${query}`,  { headers: {
     [name]: key, ...(withCookie ? { Cookie: `wm-session=${token}` } : {}),
   } }));
 }

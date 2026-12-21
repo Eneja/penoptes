@@ -722,7 +722,7 @@ describe('generation-scoped Convex auth handoff', () => {
   });
 
   it('opens the access page in the reserved tab without requesting a billing portal', async () => {
-    // Penoptes has no billing, so no account-specific portal URL is fetched.
+    // Panoptes has no billing, so no account-specific portal URL is fetched.
     __setClerkInstanceForTests({
       session: { getToken: async () => 'token-a' },
       user: { id: 'A' },
@@ -739,9 +739,9 @@ describe('generation-scoped Convex auth handoff', () => {
 
     assert.deepEqual(await openBillingPortal(reserved as never), {
       outcome: 'opened',
-      url: 'https://app.penoptes.space/access',
+      url: 'https://app.panoptes.space/access',
     });
-    assert.equal(reserved.location.href, 'https://app.penoptes.space/access');
+    assert.equal(reserved.location.href, 'https://app.panoptes.space/access');
     assert.equal(fake.actions.length, 0, 'no billing portal session is requested');
   });
 

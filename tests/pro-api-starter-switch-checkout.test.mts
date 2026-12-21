@@ -73,7 +73,7 @@ async function fixture(options: {
 }) {
   mock.method(console, 'error', () => {});
   mock.timers.enable({ apis: ['setTimeout'] });
-  const href = options.href ?? 'https://app.penoptes.space/pro#pricing';
+  const href = options.href ?? 'https://app.panoptes.space/pro#pricing';
   browser = new Window({ url: href });
   const state = {
     user: options.browserUser
@@ -209,7 +209,7 @@ it('never asks for a signed-out visitor', async () => {
 });
 
 it('asks again when a signed-in visitor resumes an API Starter checkout after sign-in', async () => {
-  const href = `https://app.penoptes.space/pro?wm_checkout_product=${API_STARTER_MONTHLY}#pricing`;
+  const href = `https://app.panoptes.space/pro?wm_checkout_product=${API_STARTER_MONTHLY}#pricing`;
   const f = await fixture({ browserUser: USER, href, switchReplies: [{ status: 200, body: QUOTE }] });
   assert.equal(await f.checkout.tryResumeCheckoutFromUrl(), false);
   assert.deepEqual(f.paths, [SWITCH]);

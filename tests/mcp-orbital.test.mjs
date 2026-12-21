@@ -12,7 +12,7 @@ const COUNTRY = 'get_country_imagery_evidence';
 const ORBITAL_KEYS = ['orbital:catalog:v1', 'orbital:sites:v1', 'seed-meta:orbital:catalog', 'seed-meta:orbital:sites'];
 const originalFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = originalFetch; });
-const call = (name, args) => tool(name)._execute(args, 'https://penoptes.space', { kind: 'env_key', apiKey: 'wm_orbital_fixture' });
+const call = (name, args) => tool(name)._execute(args, 'https://panoptes.space', { kind: 'env_key', apiKey: 'wm_orbital_fixture' });
 
 describe('orbital MCP tools', () => {
   // #10768: listed once Orbital Watch is launched; while dark (#10721) they were unlisted.

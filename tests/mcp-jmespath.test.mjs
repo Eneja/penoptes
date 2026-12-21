@@ -8,7 +8,7 @@ const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 
 const VALID_KEY = 'wm_test_key_123';
-const BASE_URL = 'https://penoptes.space/mcp';
+const BASE_URL = 'https://panoptes.space/mcp';
 
 function makeReq(body = null, headers = {}) {
   return new Request(BASE_URL, {

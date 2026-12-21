@@ -1,32 +1,32 @@
 ---
 title: "MCP Quickstart"
-description: "Connect Claude, ChatGPT, Codex, or Cursor to Penoptes in a minute: paste one URL, sign in with your Penoptes account, and ask. No key needed."
+description: "Connect Claude, ChatGPT, Codex, or Cursor to Panoptes in a minute: paste one URL, sign in with your Panoptes account, and ask. No key needed."
 ---
 
 ## Give Claude or ChatGPT live data on wars, sanctions, and shipping
 
-Connect Claude, ChatGPT, Codex, or Cursor to Penoptes's hosted MCP server to query live conflict events, country instability scores, maritime chokepoints, markets, and sanctions without pasting links or managing an API key. A free Penoptes account includes up to 5 cached-data calls per day (`get_sources` works with no account); Pro and API plans unlock the full tool catalog and higher limits. Sanctions screening (`get_sanctions_data`) covers 16 international lists — OFAC SDN, OFAC Consolidated, EU FSF, UK FCDO, UN Security Council, Canada SEMA/JVCFOA, 6 US Consolidated Screening List export-control lists, and 4 US restricted-party lists (DoD 1260H, Section 889, FCC Covered List, DHS UFLPA).
+Connect Claude, ChatGPT, Codex, or Cursor to Panoptes's hosted MCP server to query live conflict events, country instability scores, maritime chokepoints, markets, and sanctions without pasting links or managing an API key. A free Panoptes account includes up to 5 cached-data calls per day (`get_sources` works with no account); Pro and API plans unlock the full tool catalog and higher limits. Sanctions screening (`get_sanctions_data`) covers 16 international lists — OFAC SDN, OFAC Consolidated, EU FSF, UK FCDO, UN Security Council, Canada SEMA/JVCFOA, 6 US Consolidated Screening List export-control lists, and 4 US restricted-party lists (DoD 1260H, Section 889, FCC Covered List, DHS UFLPA).
 
-Penoptes plugs into your AI assistant as a connector. You paste one address, sign in with your Penoptes account, and the assistant can answer from live data covering {/* mcp-domains:start */}markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy{/* mcp-domains:end */}.
+Panoptes plugs into your AI assistant as a connector. You paste one address, sign in with your Panoptes account, and the assistant can answer from live data covering {/* mcp-domains:start */}markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy{/* mcp-domains:end */}.
 
 <Info>
-**For manual setup**, paste `https://penoptes.space/mcp`. In Claude, you can also [choose a directory listing](#claude).
+**For manual setup**, paste `https://panoptes.space/mcp`. In Claude, you can also [choose a directory listing](#claude).
 
-There is no API key to copy and nothing to install. You sign in with the same email you use on penoptes.space.
+There is no API key to copy and nothing to install. You sign in with the same email you use on panoptes.space.
 </Info>
 
 ## Connect in one click
 
-Choose your app, confirm the connection and sign in with your Penoptes account.
+Choose your app, confirm the connection and sign in with your Panoptes account.
 
 <CardGroup cols={3}>
-  <Card title="Add to Claude" icon="plug" href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp">
-    Open Claude with the Penoptes connector filled in.
+  <Card title="Add to Claude" icon="plug" href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Panoptes&connectorUrl=https%3A%2F%2Fpanoptes.space%2Fmcp">
+    Open Claude with the Panoptes connector filled in.
   </Card>
-  <Card title="Add to Cursor" icon="plug" href="https://cursor.com/install-mcp?name=penoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9">
+  <Card title="Add to Cursor" icon="plug" href="https://cursor.com/install-mcp?name=panoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9">
     Installs the server. Click **Needs login** to sign in.
   </Card>
-  <Card title="Add to VS Code" icon="plug" href="https://vscode.dev/redirect/mcp/install?name=penoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D">
+  <Card title="Add to VS Code" icon="plug" href="https://vscode.dev/redirect/mcp/install?name=panoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpanoptes.space%2Fmcp%22%7D">
     Installs for GitHub Copilot. Sign in when asked.
   </Card>
 </CardGroup>
@@ -35,89 +35,89 @@ Terminal agents take one command:
 
 <CodeGroup>
 ```bash Claude Code
-claude mcp add --transport http penoptes https://penoptes.space/mcp
+claude mcp add --transport http panoptes https://panoptes.space/mcp
 ```
 
 ```bash Codex
-codex mcp add penoptes --url https://penoptes.space/mcp && codex mcp login penoptes
+codex mcp add panoptes --url https://panoptes.space/mcp && codex mcp login panoptes
 ```
 
 ```bash Gemini CLI
-gemini mcp add --scope user --transport http penoptes https://penoptes.space/mcp
+gemini mcp add --scope user --transport http panoptes https://panoptes.space/mcp
 ```
 </CodeGroup>
 
-Claude, ChatGPT, Grok, Perplexity and other apps take `https://penoptes.space/mcp` as a custom connector. See the setup steps below.
+Claude, ChatGPT, Grok, Perplexity and other apps take `https://panoptes.space/mcp` as a custom connector. See the setup steps below.
 
 <Tip>
-Signed in on the [dashboard](https://app.penoptes.space/dashboard)? **Settings → AI Agents** lists your connected agents and setup options.
+Signed in on the [dashboard](https://app.panoptes.space/dashboard)? **Settings → AI Agents** lists your connected agents and setup options.
 </Tip>
 
 ## Claude
 
-Add Penoptes to Claude as a custom connector with the steps below. Your connection works across Claude desktop, web and mobile. In a new chat, ask “Which shipping chokepoints are disrupted today? Include sources and observation times.”
+Add Panoptes to Claude as a custom connector with the steps below. Your connection works across Claude desktop, web and mobile. In a new chat, ask “Which shipping chokepoints are disrupted today? Include sources and observation times.”
 
 <Steps>
-  <Step title="Open Claude with Penoptes filled in">
-    Click **[Add Penoptes to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp)**. Claude opens the **Add custom connector** dialog with the name and address already in place. Claude notes that the link came from outside; check that the address reads `https://penoptes.space/mcp`, click **Continue**, then **Add**.
+  <Step title="Open Claude with Panoptes filled in">
+    Click **[Add Panoptes to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Panoptes&connectorUrl=https%3A%2F%2Fpanoptes.space%2Fmcp)**. Claude opens the **Add custom connector** dialog with the name and address already in place. Claude notes that the link came from outside; check that the address reads `https://panoptes.space/mcp`, click **Continue**, then **Add**.
 
     <Frame>
-      <img width="520" src="/images/mcp/claude-add-dialog.webp" alt="Add custom connector dialog with the name Penoptes and the URL https://penoptes.space/mcp filled in" />
+      <img width="520" src="/images/mcp/claude-add-dialog.webp" alt="Add custom connector dialog with the name Panoptes and the URL https://panoptes.space/mcp filled in" />
     </Frame>
 
     <Accordion title="Add it by hand instead">
-      On Claude's older layout, open **Customize → Connectors**, click **+ Add**, then **Add custom connector**. Name it `Penoptes`, paste `https://penoptes.space/mcp`, click **Continue**, then **Add**. On Claude's newer layout, **Customize** is named **Plugins** in the sidebar and connectors are listed on that page; Anthropic has not published its steps for adding a custom connector there.
+      On Claude's older layout, open **Customize → Connectors**, click **+ Add**, then **Add custom connector**. Name it `Panoptes`, paste `https://panoptes.space/mcp`, click **Continue**, then **Add**. On Claude's newer layout, **Customize** is named **Plugins** in the sidebar and connectors are listed on that page; Anthropic has not published its steps for adding a custom connector there.
 
       <Frame>
         <img src="/images/mcp/claude-add-menu.webp" alt="Claude Customize page, Connectors tab, with the + Add menu open on Add custom connector" />
       </Frame>
     </Accordion>
   </Step>
-  <Step title="Sign in with Penoptes">
-    A Penoptes window opens and names the app asking for access. Sign in with your email code or passkey, then click **Authorize**. Sign-up is by invitation, and an access code unlocks the tools.
+  <Step title="Sign in with Panoptes">
+    A Panoptes window opens and names the app asking for access. Sign in with your email code or passkey, then click **Authorize**. Sign-up is by invitation, and an access code unlocks the tools.
 
     <Columns cols={2}>
       <Frame>
-        <img src="/images/mcp/consent.webp" alt="Penoptes window: Claude wants access, with a Sign in button" />
+        <img src="/images/mcp/consent.webp" alt="Panoptes window: Claude wants access, with a Sign in button" />
       </Frame>
       <Frame>
-        <img src="/images/mcp/authorize.webp" alt="Penoptes window after sign-in, showing the signed-in account and an Authorize button" />
+        <img src="/images/mcp/authorize.webp" alt="Panoptes window after sign-in, showing the signed-in account and an Authorize button" />
       </Frame>
     </Columns>
   </Step>
   <Step title="Turn it on in a chat">
-    In a new chat, click **+**, open **Connectors**, and check that Penoptes is switched on.
+    In a new chat, click **+**, open **Connectors**, and check that Panoptes is switched on.
 
     <Frame>
-      <img width="474" src="/images/mcp/claude-enable-in-chat.webp" alt="Claude chat + menu with Connectors open and the Penoptes toggle switched on" />
+      <img width="474" src="/images/mcp/claude-enable-in-chat.webp" alt="Claude chat + menu with Connectors open and the Panoptes toggle switched on" />
     </Frame>
   </Step>
   <Step title="Ask a question">
-    Ask in plain language. The first time Claude uses each Penoptes tool it asks permission. Choose **Always allow** so it stops asking.
+    Ask in plain language. The first time Claude uses each Panoptes tool it asks permission. Choose **Always allow** so it stops asking.
 
     <Frame>
-      <img src="/images/mcp/claude-approve-tool.webp" alt="Claude asking permission to use get_market_data from Penoptes, with Deny, Always allow and Allow once buttons" />
+      <img src="/images/mcp/claude-approve-tool.webp" alt="Claude asking permission to use get_market_data from Panoptes, with Deny, Always allow and Allow once buttons" />
     </Frame>
     <Frame>
-      <img src="/images/mcp/claude-answer.webp" alt="Claude's answer summarising oil, gold, US and Asian index moves from Penoptes data" />
+      <img src="/images/mcp/claude-answer.webp" alt="Claude's answer summarising oil, gold, US and Asian index moves from Panoptes data" />
     </Frame>
   </Step>
 </Steps>
 
 <Note>
-On Claude Team and Enterprise, an owner adds the connector first. On the older layout, the owner adds it under **Organization settings → Connectors**, then members click **Connect** next to it in **Customize → Connectors**. On the newer layout, the owner adds it on the **Connectors** page of the **Plugins** group in **Organization settings**. Members open **Plugins** in the sidebar, then **Your plugins → Show all**, filter to connectors, open Penoptes and connect it with their own Penoptes sign-in; adding it for the team does not sign anyone in ([Anthropic's connector guide](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)). The exception on either layout: when a Penoptes Enterprise admin has set up [Enterprise Managed Auth](/enterprise-managed-auth), including **Auto-connect** in Claude, Claude connects members without a separate Penoptes sign-in. This works only for members whose Enterprise seat is **Active** (invited members must accept their invite first), whose verified primary Penoptes email matches their Claude email, and whose Claude role is included in Auto-connect. If auto-connect fails on an account with more than 20 active seats, Penoptes may not have the member's current email on record (common after a seat added without an invite or an email change): have the member sign in to the Penoptes dashboard once, then try again. Claude's Free plan allows one custom connector.
+On Claude Team and Enterprise, an owner adds the connector first. On the older layout, the owner adds it under **Organization settings → Connectors**, then members click **Connect** next to it in **Customize → Connectors**. On the newer layout, the owner adds it on the **Connectors** page of the **Plugins** group in **Organization settings**. Members open **Plugins** in the sidebar, then **Your plugins → Show all**, filter to connectors, open Panoptes and connect it with their own Panoptes sign-in; adding it for the team does not sign anyone in ([Anthropic's connector guide](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)). The exception on either layout: when a Panoptes Enterprise admin has set up [Enterprise Managed Auth](/enterprise-managed-auth), including **Auto-connect** in Claude, Claude connects members without a separate Panoptes sign-in. This works only for members whose Enterprise seat is **Active** (invited members must accept their invite first), whose verified primary Panoptes email matches their Claude email, and whose Claude role is included in Auto-connect. If auto-connect fails on an account with more than 20 active seats, Panoptes may not have the member's current email on record (common after a seat added without an invite or an email change): have the member sign in to the Panoptes dashboard once, then try again. Claude's Free plan allows one custom connector.
 </Note>
 
 ## ChatGPT
 
 <Steps>
   <Step title="Add a custom server">
-    Open **Plugins**, click **+**, and choose **Add custom MCP server**. Name it `Penoptes`, paste `https://penoptes.space/mcp`, choose **OAuth** for authentication, and confirm.
+    Open **Plugins**, click **+**, and choose **Add custom MCP server**. Name it `Panoptes`, paste `https://panoptes.space/mcp`, choose **OAuth** for authentication, and confirm.
 
     ChatGPT moves this menu between releases and some plans or workspaces turn custom servers off. If you don't see it, follow [OpenAI's guide to custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
   </Step>
   <Step title="Sign in and ask">
-    Sign in with your Penoptes account in the window that opens, then pick Penoptes from the **+** menu in a chat.
+    Sign in with your Panoptes account in the window that opens, then pick Panoptes from the **+** menu in a chat.
   </Step>
 </Steps>
 
@@ -126,8 +126,8 @@ On Claude Team and Enterprise, an owner adds the connector first. On the older l
 Run two commands. The second opens your browser to sign in.
 
 ```bash
-codex mcp add penoptes --url https://penoptes.space/mcp
-codex mcp login penoptes
+codex mcp add panoptes --url https://panoptes.space/mcp
+codex mcp login panoptes
 ```
 
 The Codex app, the CLI and the IDE extension share this setup.
@@ -135,19 +135,19 @@ The Codex app, the CLI and the IDE extension share this setup.
 ## Claude Code
 
 ```bash
-claude mcp add --transport http penoptes https://penoptes.space/mcp
+claude mcp add --transport http panoptes https://panoptes.space/mcp
 ```
 
-Then type `/mcp` in Claude Code, pick `penoptes`, and choose **Authenticate**.
+Then type `/mcp` in Claude Code, pick `panoptes`, and choose **Authenticate**.
 
 ## Cursor
 
-[Add Penoptes to Cursor](https://cursor.com/install-mcp?name=penoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9) with one click, or put this in `~/.cursor/mcp.json`:
+[Add Panoptes to Cursor](https://cursor.com/install-mcp?name=panoptes&config=eyJ1cmwiOiJodHRwczovL3Blbm9wdGVzLnNwYWNlL21jcCJ9) with one click, or put this in `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
-    "penoptes": { "url": "https://penoptes.space/mcp" }
+    "panoptes": { "url": "https://panoptes.space/mcp" }
   }
 }
 ```
@@ -156,15 +156,15 @@ Cursor shows **Needs login** next to the server under **Settings → MCP**. Clic
 
 ## VS Code
 
-[Add Penoptes to VS Code](https://vscode.dev/redirect/mcp/install?name=penoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpenoptes.space%2Fmcp%22%7D) with one click. VS Code opens, installs the server for GitHub Copilot, and asks you to sign in.
+[Add Panoptes to VS Code](https://vscode.dev/redirect/mcp/install?name=panoptes&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpanoptes.space%2Fmcp%22%7D) with one click. VS Code opens, installs the server for GitHub Copilot, and asks you to sign in.
 
 ## Gemini CLI
 
 ```bash
-gemini mcp add --scope user --transport http penoptes https://penoptes.space/mcp
+gemini mcp add --scope user --transport http panoptes https://panoptes.space/mcp
 ```
 
-Then start `gemini`, trust the folder when asked, and run `/mcp auth penoptes` to sign in.
+Then start `gemini`, trust the folder when asked, and run `/mcp auth panoptes` to sign in.
 
 ## Other apps
 
@@ -172,13 +172,13 @@ Perplexity, Mistral Le Chat, Grok, Microsoft 365 Copilot and most other assistan
 
 ## Questions to try
 
-- _Draft a duty-of-care brief for our staff in Riyadh using today's Penoptes data._
+- _Draft a duty-of-care brief for our staff in Riyadh using today's Panoptes data._
 - _Compare the US, UK and Australian travel advisories for the Gulf states. Which changed most recently?_
 - _Is anything disrupting flights or shipping through the Strait of Hormuz right now?_
 - _Give me a country brief on Venezuela with the main risks for the next two weeks._
 - _How are oil, gold and the main equity indices moving today, and why?_
 
-The assistant picks the right Penoptes tools on its own. Answers carry timestamps, so you can see how fresh the data is.
+The assistant picks the right Panoptes tools on its own. Answers carry timestamps, so you can see how fresh the data is.
 
 ## What your plan includes
 
@@ -190,25 +190,25 @@ The assistant picks the right Penoptes tools on its own. Answers carry timestamp
 | API Starter, API Business | Every tool, shared with your REST budget | 1,000 or 10,000 units (most calls cost 1–2) |
 | Enterprise | Every tool, shared with your REST budget | 10,000 units by default, more by contract |
 
-A call is one request from the assistant to Penoptes. Allowances reset at 00:00 UTC. Upgrade at [penoptes.space/pro](https://app.penoptes.space/access). Full limits are in [plans and limits](/mcp-overview#plans-&-limits).
+A call is one request from the assistant to Panoptes. Allowances reset at 00:00 UTC. Upgrade at [panoptes.space/pro](https://app.panoptes.space/access). Full limits are in [plans and limits](/mcp-overview#plans-&-limits).
 
 ## If something goes wrong
 
 - **The sign-in window never opened.** Remove the connector and add it again, then click **Connect**. Pop-up blockers can stop the window.
-- **Claude says "Connection has expired".** The sign-in lapses after 30 days without use. On Claude's older layout, open **Customize → Connectors**, select **Penoptes** and click **Reconnect**. On the newer layout, open **Plugins** in the sidebar, then **Your plugins → Show all**, open Penoptes, disconnect it and connect it again, then sign in ([Anthropic's troubleshooting steps](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)).
-- **The Penoptes window says sign-in was cancelled after a passkey prompt.** The passkey step was cancelled, timed out, or was closed by a password manager. Click **Sign in** to try again, or use the email code.
+- **Claude says "Connection has expired".** The sign-in lapses after 30 days without use. On Claude's older layout, open **Customize → Connectors**, select **Panoptes** and click **Reconnect**. On the newer layout, open **Plugins** in the sidebar, then **Your plugins → Show all**, open Panoptes, disconnect it and connect it again, then sign in ([Anthropic's troubleshooting steps](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)).
+- **The Panoptes window says sign-in was cancelled after a passkey prompt.** The passkey step was cancelled, timed out, or was closed by a password manager. Click **Sign in** to try again, or use the email code.
 - **The code email didn't arrive.** Check spam or quarantine. Corporate filters sometimes hold it.
 - **The assistant says it needs a subscription.** Your account is on the free plan. Upgrade, then ask again; there's no need to reconnect. The new plan usually applies within a minute, and at most 15 minutes later.
-- **The assistant doesn't use Penoptes.** Make sure the connector is switched on for that chat, and mention Penoptes in your question.
+- **The assistant doesn't use Panoptes.** Make sure the connector is switched on for that chat, and mention Panoptes in your question.
 
 ## For developers: scripts and API keys
 
-Scripts and servers can call the same endpoint with a `wm_…` key from an API Starter or higher plan. Create one in the [dashboard](https://app.penoptes.space/dashboard) under **Settings → API Keys**.
+Scripts and servers can call the same endpoint with a `wm_…` key from an API Starter or higher plan. Create one in the [dashboard](https://app.panoptes.space/dashboard) under **Settings → API Keys**.
 
 ```bash
 export WM_KEY="wm_0123456789abcdef0123456789abcdef01234567"  # Replace with your API key
 
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_market_data","arguments":{}}}'

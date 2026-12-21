@@ -88,7 +88,7 @@ describe('travelRiskAssessment catalog flag', () => {
     const summary = JSON.parse(pricingMd.match(/```json\n([\s\S]*?)```/)?.[1] ?? '{}') as {
       plans: Array<{ name: string; features: string[] }>;
     };
-    // Penoptes publishes access information instead of a plan summary.
+    // Panoptes publishes access information instead of a plan summary.
     void summary;
     void phrase;
     assert.match(pricingMd, /invite-only/);

@@ -151,7 +151,7 @@ describe('verify_claim MCP tool', () => {
   }
 
   it('is listed with a required, capped claim', async () => {
-    const listed = await mcpHandler(new Request('https://penoptes.space/mcp', {
+    const listed = await mcpHandler(new Request('https://panoptes.space/mcp', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
     }));
@@ -259,7 +259,7 @@ describe('verify_claim MCP tool', () => {
     assert.equal(result.state, 'corroborated', 'a rating never changes the coverage state');
     assert.equal(result.factChecks.state, 'ok');
     assert.equal(result.factChecks.label, 'A published fact-check of a similar claim');
-    assert.match(result.factChecks.caveat, /Penoptes does not rate claims/);
+    assert.match(result.factChecks.caveat, /Panoptes does not rate claims/);
     assert.deepEqual(result.factChecks.items, [FACT_CHECK]);
     // The same lookup SearchFactChecks serves /verify, run in-process: no
     // second gateway request (and no second billed unit).

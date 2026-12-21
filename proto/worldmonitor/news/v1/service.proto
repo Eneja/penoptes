@@ -89,7 +89,7 @@ service NewsService {
     option (sebuf.http.config) = {path: "/search-claim-headlines", method: HTTP_METHOD_GET};
   }
 
-  // VerifyClaimPhysical resolves claimed spacetime and queries Penoptes physical sensor feeds (orbital, thermal, aviation, maritime, outages, seismic) plus media provenance, emitting a fail-closed three-way Read Outcome verdict and deterministic VerdictTrace.
+  // VerifyClaimPhysical resolves claimed spacetime and queries Panoptes physical sensor feeds (orbital, thermal, aviation, maritime, outages, seismic) plus media provenance, emitting a fail-closed three-way Read Outcome verdict and deterministic VerdictTrace.
   rpc VerifyClaimPhysical(VerifyClaimPhysicalRequest) returns (VerifyClaimPhysicalResponse) {
     option (sebuf.http.config) = {path: "/verify-claim-physical", method: HTTP_METHOD_POST};
   }

@@ -320,7 +320,7 @@ export class ProPreviewSection {
         panelKey: this.props.panelKey,
       });
     } catch {
-      window.open('https://app.penoptes.space/access', '_blank', 'noopener,noreferrer');
+      window.open('https://app.panoptes.space/access', '_blank', 'noopener,noreferrer');
     }
   }
 }

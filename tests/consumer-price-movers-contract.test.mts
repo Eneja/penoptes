@@ -25,7 +25,7 @@ for (const [query, expected] of [['', 10], ['&limit=0', 10], ['&limit=3', 3], ['
   test(`generated movers GET uses limit ${query || 'omitted'}`, async () => {
     const routes = createConsumerPricesServiceRoutes({ listConsumerPriceMovers } as ConsumerPricesServiceHandler);
     const route = routes.find((entry) => entry.path.endsWith('/list-consumer-price-movers'))!;
-    const response = await route.handler(new Request(`https://penoptes.space${route.path}?market_code=ae&range=90d${query}`));
+    const response = await route.handler(new Request(`https://panoptes.space${route.path}?market_code=ae&range=90d${query}`));
     assert.equal(response.status, 200);
     const body = await response.json();
     assert.equal(body.range, '90d');
@@ -39,7 +39,7 @@ for (const [query, expected] of [['', 10], ['&limit=0', 10], ['&limit=3', 3], ['
 test('uppercase ISO-2 market codes hit the lowercase seed key', async () => {
   const routes = createConsumerPricesServiceRoutes({ listConsumerPriceMovers } as ConsumerPricesServiceHandler);
   const route = routes.find((entry) => entry.path.endsWith('/list-consumer-price-movers'))!;
-  const response = await route.handler(new Request(`https://penoptes.space${route.path}?market_code=US&range=90d`));
+  const response = await route.handler(new Request(`https://panoptes.space${route.path}?market_code=US&range=90d`));
   assert.equal(response.status, 200);
   const body = await response.json();
   // The OpenAPI contract documents ISO 3166-1 alpha-2 ("US"); the seeder
@@ -57,7 +57,7 @@ test('malformed or unsupported market codes are rejected before any cache read',
   const routes = createConsumerPricesServiceRoutes({ listConsumerPriceMovers } as ConsumerPricesServiceHandler);
   const route = routes.find((entry) => entry.path.endsWith('/list-consumer-price-movers'))!;
   for (const code of ['%20%20', 'not-a-country', 'zz']) {
-    const response = await route.handler(new Request(`https://penoptes.space${route.path}?market_code=${code}&range=30d`));
+    const response = await route.handler(new Request(`https://panoptes.space${route.path}?market_code=${code}&range=30d`));
     assert.equal(response.status, 400, code);
   }
   assert.deepEqual(keys, []);

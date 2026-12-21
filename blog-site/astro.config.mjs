@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 import { POST_DATES } from './post-dates.mjs';
 
 export default defineConfig({
-  site: 'https://app.penoptes.space',
+  site: 'https://app.panoptes.space',
   base: '/blog',
   output: 'static',
   integrations: [

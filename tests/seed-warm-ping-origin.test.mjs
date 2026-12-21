@@ -19,7 +19,7 @@ function readScript(relativePath) {
 describe('warm-ping seed scripts', () => {
   it('sends the app Origin header for infrastructure warm-pings', () => {
     const src = readScript('scripts/seed-infra.mjs');
-    assert.match(src, /Origin:\s*'https:\/\/penoptes\.space'/);
+    assert.match(src, /Origin:\s*'https:\/\/panoptes\.space'/);
     assert.match(src, /method:\s*'POST'/);
     assert.match(src, /\/api\/infrastructure\/v1\/list-temporal-anomalies/);
   });
@@ -35,7 +35,7 @@ describe('warm-ping seed scripts', () => {
 
   it('sends the app Origin header for military/maritime warm-pings', () => {
     const src = readScript('scripts/seed-military-maritime-news.mjs');
-    assert.match(src, /Origin:\s*'https:\/\/penoptes\.space'/);
+    assert.match(src, /Origin:\s*'https:\/\/panoptes\.space'/);
     assert.match(src, /method:\s*'POST'/);
   });
 

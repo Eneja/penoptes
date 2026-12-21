@@ -179,7 +179,7 @@ describe('comparison page narrative depth (#7743)', () => {
     outDir = mkdtempSync(join(tmpdir(), 'wm-compare-narrative-'));
     writeComparisonPages({
       outDir,
-      baseUrl: 'https://app.penoptes.space',
+      baseUrl: 'https://app.panoptes.space',
       tpl: stubTpl,
       snapshotDate: '2026-01-17',
     });
@@ -212,7 +212,7 @@ describe('comparison page narrative depth (#7743)', () => {
     const methods = new Set();
     for (const [slug, html] of [['hub', hubHtml], ...pages]) {
       const main = mainEl(html);
-      const sections = h2Sections(main).filter(({ heading }) => heading === 'How Penoptes measures this');
+      const sections = h2Sections(main).filter(({ heading }) => heading === 'How Panoptes measures this');
       assert.equal(sections.length, 1, `${slug} needs exactly one measurement section`);
       const copy = sections[0].following;
       assert.ok(wordCount(copy) >= 120 && wordCount(copy) <= 180, `${slug}: ${wordCount(copy)} method words`);
@@ -279,11 +279,11 @@ describe('comparison page narrative depth (#7743)', () => {
       if (COMPARISON_PAGES.find((page) => page.slug === slug).layout === 'shortlist') {
         // The shortlist opens on a ranked intro instead of a Direct answer and
         // explains the #1 placement inside the ranking, not in a Why-we-win H2.
-        assert.match(lede, /Penoptes/, slug + ' intro must name the #1 entry');
+        assert.match(lede, /Panoptes/, slug + ' intro must name the #1 entry');
         continue;
       }
       const whyHeading = [...main.querySelectorAll('h2')]
-        .find((node) => normalizeText(node.textContent).startsWith('Why Penoptes wins'));
+        .find((node) => normalizeText(node.textContent).startsWith('Why Panoptes wins'));
       assert.ok(whyHeading, slug + ' must keep the Why-we-win H2');
       const whyBody = normalizeText(whyHeading.nextElementSibling?.textContent);
       assert.ok(whyBody.length > 40, slug + ' Why-we-win body must have prose');
@@ -389,22 +389,22 @@ describe('comparison page narrative depth (#7743)', () => {
 
   it('keeps every compare document title within 60 characters', () => {
     const expectedTitle = new Map([
-      ['hub', 'Compare Penoptes vs Liveuamap, ACLED, GDELT and More'],
-      ['worldmonitor-vs-acled', 'Penoptes vs ACLED | Penoptes'],
-      ['worldmonitor-vs-dataminr', 'Penoptes vs Dataminr | Penoptes'],
-      ['worldmonitor-vs-recorded-future', 'Penoptes vs Recorded Future | Penoptes'],
+      ['hub', 'Compare Panoptes vs Liveuamap, ACLED, GDELT and More'],
+      ['worldmonitor-vs-acled', 'Panoptes vs ACLED | Panoptes'],
+      ['worldmonitor-vs-dataminr', 'Panoptes vs Dataminr | Panoptes'],
+      ['worldmonitor-vs-recorded-future', 'Panoptes vs Recorded Future | Panoptes'],
     ]);
     const expectedMeta = new Map([
-      ['hub', 'Compare Penoptes with Liveuamap, ACLED, GDELT, Dataminr, Recorded Future, and more: one master matrix, honest concessions, and FAQs.'],
-      ['worldmonitor-vs-acled', "Penoptes vs ACLED: no-signup live conflict monitoring next to ACLED's coded-event data, compared on access tiers, latency, API and licensing."],
-      ['worldmonitor-vs-dataminr', 'A Dataminr alternative with published prices: Penoptes vs Dataminr on alert latency, data domains, API access and cost, and where Dataminr wins.'],
-      ['worldmonitor-vs-recorded-future', 'Recorded Future alternatives compared: Penoptes, Flare and MISP on price transparency, public access, domains covered and open-source licensing.'],
+      ['hub', 'Compare Panoptes with Liveuamap, ACLED, GDELT, Dataminr, Recorded Future, and more: one master matrix, honest concessions, and FAQs.'],
+      ['worldmonitor-vs-acled', "Panoptes vs ACLED: no-signup live conflict monitoring next to ACLED's coded-event data, compared on access tiers, latency, API and licensing."],
+      ['worldmonitor-vs-dataminr', 'A Dataminr alternative with published prices: Panoptes vs Dataminr on alert latency, data domains, API access and cost, and where Dataminr wins.'],
+      ['worldmonitor-vs-recorded-future', 'Recorded Future alternatives compared: Panoptes, Flare and MISP on price transparency, public access, domains covered and open-source licensing.'],
     ]);
     const expectedH1 = new Map([
-      ['hub', 'Compare Penoptes'],
-      ['worldmonitor-vs-acled', 'Penoptes vs ACLED'],
-      ['worldmonitor-vs-dataminr', 'Penoptes vs Dataminr'],
-      ['worldmonitor-vs-recorded-future', 'Penoptes vs Recorded Future'],
+      ['hub', 'Compare Panoptes'],
+      ['worldmonitor-vs-acled', 'Panoptes vs ACLED'],
+      ['worldmonitor-vs-dataminr', 'Panoptes vs Dataminr'],
+      ['worldmonitor-vs-recorded-future', 'Panoptes vs Recorded Future'],
     ]);
     for (const [slug, html] of [['hub', hubHtml], ...pages]) {
       const document = parseDocument(html);

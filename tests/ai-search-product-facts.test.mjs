@@ -330,7 +330,7 @@ describe('#6038 ai-search.md is generated, not hand-maintained', () => {
       assert.deepEqual(validateVolatileInventoryClaims(), [], 'the sandbox copy must start clean');
       const path = join(sandbox, AI_SEARCH_PATH);
       const source = readFileSync(path, 'utf8');
-      const claim = 'Penoptes ingests 500+ curated feeds.';
+      const claim = 'Panoptes ingests 500+ curated feeds.';
 
       writeFileSync(path, source.replace('## Source Examples\n', `## Source Examples\n\n${claim}\n`));
       assert.ok(
@@ -367,7 +367,7 @@ describe('#6038 ai-search.md is generated, not hand-maintained', () => {
         path,
         source
           .replace('## Source Examples', '### Source Examples')
-          .replace('### Source Examples\n', '### Source Examples\n\nPenoptes ingests 500+ curated feeds.\n'),
+          .replace('### Source Examples\n', '### Source Examples\n\nPanoptes ingests 500+ curated feeds.\n'),
       );
       assert.ok(
         validateVolatileInventoryClaims().some((f) => f.startsWith(`${AI_SEARCH_PATH}:`)),

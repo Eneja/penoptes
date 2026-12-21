@@ -2915,7 +2915,7 @@ export const CLAIM_SEARCH_FEEDS: ClaimSearchFeed[] = [
   },
   {
     "name": "MIIT (China)",
-    "url": "https://api.penoptes.space/api/miit-news"
+    "url": "https://api.panoptes.space/api/miit-news"
   },
   {
     "name": "MOFCOM (China)",

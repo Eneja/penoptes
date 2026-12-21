@@ -13,11 +13,11 @@ type FaqLink = { label: string; href: string };
 // that do not run JavaScript still see the link (#7746).
 const FAQ_LINKS: Record<number, FaqLink[]> = {
   5: [
-    { label: 'penoptes.space/compare/liveuamap-alternatives', href: '/compare/liveuamap-alternatives/' },
-    { label: 'penoptes.space/compare/best-geopolitical-risk-dashboards', href: '/compare/best-geopolitical-risk-dashboards/' },
+    { label: 'panoptes.space/compare/liveuamap-alternatives', href: '/compare/liveuamap-alternatives/' },
+    { label: 'panoptes.space/compare/best-geopolitical-risk-dashboards', href: '/compare/best-geopolitical-risk-dashboards/' },
   ],
-  11: [{ label: 'penoptes.space/docs/terms', href: '/docs/terms' }],
-  12: [{ label: 'penoptes.space/compare/best-geopolitical-risk-dashboards', href: '/compare/best-geopolitical-risk-dashboards/' }],
+  11: [{ label: 'panoptes.space/docs/terms', href: '/docs/terms' }],
+  12: [{ label: 'panoptes.space/compare/best-geopolitical-risk-dashboards', href: '/compare/best-geopolitical-risk-dashboards/' }],
 };
 
 const renderAnswer = (answer: string, links: FaqLink[] = []) => links.reduce<ReactNode[]>(

@@ -760,7 +760,7 @@
         "configured": "Masaüstü ayarları yapılandırıldı",
         "needsKeys": "Özellikleri etkinleştirmek için API anahtarlarını yapılandırınız",
         "some": "Bazı özellikler API anahtarı gerektiriyor",
-        "pro": "Penoptes Pro etkin"
+        "pro": "Panoptes Pro etkin"
       },
       "summary": {
         "desktop": "Masaüstü modu",
@@ -790,9 +790,9 @@
         "OLLAMA_API_URL": "ör. http://127.0.0.1:11434 (Ollama) veya http://127.0.0.1:1234/v1 (LM Studio) — OpenAI uyumlu uç nokta.",
         "OLLAMA_MODEL": "ör. llama3.1:8b — özetleme için kullanılacak model etiketi."
       },
-      "proCloud": "Yerel API anahtarı olmayan özellikler Penoptes bulut verilerini kullanır.",
-      "skipSetupPro": "Kurulumu atlayın: Kendi API anahtarlarınız yerine bulut verilerini kullanmak için Penoptes Pro ile oturum açın.",
-      "getPro": "Penoptes Pro'yu edinin"
+      "proCloud": "Yerel API anahtarı olmayan özellikler Panoptes bulut verilerini kullanır.",
+      "skipSetupPro": "Kurulumu atlayın: Kendi API anahtarlarınız yerine bulut verilerini kullanmak için Panoptes Pro ile oturum açın.",
+      "getPro": "Panoptes Pro'yu edinin"
     },
     "settingsWindow": {
       "validating": "API anahtarları doğrulanıyor...",
@@ -812,7 +812,7 @@
         "apiKey": {
           "title": "Masaüstü anahtarı",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Oturum açma olmayan derlemeler için. Pro: web üzerinde Settings → API Keys bölümünde bir tane oluşturun; API planı anahtarları da çalışır. Kendi kullanımınız için; paylaşılan veya herkese açık dağıtımlar bir API planı gerektirir. Yardım: penoptes.space/docs/api-keys"
+          "description": "Oturum açma olmayan derlemeler için. Pro: web üzerinde Settings → API Keys bölümünde bir tane oluşturun; API planı anahtarları da çalışır. Kendi kullanımınız için; paylaşılan veya herkese açık dağıtımlar bir API planı gerektirir. Yardım: panoptes.space/docs/api-keys"
         },
         "dividerOr": "VEYA",
         "register": {
@@ -830,7 +830,7 @@
         "status": "Durum",
         "duration": "Süre"
       },
-      "shellTitle": "Penoptes Ayarları",
+      "shellTitle": "Panoptes Ayarları",
       "shellSearchPlaceholder": "Ayarları ara...",
       "shellCancel": "İptal",
       "shellSaveClose": "Kaydet ve Kapat",
@@ -1099,7 +1099,7 @@
       "storageUnavailable": "Tarayıcı site depolamasını engellediği için oynatma kullanılamıyor. Anlık görüntüleri kaydetmeye başlamak için bu site için site verilerine izin verin."
     },
     "pizzint": {
-      "indexSource": "Endeks: Penoptes",
+      "indexSource": "Endeks: Panoptes",
       "venueSource": "mekân verileri:",
       "statusNormal": "NORMAL",
       "statusNoData": "VERİ YOK",
@@ -1953,7 +1953,7 @@
       "staleReport": "Güncelliğini yitirmiş rapor",
       "reported": "Sayı",
       "period": "Dönem",
-      "movementNote": "Her satır kaynağını, rapor tarihini ve ölçüsünü korur. Mevcut nüfus, varışlar ve sınır denetimi olayları farklı ölçülerdir. Kaynaklar örtüşebilir; sayılarını toplamayın. Penoptes bu görünümü bağlantılı kaynaklardan türetir; bu, sağlayıcıların onayını ima etmez.",
+      "movementNote": "Her satır kaynağını, rapor tarihini ve ölçüsünü korur. Mevcut nüfus, varışlar ve sınır denetimi olayları farklı ölçülerdir. Kaynaklar örtüşebilir; sayılarını toplamayın. Panoptes bu görünümü bağlantılı kaynaklardan türetir; bu, sağlayıcıların onayını ima etmez.",
       "recent": "Yakın dönem",
       "last30Days": "Son 30 gün",
       "newThisWeek": "Bu haftanın yenileri",
@@ -2354,7 +2354,7 @@
       "tripDays": "Gezi günleri"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Penoptes Analist</strong> Jeopolitik, piyasa, askeri ve ekonomik alanlarda canlı bağlama sahip AI analisti. Aktif Penoptes beslemelerinden gerçek zamanlı veri enjekte edilen Claude tarafından desteklenmektedir."
+      "infoTooltip": "<strong>Panoptes Analist</strong> Jeopolitik, piyasa, askeri ve ekonomik alanlarda canlı bağlama sahip AI analisti. Aktif Panoptes beslemelerinden gerçek zamanlı veri enjekte edilen Claude tarafından desteklenmektedir."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Vadeli işlem konumlandırması</strong> Emtia ve finansal vadeli işlemler üzerinde ticari tüccarlar, büyük spekülatörler ve küçük tüccarlar için haftalık net pozisyonlar. Kaynak, Cuma günü yayınlanan Commodity Futures Trading Commission Traders Taahhütleri raporudur."
@@ -2417,7 +2417,7 @@
       "infoTooltip": "<strong>Ekonomik Takvim</strong> Planlanmış makroekonomik açıklamalar: tüketici fiyat endeksi, tarım dışı istihdam, gayri safi yurtiçi hasıla, satın alma müdürleri endeksi ve merkez bankası kararları. Tahmin vs gerçek vs önceki dönem gösterilir. Yüksek etkili olaylar vurgulanır. Kaynak: ekonomik veri sağlayıcıları."
     },
     "fsi": {
-      "infoTooltip": "<strong>Mali Stres Göstergesi</strong> Penoptes yüksek getirili kredi ile uzun dönem hazine bonolarının oranı, hisse senedi oynaklığı ve yüksek getirili spread'e göre ayarlanmış: (HYG / TLT) / (VIX × Yüksek getirili spread / 100). Bu Kansas City Fed Mali Stres Endeksi değildir. 1,5 ve üzeri bir ölçüm düşük strestir; 0,3'ün altı yüksek streştir.",
+      "infoTooltip": "<strong>Mali Stres Göstergesi</strong> Panoptes yüksek getirili kredi ile uzun dönem hazine bonolarının oranı, hisse senedi oynaklığı ve yüksek getirili spread'e göre ayarlanmış: (HYG / TLT) / (VIX × Yüksek getirili spread / 100). Bu Kansas City Fed Mali Stres Endeksi değildir. 1,5 ve üzeri bir ölçüm düşük strestir; 0,3'ün altı yüksek streştir.",
       "title": "Finansal Stres Göstergesi",
       "usFsiValue": "ABD Mali Stres Göstergesi değeri",
       "asOf": "{{date}} itibarıyla",
@@ -2505,7 +2505,7 @@
       "infoTooltip": "<strong>Makro göstergeler</strong> ABD, euro alanı ve Çin fiyatları, aktivite, politika ve döviz göstergeleri. Çin mevcut haber kapsamı gerektirir. Her döşeme kaynağını ve gözlem tarihini gösterir."
     },
     "monitors": {
-      "infoTooltip": "<strong>Anahtar Kelime Monitörleri</strong> Tüm Penoptes kaynaklarından gerçek zamanlı haber söz takibi için herhangi bir terim ekleyin. Eşleşen makaleler alındıkça sonuçlar gerçek zamanlı güncellenir."
+      "infoTooltip": "<strong>Anahtar Kelime Monitörleri</strong> Tüm Panoptes kaynaklarından gerçek zamanlı haber söz takibi için herhangi bir terim ekleyin. Eşleşen makaleler alındıkça sonuçlar gerçek zamanlı güncellenir."
     },
     "renewable": {
       "infoTooltip": "<strong>Yenilenebilir Enerji</strong> Bölge ve yıla göre yenilenebilir kaynaklardan elektrik üretimi payı, artı ABD güneş, rüzgar ve kömür için kurulu kapasitesi (MW). Kaynaklar: Dünya Bankası (EG.ELC.RNEW.ZS) ve ABD Enerji Bilgi İdaresi."
@@ -2747,7 +2747,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "E-posta veya Slack'te günlük AI raporları",
-      "tagline": "artı Penoptes Analyst, uyarı kuralları ve Claude için MCP",
+      "tagline": "artı Panoptes Analyst, uyarı kuralları ve Claude için MCP",
       "cta": "Erişim kodunu girin →",
       "dismiss": "Kapat",
       "promoBadge": "ERİŞİM",
@@ -2765,7 +2765,7 @@
       "refreshStatus": "Durumu Yenile",
       "renewalFailedDesc": "Erişiminizi doğrulayamadık. Bir erişim kodu girin veya sorun devam ederse destekle iletişime geçin.",
       "manageBilling": "Erişim kodunu girin",
-      "lapsedDesc": "Penoptes erişiminiz sona erdi. Yeniden erişim kazanmak için bir erişim kodu girin.",
+      "lapsedDesc": "Panoptes erişiminiz sona erdi. Yeniden erişim kazanmak için bir erişim kodu girin.",
       "resubscribe": "Erişim kodunu girin",
       "billingEmailBouncedMessage": "{{email}} adresine gönderilen fatura e-postaları geri dönüyor. Makbuzları ve ödeme uyarılarını alabilmek için fatura e-postanızı güncelleyin.",
       "fixBillingEmail": "Fatura e-postasını düzelt",
@@ -2834,7 +2834,7 @@
           }
         },
         "about": {
-          "heading": "Son bir şey: Penoptes'ü ne için kullanacaksınız?",
+          "heading": "Son bir şey: Panoptes'ü ne için kullanacaksınız?",
           "body": "Üç hızlı cevap, sizin için doğru araçları geliştirmemize yardımcı olur. İstediğiniz soruları atlayabilirsiniz.",
           "confirmCta": "Cevaplarımı kaydet",
           "confirming": "Kaydediliyor…",
@@ -3251,7 +3251,7 @@
       "global": "FAO küresel aylık endeksi"
     },
     "aboutYou": {
-      "title": "Penoptes'ı sizin için geliştirmemize yardımcı olun",
+      "title": "Panoptes'ı sizin için geliştirmemize yardımcı olun",
       "ariaLabel": "Sizin hakkınızda",
       "progress": "{{current}} / {{total}}",
       "skip": "Atla",
@@ -3263,7 +3263,7 @@
       "thanks": "Teşekkürler. Bu, neyi sonra geliştireceğimize karar vermemize yardımcı oluyor.",
       "questions": {
         "primaryUse": {
-          "label": "Penoptes'ı esas olarak ne için kullanıyorsunuz?",
+          "label": "Panoptes'ı esas olarak ne için kullanıyorsunuz?",
           "options": {
             "news": "Haberler ve dünya olayları",
             "markets": "Piyasalar ve ticaret",
@@ -3305,13 +3305,13 @@
           }
         },
         "alternative": {
-          "label": "Penoptes olmasaydı ne kullanırdınız?",
+          "label": "Panoptes olmasaydı ne kullanırdınız?",
           "placeholder": "İsteğe bağlı"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Penoptes'ı beğeniyor musunuz?",
+      "title": "Panoptes'ı beğeniyor musunuz?",
       "body": "GitHub'da bir yıldız, başkalarının onu bulmasına yardımcı olur.",
       "star": "GitHub'da Yıldız Ver",
       "dismiss": "Kapat ve bir daha sorma"
@@ -3472,7 +3472,7 @@
       "loadingStories": "Haber akışlarından kapsam yükleniyor…",
       "noStories": "Henüz 3 veya daha fazla yayın organının işlediği bir haber yok.",
       "storyMethodCluster": "Her haber, bir haber kümesindeki başlıkları bir araya getirir. Yalnızca 3 veya daha fazla farklı yayın organının işlediği haberler görünür.",
-      "storyMethodGroups": "Yayın organı grupları Penoptes'un incelenmiş kaynak listesinden gelir: önce devlet bağlantısı, sonra yayın türü.",
+      "storyMethodGroups": "Yayın organı grupları Panoptes'un incelenmiş kaynak listesinden gelir: önce devlet bağlantısı, sonra yayın türü.",
       "storyMethodNoCoverage": "“Kapsam yok”, diğer güncel haberleri işleyen ama bunu işlemeyen grupları listeler.",
       "storyMethodWording": "“Farklı ifade”, aynı haber için başka hiçbir yayın organının kullanmadığı birkaç kelime içeren başlığı işaretler. Yalnızca haberin ana dilindeki başlıklar karşılaştırılır.",
       "coveredBy": "İşleyenler",
@@ -3661,7 +3661,7 @@
         "copied": "Kopyalandı.",
         "copyFailed": "Kopyalama başarısız oldu. Kopyalamak için metni seçin."
       },
-      "firstSeenNote": "Bu, akışlar veya Penoptes gözlemleri arasında kullanılabilir en erken gösterge tarihi olup; listelenmiş kaynağın tarihinden farklı olabilir."
+      "firstSeenNote": "Bu, akışlar veya Panoptes gözlemleri arasında kullanılabilir en erken gösterge tarihi olup; listelenmiş kaynağın tarihinden farklı olabilir."
     },
     "nuclear": {
       "types": {
@@ -4797,9 +4797,9 @@
     "followGlobalFontScale": "Genel ayarı kullan",
     "selfHostKey": {
       "heading": "Masaüstü anahtarı",
-      "description": "Bu panelde Pro'yu kendi masaüstü anahtarınızla açın. penoptes.space'te Ayarlar → API Anahtarları → Masaüstü anahtarı oluştur kısmından bir tane oluşturun.",
-      "relay": "Anahtar bu kurulumun sunucusuna gider ve sunucu Pro isteklerinizi Penoptes'a iletir. Kullanım, masaüstü uygulamasıyla aynı şekilde hesabınızın masaüstü anahtarı kotasına sayılır.",
-      "trust": "Bu kurulumu başka biri çalıştırıyorsa, bunun için ayrı bir masaüstü anahtarı oluşturun. penoptes.space'te istediğiniz zaman iptal edebilirsiniz.",
+      "description": "Bu panelde Pro'yu kendi masaüstü anahtarınızla açın. panoptes.space'te Ayarlar → API Anahtarları → Masaüstü anahtarı oluştur kısmından bir tane oluşturun.",
+      "relay": "Anahtar bu kurulumun sunucusuna gider ve sunucu Pro isteklerinizi Panoptes'a iletir. Kullanım, masaüstü uygulamasıyla aynı şekilde hesabınızın masaüstü anahtarı kotasına sayılır.",
+      "trust": "Bu kurulumu başka biri çalıştırıyorsa, bunun için ayrı bir masaüstü anahtarı oluşturun. panoptes.space'te istediğiniz zaman iptal edebilirsiniz.",
       "inputLabel": "Masaüstü anahtarı",
       "placeholder": "wm_…",
       "save": "Anahtarı kaydet",
@@ -4814,7 +4814,7 @@
       "insecure": "Bu sayfa HTTPS kullanmadığından anahtarınız ağ üzerinden şifrelenmemiş şekilde iletilecektir.",
       "insecureConfirm": "Bu sayfa HTTPS kullanmadığından anahtarınız ağ üzerinden şifrelenmemiş şekilde iletilecektir. Bunu yalnızca güvendiğiniz bir ağda gönderin.",
       "insecureConfirmButton": "Anahtarı gönder",
-      "staleNote": "Son kontrol Penoptes'a ulaşamadı.",
+      "staleNote": "Son kontrol Panoptes'a ulaşamadı.",
       "disabled": "Bu kurulumun operatörü masaüstü anahtarlarını kapatmıştır.",
       "state": {
         "none": "Anahtar yok",
@@ -4831,9 +4831,9 @@
         "active": "Pro bu tarayıcıda açılmıştır.",
         "invalid": "Bu anahtar geçersiz veya iptal edilmiştir.",
         "not_desktop_key": "Bu bir API anahtarıdır. Bunun yerine masaüstü anahtarı kullanın.",
-        "over_cap": "Hesap, planının izin verdiğinden daha fazla masaüstü anahtarına sahiptir. penoptes.space'te birini iptal edin.",
+        "over_cap": "Hesap, planının izin verdiğinden daha fazla masaüstü anahtarına sahiptir. panoptes.space'te birini iptal edin.",
         "lapsed": "Hesabın Pro planı etkin değildir.",
-        "unavailable": "Bu anahtarı kontrol etmek için Penoptes'a ulaşılamadı. Daha sonra yeniden deneyin."
+        "unavailable": "Bu anahtarı kontrol etmek için Panoptes'a ulaşılamadı. Daha sonra yeniden deneyin."
       }
     },
     "productAnalytics": "Ürün analitikleri",
@@ -4846,10 +4846,10 @@
     "imageryEvidenceHere": "Buradaki uydu görüntü kanıtı"
   },
   "shell": {
-    "documentTitle": "Penoptes — Gerçek Zamanlı Küresel İstihbarat Paneli",
+    "documentTitle": "Panoptes — Gerçek Zamanlı Küresel İstihbarat Paneli",
     "metaDescription": "Gerçek zamanlı küresel istihbarat platformu. WIRED'da yer aldı. 190 ülkede 2 milyon+ kişi tarafından kullanılıyor. Çatışmalar, piyasalar, askeri, açık kaynak istihbaratı tek görünümde.",
     "offlineTitle": "Çevrimdışısınız",
-    "offlineMessage": "Penoptes, gerçek zamanlı istihbarat verileri için internet bağlantısı gerektirir.",
+    "offlineMessage": "Panoptes, gerçek zamanlı istihbarat verileri için internet bağlantısı gerektirir.",
     "offlineRetry": "Yeniden Dene"
   },
   "widgets": {
@@ -4887,12 +4887,12 @@
     "phaseError": "Hata",
     "previewCheckingHeading": "Widget oluşturucu bağlanıyor",
     "previewReadyHeading": "İstediğiniz widget'ı açıklayın",
-    "previewFetchingHeading": "Canlı Penoptes verileri getiriliyor",
+    "previewFetchingHeading": "Canlı Panoptes verileri getiriliyor",
     "previewComposingHeading": "Widget düzeni oluşturuluyor",
     "previewErrorHeading": "Önizleme dikkat gerektiriyor",
     "previewCheckingCopy": "Oluşturmayı etkinleştirmeden önce widget anahtarınızı ve arka uç kullanılabilirliğini doğruluyoruz.",
     "previewReadyCopy": "Bir istem örneği kullanın veya istediğiniz tam canlı görünümü açıklayın. Önizleme, kaydetmeden önce burada güncellenecektir.",
-    "previewFetchingCopy": "Ajan onaylı Penoptes uç noktalarını çağırıyor ve veri setini widget için şekillendiriyor.",
+    "previewFetchingCopy": "Ajan onaylı Panoptes uç noktalarını çağırıyor ve veri setini widget için şekillendiriyor.",
     "previewComposingCopy": "Önizleme, en son canlı veriler ve pano stillemesiyle işleniyor.",
     "previewErrorCopy": "Sorunu düzeltin, ardından yeniden deneyin. Mevcut widget'larınız etkilenmez.",
     "createInteractive": "Etkileşimli Widget Oluştur",
@@ -4921,7 +4921,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Penoptes lisans anahtarı gereklidir",
+    "lockedDesc": "Panoptes lisans anahtarı gereklidir",
     "signInToUnlock": "Premium özelliklerin kilidini açmak için oturum açın",
     "signIn": "Kilidini Açmak İçin Oturum Aç",
     "upgradeDesc": "Premium analitiğe tam erişim için erişim kodunu girin",
@@ -5060,7 +5060,7 @@
       "hotspots": {
         "category": "Haberler / Sıcak noktalar",
         "purpose": "İzlenen jeopolitik sıcak noktaları öne çıkarır ve ilgili haberler ile tırmanma sinyalleri bir araya geldiğinde düzeylerini yükseltir.",
-        "source": "Penoptes sıcak nokta kaydı, RSS/GDELT haber istihbaratı, sıcak nokta tırmanma puanı, askeri faaliyet ve ülke istikrarsızlığı bağlamı.",
+        "source": "Panoptes sıcak nokta kaydı, RSS/GDELT haber istihbaratı, sıcak nokta tırmanma puanı, askeri faaliyet ve ülke istikrarsızlığı bağlamı.",
         "freshness": "Sıcak nokta konumları küratör tarafından belirlenir ve değişmez. Haber akışlarının güncelliği ayrı izlenir. Sıcak nokta düzeyleri, pano haber akışları yenilendiğinde, yaklaşık 10 dakikada bir yeniden hesaplanır. GDELT istihbaratının yükleme ve önbellek bütçeleri daha uzundur.",
         "confidence": "İlk eleme için bir işarettir. Alttaki haberler ve ülke bağlamı açılmadan alıntıya uygun bir iddia değildir.",
         "limitations": {
@@ -5107,7 +5107,7 @@
       "conflicts": {
         "category": "Çatışma",
         "purpose": "Canlı sinyallerin bilinen sahalarla karşılaştırılabilmesi için seçilmiş çatışma bölgelerini ve jeopolitik sınır katmanlarını gösterir.",
-        "source": "Penoptes çatışma bölgesi kaydı, UCDP/ACLED çatışma bağlamı ve Kore DMZ gibi belgelenmiş sınır verileri.",
+        "source": "Panoptes çatışma bölgesi kaydı, UCDP/ACLED çatışma bağlamı ve Kore DMZ gibi belgelenmiş sınır verileri.",
         "freshness": "Taban bölgeler küratör tarafından belirlenir ve değişmez. Dinamik çatışma olayı girdileri ACLED/UCDP akışları ve durum sinyalleri üzerinden ayrı izlenir.",
         "confidence": "Coğrafi yön bulmak için iyidir. Tek başına gerçek zamanlı bir olay doğrulaması değildir.",
         "limitations": {
@@ -5140,7 +5140,7 @@
       "ais": {
         "category": "Denizcilik",
         "purpose": "Stratejik sular ve darboğazlar çevresinde gemi yoğunluğunu ve AIS kesinti sinyallerini gösterir.",
-        "source": "AISStream aktarım anlık görüntüleri, Penoptes denizcilik hizmeti ve darboğaz kesinti sınıflandırıcıları.",
+        "source": "AISStream aktarım anlık görüntüleri, Panoptes denizcilik hizmeti ve darboğaz kesinti sınıflandırıcıları.",
         "freshness": "AIS aktarım anlık görüntüleri varsayılan olarak her 5 saniyede bir yeniden kurulur. Sunucu taban yoğunluk anlık görüntüsünü 5 dakika önbellekte tutabilir. Aktarım kimlik bilgileri veya bağlantısı yoksa katman kapanır ya da eskir.",
         "confidence": "Deniz anomalilerini elemek için yararlıdır. AIS'i gemi kendisi bildirir ve gemi yayını kesebilir.",
         "limitations": {
@@ -5157,7 +5157,7 @@
       "tradeRoutes": {
         "category": "Denizcilik",
         "purpose": "Kesinti yolunu okumak için stratejik darboğazlardan geçen başlıca konteyner, enerji ve dökme yük rotalarını çizer.",
-        "source": "Penoptes ticaret rotası kaydı, tedarik zinciri darboğaz durumu ve geçiş özetleri.",
+        "source": "Panoptes ticaret rotası kaydı, tedarik zinciri darboğaz durumu ve geçiş özetleri.",
         "freshness": "Rota geometrisi değişmez. Darboğaz durumu, önbellek sıcak kalsın diye her 6 dakikada bir sorgulanır. Geçiş özetleri tedarik zinciri önbellekleri ve aktarım yolları üzerinden her 10 dakikada bir yenilenir.",
         "confidence": "Rota düzeyinde maruziyet için iyidir. Gemi düzeyinde bir rota akışı değildir.",
         "limitations": {
@@ -5211,7 +5211,7 @@
       "weather": {
         "category": "Hava",
         "purpose": "Ulusal meteoroloji hizmetlerinin yürürlükteki resmî şiddetli hava uyarılarını, tek bir weather:alerts:v1 akışında birleşik olarak gösterir.",
-        "source": "ABD Ulusal Hava Servisi (NWS), Kanada Çevre ve İklim Değişikliği Bakanlığı (ECCC) ve WMO Şiddetli Hava Bilgi Merkezi (SWIC) CAP derlemesi, Penoptes aktarımı üzerinden yüklenir.",
+        "source": "ABD Ulusal Hava Servisi (NWS), Kanada Çevre ve İklim Değişikliği Bakanlığı (ECCC) ve WMO Şiddetli Hava Bilgi Merkezi (SWIC) CAP derlemesi, Panoptes aktarımı üzerinden yüklenir.",
         "freshness": "NWS, ECCC ve SWIC uyarıları aktarım tarafından her 15 dakikada bir yüklenir ve 45 dakikalık güncellik bütçesine göre izlenir.",
         "confidence": "Katılan ulusal hizmetlerin yayımladığı uyarılar için yetkilidir. Kaynağın yayımlama zamanı geçerlidir. NWS ve ECCC poligon olarak çizilir. SWIC'in coğrafi kodlu uyarıları, yayımlayan hizmetin ülke merkez noktasında, açık bir kesinlik işaretiyle durur.",
         "limitations": {
@@ -5228,7 +5228,7 @@
       "canadaRoads": {
         "category": "Ulaşım",
         "purpose": "Desteklenen Kanada yetki alanlarındaki resmî yol olaylarını, uyarıları, koşulları, kapanışları, yapım işlerini ve tehlikeleri gösterir.",
-        "source": "Ontario 511, Alberta 511 ve Manitoba 511 il akışları, City of Toronto Road Restrictions ve DriveBC Open511, Penoptes üzerinden yüklenir.",
+        "source": "Ontario 511, Alberta 511 ve Manitoba 511 il akışları, City of Toronto Road Restrictions ve DriveBC Open511, Panoptes üzerinden yüklenir.",
         "freshness": "Ontario 511, Alberta 511 ve Manitoba 511 her 15 dakikada bir yüklenir ve 45 dakikalık güncellik bütçesine göre izlenir. Toronto kısıtları her 2 saatte bir yüklenir. DriveBC Open511 her 30 dakikada bir yüklenir.",
         "confidence": "Desteklenen il ve belediye yayımcıları için yetkilidir. Kaynağın yayımlama zamanı ve haritaya işlenen geometri geçerlidir.",
         "limitations": {
@@ -5293,7 +5293,7 @@
       "waterways": {
         "category": "Denizcilik",
         "purpose": "Kesinti sinyallerinin sabit deniz coğrafyasına göre okunması için stratejik suyollarını ve darboğazları işaretler.",
-        "source": "Penoptes stratejik suyolu kaydı, AIS, NGA uyarıları ve PortWatch türevi akışlardan gelen tedarik zinciri darboğaz durumu katmanlarıyla.",
+        "source": "Panoptes stratejik suyolu kaydı, AIS, NGA uyarıları ve PortWatch türevi akışlardan gelen tedarik zinciri darboğaz durumu katmanlarıyla.",
         "freshness": "Suyolu konumları değişmez. Aktarım ve PortWatch yolu sağlıklıysa canlı darboğaz durumu her 6 dakikada bir sıcak tutacak biçimde sorgulanır ve geçiş özetleri her 10 dakikada bir yenilenir.",
         "confidence": "Sabit coğrafya için yüksektir. Canlı kesintinin güvenilirliği, yanındaki AIS, NGA ve PortWatch akışlarına bağlıdır.",
         "limitations": {
@@ -5310,7 +5310,7 @@
       "ciiChoropleth": {
         "category": "Ülke riski",
         "purpose": "Geniş bir stratejik risk elemesi için ülkeleri güncel Ülke İstikrarsızlık Endeksi puanına göre boyar.",
-        "source": "Penoptes Ülke İstikrarsızlık Endeksi puanlama hizmeti, çatışma, huzursuzluk, uyarı, siber, gemi izleme, havacılık, doğal olay ve haber sinyallerini kullanır.",
+        "source": "Panoptes Ülke İstikrarsızlık Endeksi puanlama hizmeti, çatışma, huzursuzluk, uyarı, siber, gemi izleme, havacılık, doğal olay ve haber sinyallerini kullanır.",
         "freshness": "Risk puanı önbelleği her 8 dakikada bir sıcak tutulur. seed-meta ve health.riskScores, 30 dakikalık güncellik bütçesine göre canlı, eskimiş, kısmi veya bozulmuş durumu gösterir.",
         "confidence": "Bileşik bir model sinyalidir. Resmî bir ülke notu ya da olasılık tahmini değildir.",
         "limitations": {
@@ -5343,7 +5343,7 @@
       "cyberIncidents": {
         "category": "Siber",
         "purpose": "Son 7 gün içinde bir kuruluşun saldırıya uğradığı bildirilen her ülkeyi işaretler: veri ihlalleri, fidye yazılımı, DDoS saldırıları ve izinsiz girişler. İşaretçi mağduru gösterir, asla saldırganı değil.",
-        "source": "Siber olarak sınıflandırılan Penoptes haber özeti başlıkları. Bir dil modeli mağduru, ülkesini ve saldırı türünü belirler; her işaretçi kaynaklandığı başlıklara bağlantı verir.",
+        "source": "Siber olarak sınıflandırılan Panoptes haber özeti başlıkları. Bir dil modeli mağduru, ülkesini ve saldırı türünü belirler; her işaretçi kaynaklandığı başlıklara bağlantı verir.",
         "freshness": "Güncel haber özetinden 30 dakikada bir çıkarılır. Bir olay son bildiriminden sonra 7 gün kalır.",
         "confidence": "Hangi kuruluşların ve ülkelerin mağdur olarak haberlerde yer aldığını görmek için iyidir. Bir haber yalnızca adı geçen mağdur başlıkta veya özetinde göründüğünde tutulur.",
         "limitations": {
@@ -5410,9 +5410,9 @@
     "title": "Uygulamayı yükle",
     "share": "Safari'de Paylaş'a (yukarı oklu kare) dokunun. Önce Daha Fazla menüsünü açmanız gerekebilir.",
     "add": "Ana Ekrana Ekle'yi seçin.",
-    "confirm": "Ekle'ye dokunun, ardından Penoptes'ı ana ekranınızdan açın.",
+    "confirm": "Ekle'ye dokunun, ardından Panoptes'ı ana ekranınızdan açın.",
     "close": "Kapat",
-    "alertsHint": "Bu iPhone veya iPad'de uyarı almak için Penoptes'ı ana ekranınıza yükleyin.",
+    "alertsHint": "Bu iPhone veya iPad'de uyarı almak için Panoptes'ı ana ekranınıza yükleyin.",
     "how": "Nasıl yüklenir"
   },
   "teamDashboards": {
@@ -5666,7 +5666,7 @@
       "placeholder": "Yer veya 25.11, 55.14",
       "submit": "Ara",
       "locate": "Konumum",
-      "hint": "Yazılan koordinatlar ve konumunuz asla Penoptes'a gönderilmez. Yazılan yer adları Penoptes ve OpenStreetMap Nominatim'e gönderilir.",
+      "hint": "Yazılan koordinatlar ve konumunuz asla Panoptes'a gönderilmez. Yazılan yer adları Panoptes ve OpenStreetMap Nominatim'e gönderilir.",
       "results": "Yerler",
       "searching": "Aranıyor…",
       "tooShort": "En az iki karakter girin veya 25.11, 55.14 gibi koordinatlar girin.",
@@ -5860,7 +5860,7 @@
     "privacy": {
       "line": "Noktanız yalnızca görüntü arşivlerine gider.",
       "more": "Ayrıntılar",
-      "body": "Geçişler bu cihazda hesaplanır. Görüntüleri bulmak için tarayıcınız noktayı doğrudan Earth Search, Planetary Computer, NASA GIBS ve EUMETSAT'a gönderir; Penoptes bunu almaz. İzlenen bir alanda, Penoptes'dan o alanın günlük kaydı noktanızla değil alanın kimliğiyle istenir. Yazılan bir yer adı, bulunması için Penoptes ve OpenStreetMap Nominatim'e gider. Paylaşılan bağlantılar iki ondalık basamak içerir (0,01°)."
+      "body": "Geçişler bu cihazda hesaplanır. Görüntüleri bulmak için tarayıcınız noktayı doğrudan Earth Search, Planetary Computer, NASA GIBS ve EUMETSAT'a gönderir; Panoptes bunu almaz. İzlenen bir alanda, Panoptes'dan o alanın günlük kaydı noktanızla değil alanın kimliğiyle istenir. Yazılan bir yer adı, bulunması için Panoptes ve OpenStreetMap Nominatim'e gider. Paylaşılan bağlantılar iki ondalık basamak içerir (0,01°)."
     },
     "sources": {
       "heading": "Kaynaklar ({{count}})",
@@ -5994,7 +5994,7 @@
       "map": "Sağlayıcı, tema ve küre",
       "ai": "Modeller, bellek ve çerçeveler",
       "video": "Kalite ve otomatik oynatma",
-      "apiKeys": "Penoptes API anahtarları",
+      "apiKeys": "Panoptes API anahtarları",
       "embeds": "Kendi siteniz için widget'lar",
       "aiAgents": "Bağlı MCP istemcileri",
       "about": "Site bağlantıları, şartlar ve gizlilik"
@@ -6031,16 +6031,16 @@
         "desc": "Geçerli planınız doğrulanamadı. Yeniden deneyin veya planları yeni bir sekmede görüntüleyin."
       },
       "free": {
-        "heading": "Penoptes Ücretsiz",
+        "heading": "Panoptes Ücretsiz",
         "desc": "Geçerli planınız Ücretsiz'dir. Tüm paneller, AI analizi ve öncelikli veri yenilemesi için erişim kodunu girin."
       },
       "portal": {
         "openFailed": "Faturalama portalı açılamadı. Lütfen açılır pencerelere izin verin ve yeniden deneyin.",
-        "unavailable": "Faturalama portalı kullanılamıyor. Yardım için support@penoptes.space adresine e-posta gönderin."
+        "unavailable": "Faturalama portalı kullanılamıyor. Yardım için support@panoptes.space adresine e-posta gönderin."
       },
       "deletion": {
         "heading": "Hesabı sil",
-        "desc": "Bu Penoptes hesabını kalıcı olarak silin. Erişim hemen sona erer. API anahtarları, gömme anahtarları ve MCP belirteçleri çalışmayı durdurur. Muhasebe, anlaşmazlıklar ve yasal talepler için gereken fatura kayıtları, içerdikleri müşteri iletişim bilgileriyle birlikte saklanır; bu kayıtlar artık giriş hesabınızı belirtmez, ancak silme işleminden önce yazılan ödeme sağlayıcısı webhook günlükleri teslim edildikleri tanımlayıcıları korur. Pano tercihleri ve masaüstü uygulamasının bu cihazdaki anahtar zincirinde saklanan gizli bilgileri uzaktan silinmez.",
+        "desc": "Bu Panoptes hesabını kalıcı olarak silin. Erişim hemen sona erer. API anahtarları, gömme anahtarları ve MCP belirteçleri çalışmayı durdurur. Muhasebe, anlaşmazlıklar ve yasal talepler için gereken fatura kayıtları, içerdikleri müşteri iletişim bilgileriyle birlikte saklanır; bu kayıtlar artık giriş hesabınızı belirtmez, ancak silme işleminden önce yazılan ödeme sağlayıcısı webhook günlükleri teslim edildikleri tanımlayıcıları korur. Pano tercihleri ve masaüstü uygulamasının bu cihazdaki anahtar zincirinde saklanan gizli bilgileri uzaktan silinmez.",
         "dialogTitle": "Bu hesap silinsin mi?",
         "dialogCopy": "Bu geri alınamaz. Erişim sona erer, anahtarlar hemen çalışmayı durdurur ve fatura kayıtları muhasebe, anlaşmazlık ve yasal taleplere yönelik olarak tutulur — taşıdıkları iletişim bilgileri de dahil. Diğer cihazlarda oturumu kapatın ve sonrasında bu cihazın site verilerini temizleyin — bunlar sunucu erişiminin dışındadır.",
         "phraseLabel": "Onaylamak için {{phrase}} yazın",
@@ -6121,7 +6121,7 @@
           "statusOff": "Kapalı",
           "turnOn": "Aç",
           "turnOff": "Kapat",
-          "description": "Enterprise Managed Auth ile Claude kuruluşunuzun üyeleri, ayrı bir oturum açma işlemi olmadan Claude'da Penoptes'u bağlayabilir. Yalnızca Claude tarafından verilen oturum açmalar; üyeler salt okunur erişim alır.",
+          "description": "Enterprise Managed Auth ile Claude kuruluşunuzun üyeleri, ayrı bir oturum açma işlemi olmadan Claude'da Panoptes'u bağlayabilir. Yalnızca Claude tarafından verilen oturum açmalar; üyeler salt okunur erişim alır.",
           "setupGuide": "Kurulum kılavuzu",
           "tenantId": "Kiracı Kimliği",
           "copy": "Kopyala",
@@ -6168,10 +6168,10 @@
         "cancelScheduledBody": "Pro Aylık aboneliğiniz bu dönemin sonunda iptal edilecek. Önce faturalama portalında aboneliğinizi devam ettirin, ardından Pro Yıllık'a geçin.",
         "openPortal": "Faturalama portalını aç",
         "failedTitle": "Geçiş Onaylanmadı",
-        "failedBody": "Geçişi onaylayamadık. Tekrar denemeden önce planınızı faturalama portalında kontrol edin veya support@penoptes.space adresine e-posta gönderin.",
+        "failedBody": "Geçişi onaylayamadık. Tekrar denemeden önce planınızı faturalama portalında kontrol edin veya support@panoptes.space adresine e-posta gönderin.",
         "accountChangedTitle": "Hesap Değişti",
         "accountChangedBody": "Bu fiyat teklifinden sonra hesap değiştirdiniz. Geçişi, Pro Yıllık'a geçirmek istediğiniz hesaptan yeniden başlatın.",
-        "unavailable": "Geçişin fiyatını şu anda hesaplayamadık. Birkaç dakika sonra tekrar deneyin veya support@penoptes.space adresine e-posta gönderin.",
+        "unavailable": "Geçişin fiyatını şu anda hesaplayamadık. Birkaç dakika sonra tekrar deneyin veya support@panoptes.space adresine e-posta gönderin.",
         "declinedTitle": "Ödeme reddedildi",
         "declinedBody": "Ödemeniz reddedildi ve planınız değişmedi. Faturalama portalında ödeme yönteminizi güncelleyin ve yeniden deneyin."
       },

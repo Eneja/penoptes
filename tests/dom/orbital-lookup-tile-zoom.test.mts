@@ -1,6 +1,6 @@
 /**
  * The satellite pass lookup centres the map on the looked-up point, and the
- * point must never reach a Penoptes host (#10704). The basemap is PMTiles
+ * point must never reach a Panoptes host (#10704). The basemap is PMTiles
  * on one: a tile request names the tile that holds the viewport, which at zoom
  * 11 is 0.18 degrees wide. So while the lookup is open the map must not zoom
  * past 7, where a tile is 2.8 degrees wide, however the lookup was opened and

@@ -38,7 +38,7 @@ function withLimiter(responder) {
 async function setup(provider, destination) {
   process.env.UPSTASH_REDIS_REST_URL = 'https://redis.test';
   process.env.UPSTASH_REDIS_REST_TOKEN = 'test-token';
-  const req = new Request(`https://api.penoptes.space/api/${provider}/oauth/start`, { headers: { origin: preview } });
+  const req = new Request(`https://api.panoptes.space/api/${provider}/oauth/start`, { headers: { origin: preview } });
   const binding = await createChannelOAuthState(provider, req, 'user-test');
   const record = JSON.parse(binding.record);
   const oauthUrl = provider === 'slack'
@@ -57,7 +57,7 @@ async function setup(provider, destination) {
     return Response.json({ result: 0 });
   });
   const request = (token = binding.bindValue, origin = preview) => new Request(
-    `https://api.penoptes.space/api/channel-oauth-bind?provider=${provider}&state=${stateToken}`, {
+    `https://api.panoptes.space/api/channel-oauth-bind?provider=${provider}&state=${stateToken}`, {
       method: 'POST', headers: { origin, 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ token }),
     },
@@ -90,7 +90,7 @@ for (const provider of ['slack', 'discord', 'notion']) {
     const html = await response.text();
     assert.match(html, /http-equiv="refresh"/);
     assert.ok(!html.includes(flow.binding.bindValue));
-    assert.equal(await callbackMatchesBrowser(provider, new Request('https://api.penoptes.space/callback', {
+    assert.equal(await callbackMatchesBrowser(provider, new Request('https://api.panoptes.space/callback', {
       headers: { cookie: cookie.split(';')[0] },
     }), flow.record), true);
   });

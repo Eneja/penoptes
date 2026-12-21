@@ -77,7 +77,7 @@ it('shows a stale reading without its level colour, so an hours-old level never 
   expect(indicator.getElement().querySelector('.pizzint-updated')!.textContent).toBe('components.pizzint.updated');
 });
 
-it('shows Penoptes tensions and missing-data states when pizza is unavailable', () => {
+it('shows Panoptes tensions and missing-data states when pizza is unavailable', () => {
   const indicator = new PizzIntIndicator();
   indicator.updateStatus({ defconLevel: 5, defconLabel: '', aggregateActivity: 0,
     activeSpikes: 0, locationsMonitored: 0, locationsOpen: 0, lastUpdate: new Date(),

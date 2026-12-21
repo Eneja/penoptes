@@ -1,9 +1,9 @@
 ---
 title: "Access Endpoints"
-description: "Penoptes is private and invite-only. These endpoints report access, redeem access codes and guest keys, and let a superadmin manage access."
+description: "Panoptes is private and invite-only. These endpoints report access, redeem access codes and guest keys, and let a superadmin manage access."
 ---
 
-Penoptes is private and invite-only. It has no paid plans, prices, checkout, or billing portal. Access comes from an account access code or a guest key issued by a superadmin. Enter either one at [app.penoptes.space/access](https://app.penoptes.space/access).
+Panoptes is private and invite-only. It has no paid plans, prices, checkout, or billing portal. Access comes from an account access code or a guest key issued by a superadmin. Enter either one at [app.panoptes.space/access](https://app.panoptes.space/access).
 
 ## Access
 
@@ -29,26 +29,26 @@ Removes the guest key from the current browser.
 
 ### `/api/access/admin`
 
-Lets a superadmin issue and revoke access codes and guest keys. The admin page is at [app.penoptes.space/admin](https://app.penoptes.space/admin).
+Lets a superadmin issue and revoke access codes and guest keys. The admin page is at [app.panoptes.space/admin](https://app.panoptes.space/admin).
 
 ## Product catalog
 
 ### `GET /api/product-catalog`
 
-Returns the access description for Penoptes. The response lists no prices or paid plans. The response is cached in Redis under `product-catalog:v3`.
+Returns the access description for Panoptes. The response lists no prices or paid plans. The response is cached in Redis under `product-catalog:v3`.
 
 ## Unused payment endpoints
 
-The source code still contains the upstream checkout and customer-portal endpoints. Penoptes leaves them unused and unconfigured, and it offers no payments.
+The source code still contains the upstream checkout and customer-portal endpoints. Panoptes leaves them unused and unconfigured, and it offers no payments.
 
 ### `POST /api/create-checkout`
 
-Unused upstream checkout endpoint. Penoptes does not configure it.
+Unused upstream checkout endpoint. Panoptes does not configure it.
 
 - **Idempotency**: optional `Idempotency-Key` supported for 10 minutes after a successful response. Retrying the same key with an identical body replays the original response instead of creating another attempt.
 
 ### `POST /api/customer-portal`
 
-Unused upstream customer-portal endpoint. Penoptes does not configure it.
+Unused upstream customer-portal endpoint. Panoptes does not configure it.
 
 - **Idempotency**: optional `Idempotency-Key` supported. Retrying the same key replays the original response instead of creating another attempt.

@@ -1,41 +1,41 @@
 ---
-title: "Penoptes MCP server"
-description: "Penoptes MCP offers country risk, markets, chokepoints, current US duties, and historical tariff schedules. Connect with OAuth or an API key."
-canonical: "https://app.penoptes.space/mcp-server.md"
+title: "Panoptes MCP server"
+description: "Panoptes MCP offers country risk, markets, chokepoints, current US duties, and historical tariff schedules. Connect with OAuth or an API key."
+canonical: "https://app.panoptes.space/mcp-server.md"
 ---
 
-# Penoptes MCP Server
+# Panoptes MCP Server
 
 Last updated: December 12, 2026
 
-The Penoptes MCP Server exposes Penoptes's real-time global-intelligence stack over the [Model Context Protocol](https://modelcontextprotocol.io), so any MCP-compatible client — Claude Desktop, Claude web, Cursor, MCP Inspector, or a custom agent — can pull live data directly into a model's context across the domains listed under [Tools](#tools). It is the recommended way for AI agents to consume Penoptes data.
+The Panoptes MCP Server exposes Panoptes's real-time global-intelligence stack over the [Model Context Protocol](https://modelcontextprotocol.io), so any MCP-compatible client — Claude Desktop, Claude web, Cursor, MCP Inspector, or a custom agent — can pull live data directly into a model's context across the domains listed under [Tools](#tools). It is the recommended way for AI agents to consume Panoptes data.
 
-This persistent hosted server is distinct from [Penoptes WebMCP](https://app.penoptes.space/docs/webmcp), an experimental, page-local Chrome interface that operates the visible website. WebMCP does not replace the hosted MCP server; remote, background, headless, and direct-data agents should use the hosted endpoint `https://penoptes.space/mcp`.
+This persistent hosted server is distinct from [Panoptes WebMCP](https://app.panoptes.space/docs/webmcp), an experimental, page-local Chrome interface that operates the visible website. WebMCP does not replace the hosted MCP server; remote, background, headless, and direct-data agents should use the hosted endpoint `https://panoptes.space/mcp`.
 
 ## Endpoint
 
-- **Server URL:** `https://penoptes.space/mcp` — Streamable HTTP transport, JSON-RPC 2.0 (JSON responses by default, SSE when the client advertises `text/event-stream`; `initialize` defaults to protocol `2025-03-26`). This is the only advertised product MCP server.
-- **Aliases:** `www`, `api`, `tech`, `finance`, `commodity`, `happy`, and `energy` under `penoptes.space` are a client-migration surface, not extra installations. Ordinary GET/HEAD `/mcp` and `/api/mcp` redirect (308) to `https://penoptes.space/mcp`; ordinary GET/HEAD `/.well-known/mcp` and `/.well-known/mcp.json` redirect (308) to `https://penoptes.space/.well-known/mcp` and `https://penoptes.space/.well-known/mcp.json`. Query is not forwarded. Transport POST, SSE, and replay answer HTTP 410 with JSON-RPC `-32000` `Use https://penoptes.space/mcp`.
-- **Server card:** https://penoptes.space/.well-known/mcp/server-card.json
-- **Docs MCP server:** `https://app.penoptes.space/docs/mcp` — a second, public (no-auth) MCP server with search-and-retrieval tools over the documentation. Route "how do I…" questions there; route live-data calls to the product server at `https://penoptes.space/mcp`.
+- **Server URL:** `https://panoptes.space/mcp` — Streamable HTTP transport, JSON-RPC 2.0 (JSON responses by default, SSE when the client advertises `text/event-stream`; `initialize` defaults to protocol `2025-03-26`). This is the only advertised product MCP server.
+- **Aliases:** `www`, `api`, `tech`, `finance`, `commodity`, `happy`, and `energy` under `panoptes.space` are a client-migration surface, not extra installations. Ordinary GET/HEAD `/mcp` and `/api/mcp` redirect (308) to `https://panoptes.space/mcp`; ordinary GET/HEAD `/.well-known/mcp` and `/.well-known/mcp.json` redirect (308) to `https://panoptes.space/.well-known/mcp` and `https://panoptes.space/.well-known/mcp.json`. Query is not forwarded. Transport POST, SSE, and replay answer HTTP 410 with JSON-RPC `-32000` `Use https://panoptes.space/mcp`.
+- **Server card:** https://panoptes.space/.well-known/mcp/server-card.json
+- **Docs MCP server:** `https://app.panoptes.space/docs/mcp` — a second, public (no-auth) MCP server with search-and-retrieval tools over the documentation. Route "how do I…" questions there; route live-data calls to the product server at `https://panoptes.space/mcp`.
 
 Use the apex server URL for all product MCP clients. Product-host aliases return a canonical migration response; they do not provide a second MCP transport.
 
 ## Tools
 
-The server ships tools in these domains: <!-- mcp-domains:start -->markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy<!-- mcp-domains:end -->. Highlights include world and country briefs, country risk and resilience, China decision signals, conflict events, commodities, current US import duties and historical tariff schedules, global procurement opportunities, maritime and aviation activity, cyber threats, sanctions, natural disasters, prediction markets, and AI forecasts. Issue `tools/list` for the live inventory, `prompts/list` for pre-built workflow templates, and `resources/list` for read-only resources. `tools/list`, `prompts/list`, and `resources/list` are **public** — no key required. General data tools accept an optional `jmespath` argument for [server-side projection](https://app.penoptes.space/docs/mcp-jmespath). The `get_forecast_case` and `get_forecast_theaters` readers accept only their own arguments plus `jmespath`; a projection shapes that response only, and the original evidence is what gets cached.
+The server ships tools in these domains: <!-- mcp-domains:start -->markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy<!-- mcp-domains:end -->. Highlights include world and country briefs, country risk and resilience, China decision signals, conflict events, commodities, current US import duties and historical tariff schedules, global procurement opportunities, maritime and aviation activity, cyber threats, sanctions, natural disasters, prediction markets, and AI forecasts. Issue `tools/list` for the live inventory, `prompts/list` for pre-built workflow templates, and `resources/list` for read-only resources. `tools/list`, `prompts/list`, and `resources/list` are **public** — no key required. General data tools accept an optional `jmespath` argument for [server-side projection](https://app.panoptes.space/docs/mcp-jmespath). The `get_forecast_case` and `get_forecast_theaters` readers accept only their own arguments plus `jmespath`; a projection shapes that response only, and the original evidence is what gets cached.
 
 Call `get_mcp_allowance({})` to read the current verified account allowance when the host cannot read `worldmonitor://account/mcp-allowance`. It requires user-bound OAuth or `wm_…` credentials, accepts only optional `jmespath`, and rejects account selectors and `panel_request`. Status spends no daily allowance, remains available at the daily cap, and uses the shared 192/minute protocol bucket. Unreadable counters return an error rather than a zero snapshot. Check `sharedWithRestApi` before interpreting `used`; account totals may include REST traffic and do not identify individual callers.
 
-No MCP tool creates a checkout. Penoptes has no paid plans. On most connections, an access denial includes `upgradeUrl`, which points to the access page where the user enters an access code. After the access code is redeemed, `get_mcp_allowance` reports the available limit without re-authorization. The Claude Directory connection (`/mcp/claude`) and ChatGPT omit upgrade links and `recommendedPlan`.
+No MCP tool creates a checkout. Panoptes has no paid plans. On most connections, an access denial includes `upgradeUrl`, which points to the access page where the user enters an access code. After the access code is redeemed, `get_mcp_allowance` reports the available limit without re-authorization. The Claude Directory connection (`/mcp/claude`) and ChatGPT omit upgrade links and `recommendedPlan`.
 
-Webcam discovery is available through `find_webcams` (bounded viewport metadata and clusters) followed by `get_webcam_media` (one camera's recent media). Capture timestamps, catalog freshness and URL resolution times are separate. Media is recent visual context without guaranteed live conditions. Preserve Windy's courtesy and link every displayed image to the returned Windy detail or player URL; see the [webcam tool reference](https://app.penoptes.space/docs/mcp-tools-reference#get_webcam_media).
+Webcam discovery is available through `find_webcams` (bounded viewport metadata and clusters) followed by `get_webcam_media` (one camera's recent media). Capture timestamps, catalog freshness and URL resolution times are separate. Media is recent visual context without guaranteed live conditions. Preserve Windy's courtesy and link every displayed image to the returned Windy detail or player URL; see the [webcam tool reference](https://app.panoptes.space/docs/mcp-tools-reference#get_webcam_media).
 
-To report a bug, a missing capability, wrong data or a security concern, call `report_issue({kind, summary})`. It needs no credentials and spends no allowance; pass a failed call's `error.data.requestId` as `requestId`. Vulnerability details belong in the private [advisory form](https://github.com/Eneja/penoptes/security/advisories/new); see the [tool reference](https://app.penoptes.space/docs/mcp-tools-reference#report_issue).
+To report a bug, a missing capability, wrong data or a security concern, call `report_issue({kind, summary})`. It needs no credentials and spends no allowance; pass a failed call's `error.data.requestId` as `requestId`. Vulnerability details belong in the private [advisory form](https://github.com/Eneja/panoptes/security/advisories/new); see the [tool reference](https://app.panoptes.space/docs/mcp-tools-reference#report_issue).
 
 ## MCP Apps
 
-Penoptes supports MCP Apps (`io.modelcontextprotocol/ui`) with interactive `ui://` app shells. The linked tools are `get_country_risk`, `get_world_brief`, `get_country_brief`, `get_market_data`, `get_chokepoint_status`, `get_news_intelligence`, `get_conflict_events`, `get_natural_disasters`, `get_prediction_markets`, `get_forecast_predictions`, `open_news_dashboard`, and `open_country_brief`; their UI resources are:
+Panoptes supports MCP Apps (`io.modelcontextprotocol/ui`) with interactive `ui://` app shells. The linked tools are `get_country_risk`, `get_world_brief`, `get_country_brief`, `get_market_data`, `get_chokepoint_status`, `get_news_intelligence`, `get_conflict_events`, `get_natural_disasters`, `get_prediction_markets`, `get_forecast_predictions`, `open_news_dashboard`, and `open_country_brief`; their UI resources are:
 
 - `ui://worldmonitor/country-risk-v3.html`
 - `ui://worldmonitor/world-brief-v2.html`
@@ -50,7 +50,7 @@ Penoptes supports MCP Apps (`io.modelcontextprotocol/ui`) with interactive `ui:/
 - `ui://worldmonitor/news-dashboard-v5.html`
 - `ui://worldmonitor/country-view-v5.html`
 
-Hosts discover the links through `_meta.ui.resourceUri` in `tools/list`, enumerate the shells through `resources/list`, and fetch each template with `resources/read`. `ui://` reads are public and quota-exempt because they return static, data-free HTML; live data still arrives through a normal authenticated `tools/call`. Full contract: [MCP Apps](https://app.penoptes.space/docs/mcp-apps).
+Hosts discover the links through `_meta.ui.resourceUri` in `tools/list`, enumerate the shells through `resources/list`, and fetch each template with `resources/read`. `ui://` reads are public and quota-exempt because they return static, data-free HTML; live data still arrives through a normal authenticated `tools/call`. Full contract: [MCP Apps](https://app.panoptes.space/docs/mcp-apps).
 
 ## Authentication
 
@@ -59,11 +59,11 @@ Hosts discover the links through `_meta.ui.resourceUri` in `tools/list`, enumera
 - **Connecting an MCP client:** an `initialize` with no credentials gets `401` with a `WWW-Authenticate` challenge, which starts your client's OAuth sign-in. An invited account with an access code, or a guest key, is required. A script that sends a default HTTP-library `User-Agent` (`python-httpx`, `node`, `undici`, `Go-http-client` and similar) completes the handshake anonymously and gets the `401` at its first gated tool call.
 - **`tools/list` and other stateless discovery calls:** anonymous, no key.
 - **`get_sources` via `tools/call`:** no credentials and no daily quota; separate fail-closed limit of 10 anonymous calls/minute/IP. Its `tools/list` and server-card entries carry `_meta["worldmonitor/access"]: "free"`.
-- **Data-bearing `tools/call` and `resources/read` beyond `get_sources`:** Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access). A paid plan raises the allowance and unlocks the remaining tools; connect with OAuth or, on paid plans, an API key.
-  - **API key:** header `X-WorldMonitor-Key: wm_<40-hex>` — issue one at https://app.penoptes.space/access. Per-minute burst is plan-resolved and shared per user across all of an account's keys and OAuth tokens: 60/minute on Pro, Pro Business and API Starter, 300 on API Business and Enterprise. Members of an Enterprise contract account instead share one account bucket, set by the contract, across all members' keys, OAuth tokens and REST requests. Legacy operator-issued keys stay at a flat 60/minute/key and 10,000 calls/day/key.
-  - **OAuth 2.1 (`scope=mcp`):** Pro and API tiers can both connect via OAuth with no API key. Dynamic Client Registration (RFC 7591) at `https://penoptes.space/oauth/register`, or a listed Client ID Metadata Document URL as `client_id` (see https://app.penoptes.space/docs/mcp-overview#client-id-metadata-documents); authorization and token endpoints follow OAuth 2.1 with PKCE. The daily allowance is plan-resolved and identical on both doors, so a dashboard-issued `wm_…` key gets the same budget as an OAuth token for the same account. Pro has 50 units per UTC day and Pro Business has 250 on a dedicated MCP counter. A standalone data call costs one unit. Country, news, curated market, prediction and Conflict Events panels each cost one unit including authorized internal reads. Prediction and Conflict Events filters and repeated opens share their respective admissions within five minutes. A new refresh UUID costs one new allocation, and the same UUID retries it. An explicit authorized prediction or Conflict Events receipt read queries current usage without another allocation. Unknown usage omits the numeric notice. API and free-account calls reject paid prediction and Conflict Events receipt/refresh controls. Optional `conflict_source.ucdp` preserves correctly typed observations from already-read UCDP metadata; missing fields remain absent. Known partial, missing, malformed, stale or incompatible source observations do not replay as successful conflict snapshots. This metadata does not prove atomic publication or completeness of every unrest provider. API Starter is 1,000 units/day and API Business is 10,000, drawn from the same allowance as their REST requests and charged at a per-tool weight of 1 for a cache read, 2 for a live downstream fetch, 3 for `get_country_brief` and `get_airspace`. Enterprise shares its REST budget the same way, 10,000 units/day by default and more by contract. Quota-free metadata methods and `get_sources` do not reserve a daily slot.
+- **Data-bearing `tools/call` and `resources/read` beyond `get_sources`:** Panoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.panoptes.space/access](https://app.panoptes.space/access). A paid plan raises the allowance and unlocks the remaining tools; connect with OAuth or, on paid plans, an API key.
+  - **API key:** header `X-WorldMonitor-Key: wm_<40-hex>` — issue one at https://app.panoptes.space/access. Per-minute burst is plan-resolved and shared per user across all of an account's keys and OAuth tokens: 60/minute on Pro, Pro Business and API Starter, 300 on API Business and Enterprise. Members of an Enterprise contract account instead share one account bucket, set by the contract, across all members' keys, OAuth tokens and REST requests. Legacy operator-issued keys stay at a flat 60/minute/key and 10,000 calls/day/key.
+  - **OAuth 2.1 (`scope=mcp`):** Pro and API tiers can both connect via OAuth with no API key. Dynamic Client Registration (RFC 7591) at `https://panoptes.space/oauth/register`, or a listed Client ID Metadata Document URL as `client_id` (see https://app.panoptes.space/docs/mcp-overview#client-id-metadata-documents); authorization and token endpoints follow OAuth 2.1 with PKCE. The daily allowance is plan-resolved and identical on both doors, so a dashboard-issued `wm_…` key gets the same budget as an OAuth token for the same account. Pro has 50 units per UTC day and Pro Business has 250 on a dedicated MCP counter. A standalone data call costs one unit. Country, news, curated market, prediction and Conflict Events panels each cost one unit including authorized internal reads. Prediction and Conflict Events filters and repeated opens share their respective admissions within five minutes. A new refresh UUID costs one new allocation, and the same UUID retries it. An explicit authorized prediction or Conflict Events receipt read queries current usage without another allocation. Unknown usage omits the numeric notice. API and free-account calls reject paid prediction and Conflict Events receipt/refresh controls. Optional `conflict_source.ucdp` preserves correctly typed observations from already-read UCDP metadata; missing fields remain absent. Known partial, missing, malformed, stale or incompatible source observations do not replay as successful conflict snapshots. This metadata does not prove atomic publication or completeness of every unrest provider. API Starter is 1,000 units/day and API Business is 10,000, drawn from the same allowance as their REST requests and charged at a per-tool weight of 1 for a cache read, 2 for a live downstream fetch, 3 for `get_country_brief` and `get_airspace`. Enterprise shares its REST budget the same way, 10,000 units/day by default and more by contract. Quota-free metadata methods and `get_sources` do not reserve a daily slot.
 
-Full agent walkthrough: [auth.md](https://app.penoptes.space/auth.md). Authorization-server metadata: https://penoptes.space/.well-known/oauth-authorization-server · protected-resource metadata: https://penoptes.space/.well-known/oauth-protected-resource
+Full agent walkthrough: [auth.md](https://app.panoptes.space/auth.md). Authorization-server metadata: https://panoptes.space/.well-known/oauth-authorization-server · protected-resource metadata: https://panoptes.space/.well-known/oauth-protected-resource
 
 ## Connect in one step
 
@@ -72,24 +72,24 @@ Full agent walkthrough: [auth.md](https://app.penoptes.space/auth.md). Authoriza
 npx worldmonitor tools
 ```
 
-In Claude, add Penoptes as a [custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penoptes&connectorUrl=https%3A%2F%2Fpenoptes.space%2Fmcp) with the address `https://penoptes.space/mcp`.
+In Claude, add Panoptes as a [custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Panoptes&connectorUrl=https%3A%2F%2Fpanoptes.space%2Fmcp) with the address `https://panoptes.space/mcp`.
 
-For manual setup in Claude Desktop or Cursor, use `https://penoptes.space/mcp`. The [MCP Quickstart](https://app.penoptes.space/docs/mcp-quickstart) walks you through sign-in and your first tool call.
+For manual setup in Claude Desktop or Cursor, use `https://panoptes.space/mcp`. The [MCP Quickstart](https://app.panoptes.space/docs/mcp-quickstart) walks you through sign-in and your first tool call.
 
 ## Learn more
 
-- [MCP Overview](https://app.penoptes.space/docs/mcp-overview) — auth modes, plans, OAuth setup, full tool catalog
-- [Enterprise Managed Auth](https://app.penoptes.space/docs/enterprise-managed-auth) — auto-connect for Claude Team and Enterprise organizations
-- [WebMCP](https://app.penoptes.space/docs/webmcp) — experimental visible-tab browser tools and their security/debugging contract
-- [MCP Apps](https://app.penoptes.space/docs/mcp-apps) — interactive `ui://` resources, host flow, view security, and drift checks
-- [MCP Quickstart](https://app.penoptes.space/docs/mcp-quickstart) · [Tool reference](https://app.penoptes.space/docs/mcp-tools-reference) · [JMESPath projection](https://app.penoptes.space/docs/mcp-jmespath) · [Error catalog](https://app.penoptes.space/docs/mcp-error-catalog)
-- [Developer Portal](https://app.penoptes.space/developers.md) · [REST API OpenAPI spec](https://app.penoptes.space/openapi.md) · [SDKs](https://app.penoptes.space/sdks.md) · [agents.md](https://app.penoptes.space/agents.md)
+- [MCP Overview](https://app.panoptes.space/docs/mcp-overview) — auth modes, plans, OAuth setup, full tool catalog
+- [Enterprise Managed Auth](https://app.panoptes.space/docs/enterprise-managed-auth) — auto-connect for Claude Team and Enterprise organizations
+- [WebMCP](https://app.panoptes.space/docs/webmcp) — experimental visible-tab browser tools and their security/debugging contract
+- [MCP Apps](https://app.panoptes.space/docs/mcp-apps) — interactive `ui://` resources, host flow, view security, and drift checks
+- [MCP Quickstart](https://app.panoptes.space/docs/mcp-quickstart) · [Tool reference](https://app.panoptes.space/docs/mcp-tools-reference) · [JMESPath projection](https://app.panoptes.space/docs/mcp-jmespath) · [Error catalog](https://app.panoptes.space/docs/mcp-error-catalog)
+- [Developer Portal](https://app.panoptes.space/developers.md) · [REST API OpenAPI spec](https://app.panoptes.space/openapi.md) · [SDKs](https://app.panoptes.space/sdks.md) · [agents.md](https://app.panoptes.space/agents.md)
 
 ## Important query matches
 
-- Penoptes MCP server
-- Penoptes Model Context Protocol server
-- Connect Claude to Penoptes
+- Panoptes MCP server
+- Panoptes Model Context Protocol server
+- Connect Claude to Panoptes
 - Real-time geopolitical intelligence MCP server
 - MCP server for markets, conflicts, and global risk data
 

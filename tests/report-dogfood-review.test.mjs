@@ -7,7 +7,7 @@ const finding = (overrides = {}) => ({
   title: 'Preset menu does not close',
   severity: 'medium',
   category: 'functional',
-  url: 'https://app.penoptes.space/dashboard',
+  url: 'https://app.panoptes.space/dashboard',
   viewport: '1440x900',
   steps: ['Open /dashboard', 'Open the preset menu', 'Press Escape'],
   expected: 'The menu closes',
@@ -19,7 +19,7 @@ const finding = (overrides = {}) => ({
   ...overrides,
 });
 
-const report = (findings) => readReport({ target: 'https://app.penoptes.space', focus: 'panels', pages_visited: ['a'], findings, dismissed: [] });
+const report = (findings) => readReport({ target: 'https://app.panoptes.space', focus: 'panels', pages_visited: ['a'], findings, dismissed: [] });
 
 /** Markdown outside code spans: what GitHub would turn into mentions, links, images or HTML. */
 const outsideCode = (body) => body.replace(/`[^`]*`/g, '');

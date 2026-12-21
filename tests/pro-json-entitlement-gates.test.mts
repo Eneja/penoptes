@@ -102,7 +102,7 @@ describe('checkProEntitlement', () => {
     const result = await checkProEntitlement(
       'user-convex-blip',
       'free',
-      { 'Access-Control-Allow-Origin': 'https://penoptes.space' },
+      { 'Access-Control-Allow-Origin': 'https://panoptes.space' },
       async () => entitlements(0, { verificationUnavailable: true }),
     );
 
@@ -114,7 +114,7 @@ describe('checkProEntitlement', () => {
     );
     assert.equal(
       result.billingDenial?.headers.get('Access-Control-Allow-Origin'),
-      'https://penoptes.space',
+      'https://panoptes.space',
     );
     assert.deepEqual(await result.billingDenial?.json(), {
       error: 'Unable to verify API access',

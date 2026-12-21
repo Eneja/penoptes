@@ -18,16 +18,16 @@ async function importFreshCreateCheckout(options: { missingGatewaySecret?: boole
 }
 
 function makeCheckoutRequest(): Request {
-  return new Request('https://penoptes.space/api/create-checkout', {
+  return new Request('https://panoptes.space/api/create-checkout', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       productId: 'pdt_pro_monthly',
-      returnUrl: 'https://penoptes.space/?wm_checkout=return',
+      returnUrl: 'https://panoptes.space/?wm_checkout=return',
     }),
   });
 }

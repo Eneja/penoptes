@@ -1,22 +1,22 @@
 ---
-title: "Gemini and Antigravity: connect Penoptes"
-description: "Connect Penoptes to Google Antigravity, review Gemini custom-app OAuth limits, and prepare Gemini Connected Apps and Antigravity Marketplace submissions."
+title: "Gemini and Antigravity: connect Panoptes"
+description: "Connect Panoptes to Google Antigravity, review Gemini custom-app OAuth limits, and prepare Gemini Connected Apps and Antigravity Marketplace submissions."
 ---
 
-Penoptes exposes its hosted MCP server at `https://penoptes.space/mcp` over Streamable HTTP, with OAuth 2.1 sign-in (PKCE, Dynamic Client Registration and Client ID Metadata Documents). Antigravity uses the same server, tools and entitlements as other supported clients. Gemini custom apps and Connected Apps sign in through Google's OAuth callbacks, which the redirect URI allowlist accepts. Pro-only tools stay Pro-only. See the [MCP Server overview](/mcp-overview) for auth, quotas and the tool list.
+Panoptes exposes its hosted MCP server at `https://panoptes.space/mcp` over Streamable HTTP, with OAuth 2.1 sign-in (PKCE, Dynamic Client Registration and Client ID Metadata Documents). Antigravity uses the same server, tools and entitlements as other supported clients. Gemini custom apps and Connected Apps sign in through Google's OAuth callbacks, which the redirect URI allowlist accepts. Pro-only tools stay Pro-only. See the [MCP Server overview](/mcp-overview) for auth, quotas and the tool list.
 
 ## Google Antigravity
 
 ### Install the plugin
 
-The Antigravity plugin is published under the MIT license from [koala73/worldmonitor-antigravity](https://github.com/Eneja/penoptes-antigravity), a copy of the `antigravity-plugin/` folder in this repository. It bundles the two MCP servers in `mcp_config.json` and skills that call the Penoptes MCP tools: `world-brief`, `country-briefing`, `conflict-pulse`, `chokepoint-check`, `hazard-watch` and `market-snapshot`. In the Antigravity App, the `worldmonitor` server also renders all 12 interactive [MCP Apps](/mcp-apps) (`io.modelcontextprotocol/ui`), opening `open_news_dashboard` (live news and 2D/3D map) and `open_country_brief` (country deep dive) in the right-hand side panel (`aux_pane`) or full-page **Plugins** view (`global`).
+The Antigravity plugin is published under the MIT license from [koala73/worldmonitor-antigravity](https://github.com/Eneja/panoptes-antigravity), a copy of the `antigravity-plugin/` folder in this repository. It bundles the two MCP servers in `mcp_config.json` and skills that call the Panoptes MCP tools: `world-brief`, `country-briefing`, `conflict-pulse`, `chokepoint-check`, `hazard-watch` and `market-snapshot`. In the Antigravity App, the `worldmonitor` server also renders all 12 interactive [MCP Apps](/mcp-apps) (`io.modelcontextprotocol/ui`), opening `open_news_dashboard` (live news and 2D/3D map) and `open_country_brief` (country deep dive) in the right-hand side panel (`aux_pane`) or full-page **Plugins** view (`global`).
 
 ```bash
-agy plugin install https://github.com/Eneja/penoptes-antigravity
+agy plugin install https://github.com/Eneja/panoptes-antigravity
 agy plugin list
 ```
 
-After installing, open `/plugin`, expand worldmonitor under Installed, and choose Sign in to run Penoptes's OAuth flow. Install from the plugin repository, not the main Penoptes repository: the main repository is the AGPL-licensed development repository and other clients' package.
+After installing, open `/plugin`, expand worldmonitor under Installed, and choose Sign in to run Panoptes's OAuth flow. Install from the plugin repository, not the main Panoptes repository: the main repository is the AGPL-licensed development repository and other clients' package.
 
 To check the bundle from a checkout, run `agy plugin validate --strict antigravity-plugin`. It must report zero errors and warnings.
 
@@ -29,7 +29,7 @@ In the Antigravity IDE, open **... > MCP Servers** in the agent side panel and e
 ```json
 {
   "mcpServers": {
-    "penoptes": { "serverUrl": "https://penoptes.space/mcp" }
+    "panoptes": { "serverUrl": "https://panoptes.space/mcp" }
   }
 }
 ```
@@ -42,32 +42,32 @@ Antigravity's [Client ID Metadata Document](https://antigravity.google/oauth/cli
 
 ### Developer Mode (custom app)
 
-Follow Google's [Developer Mode guide](https://developers.google.com/connected-apps/mcp/dev-mode/usage): choose **+ Create new**, enter `https://penoptes.space/mcp` as the MCP Server URL, accept the security notice and connect. Gemini registers through Dynamic Client Registration with a callback under `https://oauth-redirect.googleusercontent.com/r/` or `/a/`, which the [redirect URI allowlist](/mcp-overview#redirect-uri-allowlist) accepts.
+Follow Google's [Developer Mode guide](https://developers.google.com/connected-apps/mcp/dev-mode/usage): choose **+ Create new**, enter `https://panoptes.space/mcp` as the MCP Server URL, accept the security notice and connect. Gemini registers through Dynamic Client Registration with a callback under `https://oauth-redirect.googleusercontent.com/r/` or `/a/`, which the [redirect URI allowlist](/mcp-overview#redirect-uri-allowlist) accepts.
 
 Check these during the first Developer Mode run. They have not yet been tested against Gemini:
 
 - **Sign-in completes** and a Pro-only tool answers for a Pro account.
-- **The connection survives two token refreshes.** Google asks servers to return the same refresh token on each refresh. Penoptes issues a new one each time and revokes the token family when an old refresh token is reused. If Gemini keeps the first refresh token, the second refresh disconnects the user.
-- **Token requests succeed.** Penoptes registers every client as a public client (`token_endpoint_auth_method: none`). If Gemini sends a client secret, check that token requests still succeed.
+- **The connection survives two token refreshes.** Google asks servers to return the same refresh token on each refresh. Panoptes issues a new one each time and revokes the token family when an old refresh token is reused. If Gemini keeps the first refresh token, the second refresh disconnects the user.
+- **Token requests succeed.** Panoptes registers every client as a public client (`token_endpoint_auth_method: none`). If Gemini sends a client secret, check that token requests still succeed.
 
 ### Connected App listing metadata
 
-These values are used when registering Penoptes in the [Google Connected Console](https://connected.google.com/console).
+These values are used when registering Panoptes in the [Google Connected Console](https://connected.google.com/console).
 
 Before submitting, complete console-issued domain verification, pass the Developer Mode checks above, and test end to end with a Pro account.
 
-Domain verification: in the console's **MCP and tools setup**, select **Download token** under **Verify domain ownership**. Copy the token from the downloaded `google-connected-apps.json` into the `verification_tokens` array of `public/.well-known/google-connected-apps`, deploy, then select **Verify domain**. Vercel serves the file at `https://penoptes.space/.well-known/google-connected-apps` as JSON with HTTP 200 and no redirect, as Google requires.
+Domain verification: in the console's **MCP and tools setup**, select **Download token** under **Verify domain ownership**. Copy the token from the downloaded `google-connected-apps.json` into the `verification_tokens` array of `public/.well-known/google-connected-apps`, deploy, then select **Verify domain**. Vercel serves the file at `https://panoptes.space/.well-known/google-connected-apps` as JSON with HTTP 200 and no redirect, as Google requires.
 
 | Field | Value |
 |---|---|
-| Connected app name | Penoptes |
+| Connected app name | Panoptes |
 | Description (under 30 words) | Track world news, country risk, conflicts, markets, energy and shipping chokepoints with source-attributed live data. |
-| Icon (512 x 512 PNG) | `https://app.penoptes.space/favico/android-chrome-512x512.png` |
-| MCP endpoint | `https://penoptes.space/mcp` |
+| Icon (512 x 512 PNG) | `https://app.panoptes.space/favico/android-chrome-512x512.png` |
+| MCP endpoint | `https://panoptes.space/mcp` |
 | Auth | User-delegated OAuth (Authorization Code), dynamic registration (CIMD or DCR) |
-| Terms of Service URL | `https://app.penoptes.space/docs/terms` |
-| Privacy Policy URL | `https://app.penoptes.space/docs/privacy` |
-| Website URL | `https://app.penoptes.space` |
+| Terms of Service URL | `https://app.panoptes.space/docs/terms` |
+| Privacy Policy URL | `https://app.panoptes.space/docs/privacy` |
+| Website URL | `https://app.panoptes.space` |
 
 Capabilities:
 
@@ -80,19 +80,19 @@ Example prompts:
 
 - @WorldMonitor what are today's top world headlines?
 - @WorldMonitor summarize the current risk picture for Taiwan
-- Check which shipping chokepoints are disrupted on Penoptes
+- Check which shipping chokepoints are disrupted on Panoptes
 
 ## Gemini CLI
 
 The repository root holds a Gemini CLI extension manifest, `gemini-extension.json`. It adds the same two servers over Streamable HTTP. Gemini CLI uses `httpUrl` for Streamable HTTP; its `url` key means SSE.
 
 ```bash
-gemini extensions install https://github.com/Eneja/penoptes --ref main
+gemini extensions install https://github.com/Eneja/panoptes --ref main
 ```
 
 Without `--ref`, Gemini CLI installs from the latest GitHub release's source archive, and releases up to v2.11.6 predate the manifest. With `--ref main`, Gemini CLI finds no release tagged `main` and asks whether to install with `git clone` instead; answer yes. From the first release after v2.11.6, the command also works without `--ref`.
 
-Start Gemini CLI and sign in when the browser opens: Penoptes answers the connection with an OAuth challenge, so sign-in happens at startup, before any tool call. Gemini CLI registers with a `localhost` callback, which the [redirect URI allowlist](/mcp-overview#redirect-uri-allowlist) accepts. Run `/mcp auth penoptes` to sign in again.
+Start Gemini CLI and sign in when the browser opens: Panoptes answers the connection with an OAuth challenge, so sign-in happens at startup, before any tool call. Gemini CLI registers with a `localhost` callback, which the [redirect URI allowlist](/mcp-overview#redirect-uri-allowlist) accepts. Run `/mcp auth panoptes` to sign in again.
 
 ## Related
 

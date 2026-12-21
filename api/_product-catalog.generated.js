@@ -5,10 +5,10 @@
 export const PUBLIC_PRODUCT_FACTS = {
   "_generated": "scripts/generate-public-product-facts.mjs — do not edit by hand; run `npm run product:facts`",
   "product": {
-    "name": "Penoptes",
+    "name": "Panoptes",
     "lifecycle": "launched",
-    "canonicalUrl": "https://app.penoptes.space/",
-    "pricingUrl": "https://app.penoptes.space/access",
+    "canonicalUrl": "https://app.panoptes.space/",
+    "pricingUrl": "https://app.panoptes.space/access",
     "primaryCtaLabel": "Enter access code"
   },
   "currency": "USD",
@@ -22,7 +22,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 0,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": false,
       "selfServe": false,
       "dashboardAiCallsPerDay": 0,
@@ -38,12 +38,12 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 39.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 500,
       "travelRiskAssessment": false,
-      "description": "Everything in Free — panels, sources & followed countries uncapped, Penoptes Analyst chat + AI stock analysis & backtesting, Cost-shock modelling & supply-chain stress tests, Intel memory — historical search, timelines & similar events, Physical metals divergence, minerals concentration & sovereign debt data, Scheduled AI digest + alert rules engine, Live Penoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day), Custom widgets & 10 dashboards (vs 3), Desktop key for the desktop app (2 keys), Personal license, 1 named user"
+      "description": "Everything in Free — panels, sources & followed countries uncapped, Panoptes Analyst chat + AI stock analysis & backtesting, Cost-shock modelling & supply-chain stress tests, Intel memory — historical search, timelines & similar events, Physical metals divergence, minerals concentration & sovereign debt data, Scheduled AI digest + alert rules engine, Live Panoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day), Custom widgets & 10 dashboards (vs 3), Desktop key for the desktop app (2 keys), Personal license, 1 named user"
     },
     {
       "planKey": "pro_annual",
@@ -54,7 +54,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 359.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 500,
@@ -70,7 +70,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 49.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 2500,
@@ -86,7 +86,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 449.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 2500,
@@ -102,7 +102,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 99.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 1000,
@@ -118,7 +118,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 899.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 1000,
@@ -134,7 +134,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 299.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 10000,
@@ -150,7 +150,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": 2699.99,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": true,
       "selfServe": true,
       "dashboardAiCallsPerDay": 10000,
@@ -166,7 +166,7 @@ export const PUBLIC_PRODUCT_FACTS = {
       "price": null,
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
-      "url": "https://app.penoptes.space/access",
+      "url": "https://app.panoptes.space/access",
       "currentForCheckout": false,
       "selfServe": false,
       "dashboardAiCallsPerDay": 10000,
@@ -279,7 +279,7 @@ export const TIER_CONFIG = {
     "maxDashboards": 3,
     "dataExport": false,
     "cta": "Get Started",
-    "href": "https://app.penoptes.space/dashboard",
+    "href": "https://app.panoptes.space/dashboard",
     "highlighted": false
   },
   "pro": {
@@ -288,12 +288,12 @@ export const TIER_CONFIG = {
     "description": "Full intelligence dashboard",
     "features": [
       "Everything in Free — panels, sources & followed countries uncapped",
-      "Penoptes Analyst chat + AI stock analysis & backtesting",
+      "Panoptes Analyst chat + AI stock analysis & backtesting",
       "Cost-shock modelling & supply-chain stress tests",
       "Intel memory — historical search, timelines & similar events",
       "Physical metals divergence, minerals concentration & sovereign debt data",
       "Scheduled AI digest + alert rules engine",
-      "Live Penoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)",
+      "Live Panoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)",
       "Custom widgets & 10 dashboards (vs 3)",
       "Desktop key for the desktop app (2 keys)"
     ],
@@ -386,7 +386,7 @@ export const TIER_CONFIG = {
   "api_business": {
     "name": "API Business",
     "localeKey": "apiBusiness",
-    "description": "Launch your own product on Penoptes data",
+    "description": "Launch your own product on Panoptes data",
     "features": [
       "Everything in API Starter",
       "R1–R3 redistribution rights for customer-facing products",
@@ -450,7 +450,7 @@ export const TIER_CONFIG = {
     "maxDashboards": -1,
     "dataExport": true,
     "cta": "Contact Sales",
-    "href": "mailto:enterprise@penoptes.space",
+    "href": "mailto:enterprise@panoptes.space",
     "highlighted": false
   }
 };

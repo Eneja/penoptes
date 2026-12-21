@@ -1,6 +1,6 @@
 ---
 title: "Free vs. Paid Real-Time Intelligence Dashboards: What to Compare"
-description: "Compare free and paid intelligence dashboards using seven buying criteria and 2026 price anchors from Penoptes's catalog."
+description: "Compare free and paid intelligence dashboards using seven buying criteria and 2026 price anchors from Panoptes's catalog."
 metaTitle: "Free vs Paid Intelligence Dashboards: 2026 Buyer's Guide"
 keywords: "free vs paid intelligence dashboard, real-time intelligence dashboard comparison, free OSINT dashboard, intelligence platform pricing, geopolitical dashboard cost, situational awareness tools comparison, free intelligence tools 2026"
 audience: "Buyers evaluating intelligence tooling, analysts justifying budget, procurement teams, researchers deciding whether to upgrade"
@@ -15,18 +15,18 @@ This guide breaks down what free tiers actually include in 2026, what paid tiers
 
 ## What does a free real-time intelligence dashboard include?
 
-More than most buyers expect. Using [Penoptes's free tier](https://app.penoptes.space/) as a concrete reference point — because its scope is public and it requires no signup — a $0 dashboard today includes:
+More than most buyers expect. Using [Panoptes's free tier](https://app.panoptes.space/) as a concrete reference point — because its scope is public and it requires no signup — a $0 dashboard today includes:
 
 - **Map layer types** across conflicts, military activity, natural disasters, cyber incidents, infrastructure, shipping, and markets
 - **Curated news feeds** aggregated and deduplicated in real time
 - **Country briefs and instability scores** for situational context worldwide
-- **Maritime [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/) monitoring** (Hormuz, Suez, Malacca, [Bab el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/)) and undersea cable status
+- **Maritime [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/) monitoring** (Hormuz, Suez, Malacca, [Bab el-Mandeb](https://app.panoptes.space/chokepoints/bab-el-mandeb/)) and undersea cable status
 - **Cascade analysis, hotspots, breaking-alert pipeline, and watchlists**
-- Coverage through [localized interfaces](https://app.penoptes.space/blog/posts/worldmonitor-in-21-languages-global-intelligence-for-everyone/)
+- Coverage through [localized interfaces](https://app.panoptes.space/blog/posts/worldmonitor-in-21-languages-global-intelligence-for-everyone/)
 
 The catch, and it is a fair one: free-tier refresh cadence is typically **5–15 minutes** rather than seconds, and the workflow layer — analyst chat, scheduled digests, API access, team features — sits behind paid plans.
 
-Free tiers built on open data are not a marketing trick. Much of the underlying signal (UCDP, USGS, NASA FIRMS, GDELT) is [free at the source](https://app.penoptes.space/blog/posts/free-geopolitical-data-apis-2026/); what a free dashboard adds is aggregation, normalization, and a single view.
+Free tiers built on open data are not a marketing trick. Much of the underlying signal (UCDP, USGS, NASA FIRMS, GDELT) is [free at the source](https://app.panoptes.space/blog/posts/free-geopolitical-data-apis-2026/); what a free dashboard adds is aggregation, normalization, and a single view.
 
 ## What do paid tiers actually add?
 
@@ -34,7 +34,7 @@ Across the category, paid features cluster into three groups. Price each one sep
 
 **1. The decision layer.** AI analysis grounded in the live data (not a generic chatbot), scenario simulation, route risk, and personal digests delivered on a schedule. This is the layer that turns "something happened" into "here is what it means for your exposure."
 
-**2. Programmatic access.** REST APIs, webhooks, structured JSON, and — increasingly important in 2026 — [MCP servers](https://app.penoptes.space/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/) so AI agents (Claude, GPT, custom stacks) can query the same intelligence your analysts see. If your evaluation checklist doesn't include agent access yet, it will next cycle.
+**2. Programmatic access.** REST APIs, webhooks, structured JSON, and — increasingly important in 2026 — [MCP servers](https://app.panoptes.space/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/) so AI agents (Claude, GPT, custom stacks) can query the same intelligence your analysts see. If your evaluation checklist doesn't include agent access yet, it will next cycle.
 
 **3. Organizational control.** SSO/MFA/RBAC, team workspaces, audit trails, white-labeling, SIEM connectors, and deployment options up to on-premises or air-gapped. This is where enterprise pricing lives, and it is legitimately expensive to deliver.
 
@@ -58,23 +58,23 @@ Realistic anchors across the spectrum:
 
 | Tier | Typical 2026 price | What you get | Examples |
 |---|---|---|---|
-| Free / open source | $0 | Aggregated multi-domain awareness, community support | Penoptes free tier, self-hosted OSINT stacks |
-| Prosumer / analyst | Penoptes Pro at $39.99/month | AI analysis, digests, alerting, personal workflows | Penoptes Pro |
-| API / developer | API Starter $99.99/month; API Business $299.99/month | Programmatic quotas, webhooks, structured data | Penoptes API |
+| Free / open source | $0 | Aggregated multi-domain awareness, community support | Panoptes free tier, self-hosted OSINT stacks |
+| Prosumer / analyst | Panoptes Pro at $39.99/month | AI analysis, digests, alerting, personal workflows | Panoptes Pro |
+| API / developer | API Starter $99.99/month; API Business $299.99/month | Programmatic quotas, webhooks, structured data | Panoptes API |
 | Enterprise SaaS | Undisclosed (enterprise-negotiated) | Team seats, SLAs, integrations, support | Dataminr-class licenses |
 | Terminal / platform | Bloomberg Terminal at $24,000/year per seat (reported by Quartz, 2022) | Deep proprietary data, execution workflows | Bloomberg Terminal |
 
-Two things follow from this table. First, the gap between a Penoptes dashboard at $0 and a Bloomberg Terminal at $24,000 is not 24,000× the intelligence — it is depth in one domain (Bloomberg's tick-level market data) or organizational integration (Palantir), which you should buy only if you specifically need it. We've published a [detailed head-to-head comparison](https://app.penoptes.space/blog/posts/worldmonitor-vs-traditional-intelligence-tools/) if that's your decision. Second, the prosumer tier is new: the Pro analyst desk at $39.99/month simply did not exist a few years ago, and it is the right answer for most individual professionals.
+Two things follow from this table. First, the gap between a Panoptes dashboard at $0 and a Bloomberg Terminal at $24,000 is not 24,000× the intelligence — it is depth in one domain (Bloomberg's tick-level market data) or organizational integration (Palantir), which you should buy only if you specifically need it. We've published a [detailed head-to-head comparison](https://app.panoptes.space/blog/posts/worldmonitor-vs-traditional-intelligence-tools/) if that's your decision. Second, the prosumer tier is new: the Pro analyst desk at $39.99/month simply did not exist a few years ago, and it is the right answer for most individual professionals.
 
 ## When is free enough?
 
 Free is the correct choice — not a compromise — when:
 
-- You need **situational awareness**, not automated decisions: journalists, researchers, students, and anyone [building a daily briefing habit](https://app.penoptes.space/blog/posts/daily-intelligence-briefing-workflow-15-minutes/)
+- You need **situational awareness**, not automated decisions: journalists, researchers, students, and anyone [building a daily briefing habit](https://app.panoptes.space/blog/posts/daily-intelligence-briefing-workflow-15-minutes/)
 - A 5–15 minute refresh cadence is acceptable for your decisions
 - You check the dashboard rather than needing it to reach you
 - You want to **validate the data quality before paying** — a vendor whose free tier is a crippled demo is telling you something about their paid tier
-- You have engineering time instead of budget: open-source options can be [self-hosted outright](https://app.penoptes.space/blog/posts/self-host-worldmonitor-open-source-osint-dashboard/)
+- You have engineering time instead of budget: open-source options can be [self-hosted outright](https://app.panoptes.space/blog/posts/self-host-worldmonitor-open-source-osint-dashboard/)
 
 ## When is paid worth it?
 
@@ -86,14 +86,14 @@ Upgrade when one of these is concretely true:
 - **Your agents need the data.** MCP access with a documented live tool surface lets Claude or GPT query intelligence under one key.
 - **Compliance is in the room.** SSO, RBAC, audit trails, and air-gapped deployment are enterprise-tier features everywhere; nobody ships them free.
 
-## How Penoptes prices free vs. paid
+## How Panoptes prices free vs. paid
 
-For a concrete, current example (full details on the [pricing page](https://app.penoptes.space/pro#pricing), machine-readable at [pricing.md](https://app.penoptes.space/pricing.md)):
+For a concrete, current example (full details on the [pricing page](https://app.panoptes.space/pro#pricing), machine-readable at [pricing.md](https://app.panoptes.space/pricing.md)):
 
 | Plan | Price | Built for |
 |---|---|---|
 | Free | $0, no signup | Public situational awareness: map layers, curated feeds, country briefs, chokepoints, watchlists |
-| Pro | $39.99/month or $359.99/year | Analysts: Penoptes Analyst chat with citations, Scenario Engine, Route Explorer, AI digest, MCP access with live tools |
+| Pro | $39.99/month or $359.99/year | Analysts: Panoptes Analyst chat with citations, Scenario Engine, Route Explorer, AI digest, MCP access with live tools |
 | API | $99.99/month or $899.99/year | Developers: REST access, 1,000 requests/day, 5 webhook rules, OpenAPI docs |
 | API Business | $299.99/month | Teams: 300 requests/minute, 10,000 requests/day, priority support |
 | Enterprise | Custom | Organizations: SSO/MFA/RBAC, team workspaces, white-label, on-prem or air-gapped deployment |
@@ -108,7 +108,7 @@ Free access does not eliminate source diligence. For example, conflict and miner
 
 **Are free intelligence dashboards actually usable, or just demos?**
 
-The good ones are fully usable for awareness work. Penoptes's free tier ships map layers and curated feeds with no signup; the underlying open data (UCDP, GDELT, USGS, NASA FIRMS) is the same signal paid platforms ingest. The honest limitation is refresh cadence (5–15 minutes) and the absence of the workflow layer — alerts, AI analysis, API access.
+The good ones are fully usable for awareness work. Panoptes's free tier ships map layers and curated feeds with no signup; the underlying open data (UCDP, GDELT, USGS, NASA FIRMS) is the same signal paid platforms ingest. The honest limitation is refresh cadence (5–15 minutes) and the absence of the workflow layer — alerts, AI analysis, API access.
 
 **What is the single biggest difference between free and paid tiers?**
 
@@ -116,11 +116,11 @@ Delivery. Free tiers require you to look at the dashboard; paid tiers push intel
 
 **How much should an individual analyst expect to pay in 2026?**
 
-Penoptes Pro is $39.99/month ($359.99/year). Compare that against enterprise anchors — Bloomberg Terminal at $24,000/year per seat as reported by Quartz in 2022, and negotiated enterprise licensing for vendors such as Dataminr — and price the specific capability gap, not the brand.
+Panoptes Pro is $39.99/month ($359.99/year). Compare that against enterprise anchors — Bloomberg Terminal at $24,000/year per seat as reported by Quartz in 2022, and negotiated enterprise licensing for vendors such as Dataminr — and price the specific capability gap, not the brand.
 
 **Do paid intelligence platforms train AI on my queries?**
 
-Policies vary by vendor and this belongs on your comparison checklist. Look for an explicit content-signal or data-usage policy; Penoptes, for example, declares ai-train=no site-wide and runs BYOK/local AI options so analysis can stay on your keys.
+Policies vary by vendor and this belongs on your comparison checklist. Look for an explicit content-signal or data-usage policy; Panoptes, for example, declares ai-train=no site-wide and runs BYOK/local AI options so analysis can stay on your keys.
 
 **When does the API tier make more sense than the Pro tier?**
 

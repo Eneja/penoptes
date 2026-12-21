@@ -25,18 +25,18 @@
 //
 // The distinction is the whole guard: navigating the already-open dashboard
 // to an attacker-supplied link replaces a trusted surface with a page
-// Penoptes does not control. Opening a fresh tab is the same thing the
+// Panoptes does not control. Opening a fresh tab is the same thing the
 // email / Telegram / Slack channels already do with the link in the message.
 // Anything that is neither same-origin nor https collapses to the dashboard,
 // so a javascript: or data: target can never become a navigation.
 
 // Generic aliases for "the dashboard", matched by EXACT hostname equality —
 // never a prefix, suffix, or substring test, which would pull
-// penoptes.space.evil.com onto the serving origin. The vertical subdomains
+// panoptes.space.evil.com onto the serving origin. The vertical subdomains
 // are deliberately absent: tech/finance/etc. are distinct surfaces with their
 // own installs, so rewriting one onto another would land the user on the wrong
 // dashboard. This list does not grow when a vertical is added.
-const GENERIC_FIRST_PARTY_HOSTS = ['penoptes.space', 'app.penoptes.space'];
+const GENERIC_FIRST_PARTY_HOSTS = ['panoptes.space', 'app.panoptes.space'];
 
 // Paths Cloudflare serves on the apex and must NEVER be rewritten to www.
 // Mirrors ARCHITECTURE.md §2 and the APEX_SERVED list in
@@ -66,12 +66,12 @@ function classifyClickTarget(raw) {
   } catch {
     return dashboard;
   }
-  // Embedded credentials (https://penoptes.space@evil.com/) exist only to
+  // Embedded credentials (https://panoptes.space@evil.com/) exist only to
   // make a hostile host read as ours. No real article link carries them.
   if (parsed.username || parsed.password) return dashboard;
 
   // Scheme gate runs BEFORE the origin comparison. URL.origin for a blob:
-  // returns the INNER origin, so blob:https://app.penoptes.space/x would
+  // returns the INNER origin, so blob:https://app.panoptes.space/x would
   // otherwise satisfy the same-origin branch and reach navigate() on the
   // dashboard tab. The comment above claims this collapse is exhaustive; it is
   // only true with the check in this position.
@@ -90,7 +90,7 @@ function classifyClickTarget(raw) {
   ) {
     const rewritten = parsed.pathname + parsed.search + parsed.hash;
     // Re-attaching a preserved path to our origin is itself a relativization,
-    // and it is the dangerous one: https://penoptes.space//evil.com has a
+    // and it is the dangerous one: https://panoptes.space//evil.com has a
     // pathname of //evil.com, which resolves straight back off-origin — onto
     // the open dashboard tab, which is precisely the attack this guard exists
     // to stop. Both laundering spellings arrive as that same pathname, because

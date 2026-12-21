@@ -63,7 +63,7 @@ async function result(args = {}, mode = 'populated', mutate = () => {}) {
   return body.result;
 }
 async function mount(wire, check) {
-  const window = new Window({ url: 'https://penoptes.space/' });
+  const window = new Window({ url: 'https://panoptes.space/' });
   try {
     const messages = [];
     window.fetch = async () => { throw new Error('No browser reads'); };

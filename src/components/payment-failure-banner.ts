@@ -145,7 +145,7 @@ export function initPaymentFailureBanner(): () => void {
   const render = (): void => {
     const sub = getSubscription();
     const state = deriveBillingUxState(sub, getEntitlementState(), Date.now());
-    // Penoptes has no payments, so billing-state banners stay hidden.
+    // Panoptes has no payments, so billing-state banners stay hidden.
     const billingBannersHidden: boolean = true;
     const variant = billingBannersHidden
       ? null

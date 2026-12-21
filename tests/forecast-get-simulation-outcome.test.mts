@@ -29,7 +29,7 @@ const LATEST_KEY = 'forecast:simulation-outcome:latest';
 const QUEUE_KEY = 'forecast:simulation-task-queue:v1';
 
 function makeCtx() {
-  const req = new Request('https://penoptes.space/api/forecast/v1/get-simulation-outcome');
+  const req = new Request('https://panoptes.space/api/forecast/v1/get-simulation-outcome');
   return { request: req, pathParams: {}, headers: {} };
 }
 

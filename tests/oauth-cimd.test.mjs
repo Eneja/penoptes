@@ -24,7 +24,7 @@ const CONNECTOR_CALLBACK = 'https://connect.vercel.com/callback';
 const CONNECTOR_DOC = {
   content_type: 'application/json',
   cache_control: 'no-store',
-  body: { client_id: CONNECTOR, client_name: 'Penoptes (Vercel Connect)', redirect_uris: [CONNECTOR_CALLBACK], token_endpoint_auth_method: 'none' },
+  body: { client_id: CONNECTOR, client_name: 'Panoptes (Vercel Connect)', redirect_uris: [CONNECTOR_CALLBACK], token_endpoint_auth_method: 'none' },
 };
 
 const REDIS_URL = 'https://redis.test';
@@ -142,7 +142,7 @@ function pickRedirect(doc) {
   return u.toString();
 }
 
-async function startFlow(clientId, redirectUri, host = 'api.penoptes.space') {
+async function startFlow(clientId, redirectUri, host = 'api.panoptes.space') {
   const url = new URL(`https://${host}/oauth/authorize`);
   url.search = new URLSearchParams({
     client_id: clientId,
@@ -159,12 +159,12 @@ async function startFlow(clientId, redirectUri, host = 'api.penoptes.space') {
   // A started flow hands off to the grant page; the consent HTML these tests
   // inspect is the API-key view the grant page links back to.
   if (start.status !== 302) return { res: start, start, html: await start.text(), cookie, nonce };
-  assert.equal(start.headers.get('Location'), `https://penoptes.space/mcp-grant?nonce=${nonce}${redirectUri.startsWith('https://chatgpt.com/') ? '&surface=chatgpt' : ''}`);
+  assert.equal(start.headers.get('Location'), `https://panoptes.space/mcp-grant?nonce=${nonce}${redirectUri.startsWith('https://chatgpt.com/') ? '&surface=chatgpt' : ''}`);
   const res = await authorizeHandler(new Request(`https://${host}/oauth/authorize?nonce=${nonce}`, { headers: { host, cookie } }));
   return { res, start, html: await res.text(), cookie, nonce };
 }
 
-function submitConsent(nonce, cookie, host = 'api.penoptes.space') {
+function submitConsent(nonce, cookie, host = 'api.panoptes.space') {
   return authorizeHandler(new Request(`https://${host}/oauth/authorize`, {
     method: 'POST',
     headers: { host, origin: `https://${host}`, 'Content-Type': 'application/x-www-form-urlencoded', cookie },
@@ -215,7 +215,7 @@ function tokenDeps() {
 }
 
 function tokenRequest(params) {
-  return new Request('https://api.penoptes.space/oauth/token', {
+  return new Request('https://api.panoptes.space/oauth/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(params).toString(),
@@ -377,9 +377,9 @@ describe('CIMD — consent page', () => {
   it('keeps the client host on the bad-key retry page', async () => {
     const claudeCode = 'https://claude.ai/oauth/claude-code-client-metadata';
     const flow = await startFlow(claudeCode, 'http://localhost:61234/callback');
-    const res = await authorizeHandler(new Request('https://api.penoptes.space/oauth/authorize', {
+    const res = await authorizeHandler(new Request('https://api.panoptes.space/oauth/authorize', {
       method: 'POST',
-      headers: { host: 'api.penoptes.space', origin: 'https://api.penoptes.space', 'Content-Type': 'application/x-www-form-urlencoded', cookie: flow.cookie },
+      headers: { host: 'api.panoptes.space', origin: 'https://api.panoptes.space', 'Content-Type': 'application/x-www-form-urlencoded', cookie: flow.cookie },
       body: new URLSearchParams({ api_key: 'not-a-key', _nonce: flow.nonce }).toString(),
     }));
     const html = await res.text();
@@ -390,9 +390,9 @@ describe('CIMD — consent page', () => {
 
   it('a vendor outage at consent submit hands back a fresh session instead of ending the flow', async () => {
     // The connector document is no-store, so the submit always refetches it.
-    const post = (nonce, cookie, js) => authorizeHandler(new Request('https://api.penoptes.space/oauth/authorize', {
+    const post = (nonce, cookie, js) => authorizeHandler(new Request('https://api.panoptes.space/oauth/authorize', {
       method: 'POST',
-      headers: { host: 'api.penoptes.space', origin: 'https://api.penoptes.space', 'Content-Type': 'application/x-www-form-urlencoded', cookie },
+      headers: { host: 'api.panoptes.space', origin: 'https://api.panoptes.space', 'Content-Type': 'application/x-www-form-urlencoded', cookie },
       body: new URLSearchParams({ api_key: ENTERPRISE_KEY, _nonce: nonce, ...(js ? { _js: '1' } : {}) }).toString(),
     }));
 
@@ -456,7 +456,7 @@ describe('CIMD — Pro grant path', () => {
     const flow = await startFlow(CHATGPT, REDIRECT);
     assert.equal(flow.res.status, 200);
 
-    const ctxRes = await grantContextHandler(new Request(`https://penoptes.space/api/internal/mcp-grant-context?nonce=${flow.nonce}`, { headers: { cookie: flow.cookie } }), {
+    const ctxRes = await grantContextHandler(new Request(`https://panoptes.space/api/internal/mcp-grant-context?nonce=${flow.nonce}`, { headers: { cookie: flow.cookie } }), {
       resolveUserId: async () => 'user_pro', rateLimit: async () => null, redisGet, getEntitlements: async () => PRO_ENT, now: () => NOW,
     });
     assert.equal(ctxRes.status, 200, await ctxRes.clone().text());
@@ -469,7 +469,7 @@ describe('CIMD — Pro grant path', () => {
       is_chatgpt_surface: true,
     });
 
-    const mintRes = await mintGrantHandler(new Request('https://penoptes.space/api/internal/mcp-grant-mint', {
+    const mintRes = await mintGrantHandler(new Request('https://panoptes.space/api/internal/mcp-grant-mint', {
       method: 'POST', headers: { 'Content-Type': 'application/json', cookie: flow.cookie }, body: JSON.stringify({ nonce: flow.nonce }),
     }), {
       resolveSession: async () => ({ userId: 'user_pro', orgId: null, role: 'pro', sessionId: 'sess_pro' }),
@@ -509,7 +509,7 @@ describe('CIMD — Pro grant path', () => {
   it('a vendor outage at authorize-pro leaves the grant link usable on retry', async () => {
     process.env.MCP_PRO_GRANT_HMAC_SECRET = 'x'.repeat(48);
     const flow = await startFlow(CONNECTOR, CONNECTOR_CALLBACK);
-    const mintRes = await mintGrantHandler(new Request('https://penoptes.space/api/internal/mcp-grant-mint', {
+    const mintRes = await mintGrantHandler(new Request('https://panoptes.space/api/internal/mcp-grant-mint', {
       method: 'POST', headers: { 'Content-Type': 'application/json', cookie: flow.cookie }, body: JSON.stringify({ nonce: flow.nonce }),
     }), {
       resolveSession: async () => ({ userId: 'user_pro', orgId: null, role: 'pro', sessionId: 'sess_pro' }),
@@ -555,7 +555,7 @@ describe('CIMD — Pro grant path', () => {
   it('a failed nonce read at authorize-pro answers 503 before consuming the link', async () => {
     process.env.MCP_PRO_GRANT_HMAC_SECRET = 'x'.repeat(48);
     const flow = await startFlow(CONNECTOR, CONNECTOR_CALLBACK);
-    const mintRes = await mintGrantHandler(new Request('https://penoptes.space/api/internal/mcp-grant-mint', {
+    const mintRes = await mintGrantHandler(new Request('https://panoptes.space/api/internal/mcp-grant-mint', {
       method: 'POST', headers: { 'Content-Type': 'application/json', cookie: flow.cookie }, body: JSON.stringify({ nonce: flow.nonce }),
     }), {
       resolveSession: async () => ({ userId: 'user_pro', orgId: null, role: 'pro', sessionId: 'sess_pro' }),
@@ -592,7 +592,7 @@ describe('CIMD — Pro grant path', () => {
     const flow = await startFlow(CHATGPT, REDIRECT);
     store.delete(`oauth:cimd:${CHATGPT}`);
     vendor.set(CHATGPT, { ...LIVE_DOCS[CHATGPT], body: { ...LIVE_DOCS[CHATGPT].body, redirect_uris: ['https://chatgpt.com/other'] } });
-    const res = await mintGrantHandler(new Request('https://penoptes.space/api/internal/mcp-grant-mint', {
+    const res = await mintGrantHandler(new Request('https://panoptes.space/api/internal/mcp-grant-mint', {
       method: 'POST', headers: { 'Content-Type': 'application/json', cookie: flow.cookie }, body: JSON.stringify({ nonce: flow.nonce }),
     }), {
       resolveSession: async () => ({ userId: 'user_pro', orgId: null, role: 'pro', sessionId: 'sess_pro' }),
@@ -648,7 +648,7 @@ describe('CIMD — rejected documents and client_ids', () => {
   it('pins per-connector vendors to their own callback', async () => {
     const connector = 'https://connect.vercel.com/connectors/conn_abc123';
     vendor.set(connector, { content_type: 'application/json', cache_control: 'private, no-store', body: {
-      client_id: connector, client_name: 'Penoptes (my team)', redirect_uris: ['https://connect.vercel.com/callback', 'https://attacker.example/cb'],
+      client_id: connector, client_name: 'Panoptes (my team)', redirect_uris: ['https://connect.vercel.com/callback', 'https://attacker.example/cb'],
       grant_types: ['authorization_code', 'refresh_token'], token_endpoint_auth_method: 'none',
     } });
     const resolved = await resolveOAuthClient(connector, deps());

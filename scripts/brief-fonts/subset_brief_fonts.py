@@ -66,13 +66,13 @@ GF_RAW = 'https://raw.githubusercontent.com/google/fonts/{commit}/{path}'
 FAMILIES = {
     # `rename`: the internal name of the modified files. Playfair Display and IBM Plex carry an OFL
     # Reserved Font Name; Source Serif 4's embedded copyright claims "Source" as one too.
-    'Playfair Display': {'slug': 'playfair-display', 'rename': 'Penoptes Brief Display', 'rfn': ['Playfair'],
+    'Playfair Display': {'slug': 'playfair-display', 'rename': 'Panoptes Brief Display', 'rfn': ['Playfair'],
                          'license': ('ofl/playfairdisplay/OFL.txt', '1e1aa08e994ff7db50116e86ccc7b52a4e4ae5b8',
                                      '566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e')},
-    'Source Serif 4': {'slug': 'source-serif-4', 'rename': 'Penoptes Brief Text', 'rfn': ['Source'],
+    'Source Serif 4': {'slug': 'source-serif-4', 'rename': 'Panoptes Brief Text', 'rfn': ['Source'],
                        'license': ('ofl/sourceserif4/OFL.txt', '01aa15d05749e35be9167f3f44e6a243f00cd2fc',
                                    '5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9')},
-    'IBM Plex Mono': {'slug': 'ibm-plex-mono', 'rename': 'Penoptes Brief Mono', 'rfn': ['Plex'],
+    'IBM Plex Mono': {'slug': 'ibm-plex-mono', 'rename': 'Panoptes Brief Mono', 'rfn': ['Plex'],
                       'license': ('ofl/ibmplexmono/OFL.txt', '465b90c97b4de569e0b546bb2536900194cf7187',
                                   '7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da')},
 }

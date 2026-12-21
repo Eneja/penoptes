@@ -53,7 +53,7 @@ import { WATCHED_SITES, WATCHED_SITES_VERSION } from './shared/orbital-watched-s
 
 loadEnvFile(import.meta.url);
 
-const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://app.penoptes.space)';
+const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://app.panoptes.space)';
 const ARCHIVE_TIMEOUT_MS = 20_000;
 // Bounded archive rate: one search at a time, at most about four a second.
 export const ARCHIVE_MIN_INTERVAL_MS = 250;

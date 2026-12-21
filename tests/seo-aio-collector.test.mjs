@@ -102,7 +102,7 @@ describe('Google AI Overview citation collector', () => {
       { ...calls[0].body.params.arguments },
       {
         projectId: OPENSEO_PROJECT_ID,
-        target: 'penoptes.space',
+        target: 'panoptes.space',
         locationCode: 2840,
         languageCode: 'en',
         resultTypes: ['ai_overview_reference'],

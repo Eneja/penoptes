@@ -98,10 +98,10 @@ function headlinesPublished(livePulse) {
 }
 
 function headlinesAnswer(reading) {
-  if (!reading) return 'Penoptes has no current headline reading.';
+  if (!reading) return 'Panoptes has no current headline reading.';
   const latest = reading.rows[0];
   const count = reading.rows.length === 1 ? '1 headline' : `${reading.rows.length} headlines`;
-  return `As of ${formatStaticDateTime(reading.asOf)}, Penoptes's news digest ranks ${count} from curated publisher feeds. The top story is "${latest.title}" (${latest.source}, ${formatStaticDateTime(latest.publishedAt)}).`;
+  return `As of ${formatStaticDateTime(reading.asOf)}, Panoptes's news digest ranks ${count} from curated publisher feeds. The top story is "${latest.title}" (${latest.source}, ${formatStaticDateTime(latest.publishedAt)}).`;
 }
 
 function headlinesBody(reading) {
@@ -127,7 +127,7 @@ export const headlinesSection = Object.freeze({
       answer: headlinesAnswer(reading),
       bodyHtml: headlinesBody(reading),
       asOf: reading?.asOf,
-      sourceHtml: 'Source: Penoptes news digest, ranked from curated publisher feeds. Each headline links to its publisher.',
+      sourceHtml: 'Source: Panoptes news digest, ranked from curated publisher feeds. Each headline links to its publisher.',
       faq: false,
     });
   },
@@ -187,12 +187,12 @@ function chokepointsPublished(_livePulse, { hubRows } = {}) {
 }
 
 function chokepointsAnswer(reading) {
-  if (!reading) return 'Penoptes has no current chokepoint reading.';
+  if (!reading) return 'Panoptes has no current chokepoint reading.';
   const top = reading.rows[0];
   const redClause = reading.red === 0
     ? 'none is in the red band'
     : `${reading.red} ${reading.red === 1 ? 'is' : 'are'} in the red band`;
-  return `As of ${formatStaticDateTime(reading.asOf)}, Penoptes scores ${reading.rows.length} shipping chokepoints; ${redClause}. The highest disruption score is ${top.displayName} at ${top.score} of 100 (${top.status}).`;
+  return `As of ${formatStaticDateTime(reading.asOf)}, Panoptes scores ${reading.rows.length} shipping chokepoints; ${redClause}. The highest disruption score is ${top.displayName} at ${top.score} of 100 (${top.status}).`;
 }
 
 function chokepointsBody(reading) {
@@ -239,7 +239,7 @@ function chokepointsSection(chokepointRegistry) {
         answer: chokepointsAnswer(reading),
         bodyHtml: chokepointsBody(reading),
         asOf: reading?.asOf,
-        sourceHtml: 'Source: Penoptes chokepoint status (navigational warnings, AIS disruptions and congestion, IMF PortWatch transits). Scoring: <a href="/docs/methodology/chokepoints">chokepoint methodology</a>. Hub: <a href="/chokepoints/">all chokepoints</a>.',
+        sourceHtml: 'Source: Panoptes chokepoint status (navigational warnings, AIS disruptions and congestion, IMF PortWatch transits). Scoring: <a href="/docs/methodology/chokepoints">chokepoint methodology</a>. Hub: <a href="/chokepoints/">all chokepoints</a>.',
         faq: false,
       });
     },

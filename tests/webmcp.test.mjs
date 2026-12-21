@@ -1702,7 +1702,7 @@ describe('webmcp.ts: current API contract', () => {
       ok: false,
       status: 'denied',
       reason: 'target_cancellation_unsupported',
-      message: 'This browser cannot cancel work already running in the page, so Penoptes '
+      message: 'This browser cannot cancel work already running in the page, so Panoptes '
         + 'will not run tools whose effects can outlive cancellation. Read-only and '
         + 'reversible view-state dashboard tools still work.',
     };
@@ -1926,7 +1926,7 @@ describe('webmcp.ts: native tool execution and telemetry', () => {
     await assert.rejects(
       tool.execute({}),
       (error) => error.name === 'WebMcpToolError'
-        && error.message === 'Penoptes could not open search.'
+        && error.message === 'Panoptes could not open search.'
         && !error.message.includes('secret'),
     );
     assert.deepEqual(events, [{
@@ -2826,33 +2826,33 @@ describe('homepage WebMCP source registration', () => {
     const finance = runHomepage(collectingHomepageProvider);
     const launch = finance.registered.find((tool) => tool.name === 'start_dashboard');
     const launchResult = await launch.execute({ monitor: 'finance' });
-    assert.equal(launchResult, 'Starting the finance monitor: https://finance.penoptes.space/dashboard');
-    assert.equal(finance.navigatedTo, 'https://finance.penoptes.space/dashboard');
+    assert.equal(launchResult, 'Starting the finance monitor: https://finance.panoptes.space/dashboard');
+    assert.equal(finance.navigatedTo, 'https://finance.panoptes.space/dashboard');
 
     for (const bad of ['xyz', 'constructor', '__proto__', 'toString', 'valueOf']) {
       const fallback = runHomepage(collectingHomepageProvider);
       await fallback.registered.find((tool) => tool.name === 'start_dashboard').execute({ monitor: bad });
-      assert.equal(fallback.navigatedTo, 'https://app.penoptes.space/dashboard');
+      assert.equal(fallback.navigatedTo, 'https://app.panoptes.space/dashboard');
     }
 
     const themeRun = runHomepage(collectingHomepageProvider);
     const updateTheme = themeRun.registered.find((tool) => tool.name === 'update_theme_preference');
     assert.match(updateTheme.description, /origin/i);
-    assert.match(updateTheme.description, /app\.penoptes\.space/);
+    assert.match(updateTheme.description, /app\.panoptes\.space/);
     assert.deepEqual(await updateTheme.execute({ theme: 'Light' }), { theme: 'light', saved: true });
     assert.equal(themeRun.storage.get('worldmonitor-theme'), 'light');
     assert.deepEqual(await updateTheme.execute({ theme: 'auto' }), { theme: 'auto', saved: true });
     assert.equal(themeRun.storage.get('worldmonitor-theme'), 'auto');
     assert.throws(() => updateTheme.execute({ theme: 'neon' }), /"auto", "dark", or "light"/);
     await themeRun.registered.find((tool) => tool.name === 'start_dashboard').execute({ monitor: 'world' });
-    assert.equal(themeRun.navigatedTo, 'https://app.penoptes.space/dashboard');
+    assert.equal(themeRun.navigatedTo, 'https://app.panoptes.space/dashboard');
     assert.equal(themeRun.storage.get('worldmonitor-theme'), 'auto');
 
     const endpoint = runHomepage(collectingHomepageProvider);
     const endpointResult = await endpoint.registered
       .find((tool) => tool.name === 'get_worldmonitor_mcp_endpoint')
       .execute({});
-    assert.equal(endpointResult.endpoint, 'https://penoptes.space/mcp');
+    assert.equal(endpointResult.endpoint, 'https://panoptes.space/mcp');
     assert.equal(endpointResult.transport, 'streamableHttp');
     assert.equal(endpointResult.tools, undefined);
   });
@@ -2886,7 +2886,7 @@ describe('homepage WebMCP source registration', () => {
     assert.throws(() => list.execute({ countryCodes: ['A1'] }), /two-letter ISO/);
 
     const one = await detail.execute({ countryCode: 'ab' });
-    assert.equal(requested.at(-1), 'https://app.penoptes.space/api/scorecard/v1/get-five-factor-scorecard?countryCode=AB');
+    assert.equal(requested.at(-1), 'https://app.panoptes.space/api/scorecard/v1/get-five-factor-scorecard?countryCode=AB');
     assert.deepEqual(one.pillars[0], { pillar: 'food', score: 4, band: 'strong-capability', inputCoverage: 0.8, sources: ['World Bank', 'UN WPP', 'SIPRI'] });
     assert.equal(one.pillars[1].score, null);
     assert.equal(one.evidenceUrl, requested.at(-1));
@@ -3677,7 +3677,7 @@ describe('legacy WebMCP compatibility', () => {
       assert.equal(calls, batch ? 1 : WEBMCP_HOMEPAGE_TOOL_NAMES.length);
       assert.equal(
         registered.find(tool => tool.name === 'get_worldmonitor_mcp_endpoint').execute({}).endpoint,
-        'https://penoptes.space/mcp',
+        'https://panoptes.space/mcp',
       );
       await settlePromises();
     });

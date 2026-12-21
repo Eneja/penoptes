@@ -18,7 +18,7 @@ describe('EIA User-Agent', () => {
   it('is an honest UA with a contact URL, not a browser string', () => {
     assert.equal(typeof EIA_USER_AGENT, 'string');
     assert.doesNotMatch(EIA_USER_AGENT, /Mozilla|Chrome|Safari/);
-    assert.match(EIA_USER_AGENT, /^WorldMonitor\/\S+ \(\+https:\/\/app\.penoptes\.space\)$/);
+    assert.match(EIA_USER_AGENT, /^WorldMonitor\/\S+ \(\+https:\/\/app\.panoptes\.space\)$/);
   });
 
   it('finds the known EIA callers', () => {

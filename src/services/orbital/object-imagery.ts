@@ -2,7 +2,7 @@
  * The imagery row of a map object's popup: its newest image and next pass.
  *
  * A watched site (registry base, port, nuclear site, chokepoint or conflict zone)
- * is read from its seeded record by site id, so no point is sent to Penoptes.
+ * is read from its seeded record by site id, so no point is sent to Panoptes.
  * Anything else (reservoirs, conflict events, fires), and a site the seeder has
  * not evaluated, is answered in the browser: passes from the local pass worker,
  * scenes straight from the public archives at the object's own map position.

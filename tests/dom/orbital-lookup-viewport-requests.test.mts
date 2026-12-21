@@ -1,7 +1,7 @@
 /**
  * The satellite pass lookup centres the map on the looked-up point, and the
- * point must never reach a Penoptes host (#10704). Layers that send the
- * map's viewport to a Penoptes API would carry it: imagery footprints,
+ * point must never reach a Panoptes host (#10704). Layers that send the
+ * map's viewport to a Panoptes API would carry it: imagery footprints,
  * military bases, aircraft positions and webcams. While the lookup is open
  * those requests hold and the layers keep their last data; once it closes they
  * fetch for wherever the map is.
@@ -188,7 +188,7 @@ const AFTER = { lat: 48.8566, lon: 2.3522 };
 /** A place for the no-lookup checks. */
 const ELSEWHERE = { lat: -33.8688, lon: 151.2093 };
 
-/** The Penoptes endpoints that take the map's viewport. */
+/** The Panoptes endpoints that take the map's viewport. */
 const VIEWPORT_ENDPOINTS = ['/api/imagery/v1/search-imagery', 'list-military-bases', 'track-aircraft', 'list-webcams'] as const;
 
 const requests: string[] = [];
@@ -283,7 +283,7 @@ describe('DeckGLMap viewport layers while the satellite pass lookup is open', ()
     return { map, fake };
   }
 
-  it('sends no viewport to Penoptes when the lookup centres the map on the point, even across the aircraft poll', async () => {
+  it('sends no viewport to Panoptes when the lookup centres the map on the point, even across the aircraft poll', async () => {
     const { fake } = await deckMap();
     setOrbitalLookupOpen(true);
 

@@ -1,7 +1,7 @@
 ---
 title: "Track Global Conflicts: Sources, Maps and AI Summaries"
-description: "Use Penoptes to follow conflict reporting and map context. Check event dates, source coverage and AI summaries before drawing conclusions."
-metaTitle: "Track Global Conflicts in Real Time | Penoptes"
+description: "Use Panoptes to follow conflict reporting and map context. Check event dates, source coverage and AI summaries before drawing conclusions."
+metaTitle: "Track Global Conflicts in Real Time | Panoptes"
 keywords: "real-time conflict map, geopolitical intelligence map, military tracking dashboard, conflict monitoring tool, global conflict tracker"
 audience: "Geopolitical analysts, defense researchers, policy makers, journalists covering conflict"
 heroImage: "/blog/images/blog/track-global-conflicts-in-real-time.jpg"
@@ -9,7 +9,7 @@ pubDate: "2026-02-14"
 modifiedDate: "2026-11-17"
 ---
 
-Penoptes helps you follow global conflict reporting, inspect map context and identify sources for further research. Start with a place and a time window, then distinguish reported events from observed activity, curated geography and generated summaries. No single map provides complete, verified coverage of every conflict.
+Panoptes helps you follow global conflict reporting, inspect map context and identify sources for further research. Start with a place and a time window, then distinguish reported events from observed activity, curated geography and generated summaries. No single map provides complete, verified coverage of every conflict.
 
 *Cover: an archived dashboard image. Displayed readings and interface details are illustrative, not current observations.*
 
@@ -21,7 +21,7 @@ Aircraft and ship observations can add context, but their presence does not esta
 
 ## A repeatable regional review
 
-1. Open [Penoptes](https://app.penoptes.space) and choose the region you are monitoring.
+1. Open [Panoptes](https://app.panoptes.space) and choose the region you are monitoring.
 2. Read the latest attributed reporting relevant to your question. Follow the original links rather than relying only on a headline or summary.
 3. Compare the report's event time with its publication time. Later publication can describe an earlier incident.
 4. Inspect relevant map layers and their observation times. Keep contextual zones separate from dated event records.
@@ -52,9 +52,9 @@ Different sources update on different schedules. A current browser view can cont
 
 The dashboard is useful for following changes in available evidence. It is not a guarantee of immediate detection, a complete event census or an archive of every layer. The [freshness guide](/blog/posts/real-time-intelligence-data-freshness/) explains those distinctions.
 
-The public [map layer definitions](https://github.com/Eneja/penoptes/blob/5c50df116c/src/config/map-layer-definitions.ts) documents the behavior behind this guide.
+The public [map layer definitions](https://github.com/Eneja/panoptes/blob/5c50df116c/src/config/map-layer-definitions.ts) documents the behavior behind this guide.
 
-To see which countries are at war now, open the [global conflict tracker](https://app.penoptes.space/crises/). It ranks the countries where state-based armed conflict killed at least 25 people in the latest month of UCDP data it has published, and links each crisis tracker. For regional research, start with the [Iran](https://app.penoptes.space/countries/iran/) or [Ukraine](https://app.penoptes.space/countries/ukraine/) profiles and the [Hormuz and Gulf security](https://app.penoptes.space/crises/hormuz-gulf-security/), [Red Sea security](https://app.penoptes.space/crises/red-sea-security/) or [Ukraine war](https://app.penoptes.space/crises/ukraine-war/) pages. The [Strait of Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/) and [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/) pages add waterway context. Read each page's dated evidence rather than treating a regional label as a new event.
+To see which countries are at war now, open the [global conflict tracker](https://app.panoptes.space/crises/). It ranks the countries where state-based armed conflict killed at least 25 people in the latest month of UCDP data it has published, and links each crisis tracker. For regional research, start with the [Iran](https://app.panoptes.space/countries/iran/) or [Ukraine](https://app.panoptes.space/countries/ukraine/) profiles and the [Hormuz and Gulf security](https://app.panoptes.space/crises/hormuz-gulf-security/), [Red Sea security](https://app.panoptes.space/crises/red-sea-security/) or [Ukraine war](https://app.panoptes.space/crises/ukraine-war/) pages. The [Strait of Hormuz](https://app.panoptes.space/chokepoints/strait-of-hormuz/) and [Taiwan Strait](https://app.panoptes.space/chokepoints/taiwan-strait/) pages add waterway context. Read each page's dated evidence rather than treating a regional label as a new event.
 
 ## Frequently Asked Questions
 
@@ -74,4 +74,4 @@ It can assist review, but important claims and qualifications must be checked ag
 
 No. Coverage and availability vary. State what evidence was available and what was missing.
 
-Open [the dashboard](https://app.penoptes.space) with a specific region and question, and keep source links beside your conclusions.
+Open [the dashboard](https://app.panoptes.space) with a specific region and question, and keep source links beside your conclusions.

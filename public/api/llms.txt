@@ -1,35 +1,35 @@
-# Penoptes API
+# Panoptes API
 
-> Machine-readable entry point for the Penoptes developer surface — the MCP server, REST API, CLI, SDKs, and agent skills that expose the platform's real-time global-intelligence tools as structured JSON.
+> Machine-readable entry point for the Panoptes developer surface — the MCP server, REST API, CLI, SDKs, and agent skills that expose the platform's real-time global-intelligence tools as structured JSON.
 
-Penoptes's data is available to agents and applications through interchangeable surfaces that share one auth model and one tool inventory: an MCP server (Streamable HTTP), a versioned REST API, a zero-dependency CLI, official SDKs (Python, Ruby, Go, JavaScript, Rust), and published agent skills. Every surface returns source-attributed structured JSON and supports server-side JMESPath projection to cut response size 80–95%.
+Panoptes's data is available to agents and applications through interchangeable surfaces that share one auth model and one tool inventory: an MCP server (Streamable HTTP), a versioned REST API, a zero-dependency CLI, official SDKs (Python, Ruby, Go, JavaScript, Rust), and published agent skills. Every surface returns source-attributed structured JSON and supports server-side JMESPath projection to cut response size 80–95%.
 
-This is the API-section companion to the site-wide briefing at https://app.penoptes.space/llms.txt and the human documentation at https://app.penoptes.space/docs/llms.txt.
+This is the API-section companion to the site-wide briefing at https://app.panoptes.space/llms.txt and the human documentation at https://app.panoptes.space/docs/llms.txt.
 
 ## Endpoints
 
-- **MCP server (recommended):** `https://penoptes.space/mcp` — Streamable HTTP, JSON-RPC 2.0. Issue `tools/list` for the live tool inventory, `prompts/list` for pre-built workflow templates, `resources/list` for read-only resources. Server card: https://penoptes.space/.well-known/mcp/server-card.json
-- **Docs MCP server:** `https://app.penoptes.space/docs/mcp` — Streamable HTTP, public (no auth); search-and-retrieval tools over the developer documentation. Route "how do I…" questions here; route live-data calls to the product MCP above.
-- **REST API.** Base `https://api.penoptes.space`. API key required. Send the `X-WorldMonitor-Key` header. OpenAPI 3.1 spec: https://app.penoptes.space/openapi.yaml. JSON: https://app.penoptes.space/openapi.json. Machine-readable API catalog (RFC 9727): https://penoptes.space/.well-known/api-catalog
-- **REST versioning and deprecation policy:** https://app.penoptes.space/api-versioning.md — compatibility guarantees, minimum notice periods, and `Deprecation` / `Sunset` / `Link rel="deprecation"` semantics (HTML: https://app.penoptes.space/docs/api-versioning)
+- **MCP server (recommended):** `https://panoptes.space/mcp` — Streamable HTTP, JSON-RPC 2.0. Issue `tools/list` for the live tool inventory, `prompts/list` for pre-built workflow templates, `resources/list` for read-only resources. Server card: https://panoptes.space/.well-known/mcp/server-card.json
+- **Docs MCP server:** `https://app.panoptes.space/docs/mcp` — Streamable HTTP, public (no auth); search-and-retrieval tools over the developer documentation. Route "how do I…" questions here; route live-data calls to the product MCP above.
+- **REST API.** Base `https://api.panoptes.space`. API key required. Send the `X-WorldMonitor-Key` header. OpenAPI 3.1 spec: https://app.panoptes.space/openapi.yaml. JSON: https://app.panoptes.space/openapi.json. Machine-readable API catalog (RFC 9727): https://panoptes.space/.well-known/api-catalog
+- **REST versioning and deprecation policy:** https://app.panoptes.space/api-versioning.md — compatibility guarantees, minimum notice periods, and `Deprecation` / `Sunset` / `Link rel="deprecation"` semantics (HTML: https://app.panoptes.space/docs/api-versioning)
 - **CLI:** `npx worldmonitor tools` lists every tool with no key; `npm install -g worldmonitor` installs the `worldmonitor` command; `brew install worldmonitor` installs it with Homebrew (https://formulae.brew.sh/formula/worldmonitor) — a zero-dependency, MCP-first client for the tools and REST API above. https://www.npmjs.com/package/worldmonitor
-- **SDKs:** official client libraries using the same MCP tools as the CLI — Python `pip install worldmonitor-sdk` (https://pypi.org/project/worldmonitor-sdk/), Ruby `gem install worldmonitor` (https://rubygems.org/gems/worldmonitor), Go `go get github.com/Eneja/penoptes/sdk/go` (https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go), JavaScript (npm `worldmonitor`), Rust `cargo add worldmonitor` (https://crates.io/crates/worldmonitor; API docs https://docs.rs/worldmonitor/0.1.0/worldmonitor/). The Rust client uses `reqwest` and `serde_json`. Guide: https://app.penoptes.space/docs/sdks
-- **Agent Skills:** discovery manifest at https://penoptes.space/.well-known/agent-skills/index.json
-- **Agent Plugin metadata.** https://app.penoptes.space/plugin.json describes the Agent Plugins 1.0.0 repository package.
-- **Sandbox:** https://app.penoptes.space/sandbox/index.json — deterministic sample responses for representative REST operations; no auth, no quota. Guide: https://app.penoptes.space/docs/sandbox
+- **SDKs:** official client libraries using the same MCP tools as the CLI — Python `pip install worldmonitor-sdk` (https://pypi.org/project/worldmonitor-sdk/), Ruby `gem install worldmonitor` (https://rubygems.org/gems/worldmonitor), Go `go get github.com/Eneja/panoptes/sdk/go` (https://pkg.go.dev/github.com/Eneja/panoptes/sdk/go), JavaScript (npm `worldmonitor`), Rust `cargo add worldmonitor` (https://crates.io/crates/worldmonitor; API docs https://docs.rs/worldmonitor/0.1.0/worldmonitor/). The Rust client uses `reqwest` and `serde_json`. Guide: https://app.panoptes.space/docs/sdks
+- **Agent Skills:** discovery manifest at https://panoptes.space/.well-known/agent-skills/index.json
+- **Agent Plugin metadata.** https://app.panoptes.space/plugin.json describes the Agent Plugins 1.0.0 repository package.
+- **Sandbox:** https://app.panoptes.space/sandbox/index.json — deterministic sample responses for representative REST operations; no auth, no quota. Guide: https://app.panoptes.space/docs/sandbox
 
 ## Authentication
 
-- **API key:** send header `X-WorldMonitor-Key: wm_<40-hex>` on REST API calls and MCP tools that need access; API keys require an account with an access code. Issue a key at https://app.penoptes.space/access
-- **MCP access:** Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access). Anonymous `get_sources` calls use a separate fail-closed limit of 10/minute/IP.
-- **OAuth 2.1:** the MCP server supports OAuth (`scope=mcp`). Authorization-server metadata: https://penoptes.space/.well-known/oauth-authorization-server · protected-resource metadata: https://penoptes.space/.well-known/oauth-protected-resource
-- **Auth matrix, plans & limits:** https://app.penoptes.space/docs/usage-auth · access information: https://app.penoptes.space/access · human auth guide: https://app.penoptes.space/auth.md
+- **API key:** send header `X-WorldMonitor-Key: wm_<40-hex>` on REST API calls and MCP tools that need access; API keys require an account with an access code. Issue a key at https://app.panoptes.space/access
+- **MCP access:** Panoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.panoptes.space/access](https://app.panoptes.space/access). Anonymous `get_sources` calls use a separate fail-closed limit of 10/minute/IP.
+- **OAuth 2.1:** the MCP server supports OAuth (`scope=mcp`). Authorization-server metadata: https://panoptes.space/.well-known/oauth-authorization-server · protected-resource metadata: https://panoptes.space/.well-known/oauth-protected-resource
+- **Auth matrix, plans & limits:** https://app.panoptes.space/docs/usage-auth · access information: https://app.panoptes.space/access · human auth guide: https://app.panoptes.space/auth.md
 
 ## Common Tasks → Tools
 
 - **Live world brief & signals** — `get_world_brief`, `get_news_intelligence`, `get_natural_disasters`, `get_cyber_threats`, `get_aviation_status`.
-- **Country situation brief.** `get_country_brief`. Key-free sample: `https://app.penoptes.space/sandbox/get-country-intel-brief.json`. The live REST route requires an API key.
-- **Country risk and resilience.** `get_country_risk`. Key-free sample: `https://app.penoptes.space/sandbox/get-resilience-score.json`. The live REST route requires an API key.
+- **Country situation brief.** `get_country_brief`. Key-free sample: `https://app.panoptes.space/sandbox/get-country-intel-brief.json`. The live REST route requires an API key.
+- **Country risk and resilience.** `get_country_risk`. Key-free sample: `https://app.panoptes.space/sandbox/get-resilience-score.json`. The live REST route requires an API key.
 - **"Does this event move markets?"** — `get_conflict_events`, `get_sanctions_data`, `get_chokepoint_status`, `get_market_data`, `get_maritime_activity`.
 - **Commodity & supply-chain disruption** — `get_supply_chain_data`, `get_energy_intelligence`, `get_commodity_geo`, `get_maritime_activity`.
 - **Forecasting & prediction markets** — `get_forecast_predictions`, `get_forecast_scorecard`, `get_prediction_markets`.
@@ -39,25 +39,25 @@ This is the API-section companion to the site-wide briefing at https://app.penop
 
 ## Response Shaping
 
-- Every MCP tool and REST GET accepts an optional `jmespath` projection applied server-side after per-tool filtering — typically 80–95% fewer tokens. Guide + 12 worked examples: https://app.penoptes.space/docs/mcp-jmespath
-- Bad expressions soft-fail via a `{_jmespath_error, original_keys}` envelope so an agent can self-correct from the returned key list. Full envelope reference: https://app.penoptes.space/docs/mcp-error-catalog
-- Full tool reference with uncompressed definitions: https://app.penoptes.space/docs/mcp-tools-reference
+- Every MCP tool and REST GET accepts an optional `jmespath` projection applied server-side after per-tool filtering — typically 80–95% fewer tokens. Guide + 12 worked examples: https://app.panoptes.space/docs/mcp-jmespath
+- Bad expressions soft-fail via a `{_jmespath_error, original_keys}` envelope so an agent can self-correct from the returned key list. Full envelope reference: https://app.panoptes.space/docs/mcp-error-catalog
+- Full tool reference with uncompressed definitions: https://app.panoptes.space/docs/mcp-tools-reference
 
 ## Rate Limits & Quota
 
 - Discovery methods (`tools/list`, `prompts/list`, `describe_tool`) are quota-exempt but rate-limited to 60 requests/minute.
-- `get_sources` consumes no daily quota. Tools available without an access code draw on a limited daily allowance; the other tools need an access code. Details: https://app.penoptes.space/access
+- `get_sources` consumes no daily quota. Tools available without an access code draw on a limited daily allowance; the other tools need an access code. Details: https://app.panoptes.space/access
 
 ## Developer Resource Pages
 
-- [Penoptes Developer Portal](https://app.penoptes.space/developers.md): Hub linking every developer resource by name
-- [Penoptes MCP Server](https://app.penoptes.space/mcp-server.md): MCP server endpoint, tools, and auth
-- [Penoptes OpenAPI Specification](https://app.penoptes.space/openapi.md): REST API OpenAPI 3.1 contract (openapi.yaml / openapi.json)
-- [Penoptes SDKs](https://app.penoptes.space/sdks.md): Official Python, Ruby, Go, JavaScript, and Rust client libraries
+- [Panoptes Developer Portal](https://app.panoptes.space/developers.md): Hub linking every developer resource by name
+- [Panoptes MCP Server](https://app.panoptes.space/mcp-server.md): MCP server endpoint, tools, and auth
+- [Panoptes OpenAPI Specification](https://app.panoptes.space/openapi.md): REST API OpenAPI 3.1 contract (openapi.yaml / openapi.json)
+- [Panoptes SDKs](https://app.panoptes.space/sdks.md): Official Python, Ruby, Go, JavaScript, and Rust client libraries
 
 ## Optional
 
-- [Site-wide llms.txt](https://app.penoptes.space/llms.txt): Full platform briefing and agent guidance
-- [Extended llms-full.txt](https://app.penoptes.space/llms-full.txt): All data layers, components, and data sources
-- [Human API docs](https://app.penoptes.space/docs/documentation): Mintlify documentation site
-- [Source Code](https://github.com/Eneja/penoptes): GitHub repository (AGPL-3.0)
+- [Site-wide llms.txt](https://app.panoptes.space/llms.txt): Full platform briefing and agent guidance
+- [Extended llms-full.txt](https://app.panoptes.space/llms-full.txt): All data layers, components, and data sources
+- [Human API docs](https://app.panoptes.space/docs/documentation): Mintlify documentation site
+- [Source Code](https://github.com/Eneja/panoptes): GitHub repository (AGPL-3.0)

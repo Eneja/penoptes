@@ -4,7 +4,7 @@ import { getLocale } from '@/utils/ui-locale';
 /**
  * Attribution footer for energy-atlas panels.
  *
- * Design: every public number on the Penoptes Energy must expose its grounds —
+ * Design: every public number on the Panoptes Energy must expose its grounds —
  * source type, method, calibration sample size, freshness. This is the
  * "quantitative rigour" moat called out in §5.6 of the parity-and-surpass
  * plan. Reusable so future pipeline / storage / shortage panels hit the

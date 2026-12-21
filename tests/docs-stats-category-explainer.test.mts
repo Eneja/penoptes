@@ -59,7 +59,7 @@ describe('answer-first opening', () => {
   it('fires when the narrative lede returns ahead of the definition', () => {
     const failures = validateCategoryExplainerCopy(
       REAL_STATS,
-      withCopy((s) => s.replace('Penoptes is a **free, open-source', 'Imagine 100 tabs. Penoptes is a **free, open-source')),
+      withCopy((s) => s.replace('Panoptes is a **free, open-source', 'Imagine 100 tabs. Panoptes is a **free, open-source')),
     );
     assert.equal(failures.length, 1, failures.join('\n'));
     assert.match(failures[0], /must open with the self-contained/);
@@ -71,7 +71,7 @@ describe('answer-first opening', () => {
       withCopy((s) => {
         const body = s.slice(s.match(/^---\n[\s\S]*?\n---\n/)![0].length);
         const opening = body.slice(0, body.indexOf('\n## '));
-        return s.replace(opening, 'Penoptes is a **free, open-source, real-time global intelligence dashboard**.');
+        return s.replace(opening, 'Panoptes is a **free, open-source, real-time global intelligence dashboard**.');
       }),
     );
     assert.equal(failures.length, 1, failures.join('\n'));
@@ -130,8 +130,8 @@ describe('dashboard variants', () => {
 describe('citation surface', () => {
   it('fires once per required link that is dropped', () => {
     for (const link of [
-      'https://app.penoptes.space/docs/data-sources',
-      'https://app.penoptes.space/pricing.md',
+      'https://app.panoptes.space/docs/data-sources',
+      'https://app.panoptes.space/pricing.md',
       '/blog/glossary/',
     ]) {
       const failures = validateCategoryExplainerCopy(

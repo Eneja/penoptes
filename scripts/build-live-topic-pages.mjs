@@ -43,7 +43,7 @@ ${renderLiveDataLinks(LIVE_PAGE_RELATED[page.slug] ?? [], escapeHtml, 'Related l
       <h2>See it on the dashboard</h2>
       <p>Track ${escapeHtml(page.dashboardPanel)} live beside global alerts, market panels, and interactive map layers, or unlock automated Pro alerting and programmatic API access.</p>
       <div class="cta-row">
-        <a class="cta" data-dashboard-link ${corpusHandoffAttributes(dashboardMeta, escapeHtml)} href="${escapeHtml(dashboardHref)}">Open ${escapeHtml(page.dashboardPanel)} in Penoptes →</a>
+        <a class="cta" data-dashboard-link ${corpusHandoffAttributes(dashboardMeta, escapeHtml)} href="${escapeHtml(dashboardHref)}">Open ${escapeHtml(page.dashboardPanel)} in Panoptes →</a>
         <a class="cta cta-secondary" ${corpusHandoffAttributes(proMeta, escapeHtml)} href="${escapeHtml(proHref)}">Explore Pro alerts →</a>
       </div>
       <div class="product-handoff" data-product-handoffs>

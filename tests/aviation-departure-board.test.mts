@@ -113,7 +113,7 @@ function mockRedisAndRelay(store: Map<string, string>) {
 }
 
 async function board(direction: string) {
-  const request = new Request('https://penoptes.space/api/aviation/v1/list-airport-flights?airport=LHR', {
+  const request = new Request('https://panoptes.space/api/aviation/v1/list-airport-flights?airport=LHR', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   });
   return listAirportFlights(

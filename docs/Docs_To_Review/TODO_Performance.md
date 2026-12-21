@@ -1,4 +1,4 @@
-# Penoptes — Performance Optimization Roadmap
+# Panoptes — Performance Optimization Roadmap
 
 All items below target **end-user perceived speed**: faster initial load, smoother panel rendering,
 lower memory footprint, and snappier map interactions. Items are ordered roughly by expected impact.

@@ -1,6 +1,6 @@
 # Country reporting after the RSS entry cap: 2026-09-13
 
-Related: [issue #7748](https://github.com/Eneja/penoptes/issues/7748). Follows the [regional feed expansion](2026-09-13-curated-country-coverage.md) and [country RSS recovery](2026-09-13-country-rss-recovery.md).
+Related: [issue #7748](https://github.com/Eneja/panoptes/issues/7748). Follows the [regional feed expansion](2026-09-13-curated-country-coverage.md) and [country RSS recovery](2026-09-13-country-rss-recovery.md).
 
 ## Finding and change
 

@@ -24,21 +24,21 @@ const mainSitemapUrls = sitemapUrls(
 // that produce them. That keeps the "every sitemap URL maps to exactly one
 // family" assertion honest for all three sitemaps in a bare checkout.
 const blogSitemapUrls = [
-  'https://app.penoptes.space/blog/',
+  'https://app.panoptes.space/blog/',
   ...readdirSync(repoUrl('blog-site/src/content/blog'))
     .filter((name) => name.endsWith('.md') || name.endsWith('.mdx'))
-    .map((name) => `https://app.penoptes.space/blog/${name.replace(/\.mdx?$/, '')}/`),
+    .map((name) => `https://app.panoptes.space/blog/${name.replace(/\.mdx?$/, '')}/`),
 ];
 
 const docsSitemapUrls = [
-  'https://app.penoptes.space/docs',
+  'https://app.panoptes.space/docs',
   ...readdirSync(repoUrl('docs'))
     .filter((name) => name.endsWith('.mdx'))
-    .map((name) => `https://app.penoptes.space/docs/${name.replace(/\.mdx$/, '')}`),
+    .map((name) => `https://app.panoptes.space/docs/${name.replace(/\.mdx$/, '')}`),
   ...readdirSync(repoUrl('docs'))
     .filter((name) => name.endsWith('.mdx'))
     .slice(0, 5)
-    .map((name) => `https://app.penoptes.space/docs/zh/${name.replace(/\.mdx$/, '')}`),
+    .map((name) => `https://app.panoptes.space/docs/zh/${name.replace(/\.mdx$/, '')}`),
 ];
 
 describe('seo url taxonomy', () => {
@@ -109,14 +109,14 @@ describe('seo url taxonomy', () => {
   });
 
   it('records a host dimension for apex and variant hosts', () => {
-    assert.equal(classifyUrl('https://app.penoptes.space/').hostClass, 'www');
-    assert.equal(classifyUrl('https://penoptes.space/mcp').hostClass, 'apex');
+    assert.equal(classifyUrl('https://app.panoptes.space/').hostClass, 'www');
+    assert.equal(classifyUrl('https://panoptes.space/mcp').hostClass, 'apex');
     assert.equal(
-      classifyUrl('https://tech.penoptes.space/dashboard').hostClass,
+      classifyUrl('https://tech.panoptes.space/dashboard').hostClass,
       'variant',
     );
     assert.equal(
-      classifyUrl('https://api.penoptes.space/openapi.json').hostClass,
+      classifyUrl('https://api.panoptes.space/openapi.json').hostClass,
       'variant',
     );
     for (const hostClass of new Set(
@@ -128,21 +128,21 @@ describe('seo url taxonomy', () => {
 
   it('separates render subresources, data files and feeds from HTML', () => {
     assert.equal(
-      classifyUrl('https://app.penoptes.space/docs/_next/static/chunks/main-abc123.js').kind,
+      classifyUrl('https://app.panoptes.space/docs/_next/static/chunks/main-abc123.js').kind,
       'subresource',
     );
     assert.equal(
-      classifyUrl('https://app.penoptes.space/docs/_next/static/css/app.css').kind,
+      classifyUrl('https://app.panoptes.space/docs/_next/static/css/app.css').kind,
       'subresource',
     );
     assert.equal(
-      classifyUrl('https://app.penoptes.space/api/openapi.json').kind,
+      classifyUrl('https://app.panoptes.space/api/openapi.json').kind,
       'data',
     );
-    assert.equal(classifyUrl('https://app.penoptes.space/sitemap.xml').kind, 'feed');
-    assert.equal(classifyUrl('https://app.penoptes.space/pricing.md').kind, 'markdown-twin');
-    assert.equal(classifyUrl('https://app.penoptes.space/llms.txt').kind, 'markdown-twin');
-    assert.equal(classifyUrl('https://app.penoptes.space/countries/france/').kind, 'html');
+    assert.equal(classifyUrl('https://app.panoptes.space/sitemap.xml').kind, 'feed');
+    assert.equal(classifyUrl('https://app.panoptes.space/pricing.md').kind, 'markdown-twin');
+    assert.equal(classifyUrl('https://app.panoptes.space/llms.txt').kind, 'markdown-twin');
+    assert.equal(classifyUrl('https://app.panoptes.space/countries/france/').kind, 'html');
   });
 
   it('files indexable landing locale prefixes with the homepage family', () => {
@@ -156,7 +156,7 @@ describe('seo url taxonomy', () => {
 
   it('refuses an unmapped path instead of bucketing it as other', () => {
     assert.throws(
-      () => classifyUrl('https://app.penoptes.space/totally-unmapped-surface/'),
+      () => classifyUrl('https://app.panoptes.space/totally-unmapped-surface/'),
       /does not map to a page family/,
     );
   });
@@ -171,17 +171,17 @@ describe('seo url taxonomy', () => {
 
 describe('URL taxonomy for rows Search Console reports', () => {
   it('files /favicon.ico with the site infrastructure', () => {
-    assert.equal(classifyUrl('https://app.penoptes.space/favicon.ico').family, 'site_infrastructure');
+    assert.equal(classifyUrl('https://app.panoptes.space/favicon.ico').family, 'site_infrastructure');
   });
 
   it('says a first-party subdomain has no family, not that it is outside the property', () => {
     assert.throws(
-      () => classifyUrl('https://status.penoptes.space/'),
-      (error) => /status\.penoptes\.space/.test(error.message)
+      () => classifyUrl('https://status.panoptes.space/'),
+      (error) => /status\.panoptes\.space/.test(error.message)
         && /no page family/.test(error.message)
         && !/outside/.test(error.message),
     );
-    assert.throws(() => classifyUrl('https://example.com/'), /outside the penoptes\.space property/);
+    assert.throws(() => classifyUrl('https://example.com/'), /outside the panoptes\.space property/);
   });
 
   it('reads an SVG content type as a subresource, not a feed', () => {
@@ -190,7 +190,7 @@ describe('URL taxonomy for rows Search Console reports', () => {
   });
 
   it('classifies /schema-feed.jsonl and application/x-ndjson as data, not html', () => {
-    const classified = classifyUrl('https://app.penoptes.space/schema-feed.jsonl');
+    const classified = classifyUrl('https://app.panoptes.space/schema-feed.jsonl');
     assert.equal(classified.family, 'site_infrastructure');
     assert.equal(classified.kind, 'data');
     assert.equal(kindForContentType('application/x-ndjson; charset=utf-8'), 'data');

@@ -15,7 +15,7 @@ export interface IntelBriefCitationSource {
   url?: string;
 }
 
-/** A Penoptes data point a claim cites as `[En]` (proto BriefEvidence). */
+/** A Panoptes data point a claim cites as `[En]` (proto BriefEvidence). */
 export interface IntelBriefEvidence {
   id: string;
   label?: string;
@@ -141,7 +141,7 @@ export function formatIntelBrief(
 }
 
 /**
- * Lists the Penoptes data points a brief cites, styled like the sources
+ * Lists the Panoptes data points a brief cites, styled like the sources
  * footer. Links go through sanitizeUrl; everything else is escaped text.
  */
 export function renderBriefEvidenceFooter(
@@ -163,7 +163,7 @@ export function renderBriefEvidenceFooter(
   }).join('');
   return `
     <details class="${escapeHtml(options.className ?? 'brief-sources')}">
-      <summary>Penoptes data (${items.length})</summary>
+      <summary>Panoptes data (${items.length})</summary>
       <ol>${rows}</ol>
     </details>`;
 }

@@ -132,7 +132,7 @@ function installFetchMock(payloads: LegPayloads = {}, failures: LegFailures = {}
 }
 
 function requestFor(path: string): Request {
-  return new Request(`https://penoptes.space${path}`, {
+  return new Request(`https://panoptes.space${path}`, {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   });
 }

@@ -4,8 +4,8 @@ const proxy = vi.hoisted(() => vi.fn());
 vi.mock('@/services/tauri-bridge', () => ({ proxyLocalApiRequest: proxy }));
 vi.mock('@/services/clerk', () => ({ getClerkToken: async () => null }));
 
-const API = 'https://api.penoptes.space';
-const ORIGIN = 'https://penoptes.space';
+const API = 'https://api.panoptes.space';
+const ORIGIN = 'https://panoptes.space';
 const PATH = '/api/version';
 const originalFetch = window.fetch;
 const state = window as unknown as Record<string, unknown>;
@@ -24,7 +24,7 @@ beforeEach(() => {
   vi.resetModules();
   proxy.mockReset();
   vi.stubEnv('VITE_WS_API_URL', API);
-  vi.stubGlobal('location', { hostname: 'penoptes.space', host: 'penoptes.space', protocol: 'https:', origin: ORIGIN, href: ORIGIN + '/' });
+  vi.stubGlobal('location', { hostname: 'panoptes.space', host: 'panoptes.space', protocol: 'https:', origin: ORIGIN, href: ORIGIN + '/' });
 });
 afterEach(() => {
   window.fetch = originalFetch;

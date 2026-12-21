@@ -40,7 +40,7 @@ const ERROR_COPY: Record<string, string> = {
   EMA_ISSUER_LIMIT: 'settings.account.enterpriseSeats.ema.errors.limit',
 };
 
-const EMA_GUIDE_URL = 'https://app.penoptes.space/docs/enterprise-managed-auth';
+const EMA_GUIDE_URL = 'https://app.panoptes.space/docs/enterprise-managed-auth';
 
 function errorMessage(err: unknown, fallbackKey: string): string {
   const kind = businessInviteErrorKind(err);

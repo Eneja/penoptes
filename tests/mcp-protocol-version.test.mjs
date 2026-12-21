@@ -20,7 +20,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 
 const VALID_KEY = 'wm_test_key_123';
-const BASE_URL = 'https://penoptes.space/mcp';
+const BASE_URL = 'https://panoptes.space/mcp';
 
 const originalEnv = { ...process.env };
 

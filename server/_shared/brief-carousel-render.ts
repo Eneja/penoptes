@@ -432,7 +432,7 @@ function buildThreads(env: Envelope): any {
           type: 'div',
           props: {
             style: { display: 'flex', justifyContent: 'space-between', borderBottom: `1px solid ${COLORS.sienna}40`, paddingBottom: 14, fontSize: 16, letterSpacing: '0.2em', textTransform: 'uppercase', color: COLORS.sienna, fontWeight: 600 },
-            children: [`· Penoptes Brief · ${data.issue} ·`, briefT(lang, 'carousel.digestOnDesk')],
+            children: [`· Panoptes Brief · ${data.issue} ·`, briefT(lang, 'carousel.digestOnDesk')],
           },
         },
         {

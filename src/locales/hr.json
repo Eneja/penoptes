@@ -41,12 +41,12 @@
     "phaseError": "Greška",
     "previewCheckingHeading": "Povezivanje graditelja widgeta",
     "previewReadyHeading": "Opiši widget koji želiš",
-    "previewFetchingHeading": "Preuzimanje uživo Penoptes podataka",
+    "previewFetchingHeading": "Preuzimanje uživo Panoptes podataka",
     "previewComposingHeading": "Sastavljanje rasporeda widgeta",
     "previewErrorHeading": "Prikaz treba pažnju",
     "previewCheckingCopy": "Provjeravamo tvoj ključ widgeta i dostupnost pozadine prije omogućavanja generiranja.",
     "previewReadyCopy": "Koristi primjer upita ili opiši točan direktan prikaz koji želiš. Prikaz će se ažurirati ovdje prije nego što ga spremiš.",
-    "previewFetchingCopy": "Agent poziva odobrene Penoptes krajnje točke i oblikuje skup podataka za widget.",
+    "previewFetchingCopy": "Agent poziva odobrene Panoptes krajnje točke i oblikuje skup podataka za widget.",
     "previewComposingCopy": "Prikaz se prikazuje s najnovijim uživo podacima i stilizacijom nadzorne ploče.",
     "previewErrorCopy": "Ispravi problem, zatim pokušaj ponovno. Tvoji postojeći widgeti nisu na udaru.",
     "createInteractive": "Kreiraj interaktivni widget",
@@ -832,7 +832,7 @@
         "configured": "Desktop postavke konfigurisane",
         "needsKeys": "Konfiguriši API ključeve da otključaš funkcije",
         "some": "Neke funkcije trebaju API ključeve",
-        "pro": "Penoptes Pro je aktivan"
+        "pro": "Panoptes Pro je aktivan"
       },
       "summary": {
         "desktop": "Desktop režim",
@@ -862,9 +862,9 @@
         "OLLAMA_API_URL": "npr. http://127.0.0.1:11434 (Ollama) ili http://127.0.0.1:1234/v1 (LM Studio) — OpenAI-kompatibilan endpoint.",
         "OLLAMA_MODEL": "npr. llama3.1:8b — tag modela za summarizaciju."
       },
-      "proCloud": "Značajke bez lokalnog API ključa koriste Penoptes cloud podatke.",
-      "skipSetupPro": "Preskoči postavu: prijavite se s Penoptes Pro za korištenje cloud podataka umjesto svojih API ključeva.",
-      "getPro": "Uzmi Penoptes Pro"
+      "proCloud": "Značajke bez lokalnog API ključa koriste Panoptes cloud podatke.",
+      "skipSetupPro": "Preskoči postavu: prijavite se s Panoptes Pro za korištenje cloud podataka umjesto svojih API ključeva.",
+      "getPro": "Uzmi Panoptes Pro"
     },
     "settingsWindow": {
       "shellTitle": "Postavke Svjetskog monitoringa",
@@ -890,7 +890,7 @@
         "apiKey": {
           "title": "Ključ za desktop",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
-          "description": "Za izdanja bez prijave. Pro: kreirajte ga u Settings → API Keys na webu; radi i s ključevima za API plan. Za vlastitu upotrebu; deljene ili javne instalacije trebaju API plan. Pomoć: penoptes.space/docs/api-keys"
+          "description": "Za izdanja bez prijave. Pro: kreirajte ga u Settings → API Keys na webu; radi i s ključevima za API plan. Za vlastitu upotrebu; deljene ili javne instalacije trebaju API plan. Pomoć: panoptes.space/docs/api-keys"
         },
         "dividerOr": "ILI",
         "register": {
@@ -1255,7 +1255,7 @@
       "storageUnavailable": "Reprodukcija nije dostupna jer ovaj preglednik blokira pohranu podataka web-mjesta. Dopustite podatke za ovu stranicu kako biste počeli spremati snimke stanja."
     },
     "pizzint": {
-      "indexSource": "Indeks: Penoptes",
+      "indexSource": "Indeks: Panoptes",
       "venueSource": "podaci o objektima:",
       "statusNormal": "NORMALNO",
       "statusNoData": "NEMA PODATAKA",
@@ -2118,7 +2118,7 @@
       "staleReport": "Zastarjelo izvješće",
       "reported": "Broj",
       "period": "Razdoblje",
-      "movementNote": "Svaki redak zadržava svoj izvor, datum izvješća i mjeru. Broj prisutnih osoba, dolasci i događaji granične kontrole različite su mjere. Izvori se mogu preklapati; ne zbrajajte njihove brojeve. Penoptes izvodi ovaj prikaz iz povezanih izvora; to ne podrazumijeva odobrenje pružatelja.",
+      "movementNote": "Svaki redak zadržava svoj izvor, datum izvješća i mjeru. Broj prisutnih osoba, dolasci i događaji granične kontrole različite su mjere. Izvori se mogu preklapati; ne zbrajajte njihove brojeve. Panoptes izvodi ovaj prikaz iz povezanih izvora; to ne podrazumijeva odobrenje pružatelja.",
       "recent": "Nedavno",
       "last30Days": "Posljednjih 30 dana",
       "newThisWeek": "Novo ovaj tjedan",
@@ -2634,7 +2634,7 @@
       "translate": "Prevedi"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Penoptes Analyst</strong> AI analitičar sa živim kontekstom kroz geopolitičke, tržišne, vojne i ekonomske domene. Pogonjen s Claude-om sa podacima u realnom vremenu ubrizganim iz aktivnih Penoptes feedova."
+      "infoTooltip": "<strong>Panoptes Analyst</strong> AI analitičar sa živim kontekstom kroz geopolitičke, tržišne, vojne i ekonomske domene. Pogonjen s Claude-om sa podacima u realnom vremenu ubrizganim iz aktivnih Panoptes feedova."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Pozicioniranje futures ugovora</strong> Tjedne neto pozicije komercijalnih trgovaca, velikih spekulanata i malih trgovaca za robe i financijske futures ugovore. Izvor je izvješće Komisije za trgovinu roba futures o obvezama trgovaca, objavljeno petkom."
@@ -2727,7 +2727,7 @@
       "infoTooltip": "<strong>Ekonomski kalendar</strong> Zakazana makroekonomska objavljivanja: indeks cijena potrošačkih dobara, plaće izvan poljoprivrede, bruto domaći proizvod, indeks upravitelja nabave i odluke centralnih banaka. Prikazuje prognozu u odnosu na stvarne vrijednosti u odnosu na prethodnje. Događaji visoke važnosti su istaknutí. Izvor: pružatelji ekonomskih podataka."
     },
     "fsi": {
-      "infoTooltip": "<strong>Indikator financijskog stresa</strong> Penoptes omjer visokorentabilnog kredita i dugoročnih trezorskih obveznica, prilagođen za volatilnost dionica i raspon visokorentabilnog kredita: (HYG / TLT) / (VIX × raspon visokorentabilnog kredita / 100). Ovo nije indeks financijskog stresa Kansas City Feda. Vrijednost od 1,5 ili viša označava nizak stress; ispod 0,3 je visok stress.",
+      "infoTooltip": "<strong>Indikator financijskog stresa</strong> Panoptes omjer visokorentabilnog kredita i dugoročnih trezorskih obveznica, prilagođen za volatilnost dionica i raspon visokorentabilnog kredita: (HYG / TLT) / (VIX × raspon visokorentabilnog kredita / 100). Ovo nije indeks financijskog stresa Kansas City Feda. Vrijednost od 1,5 ili viša označava nizak stress; ispod 0,3 je visok stress.",
       "title": "Indikator financijskog stresa",
       "usFsiValue": "Vrijednost indeksa financijskog stresa SAD-a",
       "asOf": "na dan {{date}}",
@@ -2815,7 +2815,7 @@
       "infoTooltip": "<strong>Makroekonomski indikatori</strong> SAD, eurozona i kineski indikatori cijena, aktivnosti, politike i valuta. Kina zahtijeva trenutnu pokrivenost. Svaki prikaz pokazuje svoj izvor i datum promatranja."
     },
     "monitors": {
-      "infoTooltip": "<strong>Keyword Monitors</strong> Dodajte bilo koji pojam kako biste pratili živu spomenuću vijesti na svim Penoptes izvorima. Rezultati se ažuriraju u realnom vremenu dok se upareni članci primaju."
+      "infoTooltip": "<strong>Keyword Monitors</strong> Dodajte bilo koji pojam kako biste pratili živu spomenuću vijesti na svim Panoptes izvorima. Rezultati se ažuriraju u realnom vremenu dok se upareni članci primaju."
     },
     "renewable": {
       "infoTooltip": "<strong>Obnovljiva energija</strong> Udio proizvodnje električne energije iz obnovljivih izvora po regiji i godini, te instalirani kapacitet SAD-a za solarnu energiju, vjetar i ugljen (MW). Izvori: Svjetska banka (EG.ELC.RNEW.ZS) i Američka administracija za energetske informacije."
@@ -2838,7 +2838,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Dnevni AI-briefinzi putem e-maila ili Slacka",
-      "tagline": "plus Penoptes Analyst, pravila upozorenja i MCP za Claude",
+      "tagline": "plus Panoptes Analyst, pravila upozorenja i MCP za Claude",
       "cta": "Unesite pristupni kod →",
       "dismiss": "Odbaci",
       "promoBadge": "PRISTUP",
@@ -2856,7 +2856,7 @@
       "refreshStatus": "Osvježi status",
       "renewalFailedDesc": "Nismo mogli potvrditi vaš pristup. Unesite pristupni kod ili se obratite podršci ako se problem nastavi.",
       "manageBilling": "Unesite pristupni kod",
-      "lapsedDesc": "Vaš pristup Penoptesu je završio. Unesite pristupni kod kako biste ponovno dobili pristup.",
+      "lapsedDesc": "Vaš pristup Panoptesu je završio. Unesite pristupni kod kako biste ponovno dobili pristup.",
       "resubscribe": "Unesite pristupni kod",
       "billingEmailBouncedMessage": "E-poruke za naplatu na {{email}} vraćaju se kao neisporučene. Ažurirajte e-adresu za naplatu kako biste primali račune i obavijesti o plaćanju.",
       "fixBillingEmail": "Ispravi e-adresu za naplatu",
@@ -2925,7 +2925,7 @@
           }
         },
         "about": {
-          "heading": "Još jedno: čemu ćete koristiti Penoptes?",
+          "heading": "Još jedno: čemu ćete koristiti Panoptes?",
           "body": "Tri brza odgovora pomoći će nam da gradimo prave alate za vas. Preskočite sve koje želite.",
           "confirmCta": "Spremi moje odgovore",
           "confirming": "Spremanje…",
@@ -3352,7 +3352,7 @@
       "global": "Globalni mjesečni indeks FAO-a"
     },
     "aboutYou": {
-      "title": "Pomozite nam graditi Penoptes za vas",
+      "title": "Pomozite nam graditi Panoptes za vas",
       "ariaLabel": "O vama",
       "progress": "{{current}} od {{total}}",
       "skip": "Preskoči",
@@ -3364,7 +3364,7 @@
       "thanks": "Hvala. Ovo nam pomaže odlučiti što dalje graditi.",
       "questions": {
         "primaryUse": {
-          "label": "Za što primarno koristite Penoptes?",
+          "label": "Za što primarno koristite Panoptes?",
           "options": {
             "news": "Vijesti i svjetski eventi",
             "markets": "Tržišta i trgovanje",
@@ -3406,13 +3406,13 @@
           }
         },
         "alternative": {
-          "label": "Što biste koristili da Penoptes ne postoji?",
+          "label": "Što biste koristili da Panoptes ne postoji?",
           "placeholder": "Opcionalno"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Vam se sviđa Penoptes?",
+      "title": "Vam se sviđa Panoptes?",
       "body": "Zvijezda na GitHubu pomaže drugim ljudima da ga pronađu.",
       "star": "Daj zvijezdu na GitHubu",
       "dismiss": "Odbaci i ne pitaj ponovno"
@@ -3576,7 +3576,7 @@
       "loadingStories": "Učitavanje izvještavanja iz kanala vijesti…",
       "noStories": "Nijedna vijest još nema izvještaje 3 ili više medija.",
       "storyMethodCluster": "Svaka vijest grupira naslove iz jednog klastera vijesti. Prikazuju se samo vijesti o kojima su izvijestila 3 ili više različitih medija.",
-      "storyMethodGroups": "Grupe medija potječu s provjerenog popisa izvora Penoptesa: najprije povezanost s državom, zatim vrsta medija.",
+      "storyMethodGroups": "Grupe medija potječu s provjerenog popisa izvora Panoptesa: najprije povezanost s državom, zatim vrsta medija.",
       "storyMethodNoCoverage": "„Bez izvještaja” navodi grupe koje su izvijestile o drugim aktualnim vijestima, ali ne o ovoj.",
       "storyMethodWording": "„Drukčija formulacija” označava naslov s nekoliko riječi koje nijedan drugi medij nije upotrijebio za istu vijest. Uspoređuju se samo naslovi na glavnom jeziku vijesti.",
       "coveredBy": "Izvijestili",
@@ -3765,7 +3765,7 @@
         "copied": "Kopirano.",
         "copyFailed": "Kopiranje neuspješno. Odaberi tekst da ga kopiraš."
       },
-      "firstSeenNote": "Ovo je najraniji dostupan datum indikatora dostupan kroz feedove ili Penoptes promatranja; može se razlikovati od datuma navedenog izvora."
+      "firstSeenNote": "Ovo je najraniji dostupan datum indikatora dostupan kroz feedove ili Panoptes promatranja; može se razlikovati od datuma navedenog izvora."
     },
     "nuclear": {
       "types": {
@@ -4911,9 +4911,9 @@
     "followGlobalFontScale": "Koristi globalnu postavku",
     "selfHostKey": {
       "heading": "Ključ za radnu površinu",
-      "description": "Otključajte Pro na ovoj kontrolnoj ploči pomoću vlastitog ključa za radnu površinu. Kreirajte ga na penoptes.space u Settings → API Keys → Create desktop key.",
-      "relay": "Ključ ide na server ove instalacije, koji prosljeđuje vaše Pro zahtjeve servisu Penoptes. Korištenje se broji prema dopuštenom opsegu ključa vaše radne površine, kao i u aplikaciji za radnu površinu.",
-      "trust": "Ako neko drugo upravlja ovom instalacijom, kreirajte joj zaseban ključ za radnu površinu. Možete ga opozvati na penoptes.space u bilo kojem trenutku.",
+      "description": "Otključajte Pro na ovoj kontrolnoj ploči pomoću vlastitog ključa za radnu površinu. Kreirajte ga na panoptes.space u Settings → API Keys → Create desktop key.",
+      "relay": "Ključ ide na server ove instalacije, koji prosljeđuje vaše Pro zahtjeve servisu Panoptes. Korištenje se broji prema dopuštenom opsegu ključa vaše radne površine, kao i u aplikaciji za radnu površinu.",
+      "trust": "Ako neko drugo upravlja ovom instalacijom, kreirajte joj zaseban ključ za radnu površinu. Možete ga opozvati na panoptes.space u bilo kojem trenutku.",
       "inputLabel": "Ključ za radnu površinu",
       "placeholder": "wm_…",
       "save": "Spremi ključ",
@@ -4928,7 +4928,7 @@
       "insecure": "Ova stranica ne koristi HTTPS, pa će ključ putovati mrežom nešifriran.",
       "insecureConfirm": "Ova stranica ne koristi HTTPS, pa će ključ putovati mrežom nešifriran. Pošaljite ga samo na mreži kojoj vjerujete.",
       "insecureConfirmButton": "Pošalji ključ",
-      "staleNote": "Zadnja provjera nije mogla dosegnuti Penoptes.",
+      "staleNote": "Zadnja provjera nije mogla dosegnuti Panoptes.",
       "disabled": "Operator ove instalacije je isključio ključeve za radnu površinu.",
       "state": {
         "none": "Nema ključa",
@@ -4945,9 +4945,9 @@
         "active": "Pro je otključan u ovom pregledniku.",
         "invalid": "Ovaj ključ nije valjan ili je opozvan.",
         "not_desktop_key": "Ovo je API ključ. Umjesto toga koristite ključ za radnu površinu.",
-        "over_cap": "Račun ima više ključeva za radnu površinu nego što plan dozvoljava. Opozvite jedan na penoptes.space.",
+        "over_cap": "Račun ima više ključeva za radnu površinu nego što plan dozvoljava. Opozvite jedan na panoptes.space.",
         "lapsed": "Plan Pro za ovaj račun nije aktivan.",
-        "unavailable": "Nije moguće dosegnuti Penoptes kako bi se provjerio ovaj ključ. Pokušajte ponovno kasnije."
+        "unavailable": "Nije moguće dosegnuti Panoptes kako bi se provjerio ovaj ključ. Pokušajte ponovno kasnije."
       }
     },
     "productAnalytics": "Analitika proizvoda",
@@ -4955,7 +4955,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Zahtijeva ključ Penoptes licence",
+    "lockedDesc": "Zahtijeva ključ Panoptes licence",
     "signInToUnlock": "Prijavite se da biste otključali premium značajke",
     "signIn": "Prijavite se za Otključavanje",
     "upgradeDesc": "Unesite pristupni kod za potpun pristup premium analitici",
@@ -5100,7 +5100,7 @@
       "hotspots": {
         "category": "Vijesti / žarišta",
         "purpose": "Ističe praćena geopolitička žarišta i podiže im razinu kad se poklope povezane vijesti i signali eskalacije.",
-        "source": "Registar žarišta Penoptes, obavještajni podaci vijesti RSS/GDELT, ocjena eskalacije žarišta, vojna aktivnost i kontekst nestabilnosti države.",
+        "source": "Registar žarišta Panoptes, obavještajni podaci vijesti RSS/GDELT, ocjena eskalacije žarišta, vojna aktivnost i kontekst nestabilnosti države.",
         "freshness": "Položaji žarišta su kurirani i statični. Ažurnost kanala vijesti prati se zasebno. Razine žarišta ponovno se računaju kad se osvježe kanali vijesti nadzorne ploče, otprilike svakih 10 minuta. Obavještajni podaci GDELT imaju dulji proračun punjenja i predmemorije.",
         "confidence": "Korisno kao znak za prvo razvrstavanje. Bez otvaranja temeljnih vijesti i konteksta države to nije tvrdnja za citiranje.",
         "limitations": {
@@ -5147,7 +5147,7 @@
       "conflicts": {
         "category": "Konflikt",
         "purpose": "Prikazuje kurirane zone sukoba i prekrivanja geopolitičkih granica, da se živi signali smjeste u poznata bojišta.",
-        "source": "Registar zona sukoba Penoptes, kontekst sukoba UCDP/ACLED i dokumentirani metapodaci granica, poput korejske DMZ.",
+        "source": "Registar zona sukoba Panoptes, kontekst sukoba UCDP/ACLED i dokumentirani metapodaci granica, poput korejske DMZ.",
         "freshness": "Osnovne zone su kurirane i statične. Dinamični događaji sukoba prate se zasebno kroz kanale ACLED/UCDP i signale ispravnosti.",
         "confidence": "Dobro za geografsku orijentaciju. Samo po sebi ne potvrđuje incident u stvarnom vremenu.",
         "limitations": {
@@ -5180,7 +5180,7 @@
       "ais": {
         "category": "Pomorstvo",
         "purpose": "Prikazuje gustoću plovila i signale poremećaja AIS oko strateških voda i uskih grla.",
-        "source": "Snimke releja AISStream, pomorska usluga Penoptes i klasifikatori poremećaja uskih grla.",
+        "source": "Snimke releja AISStream, pomorska usluga Panoptes i klasifikatori poremećaja uskih grla.",
         "freshness": "Snimke releja AIS ponovno se grade svakih 5 sekundi prema zadanim postavkama. Poslužitelj može držati osnovnu snimku gustoće 5 minuta. Sloj je isključen ili zastario kad nema vjerodajnica releja ili veze.",
         "confidence": "Korisno za prosijavanje pomorskih anomalija. AIS prijavljuju sama plovila i brodovi mogu ugasiti odašiljanje.",
         "limitations": {
@@ -5197,7 +5197,7 @@
       "tradeRoutes": {
         "category": "Pomorstvo",
         "purpose": "Crta glavne kontejnerske, energetske i rasute rute kroz strateška uska grla, da se mogu pratiti putovi poremećaja.",
-        "source": "Registar trgovačkih ruta Penoptes te status uskih grla opskrbnog lanca i sažeci tranzita.",
+        "source": "Registar trgovačkih ruta Panoptes te status uskih grla opskrbnog lanca i sažeci tranzita.",
         "freshness": "Geometrija ruta je statična. Status uskih grla održava se upitom svakih 6 minuta. Sažeci tranzita osvježavaju se svakih 10 minuta kroz predmemoriju opskrbnog lanca i putove releja.",
         "confidence": "Dobro kao kontekst izloženosti na razini rute. To nije kanal usmjeravanja pojedinog broda.",
         "limitations": {
@@ -5251,7 +5251,7 @@
       "weather": {
         "category": "Vrijeme",
         "purpose": "Prikazuje aktivna službena upozorenja na opasne vremenske prilike nacionalnih meteoroloških službi, spojena u jedan kanal weather:alerts:v1.",
-        "source": "National Weather Service Sjedinjenih Država (NWS), Environment and Climate Change Canada (ECCC) i agregacija CAP središta WMO Severe Weather Information Centre (SWIC), punjeni preko releja Penoptes.",
+        "source": "National Weather Service Sjedinjenih Država (NWS), Environment and Climate Change Canada (ECCC) i agregacija CAP središta WMO Severe Weather Information Centre (SWIC), punjeni preko releja Panoptes.",
         "freshness": "Upozorenja NWS, ECCC i SWIC relej puni svakih 15 minuta i prati ih prema proračunu ažurnosti od 45 minuta.",
         "confidence": "Mjerodavno za upozorenja koja izdaju uključene nacionalne službe, uz ogradu vremena objave na izvoru. NWS i ECCC crtaju se kao poligoni. Geokodirana upozorenja SWIC crtaju se u centroidu države službe koja ih izdaje, s izričitom oznakom preciznosti.",
         "limitations": {
@@ -5268,7 +5268,7 @@
       "canadaRoads": {
         "category": "Promet",
         "purpose": "Prikazuje službene cestovne događaje, upozorenja, stanja, zatvaranja, radove i opasnosti u podržanim kanadskim nadležnostima.",
-        "source": "Pokrajinski kanali Ontario 511, Alberta 511 i Manitoba 511, City of Toronto Road Restrictions i DriveBC Open511, punjeni preko Penoptes.",
+        "source": "Pokrajinski kanali Ontario 511, Alberta 511 i Manitoba 511, City of Toronto Road Restrictions i DriveBC Open511, punjeni preko Panoptes.",
         "freshness": "Ontario 511, Alberta 511 i Manitoba 511 pune se svakih 15 minuta i prate se prema proračunu ažurnosti od 45 minuta. Ograničenja u Torontu pune se svaka 2 sata. DriveBC Open511 puni se svakih 30 minuta.",
         "confidence": "Mjerodavno za podržane pokrajinske i gradske izdavače, uz ogradu vremena objave na izvoru i mapirane geometrije.",
         "limitations": {
@@ -5333,7 +5333,7 @@
       "waterways": {
         "category": "Pomorstvo",
         "purpose": "Označuje strateške plovne putove i uska grla, da se signali poremećaja čitaju na pozadini fiksne pomorske geografije.",
-        "source": "Registar strateških plovnih putova Penoptes s prekrivanjima statusa uskih grla opskrbnog lanca iz AIS, upozorenja NGA i kanala izvedenih iz PortWatch.",
+        "source": "Registar strateških plovnih putova Panoptes s prekrivanjima statusa uskih grla opskrbnog lanca iz AIS, upozorenja NGA i kanala izvedenih iz PortWatch.",
         "freshness": "Položaji plovnih putova su statični. Živi status uskih grla održava se upitom svakih 6 minuta. Sažeci tranzita osvježavaju se svakih 10 minuta kad je put releja i PortWatch ispravan.",
         "confidence": "Visoka za fiksnu geografiju. Pouzdanost živog poremećaja ovisi o popratnim kanalima AIS, NGA i PortWatch.",
         "limitations": {
@@ -5350,7 +5350,7 @@
       "ciiChoropleth": {
         "category": "Rizik države",
         "purpose": "Boji države prema trenutačnom rezultatu Indeksa nestabilnosti zemlje, za široko prvo razvrstavanje strateškog rizika.",
-        "source": "Usluga bodovanja Indeksa nestabilnosti zemlje u Penoptesu koristi signale sukoba, nemira, upozorenja, kibera, praćenja brodova, zrakoplovstva, prirodnih događaja i vijesti.",
+        "source": "Usluga bodovanja Indeksa nestabilnosti zemlje u Panoptesu koristi signale sukoba, nemira, upozorenja, kibera, praćenja brodova, zrakoplovstva, prirodnih događaja i vijesti.",
         "freshness": "Predmemorija rezultata rizika održava se upitom svakih 8 minuta. seed-meta i health.riskScores pokazuju stanje uživo, zastarjelo, djelomično ili pogoršano prema proračunu ažurnosti od 30 minuta.",
         "confidence": "To je složeni signal modela. Nije službena ocjena države ni prognoza vjerojatnosti.",
         "limitations": {
@@ -5383,7 +5383,7 @@
       "cyberIncidents": {
         "category": "Kiber",
         "purpose": "Označava svaku zemlju u kojoj je prijavljen napad na organizaciju u posljednjih 7 dana: curenja podataka, ransomware, DDoS napadi i upadi. Oznaka je žrtva, nikada napadač.",
-        "source": "Naslovi iz sažetka vijesti Penoptesa klasificirani kao kibernetski. Jezični model utvrđuje žrtvu, njezinu zemlju i vrstu napada, a svaka oznaka vodi na naslove iz kojih je nastala.",
+        "source": "Naslovi iz sažetka vijesti Panoptesa klasificirani kao kibernetski. Jezični model utvrđuje žrtvu, njezinu zemlju i vrstu napada, a svaka oznaka vodi na naslove iz kojih je nastala.",
         "freshness": "Izdvaja se svakih 30 minuta iz trenutačnog sažetka vijesti. Incident ostaje 7 dana nakon zadnje prijave.",
         "confidence": "Dobro za pregled organizacija i zemalja koje su u vijestima kao žrtve. Prijava se zadržava samo kada se imenovana žrtva pojavljuje u naslovu ili njegovu sažetku.",
         "limitations": {
@@ -5450,9 +5450,9 @@
     "title": "Instaliraj aplikaciju",
     "share": "U Safariju dodirnite Dijeli (kvadrat sa strelicom prema gore). Možda prvo trebate otvoriti izbornik Više.",
     "add": "Odaberite Dodaj na početni zaslon.",
-    "confirm": "Dodirnite Dodaj i otvorite Penoptes s početnog zaslona.",
+    "confirm": "Dodirnite Dodaj i otvorite Panoptes s početnog zaslona.",
     "close": "Zatvori",
-    "alertsHint": "Instalirajte Penoptes na početni zaslon kako biste primali upozorenja na ovom iPhoneu ili iPadu.",
+    "alertsHint": "Instalirajte Panoptes na početni zaslon kako biste primali upozorenja na ovom iPhoneu ili iPadu.",
     "how": "Kako instalirati"
   },
   "teamDashboards": {
@@ -5712,7 +5712,7 @@
       "placeholder": "Mjesto ili 25.11, 55.14",
       "submit": "Traži",
       "locate": "Moja lokacija",
-      "hint": "Upisane koordinate i vaša lokacija nikada se ne šalju na Penoptes. Upisana imena mjesta šalju se na Penoptes i OpenStreetMap Nominatim.",
+      "hint": "Upisane koordinate i vaša lokacija nikada se ne šalju na Panoptes. Upisana imena mjesta šalju se na Panoptes i OpenStreetMap Nominatim.",
       "results": "Mjesta",
       "searching": "Traženje…",
       "tooShort": "Unesite najmanje dva znaka ili koordinate poput 25.11, 55.14.",
@@ -5914,7 +5914,7 @@
     "privacy": {
       "line": "Vaša točka ide samo u arhive slika.",
       "more": "Pojedinosti",
-      "body": "Prolasci se izračunavaju na ovom uređaju. Za pronalaženje slika vaš preglednik šalje točku izravno servisima Earth Search, Planetary Computer, NASA GIBS i EUMETSAT; Penoptes je ne prima. Na praćenoj lokaciji Penoptes se traži dnevni zapis te lokacije prema njezinu ID-u, a ne prema vašoj točki. Upisani naziv mjesta šalje se servisima Penoptes i OpenStreetMap Nominatim radi pronalaženja. Dijeljene poveznice čuvaju dva decimalna mjesta (0,01°)."
+      "body": "Prolasci se izračunavaju na ovom uređaju. Za pronalaženje slika vaš preglednik šalje točku izravno servisima Earth Search, Planetary Computer, NASA GIBS i EUMETSAT; Panoptes je ne prima. Na praćenoj lokaciji Panoptes se traži dnevni zapis te lokacije prema njezinu ID-u, a ne prema vašoj točki. Upisani naziv mjesta šalje se servisima Panoptes i OpenStreetMap Nominatim radi pronalaženja. Dijeljene poveznice čuvaju dva decimalna mjesta (0,01°)."
     },
     "sources": {
       "heading": "Izvori ({{count}})",
@@ -6048,7 +6048,7 @@
       "map": "Davatelj, tema i globus",
       "ai": "Modeli, memorija i okviri",
       "video": "Kvaliteta i automatska reprodukcija",
-      "apiKeys": "Ključevi za Penoptes API",
+      "apiKeys": "Ključevi za Panoptes API",
       "embeds": "Widgeti za vašu stranicu",
       "aiAgents": "Povezani MCP klijenti",
       "about": "Veze stranica, uvjeti korištenja i privatnost"
@@ -6085,16 +6085,16 @@
         "desc": "Nismo mogli provjeriti vaš trenutni plan. Pokušajte ponovno ili pogledajte planove u novoj kartici."
       },
       "free": {
-        "heading": "Penoptes Besplatno",
+        "heading": "Panoptes Besplatno",
         "desc": "Vaš trenutni plan je Besplatno. Unesite pristupni kod za sve panele, AI analizu i prioritetno osvježavanje podataka."
       },
       "portal": {
         "openFailed": "Portal za naplatu nije moguće otvoriti. Omogućite skočne prozore i pokušajte ponovno.",
-        "unavailable": "Portal za naplatu nije dostupan. Pošaljite e-poštu na support@penoptes.space za pomoć."
+        "unavailable": "Portal za naplatu nije dostupan. Pošaljite e-poštu na support@panoptes.space za pomoć."
       },
       "deletion": {
         "heading": "Brisanje računa",
-        "desc": "Trajno izbrišite ovaj Penoptes račun. Pristup odmah prestaje. API ključevi, ključevi za ugrađivanje i MCP tokeni prestaju raditi. Zapisi o naplati potrebni za računovodstvo, sporove i zakonite zahtjeve čuvaju se zajedno s kontaktnim podacima kupca koje sadrže; u njima se više ne navodi vaš račun za prijavu, no zapisnici webhookova pružatelja usluge plaćanja zapisani prije brisanja zadržavaju identifikatore s kojima su isporučeni. Postavke nadzorne ploče i tajne desktop aplikacije u sustavskom privjesku ključeva (Keychain) na ovom uređaju ne brišu se na daljinu.",
+        "desc": "Trajno izbrišite ovaj Panoptes račun. Pristup odmah prestaje. API ključevi, ključevi za ugrađivanje i MCP tokeni prestaju raditi. Zapisi o naplati potrebni za računovodstvo, sporove i zakonite zahtjeve čuvaju se zajedno s kontaktnim podacima kupca koje sadrže; u njima se više ne navodi vaš račun za prijavu, no zapisnici webhookova pružatelja usluge plaćanja zapisani prije brisanja zadržavaju identifikatore s kojima su isporučeni. Postavke nadzorne ploče i tajne desktop aplikacije u sustavskom privjesku ključeva (Keychain) na ovom uređaju ne brišu se na daljinu.",
         "dialogTitle": "Obrisati ovaj račun?",
         "dialogCopy": "Ovo se ne može poništiti. Pristup prestaje, ključevi odmah prestaju raditi, a zapisi o naplati čuvaju se za računovodstvo, sporove i zakonite zahtjeve — uključujući kontaktne podatke koje sadrže. Nakon toga se odjavite na drugim uređajima i izbrišite podatke web-mjesta na ovom uređaju — poslužitelj do njih ne može doći.",
         "phraseLabel": "Upišite {{phrase}} za potvrdu",
@@ -6175,7 +6175,7 @@
           "statusOff": "Isključeno",
           "turnOn": "Uključi",
           "turnOff": "Isključi",
-          "description": "S Enterprise Managed Auth sustavom, članovi vaše Claude organizacije povezuju Penoptes u Claude-u bez zasebne prijave. Samo prijave izdane od Claude-a; članovi dobivaju pristup samo za čitanje.",
+          "description": "S Enterprise Managed Auth sustavom, članovi vaše Claude organizacije povezuju Panoptes u Claude-u bez zasebne prijave. Samo prijave izdane od Claude-a; članovi dobivaju pristup samo za čitanje.",
           "setupGuide": "Vodič za postavljanje",
           "tenantId": "ID najmoprimca",
           "copy": "Kopiraj",
@@ -6222,10 +6222,10 @@
         "cancelScheduledBody": "Vaša pretplata Pro Mjesečno otkazat će se na kraju ovog razdoblja. Najprije je ponovno aktivirajte u portalu za naplatu, a zatim prijeđite na Pro Godišnje.",
         "openPortal": "Otvorite portal za naplatu",
         "failedTitle": "Prijelaz nije potvrđen",
-        "failedBody": "Nismo mogli potvrditi prijelaz. Prije ponovnog pokušaja provjerite svoj plan u portalu za naplatu ili pošaljite e-poštu na support@penoptes.space.",
+        "failedBody": "Nismo mogli potvrditi prijelaz. Prije ponovnog pokušaja provjerite svoj plan u portalu za naplatu ili pošaljite e-poštu na support@panoptes.space.",
         "accountChangedTitle": "Račun je promijenjen",
         "accountChangedBody": "Nakon ovog izračuna promijenili ste račun. Ponovno započnite prijelaz s računa koji želite prebaciti na Pro Godišnje.",
-        "unavailable": "Trenutačno ne možemo izračunati cijenu prijelaza. Pokušajte ponovno za nekoliko minuta ili pošaljite e-poštu na support@penoptes.space.",
+        "unavailable": "Trenutačno ne možemo izračunati cijenu prijelaza. Pokušajte ponovno za nekoliko minuta ili pošaljite e-poštu na support@panoptes.space.",
         "declinedTitle": "Plaćanje odbijeno",
         "declinedBody": "Vaše plaćanje je odbijeno i vaš plan se nije promijenio. Ažurirajte svoju metodu plaćanja u portalu za naplatu, zatim pokušajte ponovno."
       },

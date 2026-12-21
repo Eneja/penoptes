@@ -242,7 +242,7 @@ func TestUserAgentCarriesVersion(t *testing.T) {
 	if !strings.HasPrefix(UserAgent, "worldmonitor-go/") || !strings.Contains(UserAgent, Version) {
 		t.Fatalf("UserAgent = %q", UserAgent)
 	}
-	if !strings.Contains(UserAgent, "+https://penoptes.space") {
+	if !strings.Contains(UserAgent, "+https://panoptes.space") {
 		t.Fatalf("UserAgent must reference the product domain: %q", UserAgent)
 	}
 }

@@ -1428,7 +1428,7 @@ describe("portal CTA fallback", () => {
       });
       expect(result).toEqual({ sent: true });
       const html = resendSends(fetchMock)[0]!.html;
-      expect(html).toContain('href="https://app.penoptes.space/api/customer-portal"');
+      expect(html).toContain('href="https://app.panoptes.space/api/customer-portal"');
       expect(html).not.toContain("?t=");
       expect(logs.some((line) => typeof line === "string" && line.includes("portal token sign failed"))).toBe(true);
     } finally {
@@ -1442,7 +1442,7 @@ describe("day-0 copy", () => {
     const ended = buildDunningEmail(
       "dunning_day0",
       "Pro (Monthly)",
-      "https://app.penoptes.space/api/customer-portal",
+      "https://app.panoptes.space/api/customer-portal",
       Date.now() - DAY_MS,
     );
     expect(ended.subject).toContain("restore access");
@@ -1451,7 +1451,7 @@ describe("day-0 copy", () => {
   });
 
   test("ended access day-3 and day-7 do not promise access until the period ends", () => {
-    const ctaUrl = "https://app.penoptes.space/api/customer-portal";
+    const ctaUrl = "https://app.panoptes.space/api/customer-portal";
     const ended = Date.now() - DAY_MS;
     const day3 = buildDunningEmail("dunning_day3", "Pro (Monthly)", ctaUrl, ended);
     const day7 = buildDunningEmail("dunning_day7", "Pro (Monthly)", ctaUrl, ended);
@@ -1466,7 +1466,7 @@ describe("day-0 copy", () => {
   });
 
   test("day-6 and day-14 are reminders; only day-21 is the final notice", () => {
-    const ctaUrl = "https://app.penoptes.space/api/customer-portal";
+    const ctaUrl = "https://app.panoptes.space/api/customer-portal";
     const covered = Date.now() + 3 * DAY_MS;
     const ended = Date.now() - DAY_MS;
     for (const accessUntil of [covered, ended]) {
@@ -1491,7 +1491,7 @@ describe("day-0 copy", () => {
   });
 
   test("retired day-10, day-18 and day-25 still render cleanly for in-flight sends", () => {
-    const ctaUrl = "https://app.penoptes.space/api/customer-portal";
+    const ctaUrl = "https://app.panoptes.space/api/customer-portal";
     const covered = Date.now() + 3 * DAY_MS;
     const ended = Date.now() - DAY_MS;
     for (const accessUntil of [covered, ended]) {
@@ -1506,7 +1506,7 @@ describe("day-0 copy", () => {
   });
 
   test("comp-covered access after the paid period does not cite the paid period", () => {
-    const ctaUrl = "https://app.penoptes.space/api/customer-portal";
+    const ctaUrl = "https://app.panoptes.space/api/customer-portal";
     const accessUntil = Date.now() + 20 * DAY_MS;
     const paidUntil = Date.now() - DAY_MS;
     const day3 = buildDunningEmail("dunning_day3", "Pro (Monthly)", ctaUrl, accessUntil, paidUntil);
@@ -1523,7 +1523,7 @@ describe("day-0 copy", () => {
     const covered = buildDunningEmail(
       "dunning_day0",
       "Pro (Monthly)",
-      "https://app.penoptes.space/api/customer-portal",
+      "https://app.panoptes.space/api/customer-portal",
       Date.now() + 3 * DAY_MS,
     );
     expect(covered.subject).toContain("access continues");
@@ -1575,7 +1575,7 @@ describe("bounced billing email → login email fallback", () => {
     expect(sends[0]!.to).toEqual([LOGIN_EMAIL]);
     expect(sends[0]!.html).toContain(TYPO_EMAIL);
     expect(sends[0]!.html).toContain("bounced");
-    expect(sends[0]!.html).toContain("update your billing email in Penoptes Settings");
+    expect(sends[0]!.html).toContain("update your billing email in Panoptes Settings");
 
     const rows = await ledgerRows(t);
     expect(rows).toHaveLength(1);
@@ -1789,7 +1789,7 @@ describe("bounced billing email → login email fallback", () => {
     const email = buildDunningEmail(
       "dunning_day0",
       "Pro (Monthly)",
-      "https://app.penoptes.space/api/customer-portal",
+      "https://app.panoptes.space/api/customer-portal",
       Date.now() + 3 * DAY_MS,
       undefined,
       undefined,
@@ -1836,7 +1836,7 @@ describe("hard-decline detection and copy", () => {
   });
 
   test("hard-decline copy explicitly says automatic retries won't work and asks for a new payment method", () => {
-    const ctaUrl = "https://app.penoptes.space/api/customer-portal";
+    const ctaUrl = "https://app.panoptes.space/api/customer-portal";
     const covered = Date.now() + 3 * DAY_MS;
     const ended = Date.now() - DAY_MS;
     for (const accessUntil of [covered, ended]) {
@@ -2031,7 +2031,7 @@ describe("hard-decline detection and copy", () => {
     expect(result).toEqual({ sent: true });
     const sends = resendSends(fetchMock);
     expect(sends).toHaveLength(1);
-    expect(sends[0]!.subject).toContain("Your Penoptes payment failed");
+    expect(sends[0]!.subject).toContain("Your Panoptes payment failed");
     expect(sends[0]!.html).not.toMatch(/automatic retries won't/);
   });
 
@@ -2095,7 +2095,7 @@ describe("hard-decline detection and copy", () => {
   );
 
   test("day-6 and hard day-0 cite the subscription deadline (paidUntil) when comp coverage extends further", () => {
-    const ctaUrl = "https://app.penoptes.space/api/customer-portal";
+    const ctaUrl = "https://app.panoptes.space/api/customer-portal";
     const graceEnd = Date.now() + 1 * DAY_MS;
     const compEnd = Date.now() + 45 * DAY_MS;
     const graceStr = formatAccessEndDate(graceEnd);

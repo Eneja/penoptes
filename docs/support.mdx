@@ -1,24 +1,24 @@
 ---
 title: "Support & Contact"
-description: "Every Penoptes support channel, including email, GitHub issues, and the status page, with response-time expectations for invited users and API access."
+description: "Every Panoptes support channel, including email, GitHub issues, and the status page, with response-time expectations for invited users and API access."
 ---
 
 <Info>
-Machine-readable version for agents: [`/support.md`](https://app.penoptes.space/support.md)
+Machine-readable version for agents: [`/support.md`](https://app.panoptes.space/support.md)
 </Info>
 
 ## Channels
 
 | Concern | Channel |
 |---------|---------|
-| General support and account issues | [support@penoptes.space](mailto:support@penoptes.space) |
-| Legal matters | [legal@penoptes.space](mailto:legal@penoptes.space) |
-| Bug reports & feature requests | [GitHub issues](https://github.com/Eneja/penoptes/issues) (public, open source) |
+| General support and account issues | [support@panoptes.space](mailto:support@panoptes.space) |
+| Legal matters | [legal@panoptes.space](mailto:legal@panoptes.space) |
+| Bug reports & feature requests | [GitHub issues](https://github.com/Eneja/panoptes/issues) (public, open source) |
 | Agent-reported failures, missing tools, wrong data | MCP tool [`report_issue`](/mcp-tools/meta#report_issue) or `POST /api/feedback/v1/submit-report`, credential-free. A person reads every report; no reply is sent. |
-| Service status & incidents | [status.penoptes.space](https://status.penoptes.space) — email subscription available |
-| Security vulnerabilities | See [security.txt](https://app.penoptes.space/.well-known/security.txt) |
+| Service status & incidents | [status.panoptes.space](https://status.panoptes.space) — email subscription available |
+| Security vulnerabilities | See [security.txt](https://app.panoptes.space/.well-known/security.txt) |
 
-The in-app contact form on [/pro](https://app.penoptes.space/access) (`POST /api/leads/v1/submit-contact`) is Turnstile-protected and intended for humans in a browser; agents should use email instead.
+The in-app contact form on [/pro](https://app.panoptes.space/access) (`POST /api/leads/v1/submit-contact`) is Turnstile-protected and intended for humans in a browser; agents should use email instead.
 
 ## Response expectations
 
@@ -28,19 +28,19 @@ When writing about an API issue, include your key prefix (never the full key), t
 
 ## Before you write in
 
-- **Is it an outage?** Check [status.penoptes.space](https://status.penoptes.space) and the public health probe `GET /api/health?compact=1`.
+- **Is it an outage?** Check [status.panoptes.space](https://status.panoptes.space) and the public health probe `GET /api/health?compact=1`.
 - **Find, create, or replace a `wm_` key** — follow [Find or replace your license / API key](/api-keys). Full keys are shown only once and cannot be recovered; revoke a lost key and create a replacement.
 - **Key rotation / limit increases** — [Authentication & Usage](/usage-auth), [Rate Limits](/usage-rate-limits), or email support.
-- **Access codes and guest keys** — enter them on the [access page](https://app.penoptes.space/access). Penoptes has no access codes or billing portal.
-- **Delete the signed-in account** — Avatar → **Access** → **Delete account**, then type `DELETE`. If you cannot sign in, email [support@penoptes.space](mailto:support@penoptes.space) from the account address so support can confirm the Clerk user id. Anonymous use has no server account; clear local site data instead. Export remains a support request.
+- **Access codes and guest keys** — enter them on the [access page](https://app.panoptes.space/access). Panoptes has no access codes or billing portal.
+- **Delete the signed-in account** — Avatar → **Access** → **Delete account**, then type `DELETE`. If you cannot sign in, email [support@panoptes.space](mailto:support@panoptes.space) from the account address so support can confirm the Clerk user id. Anonymous use has no server account; clear local site data instead. Export remains a support request.
 
 ## Related
 
-- [Access](https://app.penoptes.space/access)
+- [Access](https://app.panoptes.space/access)
 - [Accounts & Sign-up](/accounts)
 
 ### Status page monitoring
 
 A browser synthetic in `status-page-monitor.yml` checks the public status page hourly, including the 24-hour, 7-day, 30-day, and 90-day uptime figures. A data-fetch error, missing figure, or monitor infrastructure failure opens a tracking issue in GitHub; the next successful check closes it. Rendered evidence is retained with the workflow run for seven days. GitHub notification delivery depends on repository subscription settings.
 
-See [security and service status](https://app.penoptes.space/security/) for the status page and private vulnerability reporting links.
+See [security and service status](https://app.panoptes.space/security/) for the status page and private vulnerability reporting links.

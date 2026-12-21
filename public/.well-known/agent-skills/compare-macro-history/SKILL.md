@@ -10,7 +10,7 @@ Use when the user asks about inflation, policy-rate trends or sovereign yields o
 
 ## Connected plugin
 
-Call `get_macro_history` on the connected Penoptes MCP server at `https://penoptes.space/mcp`. Use the existing connection rather than requesting an API key in chat. A subscription is required; explain a denial and stop.
+Call `get_macro_history` on the connected Panoptes MCP server at `https://panoptes.space/mcp`. Use the existing connection rather than requesting an API key in chat. A subscription is required; explain a denial and stop.
 
 | Dataset | Country |
 |---|---|
@@ -30,11 +30,11 @@ Example: request `{"dataset":"world-cpi","country":"Germany","limit":12}` and `{
 
 Server-to-server GET routes correspond to the datasets:
 
-- `https://app.penoptes.space/api/economic/v1/get-us-cpi-monthly`
-- `https://app.penoptes.space/api/economic/v1/get-us-interest-rates`
-- `https://app.penoptes.space/api/economic/v1/get-us-treasury-par-yield-curve`
-- `https://app.penoptes.space/api/economic/v1/get-world-cpi-monthly`
-- `https://app.penoptes.space/api/economic/v1/get-government-yield-curve`
+- `https://app.panoptes.space/api/economic/v1/get-us-cpi-monthly`
+- `https://app.panoptes.space/api/economic/v1/get-us-interest-rates`
+- `https://app.panoptes.space/api/economic/v1/get-us-treasury-par-yield-curve`
+- `https://app.panoptes.space/api/economic/v1/get-world-cpi-monthly`
+- `https://app.panoptes.space/api/economic/v1/get-government-yield-curve`
 
 Use `history=true` or `false`; country routes accept the `country` query parameter. REST history windows follow the service; MCP applies its explicit output limit. API callers present `X-WorldMonitor-Key`. Raw API keys are not `Authorization: Bearer` credentials. Example shape only: `X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567`. Never expose credentials.
 

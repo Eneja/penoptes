@@ -67,7 +67,7 @@ export function holdRetryDelayMs(
   return LIFECYCLE_HOLD_RETRY_DELAY_MS;
 }
 
-const MARKETING_FROM = "Penoptes <news@penoptes.space>";
+const MARKETING_FROM = "Panoptes <news@panoptes.space>";
 const ENGAGEMENT_KIND = "lifecycle";
 const RESEND_TAG_VALUE = /^[A-Za-z0-9_-]{1,256}$/;
 const FOLLOWED_COUNTRIES_SCAN_LIMIT = 50;

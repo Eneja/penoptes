@@ -23,10 +23,10 @@ function overrideGlobal(name, value) {
 
 function installBrowserEnv() {
   const location = {
-    hostname: 'penoptes.space',
+    hostname: 'panoptes.space',
     protocol: 'https:',
-    host: 'penoptes.space',
-    origin: 'https://penoptes.space',
+    host: 'panoptes.space',
+    origin: 'https://panoptes.space',
   };
   const navigator = { userAgent: 'node-test', onLine: true };
   const restoreWindow = overrideGlobal('window', { location, navigator });

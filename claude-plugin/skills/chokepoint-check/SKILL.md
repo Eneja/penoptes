@@ -1,11 +1,11 @@
 ---
 name: chokepoint-check
-description: Check shipping disruption at maritime chokepoints such as Hormuz, Suez, Bab el-Mandeb, Malacca and Panama - vessel transits today, week-over-week change, risk level and incidents - from Penoptes. Use when the user asks whether a strait or canal is disrupted, congested or safe for shipping.
+description: Check shipping disruption at maritime chokepoints such as Hormuz, Suez, Bab el-Mandeb, Malacca and Panama - vessel transits today, week-over-week change, risk level and incidents - from Panoptes. Use when the user asks whether a strait or canal is disrupted, congested or safe for shipping.
 ---
 
 # Chokepoint check
 
-Report the current state of one or all of the 13 maritime chokepoints Penoptes tracks.
+Report the current state of one or all of the 13 maritime chokepoints Panoptes tracks.
 
 ## Tools
 

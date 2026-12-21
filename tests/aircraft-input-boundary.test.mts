@@ -51,7 +51,7 @@ afterEach(() => {
   Object.assign(process.env, originalEnv);
   __resetRateLimitForTest();
 });
-const request = (query: Record<string, string> = {}) => new Request(`https://api.penoptes.space${PATH}?${new URLSearchParams(query)}`, { headers: { 'X-WorldMonitor-Key': session, 'x-real-ip': '192.0.2.10' } });
+const request = (query: Record<string, string> = {}) => new Request(`https://api.panoptes.space${PATH}?${new URLSearchParams(query)}`, { headers: { 'X-WorldMonitor-Key': session, 'x-real-ip': '192.0.2.10' } });
 const ctx = () => ({ request: request(), pathParams: {}, headers: {} });
 const read = (options: Partial<TrackAircraftRequest>) => trackAircraft(ctx(), { ...defaults, ...options });
 const providers = () => calls.filter(url => url.hostname === 'relay.example');
@@ -409,10 +409,10 @@ test('client track breaker stays closed across repeated zoom-outs past the relay
   const harnessFetch = globalThis.fetch;
   let gatewayCalls = 0;
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, 'https://app.penoptes.space');
+    const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, 'https://app.panoptes.space');
     if (url.pathname !== PATH) return harnessFetch(input, init);
     gatewayCalls++;
-    return gateway(new Request(`https://api.penoptes.space${PATH}${url.search}`, { headers: { 'X-WorldMonitor-Key': session, 'x-real-ip': '192.0.2.10' } }));
+    return gateway(new Request(`https://api.panoptes.space${PATH}${url.search}`, { headers: { 'X-WorldMonitor-Key': session, 'x-real-ip': '192.0.2.10' } }));
   }) as typeof fetch;
   const { fetchAircraftPositions } = await import('../src/services/aviation/index.ts');
   // Distinct viewports so the client's 15s result cache never answers. The

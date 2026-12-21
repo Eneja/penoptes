@@ -917,9 +917,9 @@ describe("signup lifecycle S0 trigger and S1-S4 periodic scan (#11549)", () => {
         idempotencyKey: `lifecycle/${retryStaleUser}/s1`,
         payload: {
           to: "stale-s1@worldmonitor-qa.io",
-          subject: "Still exploring Penoptes? Try the daily Pro brief free for 7 days",
-          html: '<a href="https://app.penoptes.space/dashboard?action=start-digest-trial&utm_content=s1">Start 7-day free trial</a>',
-          text: "https://app.penoptes.space/dashboard?action=start-digest-trial&utm_content=s1",
+          subject: "Still exploring Panoptes? Try the daily Pro brief free for 7 days",
+          html: '<a href="https://app.panoptes.space/dashboard?action=start-digest-trial&utm_content=s1">Start 7-day free trial</a>',
+          text: "https://app.panoptes.space/dashboard?action=start-digest-trial&utm_content=s1",
           unsubscribeUrl: null,
         },
       });

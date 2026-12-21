@@ -70,7 +70,7 @@ function historyReads(): string[] {
 }
 
 async function call(headers: Record<string, string> = {}): Promise<{ status: number; body: ListSentAlertsResponse & { message?: string } }> {
-  const response = await route.handler(new Request('https://penoptes.space/api/news/v1/list-sent-alerts', { headers }));
+  const response = await route.handler(new Request('https://panoptes.space/api/news/v1/list-sent-alerts', { headers }));
   return { status: response.status, body: await response.json() };
 }
 
@@ -182,7 +182,7 @@ describe('ListSentAlerts', () => {
     seed('user-a', [record('Headline sent to A')]);
     seed('user-b', [record('Headline sent to B')]);
     const response = await route.handler(new Request(
-      'https://penoptes.space/api/news/v1/list-sent-alerts?user_id=user-b&userId=user-b',
+      'https://panoptes.space/api/news/v1/list-sent-alerts?user_id=user-b&userId=user-b',
       { headers: { [TRUSTED_USER_ID_HEADER]: 'user-a' } },
     ));
     const body = await response.json() as ListSentAlertsResponse;

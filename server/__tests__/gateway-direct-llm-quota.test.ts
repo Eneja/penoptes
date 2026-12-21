@@ -180,7 +180,7 @@ function makeMarketQuotesGateway(handlerCalls: { quotes: number }) {
 }
 
 function req(path: string, init: RequestInit = {}) {
-  return new Request(`https://app.penoptes.space${path}`, init);
+  return new Request(`https://app.panoptes.space${path}`, init);
 }
 
 function makeRecordingCtx() {
@@ -230,7 +230,7 @@ describe("gateway direct LLM quota", () => {
     [{ "Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate" }, 403],
     [{}, 403],
     [{ "Sec-Fetch-Site": "same-origin" }, 200],
-    [{ Origin: "https://app.penoptes.space" }, 200],
+    [{ Origin: "https://app.panoptes.space" }, 200],
   ])("cookie-backed model requests require request intent: %j", async (intent, status) => {
     validateApiKey.mockResolvedValue({ valid: true, required: true, kind: "enterprise", credential: "cookie-operator" });
     const calls = { classify: 0, deduct: 0, cache: 0 };
@@ -1327,7 +1327,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
   // A 400 releases the reservation on status alone ("a handler 400 response
   // releases the reservation"), so a rejected code needs no unserved marker.
   test.each(["ZZZ", "ZZ"])("country brief rejects country code %s with a 400 before any read", async (code) => {
-    const { ctx } = handlerCtx(`https://app.penoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=${code}`);
+    const { ctx } = handlerCtx(`https://app.panoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=${code}`);
     await expect(getCountryIntelBrief(ctx, { countryCode: code } as never)).rejects.toMatchObject({
       name: "ValidationError",
       violations: [{ field: "country_code" }],
@@ -1337,7 +1337,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
 
   test("country brief marks a failed LLM path as unserved", async () => {
     cachedFetchJson.mockRejectedValue(new Error("redis down"));
-    const { ctx, request } = handlerCtx("https://app.penoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=US");
+    const { ctx, request } = handlerCtx("https://app.panoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=US");
     const res = await getCountryIntelBrief(ctx, { countryCode: "US" } as never);
 
     expect(res.brief).toBe("");
@@ -1348,7 +1348,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
     cachedFetchJson.mockResolvedValue({
       countryCode: "US", countryName: "United States", brief: "Stable.", model: "m", generatedAt: 1, sources: [],
     });
-    const { ctx, request } = handlerCtx("https://app.penoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=US");
+    const { ctx, request } = handlerCtx("https://app.panoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=US");
     const res = await getCountryIntelBrief(ctx, { countryCode: "US" } as never);
 
     expect(res.brief).toBe("Stable.");
@@ -1356,7 +1356,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
   });
 
   test("summarize-article marks a denied non-premium call as unserved", async () => {
-    const { ctx, request } = handlerCtx("https://app.penoptes.space/api/news/v1/summarize-article", { method: "POST" });
+    const { ctx, request } = handlerCtx("https://app.panoptes.space/api/news/v1/summarize-article", { method: "POST" });
     const res = await summarizeArticle(ctx, { provider: "groq", mode: "brief", headlines: ["A headline"] } as never);
 
     expect(res.summary).toBe("");
@@ -1369,7 +1369,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
     // past the credential and language checks to the headline validation.
     vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter-key");
     try {
-      const { ctx, request } = handlerCtx("https://app.penoptes.space/api/news/v1/summarize-article", { method: "POST" });
+      const { ctx, request } = handlerCtx("https://app.panoptes.space/api/news/v1/summarize-article", { method: "POST" });
       const res = await summarizeArticle(ctx, { provider: "openrouter", mode: "translate", variant: "fr", headlines: [] } as never);
 
       expect(res.summary).toBe("");
@@ -1399,7 +1399,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
   }
 
   function premiumSummaryCtx() {
-    return handlerCtx("https://app.penoptes.space/api/news/v1/summarize-article", {
+    return handlerCtx("https://app.panoptes.space/api/news/v1/summarize-article", {
       method: "POST",
       headers: { "X-WorldMonitor-Key": "test-operator-key" },
     });
@@ -1474,7 +1474,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
     });
     try {
       const { ctx, request } = handlerCtx(
-        "https://app.penoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=US&lang=fr&context=Budget%20vote%20delayed",
+        "https://app.panoptes.space/api/intelligence/v1/get-country-intel-brief?country_code=US&lang=fr&context=Budget%20vote%20delayed",
         { headers: { "X-WorldMonitor-Key": "test-operator-key" } },
       );
       const res = await getCountryIntelBrief(ctx, { countryCode: "US" } as never);
@@ -1489,7 +1489,7 @@ describe("unserved-LLM marker on the remaining metered handlers", () => {
   });
 
   test("summarize-article marks an unsupported translation language as unserved", async () => {
-    const { ctx, request } = handlerCtx("https://app.penoptes.space/api/news/v1/summarize-article", { method: "POST" });
+    const { ctx, request } = handlerCtx("https://app.panoptes.space/api/news/v1/summarize-article", { method: "POST" });
     const res = await summarizeArticle(ctx, { provider: "openrouter", mode: "translate", variant: "xx", headlines: ["A headline"] } as never);
 
     expect(res.summary).toBe("");

@@ -1,5 +1,5 @@
 /**
- * Penoptes Analyst article citations (#11958), shared by the server that builds the
+ * Panoptes Analyst article citations (#11958), shared by the server that builds the
  * numbered "Matched News Articles" block and the panel that turns the model's
  * `[n]` markers into links.
  *

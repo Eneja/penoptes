@@ -219,7 +219,7 @@ describe('launchWidgetBuilder', () => {
     session = signedIn();
     entitlement = PRO_SNAPSHOT;
     const failure = new TypeError(
-      'Failed to fetch dynamically imported module: https://app.penoptes.space/assets/WidgetChatModal-Cj01IpjG.js',
+      'Failed to fetch dynamically imported module: https://app.panoptes.space/assets/WidgetChatModal-Cj01IpjG.js',
     );
     chunkLoadOverride = () => Promise.reject(failure);
     const onBeforeOpen = vi.fn();

@@ -1,19 +1,19 @@
 ---
-title: "Penoptes REST API versioning"
+title: "Panoptes REST API versioning"
 description: "API compatibility, deprecation headers, sunset policy, and migration."
-canonical: "https://app.penoptes.space/api-versioning.md"
+canonical: "https://app.panoptes.space/api-versioning.md"
 ---
 
-# Penoptes REST API versioning and deprecation
+# Panoptes REST API versioning and deprecation
 
 Last updated: August 29, 2026
 
-Machine-readable versioning, compatibility, and sunset contract for the Penoptes REST API. Human HTML twin: https://app.penoptes.space/docs/api-versioning (Simplified Chinese: https://app.penoptes.space/docs/zh/api-versioning). OpenAPI bundle: https://app.penoptes.space/openapi.yaml (JSON: https://app.penoptes.space/openapi.json).
+Machine-readable versioning, compatibility, and sunset contract for the Panoptes REST API. Human HTML twin: https://app.panoptes.space/docs/api-versioning (Simplified Chinese: https://app.panoptes.space/docs/zh/api-versioning). OpenAPI bundle: https://app.panoptes.space/openapi.yaml (JSON: https://app.panoptes.space/openapi.json).
 
-Penoptes versions public REST APIs in the URL:
+Panoptes versions public REST APIs in the URL:
 
 ```
-https://app.penoptes.space/api/<domain>/v<major>/<operation>
+https://app.panoptes.space/api/<domain>/v<major>/<operation>
 ```
 
 For example, `/api/market/v1/list-market-quotes` is a version 1 operation. Different domains may advance independently, so clients should use the version present in each path rather than assuming one global API version.
@@ -22,7 +22,7 @@ One domain currently deviates from that shape: shipping v2 puts the version befo
 
 ## Compatibility within a major version
 
-Within a published major version, Penoptes may add optional request fields, response fields, operations, and enum values. Existing fields keep their meaning and type. We do not remove or rename operations or fields, make an optional field required, or otherwise introduce an intentionally breaking change without publishing a new major-version path.
+Within a published major version, Panoptes may add optional request fields, response fields, operations, and enum values. Existing fields keep their meaning and type. We do not remove or rename operations or fields, make an optional field required, or otherwise introduce an intentionally breaking change without publishing a new major-version path.
 
 Clients should ignore response fields and enum values they do not recognize. The bundled OpenAPI specification is the source of truth for the currently published contract.
 
@@ -32,9 +32,9 @@ The public API is JSON over HTTP. On pull requests that touch proto paths, CI ru
 
 ## Deprecation timeline
 
-When Penoptes replaces or retires a public REST version or operation:
+When Panoptes replaces or retires a public REST version or operation:
 
-1. We publish the replacement and migration guidance in the API documentation and changelog (https://app.penoptes.space/docs/changelog).
+1. We publish the replacement and migration guidance in the API documentation and changelog (https://app.panoptes.space/docs/changelog).
 2. The deprecated surface remains available for at least **six months** after the public deprecation announcement.
 3. We publish a specific shutdown date at least **90 days** before that date.
 4. Until shutdown, requests to the deprecated surface will carry the `Deprecation`, `Sunset` and `Link` HTTP headers described under Machine-readable signals.
@@ -47,10 +47,10 @@ Nothing is deprecated today. A version number in the path (including `v1`) ident
 
 ### Policy discovery on current (non-deprecated) responses
 
-RFC 9745 allows a `Link` with `rel="deprecation"` without a `Deprecation` header, so agents can find this policy before any surface is retired. Current Penoptes API and homepage responses may include:
+RFC 9745 allows a `Link` with `rel="deprecation"` without a `Deprecation` header, so agents can find this policy before any surface is retired. Current Panoptes API and homepage responses may include:
 
 ```http
-Link: <https://app.penoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
+Link: <https://app.panoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
 ```
 
 That header is **not** a deprecation notice. It points at this document.
@@ -62,7 +62,7 @@ When a surface is actually deprecated, responses also include:
 ```http
 Deprecation: @1782864000
 Sunset: Thu, 31 Dec 2026 23:59:59 GMT
-Link: <https://app.penoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
+Link: <https://app.panoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"
 ```
 
 - [Deprecation](https://www.rfc-editor.org/rfc/rfc9745.html) is the date the surface became deprecated, expressed as an HTTP Structured Field date.
@@ -78,11 +78,11 @@ No currently supported endpoint sends `Deprecation` or `Sunset` merely because i
 - Pin the complete versioned path from the OpenAPI document.
 - Regenerate or update clients when a replacement major version is published.
 - Monitor `Deprecation`, `Sunset`, and `Link` on successful and error responses.
-- Subscribe to the [changelog](https://app.penoptes.space/docs/changelog) for human-readable release notices.
+- Subscribe to the [changelog](https://app.panoptes.space/docs/changelog) for human-readable release notices.
 
 ## Related
 
-- [OpenAPI specification](https://app.penoptes.space/openapi.md)
-- [Developer portal](https://app.penoptes.space/developers.md)
-- [Agent operations guide](https://app.penoptes.space/agents.md)
-- [Brand identity](https://app.penoptes.space/world-monitor.md)
+- [OpenAPI specification](https://app.panoptes.space/openapi.md)
+- [Developer portal](https://app.panoptes.space/developers.md)
+- [Agent operations guide](https://app.panoptes.space/agents.md)
+- [Brand identity](https://app.panoptes.space/world-monitor.md)

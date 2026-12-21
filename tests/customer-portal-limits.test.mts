@@ -53,14 +53,14 @@ it('limits portal sessions per authenticated user before the relay, across token
       .setProtectedHeader({ alg: 'RS256', kid: 'portal-test' })
       .setIssuer('https://clerk.portal.test').setIssuedAt().setExpirationTime('5m').sign(privateKey);
     replayToken = token;
-    const res = await handler(new Request('https://penoptes.space/api/customer-portal', {
+    const res = await handler(new Request('https://panoptes.space/api/customer-portal', {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'x-real-ip': `192.0.2.${i + 1}`, ...(i === 0 ? { 'Idempotency-Key': 'completed-portal' } : {}) },
     }));
     assert.equal(res.status, i < 5 ? 200 : 429);
     if (i >= 5) assert.ok(res.headers.get('Retry-After'));
   }
   assert.equal(relayCalls, 5);
-  const replayRequest = () => new Request('https://penoptes.space/api/customer-portal', {
+  const replayRequest = () => new Request('https://panoptes.space/api/customer-portal', {
     method: 'POST', headers: { Authorization: `Bearer ${replayToken}`, 'Idempotency-Key': 'completed-portal' },
   });
   const replay = await handler(replayRequest());
@@ -68,7 +68,7 @@ it('limits portal sessions per authenticated user before the relay, across token
   assert.equal(replay.headers.get('Idempotent-Replayed'), 'true');
   assert.deepEqual(await replay.json(), { url: 'https://billing.test/session' });
   assert.equal(relayCalls, 5);
-  const missedReplay = await handler(new Request('https://penoptes.space/api/customer-portal', {
+  const missedReplay = await handler(new Request('https://panoptes.space/api/customer-portal', {
     method: 'POST', headers: { Authorization: `Bearer ${replayToken}`, 'Idempotency-Key': 'new-portal' },
   }));
   assert.equal(missedReplay.status, 429);
@@ -81,7 +81,7 @@ it('limits portal sessions per authenticated user before the relay, across token
   const token = await new SignJWT({ sub: 'other_user', plan: 'pro' })
     .setProtectedHeader({ alg: 'RS256', kid: 'portal-test' })
     .setIssuer('https://clerk.portal.test').setIssuedAt().setExpirationTime('5m').sign(privateKey);
-  const unavailable = await handler(new Request('https://penoptes.space/api/customer-portal', {
+  const unavailable = await handler(new Request('https://panoptes.space/api/customer-portal', {
     method: 'POST', headers: { Authorization: `Bearer ${token}` },
   }));
   const replayDuringLimiterOutage = await handler(replayRequest());

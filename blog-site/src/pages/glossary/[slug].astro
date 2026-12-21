@@ -21,7 +21,7 @@ const { term } = Astro.props;
 const bySlug = new Map(GLOSSARY_TERMS.map((t) => [t.slug, t]));
 const related = term.related.map((slug) => bySlug.get(slug)).filter((t) => t != null);
 
-const pageUrl = `https://app.penoptes.space/blog/glossary/${term.slug}/`;
+const pageUrl = `https://app.panoptes.space/blog/glossary/${term.slug}/`;
 const termLabel = `${term.term}${term.abbr ? ` (${term.abbr})` : ''}`;
 const { title: titleTag, description: metaDescription } = glossaryHead(term);
 
@@ -38,8 +38,8 @@ const jsonLd = {
   description: metaDescription,
   inLanguage: 'en-US',
   ...(dateModified ? { dateModified } : {}),
-  isPartOf: { '@id': 'https://app.penoptes.space/#website' },
-  publisher: { '@id': 'https://app.penoptes.space/#organization' },
+  isPartOf: { '@id': 'https://app.panoptes.space/#website' },
+  publisher: { '@id': 'https://app.panoptes.space/#organization' },
   speakable: {
     '@type': 'SpeakableSpecification',
     cssSelector: ['h1', '.glossary-lede'],
@@ -54,8 +54,8 @@ const jsonLd = {
     inLanguage: 'en-US',
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
-      name: 'Penoptes Global Intelligence Glossary',
-      url: 'https://app.penoptes.space/blog/glossary/',
+      name: 'Panoptes Global Intelligence Glossary',
+      url: 'https://app.panoptes.space/blog/glossary/',
     },
   },
 };
@@ -65,9 +65,9 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   '@id': `${pageUrl}#breadcrumb`,
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://app.penoptes.space/' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://app.penoptes.space/blog/' },
-    { '@type': 'ListItem', position: 3, name: 'Glossary', item: 'https://app.penoptes.space/blog/glossary/' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://app.panoptes.space/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://app.panoptes.space/blog/' },
+    { '@type': 'ListItem', position: 3, name: 'Glossary', item: 'https://app.panoptes.space/blog/glossary/' },
     { '@type': 'ListItem', position: 4, name: term.term, item: pageUrl },
   ],
 };
@@ -183,10 +183,10 @@ const faqLd = {
     <div class="cta-banner glossary-cta">
       <h3>See it live</h3>
       <p>
-        Penoptes tracks this and hundreds of other signals in real time on one map —
+        Panoptes tracks this and hundreds of other signals in real time on one map —
         free, no account required.
       </p>
-      <a href="https://app.penoptes.space" class="btn" target="_blank" rel="noopener noreferrer">
+      <a href="https://app.panoptes.space" class="btn" target="_blank" rel="noopener noreferrer">
         Open Dashboard
       </a>
     </div>

@@ -146,10 +146,10 @@ export const CHOKEPOINT_LIVE_RULE = Object.freeze({
 export const RISK_SURGE_COUNTRY_NAMES = Object.freeze({ ...RISK_SURGE.countries });
 
 export const CHOKEPOINT_STATUS_KEY = 'supply_chain:chokepoints:v4';
-export const CHOKEPOINT_STATUS_RPC_URL = 'https://api.penoptes.space/api/supply-chain/v1/get-chokepoint-status';
+export const CHOKEPOINT_STATUS_RPC_URL = 'https://api.panoptes.space/api/supply-chain/v1/get-chokepoint-status';
 export const RISK_SCORES_KEY = CII_RISK_SCORE_CACHE_KEYS.live;
 export const RISK_SCORES_STALE_KEY = CII_RISK_SCORE_CACHE_KEYS.stale;
-export const RISK_SCORES_RPC_URL = 'https://api.penoptes.space/api/intelligence/v1/get-risk-scores';
+export const RISK_SCORES_RPC_URL = 'https://api.panoptes.space/api/intelligence/v1/get-risk-scores';
 export const WORKER_STATUS_KEY = 'shipping:webhook-worker:v1';
 export const WORKER_META_KEY = 'seed-meta:shipping:webhook-worker';
 export const WORKER_ACTIVATION_KEY = 'seed-activated:shipping:webhook-worker';
@@ -884,7 +884,7 @@ export function matchOccurrence(record, occurrence) {
     if (hazardTypes.length && !hazardTypes.includes(payload.hazardType)) return null;
     const minMagnitude = finiteNumber(scope.minMagnitude);
     if (payload.hazardType === 'earthquakes' && minMagnitude !== null && !(payload.magnitude >= minMagnitude)) return null;
-    // Every GDACS event Penoptes stores is Orange or Red (the seeder drops
+    // Every GDACS event Panoptes stores is Orange or Red (the seeder drops
     // Green), so an unknown level (a western-Pacific cyclone) passes Orange only.
     if (scope.minAlertLevel === 'Red' && payload.source === 'gdacs' && payload.alertLevel !== 'Red') return null;
     const countries = scopeList(scope.countries);
@@ -1196,7 +1196,7 @@ async function fetchRpcFeed({ fetchImpl, env, url, accept }) {
       headers: {
         'Content-Type': 'application/json',
         'User-Agent': CHROME_UA,
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         'X-WorldMonitor-Key': env.WORLDMONITOR_RELAY_KEY,
       },
       body: '{}',

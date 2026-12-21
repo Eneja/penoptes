@@ -5,7 +5,7 @@ interface AnalyticsEnv {
   VITE_ANALYTICS_ENABLED?: string;
 }
 
-const UMAMI_SCRIPT_TAG_RE = /[ \t]*<script\b[^>]*\bsrc="https:\/\/abacus\.penoptes\.space\/script\.js"[^>]*><\/script>[ \t]*\r?\n?/g;
+const UMAMI_SCRIPT_TAG_RE = /[ \t]*<script\b[^>]*\bsrc="https:\/\/abacus\.panoptes\.space\/script\.js"[^>]*><\/script>[ \t]*\r?\n?/g;
 
 /**
  * Same rule as src/services/analytics.ts: Umami is opt-in, so only the

@@ -27,7 +27,7 @@ const vercelConfig = JSON.parse(
   readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../vercel.json'), 'utf-8'),
 );
 
-const HOSTS = ['penoptes.space', 'app.penoptes.space', 'api.penoptes.space'];
+const HOSTS = ['panoptes.space', 'app.panoptes.space', 'api.panoptes.space'];
 const get = (handler, host, path) => handler(new Request(`https://${host}${path}`, { headers: { host } }));
 
 describe('protected-resource metadata — path-scoped /mcp document', () => {
@@ -44,17 +44,17 @@ describe('protected-resource metadata — path-scoped /mcp document', () => {
   }
 
   it('the root document still describes the origin', async () => {
-    const json = await (await get(prmHandler, 'penoptes.space', '/.well-known/oauth-protected-resource')).json();
-    assert.equal(json.resource, 'https://penoptes.space');
+    const json = await (await get(prmHandler, 'panoptes.space', '/.well-known/oauth-protected-resource')).json();
+    assert.equal(json.resource, 'https://panoptes.space');
   });
 
   for (const path of ['/.well-known/oauth-protected-resource/api', '/api/oauth-protected-resource?resource=api']) {
     it(`${path} describes API-key access without advertising the MCP authorization server`, async () => {
-      const res = await get(prmHandler, 'api.penoptes.space', path);
+      const res = await get(prmHandler, 'api.panoptes.space', path);
       assert.equal(res.status, 200);
       assert.equal(res.headers.get('vary'), 'Host');
       const json = await res.json();
-      assert.equal(json.resource, 'https://api.penoptes.space/api');
+      assert.equal(json.resource, 'https://api.panoptes.space/api');
       assert.deepEqual(json.authorization_servers, []);
       assert.deepEqual(json.scopes_supported, []);
       assert.equal(json.api_key_header, 'X-WorldMonitor-Key');
@@ -62,24 +62,24 @@ describe('protected-resource metadata — path-scoped /mcp document', () => {
   }
 
   it('a spoofed Host cannot redirect REST API-key setup', async () => {
-    const res = await prmHandler(new Request('https://penoptes.space/.well-known/oauth-protected-resource/api', {
+    const res = await prmHandler(new Request('https://panoptes.space/.well-known/oauth-protected-resource/api', {
       headers: { host: 'evil.example' },
     }));
     assert.equal(res.status, 200);
     const json = await res.json();
-    assert.equal(json.resource, 'https://penoptes.space/api');
-    assert.equal(json.api_key_registration_uri, 'https://app.penoptes.space/access');
+    assert.equal(json.resource, 'https://panoptes.space/api');
+    assert.equal(json.api_key_registration_uri, 'https://app.panoptes.space/access');
   });
 
   it('a spoofed Host is not reflected into the path-scoped resource', async () => {
-    const res = await prmHandler(new Request('https://penoptes.space/.well-known/oauth-protected-resource/mcp', {
+    const res = await prmHandler(new Request('https://panoptes.space/.well-known/oauth-protected-resource/mcp', {
       headers: { host: 'evil.example' },
     }));
-    assert.equal((await res.json()).resource, 'https://penoptes.space/mcp');
+    assert.equal((await res.json()).resource, 'https://panoptes.space/mcp');
   });
 
   it('only known transport paths are served — an unknown resource path is not invented', async () => {
-    const res = await get(prmHandler, 'penoptes.space', '/.well-known/oauth-protected-resource/not-a-resource');
+    const res = await get(prmHandler, 'panoptes.space', '/.well-known/oauth-protected-resource/not-a-resource');
     assert.equal(res.status, 404);
   });
 
@@ -87,36 +87,36 @@ describe('protected-resource metadata — path-scoped /mcp document', () => {
   // which drops the well-known pathname. An unknown query must still 404 rather
   // than fall through to the origin-wide document.
   it('a rewritten unknown resource query is 404, not the origin-wide document', async () => {
-    const res = await get(prmHandler, 'penoptes.space', '/api/oauth-protected-resource?resource=not-a-resource');
+    const res = await get(prmHandler, 'panoptes.space', '/api/oauth-protected-resource?resource=not-a-resource');
     assert.equal(res.status, 404);
     assert.equal((await res.json()).error, 'not_found');
   });
 
   it('a rewritten known resource query still serves that document', async () => {
-    const json = await (await get(prmHandler, 'penoptes.space', '/api/oauth-protected-resource?resource=mcp')).json();
-    assert.equal(json.resource, 'https://penoptes.space/mcp');
+    const json = await (await get(prmHandler, 'panoptes.space', '/api/oauth-protected-resource?resource=mcp')).json();
+    assert.equal(json.resource, 'https://panoptes.space/mcp');
   });
 
   // The suffix rewrite forwards a multi-segment suffix, which arrives either
   // literally or percent-encoded depending on how the platform serializes it.
   for (const query of ['resource=api/mcp', 'resource=api%2Fmcp']) {
     it(`a rewritten ?${query} serves the /api/mcp document`, async () => {
-      const json = await (await get(prmHandler, 'api.penoptes.space', `/api/oauth-protected-resource?${query}`)).json();
-      assert.equal(json.resource, `https://${'api'}.penoptes.space/api/mcp`);
+      const json = await (await get(prmHandler, 'api.panoptes.space', `/api/oauth-protected-resource?${query}`)).json();
+      assert.equal(json.resource, `https://${'api'}.panoptes.space/api/mcp`);
     });
   }
 
   // A client can put anything in the query of the origin-wide well-known URL.
   // That URL names the origin, whatever the query says.
   it('the origin-wide well-known URL ignores a client-supplied resource query', async () => {
-    const res = await get(prmHandler, 'penoptes.space', '/.well-known/oauth-protected-resource?resource=mcp');
+    const res = await get(prmHandler, 'panoptes.space', '/.well-known/oauth-protected-resource?resource=mcp');
     assert.equal(res.status, 200);
-    assert.equal((await res.json()).resource, 'https://penoptes.space');
+    assert.equal((await res.json()).resource, 'https://panoptes.space');
   });
 
   it('the rewritten origin-wide path without a resource query still describes the origin', async () => {
-    const json = await (await get(prmHandler, 'penoptes.space', '/api/oauth-protected-resource')).json();
-    assert.equal(json.resource, 'https://penoptes.space');
+    const json = await (await get(prmHandler, 'panoptes.space', '/api/oauth-protected-resource')).json();
+    assert.equal(json.resource, 'https://panoptes.space');
   });
 
   // `/api/mcp` is the deployed route (api/mcp.ts) and the URL
@@ -124,9 +124,9 @@ describe('protected-resource metadata — path-scoped /mcp document', () => {
   // when the requested path starts with the advertised one, so a client on
   // `/api/mcp` cannot be handed the `/mcp` document.
   it('describes /api/mcp for the deployed route', async () => {
-    const json = await (await get(prmHandler, 'api.penoptes.space', '/.well-known/oauth-protected-resource/api/mcp')).json();
-    assert.equal(json.resource, `https://${'api'}.penoptes.space/api/mcp`);
-    assert.deepEqual(json.authorization_servers, [`https://${'api'}.penoptes.space`]);
+    const json = await (await get(prmHandler, 'api.panoptes.space', '/.well-known/oauth-protected-resource/api/mcp')).json();
+    assert.equal(json.resource, `https://${'api'}.panoptes.space/api/mcp`);
+    assert.deepEqual(json.authorization_servers, [`https://${'api'}.panoptes.space`]);
   });
 });
 
@@ -151,8 +151,8 @@ describe('authorization-server metadata — registration method', () => {
   // ChatGPT onto signed client assertions we do not verify.
   for (const path of ['/.well-known/oauth-authorization-server', '/.well-known/oauth-authorization-server/mcp']) {
     it(`${path} advertises CIMD alongside DCR, public clients only`, async () => {
-      const json = await (await get(asHandler, 'penoptes.space', path)).json();
-      assert.equal(json.registration_endpoint, 'https://penoptes.space/oauth/register');
+      const json = await (await get(asHandler, 'panoptes.space', path)).json();
+      assert.equal(json.registration_endpoint, 'https://panoptes.space/oauth/register');
       assert.equal(json.client_id_metadata_document_supported, true);
       assert.deepEqual(json.token_endpoint_auth_methods_supported, ['none']);
       assert.deepEqual(json.code_challenge_methods_supported, ['S256']);
@@ -164,8 +164,8 @@ describe('the MCP 401 challenge points at the path-scoped document', () => {
   it('wwwAuthHeader carries the /mcp resource metadata URL', async () => {
     const { wwwAuthHeader } = await import('../api/mcp/auth.ts');
     assert.equal(
-      wwwAuthHeader('https://penoptes.space/.well-known/oauth-protected-resource/mcp'),
-      'Bearer realm="worldmonitor", resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource/mcp"',
+      wwwAuthHeader('https://panoptes.space/.well-known/oauth-protected-resource/mcp'),
+      'Bearer realm="worldmonitor", resource_metadata="https://panoptes.space/.well-known/oauth-protected-resource/mcp"',
     );
   });
 
@@ -179,8 +179,8 @@ describe('the MCP 401 challenge points at the path-scoped document', () => {
   };
 
   it('challenges Claude Directory clients with their exact resource and serves it after rewriting', async () => {
-    const host = 'penoptes.space';
-    const endpoint = 'https://penoptes.space/mcp/claude';
+    const host = 'panoptes.space';
+    const endpoint = 'https://panoptes.space/mcp/claude';
     const path = '/.well-known/oauth-protected-resource/mcp/claude';
     assert.equal(vercelConfig.rewrites.find(r => r.source === '/mcp/claude')?.destination, '/api/mcp');
     const res = await call(endpoint, host);
@@ -189,16 +189,16 @@ describe('the MCP 401 challenge points at the path-scoped document', () => {
     for (const url of [path, '/api/oauth-protected-resource?resource=mcp%2Fclaude']) {
       const doc = await (await get(prmHandler, host, url)).json();
       assert.equal(doc.resource, endpoint);
-      assert.deepEqual(doc.authorization_servers, ['https://penoptes.space']);
+      assert.deepEqual(doc.authorization_servers, ['https://panoptes.space']);
     }
   });
 
   it('an unauthenticated data call answers with the path-scoped pointer', async () => {
-    const res = await call('https://penoptes.space/mcp', 'penoptes.space');
+    const res = await call('https://panoptes.space/mcp', 'panoptes.space');
     assert.equal(res.status, 401);
     assert.match(
       res.headers.get('www-authenticate'),
-      /resource_metadata="https:\/\/penoptes\.space\/\.well-known\/oauth-protected-resource\/mcp"/,
+      /resource_metadata="https:\/\/panoptes\.space\/\.well-known\/oauth-protected-resource\/mcp"/,
     );
   });
 
@@ -206,11 +206,11 @@ describe('the MCP 401 challenge points at the path-scoped document', () => {
   // metadata handlers validate Host and fall back to the apex, so a challenge
   // built from the raw header could send discovery somewhere else entirely.
   it('a spoofed Host is not reflected into the challenge', async () => {
-    const res = await call('https://penoptes.space/mcp', 'evil.example');
+    const res = await call('https://panoptes.space/mcp', 'evil.example');
     assert.equal(res.status, 401);
     assert.match(
       res.headers.get('www-authenticate'),
-      /resource_metadata="https:\/\/penoptes\.space\/\.well-known\/oauth-protected-resource\/mcp"/,
+      /resource_metadata="https:\/\/panoptes\.space\/\.well-known\/oauth-protected-resource\/mcp"/,
     );
   });
 
@@ -219,28 +219,28 @@ describe('the MCP 401 challenge points at the path-scoped document', () => {
   for (const label of ['api', 'www']) {
     for (const path of ['/mcp', '/api/mcp']) {
       it(`the served ${label}. alias challenges ${path} with its own path-scoped document`, async () => {
-        const res = await call(`https://${label}.penoptes.space${path}`, `${label}.penoptes.space`);
+        const res = await call(`https://${label}.panoptes.space${path}`, `${label}.panoptes.space`);
         assert.equal(res.status, 401);
         assert.equal(
           res.headers.get('www-authenticate'),
-          `Bearer realm="worldmonitor", resource_metadata="https://${label}.penoptes.space/.well-known/oauth-protected-resource${path}"`,
+          `Bearer realm="worldmonitor", resource_metadata="https://${label}.panoptes.space/.well-known/oauth-protected-resource${path}"`,
         );
       });
     }
   }
 
   it('a retired /api/mcp transport request gets the migration error before auth', async () => {
-    const res = await call(`https://${'tech'}.penoptes.space/api/mcp`, 'tech.penoptes.space');
+    const res = await call(`https://${'tech'}.panoptes.space/api/mcp`, 'tech.panoptes.space');
     assert.equal(res.status, 410);
     assert.deepEqual(await res.json(), {
       jsonrpc: '2.0',
       id: 1,
       error: {
         code: -32000,
-        message: 'Use https://penoptes.space/mcp',
+        message: 'Use https://panoptes.space/mcp',
         data: {
           reason: 'canonical_endpoint_required',
-          endpoint: 'https://penoptes.space/mcp',
+          endpoint: 'https://panoptes.space/mcp',
         },
       },
     });
@@ -252,17 +252,17 @@ describe('the MCP 401 challenge points at the path-scoped document', () => {
   // resource that does not cover the caller. The origin-wide document does.
   for (const alias of ['/.well-known/mcp', '/.well-known/mcp.json']) {
     it(`${alias} advertises the origin-wide document, which covers it`, async () => {
-      const res = await call(`https://penoptes.space${alias}`, 'penoptes.space');
+      const res = await call(`https://panoptes.space${alias}`, 'panoptes.space');
       assert.equal(res.status, 401);
       assert.equal(
         res.headers.get('www-authenticate'),
-        'Bearer realm="worldmonitor", resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource"',
+        'Bearer realm="worldmonitor", resource_metadata="https://panoptes.space/.well-known/oauth-protected-resource"',
       );
     });
   }
 
   it('a query parameter cannot bypass the /api/mcp migration response', async () => {
-    const res = await call(`https://${'tech'}.penoptes.space/api/mcp?transport=mcp`, 'tech.penoptes.space');
+    const res = await call(`https://${'tech'}.panoptes.space/api/mcp?transport=mcp`, 'tech.panoptes.space');
     assert.equal(res.status, 410);
     assert.equal((await res.json()).error?.data?.reason, 'canonical_endpoint_required');
   });

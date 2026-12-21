@@ -4,8 +4,8 @@ import handler from './og-story.js';
 
 function renderOgStory(query = '') {
   const req = {
-    url: `https://penoptes.space/api/og-story${query ? `?${query}` : ''}`,
-    headers: { host: 'penoptes.space' },
+    url: `https://panoptes.space/api/og-story${query ? `?${query}` : ''}`,
+    headers: { host: 'panoptes.space' },
   };
 
   let statusCode = 0;

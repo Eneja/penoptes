@@ -156,7 +156,7 @@ describe('per-host request headers shared with the relay', () => {
     });
     assert.equal(await fetchFeed('https://bleepingcomputer.com/feed/', { ci: true }), '<rss/>');
     assert.match(sent[0].headers['user-agent'], /Chrome/);
-    assert.equal(sent[1].headers['user-agent'], 'WorldMonitor/1.0 (+https://app.penoptes.space)');
+    assert.equal(sent[1].headers['user-agent'], 'WorldMonitor/1.0 (+https://app.panoptes.space)');
   });
 
   it('leaves other hosts on the default browser headers', async (t) => {

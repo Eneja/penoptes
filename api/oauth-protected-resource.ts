@@ -2,8 +2,8 @@
  * GET /.well-known/oauth-protected-resource (rewritten to /api/oauth-protected-resource)
  *
  * RFC 9728 OAuth Protected Resource Metadata, served dynamically so every
- * host that terminates the request (apex penoptes.space, www, or
- * api.penoptes.space) returns self-consistent `resource` +
+ * host that terminates the request (apex panoptes.space, www, or
+ * api.panoptes.space) returns self-consistent `resource` +
  * `authorization_servers` pointing at itself.
  *
  * Why dynamic: scanners like isitagentready.com (and Cloudflare's reference
@@ -71,14 +71,14 @@ export default function handler(req: Request): Response {
 
   // REST's machine credential is an API key, not a token issued by MCP OAuth.
   // Keep origin-wide and MCP metadata unchanged for existing OAuth clients.
-  // api_key_* are Penoptes extensions described in usage-auth.
+  // api_key_* are Panoptes extensions described in usage-auth.
   const body = JSON.stringify(resourcePath === '/api' ? {
     resource: `${origin}/api`,
     authorization_servers: [],
     scopes_supported: [],
-    resource_documentation: 'https://app.penoptes.space/docs/usage-auth#api-key-mode',
+    resource_documentation: 'https://app.panoptes.space/docs/usage-auth#api-key-mode',
     api_key_header: 'X-WorldMonitor-Key',
-    api_key_registration_uri: 'https://app.penoptes.space/access',
+    api_key_registration_uri: 'https://app.panoptes.space/access',
   } : {
     resource: `${origin}${resourcePath}`,
     authorization_servers: [origin],

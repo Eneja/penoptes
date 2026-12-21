@@ -1,4 +1,4 @@
-// Retrieval behind Penoptes Analyst's "Matched News Articles" block (#12012).
+// Retrieval behind Panoptes Analyst's "Matched News Articles" block (#12012).
 //
 // Each fixture headline is one the production digest carried on 2026-12-06,
 // when the dogfood run recorded the failures these tests pin.

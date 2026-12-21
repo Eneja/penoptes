@@ -49,7 +49,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title" id="natural-heading" role="heading" aria-level="1" tabindex="-1">Natural Disasters</div>
-    <div class="badge">Penoptes Hazards</div>
+    <div class="badge">Panoptes Hazards</div>
   </div>
   <div class="empty" id="empty">Waiting for hazard data…</div>
   <div id="card" style="display:none">
@@ -651,7 +651,7 @@ const RENDER = `
 `;
 
 export const NATURAL_DISASTERS_APP_HTML = buildAppHtml({
-  title: 'Natural Disasters — Penoptes',
+  title: 'Natural Disasters — Panoptes',
   appName: 'worldmonitor-natural-disasters',
   styles: STYLES,
   body: BODY,

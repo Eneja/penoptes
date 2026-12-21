@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs Penoptes test files as the sandbox user, for the Sentry autofix agent and its verify step.
+// Runs Panoptes test files as the sandbox user, for the Sentry autofix agent and its verify step.
 //
 //   AUTOFIX_TARGET=<repo dir> [AUTOFIX_TEST_USER=<user>] node scripts/sentry-autofix/run-tests.mjs <test files>
 //

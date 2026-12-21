@@ -18,7 +18,7 @@ import { Ratelimit } from '@upstash/ratelimit';
 import { HMAC_SECRET, PRO_USER_ID, makeProDeps } from './helpers/mcp-pro-deps.mjs';
 
 const CONVEX = 'https://synthetic.convex.site';
-const ADVISORY = 'https://github.com/Eneja/penoptes/security/advisories/new';
+const ADVISORY = 'https://github.com/Eneja/panoptes/security/advisories/new';
 const ENV_KEYS = [
   'USAGE_UA_PEPPER', 'CONVEX_SITE_URL', 'CONVEX_SERVER_SHARED_SECRET',
   'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'MCP_INTERNAL_HMAC_SECRET',
@@ -97,7 +97,7 @@ afterEach(() => {
 const PRO_CONTEXT = { kind: 'pro', userId: PRO_USER_ID, mcpTokenId: 'k57mcptokenid' };
 
 function reportRequest(headers = {}) {
-  return new Request('https://penoptes.space/mcp', {
+  return new Request('https://panoptes.space/mcp', {
     method: 'POST',
     headers: { 'x-real-ip': '203.0.113.7', 'user-agent': 'synthetic-agent/1.0', ...headers },
   });
@@ -233,7 +233,7 @@ describe('report_issue — refusals', () => {
 
   it('holds the cap on the real anonymous path through mcpHandler', async () => {
     const { mcpHandler } = await import('../api/mcp/handler.ts');
-    const res = await mcpHandler(new Request('https://penoptes.space/mcp', {
+    const res = await mcpHandler(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

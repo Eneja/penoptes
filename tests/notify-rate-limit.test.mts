@@ -26,10 +26,10 @@ function makePost(
   body: Record<string, unknown> = { eventType: 'market_alert', payload: { symbol: 'WTI' } },
   extraHeaders: Record<string, string> = {},
 ): Request {
-  return new Request('https://penoptes.space/api/notify', {
+  return new Request('https://panoptes.space/api/notify', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer test-token',
       'Content-Type': 'application/json',
       ...extraHeaders,

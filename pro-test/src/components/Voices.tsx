@@ -10,7 +10,7 @@ const Chevron = ({ pointsLeft }: { pointsLeft: boolean }) => (
 );
 
 /**
- * What the press and notable people said about Penoptes, quoted verbatim.
+ * What the press and notable people said about Panoptes, quoted verbatim.
  * Press quotes were checked word for word against the article. Every X author
  * gave permission (2026-10-29); add an X voice only with the author's go-ahead.
  * Each card opens the article or the exact post. `translatedFrom` marks an
@@ -26,7 +26,7 @@ export interface Voice {
 
 export const VOICES: ReadonlyArray<Voice> = [
   {
-    quote: 'Penoptes, a website that turns any browser into a makeshift situation room, and I love it.',
+    quote: 'Panoptes, a website that turns any browser into a makeshift situation room, and I love it.',
     name: 'The Atlantic',
     role: 'Charlie Warzel',
     href: 'https://www.theatlantic.com/technology/2026/03/world-monitor-situation-meme/686389/',

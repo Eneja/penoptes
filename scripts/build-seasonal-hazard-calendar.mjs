@@ -26,7 +26,7 @@ export const GDACS_HAZARDS = ['TC', 'FL'];
 export const HAZARD_FIRST_YEAR = { TC: 2011, FL: 2019 };
 const PAGE_SIZE = 100;
 const MAX_PAGES = 40;
-const USER_AGENT = 'WorldMonitor/1.0 (+https://app.penoptes.space)';
+const USER_AGENT = 'WorldMonitor/1.0 (+https://app.panoptes.space)';
 const OUT_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'shared', 'seasonal-hazard-calendar.json');
 
 /**

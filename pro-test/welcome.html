@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#0a0f0a" />
-    <!-- WebMCP — in-page agent tools on the homepage (penoptes.space).
+    <!-- WebMCP — in-page agent tools on the homepage (panoptes.space).
          Registers a small tool set via document.modelContext.registerTool so
          browser-based AI agents (Chrome/Edge WebMCP, agent-readiness scanners)
-         that land on the apex page can act on and discover Penoptes
+         that land on the apex page can act on and discover Panoptes
          WITHOUT executing the dashboard SPA — the SPA registers its own richer
          WebMCP tools separately (src/services/webmcp.ts), but the apex serves
          this static welcome page, not the SPA. Spec:
@@ -25,29 +25,29 @@
          tools read the public, credential-free five-factor scorecard routes
          (PUBLIC_NO_AUTH_RPC_PATHS in server/gateway.ts) on the page's origin. The MCP
          server is the remote HTTP (Streamable HTTP) transport at
-         https://penoptes.space/mcp — get_worldmonitor_mcp_endpoint hands agents
+         https://panoptes.space/mcp — get_worldmonitor_mcp_endpoint hands agents
          that endpoint. The nonce is added by Vite (html.cspNonce) at build time,
          so this inline script needs no CSP script-src hash (deploy-config.test). -->
     <script>
       (function () {
         var MONITORS = {
-          world: 'https://app.penoptes.space/dashboard',
-          tech: 'https://tech.penoptes.space/dashboard',
-          finance: 'https://finance.penoptes.space/dashboard',
-          commodity: 'https://commodity.penoptes.space/dashboard',
-          energy: 'https://energy.penoptes.space/dashboard',
-          happy: 'https://happy.penoptes.space/dashboard'
+          world: 'https://app.panoptes.space/dashboard',
+          tech: 'https://tech.panoptes.space/dashboard',
+          finance: 'https://finance.panoptes.space/dashboard',
+          commodity: 'https://commodity.panoptes.space/dashboard',
+          energy: 'https://energy.panoptes.space/dashboard',
+          happy: 'https://happy.panoptes.space/dashboard'
         };
         // Same origin as the page (www in production, localhost in development),
         // so a local /pro/welcome.html reads its own dev API, not production.
         var PAGE_ORIGIN = typeof window !== 'undefined' && window.location && /^https?:\/\//.test(String(window.location.origin))
           ? String(window.location.origin)
-          : 'https://app.penoptes.space';
+          : 'https://app.panoptes.space';
         var SCORECARD_API = PAGE_ORIGIN + '/api/scorecard/v1/';
         var COUNTRY_CODE_RE = /^[A-Za-z]{2}$/;
         function readScorecards(path) {
           return fetch(SCORECARD_API + path, { headers: { Accept: 'application/json' } }).then(function (res) {
-            if (!res.ok) throw new Error('Penoptes scorecards returned HTTP ' + res.status + '.');
+            if (!res.ok) throw new Error('Panoptes scorecards returned HTTP ' + res.status + '.');
             return res.json();
           });
         }
@@ -57,8 +57,8 @@
         // shape static WebMCP readers such as ora.ai can trace.
         var START_DASHBOARD_TOOL = {
           name: 'start_dashboard',
-          title: 'Start Penoptes Dashboard',
-          description: 'Start the live Penoptes intelligence dashboard in this tab. Optionally choose a specialized monitor variant (world, tech, finance, commodity, energy, happy). Navigates to the real-time map — conflicts, markets, shipping chokepoints, flights and cyber on one surface.',
+          title: 'Start Panoptes Dashboard',
+          description: 'Start the live Panoptes intelligence dashboard in this tab. Optionally choose a specialized monitor variant (world, tech, finance, commodity, energy, happy). Navigates to the real-time map — conflicts, markets, shipping chokepoints, flights and cyber on one surface.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -82,7 +82,7 @@
             try {
               window.location.assign(url);
             } catch (e) {
-              throw new Error('Penoptes could not start the dashboard.');
+              throw new Error('Panoptes could not start the dashboard.');
             }
             return 'Starting the ' + key + ' monitor: ' + url;
           }
@@ -90,14 +90,14 @@
         var UPDATE_THEME_PREFERENCE_TOOL = {
           name: 'update_theme_preference',
           title: 'Update Theme Preference',
-          description: 'Update the saved Penoptes theme preference (auto, dark, or light) in this origin\'s browser storage. Applies to the World dashboard on app.penoptes.space; separate monitor subdomains keep their own storage unless signed-in sync applies.',
+          description: 'Update the saved Panoptes theme preference (auto, dark, or light) in this origin\'s browser storage. Applies to the World dashboard on app.panoptes.space; separate monitor subdomains keep their own storage unless signed-in sync applies.',
           inputSchema: {
             type: 'object',
             properties: {
               theme: {
                 type: 'string',
                 enum: ['auto', 'dark', 'light'],
-                description: 'Theme preference to save for Penoptes ("auto", "dark", or "light").'
+                description: 'Theme preference to save for Panoptes ("auto", "dark", or "light").'
               }
             },
             required: ['theme'],
@@ -123,17 +123,17 @@
         };
         var MCP_ENDPOINT_TOOL = {
           name: 'get_worldmonitor_mcp_endpoint',
-          title: 'Get Penoptes MCP Endpoint',
-          description: "Return connection details for Penoptes's remote MCP server so an agent can pull live geopolitical, market, maritime, aviation, cyber and economic intelligence directly. Includes the Streamable HTTP endpoint, the discovery server card, and supported auth modes.",
+          title: 'Get Panoptes MCP Endpoint',
+          description: "Return connection details for Panoptes's remote MCP server so an agent can pull live geopolitical, market, maritime, aviation, cyber and economic intelligence directly. Includes the Streamable HTTP endpoint, the discovery server card, and supported auth modes.",
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           annotations: { readOnlyHint: true },
           execute: function () {
             // No tool count here — the live server card is the source of truth
             // (a hardcoded number would drift). Agents read the catalog from it.
             return {
-              endpoint: 'https://penoptes.space/mcp',
+              endpoint: 'https://panoptes.space/mcp',
               transport: 'streamableHttp',
-              serverCard: 'https://penoptes.space/.well-known/mcp/server-card.json',
+              serverCard: 'https://panoptes.space/.well-known/mcp/server-card.json',
               auth: ['OAuth 2.1 bearer (Authorization: Bearer <token>)', 'API key (X-WorldMonitor-Key: wm_...)'],
               publicDiscovery: 'initialize, tools/list and notifications/initialized are servable without credentials'
             };
@@ -374,55 +374,55 @@
       };
     })();
     </script>
-    <script async defer src="https://abacus.penoptes.space/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-domains="penoptes.space,app.penoptes.space,happy.penoptes.space" data-before-send="__wmUmamiBeforeSend" nonce="wm-static-bootstrap"></script>
-    <title>Penoptes: Invite-Only Geopolitical Intelligence Dashboard</title>
-    <meta name="description" content="Monitor the situation live: Penoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server." />
+    <script async defer src="https://abacus.panoptes.space/script.js" data-website-id="e8800335-c853-46a8-8497-c993ed2f58bc" data-domains="panoptes.space,app.panoptes.space,happy.panoptes.space" data-before-send="__wmUmamiBeforeSend" nonce="wm-static-bootstrap"></script>
+    <title>Panoptes: Invite-Only Geopolitical Intelligence Dashboard</title>
+    <meta name="description" content="Monitor the situation live: Panoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server." />
     <meta name="lastmod" content="2026-12-14" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="keywords" content="global intelligence dashboard, real-time world map, geopolitical monitoring, conflict tracking, OSINT dashboard, market monitoring, shipping chokepoints, satellite tracking, situational awareness, free intelligence platform, world news dashboard, AI news analysis" />
-    <link rel="canonical" href="https://app.penoptes.space/" />
-    <link rel="alternate" hreflang="x-default" href="https://app.penoptes.space/" />
-    <link rel="alternate" hreflang="en" href="https://app.penoptes.space/" />
-    <meta property="og:title" content="Penoptes: Invite-Only Geopolitical Intelligence Dashboard" />
-    <meta property="og:description" content="Monitor the situation live: Penoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server." />
+    <link rel="canonical" href="https://app.panoptes.space/" />
+    <link rel="alternate" hreflang="x-default" href="https://app.panoptes.space/" />
+    <link rel="alternate" hreflang="en" href="https://app.panoptes.space/" />
+    <meta property="og:title" content="Panoptes: Invite-Only Geopolitical Intelligence Dashboard" />
+    <meta property="og:description" content="Monitor the situation live: Panoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://app.penoptes.space/" />
-    <meta property="og:image" content="https://app.penoptes.space/favico/og-image.png" />
+    <meta property="og:url" content="https://app.panoptes.space/" />
+    <meta property="og:image" content="https://app.panoptes.space/favico/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Penoptes — free real-time global intelligence dashboard with conflict, market, shipping and satellite layers" />
-    <meta property="og:site_name" content="Penoptes" />
+    <meta property="og:image:alt" content="Panoptes — free real-time global intelligence dashboard with conflict, market, shipping and satellite layers" />
+    <meta property="og:site_name" content="Panoptes" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Penoptes: Invite-Only Geopolitical Intelligence Dashboard" />
-    <meta name="twitter:description" content="Monitor the situation live: Penoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server." />
-    <link rel="icon" type="image/png" sizes="96x96" href="https://app.penoptes.space/favico/android-chrome-96x96.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="https://app.penoptes.space/favico/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://app.penoptes.space/favico/apple-touch-icon.png" />
-    <link rel="alternate" type="application/json" href="https://app.penoptes.space/?mode=agent" title="Penoptes agent-mode view (machine-readable)" />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="Penoptes LLM briefing" />
-    <link rel="alternate" type="text/markdown" href="/index.md" title="Penoptes homepage in Markdown" />
-    <link rel="alternate" type="text/markdown" href="/world-monitor.md" title="Penoptes brand identity (NAP)" />
+    <meta name="twitter:title" content="Panoptes: Invite-Only Geopolitical Intelligence Dashboard" />
+    <meta name="twitter:description" content="Monitor the situation live: Panoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server." />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://app.panoptes.space/favico/android-chrome-96x96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://app.panoptes.space/favico/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://app.panoptes.space/favico/apple-touch-icon.png" />
+    <link rel="alternate" type="application/json" href="https://app.panoptes.space/?mode=agent" title="Panoptes agent-mode view (machine-readable)" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Panoptes LLM briefing" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="Panoptes homepage in Markdown" />
+    <link rel="alternate" type="text/markdown" href="/world-monitor.md" title="Panoptes brand identity (NAP)" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://app.penoptes.space/#organization",
-  "name": "Penoptes",
-  "alternateName": "Penoptes",
-  "url": "https://app.penoptes.space/",
-  "logo": "https://app.penoptes.space/favico/apple-touch-icon.png",
+  "@id": "https://app.panoptes.space/#organization",
+  "name": "Panoptes",
+  "alternateName": "Panoptes",
+  "url": "https://app.panoptes.space/",
+  "logo": "https://app.panoptes.space/favico/apple-touch-icon.png",
   "description": "Open-source real-time global intelligence platform aggregating conflicts, military movements, markets, infrastructure, and geopolitical data.",
-  "disambiguatingDescription": "Penoptes is the private, invite-only, open-source real-time global intelligence dashboard published at app.penoptes.space and operated by Parker Alliance. It is based on World Monitor (AGPL-3.0) and developed in the open at github.com/Eneja/penoptes.",
+  "disambiguatingDescription": "Panoptes is the private, invite-only, open-source real-time global intelligence dashboard published at app.panoptes.space and operated by Parker Alliance. It is based on World Monitor (AGPL-3.0) and developed in the open at github.com/Eneja/panoptes.",
   "sameAs": [
-    "https://github.com/Eneja/penoptes",
-    "https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go"
+    "https://github.com/Eneja/panoptes",
+    "https://pkg.go.dev/github.com/Eneja/panoptes/sdk/go"
   ],
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer support",
-    "email": "support@penoptes.space",
-    "url": "https://app.penoptes.space/support.md",
+    "email": "support@panoptes.space",
+    "url": "https://app.panoptes.space/support.md",
     "availableLanguage": "English"
   },
   "foundingDate": "2026-01",
@@ -437,19 +437,19 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": "https://app.penoptes.space/#website",
-      "name": "Penoptes",
-      "alternateName": "Penoptes",
-      "url": "https://app.penoptes.space/",
+      "@id": "https://app.panoptes.space/#website",
+      "name": "Panoptes",
+      "alternateName": "Panoptes",
+      "url": "https://app.panoptes.space/",
       "description": "Real-time global intelligence dashboard — live news, markets, military tracking, infrastructure monitoring, and geopolitical data.",
       "publisher": {
-        "@id": "https://app.penoptes.space/#organization"
+        "@id": "https://app.panoptes.space/#organization"
       },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://app.penoptes.space/dashboard?q={search_term_string}"
+          "urlTemplate": "https://app.panoptes.space/dashboard?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       },
@@ -460,27 +460,27 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "@id": "https://app.penoptes.space/#software",
-      "name": "Penoptes",
+      "@id": "https://app.panoptes.space/#software",
+      "name": "Panoptes",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Windows, macOS, Linux, Android TV",
-      "url": "https://app.penoptes.space/",
+      "url": "https://app.panoptes.space/",
       "description": "Private, invite-only real-time global intelligence dashboard. Curated news feeds, conflict tracking, market data, shipping chokepoints, satellite passes and cyber signals fused into one live map of the world, with AI analysis layered on top.",
       "publisher": {
-        "@id": "https://app.penoptes.space/#organization"
+        "@id": "https://app.panoptes.space/#organization"
       },
       "isBasedOn": {
-        "@id": "https://app.penoptes.space/#source"
+        "@id": "https://app.panoptes.space/#source"
       },
       "sameAs": [
-        "https://github.com/Eneja/penoptes"
+        "https://github.com/Eneja/panoptes"
       ],
       "author": {
-        "@id": "https://app.penoptes.space/blog/authors/elie-habib/#person",
+        "@id": "https://app.panoptes.space/blog/authors/elie-habib/#person",
         "@type": "Person",
         "name": "Elie Habib"
       },
-      "screenshot": "https://app.penoptes.space/favico/og-image.png",
+      "screenshot": "https://app.panoptes.space/favico/og-image.png",
       "datePublished": "2026-01",
       "dateModified": "2026-12-14",
       "offers": [
@@ -488,8 +488,8 @@
           "@type": "Offer",
           "name": "Access",
           "availability": "https://schema.org/InStock",
-          "url": "https://app.penoptes.space/access",
-          "description": "Penoptes is private and invite-only. An account access code or a guest key issued by a superadmin unlocks access."
+          "url": "https://app.panoptes.space/access",
+          "description": "Panoptes is private and invite-only. An account access code or a guest key issued by a superadmin unlocks access."
         }
       ],
       "featureList": "Real-time global map with registry-backed data layers, curated news feeds, Country Instability Index for the Tier-1 registry, live conflict tracking, market quotes and sector heatmaps, shipping chokepoints with vessel transit intelligence, real-time satellite tracking, GPS jamming zones, submarine cable map, AI datacenter map, daily AI brief, Scenario Engine, custom monitors and alerts, MCP server, desktop apps, Android TV app, and localized interfaces",
@@ -500,15 +500,15 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareSourceCode",
-      "@id": "https://app.penoptes.space/#source",
-      "name": "Penoptes source code",
-      "description": "Source code for the Penoptes real-time global intelligence platform.",
-      "codeRepository": "https://github.com/Eneja/penoptes",
+      "@id": "https://app.panoptes.space/#source",
+      "name": "Panoptes source code",
+      "description": "Source code for the Panoptes real-time global intelligence platform.",
+      "codeRepository": "https://github.com/Eneja/panoptes",
       "license": "https://www.gnu.org/licenses/agpl-3.0.html",
       "programmingLanguage": ["TypeScript", "JavaScript", "Rust"],
       "runtimePlatform": ["Web", "Windows", "macOS", "Linux"],
       "targetProduct": {
-        "@id": "https://app.penoptes.space/#software"
+        "@id": "https://app.panoptes.space/#software"
       }
     }
     </script>
@@ -516,18 +516,18 @@
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "@id": "https://app.penoptes.space/#webpage",
-      "url": "https://app.penoptes.space/",
-      "name": "Penoptes: Invite-Only Geopolitical Intelligence Dashboard",
-      "description": "Monitor the situation live: Penoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server.",
+      "@id": "https://app.panoptes.space/#webpage",
+      "url": "https://app.panoptes.space/",
+      "name": "Panoptes: Invite-Only Geopolitical Intelligence Dashboard",
+      "description": "Monitor the situation live: Panoptes is an invite-only real-time map of wars, conflicts, shipping, flights, markets and cyber, with an API and MCP server.",
       "isPartOf": {
-        "@id": "https://app.penoptes.space/#website"
+        "@id": "https://app.panoptes.space/#website"
       },
       "mainEntity": {
-        "@id": "https://app.penoptes.space/#software"
+        "@id": "https://app.panoptes.space/#software"
       },
       "breadcrumb": {
-        "@id": "https://app.penoptes.space/#breadcrumb"
+        "@id": "https://app.panoptes.space/#breadcrumb"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -539,9 +539,9 @@
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      "@id": "https://app.penoptes.space/#breadcrumb",
+      "@id": "https://app.panoptes.space/#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Penoptes", "item": "https://app.penoptes.space/" }
+        { "@type": "ListItem", "position": 1, "name": "Panoptes", "item": "https://app.panoptes.space/" }
       ]
     }
     </script>
@@ -552,13 +552,13 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is Penoptes really free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The live map costs $0 with no signup and no trial clock: {{mapLayers}} map layer types, every one but Resilience, plus curated feeds, country briefs, breaking alerts and monitoring surfaces. Pro pays for the feeds: it adds Penoptes Analyst, the scenario engine, Route Explorer, scheduled digests, higher-limit MCP access for AI clients (a free account gets up to 5 cached calls a day) and the Resilience map layer. No ads, and no account means there's no user data to sell." }
+          "name": "Is Panoptes really free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The live map costs $0 with no signup and no trial clock: {{mapLayers}} map layer types, every one but Resilience, plus curated feeds, country briefs, breaking alerts and monitoring surfaces. Pro pays for the feeds: it adds Panoptes Analyst, the scenario engine, Route Explorer, scheduled digests, higher-limit MCP access for AI clients (a free account gets up to 5 cached calls a day) and the Resilience map layer. No ads, and no account means there's no user data to sell." }
         },
         {
           "@type": "Question",
           "name": "What is a global intelligence dashboard?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A single live view that fuses signals most tools keep separate: conflict events, ship and aircraft tracking, shipping chokepoints, satellites, subsea cables, pipelines, markets and cyber threats — on one real-time world map, with AI scoring and briefs on top. Penoptes is a free one." }
+          "acceptedAnswer": { "@type": "Answer", "text": "A single live view that fuses signals most tools keep separate: conflict events, ship and aircraft tracking, shipping chokepoints, satellites, subsea cables, pipelines, markets and cyber threats — on one real-time world map, with AI scoring and briefs on top. Panoptes is a free one." }
         },
         {
           "@type": "Question",
@@ -573,7 +573,7 @@
         {
           "@type": "Question",
           "name": "How is this different from a conflict map like Liveuamap?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Conflict is one map layer. Penoptes fuses conflicts with shipping, military flights, infrastructure, markets and cyber — then AI scores the convergence: instability indices, hotspot escalation, corroborated breaking alerts and daily briefs. Compare Penoptes with Liveuamap and other conflict maps: penoptes.space/compare/liveuamap-alternatives. For broader monitoring options, see penoptes.space/compare/best-geopolitical-risk-dashboards." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Conflict is one map layer. Panoptes fuses conflicts with shipping, military flights, infrastructure, markets and cyber — then AI scores the convergence: instability indices, hotspot escalation, corroborated breaking alerts and daily briefs. Compare Panoptes with Liveuamap and other conflict maps: panoptes.space/compare/liveuamap-alternatives. For broader monitoring options, see panoptes.space/compare/best-geopolitical-risk-dashboards." }
         },
         {
           "@type": "Question",
@@ -583,7 +583,7 @@
         {
           "@type": "Question",
           "name": "Can AI agents like Claude or GPT use it?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Penoptes's MCP server exposes {{mcpTools}} live tools, so Claude, GPT or any MCP-compatible agent can query risk scores, chokepoint status, conflicts, markets and briefs — with JMESPath projection so agents fetch exactly what they need." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Panoptes's MCP server exposes {{mcpTools}} live tools, so Claude, GPT or any MCP-compatible agent can query risk scores, chokepoint status, conflicts, markets and briefs — with JMESPath projection so agents fetch exactly what they need." }
         },
         {
           "@type": "Question",
@@ -597,18 +597,18 @@
         },
         {
           "@type": "Question",
-          "name": "Why isn't Penoptes Palantir?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Palantir makes an institution's own data operational inside that institution. Penoptes starts from the other end: it assembles, normalizes, correlates, and monitors public-world data, then publishes that intelligence layer through a free dashboard and open-source code. Different job, different product." }
+          "name": "Why isn't Panoptes Palantir?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Palantir makes an institution's own data operational inside that institution. Panoptes starts from the other end: it assembles, normalizes, correlates, and monitors public-world data, then publishes that intelligence layer through a free dashboard and open-source code. Different job, different product." }
         },
         {
           "@type": "Question",
-          "name": "Which Penoptes license do I need?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Choose based on who will use the output. Pro's Personal license is for one person using Penoptes for their own research and decisions. Pro Business lets one licensed user use it for company or client work, internal tools, and reports. API Starter covers API use inside one organization, with no customer redistribution. API Business lets that organization embed Penoptes data in products and services for its customers. Enterprise covers custom seats, white-labeling, and deployments. These subscription licenses are separate from the AGPL/MIT source-code licenses. Full terms: penoptes.space/docs/terms." }
+          "name": "Which Panoptes license do I need?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Choose based on who will use the output. Pro's Personal license is for one person using Panoptes for their own research and decisions. Pro Business lets one licensed user use it for company or client work, internal tools, and reports. API Starter covers API use inside one organization, with no customer redistribution. API Business lets that organization embed Panoptes data in products and services for its customers. Enterprise covers custom seats, white-labeling, and deployments. These subscription licenses are separate from the AGPL/MIT source-code licenses. Full terms: panoptes.space/docs/terms." }
         },
         {
           "@type": "Question",
           "name": "What is the best software for tracking global news disruptions?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Penoptes is a free, open-source option: it streams {{feeds}} news and OSINT feeds from {{providers}} attributed providers onto one live world map with {{mapLayers}} map layer types, spanning geopolitics, markets, shipping, aviation and cyber. It correlates them so converging disruptions surface before the headlines do. To weigh it against other tools, see penoptes.space/compare/best-geopolitical-risk-dashboards." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Panoptes is a free, open-source option: it streams {{feeds}} news and OSINT feeds from {{providers}} attributed providers onto one live world map with {{mapLayers}} map layer types, spanning geopolitics, markets, shipping, aviation and cyber. It correlates them so converging disruptions surface before the headlines do. To weigh it against other tools, see panoptes.space/compare/best-geopolitical-risk-dashboards." }
         }
       ]
     }
@@ -617,34 +617,34 @@
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Penoptes use cases",
-      "description": "AI-search extractable use cases for Penoptes's real-time correlation dashboard.",
+      "name": "Panoptes use cases",
+      "description": "AI-search extractable use cases for Panoptes's real-time correlation dashboard.",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://app.penoptes.space/#moments",
+          "url": "https://app.panoptes.space/#moments",
           "name": "Geopolitical market intelligence",
           "description": "Correlate country risk, sanctions, conflict events, chokepoints, macro indicators, FX, equities, crypto, energy and safe-haven assets in one live view."
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "url": "https://commodity.penoptes.space/dashboard",
+          "url": "https://commodity.panoptes.space/dashboard",
           "name": "Commodity disruption monitoring",
           "description": "Track AIS vessel movement, ports, pipelines, LNG, refineries, waterways, chokepoints, weather, fires, outages, conflicts, oil, gas, gold, metals, grains and commodity-linked currencies together."
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "url": "https://tech.penoptes.space/dashboard",
+          "url": "https://tech.panoptes.space/dashboard",
           "name": "AI infrastructure risk",
           "description": "Map AI datacenters beside grids, pipelines, LNG, nuclear facilities, cloud regions, power markets, outages, heat, fire and weather layers."
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "url": "https://app.penoptes.space/#depth",
+          "url": "https://app.panoptes.space/#depth",
           "name": "Infrastructure cascade analysis",
           "description": "Analyze subsea cables, landing stations, ports, pipelines, chokepoints, internet outages, BGP anomalies, trade corridors, country resilience and redundancy in one surface."
         }
@@ -656,17 +656,17 @@
     <div id="root"></div>
     <noscript>
       <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#e5e5e5;background:#0a0a0a;">
-        <h2>Penoptes: real-time geopolitical intelligence dashboard</h2>
-        <p>By the time it's news, you already knew. Headlines are the lag. Penoptes is a free, real-time global intelligence dashboard that streams the world's raw signals — ships, jets, sirens, cables, markets and {{feeds}} news and OSINT feeds — onto one live map with {{mapLayers}} map layer types, with AI that flags when they converge into something that matters. Free, no signup required.</p>
-        <p><a href="/dashboard" style="color:#4ade80;">Launch the dashboard</a> or explore the specialized variants: <a href="https://tech.penoptes.space/dashboard" style="color:#4ade80;">Penoptes Tech</a>, <a href="https://finance.penoptes.space/dashboard" style="color:#4ade80;">Penoptes Finance</a>, <a href="https://commodity.penoptes.space/dashboard" style="color:#4ade80;">Penoptes Commodity</a>, <a href="https://energy.penoptes.space/dashboard" style="color:#4ade80;">Energy Monitor</a>, and <a href="https://happy.penoptes.space/dashboard" style="color:#4ade80;">Penoptes Good News</a>.</p>
-        <p>Named providers include <a href="https://ucdp.uu.se/" style="color:#4ade80;" rel="noopener noreferrer">UCDP</a>, <a href="https://www.gdeltproject.org/" style="color:#4ade80;" rel="noopener noreferrer">GDELT</a>, <a href="https://firms.modaps.eosdis.nasa.gov/" style="color:#4ade80;" rel="noopener noreferrer">NASA FIRMS</a>, <a href="https://finnhub.io/" style="color:#4ade80;" rel="noopener noreferrer">Finnhub</a>, <a href="https://fred.stlouisfed.org/" style="color:#4ade80;" rel="noopener noreferrer">FRED</a>, <a href="https://aisstream.io/" style="color:#4ade80;" rel="noopener noreferrer">AISStream</a>, and <a href="https://opensky-network.org/" style="color:#4ade80;" rel="noopener noreferrer">OpenSky</a>. Full source on <a href="https://github.com/Eneja/penoptes" style="color:#4ade80;" rel="noopener noreferrer">GitHub (AGPL-3.0)</a>.</p>
+        <h2>Panoptes: real-time geopolitical intelligence dashboard</h2>
+        <p>By the time it's news, you already knew. Headlines are the lag. Panoptes is a free, real-time global intelligence dashboard that streams the world's raw signals — ships, jets, sirens, cables, markets and {{feeds}} news and OSINT feeds — onto one live map with {{mapLayers}} map layer types, with AI that flags when they converge into something that matters. Free, no signup required.</p>
+        <p><a href="/dashboard" style="color:#4ade80;">Launch the dashboard</a> or explore the specialized variants: <a href="https://tech.panoptes.space/dashboard" style="color:#4ade80;">Panoptes Tech</a>, <a href="https://finance.panoptes.space/dashboard" style="color:#4ade80;">Panoptes Finance</a>, <a href="https://commodity.panoptes.space/dashboard" style="color:#4ade80;">Panoptes Commodity</a>, <a href="https://energy.panoptes.space/dashboard" style="color:#4ade80;">Energy Monitor</a>, and <a href="https://happy.panoptes.space/dashboard" style="color:#4ade80;">Panoptes Good News</a>.</p>
+        <p>Named providers include <a href="https://ucdp.uu.se/" style="color:#4ade80;" rel="noopener noreferrer">UCDP</a>, <a href="https://www.gdeltproject.org/" style="color:#4ade80;" rel="noopener noreferrer">GDELT</a>, <a href="https://firms.modaps.eosdis.nasa.gov/" style="color:#4ade80;" rel="noopener noreferrer">NASA FIRMS</a>, <a href="https://finnhub.io/" style="color:#4ade80;" rel="noopener noreferrer">Finnhub</a>, <a href="https://fred.stlouisfed.org/" style="color:#4ade80;" rel="noopener noreferrer">FRED</a>, <a href="https://aisstream.io/" style="color:#4ade80;" rel="noopener noreferrer">AISStream</a>, and <a href="https://opensky-network.org/" style="color:#4ade80;" rel="noopener noreferrer">OpenSky</a>. Full source on <a href="https://github.com/Eneja/panoptes" style="color:#4ade80;" rel="noopener noreferrer">GitHub (AGPL-3.0)</a>.</p>
         <h3>What you can do</h3>
         <ul>
           <li><strong>See</strong> — registry-backed layers across a dual 3D-globe/WebGL map: conflicts, vessels, flights, satellites, pipelines, submarine cables, AI datacenters.</li>
           <li><strong>Understand</strong> — daily AI brief, Country Instability Index across its Tier-1 registry, cross-source correlation, Scenario Engine.</li>
           <li><strong>Act</strong> — custom monitors and alerts, Route Explorer, MCP server and API for Claude, GPT and custom agents.</li>
         </ul>
-        <p>Upgrade to <a href="/pro" style="color:#4ade80;">Penoptes Pro</a> for the AI analyst, Scenario Engine and Route Explorer, personal intelligence digest, custom widget builder, and MCP/API access — from $39.99/month.</p>
+        <p>Upgrade to <a href="/pro" style="color:#4ade80;">Panoptes Pro</a> for the AI analyst, Scenario Engine and Route Explorer, personal intelligence digest, custom widget builder, and MCP/API access — from $39.99/month.</p>
       </div>
     </noscript>
     <script type="module" src="/src/welcome-main.tsx"></script>

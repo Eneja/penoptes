@@ -27,8 +27,8 @@
 
 ## Checklist
 
-- [ ] Tested on [penoptes.space](https://penoptes.space) variant
-- [ ] Tested on [tech.penoptes.space](https://tech.penoptes.space) variant (if applicable)
+- [ ] Tested on [panoptes.space](https://panoptes.space) variant
+- [ ] Tested on [tech.panoptes.space](https://tech.panoptes.space) variant (if applicable)
 - [ ] New RSS feed domains added to `api/rss-proxy.js` allowlist (if adding feeds)
 - [ ] No API keys or secrets committed
 - [ ] TypeScript compiles without errors (`npm run typecheck`)

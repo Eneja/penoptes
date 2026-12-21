@@ -1,7 +1,7 @@
 /**
  * The legal documents describe one operator and one kind of service.
  *
- * Penoptes is private, invitation-only, and free of charge, run by Parker
+ * Panoptes is private, invitation-only, and free of charge, run by Parker
  * Alliance under Nigerian law. The upstream documents described a Dubai
  * company selling self-serve plans; this keeps every published legal page on
  * the same facts and stops paid-plan terms from drifting back in with a merge.
@@ -39,7 +39,7 @@ describe('every legal document names the same operator', () => {
     });
 
     it(`${label} gives the legal contact`, () => {
-      assert.match(visible(path), /legal@penoptes\.space/);
+      assert.match(visible(path), /legal@panoptes\.space/);
     });
   }
 });

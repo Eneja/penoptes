@@ -180,7 +180,7 @@ describe.each(CASES)("%s in %s", (version, locale) => {
   test("has exactly one CTA button, a working URL with the campaign UTM params", () => {
     const url = new URL(email.ctaUrl);
     expect(email.ctaUrl).toBe(blackFridayCtaUrl(version));
-    expect(url.origin).toBe("https://app.penoptes.space");
+    expect(url.origin).toBe("https://app.panoptes.space");
     expect(url.pathname).toBe(isSwitchVersion(version) ? "/dashboard" : "/pro");
     expect(url.hash).toBe(isSwitchVersion(version) ? "" : "#pricing");
     expect(url.searchParams.get("utm_source")).toBe("email");
@@ -231,7 +231,7 @@ describe.each(CASES)("%s in %s", (version, locale) => {
     expect(email.html).toContain('<meta name="color-scheme" content="dark">');
     const images = [...email.html.matchAll(/<img[^>]*src="([^"]+)"[^>]*>/g)];
     expect(images.map((match) => match[1])).toEqual([
-      "https://app.penoptes.space/favico/android-chrome-192x192.png",
+      "https://app.panoptes.space/favico/android-chrome-192x192.png",
     ]);
     expect(images[0]?.[0]).toMatch(/width="32" height="32" alt=""/);
     for (const table of email.html.match(/<table[^>]*>/g) ?? []) expect(table).toContain('role="presentation"');
@@ -313,13 +313,13 @@ describe("non-English copy is fully translated", () => {
   // Brand and product names and the legal address.
   const ALLOWED = [
     BLACK_FRIDAY_PHYSICAL_ADDRESS,
-    "Penoptes",
-    "PENOPTES",
-    "penoptes.space",
+    "Panoptes",
+    "PANOPTES",
+    "panoptes.space",
     "Black Friday",
     "BLACK FRIDAY",
     "Pro Yearly",
-    "Penoptes Analyst",
+    "Panoptes Analyst",
     "WM-Analyst-Chat",
     "Claude",
   ];

@@ -225,7 +225,7 @@ describe('brief-render — U11 source-link stamping', () => {
       'tracker pins source: magazine',
     );
     assert.ok(
-      !html.includes('https://abacus.penoptes.space/script.js'),
+      !html.includes('https://abacus.panoptes.space/script.js'),
       'umami loader script tag stays out of the head unless brief analytics is enabled',
     );
   });
@@ -241,7 +241,7 @@ describe('brief-render — U11 source-link stamping', () => {
       if (previous === undefined) delete process.env.BRIEF_ANALYTICS_ENABLED;
       else process.env.BRIEF_ANALYTICS_ENABLED = previous;
     }
-    const loader = html.match(/<script[^>]*abacus\.penoptes\.space\/script\.js[^>]*>/)?.[0];
+    const loader = html.match(/<script[^>]*abacus\.panoptes\.space\/script\.js[^>]*>/)?.[0];
     assert.ok(loader, 'umami loader tag present');
     assert.match(
       loader,

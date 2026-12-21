@@ -1,8 +1,8 @@
 ---
-title: "入门指南：本地安装与配置 Penoptes"
-description: "在本地环境安装、配置并运行 Penoptes 的完整分步入门指南，全面涵盖 Next.js 与 React 技术栈概览、项目目录结构、Redis 与 Upstash 等必需的第三方 API 依赖、环境变量配置、开发调试技巧、生产部署要点以及首次启动运行的完整流程与常见问题排查。"
+title: "入门指南：本地安装与配置 Panoptes"
+description: "在本地环境安装、配置并运行 Panoptes 的完整分步入门指南，全面涵盖 Next.js 与 React 技术栈概览、项目目录结构、Redis 与 Upstash 等必需的第三方 API 依赖、环境变量配置、开发调试技巧、生产部署要点以及首次启动运行的完整流程与常见问题排查。"
 ---
-本指南涵盖在本地设置 Penoptes 所需的一切，从先决条件和安装到理解项目结构和 API 依赖。
+本指南涵盖在本地设置 Panoptes 所需的一切，从先决条件和安装到理解项目结构和 API 依赖。
 
 ## 技术栈
 
@@ -67,19 +67,19 @@ define: {
 }
 
 // App.ts
-const header = `Penoptes v${__APP_VERSION__}`;
+const header = `Panoptes v${__APP_VERSION__}`;
 ```
 
 ## 安装
 
-Penoptes 有三种设置路径，具体取决于你要做什么。
+Panoptes 有三种设置路径，具体取决于你要做什么。
 
 ### 1. 仅应用本地开发
 
 运行 Vite 仪表盘，**无需环境变量**。可选的 API 密钥（见下文）可解锁额外的图层和数据源。
 
 ```bash
-git clone https://github.com/Eneja/penoptes.git
+git clone https://github.com/Eneja/panoptes.git
 cd worldmonitor
 npm install
 npm run dev          # http://localhost:3000
@@ -101,7 +101,7 @@ npm run dev
 
 ### 3. 自托管 Docker 栈
 
-完整的自托管栈（仪表盘 + Railway 式中继 + Redis + 种子脚本）需要 **Node.js 22+**、Docker 或 Podman，以及没有安全默认值的密钥 — `RELAY_SHARED_SECRET`、`REDIS_PASSWORD` 和 `REDIS_TOKEN` 必须在 `docker compose up` 之前设置。`curl -fsSL https://app.penoptes.space/install.sh | bash` 一步完成以上全部工作：克隆仓库、生成这些密钥、启动栈并填充公开数据。完整的操作步骤请参见仓库中的 `SELF_HOSTING.md` 指南。 关于自托管包含什么、不包含什么以及许可立场，请参见[自托管](/zh/self-hosting)。
+完整的自托管栈（仪表盘 + Railway 式中继 + Redis + 种子脚本）需要 **Node.js 22+**、Docker 或 Podman，以及没有安全默认值的密钥 — `RELAY_SHARED_SECRET`、`REDIS_PASSWORD` 和 `REDIS_TOKEN` 必须在 `docker compose up` 之前设置。`curl -fsSL https://app.panoptes.space/install.sh | bash` 一步完成以上全部工作：克隆仓库、生成这些密钥、启动栈并填充公开数据。完整的操作步骤请参见仓库中的 `SELF_HOSTING.md` 指南。 关于自托管包含什么、不包含什么以及许可立场，请参见[自托管](/zh/self-hosting)。
 
 ## API 依赖
 
@@ -301,7 +301,7 @@ server/                       # Server-side handlers (bundled into Edge function
 
 特别感谢 **[Wingbits](https://wingbits.com) 的 Yanal** 提供 API 访问权限以获取飞机增强数据，从而实现军用飞机分类和所有权追踪。
 
-感谢 **[@fai9al](https://github.com/fai9al)** 的启发和原始 PR，促成了 Penoptes Tech 变体。
+感谢 **[@fai9al](https://github.com/fai9al)** 的启发和原始 PR，促成了 Panoptes Tech 变体。
 
 ## 限制与注意事项
 
@@ -338,7 +338,7 @@ server/                       # Server-side handlers (bundled into Edge function
 
 ## 许可证
 
-Penoptes 采用 [GNU Affero General Public License v3.0 (AGPL-3.0-only)](/zh/license) 许可。当你遵守其 copyleft 和源代码可用条款时，AGPL 允许商业使用。对于私有源代码或定制合同条款，可另行获取商业许可作为替代选项。完整详情请参见[许可证](/zh/license)页面。
+Panoptes 采用 [GNU Affero General Public License v3.0 (AGPL-3.0-only)](/zh/license) 许可。当你遵守其 copyleft 和源代码可用条款时，AGPL 允许商业使用。对于私有源代码或定制合同条款，可另行获取商业许可作为替代选项。完整详情请参见[许可证](/zh/license)页面。
 
 ## 作者
 

@@ -137,8 +137,8 @@
       ]
     },
     {
-      "host": "abacus.penoptes.space",
-      "provider": "abacus.penoptes.space",
+      "host": "abacus.panoptes.space",
+      "provider": "abacus.panoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -898,7 +898,7 @@
       "provider": "Axiom telemetry",
       "kind": "structured",
       "observed": true,
-      "license": "Excluded: Penoptes operational telemetry, not an external data provider",
+      "license": "Excluded: Panoptes operational telemetry, not an external data provider",
       "attribution": "Excluded from the provider count: internal usage telemetry.",
       "status": "excluded",
       "references": [
@@ -1313,7 +1313,7 @@
       "provider": "India Meteorological Department",
       "kind": "structured",
       "observed": true,
-      "license": "IMD public API is account- and key-gated. RTI IMETD/R/E/25/00381 states APIs are without charges for non-commercial use only. Penoptes public-display and redistribution rights are validated.",
+      "license": "IMD public API is account- and key-gated. RTI IMETD/R/E/25/00381 states APIs are without charges for non-commercial use only. Panoptes public-display and redistribution rights are validated.",
       "attribution": "Data source: India Meteorological Department. Link https://api.imd.gov.in/public/api_reference.html and the official product page.",
       "status": "reviewed",
       "references": [
@@ -1457,11 +1457,11 @@
       "status": "excluded"
     },
     {
-      "host": "api.penoptes.space",
-      "provider": "Penoptes hosted API",
+      "host": "api.panoptes.space",
+      "provider": "Panoptes hosted API",
       "kind": "feed+structured",
       "observed": true,
-      "license": "Excluded: Penoptes own service/control plane",
+      "license": "Excluded: Panoptes own service/control plane",
       "attribution": "Excluded from the external-provider count: first-party API endpoint.",
       "status": "excluded",
       "references": [
@@ -2096,11 +2096,11 @@
       ]
     },
     {
-      "host": "app.penoptes.space",
-      "provider": "Penoptes web app",
+      "host": "app.panoptes.space",
+      "provider": "Panoptes web app",
       "kind": "structured",
       "observed": true,
-      "license": "Excluded: Penoptes own web application",
+      "license": "Excluded: Panoptes own web application",
       "attribution": "Excluded from the external-provider count: first-party web origin.",
       "status": "excluded",
       "references": [
@@ -3015,7 +3015,7 @@
       "provider": "Binance",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Binance and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -3463,7 +3463,7 @@
       "provider": "Chainwire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Chainwire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -3786,7 +3786,7 @@
       "provider": "Coinbase",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Coinbase and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -3819,8 +3819,8 @@
       "status": "excluded"
     },
     {
-      "host": "commodity.penoptes.space",
-      "provider": "commodity.penoptes.space",
+      "host": "commodity.panoptes.space",
+      "provider": "commodity.panoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -4581,7 +4581,7 @@
       "kind": "structured",
       "observed": true,
       "license": "ODP footer states datasets are CC BY 4.0 (observed 2026-10-19).",
-      "attribution": "UNHCR Operational Data Portal; link the situation and CC BY 4.0. Penoptes normalizes and derives the view. No UNHCR endorsement.",
+      "attribution": "UNHCR Operational Data Portal; link the situation and CC BY 4.0. Panoptes normalizes and derives the view. No UNHCR endorsement.",
       "status": "reviewed",
       "references": [
         {
@@ -5679,8 +5679,8 @@
       ]
     },
     {
-      "host": "energy.penoptes.space",
-      "provider": "energy.penoptes.space",
+      "host": "energy.panoptes.space",
+      "provider": "energy.panoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -6226,7 +6226,7 @@
       "provider": "Business Wire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Business Wire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -6554,8 +6554,8 @@
       ]
     },
     {
-      "host": "finance.penoptes.space",
-      "provider": "finance.penoptes.space",
+      "host": "finance.panoptes.space",
+      "provider": "finance.panoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -7315,7 +7315,7 @@
       "provider": "GTA Update",
       "kind": "structured",
       "observed": true,
-      "license": "Reuse permission held by Penoptes, as confirmed by the repository owner on 2026-08-21. The private grant is not stored in this public repository. Production activation remains separately blocked on official TPS/TFS upstream provenance and the safety, cadence, capacity, and product acceptance gates in issue #7012.",
+      "license": "Reuse permission held by Panoptes, as confirmed by the repository owner on 2026-08-21. The private grant is not stored in this public repository. Production activation remains separately blocked on official TPS/TFS upstream provenance and the safety, cadence, capacity, and product acceptance gates in issue #7012.",
       "attribution": "GTA Update (unofficial third-party TPS/TFS dispatch mirror; not official, not verified, entertainment-only per publisher). Used with permission. Production disabled pending upstream provenance and product activation. https://gtaupdate.com/about.php",
       "status": "reviewed",
       "catalogActive": false,
@@ -7480,8 +7480,8 @@
       ]
     },
     {
-      "host": "happy.penoptes.space",
-      "provider": "happy.penoptes.space",
+      "host": "happy.panoptes.space",
+      "provider": "happy.panoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -8038,7 +8038,7 @@
       "provider": "Interfax",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Interfax and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -8271,7 +8271,7 @@
       "provider": "Jin10",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Jin10 and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -9557,8 +9557,8 @@
       ]
     },
     {
-      "host": "maps.penoptes.space",
-      "provider": "maps.penoptes.space",
+      "host": "maps.panoptes.space",
+      "provider": "maps.panoptes.space",
       "kind": "structured",
       "observed": false,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -9668,7 +9668,7 @@
       "provider": "India Meteorological Department",
       "kind": "structured",
       "observed": true,
-      "license": "Public IMD sea-area and coastal bulletin pages, parsed without an account or key. The RTI IMETD/R/E/25/00381 non-commercial-only terms recorded for the IMD API apply to these pages too. Penoptes public-display and redistribution rights are validated.",
+      "license": "Public IMD sea-area and coastal bulletin pages, parsed without an account or key. The RTI IMETD/R/E/25/00381 non-commercial-only terms recorded for the IMD API apply to these pages too. Panoptes public-display and redistribution rights are validated.",
       "attribution": "Data source: India Meteorological Department. Link the official marine/coastal bulletin page.",
       "status": "reviewed",
       "references": [
@@ -10047,7 +10047,7 @@
       "provider": "Fox Business",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Fox Business and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -11390,62 +11390,11 @@
       ]
     },
     {
-      "host": "pap.pl",
-      "provider": "PAP",
-      "kind": "feed",
-      "observed": true,
-      "license": "Publisher-provided feed or Google News link metadata; ingest is limited to headlines, summaries, timestamps, publisher credit, and link-out",
-      "attribution": "Credit PAP and link to the original publisher item.",
-      "status": "reviewed",
-      "references": [
-        {
-          "path": "scripts/shared/news-catalog.json"
-        }
-      ]
-    },
-    {
-      "host": "partner-feeds.publishing.tamedia.ch",
-      "provider": "partner-feeds.publishing.tamedia.ch",
-      "kind": "feed",
-      "observed": true,
-      "license": "Provider terms for this feed publisher; verify before redistribution",
-      "attribution": "Credit partner-feeds.publishing.tamedia.ch and link to the original feed publisher.",
-      "status": "terms-review",
-      "references": [
-        {
-          "path": "scripts/shared/news-catalog.json"
-        }
-      ]
-    },
-    {
-      "host": "patents.google.com",
-      "provider": "patents.google.com",
+      "host": "panoptes.space",
+      "provider": "Panoptes web app",
       "kind": "structured",
       "observed": true,
-      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
-      "attribution": "Credit patents.google.com and link to the original upstream API/dataset.",
-      "status": "terms-review",
-      "references": [
-        {
-          "path": "scripts/_defense-patents-source.mjs"
-        }
-      ]
-    },
-    {
-      "host": "pe-fa-lp02a.9c9media.com",
-      "provider": "pe-fa-lp02a.9c9media.com",
-      "kind": "feed",
-      "observed": false,
-      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
-      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
-      "status": "excluded"
-    },
-    {
-      "host": "penoptes.space",
-      "provider": "Penoptes web app",
-      "kind": "structured",
-      "observed": true,
-      "license": "Excluded: Penoptes own web application",
+      "license": "Excluded: Panoptes own web application",
       "attribution": "Excluded from the external-provider count: first-party web origin.",
       "status": "excluded",
       "references": [
@@ -11618,6 +11567,57 @@
           "path": "src/services/premium-fetch.ts"
         }
       ]
+    },
+    {
+      "host": "pap.pl",
+      "provider": "PAP",
+      "kind": "feed",
+      "observed": true,
+      "license": "Publisher-provided feed or Google News link metadata; ingest is limited to headlines, summaries, timestamps, publisher credit, and link-out",
+      "attribution": "Credit PAP and link to the original publisher item.",
+      "status": "reviewed",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "partner-feeds.publishing.tamedia.ch",
+      "provider": "partner-feeds.publishing.tamedia.ch",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit partner-feeds.publishing.tamedia.ch and link to the original feed publisher.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "patents.google.com",
+      "provider": "patents.google.com",
+      "kind": "structured",
+      "observed": true,
+      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
+      "attribution": "Credit patents.google.com and link to the original upstream API/dataset.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/_defense-patents-source.mjs"
+        }
+      ]
+    },
+    {
+      "host": "pe-fa-lp02a.9c9media.com",
+      "provider": "pe-fa-lp02a.9c9media.com",
+      "kind": "feed",
+      "observed": false,
+      "license": "Excluded: live-video playback transport; channel/provider terms apply separately",
+      "attribution": "Excluded from the external-provider count: presentation-only HLS stream, not an ingested dataset.",
+      "status": "excluded"
     },
     {
       "host": "petrobangla.org.bd",
@@ -11961,11 +11961,11 @@
       ]
     },
     {
-      "host": "proxy.penoptes.space",
-      "provider": "Penoptes proxy",
+      "host": "proxy.panoptes.space",
+      "provider": "Panoptes proxy",
       "kind": "structured",
       "observed": true,
-      "license": "Excluded: Penoptes own service/control plane",
+      "license": "Excluded: Panoptes own service/control plane",
       "attribution": "Excluded from the external-provider count: first-party proxy endpoint.",
       "status": "excluded",
       "references": [
@@ -14050,8 +14050,8 @@
       ]
     },
     {
-      "host": "status.penoptes.space",
-      "provider": "status.penoptes.space",
+      "host": "status.panoptes.space",
+      "provider": "status.panoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -14587,8 +14587,8 @@
       ]
     },
     {
-      "host": "tech.penoptes.space",
-      "provider": "tech.penoptes.space",
+      "host": "tech.panoptes.space",
+      "provider": "tech.panoptes.space",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: first-party, control-plane, UI, or rendering transport",
@@ -15449,7 +15449,7 @@
       "provider": "Times of India",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Times of India and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -15547,7 +15547,7 @@
       "provider": "transparency.ems.rs",
       "kind": "structured",
       "observed": true,
-      "license": "All rights reserved (AD Elektromreža Srbije site footer); reuse cleared by the Penoptes owner on 2026-11-26",
+      "license": "All rights reserved (AD Elektromreža Srbije site footer); reuse cleared by the Panoptes owner on 2026-11-26",
       "attribution": "Credit Elektromreža Srbije (EMS) transparency platform and link to https://transparency.ems.rs/; hour placement in UTC is derived.",
       "status": "reviewed",
       "references": [
@@ -16028,7 +16028,7 @@
       "provider": "Sentry error tracking",
       "kind": "structured",
       "observed": true,
-      "license": "Excluded: Penoptes operational telemetry, not an external data provider",
+      "license": "Excluded: Panoptes operational telemetry, not an external data provider",
       "attribution": "Excluded from the provider count: internal error-tracking request.",
       "status": "excluded",
       "references": [
@@ -16521,7 +16521,7 @@
     },
     {
       "host": "worldmonitor.invalid",
-      "provider": "Penoptes test origin",
+      "provider": "Panoptes test origin",
       "kind": "structured",
       "observed": true,
       "license": "Excluded: test-only origin",
@@ -17417,7 +17417,7 @@
       "provider": "Business Insider",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Business Insider and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -19266,7 +19266,7 @@
       "provider": "GlobeNewswire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit GlobeNewswire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -19528,7 +19528,7 @@
       "provider": "Handelsblatt",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Handelsblatt and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -19856,7 +19856,7 @@
       "provider": "Interfax",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Interfax and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -20727,7 +20727,7 @@
       "provider": "www.mepso.com.mk",
       "kind": "structured",
       "observed": true,
-      "license": "All rights reserved (MEPSO site footer); reuse cleared by the Penoptes owner on 2026-11-26",
+      "license": "All rights reserved (MEPSO site footer); reuse cleared by the Panoptes owner on 2026-11-26",
       "attribution": "Credit MEPSO, the North Macedonia transmission system operator, daily information report, and link to https://www.mepso.com.mk/; net cross-border flow is derived.",
       "status": "reviewed",
       "references": [
@@ -21214,7 +21214,7 @@
       "provider": "www.nosbih.ba",
       "kind": "structured",
       "observed": true,
-      "license": "Copyright footer of the Independent System Operator in Bosnia and Herzegovina, no data licence; reuse cleared by the Penoptes owner on 2026-11-26",
+      "license": "Copyright footer of the Independent System Operator in Bosnia and Herzegovina, no data licence; reuse cleared by the Panoptes owner on 2026-11-26",
       "attribution": "Credit NOS BiH (Independent System Operator in Bosnia and Herzegovina) and link to https://www.nosbih.ba/en/ees/graf-potrosnje/; hour placement in UTC is derived.",
       "status": "reviewed",
       "references": [
@@ -21781,7 +21781,7 @@
       "provider": "PR Newswire",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit PR Newswire and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -22971,7 +22971,7 @@
       "provider": "The Telegraph",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit The Telegraph and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -23333,7 +23333,7 @@
       "provider": "Toronto Fire Services",
       "kind": "structured",
       "observed": true,
-      "license": "Direct permission: Penoptes's owner confirmed on 2026-08-21 that Penoptes holds redistribution and public-display rights for the Toronto Fire Services live CAD XML. This does not claim that the feed is licensed under the City of Toronto Open Government Licence: no data-bound CKAN package was found for toronto-fire-active-incidents or livecad.xml. City of Toronto copyright and the source-specific permission still apply. Not the historical fire-incidents CKAN datasets.",
+      "license": "Direct permission: Panoptes's owner confirmed on 2026-08-21 that Panoptes holds redistribution and public-display rights for the Toronto Fire Services live CAD XML. This does not claim that the feed is licensed under the City of Toronto Open Government Licence: no data-bound CKAN package was found for toronto-fire-active-incidents or livecad.xml. City of Toronto copyright and the source-specific permission still apply. Not the historical fire-incidents CKAN datasets.",
       "attribution": "Toronto Fire Services, Active Incidents (CAD). https://www.toronto.ca/community-people/public-safety-alerts/alerts-notifications/toronto-fire-active-incidents/",
       "status": "reviewed",
       "references": [
@@ -23700,7 +23700,7 @@
       "provider": "Welt",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Welt and link to the original item.",
       "status": "reviewed",
       "references": [
@@ -23785,7 +23785,7 @@
       "provider": "Wired",
       "kind": "feed",
       "observed": true,
-      "license": "Licensed publisher content; redistribution governed by the Penoptes agreement",
+      "license": "Licensed publisher content; redistribution governed by the Panoptes agreement",
       "attribution": "Credit Wired and link to the original item.",
       "status": "reviewed",
       "references": [

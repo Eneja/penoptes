@@ -15,10 +15,10 @@ it('keeps the local read budget with its admission across country switches and c
   });
   const select = fetch.selectAdmission;
   select('admitted-IR');
-  const read = (code: string) => fetch(`https://app.penoptes.space/api/intelligence/v1/get-country-signal-observations?country_code=${code}&family=COUNTRY_SIGNAL_FAMILY_OUTAGES`);
+  const read = (code: string) => fetch(`https://app.panoptes.space/api/intelligence/v1/get-country-signal-observations?country_code=${code}&family=COUNTRY_SIGNAL_FAMILY_OUTAGES`);
   for (let count = 0; count < 62; count++) await assert.rejects(read('IR'), /Controlled unavailable/);
   await assert.rejects(read('IR'), /budget/);
-  await assert.rejects(fetch('https://app.penoptes.space/api/climate/v1/list-reservoir-levels?country_code=IR'), /budget/);
+  await assert.rejects(fetch('https://app.panoptes.space/api/climate/v1/list-reservoir-levels?country_code=IR'), /budget/);
   assert.equal(calls, 62);
   select('admitted-CN');
   await assert.rejects(read('CN'), /Controlled unavailable/);
@@ -42,8 +42,8 @@ it('includes queued country families in the one deadline and removes them before
     await new Promise<void>(resolve => releases.push(resolve));
     return { section: args.section, state: 'ready', value: {}, retrievedAt: new Date().toISOString() };
   });
-  const occupied = ['US', 'FR', 'GB'].map(code => fetch(`https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=${code}`));
-  const queued = fetch('https://app.penoptes.space/api/intelligence/v1/get-country-signal-observations?country_code=US&family=COUNTRY_SIGNAL_FAMILY_OUTAGES');
+  const occupied = ['US', 'FR', 'GB'].map(code => fetch(`https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=${code}`));
+  const queued = fetch('https://app.panoptes.space/api/intelligence/v1/get-country-signal-observations?country_code=US&family=COUNTRY_SIGNAL_FAMILY_OUTAGES');
   const rejected = assert.rejects(queued, /Country source deadline/);
   deadline.abort(new DOMException('Country source deadline', 'TimeoutError'));
   await rejected;
@@ -67,9 +67,9 @@ it('uses generated country query names without passing browser credentials to th
     calls.push({ name, args });
     return { state: 'ready', section: args.section, value: { unavailable: true }, retrievedAt: '2026-10-01T00:00:00.000Z' };
   });
-  const score = new ScorecardServiceClient('https://app.penoptes.space', { fetch, defaultHeaders: { Authorization: 'must-not-leave-frame' } });
-  const resilience = new ResilienceServiceClient('https://app.penoptes.space', { fetch });
-  const supply = new SupplyChainServiceClient('https://app.penoptes.space', { fetch });
+  const score = new ScorecardServiceClient('https://app.panoptes.space', { fetch, defaultHeaders: { Authorization: 'must-not-leave-frame' } });
+  const resilience = new ResilienceServiceClient('https://app.panoptes.space', { fetch });
+  const supply = new SupplyChainServiceClient('https://app.panoptes.space', { fetch });
   await score.getFiveFactorScorecard({ countryCode: 'US' });
   await resilience.getFoodStocks({ countryCode: 'WORLD', commodity: '' });
   await supply.getMultiSectorCostShock({ iso2: 'US', chokepointId: 'hormuz', closureDays: 30 });
@@ -89,17 +89,17 @@ it('rejects arbitrary routes, origins, parameters and methods before asking the 
   const fetch = createHostCountryFetch(async () => { calls++; return {}; });
   for (const url of [
     'https://attacker.example/api/intelligence/v1/get-country-facts?country_code=US',
-    'https://app.penoptes.space/api/admin/delete',
-    'https://app.penoptes.space/api/bootstrap?keys=privateAccounts',
-    'https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US&url=https://attacker.example',
+    'https://app.panoptes.space/api/admin/delete',
+    'https://app.panoptes.space/api/bootstrap?keys=privateAccounts',
+    'https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US&url=https://attacker.example',
   ]) await assert.rejects(fetch(url));
-  await assert.rejects(fetch('https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US', { method: 'POST' }));
-  await assert.rejects(fetch(new Request('https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US', { method: 'POST' })));
+  await assert.rejects(fetch('https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US', { method: 'POST' }));
+  await assert.rejects(fetch(new Request('https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US', { method: 'POST' })));
   assert.equal(calls, 0);
 });
 
 it('preserves denial and rejects a section identity mismatch', async () => {
-  const url = 'https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
+  const url = 'https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
   const denied = createHostCountryFetch(async () => ({ state: 'locked', section: 'facts', reason: 'Access denied' }));
   await assert.rejects(denied(url), (error: unknown) => error instanceof CountrySectionError && error.state === 'locked');
   const mixed = createHostCountryFetch(async () => ({ state: 'ready', section: 'energy', value: {}, retrievedAt: '2026-10-01T00:00:00.000Z' }));
@@ -119,7 +119,7 @@ it('bounds active calls and removes aborted queued work without occupying a slot
     active--;
     return { state: 'ready', section: args.section, value: {}, retrievedAt: '2026-10-01T00:00:00.000Z' };
   });
-  const url = 'https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
+  const url = 'https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
   const first = ['US', 'UA', 'GB'].map(code => fetch(url.replace('US', code)));
   const controller = new AbortController();
   const fourth = fetch(url.replace('US', 'FR'), { signal: controller.signal });
@@ -143,7 +143,7 @@ it('retains a zero baseline omitted by generated query serialization', async () 
     calls.push(args);
     return { state: 'ready', section: args.section, value: {}, retrievedAt: '2026-10-01T00:00:00.000Z' };
   });
-  const client = new IntelligenceServiceClient('https://app.penoptes.space', { fetch });
+  const client = new IntelligenceServiceClient('https://app.panoptes.space', { fetch });
   await client.computeEnergyShockScenario({ countryCode: 'US', chokepointId: 'hormuz_strait', disruptionPct: 0, fuelMode: 'gas' });
   assert.deepEqual(calls, [{ section: 'scenario', arguments: { country_code: 'US', chokepoint_id: 'hormuz_strait', disruption_pct: 0, fuel_mode: 'gas' } }]);
 });
@@ -155,7 +155,7 @@ it('coalesces duplicate reads, reuses ready data and clears it for an explicit r
     calls++;
     return { state: 'ready', section: args.section, value: { population: '100' }, retrievedAt: '2026-10-01T00:00:00.000Z' };
   });
-  const url = 'https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
+  const url = 'https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
   const results = await Promise.all([fetch(url), fetch(url)]);
   assert.deepEqual(await results[0]!.json(), { population: '100' });
   assert.equal(calls, 1);
@@ -177,7 +177,7 @@ it('does not cache failures and aborting one subscriber preserves the other subs
     assert.equal(signal.aborted, false);
     return { state: 'ready', section: args.section, value: {}, retrievedAt: '2026-10-01T00:00:00.000Z' };
   });
-  const url = 'https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
+  const url = 'https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
   await assert.rejects(fetch(url));
   const controller = new AbortController();
   const aborted = fetch(url, { signal: controller.signal });
@@ -197,7 +197,7 @@ it('retries partial bootstrap data and reuses the recovered snapshot', async () 
     calls++;
     return { state: 'ready', section: args.section, value: { data: { imfMacro: { countries: { US: { inflationPct: 2.5, year: 2026 } } } }, missing: calls === 1 ? ['imfGrowth'] : [] }, retrievedAt: '2026-10-02T00:00:00.000Z' };
   });
-  const url = 'https://app.penoptes.space/api/bootstrap?keys=imfMacro,imfGrowth,imfLabor,imfExternal';
+  const url = 'https://app.panoptes.space/api/bootstrap?keys=imfMacro,imfGrowth,imfLabor,imfExternal';
   assert.deepEqual((await (await fetch(url)).json()).missing, ['imfGrowth']);
   assert.deepEqual((await (await fetch(url)).json()).missing, []);
   await fetch(url);
@@ -213,7 +213,7 @@ it('expires reused data after five minutes and isolates country cache entries', 
     calls++;
     return { state: 'ready', section: args.section, value: { countryCode: args.arguments.country_code }, retrievedAt: '2026-10-01T00:00:00.000Z' };
   });
-  const url = 'https://app.penoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
+  const url = 'https://app.panoptes.space/api/intelligence/v1/get-country-facts?country_code=US';
   await fetch(url);
   await fetch(url.replace('US', 'UA'));
   await fetch(url);
@@ -230,7 +230,7 @@ it('retries a successful transport response that reports an upstream outage', as
     calls++;
     return { state: 'ready', section: args.section, value: { upstreamUnavailable: true }, retrievedAt: '2026-10-01T00:00:00.000Z' };
   });
-  const url = 'https://app.penoptes.space/api/intelligence/v1/get-country-risk?country_code=US';
+  const url = 'https://app.panoptes.space/api/intelligence/v1/get-country-risk?country_code=US';
   await fetch(url);
   await fetch(url);
   assert.equal(calls, 2);
@@ -244,8 +244,8 @@ it('maps generated activity reads to bounded host readers without opening an unm
     calls.push(args);
     return { state: 'ready', section: args.section, value: {}, retrievedAt: '2026-10-02T00:00:00.000Z' };
   });
-  const military = new MilitaryServiceClient('https://app.penoptes.space', { fetch });
-  const maritime = new MaritimeServiceClient('https://app.penoptes.space', { fetch });
+  const military = new MilitaryServiceClient('https://app.panoptes.space', { fetch });
+  const maritime = new MaritimeServiceClient('https://app.panoptes.space', { fetch });
   await military.listMilitaryFlights({ neLat: 45, neLon: 0, swLat: 20, swLon: -80, pageSize: 100, cursor: 'next', operator: 'MILITARY_OPERATOR_UNSPECIFIED', aircraftType: 'MILITARY_AIRCRAFT_TYPE_UNSPECIFIED' });
   await maritime.getVesselSnapshot({ neLat: 0, neLon: 0, swLat: 0, swLon: 0, includeCandidates: true, includeTankers: false });
   await military.getUSNIFleetReport({ forceRefresh: false });
@@ -267,7 +267,7 @@ it('preserves all-failed raw source outcomes before the generic failure parser a
     if (calls >= 3) sources.outages = validateRawSignal('outages', { outages: [] }, time) as typeof sources.outages;
     return assembleRawSignals('US', sources, time);
   });
-  const url = `https://app.penoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
+  const url = `https://app.panoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
   const denied = await (await fetch(url)).json();
   assert.equal(denied.sources.earthquakes.state, 'locked'); assert.equal(denied.countryCode, 'US');
   assert.equal((await (await fetch(url)).json()).sources.earthquakes.state, 'unavailable');
@@ -278,7 +278,7 @@ it('preserves all-failed raw source outcomes before the generic failure parser a
 it('requires raw country equality even on all-failed replies and rejects missing/oversized envelopes', async () => {
   const { assembleRawSignals, failedRawSignal, RAW_SIGNAL_FAMILIES, RAW_SIGNAL_PATH } = await import('../shared/country-raw-signals');
   const sources = Object.fromEntries(RAW_SIGNAL_FAMILIES.map(family => [family, failedRawSignal(family, 'unavailable', '2026-10-05T12:00:00Z', 'Controlled failure')])) as Parameters<typeof assembleRawSignals>[1];
-  const url = `https://app.penoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
+  const url = `https://app.panoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
   const wrong = createHostCountryFetch(async () => assembleRawSignals('CN', sources, '2026-10-05T12:00:00Z'));
   await assert.rejects(wrong(url), /identity mismatch/);
   const missing = createHostCountryFetch(async () => { const value: any = assembleRawSignals('US', sources, '2026-10-05T12:00:00Z'); delete value.value.countryCode; return value; });
@@ -291,7 +291,7 @@ it('never caches an aborted late raw completion', async () => {
   const waiting = new Promise<void>(resolve => { release = resolve; });
   const sources = Object.fromEntries(RAW_SIGNAL_FAMILIES.map(family => [family, failedRawSignal(family, 'unavailable', '2026-10-05T12:00:00Z', 'Controlled failure')])) as Parameters<typeof assembleRawSignals>[1];
   const fetch = createHostCountryFetch(async () => { calls++; if (calls === 1) await waiting; return assembleRawSignals('US', sources, '2026-10-05T12:00:00Z'); });
-  const url = `https://app.penoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
+  const url = `https://app.panoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
   const controller = new AbortController(); const result = fetch(url, { signal: controller.signal });
   const rejected = assert.rejects(result); controller.abort(); release(); await rejected;
   await fetch(url); assert.equal(calls, 2);
@@ -308,7 +308,7 @@ it('caches only a complete specialized raw original and shares its admitted read
     thermal: validateRawSignal('thermal', { clusters: [{ id: 'hot', countryCode: 'XX', status: 'THERMAL_STATUS_NORMAL', firstDetectedAt: time, lastDetectedAt: time }], fetchedAt: time, observationWindowHours: 24, sourceVersion: 'thermal-escalation-v1' }, time),
   } as Parameters<typeof assembleRawSignals>[1];
   const fetch = createHostCountryFetch(async () => { calls++; return assembleRawSignals('US', sources, time); });
-  const url = `https://app.penoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
+  const url = `https://app.panoptes.space${RAW_SIGNAL_PATH}?country_code=US`;
   const results = await Promise.all([fetch(url), fetch(url)]); assert.equal(calls, 1);
   assert.deepEqual((await results[0]!.json()).missing, []); await fetch(url); assert.equal(calls, 1);
   fetch.clear(); await fetch(url); assert.equal(calls, 2);

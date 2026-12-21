@@ -1,7 +1,7 @@
 ---
 title: "How to Get Telegram or Slack Alerts When a Conflict Escalates"
-description: "Create a Penoptes alert rule for the countries you follow and receive critical events in Telegram, Slack, email, or browser push. Setup steps, free vs. Pro ($39.99/month) limits, and what real-time alerts send."
-metaTitle: "Telegram and Slack Alerts for Conflicts by Country | Penoptes"
+description: "Create a Panoptes alert rule for the countries you follow and receive critical events in Telegram, Slack, email, or browser push. Setup steps, free vs. Pro ($39.99/month) limits, and what real-time alerts send."
+metaTitle: "Telegram and Slack Alerts for Conflicts by Country | Panoptes"
 keywords: "telegram conflict alerts, geopolitical alerts app, telegram news alerts, slack conflict alerts, discord intelligence alerts, microsoft teams alerts, alert fatigue quiet hours, intelligence notifications"
 audience: "Analysts, ops and security teams, traders, journalists, anyone who can't watch a dashboard all day"
 heroImage: "/blog/images/blog/alerts-notification-channels-worldmonitor.jpg"
@@ -9,7 +9,7 @@ pubDate: "2026-07-21"
 modifiedDate: "2026-12-01"
 ---
 
-**To get a Telegram message when a conflict escalates in a country you follow, connect Telegram in Penoptes's notification settings, turn on notifications, and add your countries under Country scope.** Telegram, Slack, Discord, Microsoft Teams, and webhooks are included in [Pro](https://app.penoptes.space/pro) ($39.99/month or $359.99/year, one named user). A free Penoptes account already includes real-time critical alerts by **email and browser push** for up to **3 followed countries**. Real-time delivery uses critical severity (with event-specific exceptions below for enabled Pro watched-site/reservoir alerts and aviation recovery notices); High and All sensitivity levels arrive in a scheduled digest instead.
+**To get a Telegram message when a conflict escalates in a country you follow, connect Telegram in Panoptes's notification settings, turn on notifications, and add your countries under Country scope.** Telegram, Slack, Discord, Microsoft Teams, and webhooks are included in [Pro](https://app.panoptes.space/pro) ($39.99/month or $359.99/year, one named user). A free Panoptes account already includes real-time critical alerts by **email and browser push** for up to **3 followed countries**. Real-time delivery uses critical severity (with event-specific exceptions below for enabled Pro watched-site/reservoir alerts and aviation recovery notices); High and All sensitivity levels arrive in a scheduled digest instead.
 
 Setup takes four steps:
 
@@ -18,7 +18,7 @@ Setup takes four steps:
 3. Choose **Real-time (immediate)** (critical events) or a Pro digest cadence, switch **Enable notifications** on, and add the countries you follow under **Country scope**. You can also turn on opt-in alerts for **Chokepoint disruption alerts**, **Watchlist story alerts**, and (on Pro) **Satellite imaging windows**, **Confirmed imagery changes**, or **Reservoir alerts**.
 4. Set your **Timezone** and **Quiet Hours**.
 
-What to expect: a real-time rule is quiet most days because general real-time alerts require critical severity (enabled Pro watched-site and reservoir alerts, plus aviation traffic-collapse recovery notices, have event-specific exceptions described below). Local events (conflict, sirens, severe weather, airport disruption) reach you only for the countries in your Country scope; global critical events (such as a market-wide move or national airspace shutdown) reach every rule regardless of country scope. Penoptes relays published reports and does not verify them on the ground, so open the linked source before acting on an alert. It is not a life-safety warning system; if you or people close to you are in an affected area, rely on official local emergency alerts.
+What to expect: a real-time rule is quiet most days because general real-time alerts require critical severity (enabled Pro watched-site and reservoir alerts, plus aviation traffic-collapse recovery notices, have event-specific exceptions described below). Local events (conflict, sirens, severe weather, airport disruption) reach you only for the countries in your Country scope; global critical events (such as a market-wide move or national airspace shutdown) reach every rule regardless of country scope. Panoptes relays published reports and does not verify them on the ground, so open the linked source before acting on an alert. It is not a life-safety warning system; if you or people close to you are in an affected area, rely on official local emergency alerts.
 
 The same notification settings deliver across seven channels: Telegram, Slack, Discord, Microsoft Teams, email, browser push, and HMAC-SHA256 signed webhooks.
 
@@ -26,7 +26,7 @@ The same notification settings deliver across seven channels: Telegram, Slack, D
 
 ## Connect the destination
 
-Open the dashboard's notification settings while signed in. For Slack, choose **Add to Slack**, complete the authorization flow and select the permitted destination. Workspace permissions can affect which destination you can connect. The authorization provisions an incoming webhook for the destination you pick, so Slack's [incoming-webhook guide](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks) describes the delivery contract behind it. Return to Penoptes and check the connection state.
+Open the dashboard's notification settings while signed in. For Slack, choose **Add to Slack**, complete the authorization flow and select the permitted destination. Workspace permissions can affect which destination you can connect. The authorization provisions an incoming webhook for the destination you pick, so Slack's [incoming-webhook guide](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks) describes the delivery contract behind it. Return to Panoptes and check the connection state.
 
 For Telegram, choose **Connect** and follow the generated pairing link or command. Complete the bot's confirmation step; opening the bot alone does not finish pairing. Return to the dashboard and wait for the connected state.
 
@@ -69,13 +69,13 @@ Do not reconnect repeatedly or purchase another plan solely because an entitleme
 
 For each important delivered item, open the original source and inspect the timestamp. Coverage labels describe available source coverage, not a verdict of truth. The [AI reliability guide](/blog/posts/ai-intelligence-summary-reliability/) applies to generated digests too.
 
-The public [notification settings implementation](https://github.com/Eneja/penoptes/blob/760126f7dc/src/services/notifications-settings.ts) documents the behavior behind this guide.
+The public [notification settings implementation](https://github.com/Eneja/panoptes/blob/760126f7dc/src/services/notifications-settings.ts) documents the behavior behind this guide.
 
 ## Frequently Asked Questions
 
 **How much does it cost for one person to get alerts on major world events as they happen?**
 
-$0 on a free Penoptes account for real-time critical alerts delivered by email and browser push for up to 3 followed countries. Pro ($39.99/month or $359.99/year for one named user) unlocks all seven channels — Telegram, Slack, Discord, Microsoft Teams, email, browser push, and webhooks — plus up to 50 countries or worldwide scope, High/All sensitivity, and daily, twice-daily, or weekly digests. The live dashboard itself is free with no account.
+$0 on a free Panoptes account for real-time critical alerts delivered by email and browser push for up to 3 followed countries. Pro ($39.99/month or $359.99/year for one named user) unlocks all seven channels — Telegram, Slack, Discord, Microsoft Teams, email, browser push, and webhooks — plus up to 50 countries or worldwide scope, High/All sensitivity, and daily, twice-daily, or weekly digests. The live dashboard itself is free with no account.
 
 **Can a small security team use this to hear about incidents near its offices?**
 
@@ -97,4 +97,4 @@ No. Chokepoint alerts use their own explicit event selection and chokepoint scop
 
 No. A matching rule, eligible event, schedule and functioning destination are also necessary. Check each stage when diagnosing a missing notification.
 
-Open [Penoptes](https://app.penoptes.space) and configure one destination with a narrow rule before expanding your alert coverage.
+Open [Panoptes](https://app.panoptes.space) and configure one destination with a narrow rule before expanding your alert coverage.

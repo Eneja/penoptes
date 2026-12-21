@@ -179,7 +179,7 @@ function installSeedHealthPipelineMock(
 }
 
 async function readSeedHealth(now = TEST_NOW) {
-  const req = new Request('https://api.penoptes.space/api/seed-health', {
+  const req = new Request('https://api.panoptes.space/api/seed-health', {
     headers: { 'X-WorldMonitor-Key': 'test-key' },
   });
   const res = await handleSeedHealth(req, { now });

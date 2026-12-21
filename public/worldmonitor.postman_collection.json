@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Penoptes Quickstart",
-    "description": "Try the official Penoptes global intelligence API.\n\nStart with **1. No key required** to discover MCP tools and inspect the source catalog. Anonymous get_sources calls allow 10 requests per minute per IP.\n\nFor **2. REST examples**, get a subscription API key at https://app.penoptes.space/access and set `apiKey` in your private fork or local environment. Never put a real key in a public or shared variable. Requests in this folder are skipped while the key is blank. HTTP 401 or 403 indicates an authentication or entitlement failure, and HTTP 429 indicates a rate limit.\n\nThe REST requests follow the final public OpenAPI specification at https://app.penoptes.space/openapi.json. Import that URL separately for the complete reference.\n\nDocumentation: https://app.penoptes.space/docs/usage-quickstart\nSource: https://github.com/Eneja/penoptes\nLicense: MIT",
+    "name": "Panoptes Quickstart",
+    "description": "Try the official Panoptes global intelligence API.\n\nStart with **1. No key required** to discover MCP tools and inspect the source catalog. Anonymous get_sources calls allow 10 requests per minute per IP.\n\nFor **2. REST examples**, get a subscription API key at https://app.panoptes.space/access and set `apiKey` in your private fork or local environment. Never put a real key in a public or shared variable. Requests in this folder are skipped while the key is blank. HTTP 401 or 403 indicates an authentication or entitlement failure, and HTTP 429 indicates a rate limit.\n\nThe REST requests follow the final public OpenAPI specification at https://app.panoptes.space/openapi.json. Import that URL separately for the complete reference.\n\nDocumentation: https://app.panoptes.space/docs/usage-quickstart\nSource: https://github.com/Eneja/panoptes\nLicense: MIT",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -27,12 +27,12 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://api.penoptes.space",
+      "value": "https://api.panoptes.space",
       "type": "string"
     },
     {
       "key": "mcpUrl",
-      "value": "https://penoptes.space/mcp",
+      "value": "https://panoptes.space/mcp",
       "type": "string"
     },
     {
@@ -55,7 +55,7 @@
             "header": [
               {
                 "key": "User-Agent",
-                "value": "worldmonitor-postman/1.0 (+https://app.penoptes.space)"
+                "value": "worldmonitor-postman/1.0 (+https://app.panoptes.space)"
               },
               {
                 "key": "Accept",
@@ -109,7 +109,7 @@
             "header": [
               {
                 "key": "User-Agent",
-                "value": "worldmonitor-postman/1.0 (+https://app.penoptes.space)"
+                "value": "worldmonitor-postman/1.0 (+https://app.panoptes.space)"
               },
               {
                 "key": "Accept",
@@ -182,7 +182,7 @@
             "header": [
               {
                 "key": "User-Agent",
-                "value": "worldmonitor-postman/1.0 (+https://app.penoptes.space)"
+                "value": "worldmonitor-postman/1.0 (+https://app.panoptes.space)"
               },
               {
                 "key": "Accept",
@@ -207,7 +207,7 @@
                 }
               ]
             },
-            "description": "Get composite country risk intelligence. Requires a subscription API key. See https://app.penoptes.space/docs/usage-auth."
+            "description": "Get composite country risk intelligence. Requires a subscription API key. See https://app.panoptes.space/docs/usage-auth."
           },
           "event": [
             {
@@ -229,7 +229,7 @@
             "header": [
               {
                 "key": "User-Agent",
-                "value": "worldmonitor-postman/1.0 (+https://app.penoptes.space)"
+                "value": "worldmonitor-postman/1.0 (+https://app.panoptes.space)"
               },
               {
                 "key": "Accept",
@@ -276,7 +276,7 @@
             "header": [
               {
                 "key": "User-Agent",
-                "value": "worldmonitor-postman/1.0 (+https://app.penoptes.space)"
+                "value": "worldmonitor-postman/1.0 (+https://app.panoptes.space)"
               },
               {
                 "key": "Accept",

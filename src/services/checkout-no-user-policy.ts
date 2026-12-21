@@ -27,7 +27,7 @@ export type NoUserPathOutcome =
   | { kind: 'redirect-pro'; persist: false; redirectUrl: string }
   | { kind: 'inline-signin'; persist: true };
 
-const PRO_URL = 'https://app.penoptes.space/access';
+const PRO_URL = 'https://app.panoptes.space/access';
 
 export function decideNoUserPathOutcome(fallbackToPricingPage: boolean): NoUserPathOutcome {
   if (fallbackToPricingPage) {

@@ -1,6 +1,6 @@
 ---
 title: "MCP Error Catalog"
-description: "Every error shape the Penoptes MCP server emits — JSON-RPC codes, HTTP statuses, soft-behavior envelopes, and recommended client responses."
+description: "Every error shape the Panoptes MCP server emits — JSON-RPC codes, HTTP statuses, soft-behavior envelopes, and recommended client responses."
 ---
 
 {/*
@@ -50,7 +50,7 @@ For the projection grammar itself, see the [JMESPath guide](/mcp-jmespath). For 
 
 | Code      | Meaning (this server)                                                  | Paired HTTP status        | Recovery                                                              |
 |-----------|------------------------------------------------------------------------|---------------------------|-----------------------------------------------------------------------|
-| `-32000`  | Retired alias-host transport — the client must use the canonical MCP endpoint | **410**                   | Re-point the client at `https://penoptes.space/mcp` (also in `error.data.endpoint` and the `Link` header) |
+| `-32000`  | Retired alias-host transport — the client must use the canonical MCP endpoint | **410**                   | Re-point the client at `https://panoptes.space/mcp` (also in `error.data.endpoint` and the `Link` header) |
 | `-32001`  | Unauthenticated or invalid credentials                                 | **401**                   | Re-authenticate via OAuth or fix the `X-WorldMonitor-Key` header      |
 | `-32002`  | Terminal entitlement denial — a confirmed lapse, or a tool outside your tier | **403** (or 200 — see below) | Do NOT re-authenticate (the identity is still valid). Subscribe / resubscribe to restore access |
 | `-32003`  | Required data inputs unavailable — the tool's upstream seeds could not be read | **200**            | Retryable; `error.data` names the unavailable/failed inputs           |
@@ -66,13 +66,13 @@ Subsections below give the literal payload, the trigger site, and what to do for
 
 ### `-32000` — Canonical endpoint required
 
-Retired production aliases (`tech`, `finance`, `commodity`, `happy`, `energy` under `penoptes.space`) are a client-migration surface, not extra servers. The `api` and `www` aliases still serve the transport paths (`MCP_SERVED_ALIAS_LABELS`), so they never return this error on `/mcp` or `/api/mcp`. On the retired aliases, transport POST, SSE, and replay are retired: the handler answers HTTP **410** with JSON-RPC `-32000` before auth, quota, session, or dispatch. Constants live in `shared/mcp-host-policy.ts` (`MCP_CANONICAL_ENDPOINT_ERROR_CODE = -32000`); the emission site is `api/mcp/handler.ts` (`mcpAliasRpcError`).
+Retired production aliases (`tech`, `finance`, `commodity`, `happy`, `energy` under `panoptes.space`) are a client-migration surface, not extra servers. The `api` and `www` aliases still serve the transport paths (`MCP_SERVED_ALIAS_LABELS`), so they never return this error on `/mcp` or `/api/mcp`. On the retired aliases, transport POST, SSE, and replay are retired: the handler answers HTTP **410** with JSON-RPC `-32000` before auth, quota, session, or dispatch. Constants live in `shared/mcp-host-policy.ts` (`MCP_CANONICAL_ENDPOINT_ERROR_CODE = -32000`); the emission site is `api/mcp/handler.ts` (`mcpAliasRpcError`).
 
-POST is intentionally **not** a 308. A 308 of POST became GET (#4938), which would strip the JSON-RPC body and break the handshake. Ordinary GET/HEAD discovery on those hosts is a cacheable 308 to `https://penoptes.space/mcp` (or the matching well-known path on the canonical origin) and is not this code.
+POST is intentionally **not** a 308. A 308 of POST became GET (#4938), which would strip the JSON-RPC body and break the handshake. Ordinary GET/HEAD discovery on those hosts is a cacheable 308 to `https://panoptes.space/mcp` (or the matching well-known path on the canonical origin) and is not this code.
 
 The JSON-RPC `id` is echoed exactly — string or number, including `0` and `""` — so an SDK transport can settle the pending request. A notification that has no own `id` member, and a `HEAD`, return HTTP 410 with an empty body. A GET SSE or replay request has no JSON-RPC body to echo, so the envelope uses `"id": null`.
 
-Sibling denials often carry `error.data.nextStep`. This one does not: `data` is `{ reason: "canonical_endpoint_required", endpoint: "https://penoptes.space/mcp" }`. Branch on `error.data.reason`, and take the URL from `error.data.endpoint` (or the `Link` header).
+Sibling denials often carry `error.data.nextStep`. This one does not: `data` is `{ reason: "canonical_endpoint_required", endpoint: "https://panoptes.space/mcp" }`. Branch on `error.data.reason`, and take the URL from `error.data.endpoint` (or the `Link` header).
 
 Example wire payload (POST with id `0`):
 
@@ -82,10 +82,10 @@ Example wire payload (POST with id `0`):
   "id": 0,
   "error": {
     "code": -32000,
-    "message": "Use https://penoptes.space/mcp",
+    "message": "Use https://panoptes.space/mcp",
     "data": {
       "reason": "canonical_endpoint_required",
-      "endpoint": "https://penoptes.space/mcp"
+      "endpoint": "https://panoptes.space/mcp"
     }
   }
 }
@@ -94,12 +94,12 @@ Example wire payload (POST with id `0`):
 ```http
 HTTP/1.1 410 Gone
 Cache-Control: no-store
-Link: <https://penoptes.space/mcp>; rel="canonical"
+Link: <https://panoptes.space/mcp>; rel="canonical"
 Access-Control-Allow-Origin: *
 Content-Type: application/json
 ```
 
-**What to do.** Change the client's server URL to `https://penoptes.space/mcp`. Do not retry the alias host, and do not treat `-32000` as a protocol bug. `OPTIONS` on an alias is still **204** (CORS preflight). An unsupported method is **405** with `Allow: POST, GET, HEAD, OPTIONS` and the same canonical `Link`. Canonical `/mcp`, `/api/mcp`, and the well-known discovery paths keep their existing 401 / 200 / 405 behaviour — this code is alias-host retirement only.
+**What to do.** Change the client's server URL to `https://panoptes.space/mcp`. Do not retry the alias host, and do not treat `-32000` as a protocol bug. `OPTIONS` on an alias is still **204** (CORS preflight). An unsupported method is **405** with `Allow: POST, GET, HEAD, OPTIONS` and the same canonical `Link`. Canonical `/mcp`, `/api/mcp`, and the well-known discovery paths keep their existing 401 / 200 / 405 behaviour — this code is alias-host retirement only.
 
 ### `-32001` — Unauthenticated / invalid credentials
 
@@ -113,7 +113,7 @@ Fires from the `api/mcp/auth.ts` emission sites, always paired with HTTP **401**
 
 Every `-32001` from these auth-resolution sites carries a machine-readable `data` payload: `reason` is always `no-account`, `nextStep` is short guidance that names the free paths first, and `upgradeUrl` is where to send the user. Branch on `error.data.reason`, not on the message text.
 
-Case 1 adds `setupUrl`, the setup guide for every client (`https://app.penoptes.space/docs/mcp-quickstart`), and its `nextStep` depends on the client and the request:
+Case 1 adds `setupUrl`, the setup guide for every client (`https://app.panoptes.space/docs/mcp-quickstart`), and its `nextStep` depends on the client and the request:
 
 - **Codex** (`codex-mcp-client/…` or `openai-mcp/… (Codex)`): run `codex mcp login worldmonitor` in a terminal, then restart Codex. Codex does not open the sign-in window from the 401 by itself.
 - **Claude Code** (`claude-code/…`): run `/mcp`, select `worldmonitor` and choose Authenticate.
@@ -130,12 +130,12 @@ Example wire payload (case 1):
   "id": 7,
   "error": {
     "code": -32001,
-    "message": "Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) or send an API key in the X-WorldMonitor-Key header.",
+    "message": "Sign-in required. Connect with OAuth (your client opens Panoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) or send an API key in the X-WorldMonitor-Key header.",
     "data": {
       "reason": "no-account",
-      "nextStep": "Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Penoptes account, or call get_sources, which needs no credential. Enter an access code at the access URL for full access.",
-      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
-      "setupUrl": "https://app.penoptes.space/docs/mcp-quickstart"
+      "nextStep": "Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Panoptes account, or call get_sources, which needs no credential. Enter an access code at the access URL for full access.",
+      "upgradeUrl": "https://app.panoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "setupUrl": "https://app.panoptes.space/docs/mcp-quickstart"
     }
   }
 }
@@ -143,7 +143,7 @@ Example wire payload (case 1):
 
 ```http
 HTTP/1.1 401 Unauthorized
-WWW-Authenticate: Bearer realm="worldmonitor", resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource/mcp"
+WWW-Authenticate: Bearer realm="worldmonitor", resource_metadata="https://panoptes.space/.well-known/oauth-protected-resource/mcp"
 Content-Type: application/json
 ```
 
@@ -166,7 +166,7 @@ The entitlement denials are HTTP **403**, `Cache-Control: no-store`, and **no** 
       "code": "subscription_lapsed",
       "reason": "lapsed-subscription",
       "nextStep": "Enter an access code at the access URL. The existing credential stays valid — re-authenticating will not restore access.",
-      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel"
+      "upgradeUrl": "https://app.panoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel"
     }
   }
 }
@@ -190,8 +190,8 @@ Content-Type: application/json
     "message": "Access is paused. Re-authenticating will not help.",
     "data": {
       "reason": "payment-failed",
-      "nextStep": "Update the payment method at https://app.penoptes.space/access. A new checkout is blocked until then.",
-      "upgradeUrl": "https://app.penoptes.space/access"
+      "nextStep": "Update the payment method at https://app.panoptes.space/access. A new checkout is blocked until then.",
+      "upgradeUrl": "https://app.panoptes.space/access"
     }
   }
 }
@@ -199,7 +199,7 @@ Content-Type: application/json
 
 **`reason: "upgrade-required"`** — a signed-in account on the free allowance called a tool outside it. The free allowance covers **`free-account` (direct cache-read) tools only**; every `subscription` tool — anything with server-side execute logic, live-fetch or not — stays Pro-only. Fires from `api/mcp/dispatch.ts` before any allowance slot is charged, so a refused call costs the caller nothing. No `X-Billing-Verification` header (nothing is being verified). The same `reason: "upgrade-required"` also fires from the auth pre-check in `api/mcp/auth.ts` when a non-free entitlement is insufficient (an expired or disabled paid row — `message: "Subscription not active."`) or when a `wm_` API key belongs to an account without `apiAccess` (Pro desktop keys already include MCP via OAuth; `wm_` key access requires `api_starter`).
 
-On MCP `2025-11-25+` and `2026-07-28` `tools/call` requests, `upgrade-required`, `allowance-exhausted`, and `payment-failed` return **HTTP 200** with `result.isError: true`, plain-text stop/upgrade guidance in `result.content[0].text`, structured metadata in `result._meta["worldmonitor/refusal"]`, and `structuredContent` omitted (matching SEP-1303 so strict clients do not fail `outputSchema` validation or throw `SdkHttpError` on non-2xx statuses). Legacy `<= 2025-06-18` clients and `resources/read` retain the HTTP **403** / **429** JSON-RPC error envelope below (for confirmed free non-ChatGPT callers, `error.message` appends the MCP Pro rate and `https://app.penoptes.space/mcp-upgrade` link, and `error.data.upgradeUrl` points to `https://app.penoptes.space/mcp-upgrade`).
+On MCP `2025-11-25+` and `2026-07-28` `tools/call` requests, `upgrade-required`, `allowance-exhausted`, and `payment-failed` return **HTTP 200** with `result.isError: true`, plain-text stop/upgrade guidance in `result.content[0].text`, structured metadata in `result._meta["worldmonitor/refusal"]`, and `structuredContent` omitted (matching SEP-1303 so strict clients do not fail `outputSchema` validation or throw `SdkHttpError` on non-2xx statuses). Legacy `<= 2025-06-18` clients and `resources/read` retain the HTTP **403** / **429** JSON-RPC error envelope below (for confirmed free non-ChatGPT callers, `error.message` appends the MCP Pro rate and `https://app.panoptes.space/mcp-upgrade` link, and `error.data.upgradeUrl` points to `https://app.panoptes.space/mcp-upgrade`).
 
 ```json
 {
@@ -207,11 +207,11 @@ On MCP `2025-11-25+` and `2026-07-28` `tools/call` requests, `upgrade-required`,
   "id": 7,
   "error": {
     "code": -32002,
-    "message": "This tool requires Penoptes access.",
+    "message": "This tool requires Panoptes access.",
     "data": {
       "reason": "upgrade-required",
       "nextStep": "The current allowance covers cached-data tools only. Call one of those, or enter an access code at the access URL for the full tool set.",
-      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
+      "upgradeUrl": "https://app.panoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
       "recommendedPlan": "pro_monthly_mcp"
     }
   }
@@ -236,7 +236,7 @@ On MCP `2025-11-25+` and `2026-07-28` `tools/call` requests, `upgrade-required`,
     "data": {
       "reason": "upgrade-required",
       "nextStep": "Enter an access code at the access URL to use this tool. Every other tool the current plan includes still works.",
-      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness",
+      "upgradeUrl": "https://app.panoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel#plan-proBusiness",
       "planFeature": "travelRiskAssessment",
       "recommendedPlan": "pro_business_monthly"
     }
@@ -246,7 +246,7 @@ On MCP `2025-11-25+` and `2026-07-28` `tools/call` requests, `upgrade-required`,
 
 One `-32002` emission is different: `resources/read` of `worldmonitor://account/mcp-allowance` with a credential that is not user-bound returns `-32002` with message `Account allowance status requires a user-bound credential.` inside **HTTP 200** and with no `data` payload — it is a plain JSON-RPC error, not an entitlement denial.
 
-**What to do.** For an entitlement denial (HTTP 403, or the HTTP 200 forms with `reason: "upgrade-required"` or `"lapsed-subscription"`), do not retry and do not re-run OAuth — both will reproduce the same denial. Surface the state to the user: the subscription must be renewed (penoptes.space → Pricing) before MCP access resumes. For `payment-failed`, the user updates the payment method at the billing portal instead. Renewal takes effect within seconds of the provider webhook; no re-authentication is needed afterwards. While the same subscription is still being *verified* (provider re-check in flight), the server instead returns a retryable `-32603` at HTTP 503 with `X-Billing-Verification: renewal_verification_pending|renewal_verification_failed` and a dynamic `Retry-After` — see `-32603` below.
+**What to do.** For an entitlement denial (HTTP 403, or the HTTP 200 forms with `reason: "upgrade-required"` or `"lapsed-subscription"`), do not retry and do not re-run OAuth — both will reproduce the same denial. Surface the state to the user: the subscription must be renewed (panoptes.space → Pricing) before MCP access resumes. For `payment-failed`, the user updates the payment method at the billing portal instead. Renewal takes effect within seconds of the provider webhook; no re-authentication is needed afterwards. While the same subscription is still being *verified* (provider re-check in flight), the server instead returns a retryable `-32603` at HTTP 503 with `X-Billing-Verification: renewal_verification_pending|renewal_verification_failed` and a dynamic `Retry-After` — see `-32603` below.
 
 ### `-32003` — Required data inputs unavailable
 
@@ -269,7 +269,7 @@ A tool ran but the upstream seeds it needs could not be read (a Redis blip, or a
 }
 ```
 
-**What to do.** Retry with backoff — `retryable: true` is the contract. If a specific tool returns `-32003` consistently, the seeder behind the named input is down; check [status.penoptes.space](https://status.penoptes.space).
+**What to do.** Retry with backoff — `retryable: true` is the contract. If a specific tool returns `-32003` consistently, the seeder behind the named input is down; check [status.panoptes.space](https://status.panoptes.space).
 
 ### `-32004` — SSE replay cursor not found
 
@@ -330,7 +330,7 @@ Two further per-minute limiters surface the same code: pre-auth `wm_…`-key **v
     "data": {
       "reason": "quota-exceeded",
       "nextStep": "Wait for the next UTC day, or enter an access code at the access URL.",
-      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "upgradeUrl": "https://app.panoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
       "limit": 50,
       "sharedWithRestApi": false,
       "recommendedPlan": "pro_business_monthly"
@@ -353,7 +353,7 @@ Two further per-minute limiters surface the same code: pre-auth `wm_…`-key **v
     "data": {
       "reason": "quota-exceeded",
       "nextStep": "This account's members share one daily budget across REST API requests and MCP calls, and it reached the safety limit set by the contract. Requests resume at the next UTC day. Contact the account's administrator if the account needs a higher limit.",
-      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
+      "upgradeUrl": "https://app.panoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel",
       "limit": 50000,
       "allowance": 10000,
       "sharedWithRestApi": true
@@ -376,14 +376,14 @@ A member's data calls (a data `tools/call` and a data-bearing `resources/read`) 
     "data": {
       "reason": "allowance-exhausted",
       "nextStep": "Wait until the next UTC day for another allowance window, or enter an access code at the access URL for full access.",
-      "upgradeUrl": "https://app.penoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
+      "upgradeUrl": "https://app.panoptes.space/access?utm_source=mcp&utm_medium=agent&utm_campaign=mcp-paid-funnel&utm_content=refusal",
       "recommendedPlan": "pro_monthly_mcp"
     }
   }
 }
 ```
 
-`recommendedPlan` follows the recommended plan rules under `-32002` above. A paused account (`reason: "payment-failed"` above) gets no `recommendedPlan`. It gets `paymentFailed: true` instead, and its `nextStep` names the billing portal: `Paid access is paused after a failed payment. Update the payment method at https://app.penoptes.space/access, or wait for the next UTC day.`
+`recommendedPlan` follows the recommended plan rules under `-32002` above. A paused account (`reason: "payment-failed"` above) gets no `recommendedPlan`. It gets `paymentFailed: true` instead, and its `nextStep` names the billing portal: `Paid access is paused after a failed payment. Update the payment method at https://app.panoptes.space/access, or wait for the next UTC day.`
 
 This is deliberately **not** `-32001` / 401. An exhausted quota is not an authentication failure, and answering it with the re-authenticate envelope sends RFC 9728-aware clients into a loop: OAuth succeeds, the retry 401s again, forever. Honour `Retry-After` or upgrade.
 
@@ -513,7 +513,7 @@ Recovery for the first three is identical (honour `Retry-After: 5`). The billing
 
 **HTTP 200 — `resources/read` payload was empty or unparseable.** Defensive guard inside `resources/read` for the never-should-happen case where the inner `tools/call` dispatcher returned no `content[0].text` or non-JSON text.
 
-**What to do.** For HTTP 200 tool errors: retry once after ~1 second; if a specific tool returns `-32603` consistently, check [status.penoptes.space](https://status.penoptes.space) for the relevant seeder. For HTTP 503: honour `Retry-After`. For the `resources/read` defensive case: file an issue — it indicates a dispatcher contract violation upstream of your call.
+**What to do.** For HTTP 200 tool errors: retry once after ~1 second; if a specific tool returns `-32603` consistently, check [status.panoptes.space](https://status.panoptes.space) for the relevant seeder. For HTTP 503: honour `Retry-After`. For the `resources/read` defensive case: file an issue — it indicates a dispatcher contract violation upstream of your call.
 
 ### MCP 2026-07-28 requests
 
@@ -528,7 +528,7 @@ These rules apply only while `MCP_PROTOCOL_2026_07_28=on`, and only to requests 
 | `-32600` | 406 | `subscriptions/listen` without `text/event-stream` in `Accept`. |
 | `-32602` | 400 | `subscriptions/listen` whose `params.notifications` is not an object. |
 
-The `2026-07-28` revision reserves the codes from `-32020` to `-32099` for the specification and retires `-32002`, so two Penoptes codes change on these requests only:
+The `2026-07-28` revision reserves the codes from `-32020` to `-32099` for the specification and retires `-32002`, so two Panoptes codes change on these requests only:
 
 - `-32029` (rate limit, daily cap or allowance) is sent as `-31029`.
 - `-32002` (every terminal entitlement denial) is sent as `-31002`.
@@ -550,16 +550,16 @@ Every status the MCP handler can return. Most JSON-RPC replies — including mos
 | **401** | JSON-RPC envelope         | `-32001`         | Missing/invalid/expired credentials, or a revoked Pro MCP token, on canonical `/mcp` and `/api/mcp` (and well-known gated methods). `data.reason: "no-account"`; `WWW-Authenticate` header set. Alias-host transport is 410, not 401. |
 | **403** | JSON-RPC envelope or plain text | `-32002` or n/a         | Invalid Origin returns plain text before auth or dispatch, with an empty body for `HEAD`. Otherwise, terminal entitlement denial: `data.reason: "lapsed-subscription"` only when a provider-confirmed lapse lands during an in-flight Pro call (also sets `X-Billing-Verification: subscription_lapsed`), `"payment-failed"` when a paused account (failed renewal, past its access grace) calls a Pro-only tool or a payment fails during an in-flight Pro call (the in-flight form sets `X-Billing-Verification: payment_failed`), or `"upgrade-required"` when the free allowance calls a Pro-only tool or a non-free entitlement is inactive. A lapse already present at the pre-check is admitted onto the restricted free-account path instead. No `WWW-Authenticate` (re-auth cannot fix a denial already emitted). |
 | **404** | JSON-RPC envelope         | `-32004`         | SSE replay cursor not found (stream expired or reconnect reached another instance). |
-| **405** | empty                     | n/a              | Request method outside `POST`/`GET`/`HEAD`/`OPTIONS`, or an SSE-flavoured `GET`/`HEAD` with no `Last-Event-ID` (no standalone server→client stream is offered). `Allow: POST, GET, HEAD, OPTIONS` header set. On listed production aliases the 405 also carries `Link: <https://penoptes.space/mcp>; rel="canonical"`. |
+| **405** | empty                     | n/a              | Request method outside `POST`/`GET`/`HEAD`/`OPTIONS`, or an SSE-flavoured `GET`/`HEAD` with no `Last-Event-ID` (no standalone server→client stream is offered). `Allow: POST, GET, HEAD, OPTIONS` header set. On listed production aliases the 405 also carries `Link: <https://panoptes.space/mcp>; rel="canonical"`. |
 | **406** | JSON-RPC envelope         | `-32600`         | SSE replay `GET` without `Accept: text/event-stream`. |
-| **410** | JSON-RPC envelope for POST-with-id and GET SSE/replay; empty for notifications missing own `id` and for HEAD | `-32000` | Listed production alias hosts retiring transport. `Link: <https://penoptes.space/mcp>; rel="canonical"`. POST is 410, not 308, because a 308 of POST became GET (#4938). |
+| **410** | JSON-RPC envelope for POST-with-id and GET SSE/replay; empty for notifications missing own `id` and for HEAD | `-32000` | Listed production alias hosts retiring transport. `Link: <https://panoptes.space/mcp>; rel="canonical"`. POST is 410, not 308, because a 308 of POST became GET (#4938). |
 | **413** | JSON-RPC envelope         | `-32600`         | Request body exceeds the 256 KiB JSON-RPC cap (`MAX_JSON_RPC_BODY_BYTES`). Rejected before `JSON.parse`, so `id` is always `null`. Shrink the payload — usually an oversized `tools/call` argument — and retry. |
 | **429** | JSON-RPC envelope, or empty for a notification IP-limit denial | `-32029` or n/a | Plan-resolved daily cap, free-account allowance, anonymous free-tier ceiling, downstream endpoint limit, or pre-auth key-validation flood. `Retry-After` set (seconds-until-UTC-midnight for the daily/allowance cases). (Per-minute throttle returns `-32029` inside HTTP 200 — see `-32029` above.) |
 | **503** | JSON-RPC envelope         | `-32603`         | Auth service unavailable, `MCP_INTERNAL_HMAC_SECRET` misconfigured, rate-limit backend fail-closed, or quota-reservation Redis failure (`Retry-After: 5`); OR renewal verification pending/failed (`X-Billing-Verification` set, dynamic `Retry-After` 1-60s). |
 
 Transport denials can precede JSON-RPC parsing:
 
-- **405 with an empty body** comes from method-validation BEFORE JSON-RPC. The handler accepts `POST` (the JSON-RPC path), `GET` (the `Last-Event-ID` SSE replay channel, or — with no SSE `Accept` — the 200 markdown server guide), `HEAD` (same routing as GET: replay ack, guide headers, or a JSON 200 ack on non-`/mcp` pathnames used by uptime probes), and `OPTIONS` (CORS preflight). An SSE-flavoured `GET` with no `Last-Event-ID` returns 405 (no standalone stream is offered). Anything else gets 405 + `Allow: POST, GET, HEAD, OPTIONS`. On listed production aliases that 405 also carries `Link: <https://penoptes.space/mcp>; rel="canonical"`, and valid `OPTIONS` on those aliases is still 204.
+- **405 with an empty body** comes from method-validation BEFORE JSON-RPC. The handler accepts `POST` (the JSON-RPC path), `GET` (the `Last-Event-ID` SSE replay channel, or — with no SSE `Accept` — the 200 markdown server guide), `HEAD` (same routing as GET: replay ack, guide headers, or a JSON 200 ack on non-`/mcp` pathnames used by uptime probes), and `OPTIONS` (CORS preflight). An SSE-flavoured `GET` with no `Last-Event-ID` returns 405 (no standalone stream is offered). Anything else gets 405 + `Allow: POST, GET, HEAD, OPTIONS`. On listed production aliases that 405 also carries `Link: <https://panoptes.space/mcp>; rel="canonical"`, and valid `OPTIONS` on those aliases is still 204.
 
 Origin validation runs before this routing, including preflight and discovery. The public endpoint accepts a missing Origin, serialized HTTPS origins, and HTTP origins on `localhost`, `127.0.0.1`, or `[::1]` with optional ports. Opaque `null`, malformed values, credentials, paths, queries, fragments, multiple origins, and remote HTTP origins return HTTP 403 with `Cache-Control: no-store`. Clients must send the canonical serialized origin, without a trailing slash or an explicit default port.
 

@@ -60,7 +60,7 @@ export type AboutYouQuestionId = (typeof ABOUT_YOU_QUESTION_ORDER)[number];
  */
 export const ABOUT_YOU_KEY_QUESTIONS = ['primaryUse', 'usageContext'] as const;
 
-/** The free-text "what would you use if Penoptes didn't exist?" answer. */
+/** The free-text "what would you use if Panoptes didn't exist?" answer. */
 export const ABOUT_YOU_FREE_TEXT_MAX = 280;
 
 /** Where an answer or skip was given. */

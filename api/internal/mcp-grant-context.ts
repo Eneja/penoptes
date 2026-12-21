@@ -210,7 +210,7 @@ export async function grantContextHandler(
     if (ema.kind === 'not_admin') {
       return jsonError(
         'NOT_WORKSPACE_ADMIN',
-        'Only an admin of an active Penoptes Enterprise account can turn on Enterprise Managed Auth.',
+        'Only an admin of an active Panoptes Enterprise account can turn on Enterprise Managed Auth.',
         403,
       );
     }

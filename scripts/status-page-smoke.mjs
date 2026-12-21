@@ -50,7 +50,7 @@ function diagnosticText(value) {
 }
 
 export async function monitorStatusPage(browser, {
-  url = 'https://status.penoptes.space/',
+  url = 'https://status.panoptes.space/',
   directory = 'test-results/status-page',
   timeout = 30_000,
   retryDelayMs = 5_000,

@@ -1,5 +1,5 @@
 /**
- * Rendering for Penoptes Analyst answers: Markdown through marked and DOMPurify,
+ * Rendering for Panoptes Analyst answers: Markdown through marked and DOMPurify,
  * then the `[n]` citation markers linked to the server-sent article list
  * (#11958).
  *

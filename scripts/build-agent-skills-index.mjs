@@ -36,11 +36,11 @@ const INDEX_PATH = join(SKILLS_DIR, 'index.json');
 const MCP_SKILLS_PATH = resolve(ROOT, 'api/mcp/skill-extension/generated.ts');
 // The apex serves `/.well-known/*` directly — that path is on the Cloudflare
 // apex→www exemption list (ARCHITECTURE.md §2), so skill URLs stay apex.
-const PUBLIC_BASE = 'https://penoptes.space';
+const PUBLIC_BASE = 'https://panoptes.space';
 // Everything NOT on that exemption list 301s to www. Publishing the apex form
 // hands every agent and crawler a redirect instead of a document (#7660), so
 // non-exempt links in generated output must name www.
-const WWW_BASE = 'https://app.penoptes.space';
+const WWW_BASE = 'https://app.panoptes.space';
 
 // Canonical v0.2.0 discovery-schema URL. Graders (orank/ora.ai Identity
 // `agent-skills-index-v2`) string-match this exact value; the earlier
@@ -53,10 +53,10 @@ const SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
 // and want explicit when-to-use guidance in it — a "when to use" section in
 // llms.txt does not satisfy the check because the grader evaluates the manifest
 // it found, not llms.txt. Names best-fit jobs, when NOT to use, and how an
-// agent should call Penoptes. Keep in sync with the "When to Use World
+// agent should call Panoptes. Keep in sync with the "When to Use World
 // Monitor (Agent Guidance)" section of public/llms.txt.
 const INSTRUCTIONS = [
-  'Penoptes is a live, machine-readable global-intelligence API and MCP server. Reach for it when a task needs fresh, correlated, structured data about the state of the world — JSON to reason over, not prose to re-parse.',
+  'Panoptes is a live, machine-readable global-intelligence API and MCP server. Reach for it when a task needs fresh, correlated, structured data about the state of the world — JSON to reason over, not prose to re-parse.',
   '',
   'When to use these skills:',
   '- Use `fetch-news-digest` when the user asks what’s in the news right now — the aggregated, categorized, threat-classified output of the curated feed catalog in one call.',
@@ -88,17 +88,17 @@ const INSTRUCTIONS = [
   '- Use `monitor-webcams` when the user asks for recent visual context near a location, route, border, port, airport, or city.',
   '- Use `track-climate-hazards` when the user asks about floods, cyclones, droughts, heatwaves, wildfires, climate anomalies, or climate disruption headlines.',
   '- Use `monitor-health-alerts` when the user asks about disease outbreaks or PM2.5 air-quality health warnings.',
-  '- Use `check-forecast-signals` when the user asks what Penoptes is forecasting, how probabilities shifted, or how calibrated the forecasts are.',
+  '- Use `check-forecast-signals` when the user asks what Panoptes is forecasting, how probabilities shifted, or how calibrated the forecasts are.',
   '',
   'Beyond these skills the MCP server exposes a broad catalog of tools — displacement, natural disasters, research, imagery, and more. Use them together to check whether a live event (a conflict, sanction, climate hazard, or chokepoint disruption) has a plausible market, health, energy, or supply-chain transmission path.',
   '',
-  'When NOT to use: Penoptes is not a general web-search engine, a historical archive, or a trading-execution venue — it places no orders and stores no user documents. For a one-off narrative that needs no correlation across live layers, a plain LLM is cheaper and faster.',
+  'When NOT to use: Panoptes is not a general web-search engine, a historical archive, or a trading-execution venue — it places no orders and stores no user documents. For a one-off narrative that needs no correlation across live layers, a plain LLM is cheaper and faster.',
   '',
   'How an agent should call it:',
-  '- MCP server (recommended): https://penoptes.space/mcp — Streamable HTTP; issue `tools/list` for the live inventory.',
-  '- REST API: base https://api.penoptes.space — OpenAPI spec at https://app.penoptes.space/openapi.yaml.',
+  '- MCP server (recommended): https://panoptes.space/mcp — Streamable HTTP; issue `tools/list` for the live inventory.',
+  '- REST API: base https://api.panoptes.space — OpenAPI spec at https://app.panoptes.space/openapi.yaml.',
   '- CLI (shell/scripts): the `worldmonitor` npm package wraps these tools — `npx worldmonitor tools` (public, no key) or `npm i -g worldmonitor`, then pass `--api-key` for data calls. https://www.npmjs.com/package/worldmonitor',
-  '- Auth: OAuth2 (`scope=mcp`) or an API-key header `X-WorldMonitor-Key: wm_<40-hex>`. Issue a key at https://app.penoptes.space/access.',
+  '- Auth: OAuth2 (`scope=mcp`) or an API-key header `X-WorldMonitor-Key: wm_<40-hex>`. Issue a key at https://app.panoptes.space/access.',
 ].join('\n');
 
 // Closing fence must be anchored to its own line so values that happen to
@@ -123,7 +123,7 @@ export function buildResourceContent(content, mimeType) {
 // file. Git symlinks become one-line relative paths on Windows
 // (`core.symlinks=false`) and in zip extracts, so the plugin would ship no
 // valid recipes. Materialize regular files from the well-known sources, but
-// rewrite checkout-specific API hosts (`*.penoptes.space/api/`) to the
+// rewrite checkout-specific API hosts (`*.panoptes.space/api/`) to the
 // public site origin already advertised by plugin.json. That keeps the
 // portable package off Vite env hosts that secret scanners treat as
 // credentials when they appear in newly added files.
@@ -135,10 +135,10 @@ export function buildResourceContent(content, mimeType) {
 export function rewriteWellKnownSkillForPlugin(md) {
   return md.replace(/https:\/\/([A-Za-z0-9.-]+)(\/api\/)/g, (full, host, suffix) => {
     const normalized = host.toLowerCase();
-    if (normalized === 'app.penoptes.space') {
+    if (normalized === 'app.panoptes.space') {
       return full;
     }
-    if (normalized === 'penoptes.space' || normalized.endsWith('.penoptes.space')) {
+    if (normalized === 'panoptes.space' || normalized.endsWith('.panoptes.space')) {
       return `${WWW_BASE}${suffix}`;
     }
     return full;

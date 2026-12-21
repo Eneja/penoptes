@@ -11,7 +11,7 @@
 use reqwest::Url;
 use serde::{Deserialize, Serialize};
 
-pub const PRODUCTION_FAPI_HOST: &str = "clerk.penoptes.space";
+pub const PRODUCTION_FAPI_HOST: &str = "clerk.panoptes.space";
 /// Development instances, matching the desktop CSP's script-src entry.
 #[cfg(debug_assertions)]
 const DEVELOPMENT_FAPI_HOST_SUFFIX: &str = ".clerk.accounts.dev";
@@ -189,13 +189,13 @@ mod tests {
 
     #[test]
     fn allows_the_production_host_and_development_instances_only() {
-        assert!(is_allowed_fapi_host("clerk.penoptes.space"));
+        assert!(is_allowed_fapi_host("clerk.panoptes.space"));
         assert_eq!(
             is_allowed_fapi_host("happy-otter-12.clerk.accounts.dev"),
             cfg!(debug_assertions)
         );
-        assert!(!is_allowed_fapi_host("penoptes.space"));
-        assert!(!is_allowed_fapi_host("clerk.penoptes.space.evil.com"));
+        assert!(!is_allowed_fapi_host("panoptes.space"));
+        assert!(!is_allowed_fapi_host("clerk.panoptes.space.evil.com"));
         assert!(!is_allowed_fapi_host("evil.com"));
         assert!(!is_allowed_fapi_host(".clerk.accounts.dev"));
         assert!(!is_allowed_fapi_host("a.b.clerk.accounts.dev"));
@@ -205,7 +205,7 @@ mod tests {
     #[test]
     fn forwards_a_v1_path_in_native_mode() {
         let validated = validate_request(request(
-            "clerk.penoptes.space",
+            "clerk.panoptes.space",
             "get",
             "/v1/client?_clerk_js_version=6.25.6&__clerk_api_version=2026-05-12",
         ))
@@ -213,14 +213,14 @@ mod tests {
         assert_eq!(validated.method, reqwest::Method::GET);
         assert_eq!(
             validated.url.as_str(),
-            "https://clerk.penoptes.space/v1/client?_clerk_js_version=6.25.6&__clerk_api_version=2026-05-12&_is_native=1"
+            "https://clerk.panoptes.space/v1/client?_clerk_js_version=6.25.6&__clerk_api_version=2026-05-12&_is_native=1"
         );
     }
 
     #[test]
     fn replaces_a_caller_supplied_native_flag() {
         let validated = validate_request(request(
-            "clerk.penoptes.space",
+            "clerk.panoptes.space",
             "POST",
             "/v1/client/sign_ins?_is_native=0",
         ))
@@ -240,7 +240,7 @@ mod tests {
             "v1/client",
         ] {
             assert!(
-                validate_request(request("clerk.penoptes.space", "GET", path)).is_err(),
+                validate_request(request("clerk.panoptes.space", "GET", path)).is_err(),
                 "{path} must be rejected"
             );
         }
@@ -249,22 +249,22 @@ mod tests {
     #[test]
     fn rejects_hosts_methods_and_bodies_outside_the_contract() {
         assert!(validate_request(request("evil.com", "GET", "/v1/client")).is_err());
-        assert!(validate_request(request("clerk.penoptes.space:8443", "GET", "/v1/client")).is_err());
-        assert!(validate_request(request("clerk.penoptes.space", "DELETE", "/v1/client")).is_err());
+        assert!(validate_request(request("clerk.panoptes.space:8443", "GET", "/v1/client")).is_err());
+        assert!(validate_request(request("clerk.panoptes.space", "DELETE", "/v1/client")).is_err());
 
-        let mut with_get_body = request("clerk.penoptes.space", "GET", "/v1/client");
+        let mut with_get_body = request("clerk.panoptes.space", "GET", "/v1/client");
         with_get_body.body = Some("a=b".to_string());
         assert!(validate_request(with_get_body).is_err());
 
-        let mut oversized = request("clerk.penoptes.space", "POST", "/v1/client/sign_ins");
+        let mut oversized = request("clerk.panoptes.space", "POST", "/v1/client/sign_ins");
         oversized.body = Some("x".repeat(MAX_REQUEST_BODY_BYTES + 1));
         assert!(validate_request(oversized).is_err());
 
-        let mut multipart = request("clerk.penoptes.space", "POST", "/v1/me/profile_image");
+        let mut multipart = request("clerk.panoptes.space", "POST", "/v1/me/profile_image");
         multipart.content_type = Some("multipart/form-data; boundary=x".to_string());
         assert!(validate_request(multipart).is_err());
 
-        let mut form = request("clerk.penoptes.space", "POST", "/v1/client/sign_ins");
+        let mut form = request("clerk.panoptes.space", "POST", "/v1/client/sign_ins");
         form.content_type = Some("application/x-www-form-urlencoded; charset=UTF-8".to_string());
         form.body = Some("identifier=a%40b.c".to_string());
         assert!(validate_request(form).is_ok());
@@ -272,11 +272,11 @@ mod tests {
 
     #[test]
     fn refuses_a_body_without_an_allowed_content_type() {
-        let mut untyped = request("clerk.penoptes.space", "POST", "/v1/client/sign_ins");
+        let mut untyped = request("clerk.panoptes.space", "POST", "/v1/client/sign_ins");
         untyped.body = Some("identifier=a%40b.c".to_string());
         assert!(validate_request(untyped).is_err());
 
-        let bodiless = request("clerk.penoptes.space", "POST", "/v1/client/sessions/sess_1/touch");
+        let bodiless = request("clerk.panoptes.space", "POST", "/v1/client/sessions/sess_1/touch");
         assert!(validate_request(bodiless).is_ok());
     }
 
@@ -292,17 +292,17 @@ mod tests {
     #[test]
     fn attaches_a_stored_token_only_to_the_host_that_issued_it() {
         let stored = ClerkClientToken {
-            host: "clerk.penoptes.space".to_string(),
+            host: "clerk.panoptes.space".to_string(),
             token: "client-jwt".to_string(),
         };
-        assert_eq!(token_for_host(Some(&stored), "clerk.penoptes.space"), Some("client-jwt"));
+        assert_eq!(token_for_host(Some(&stored), "clerk.panoptes.space"), Some("client-jwt"));
         assert_eq!(token_for_host(Some(&stored), "happy-otter-12.clerk.accounts.dev"), None);
-        assert_eq!(token_for_host(None, "clerk.penoptes.space"), None);
+        assert_eq!(token_for_host(None, "clerk.panoptes.space"), None);
     }
 
     #[test]
     fn stores_a_new_or_rotated_token_and_ignores_empty_or_unchanged_ones() {
-        let host = "clerk.penoptes.space";
+        let host = "clerk.panoptes.space";
         let stored = ClerkClientToken { host: host.to_string(), token: "old".to_string() };
 
         assert_eq!(

@@ -133,10 +133,10 @@ describe('inline handler and javascript: URL detection', () => {
     assert.equal([...'<a href="/docs/javascript:guide">'.matchAll(JAVASCRIPT_URL)].length, 0);
   });
   it('finds raw emails and mailto: links in HTML while ignoring script/style/email_off/handles', () => {
-    assert.equal(unguardedEmailsInHtml('a.html', '<h3>contact enterprise@penoptes.space</h3>').length, 1);
-    assert.equal(unguardedEmailsInHtml('a.html', '<a href="mailto:support@penoptes.space">mail</a>').length, 2);
-    assert.equal(unguardedEmailsInHtml('a.html', '<script type="application/ld+json">{"email":"support@penoptes.space"}</script>').length, 0);
-    assert.equal(unguardedEmailsInHtml('a.html', '<!--email_off-->enterprise@penoptes.space<!--/email_off-->').length, 0);
+    assert.equal(unguardedEmailsInHtml('a.html', '<h3>contact enterprise@panoptes.space</h3>').length, 1);
+    assert.equal(unguardedEmailsInHtml('a.html', '<a href="mailto:support@panoptes.space">mail</a>').length, 2);
+    assert.equal(unguardedEmailsInHtml('a.html', '<script type="application/ld+json">{"email":"support@panoptes.space"}</script>').length, 0);
+    assert.equal(unguardedEmailsInHtml('a.html', '<!--email_off-->enterprise@panoptes.space<!--/email_off-->').length, 0);
     assert.equal(unguardedEmailsInHtml('a.html', '<meta name="twitter:site" content="@worldmonitorai" />').length, 0);
   });
 });
@@ -214,19 +214,19 @@ const ROUTE_PAGES = [
     name: 'OAuth error page',
     routes: ROUTE_CSP_FILES['api/oauth/authorize.js'],
     nginx: 'docker/nginx-oauth-authorize-security-headers.conf',
-    render: async () => (await authorizeHandler(new Request('https://api.penoptes.space/oauth/authorize'))).text(),
+    render: async () => (await authorizeHandler(new Request('https://api.panoptes.space/oauth/authorize'))).text(),
   },
   {
     name: 'Pro OAuth error page',
     routes: ROUTE_CSP_FILES['api/oauth/authorize-pro.ts'],
     nginx: 'docker/nginx-oauth-authorize-security-headers.conf',
-    render: async () => (await authorizeProHandler(new Request('https://api.penoptes.space/oauth/authorize-pro'), {})).text(),
+    render: async () => (await authorizeProHandler(new Request('https://api.panoptes.space/oauth/authorize-pro'), {})).text(),
   },
   {
     name: 'YouTube embed page',
     routes: ROUTE_CSP_FILES['api/youtube/embed.js'],
     nginx: 'docker/nginx-youtube-embed-security-headers.conf',
-    render: async () => (await youtubeEmbedHandler(new Request('https://penoptes.space/api/youtube/embed?videoId=iEpJwprxDdk'))).text(),
+    render: async () => (await youtubeEmbedHandler(new Request('https://panoptes.space/api/youtube/embed?videoId=iEpJwprxDdk'))).text(),
   },
 ];
 
@@ -264,7 +264,7 @@ describe('route CSPs allow their page scripts by hash', () => {
   }
 
   it('YouTube embed lists the hosts its player script loads from, for browsers without strict-dynamic', async () => {
-    const html = await youtubeEmbedHandler(new Request('https://penoptes.space/api/youtube/embed?videoId=iEpJwprxDdk')).then((r) => r.text());
+    const html = await youtubeEmbedHandler(new Request('https://panoptes.space/api/youtube/embed?videoId=iEpJwprxDdk')).then((r) => r.text());
     const loaded = [...html.matchAll(/\.src\s*=\s*'(https:\/\/[^/']+)\//g)].map((m) => m[1]);
     assert.deepEqual(loaded, ['https://www.youtube.com']);
     const routeScriptSrc = tokens(effectiveCsp('/api/youtube/embed'), 'script-src');

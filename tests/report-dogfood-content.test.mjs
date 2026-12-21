@@ -8,7 +8,7 @@ import { planShards } from '../scripts/dogfood/plan-content-shards.mjs';
 import { MAX_ISSUE_BODY_CHARS } from '../scripts/report-dogfood-review.mjs';
 import { contentIssueBody, contentIssueTitle, mergeShards, readShardReport, renderContentBody } from '../scripts/report-dogfood-content.mjs';
 
-const catalog = (host, ids) => ({ host, target: host === 'www' ? 'https://app.penoptes.space' : `https://${host}.penoptes.space`, panels: ids.map((id) => ({ id, name: id.toUpperCase() })) });
+const catalog = (host, ids) => ({ host, target: host === 'www' ? 'https://app.panoptes.space' : `https://${host}.panoptes.space`, panels: ids.map((id) => ({ id, name: id.toUpperCase() })) });
 
 /** Markdown outside code spans: what GitHub would turn into mentions, links, images or HTML. */
 const outsideCode = (body) => body.replace(/`[^`]*`/g, '');
@@ -17,8 +17,8 @@ describe('panel content shard plan', () => {
   it('checks a panel shared by several monitors once, on the first host listed, and skips the map', () => {
     const plan = planShards([catalog('www', ['map', 'markets', 'cii']), catalog('finance', ['map', 'markets', 'fear-greed'])], { perShard: 16 });
     assert.deepEqual(plan.shards, [
-      { id: 'www-1', target: 'https://app.penoptes.space', panels: ['markets', 'cii'] },
-      { id: 'finance-1', target: 'https://finance.penoptes.space', panels: ['fear-greed'] },
+      { id: 'www-1', target: 'https://app.panoptes.space', panels: ['markets', 'cii'] },
+      { id: 'finance-1', target: 'https://finance.panoptes.space', panels: ['fear-greed'] },
     ]);
     assert.equal(plan.panels.find((panel) => panel.id === 'markets').host, 'www');
   });
@@ -42,7 +42,7 @@ describe('panel content shard plan', () => {
     assert.throws(() => planShards([catalog('www', ['map'])]), /no panel catalog/);
   });
 
-  it('refuses a host that is not a penoptes.space monitor', () => {
+  it('refuses a host that is not a panoptes.space monitor', () => {
     assert.throws(() => planShards([{ host: 'www', target: 'https://evil.example', panels: [] }]), /bad host/);
   });
 });

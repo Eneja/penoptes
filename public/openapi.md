@@ -1,22 +1,22 @@
 ---
-title: "Penoptes OpenAPI specification"
+title: "Panoptes OpenAPI specification"
 description: "REST endpoint discovery, typed requests and responses, authentication, and errors."
-canonical: "https://app.penoptes.space/openapi.md"
+canonical: "https://app.panoptes.space/openapi.md"
 ---
 
-# Penoptes OpenAPI Specification
+# Panoptes OpenAPI Specification
 
 Last updated: December 5, 2026
 
-The Penoptes OpenAPI Specification is the machine-readable contract for the Penoptes REST API — the HTTP surface that exposes the same real-time global-intelligence tools and data as the [MCP server](https://app.penoptes.space/mcp-server.md) via granular REST endpoints, returning source-attributed structured JSON. Point your OpenAPI client, code generator, or agent at the spec to discover every endpoint, parameter, and response shape.
+The Panoptes OpenAPI Specification is the machine-readable contract for the Panoptes REST API — the HTTP surface that exposes the same real-time global-intelligence tools and data as the [MCP server](https://app.panoptes.space/mcp-server.md) via granular REST endpoints, returning source-attributed structured JSON. Point your OpenAPI client, code generator, or agent at the spec to discover every endpoint, parameter, and response shape.
 
 ## The spec
 
-Penoptes publishes a REST API and MCP tools. It does not provide a GraphQL endpoint or GraphQL introspection. The Penoptes OpenAPI 3.1 documents, in YAML and JSON, hold the REST contract for every endpoint except commerce and pricing, which have a separate spec at https://app.penoptes.space/docs/openapi/CommerceService.openapi.yaml.
+Panoptes publishes a REST API and MCP tools. It does not provide a GraphQL endpoint or GraphQL introspection. The Panoptes OpenAPI 3.1 documents, in YAML and JSON, hold the REST contract for every endpoint except commerce and pricing, which have a separate spec at https://app.panoptes.space/docs/openapi/CommerceService.openapi.yaml.
 
-- **OpenAPI 3.1 (YAML):** https://app.penoptes.space/openapi.yaml
-- **OpenAPI 3.1 (JSON):** https://app.penoptes.space/openapi.json
-- **REST API base URL:** `https://api.penoptes.space`
+- **OpenAPI 3.1 (YAML):** https://app.panoptes.space/openapi.yaml
+- **OpenAPI 3.1 (JSON):** https://app.panoptes.space/openapi.json
+- **REST API base URL:** `https://api.panoptes.space`
 - **Served Content-Type:** `application/yaml; charset=utf-8` (YAML) and `application/json; charset=utf-8` (JSON), both with `Access-Control-Allow-Origin: *`. The API catalog advertises the OpenAPI descriptor media type `application/vnd.oai.openapi` for the spec.
 
 The spec is generated on every deploy from the canonical proto/service definitions, so it always matches the running gateway — there is no hand-maintained drift.
@@ -25,32 +25,32 @@ The YAML and JSON forms describe the same API: identical paths, operations, para
 
 ## Related descriptors
 
-- **Unused commerce endpoints** live in a separate spec (kept out of the root bundle for size): https://app.penoptes.space/docs/openapi/CommerceService.openapi.yaml
-- **API catalog (RFC 9727):** https://penoptes.space/.well-known/api-catalog — a linkset that enumerates the REST API, MCP server, OpenAPI spec, access, support, and status surfaces.
-- **Human documentation:** https://app.penoptes.space/docs/documentation
+- **Unused commerce endpoints** live in a separate spec (kept out of the root bundle for size): https://app.panoptes.space/docs/openapi/CommerceService.openapi.yaml
+- **API catalog (RFC 9727):** https://panoptes.space/.well-known/api-catalog — a linkset that enumerates the REST API, MCP server, OpenAPI spec, access, support, and status surfaces.
+- **Human documentation:** https://app.panoptes.space/docs/documentation
 
 ## Authentication
 
-Send the header `X-WorldMonitor-Key: wm_<40-hex>` on protected REST data calls (requires an access code; issue a key at https://app.penoptes.space/access); discovery routes are public. Always send a descriptive `User-Agent` — the edge firewall challenges generic library agents (`curl/*`, `python-requests/*`), and a 403 means "retry with a real UA", not "endpoint missing". Protected REST endpoints require API Starter (60 requests/minute, 1,000 units/day), API Business (300 requests/minute, 10,000 units/day), or Enterprise (300 requests/minute default, custom contract limits); live MCP calls drawn from an API plan's daily pool cost 2–5 units (5 for `get_airspace`). A user's API keys share that user's REST rate-limit bucket and daily meter, while OAuth MCP sessions use a separate per-user MCP limiter (Pro and Pro Business include 60 requests/minute for MCP only, with no REST API access); Enterprise account pools share a single budget across members and MCP. Honor `Retry-After` on 429. Full matrix: https://app.penoptes.space/docs/usage-auth · pricing: [access](https://app.penoptes.space/access) · walkthrough: [auth.md](https://app.penoptes.space/auth.md)
+Send the header `X-WorldMonitor-Key: wm_<40-hex>` on protected REST data calls (requires an access code; issue a key at https://app.panoptes.space/access); discovery routes are public. Always send a descriptive `User-Agent` — the edge firewall challenges generic library agents (`curl/*`, `python-requests/*`), and a 403 means "retry with a real UA", not "endpoint missing". Protected REST endpoints require API Starter (60 requests/minute, 1,000 units/day), API Business (300 requests/minute, 10,000 units/day), or Enterprise (300 requests/minute default, custom contract limits); live MCP calls drawn from an API plan's daily pool cost 2–5 units (5 for `get_airspace`). A user's API keys share that user's REST rate-limit bucket and daily meter, while OAuth MCP sessions use a separate per-user MCP limiter (Pro and Pro Business include 60 requests/minute for MCP only, with no REST API access); Enterprise account pools share a single budget across members and MCP. Honor `Retry-After` on 429. Full matrix: https://app.panoptes.space/docs/usage-auth · pricing: [access](https://app.panoptes.space/access) · walkthrough: [auth.md](https://app.panoptes.space/auth.md)
 
 ## Use it
 
 ```sh
 # Generate a typed client from the spec:
 npx @openapitools/openapi-generator-cli generate \
-  -i https://app.penoptes.space/openapi.yaml -g python -o ./wm-client
+  -i https://app.panoptes.space/openapi.yaml -g python -o ./wm-client
 ```
 
-Or skip codegen entirely and use an [official SDK](https://app.penoptes.space/sdks.md) or the [CLI](https://app.penoptes.space/docs/cli).
+Or skip codegen entirely and use an [official SDK](https://app.panoptes.space/sdks.md) or the [CLI](https://app.panoptes.space/docs/cli).
 
 ## Learn more
 
-- [Developer Portal](https://app.penoptes.space/developers.md) · [MCP Server](https://app.penoptes.space/mcp-server.md) · [SDKs](https://app.penoptes.space/sdks.md) · [agents.md](https://app.penoptes.space/agents.md) · [API llms.txt](https://app.penoptes.space/api/llms.txt)
+- [Developer Portal](https://app.panoptes.space/developers.md) · [MCP Server](https://app.panoptes.space/mcp-server.md) · [SDKs](https://app.panoptes.space/sdks.md) · [agents.md](https://app.panoptes.space/agents.md) · [API llms.txt](https://app.panoptes.space/api/llms.txt)
 
 ## Important query matches
 
-- Penoptes OpenAPI specification
-- Penoptes OpenAPI 3.1 spec
-- Penoptes REST API OpenAPI YAML / JSON
-- Generate a Penoptes API client from OpenAPI
+- Panoptes OpenAPI specification
+- Panoptes OpenAPI 3.1 spec
+- Panoptes REST API OpenAPI YAML / JSON
+- Generate a Panoptes API client from OpenAPI
 - Global intelligence REST API spec

@@ -94,7 +94,7 @@ export function evaluateWmAnalystAdoption(
       detailSlots: [
         {
           kind: "alert_card",
-          label: "Penoptes Analyst readout source failed",
+          label: "Panoptes Analyst readout source failed",
           severity: "red",
           lines: errParts as string[],
         },
@@ -156,7 +156,7 @@ export function evaluateWmAnalystAdoption(
   const detailSlots: DetailSlot[] = [
     {
       kind: "facts",
-      title: "Penoptes Analyst historical counts (#11508)",
+      title: "Panoptes Analyst historical counts (#11508)",
       accent: "amber",
       rows: [
         ...(umamiComplete ? [
@@ -215,7 +215,7 @@ export function evaluateWmAnalystAdoption(
 
 export const wmAnalystAdoptionSpec: ReadoutSpecDefinition = {
   id: "wm-analyst-adoption",
-  title: "Penoptes Analyst historical counts (#11508)",
+  title: "Panoptes Analyst historical counts (#11508)",
   linkedIssue: 11508,
   hypothesis:
     "A persistent entry improves Analyst discovery. Historical aggregate events cannot test this hypothesis.",

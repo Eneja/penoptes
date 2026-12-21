@@ -30,7 +30,7 @@ export function claimVerdictView(card: ClaimCard): VerdictView {
   if (card.state === 'not-found') {
     return {
       tone: 'not-found',
-      title: 'Not in Penoptes\'s current sources',
+      title: 'Not in Panoptes\'s current sources',
       body: 'No headline in the live digest reports this. That does not make it false: it may be too new, too local, or worded differently. Try the key names and numbers.',
     };
   }
@@ -380,7 +380,7 @@ function renderLocationPreviewHtml(trace: PhysicalVerdictTraceView | null): stri
           ${placeLine}
           <p class="phys-loc-detail"><code>${escapeHtml(formatCoords(st.lat, st.lon))}</code> · ±${Math.round(st.radiusKm)} km · ${escapeHtml(SPACETIME_SOURCE_LABELS[st.source])}</p>
           <p class="phys-loc-window">Window: ${escapeHtml(formatUtcWindow(st.windowStartMs, st.windowEndMs))}</p>
-          <p class="phys-loc-link"><a href="${mapHref}" target="_blank" rel="noopener">Open on Penoptes map</a></p>
+          <p class="phys-loc-link"><a href="${mapHref}" target="_blank" rel="noopener">Open on Panoptes map</a></p>
         </div>
       </div>`;
   }
@@ -395,7 +395,7 @@ function renderLocationPreviewHtml(trace: PhysicalVerdictTraceView | null): stri
   if (abstentionRule) {
     reason = ABSTENTION_HINTS[abstentionRule]!;
   } else if (st && st.locationConfidence < MIN_UNSEEN_LOCATION_CONFIDENCE) {
-    reason = `Location confidence (${Math.round(st.locationConfidence * 100)}%) is below the ${minPct}% pinning threshold, so Penoptes abstained from pinning a point.`;
+    reason = `Location confidence (${Math.round(st.locationConfidence * 100)}%) is below the ${minPct}% pinning threshold, so Panoptes abstained from pinning a point.`;
   } else {
     reason = `No location cleared the ${minPct}% pinning threshold. Provide explicit coordinates or a specific city/airport/strait name to anchor sensors.`;
   }

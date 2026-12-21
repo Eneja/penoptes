@@ -88,11 +88,11 @@ describe('Teams Adaptive Card payloads', () => {
 
   it('a non-https or unparseable link falls back to the dashboard button', () => {
     const card = cardOf(teams.buildTeamsAlertPayload({ title: 't', severity: 'high', link: 'javascript:alert(1)' }));
-    assert.deepEqual(card.actions, [{ type: 'Action.OpenUrl', title: 'Open WorldMonitor', url: 'https://penoptes.space/' }]);
+    assert.deepEqual(card.actions, [{ type: 'Action.OpenUrl', title: 'Open WorldMonitor', url: 'https://panoptes.space/' }]);
   });
 
   it('a first-party link does not repeat the host', () => {
-    const card = cardOf(teams.buildTeamsAlertPayload({ title: 't', link: 'https://app.penoptes.space/x' }));
+    const card = cardOf(teams.buildTeamsAlertPayload({ title: 't', link: 'https://app.panoptes.space/x' }));
     assert.equal(card.actions[0].title, 'Open original report');
   });
 
@@ -138,13 +138,13 @@ describe('Teams Adaptive Card payloads', () => {
 
   it('digest card lists stories, the summary, and the brief link', () => {
     const card = cardOf(teams.buildTeamsDigestPayload({
-      title: 'Penoptes Daily Digest — October 17, 2026',
+      title: 'Panoptes Daily Digest — October 17, 2026',
       summary: 'Two theatres escalated overnight.',
       stories: [
         { title: 'Story one', severity: 'critical', sources: ['Reuters', 'AP', 'BBC', 'AFP'] },
         { title: 'Story two', severity: 'high', sources: [] },
       ],
-      briefUrl: 'https://app.penoptes.space/brief/abc',
+      briefUrl: 'https://app.panoptes.space/brief/abc',
     }));
     const text = renderedText(card);
     assert.match(text, /Executive summary/);
@@ -152,8 +152,8 @@ describe('Teams Adaptive Card payloads', () => {
     assert.match(text, /Story one/);
     assert.match(text, /Reuters, AP, BBC \+1/);
     assert.match(text, /Story two/);
-    assert.equal(card.actions[0].title, 'Open your Penoptes Brief');
-    assert.equal(card.actions[0].url, 'https://app.penoptes.space/brief/abc');
+    assert.equal(card.actions[0].title, 'Open your Panoptes Brief');
+    assert.equal(card.actions[0].url, 'https://app.panoptes.space/brief/abc');
   });
 
   it('digest card drops stories from the end to stay under the 28 KB Teams limit', () => {
@@ -363,7 +363,7 @@ describe('realtime relay Teams dispatch', () => {
     const { relay, posts } = setup();
     await relay.processWelcome({ userId: 'owner', channelType: 'teams', welcomeId: 'teams-channel' });
     assert.equal(posts.length, 1);
-    assert.match(renderedText(cardOf(posts[0].body)), /Penoptes connected/);
+    assert.match(renderedText(cardOf(posts[0].body)), /Panoptes connected/);
     await relay.processWelcome({ userId: 'owner', channelType: 'teams', welcomeId: 'some-other-channel' });
     assert.equal(posts.length, 1, 'a welcome for a replaced channel is not delivered');
   });
@@ -451,7 +451,7 @@ describe('digest cron Teams dispatch', () => {
       buildDigest: async () => [{ title: 'Synthetic digest story - Reuters', severity: 'critical', sources: ['Reuters'] }],
       selectDigestChannelContent,
       buildDigestDeliveryPlan: ({ rawStories }) => ({ formatterStories: rawStories, canonicalFormatterStories: rawStories, cooldownIterableStories: [], sourceCountByClusterId: new Map() }),
-      formatDigest: () => 'Penoptes Daily Digest — October 17, 2026\n\nSynthetic digest story',
+      formatDigest: () => 'Panoptes Daily Digest — October 17, 2026\n\nSynthetic digest story',
       renderDigestEmailHtml: () => ({ html: '<p>x</p>', bytes: 0, truncated: false, shownStories: 1 }),
       buildChannelBodies: (text) => ({ text, telegramText: text, slackText: text, discordText: text }),
       subjectForBrief: () => 'Synthetic digest', issueSlotInTz: () => 'test-slot',
@@ -470,7 +470,7 @@ describe('digest cron Teams dispatch', () => {
     assert.equal(sends.length, 1);
     assert.equal(sends[0].url, TEAMS_URL);
     const text = renderedText(cardOf(sends[0].payload));
-    assert.match(text, /Penoptes Daily Digest — October 17, 2026/);
+    assert.match(text, /Panoptes Daily Digest — October 17, 2026/);
     assert.match(text, /Synthetic digest story/);
     assert.doesNotMatch(text, /Synthetic digest story - Reuters/, 'titles get the formatDigest source-suffix strip');
     assert.equal(metadata[0].sentCount, 1);

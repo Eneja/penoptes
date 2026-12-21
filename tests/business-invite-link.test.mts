@@ -4,7 +4,7 @@
  * 404 for every path outside the public page allowlist (#6955), so the link
  * must target a known page, and links already sent to /settings must still
  * reach the dashboard with their query string intact. The same rule covers
- * every penoptes.space link in a Convex-sent email.
+ * every panoptes.space link in a Convex-sent email.
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -26,8 +26,8 @@ const CHROME_UA =
 
 function browserGet(pathAndQuery: string): Response | void {
   return middleware(
-    new Request(`https://app.penoptes.space${pathAndQuery}`, {
-      headers: { host: 'app.penoptes.space', 'user-agent': CHROME_UA, accept: 'text/html' },
+    new Request(`https://app.panoptes.space${pathAndQuery}`, {
+      headers: { host: 'app.panoptes.space', 'user-agent': CHROME_UA, accept: 'text/html' },
     }),
   ) as Response | void;
 }
@@ -55,7 +55,7 @@ function unservedPageLinks(src: string): string[] {
   });
   // Take the whole URL up to a delimiter or a template hole, then let URL
   // parsing decide the pathname.
-  for (const m of expanded.matchAll(/https:\/\/(?:app\.)?penoptes\.space(?:(?!\$\{)[^\s"'<>`)\\])*/g)) {
+  for (const m of expanded.matchAll(/https:\/\/(?:app\.)?panoptes\.space(?:(?!\$\{)[^\s"'<>`)\\])*/g)) {
     const page = new URL(m[0]).pathname.replace(/\/+$/, '') || '/';
     if (/\.[a-z0-9]{2,5}$/i.test(page) || page.startsWith('/api/')) continue;
     if (!isKnownPublicPagePath(page)) pages.push(page);
@@ -72,7 +72,7 @@ function inviteUrlFromEmail(): URL {
 describe('Business seat invite link', () => {
   it('points the emailed accept link at a page the middleware serves', () => {
     const url = inviteUrlFromEmail();
-    assert.equal(url.host, 'app.penoptes.space');
+    assert.equal(url.host, 'app.panoptes.space');
     assert.ok(isKnownPublicPagePath(url.pathname), `${url.pathname} would 404`);
     assert.equal(browserGet(`${url.pathname}${url.search}`)?.status === 404, false);
     assert.equal(url.searchParams.has('accept-business-invite'), true);
@@ -99,11 +99,11 @@ describe('Business seat invite link', () => {
 
   it('flags bad links however the email source builds them', () => {
     const source = [
-      'const APP_ORIGIN = "https://app.penoptes.space";',
+      'const APP_ORIGIN = "https://app.panoptes.space";',
       'const BILLING_PATH = "/billing" as const;',
       "const BRIEF_PATH = '/brief';",
-      'const literal = "https://penoptes.space/brief";',
-      'const tilde = "https://app.penoptes.space/dashboard~missing";',
+      'const literal = "https://panoptes.space/brief";',
+      'const tilde = "https://app.panoptes.space/dashboard~missing";',
       'const built = `${APP_ORIGIN}/settingz?x=${id}`;',
       'const joined = `${APP_ORIGIN}${BILLING_PATH}?t=${token}`;',
       'const single = `${APP_ORIGIN}${BRIEF_PATH}`;',
@@ -121,7 +121,7 @@ describe('Business seat invite link', () => {
 
   it('refuses to guess between same-named constants in different scopes', () => {
     const source = [
-      'const APP_ORIGIN = "https://app.penoptes.space";',
+      'const APP_ORIGIN = "https://app.panoptes.space";',
       'function a() { const PAGE_PATH = "/brief"; return `${APP_ORIGIN}${PAGE_PATH}`; }',
       'function b() { const PAGE_PATH = "/dashboard" as const; return `${APP_ORIGIN}${PAGE_PATH}`; }',
     ].join('\n');

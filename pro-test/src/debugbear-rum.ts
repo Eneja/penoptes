@@ -28,13 +28,13 @@ export function setDebugBearRumSnippetKeyForTesting(key: string): void {
 export const DEBUGBEAR_RUM_SAMPLE_RATE = 10;
 /** See the dashboard sibling — exported for `tests/sentry-allow-urls.test.mts`. */
 export const DEBUGBEAR_RUM_HOSTS = new Set([
-  'penoptes.space',
-  'app.penoptes.space',
-  'tech.penoptes.space',
-  'finance.penoptes.space',
-  'commodity.penoptes.space',
-  'happy.penoptes.space',
-  'energy.penoptes.space',
+  'panoptes.space',
+  'app.panoptes.space',
+  'tech.panoptes.space',
+  'finance.panoptes.space',
+  'commodity.panoptes.space',
+  'happy.panoptes.space',
+  'energy.panoptes.space',
 ]);
 
 type DebugBearRumEvent = ['presampling', number] | ['error' | 'unhandledrejection', Event];

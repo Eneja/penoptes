@@ -16,7 +16,7 @@ import assert from 'node:assert/strict';
  * its own delivery promise too.
  */
 
-const UMAMI_SEND_URL = 'https://abacus.penoptes.space/api/send';
+const UMAMI_SEND_URL = 'https://abacus.panoptes.space/api/send';
 
 const _store = new Map<string, string>();
 before(() => {

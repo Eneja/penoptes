@@ -66,7 +66,7 @@ Three mechanisms have to line up, and only the prime table closes the gap:
 2. `scheduleRefresh` passes `runImmediately: options.runImmediately ?? false` into the poll loop, which therefore takes its `scheduleNext()` branch. The first fire is one full interval away.
 3. `primeVisiblePanelData()` is the sole near-viewport kickoff path, and it is keyed by an explicit per-panel entry.
 
-The repo already documents this in `src/App.ts`, in a comment written after the same bug hit the Penoptes Energy panels:
+The repo already documents this in `src/App.ts`, in a comment written after the same bug hit the Panoptes Energy panels:
 
 > primeTask wires the panels sit at showLoading() forever because Panel's constructor calls showLoading() but nothing else triggers fetchData() on attach — App.ts's primeTask table is the sole near-viewport kickoff path.
 

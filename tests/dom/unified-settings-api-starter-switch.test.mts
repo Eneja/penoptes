@@ -208,7 +208,7 @@ describe('UnifiedSettings Pro -> API Starter switch', () => {
   afterEach(() => { startApiStarterSwitch.mockClear(); showToast.mockClear(); openBillingPortal.mockClear(); });
 
   it.each(['pro_monthly', 'pro_monthly_mcp', 'pro_annual', 'api_starter', 'pro_business_monthly', 'enterprise'])(
-    'offers no API Starter switch to %s because Penoptes has no payments',
+    'offers no API Starter switch to %s because Panoptes has no payments',
     async (planKey) => {
       subscriptionLoaded = true;
       mockSubscription = proSubscription(planKey);

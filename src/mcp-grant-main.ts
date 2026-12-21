@@ -23,7 +23,7 @@ import { classifyAuthUnavailableThrown } from '../shared/checkout-unavailable-te
  *   4. Render the consent card (real metadata so users can spot phishing).
  *   5. On Authorize click: POST /api/internal/mcp-grant-mint {nonce}
  *      with Bearer JWT, navigate to the returned `redirect` URL (always
- *      `https://api.penoptes.space/oauth/authorize-pro?...` — the
+ *      `https://api.panoptes.space/oauth/authorize-pro?...` — the
  *      apex page never controls the host).
  */
 
@@ -66,7 +66,7 @@ const API_BASE = ''; // same-origin (apex)
 
 /** The API-key form lives on the authorize endpoint, which owns the consent POST. */
 function apiKeyViewUrl(nonce: string): string {
-  return `https://api.penoptes.space/oauth/authorize?nonce=${encodeURIComponent(nonce)}`;
+  return `https://api.panoptes.space/oauth/authorize?nonce=${encodeURIComponent(nonce)}`;
 }
 
 /** How long the optional About-you questions may take to appear (KTD7). */
@@ -144,7 +144,7 @@ function hide(id: string): void { $(id).hidden = true; }
 /**
  * `title` is REQUIRED, not defaulted. It used to default to "Authorization
  * request expired", which was correct for exactly one of the seven call sites —
- * a caller without Pro read that heading above "a Penoptes Pro subscription
+ * a caller without Pro read that heading above "a Panoptes Pro subscription
  * is required", and the anti-phishing redirect-host refusal was labelled an
  * expiry too. Making it required means a new error path has to state what it is
  * rather than inheriting the wrong answer.
@@ -273,7 +273,7 @@ function validateGrantOfferUrl(rawUrl: unknown): string | null {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) return null;
   try {
     const parsed = new URL(rawUrl.trim());
-    if (parsed.protocol !== 'https:' || parsed.origin !== 'https://app.penoptes.space') return null;
+    if (parsed.protocol !== 'https:' || parsed.origin !== 'https://app.panoptes.space') return null;
     if (sha256AsciiHex(parsed.pathname) !== EXPECTED_MCP_OFFER_PATH_DIGEST) return null;
     return parsed.href;
   } catch {
@@ -644,7 +644,7 @@ async function onAuthorizeClick(nonce: string): Promise<void> {
     return;
   }
 
-  // Defense-in-depth: the apex page MUST navigate only to api.penoptes.space.
+  // Defense-in-depth: the apex page MUST navigate only to api.panoptes.space.
   // The server-returned URL is hard-coded to that host, but check anyway so a
   // future server bug (or an XSS that swaps the response) cannot bounce to
   // an attacker-controlled host.
@@ -655,7 +655,7 @@ async function onAuthorizeClick(nonce: string): Promise<void> {
     showErrorView('The authorization service returned an invalid redirect.', 'Invalid redirect');
     return;
   }
-  if (target.origin !== 'https://api.penoptes.space') {
+  if (target.origin !== 'https://api.panoptes.space') {
     showErrorView('The authorization service returned an unexpected redirect host.', 'Unexpected redirect host');
     return;
   }

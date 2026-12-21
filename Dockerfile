@@ -1,5 +1,5 @@
 # =============================================================================
-# Penoptes — Docker Image
+# Panoptes — Docker Image
 # =============================================================================
 # Multi-stage build:
 #   builder       — installs deps, compiles TS handlers, builds Vite frontend
@@ -27,7 +27,7 @@ RUN npm ci --ignore-scripts
 # Copy full source
 COPY . .
 
-# Penoptes does not build the marketing and search pages into the app.
+# Panoptes does not build the marketing and search pages into the app.
 # The source-attribution drift gate still runs against the pristine checkout,
 # before generate-inventory-facts and build-handlers write untracked .js into
 # scripts/, server/, api/, and src/.
@@ -52,7 +52,7 @@ ARG VITE_PMTILES_URL
 # Build the Vite frontend (outputs to dist/)
 # Skip blog build — blog-site has its own deps not installed here
 RUN npx tsc && npx vite build
-# Penoptes redirects /pro to the access page and does not ship the /pro pages.
+# Panoptes redirects /pro to the access page and does not ship the /pro pages.
 RUN test ! -e dist/pro/index.html
 # docker/nginx.conf's error_page points 5xx at /500.html; if the copy ever
 # breaks, nginx silently falls back to its stock error page.

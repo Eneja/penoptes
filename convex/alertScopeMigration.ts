@@ -43,8 +43,8 @@ import { ResendSendError, sendResendEmail } from "./lib/resendEmail";
 const DEFAULT_BATCH_SIZE = 100;
 const MAX_BATCH_SIZE = 200;
 const MAX_EMAIL_ATTEMPTS = 3;
-const FROM = "Penoptes <noreply@penoptes.space>";
-export const ALERT_SETTINGS_URL = "https://app.penoptes.space/dashboard?settings=notifications";
+const FROM = "Panoptes <noreply@panoptes.space>";
+export const ALERT_SETTINGS_URL = "https://app.panoptes.space/dashboard?settings=notifications";
 
 type RuleOutcome = "scoped" | "global_only";
 
@@ -306,7 +306,7 @@ export function alertScopeNoticeContent(
 // The frame the relay's alert emails use (scripts/lib/notification-email-html.cjs):
 // accent bar, logo header with a kicker, cards, accent button, footer. Inline
 // styles only, no <style> block or flex, so it renders the same across clients.
-const NOTICE_LOGO_URL = "https://app.penoptes.space/favico/android-chrome-192x192.png";
+const NOTICE_LOGO_URL = "https://app.panoptes.space/favico/android-chrome-192x192.png";
 const NOTICE_ACCENT = "#4ade80";
 const NOTICE_FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
@@ -338,7 +338,7 @@ function noticeHtml(args: {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<title>Penoptes</title>
+<title>Panoptes</title>
 </head>
 <body style="margin: 0; padding: 0; background: #111;">
 <div style="display: none; max-height: 0; overflow: hidden; opacity: 0; color: #111;">${escapeHtml(args.heading)}</div>
@@ -352,10 +352,10 @@ function noticeHtml(args: {
             <table cellpadding="0" cellspacing="0" border="0" role="presentation">
               <tr>
                 <td style="width: 36px; height: 36px; vertical-align: middle;">
-                  <img src="${NOTICE_LOGO_URL}" width="36" height="36" alt="Penoptes" style="border-radius: 50%; display: block;" />
+                  <img src="${NOTICE_LOGO_URL}" width="36" height="36" alt="Panoptes" style="border-radius: 50%; display: block;" />
                 </td>
                 <td style="padding-left: 10px;">
-                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">PENOPTES</div>
+                  <div style="font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px;">PANOPTES</div>
                 </td>
               </tr>
             </table>
@@ -373,10 +373,10 @@ function noticeHtml(args: {
     </div>
     <div style="background: #0a0a0a; border-top: 1px solid #1a1a1a; padding: 20px 36px; text-align: center;">
       <div style="margin-bottom: 12px;">
-        <a href="https://github.com/Eneja/penoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
+        <a href="https://github.com/Eneja/panoptes" style="color: #8a8a8a; text-decoration: none; font-size: 11px; margin: 0 10px;">GitHub</a>
       </div>
       <p style="font-size: 10px; color: #444; margin: 0; line-height: 1.5;">
-        <a href="https://penoptes.space" style="color: ${NOTICE_ACCENT}; text-decoration: none;">penoptes.space</a>
+        <a href="https://panoptes.space" style="color: ${NOTICE_ACCENT}; text-decoration: none;">panoptes.space</a>
       </p>
       <p style="font-size: 10px; color: #444; margin: 8px 0 0; line-height: 1.5;">You're receiving this because realtime alerts are on for your account.</p>
     </div>

@@ -1,7 +1,7 @@
 ---
-title: "Country Risk Due Diligence with Penoptes"
+title: "Country Risk Due Diligence with Panoptes"
 description: "Use CII, advisory provenance, sanctions, macro indicators, and conflict events to screen country exposure before investments, suppliers, trips, or market entry."
-metaTitle: "Country Risk Monitoring for Due Diligence | Penoptes"
+metaTitle: "Country Risk Monitoring for Due Diligence | Panoptes"
 keywords: "country risk monitoring, country risk API, geopolitical due diligence, country instability index, sanctions risk screening"
 audience: "Risk teams, investors, security managers, compliance analysts, consultants"
 heroImage: "/blog/images/blog/country-risk-monitoring-due-diligence-worldmonitor.jpg"
@@ -13,7 +13,7 @@ Country risk due diligence is the process of asking: "What could go wrong becaus
 
 Most teams answer that question with a static country report. That is useful once. It is not enough when conflict events, sanctions exposure, travel advisories, cyber activity, market stress, and public-health signals can change every day.
 
-Penoptes gives risk teams a more repeatable workflow: combine the Country Instability Index, advisory provenance, sanctions pressure, conflict events, macro indicators, and news intelligence into a living country-risk file. If you are starting from the scoring model itself, read the [Country Instability Index methodology](/blog/posts/country-instability-index-methodology-explained/) first; if you need the same workflow in software, pair this guide with the [developer API overview](/blog/posts/build-on-worldmonitor-developer-api-open-source/).
+Panoptes gives risk teams a more repeatable workflow: combine the Country Instability Index, advisory provenance, sanctions pressure, conflict events, macro indicators, and news intelligence into a living country-risk file. If you are starting from the scoring model itself, read the [Country Instability Index methodology](/blog/posts/country-instability-index-methodology-explained/) first; if you need the same workflow in software, pair this guide with the [developer API overview](/blog/posts/build-on-worldmonitor-developer-api-open-source/).
 
 ## When to run a country risk workflow
 
@@ -46,7 +46,7 @@ This packet creates consistency. A country can be compared against itself over t
 
 ## Use CII as a starting point, not the whole answer
 
-The [Country Instability Index methodology](https://app.penoptes.space/docs/methodology/cii-risk-scores) gives each country a 0-100 instability score with component-level context. Use it as a triage layer:
+The [Country Instability Index methodology](https://app.panoptes.space/docs/methodology/cii-risk-scores) gives each country a 0-100 instability score with component-level context. Use it as a triage layer:
 
 | CII band | Practical meaning |
 |---|---|
@@ -60,7 +60,7 @@ The score is useful because it is comparable. The component breakdown is useful 
 
 ## Preserve advisory provenance
 
-A country risk workflow should never hide where advisory input came from. Penoptes's CII score exposes advisory provenance so downstream users can distinguish:
+A country risk workflow should never hide where advisory input came from. Panoptes's CII score exposes advisory provenance so downstream users can distinguish:
 
 | Provenance | Meaning |
 |---|---|
@@ -93,7 +93,7 @@ Group countries by exposure type:
 
 ### 2. Pull country risk
 
-For the Turkish logistics example below, start with the [Turkey country profile](https://app.penoptes.space/countries/turkey/) and check its observation dates. With MCP, use:
+For the Turkish logistics example below, start with the [Turkey country profile](https://app.panoptes.space/countries/turkey/) and check its observation dates. With MCP, use:
 
 ```json
 {
@@ -105,7 +105,7 @@ For the Turkish logistics example below, start with the [Turkey country profile]
 }
 ```
 
-With REST, use the intelligence service from the [API reference](https://app.penoptes.space/docs/api-reference). For production systems, generate a typed client from the bundled OpenAPI spec and keep the response fields explicit.
+With REST, use the intelligence service from the [API reference](https://app.panoptes.space/docs/api-reference). For production systems, generate a typed client from the bundled OpenAPI spec and keep the response fields explicit.
 
 ### 3. Add live context
 
@@ -179,13 +179,13 @@ Corroborate country findings with first-party sources such as [World Bank Data](
 ## Frequently Asked Questions
 
 **What is country risk monitoring?**
-[Country risk monitoring](https://app.penoptes.space/use-cases/monitor-country-risk/) is the repeated review of political, security, sanctions, macroeconomic, health, infrastructure, and market signals that could affect an organization's exposure to a country.
+[Country risk monitoring](https://app.panoptes.space/use-cases/monitor-country-risk/) is the repeated review of political, security, sanctions, macroeconomic, health, infrastructure, and market signals that could affect an organization's exposure to a country.
 
 **What is the Country Instability Index?**
-The Country Instability Index is Penoptes's 0-100 country-level risk score. It combines structural and live signals such as conflict, unrest, security events, information velocity, advisory input, and other risk indicators.
+The Country Instability Index is Panoptes's 0-100 country-level risk score. It combines structural and live signals such as conflict, unrest, security events, information velocity, advisory input, and other risk indicators.
 
-**Can Penoptes replace a human country analyst?**
-No. Penoptes is a data and workflow layer. It helps analysts collect consistent evidence, catch changes faster, and write clearer memos. Human judgment is still needed for decisions.
+**Can Panoptes replace a human country analyst?**
+No. Panoptes is a data and workflow layer. It helps analysts collect consistent evidence, catch changes faster, and write clearer memos. Human judgment is still needed for decisions.
 
 **What should a due diligence memo include?**
 Include the decision, exposure type, CII state, component drivers, advisory provenance, sanctions exposure, recent conflict or news signals, unknowns, and next checks.

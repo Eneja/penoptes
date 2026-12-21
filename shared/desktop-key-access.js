@@ -70,7 +70,7 @@ export const DESKTOP_KEY_LIMIT_ERROR = 'Desktop key limit reached for this accou
 export const DESKTOP_KEY_API_ONLY_ERROR = 'This endpoint requires an API plan';
 /** 403 body for a desktop key sent by something other than the desktop app or a self-hosted relay. */
 export const DESKTOP_KEY_CLIENT_ERROR =
-  'Desktop keys work only in the Penoptes desktop app and self-hosted dashboards. Scripts and integrations need an API Starter or API Business key: see penoptes.space/pricing';
+  'Desktop keys work only in the Panoptes desktop app and self-hosted dashboards. Scripts and integrations need an API Starter or API Business key: see panoptes.space/pricing';
 
 /**
  * User-Agent prefixes of the clients a desktop key is issued for: the desktop

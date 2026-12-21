@@ -32,7 +32,7 @@ use clerk_relay::{ClerkClientToken, ClerkFapiRequest, ClerkFapiResponse};
 const DEFAULT_LOCAL_API_PORT: u16 = 46123;
 const SIDECAR_PORT_RECOVERY_TIMEOUT_MS: u64 = 30_000;
 const MAX_LOCAL_API_PROXY_BYTES: usize = 16 * 1024 * 1024;
-const KEYRING_SERVICE: &str = "penoptes";
+const KEYRING_SERVICE: &str = "panoptes";
 const SECRETS_VAULT_KEYRING_ACCOUNT: &str = "secrets-vault";
 const CLERK_CLIENT_KEYRING_ACCOUNT: &str = "clerk-client";
 const CLERK_RELAY_WINDOWS: [&str; 1] = ["main"];
@@ -779,7 +779,7 @@ fn require_relay_window(webview: &Webview) -> Result<(), String> {
     }
 }
 
-/// Step one of the browser sign-in: open app.penoptes.space, wait for the
+/// Step one of the browser sign-in: open app.panoptes.space, wait for the
 /// loopback callback, and exchange the code for a Clerk ticket. The ticket
 /// stays in Rust; `finish_desktop_browser_sign_in` redeems it. Splitting the
 /// two lets the renderer sign out an existing session only once this
@@ -1343,7 +1343,7 @@ fn open_settings_window(app: &AppHandle) -> Result<(), String> {
 
     #[allow(unused_mut)]
     let mut settings_builder = WebviewWindowBuilder::new(app, "settings", WebviewUrl::App("settings.html".into()))
-        .title("Penoptes Settings")
+        .title("Panoptes Settings")
         .inner_size(980.0, 600.0)
         .min_inner_size(820.0, 480.0)
         .resizable(true)
@@ -1419,20 +1419,20 @@ fn build_app_menu(handle: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     // build generates into resources/, which carries the verbatim MIT/BSD/
     // Apache texts a binary distribution has to travel with.
     let about_metadata = AboutMetadata {
-        name: Some("Penoptes".into()),
+        name: Some("Panoptes".into()),
         version: Some(env!("CARGO_PKG_VERSION").into()),
         copyright: Some("\u{00a9} 2026 Elie Habib".into()),
         license: Some("AGPL-3.0-only".into()),
         credits: Some(
-            "Licensed under AGPL-3.0-only.\nThird-party notices: resources/notices/THIRD-PARTY-NOTICES.md\nSource: https://github.com/Eneja/penoptes"
+            "Licensed under AGPL-3.0-only.\nThird-party notices: resources/notices/THIRD-PARTY-NOTICES.md\nSource: https://github.com/Eneja/panoptes"
                 .into(),
         ),
-        website: Some("https://penoptes.space".into()),
-        website_label: Some("penoptes.space".into()),
+        website: Some("https://panoptes.space".into()),
+        website_label: Some("panoptes.space".into()),
         ..Default::default()
     };
     let about_item =
-        PredefinedMenuItem::about(handle, Some("About Penoptes"), Some(about_metadata))?;
+        PredefinedMenuItem::about(handle, Some("About Panoptes"), Some(about_metadata))?;
     let github_item = MenuItem::with_id(
         handle,
         MENU_HELP_GITHUB_ID,
@@ -1495,7 +1495,7 @@ fn handle_menu_event(app: &AppHandle, event: tauri::menu::MenuEvent) {
             }
         }
         MENU_HELP_GITHUB_ID => {
-            let _ = open_in_shell("https://github.com/Eneja/penoptes");
+            let _ = open_in_shell("https://github.com/Eneja/panoptes");
         }
         #[cfg(feature = "devtools")]
         MENU_HELP_DEVTOOLS_ID => {
@@ -2316,7 +2316,7 @@ fn node_not_found_message() -> &'static str {
     if cfg!(debug_assertions) {
         "Node.js executable not found. Install Node 18+ or set LOCAL_API_NODE_BIN"
     } else {
-        "Node.js executable not found. The bundled runtime is missing: reinstall Penoptes or install Node 18+"
+        "Node.js executable not found. The bundled runtime is missing: reinstall Panoptes or install Node 18+"
     }
 }
 
@@ -3096,7 +3096,7 @@ fn main() {
             Ok(())
         })
         .build(context)
-        .expect("error while running penoptes tauri application")
+        .expect("error while running panoptes tauri application")
         .run(|app, event| {
             match &event {
                 // macOS: hide window on close instead of quitting (standard behavior)

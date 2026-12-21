@@ -43,7 +43,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title">Forecasts</div>
-    <div class="badge">Penoptes Forecasts</div>
+    <div class="badge">Panoptes Forecasts</div>
   </div>
   <div class="empty" id="empty">Waiting for forecasts…</div>
   <div id="card" style="display:none">
@@ -161,7 +161,7 @@ const RENDER = `
       var audit = object(reliability.underAudit);
       if (!text(audit.since)) return;
       var held = el("a", "fc-reliability", "Accuracy under audit");
-      held.href = "https://app.penoptes.space/accuracy/"; held.target = "_blank"; held.rel = "noopener noreferrer";
+      held.href = "https://app.panoptes.space/accuracy/"; held.target = "_blank"; held.rel = "noopener noreferrer";
       held.setAttribute("aria-label", "Accuracy under audit since " + text(audit.since) + ". Scores are withdrawn while scoring errors are corrected.");
       held.setAttribute("data-fc-reliability-state", "under-audit");
       host.appendChild(held);
@@ -176,7 +176,7 @@ const RENDER = `
       var main = measured ? label + " n=" + row.n + " · Brier " + row.brier.toFixed(3) + " vs base rate " + (row.yesShare * (1 - row.yesShare)).toFixed(3) : "Not yet measured";
       if (reliability.stale) main = "Out of date · " + main;
       var link = el("a", "fc-reliability", main);
-      link.href = "https://app.penoptes.space/accuracy/#by-domain"; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.href = "https://app.panoptes.space/accuracy/#by-domain"; link.target = "_blank"; link.rel = "noopener noreferrer";
       link.setAttribute("aria-label", main + ". " + label + ": " + row.n + " published outcomes over " + reliability.windowDays + " days." + (reliability.freshnessUnknown ? " Freshness unknown." : ""));
       return link;
     }
@@ -616,7 +616,7 @@ const RENDER = `
 `;
 
 export const FORECASTS_APP_HTML = buildAppHtml({
-  title: 'Forecasts — Penoptes',
+  title: 'Forecasts — Panoptes',
   appName: 'worldmonitor-forecasts',
   styles: STYLES,
   body: BODY,

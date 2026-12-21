@@ -51,7 +51,7 @@ describe('public shared RPC shapes never bypass a tier gate', () => {
     // Without this, a refactor that made isPublicSharedRpcRequest return false
     // unconditionally would turn every assertion below into a vacuous pass.
     assert.equal(
-      isPublicSharedRpcRequest('https://penoptes.space/api/forecast/v1/get-forecasts?public=1'),
+      isPublicSharedRpcRequest('https://panoptes.space/api/forecast/v1/get-forecasts?public=1'),
       true,
       'Expected the forecast feed to still have a public shape — if this route was '
       + 'intentionally made private, update this canary to another public path.',
@@ -61,7 +61,7 @@ describe('public shared RPC shapes never bypass a tier gate', () => {
   for (const path of [...TIER_GATED_PATHS].sort()) {
     it(`${path} has no anonymous public shape`, () => {
       for (const search of CANDIDATE_SHAPES) {
-        const url = `https://penoptes.space${path}${search}`;
+        const url = `https://panoptes.space${path}${search}`;
         assert.equal(
           isPublicSharedRpcRequest(url),
           false,
@@ -90,7 +90,7 @@ describe('public shared RPC shapes never bypass a tier gate', () => {
     it(`${path} (premium) has no anonymous public shape`, () => {
       for (const search of CANDIDATE_SHAPES) {
         assert.equal(
-          isPublicSharedRpcRequest(`https://penoptes.space${path}${search}`),
+          isPublicSharedRpcRequest(`https://panoptes.space${path}${search}`),
           false,
           `${path} requires per-user pro auth but matches a public shared-RPC `
           + `shape (${search || '<no query>'}), which the gateway serves anonymously.`,

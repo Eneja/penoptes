@@ -13,7 +13,7 @@ export const AGENT_REF_STORAGE_KEY: string;
 export const AGENT_REF_TTL_MS: number;
 export const MAX_CLIENT_NAME_LENGTH: number;
 export const UNKNOWN_CLIENT_NAME: 'Unknown Client';
-export const AGENT_REF_COOKIE_DOMAIN: 'penoptes.space';
+export const AGENT_REF_COOKIE_DOMAIN: 'panoptes.space';
 
 export function normalizeAgentRef(raw: unknown): string | null;
 export function normalizeAgentClientSource(value: unknown): AgentClientSource | undefined;

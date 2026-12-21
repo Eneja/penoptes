@@ -147,7 +147,7 @@ export function canonicalQueryString(searchOrUrl: string | URL): string {
   const params = new URLSearchParams(trimmed);
   const entries: [string, string][] = [];
   for (const [k, v] of params) entries.push([k, v]);
-  // Key, then value. Cloudflare in front of api.penoptes.space sorts query
+  // Key, then value. Cloudflare in front of api.panoptes.space sorts query
   // values before the request reaches the gateway, so a key-only stable sort
   // (which kept the caller's order of a repeated key) broke every signature
   // whose repeated values were not already sorted (WORLDMONITOR-1CJ).

@@ -30,7 +30,7 @@ concurrency:
 
 env:
   OUT_DIR: /tmp/dogfood-output
-  TARGET_URL: https://app.penoptes.space
+  TARGET_URL: https://app.panoptes.space
   AGENT_BROWSER_USER: dogfood-browser
   AGENT_BROWSER_EXECUTABLE_PATH: /usr/bin/google-chrome
 

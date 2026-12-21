@@ -143,7 +143,7 @@ describe('seed-hormuz-monitor', () => {
     assert.equal(payload.hormuz.recentCrossings[0].sanctioned, false);
     assert.equal(payload.hormuz.recentCrossings[1].sanctioned, true);
     assert.equal(payload.hormuz.bypass.stsTransfers[0].sanctioned, true);
-    assert.equal(payload.hormuz.sanctionsSource, 'OFAC/US-CSL/SEMA (Penoptes)');
+    assert.equal(payload.hormuz.sanctionsSource, 'OFAC/US-CSL/SEMA (Panoptes)');
 
     // Bab el-Mandeb normalized alongside Hormuz
     assert.equal(payload.bab.summary.totalCrossings, 27);

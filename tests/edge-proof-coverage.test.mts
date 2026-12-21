@@ -40,7 +40,7 @@ afterEach(() => {
 });
 
 function requestWith(headers) {
-  return new Request('https://penoptes.space/api/skills/fetch-agentskills', { headers });
+  return new Request('https://panoptes.space/api/skills/fetch-agentskills', { headers });
 }
 
 describe('unproven Cloudflare client IP (#8402)', () => {
@@ -115,7 +115,7 @@ describe('IP-scoped endpoint rate limits reject unproven CF client IP (#8402)', 
         throw new Error('This rejection must not call Redis or an upstream');
       };
       const { default: handler } = await import(module);
-      const response = await handler(new Request(`https://penoptes.space${path}`, {
+      const response = await handler(new Request(`https://panoptes.space${path}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '203.0.113.7' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'tools/list' }),
@@ -140,7 +140,7 @@ describe('IP-scoped endpoint rate limits reject unproven CF client IP (#8402)', 
       {},
       { 'cf-connecting-ip': '203.0.113.7', 'x-wm-edge-proof': 'edge-secret-xyz' },
     ]) {
-      const response = await handler(new Request('https://penoptes.space/api/skills/fetch-agentskills', {
+      const response = await handler(new Request('https://panoptes.space/api/skills/fetch-agentskills', {
         method: 'POST', headers: proofHeaders, body: '{}',
       }));
       assert.equal(response.status, 400);

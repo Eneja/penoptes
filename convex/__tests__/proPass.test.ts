@@ -588,7 +588,7 @@ describe("pass emails", () => {
   });
 
   test("the reminder links to the access page", () => {
-    expect(passExpiryReminderEmail(end).html).toContain("https://app.penoptes.space/access");
+    expect(passExpiryReminderEmail(end).html).toContain("https://app.panoptes.space/access");
   });
 
   test("the Chinese date uses the UTC day", () => {

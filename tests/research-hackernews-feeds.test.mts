@@ -36,7 +36,7 @@ test('producer supplies every allowed feed including job items to the real reade
     return Response.json({ result: produced[key] ? JSON.stringify(produced[key]) : null });
   };
   for (const feedType of feeds) {
-    const context = { request: new Request('https://penoptes.space/research'), headers: {}, pathParams: {} };
+    const context = { request: new Request('https://panoptes.space/research'), headers: {}, pathParams: {} };
     const response = await listHackernewsItems(context, { feedType, pageSize: 30, cursor: '' });
     assert.deepEqual(response.items.map((item) => item.id), [idFor(feedType)]);
     assert.equal(response.items[0].title, `Item ${idFor(feedType)}`);
@@ -75,7 +75,7 @@ test('each feed remains capped at 30 item reads and isolates item failures', asy
 test('an omitted (zero) pageSize returns the default page, not one item', async () => {
   const items = Array.from({ length: 3 }, (_, index) => ({ id: index + 1, title: `Item ${index + 1}` }));
   globalThis.fetch = async () => Response.json({ result: JSON.stringify({ items }) });
-  const context = { request: new Request('https://penoptes.space/research'), headers: {}, pathParams: {} };
+  const context = { request: new Request('https://panoptes.space/research'), headers: {}, pathParams: {} };
   const response = await listHackernewsItems(context, { feedType: 'top', pageSize: 0, cursor: '' });
   assert.equal(response.items.length, 3);
 });

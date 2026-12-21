@@ -42,9 +42,9 @@ The panel and adjacent supply-chain workflows mix generated sebuf REST RPCs, boo
 | Sector dependency | `GET /api/supply-chain/v1/get-sector-dependency` | PRO dependency flags, primary exporter share, and primary chokepoint exposure. |
 | Route Explorer lane | `GET /api/supply-chain/v1/get-route-explorer-lane` | PRO primary route geometry, chokepoint exposures, bypass geometry, war-risk tier, and disruption score. |
 | Route Explorer impact | `GET /api/supply-chain/v1/get-route-impact` | PRO country-impact metrics for selected lane + HS2 commodity. |
-| Pipeline registry | `GET /api/supply-chain/v1/list-pipelines` | Pipeline Status panel and Penoptes Energy PathLayer; bootstrap/shared-store first, RPC refresh after render. |
+| Pipeline registry | `GET /api/supply-chain/v1/list-pipelines` | Pipeline Status panel and Panoptes Energy PathLayer; bootstrap/shared-store first, RPC refresh after render. |
 | Pipeline drawer | `GET /api/supply-chain/v1/get-pipeline-detail` | Lazy evidence bundle and revision log for one pipeline. |
-| Storage registry | `GET /api/supply-chain/v1/list-storage-facilities` | Strategic Storage Atlas and Penoptes Energy ScatterplotLayer; bootstrap/shared-store first, RPC refresh after render. |
+| Storage registry | `GET /api/supply-chain/v1/list-storage-facilities` | Strategic Storage Atlas and Panoptes Energy ScatterplotLayer; bootstrap/shared-store first, RPC refresh after render. |
 | Storage drawer | `GET /api/supply-chain/v1/get-storage-facility-detail` | Lazy evidence bundle and revision log for one storage facility. |
 | Fuel shortage registry | `GET /api/supply-chain/v1/list-fuel-shortages` | Fuel-shortage alert panel and energy-intelligence summaries. |
 | Fuel shortage drawer | `GET /api/supply-chain/v1/get-fuel-shortage-detail` | Lazy citation timeline and evidence bundle for one shortage. |
@@ -71,7 +71,7 @@ The Supply Chain panel itself is **free** on web (full / finance / commodity var
 
 - [Scenario Engine](/scenario-engine) — the activation workflow + template catalogue.
 - [Route Explorer](/route-explorer) — per-lane chokepoint + bypass analysis.
-- [Supply Chain service](https://github.com/Eneja/penoptes/blob/main/docs/api/SupplyChainService.openapi.yaml) — the backing RPC family.
+- [Supply Chain service](https://github.com/Eneja/panoptes/blob/main/docs/api/SupplyChainService.openapi.yaml) — the backing RPC family.
 - [Scenarios API](/api-scenarios) — async job contract for scenario runs.
 - [Hormuz Trade Tracker](/panels/hormuz-tracker) — chokepoint-specific drill-down.
 

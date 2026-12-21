@@ -1,5 +1,5 @@
 {
-  "name": "penoptes",
+  "name": "panoptes",
   "private": true,
   "version": "2.11.11",
   "license": "AGPL-3.0-only",
@@ -292,6 +292,7 @@
     "markdownlint-cli2": "^0.21.0",
     "opencc-js": "^1.4.1",
     "pdfjs-dist": "6.2.108",
+    "railway": "^3.26.0",
     "react-dom": "19.3.1",
     "sax": "^1.6.0",
     "tsx": "^4.21.0",
@@ -397,5 +398,5 @@
     "stream-json": "$stream-json",
     "katex": "0.18.2"
   },
-  "homepage": "https://github.com/Eneja/penoptes"
+  "homepage": "https://github.com/Eneja/panoptes"
 }

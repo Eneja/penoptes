@@ -20,7 +20,7 @@ vi.mock('@/config/variant', () => ({
 }));
 vi.mock('@/services/runtime', () => ({
   isDesktopRuntime: () => desktop.value,
-  toApiUrl: (path: string) => `https://api.penoptes.space${path}`,
+  toApiUrl: (path: string) => `https://api.panoptes.space${path}`,
 }));
 
 import {
@@ -346,11 +346,11 @@ describe('first headlines request', () => {
       expect(isPublicSharedRpcRequest(firstHeadlinesUrl('full', language)), language).toBe(true);
     }
     expect(firstHeadlinesUrl('full', 'en'))
-      .toBe('https://api.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&category=politics&public=1');
+      .toBe('https://api.panoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&category=politics&public=1');
   });
 
   it('keeps every other category and a repeated category out of the public cache', () => {
-    const base = 'https://api.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&public=1';
+    const base = 'https://api.panoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&public=1';
     expect(isPublicSharedRpcRequest(base)).toBe(true);
     expect(isPublicSharedRpcRequest(`${base}&category=tech`)).toBe(false);
     expect(isPublicSharedRpcRequest(`${base}&category=`)).toBe(false);
@@ -364,9 +364,9 @@ describe('first headlines request', () => {
     expect(initialDigestLanguage()).toBe('pt');
     localStorage.setItem(EXPLICIT_LOCALE_KEY, 'de');
     expect(initialDigestLanguage()).toBe('de');
-    vi.stubGlobal('location', { search: '?lang=ja', href: 'https://app.penoptes.space/dashboard?lang=ja' });
+    vi.stubGlobal('location', { search: '?lang=ja', href: 'https://app.panoptes.space/dashboard?lang=ja' });
     expect(initialDigestLanguage()).toBe('ja');
-    vi.stubGlobal('location', { search: '?lang=xx', href: 'https://app.penoptes.space/dashboard?lang=xx' });
+    vi.stubGlobal('location', { search: '?lang=xx', href: 'https://app.panoptes.space/dashboard?lang=xx' });
     expect(initialDigestLanguage()).toBe('de');
     vi.unstubAllGlobals();
     localStorage.clear();

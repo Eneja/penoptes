@@ -121,7 +121,7 @@ function req(path: string, key = EMBED_KEY, embedOrigin?: string) {
   const headers = new Headers();
   headers.set("X-WorldMonitor-Key", key);
   if (embedOrigin !== undefined) headers.set("X-WorldMonitor-Embed-Origin", embedOrigin);
-  return new Request(`https://app.penoptes.space${path}`, { method: "GET", headers });
+  return new Request(`https://app.panoptes.space${path}`, { method: "GET", headers });
 }
 
 const ctx = { waitUntil: () => {} };

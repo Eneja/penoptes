@@ -25,7 +25,7 @@
     "noiseTitle": "Sachez en premier",
     "noiseDesc": "Anomalie AIS → flambée du Brent → votre Slack en moins d'une minute. Du signal, pas des titres.",
     "fasterTitle": "Demandez n'importe quoi",
-    "fasterDesc": "Discutez avec les mêmes services en direct que votre tableau de bord voit. Penoptes Analyst, toujours actif.",
+    "fasterDesc": "Discutez avec les mêmes services en direct que votre tableau de bord voit. Panoptes Analyst, toujours actif.",
     "controlTitle": "Construisez n'importe quoi",
     "controlDesc": "Constructeur de widgets personnalisés (HTML/CSS/JS + IA) et MCP pour vos propres workflows IA.",
     "deeperTitle": "Réveillez-vous informé",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Interrogez-la",
-    "askItDesc": "Penoptes Analyst chat. Services en direct interrogeables en anglais simple.",
+    "askItDesc": "Panoptes Analyst chat. Services en direct interrogeables en anglais simple.",
     "subscribeIt": "Abonnez-vous",
     "subscribeItDesc": "Digest IA à votre cadence : quotidien, biquotidien ou hebdomadaire. Slack, Teams, Discord, Telegram, Email, webhook.",
     "buildOnIt": "Construisez dessus",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · Email · Webhook · Chiffrement AES-256 · Heures de silence"
   },
   "livePreview": {
-    "windowTitle": "penoptes.space — Tableau de bord en direct",
+    "windowTitle": "panoptes.space — Tableau de bord en direct",
     "openFullScreen": "Ouvrir en plein écran",
     "tryLiveDashboard": "Essayez le tableau de bord en direct",
-    "iframeTitle": "Penoptes — Tableau de bord de renseignement en direct",
+    "iframeTitle": "Panoptes — Tableau de bord de renseignement en direct",
     "description": "Globe WebGL 3D · couches cartographiques interactives · données en temps réel sur les marchés, la macroéconomie, la géopolitique, l'énergie et l'infrastructure"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Pays touchés"
   },
   "audience": {
-    "title": "Pour qui Penoptes est-il conçu ?",
+    "title": "Pour qui Panoptes est-il conçu ?",
     "investorsTitle": "Investisseurs et gestionnaires de portefeuille",
     "investorsDesc": "Suivez actions globales, objectifs d'analystes, métriques de valorisation et indicateurs macro aux côtés des signaux de risque géopolitique.",
     "tradersTitle": "Traders énergie et matières premières",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "NIVEAU API",
-    "title": "Comment les API et les agents utilisent-ils Penoptes ?",
-    "subtitle": "Pour développeurs, analystes et équipes qui construisent sur les données Penoptes. Séparé de Pro — utilisez les deux ou l'un des deux.",
+    "title": "Comment les API et les agents utilisent-ils Panoptes ?",
+    "subtitle": "Pour développeurs, analystes et équipes qui construisent sur les données Panoptes. Séparé de Pro — utilisez les deux ou l'un des deux.",
     "restApi": "API REST dans les domaines de service — SDKs officiels pour JavaScript, Python, Ruby, Go",
     "authenticated": "Authentifié par clé, rate-limité par niveau",
     "structured": "JSON structuré avec en-têtes de cache et docs OpenAPI 3.1",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "NIVEAU ENTERPRISE",
-    "title": "Qu'inclut Penoptes Enterprise ?",
+    "title": "Qu'inclut Panoptes Enterprise ?",
     "subtitle": "Pour gouvernements, institutions, salles de marché et organisations qui ont besoin de la plateforme complète avec sécurité maximale, agents IA, apps TV et profondeur de données.",
     "security": "Sécurité de niveau gouvernemental, sur contrat",
     "securityDesc": "Sur contrat : déploiement isolé du réseau, Docker sur site, tenant cloud dédié, SSO/MFA, piste d'audit complète et une trajectoire vers SOC 2 Type II.",
     "aiAgents": "Agents IA et MCP",
-    "aiAgentsDesc": "Agents de renseignement autonomes avec personas d'investisseur. Connectez Penoptes comme outil à Claude, GPT ou vos LLMs via MCP.",
+    "aiAgentsDesc": "Agents de renseignement autonomes avec personas d'investisseur. Connectez Panoptes comme outil à Claude, GPT ou vos LLMs via MCP.",
     "dataLayers": "Couches de données étendues",
     "dataLayersDesc": "Des dizaines de milliers d'actifs d'infrastructure cartographiés dans le monde. Imagerie satellite avec détection des changements et SAR, sur contrat.",
     "connectors": "Connecteurs de données",
@@ -157,10 +157,10 @@
     "submitContact": "Envoyer le message",
     "contactSending": "Envoi...",
     "contactSent": "Message envoyé. Nous reviendrons vers vous.",
-    "contactFailed": "Échec de l'envoi. Écrivez à enterprise@penoptes.space"
+    "contactFailed": "Échec de l'envoi. Écrivez à enterprise@panoptes.space"
   },
   "pricingTable": {
-    "title": "Comment les plans de Penoptes se comparent-ils ?",
+    "title": "Comment les plans de Panoptes se comparent-ils ?",
     "feature": "Fonctionnalité",
     "rowPrice": "Prix",
     "rowLicense": "Licence",
@@ -192,8 +192,8 @@
     "noteBelow": "La plateforme de base reste gratuite. Les offres payantes débloquent recherche actions, analytique macro, briefings IA et usage organisationnel."
   },
   "faq": {
-    "title": "Questions fréquemment posées sur Penoptes Pro",
-    "q1": "Penoptes est-il toujours gratuit ?",
+    "title": "Questions fréquemment posées sur Panoptes Pro",
+    "q1": "Panoptes est-il toujours gratuit ?",
     "a1": "Oui. La plateforme principale reste gratuite. Pro ajoute la recherche actions, l'analyse macro et les briefings IA. Pro Business ajoute la licence commerciale et l'export de données. Enterprise ajoute les déploiements d'équipe et les applications TV.",
     "q2": "Pourquoi payer pour Pro ?",
     "a2": "Pro est pour les investisseurs, analystes et professionnels qui veulent suivi des actions, analyse géopolitique, analytique économique et briefings quotidiens IA — le tout dans un seul compte.",
@@ -202,17 +202,17 @@
     "q4": "Puis-je commencer avec Pro et monter plus tard ?",
     "a4": "Oui. Pro est pour un usage personnel. Pro Business (49,99 $/mois) ajoute la licence commerciale, l'export de données, 25 tableaux de bord et 250 appels MCP/jour. Les plans API couvrent l'accès programmatique, et Enterprise couvre les déploiements personnalisés. Pour passer de Pro à Pro Business, choisissez Pro Business en étant connecté : votre abonnement bascule, vous voyez le montant du jour avant de confirmer, et la période de facturation redémarre ce jour-là.",
     "q5": "Est-ce uniquement pour le monitoring de conflits ?",
-    "a5": "Non. Penoptes est avant tout une plateforme de renseignement global couvrant marchés boursiers, macroéconomie, analyse géopolitique, énergie, infrastructure et plus. Le suivi de conflits est une capacité parmi d'autres — pas le focus.",
+    "a5": "Non. Panoptes est avant tout une plateforme de renseignement global couvrant marchés boursiers, macroéconomie, analyse géopolitique, énergie, infrastructure et plus. Le suivi de conflits est une capacité parmi d'autres — pas le focus.",
     "q6": "Pourquoi garder la plateforme de base gratuite ?",
     "a6": "Parce que l'accès public compte. Les offres payantes financent des workflows plus profonds pour utilisateurs sérieux et organisations.",
     "q7": "Puis-je toujours utiliser mes propres clés API ?",
-    "a7": "Oui. Une copie auto-hébergée ou l'app desktop s'exécute sur vos propres clés sans plan de notre part, incluant votre propre IA : OpenRouter, un Ollama local, ou sur une copie auto-hébergée tout endpoint compatible OpenAI tel que votre propre API OpenAI. Sur penoptes.space, Pro signifie que vous n'avez pas besoin de vous inscrire auprès de services distincts.",
+    "a7": "Oui. Une copie auto-hébergée ou l'app desktop s'exécute sur vos propres clés sans plan de notre part, incluant votre propre IA : OpenRouter, un Ollama local, ou sur une copie auto-hébergée tout endpoint compatible OpenAI tel que votre propre API OpenAI. Sur panoptes.space, Pro signifie que vous n'avez pas besoin de vous inscrire auprès de services distincts.",
     "q8": "Qu'est-ce que MCP ?",
-    "a8": "MCP permet aux agents IA — Claude, GPT, LLMs personnalisés — d'utiliser Penoptes comme outil, interrogeant les services enregistrés. Inclus dans Pro. Enterprise ajoute des serveurs MCP privés et des déploiements personnalisés.",
+    "a8": "MCP permet aux agents IA — Claude, GPT, LLMs personnalisés — d'utiliser Panoptes comme outil, interrogeant les services enregistrés. Inclus dans Pro. Enterprise ajoute des serveurs MCP privés et des déploiements personnalisés.",
     "q9": "Puis-je construire mes propres panneaux ?",
     "a9": "Oui. Pro inclut le Constructeur de widgets personnalisés — construisez des panneaux en HTML, CSS et JavaScript, avec modification assistée par IA.",
-    "q10": "Puis-je connecter Claude ou GPT à Penoptes ?",
-    "a10": "Oui. MCP est inclus dans Pro — branchez Penoptes à Claude, GPT ou tout LLM compatible MCP comme outil en direct.",
+    "q10": "Puis-je connecter Claude ou GPT à Panoptes ?",
+    "a10": "Oui. MCP est inclus dans Pro — branchez Panoptes à Claude, GPT ou tout LLM compatible MCP comme outil en direct.",
     "q11": "Quel est le degré de personnalisation du digest ?",
     "a11": "Choisissez votre cadence — quotidienne, bi-quotidienne ou hebdomadaire. Nous re-notons chaque histoire surveillée selon vos règles d'alerte et votre liste de surveillance, dédupliquons entre les sources et envoyons jusqu'à 30 éléments classés avec une Évaluation IA et des Signaux à surveiller écrits dans votre contexte. Des alertes en temps réel sont aussi disponibles pour les événements critiques.",
     "q12": "Quel est le taux de rafraîchissement ?",
@@ -220,11 +220,11 @@
     "q13": "Où vont mes données ?",
     "a13": "Les canaux de notification sont chiffrés AES-256 au repos. Les digests ne quittent jamais notre pipeline non rédigés.",
     "q14": "Je paie déjà pour ChatGPT ou Claude. Qu'ajoute Pro ?",
-    "a14": "Les données que votre modèle n'a pas. Pro vous donne des flux en direct, le suivi des navires et aéronefs, les données de marchés et de conflits, corrélées et notées, plus les alertes et l'historique consultable. Connectez votre propre ChatGPT ou Claude via MCP et il fonctionne sur ces données. Vous préférez tout exécuter sur vos propres clés ? Auto-hébergez Penoptes gratuitement."
+    "a14": "Les données que votre modèle n'a pas. Pro vous donne des flux en direct, le suivi des navires et aéronefs, les données de marchés et de conflits, corrélées et notées, plus les alertes et l'historique consultable. Connectez votre propre ChatGPT ou Claude via MCP et il fonctionne sur ces données. Vous préférez tout exécuter sur vos propres clés ? Auto-hébergez Panoptes gratuitement."
   },
   "finalCta": {
     "title": "Comment démarrer avec Pro ou parler à notre équipe commerciale ?",
-    "subtitle": "Continuez à utiliser Penoptes gratuitement, ou passez à la recherche actions, l'analytique macro et les briefings IA. Si votre organisation a besoin d'accès d'équipe, d'apps TV ou de support API, parlons-en.",
+    "subtitle": "Continuez à utiliser Panoptes gratuitement, ou passez à la recherche actions, l'analytique macro et les briefings IA. Si votre organisation a besoin d'accès d'équipe, d'apps TV ou de support API, parlons-en.",
     "talkToSales": "Contacter les ventes"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "Bientôt",
   "meta": {
-    "title": "Penoptes Pro | Intelligence IA et MCP",
-    "description": "Penoptes Pro ajoute un analyste IA, des digests d'intelligence planifiés, des widgets personnalisés, des études de marché et l'accès MCP aux données géopolitiques et financières en direct.",
-    "ogTitle": "Penoptes Pro | IA géopolitique",
-    "ogDescription": "Posez vos questions, abonnez-vous, créez dessus. Penoptes Analyst chat, un digest IA selon votre calendrier (quotidien, bi-quotidien ou hebdomadaire), un constructeur de widget personnalisé, et MCP pour Claude/GPT — tous les services en direct dans un seul compte."
+    "title": "Panoptes Pro | Intelligence IA et MCP",
+    "description": "Panoptes Pro ajoute un analyste IA, des digests d'intelligence planifiés, des widgets personnalisés, des études de marché et l'accès MCP aux données géopolitiques et financières en direct.",
+    "ogTitle": "Panoptes Pro | IA géopolitique",
+    "ogDescription": "Posez vos questions, abonnez-vous, créez dessus. Panoptes Analyst chat, un digest IA selon votre calendrier (quotidien, bi-quotidien ou hebdomadaire), un constructeur de widget personnalisé, et MCP pour Claude/GPT — tous les services en direct dans un seul compte."
   },
   "pricing": {
     "suffixForever": "à jamais",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/an",
     "amountCustom": "Personnalisé",
     "opening": "Ouverture…",
-    "headerTitle": "Combien coûte Penoptes ?",
+    "headerTitle": "Combien coûte Panoptes ?",
     "headerSubtitle": "Du suivi en temps réel à une infrastructure de renseignement complète. Sélectionnez le niveau adapté à votre mission.",
     "billingMonthly": "Mensuel",
     "billingAnnual": "Annuel",
@@ -270,12 +270,12 @@
         "description": "Tableau de bord de renseignement complet",
         "features": [
           "Tout ce qui est dans Gratuit — panneaux, sources et pays suivis sans limite",
-          "Chat Penoptes Analyst + analyse boursière et backtesting IA",
+          "Chat Panoptes Analyst + analyse boursière et backtesting IA",
           "Modélisation de choc de coût et tests de stress supply-chain",
           "Mémoire Intel — recherche historique, chronologies et événements similaires",
           "Données de divergence métaux physiques, concentration minérale et dette souveraine",
           "Digest IA planifié + moteur de règles d'alertes",
-          "Données Penoptes en direct dans ChatGPT, Claude Desktop et autres clients IA (MCP, 50 appels/jour)",
+          "Données Panoptes en direct dans ChatGPT, Claude Desktop et autres clients IA (MCP, 50 appels/jour)",
           "Widgets personnalisés et 10 dashboards (vs 3)",
           "Clé de bureau pour l'app de bureau (2 clés)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Contacter les ventes"
       },
       "apiBusiness": {
-        "description": "Lancez votre propre produit sur les données Penoptes",
+        "description": "Lancez votre propre produit sur les données Panoptes",
         "features": [
           "Tout ce qui est dans API Starter",
           "Droits de redistribution R1–R3 pour les produits destinés aux clients",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Exécutez-le vous-même, gratuitement",
-      "body": "Penoptes est open source (AGPL-3.0). Auto-hébergez le dashboard sans frais et connectez votre propre IA : votre clé API OpenAI, OpenRouter, un Ollama local ou tout endpoint compatible OpenAI. Aucun compte ni plan nécessaire. Les fonctionnalités Pro servies depuis notre cloud nécessitent toujours une clé Pro desktop.",
+      "body": "Panoptes est open source (AGPL-3.0). Auto-hébergez le dashboard sans frais et connectez votre propre IA : votre clé API OpenAI, OpenRouter, un Ollama local ou tout endpoint compatible OpenAI. Aucun compte ni plan nécessaire. Les fonctionnalités Pro servies depuis notre cloud nécessitent toujours une clé Pro desktop.",
       "link": "Guide d'auto-hébergement"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "Penoptes : tableau de bord géopolitique gratuit",
-      "description": "Penoptes : tableau de bord géopolitique en temps réel. Carte en direct gratuite des conflits, navires, vols, marchés et cyber, avec API et serveur MCP.",
-      "ogTitle": "Penoptes : tableau de bord géopolitique gratuit",
-      "ogDescription": "Penoptes : tableau de bord géopolitique en temps réel. Carte en direct gratuite des conflits, navires, vols, marchés et cyber, avec API et serveur MCP."
+      "title": "Panoptes : tableau de bord géopolitique gratuit",
+      "description": "Panoptes : tableau de bord géopolitique en temps réel. Carte en direct gratuite des conflits, navires, vols, marchés et cyber, avec API et serveur MCP.",
+      "ogTitle": "Panoptes : tableau de bord géopolitique gratuit",
+      "ogDescription": "Panoptes : tableau de bord géopolitique en temps réel. Carte en direct gratuite des conflits, navires, vols, marchés et cyber, avec API et serveur MCP."
     },
     "nav": {
       "useCases": "Cas d'usage",
@@ -419,23 +419,23 @@
       "ctaFree": "Gratuit · Pas d'inscription · Charge en quelques secondes",
       "trustUsers": "2M+ utilisateurs",
       "trustOpenSource": "Source ouverte · AGPL-3.0",
-      "screenshotAlt": "Tableau de bord d'intelligence en direct Penoptes — carte mondiale avec couches de conflits, de navigation et de marchés",
+      "screenshotAlt": "Tableau de bord d'intelligence en direct Panoptes — carte mondiale avec couches de conflits, de navigation et de marchés",
       "plateNote": "Aperçu du tableau de bord — ouvrir la carte en direct",
       "trustBuild": "Construisez dessus :",
-      "positioningLink": "Penoptes n'est pas un Palantir open-source",
+      "positioningLink": "Panoptes n'est pas un Palantir open-source",
       "asOf": "Au {{date}}",
-      "whatIsTitle": "Qu'est-ce que Penoptes ?",
-      "whatIsBody": "Penoptes est un tableau de bord gratuit ($0), open-source (AGPL-3.0) utilisé par 2M+ personnes. Il diffuse {{feeds}} fils d'actualités et fils OSINT de {{providers}} fournisseurs attribués sur une carte mondiale en direct unique avec {{mapLayers}} types de couches cartographiques, couvrant la géopolitique, les marchés, le transport maritime, l'aviation et la cybersécurité. Il les corrèle pour que les événements convergents s'affichent avant les gros titres. Chaque chiffre est sourcé et chaque méthode documentée.",
+      "whatIsTitle": "Qu'est-ce que Panoptes ?",
+      "whatIsBody": "Panoptes est un tableau de bord gratuit ($0), open-source (AGPL-3.0) utilisé par 2M+ personnes. Il diffuse {{feeds}} fils d'actualités et fils OSINT de {{providers}} fournisseurs attribués sur une carte mondiale en direct unique avec {{mapLayers}} types de couches cartographiques, couvrant la géopolitique, les marchés, le transport maritime, l'aviation et la cybersécurité. Il les corrèle pour que les événements convergents s'affichent avant les gros titres. Chaque chiffre est sourcé et chaque méthode documentée.",
       "whatIsBestFor": "Idéal pour les analystes, journalistes, traders et développeurs qui ont besoin de signaux géopolitiques en direct.",
       "ctaPro": "Pro à partir de {{price}}/mois"
     },
     "live": {
       "eyebrow": "En direct maintenant",
       "title": "Quelles données en direct cette page affiche-t-elle en ce moment ?",
-      "subtitle": "Quatre des plus de cent signaux que Penoptes surveille 24h/24.",
+      "subtitle": "Quatre des plus de cent signaux que Panoptes surveille 24h/24.",
       "liveBadge": "En direct",
       "pulseBadge": "Pulse publié {{date}}",
-      "refreshNote": "Activez JavaScript pour actualiser — le pulse Penoptes publié reste disponible sans cela.",
+      "refreshNote": "Activez JavaScript pour actualiser — le pulse Panoptes publié reste disponible sans cela.",
       "cardHeadlines": "Signaux principaux",
       "cardCii": "Indice d'instabilité",
       "ciiNote": "12 signaux fusionnés par pays",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Moteur de corrélation",
-      "title": "Comment Penoptes corrèle-t-il les signaux ?",
+      "title": "Comment Panoptes corrèle-t-il les signaux ?",
       "sub": "Il place {{mapLayers}} types de couches cartographiques sur une même surface afin que la géopolitique, le transport maritime, les matières premières, la macro, les marchés, la météo, les infrastructures, la cyber, l'actualité et le risque pays puissent s'expliquer mutuellement. N'importe qui peut collecter les flux ; les voir bouger ensemble sur une carte, c'est la différence.",
       "signalStack": "Signaux fusionnés",
       "correlation": "Corrélation",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Sous le capot",
-      "title": "Quel est le niveau de profondeur du modèle de données Penoptes ?",
-      "sub": "Chaque compteur du modèle de données Penoptes est en direct dans le dashboard aujourd'hui — pas une feuille de route.",
+      "title": "Quel est le niveau de profondeur du modèle de données Panoptes ?",
+      "sub": "Chaque compteur du modèle de données Panoptes est en direct dans le dashboard aujourd'hui — pas une feuille de route.",
       "s1l": "Types de couches cartographiques",
       "s2l": "Flux d'actualités et OSINT",
       "s3l": "Fournisseurs attribués",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Pour les créateurs et agents IA",
-      "title": "Comment construire sur Penoptes à partir de ma propre pile technologique ?",
+      "title": "Comment construire sur Panoptes à partir de ma propre pile technologique ?",
       "sub": "Tout ce qui figure sur la carte est aussi une API. Connectez-la à Claude via MCP avec {{mcpTools}} outils en direct, appelez les points de terminaison REST de n'importe où, ou installez un client natif pour Python, Ruby, Go ou JavaScript — votre code fait de la recherche avec des données en direct au lieu des souvenirs de données d'entraînement. Un compte gratuit obtient jusqu'à 5 appels MCP en cache par jour. Pro relève la limite et débloque les outils de données en direct, à partir de ${{proMonthlyPrice}}/mois.",
       "b1": "{{mcpTools}} outils MCP — scores de risque, points d'étranglement, conflits, marchés, briefs",
       "b2": "API REST documentée — une spec OpenAPI 3.1, une clé",
@@ -600,44 +600,44 @@
       "freeF3": "Points d'étranglement, câbles, analyse en cascade",
       "freeF4": "Pipeline d'alertes Breaking et listes de surveillance",
       "proTitle": "Offre Pro",
-      "proDesc": "Agir sur les signaux en direct avec Penoptes Pro :",
-      "proF1": "Penoptes Analyst — discutez avec les services en direct, avec citations",
+      "proDesc": "Agir sur les signaux en direct avec Panoptes Pro :",
+      "proF1": "Panoptes Analyst — discutez avec les services en direct, avec citations",
       "proF2": "Moteur de scénarios et Route Explorer — simulez les perturbations avant qu'elles ne surviennent",
       "proF3": "Digest IA personnel — quotidien, deux fois par jour ou hebdomadaire, vers Slack, Telegram ou e-mail",
       "proF4": "Accès MCP pour Claude, ChatGPT et clients IA (50 appels en direct/jour) + 2 clés desktop",
       "proF5": "Constructeur de widgets personnalisés pour vos propres tableaux de bord",
       "cta": "Voir les forfaits et tarifs",
       "note": "À partir de 39,99 $/mois · 3 mois gratuits lors de la facturation annuelle",
-      "disclaimer": "Penoptes est fourni à des fins d’information uniquement et ne constitue pas un conseil financier, en investissement, juridique, en sûreté ou en sécurité. Vérifiez ce que vous voyez et consultez un professionnel qualifié avant de prendre des décisions pour lesquelles une erreur pourrait entraîner une perte ou un préjudice."
+      "disclaimer": "Panoptes est fourni à des fins d’information uniquement et ne constitue pas un conseil financier, en investissement, juridique, en sûreté ou en sécurité. Vérifiez ce que vous voyez et consultez un professionnel qualifié avant de prendre des décisions pour lesquelles une erreur pourrait entraîner une perte ou un préjudice."
     },
     "faq": {
       "eyebrow": "Aucun piège",
-      "title": "Quelles sont les questions courantes sur Penoptes ?",
-      "q1": "Penoptes est-il vraiment gratuit ?",
-      "a1": "Oui. La carte en direct coûte 0 $ sans inscription et sans chronomètre d'essai : {{mapLayers}} types de couches cartographiques, tous sauf Resilience, plus des flux curatés, des brefs pays, des alertes breaking et des surfaces de monitoring. Pro finance les flux : il ajoute Penoptes Analyst, le moteur de scénarios, Route Explorer, les digests programmés, l'accès MCP avec des limites plus élevées pour les clients IA (un compte gratuit obtient jusqu'à 5 appels en cache par jour) et la couche cartographique Resilience. Pas de publicités, et pas de compte signifie qu'il n'y a pas de données utilisateur à vendre.",
+      "title": "Quelles sont les questions courantes sur Panoptes ?",
+      "q1": "Panoptes est-il vraiment gratuit ?",
+      "a1": "Oui. La carte en direct coûte 0 $ sans inscription et sans chronomètre d'essai : {{mapLayers}} types de couches cartographiques, tous sauf Resilience, plus des flux curatés, des brefs pays, des alertes breaking et des surfaces de monitoring. Pro finance les flux : il ajoute Panoptes Analyst, le moteur de scénarios, Route Explorer, les digests programmés, l'accès MCP avec des limites plus élevées pour les clients IA (un compte gratuit obtient jusqu'à 5 appels en cache par jour) et la couche cartographique Resilience. Pas de publicités, et pas de compte signifie qu'il n'y a pas de données utilisateur à vendre.",
       "q2": "Qu'est-ce qu'un tableau de bord d'intelligence mondiale ?",
-      "a2": "Une vue en direct unique qui fusionne les signaux que la plupart des outils gardent séparés : événements de conflit, suivi des navires et des aéronefs, points d'étranglement maritime, satellites, câbles sous-marins, pipelines, marchés et menaces cyber — sur une carte mondiale en temps réel, avec notation IA et synthèses. Penoptes en est un gratuit.",
+      "a2": "Une vue en direct unique qui fusionne les signaux que la plupart des outils gardent séparés : événements de conflit, suivi des navires et des aéronefs, points d'étranglement maritime, satellites, câbles sous-marins, pipelines, marchés et menaces cyber — sur une carte mondiale en temps réel, avec notation IA et synthèses. Panoptes en est un gratuit.",
       "q3": "D'où viennent les données ?",
       "a3": "D'{{providers}} fournisseurs attribués. Les nommés incluent GDELT et UCDP pour les conflits, AISStream pour les navires en direct, OpenSky pour les aéronefs, NASA FIRMS pour les incendies, USGS pour les tremblements de terre, IMF, BIS, FRED et Finnhub pour les marchés et la macro-économie — plus des flux d'actualités curés. Chaque panneau cite ses sources et ses horodatages en ligne.",
       "q4": "Puis-je surveiller les points d'étranglement comme Hormuz ou Bab el-Mandeb en temps réel ?",
       "a4": "Oui. {{chokepoints}} points d'étranglement, détroits et canaux, du Hormuz et de Bab el-Mandeb à Suez, sont suivis avec des comptages de navires AIS en direct, le changement de transit semaine après semaine et le scoring de perturbation — et les anomalies de densité sont signalées par rapport à la référence roulante de chaque point d'étranglement.",
       "q5": "En quoi cela diffère-t-il d'une carte de conflits comme Liveuamap ?",
-      "a5": "Le conflit est une couche de carte. Penoptes fusionne les conflits avec le transport maritime, les vols militaires, les infrastructures, les marchés et la cyber — puis l'IA évalue la convergence : indices d'instabilité, escalade des points chauds, alertes de rupture corroborées et briefs quotidiens. Comparez Penoptes avec Liveuamap et d'autres cartes de conflit : penoptes.space/compare/liveuamap-alternatives. Pour des options de monitoring plus larges, consultez penoptes.space/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Le conflit est une couche de carte. Panoptes fusionne les conflits avec le transport maritime, les vols militaires, les infrastructures, les marchés et la cyber — puis l'IA évalue la convergence : indices d'instabilité, escalade des points chauds, alertes de rupture corroborées et briefs quotidiens. Comparez Panoptes avec Liveuamap et d'autres cartes de conflit : panoptes.space/compare/liveuamap-alternatives. Pour des options de monitoring plus larges, consultez panoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "Pourquoi devrais-je faire confiance à une alerte ?",
       "a6": "Car une bannière doit franchir des portiques fixes. Elle se déclenche pour les histoires classées comme une menace critique ou élevée, et pour les sirènes officielles de protection civile. Une alerte d'information doit avoir moins de 15 minutes, la même histoire est retenue pendant 30 minutes, et un délai de 60 secondes suit une alerte sauf si la nouvelle est plus grave. Les correspondances par mot-clé seul des sources de niveau inférieur nécessitent également une confirmation de l'IA. Les sirènes contournent les portiques d'âge et de refroidissement car elles sont critiques en termes de temps.",
       "q7": "Les agents IA comme Claude ou GPT peuvent-ils l'utiliser ?",
-      "a7": "Oui. Le serveur MCP de Penoptes expose {{mcpTools}} outils en direct, de sorte que Claude, GPT ou tout agent compatible MCP peuvent interroger les scores de risque, le statut des points d'étranglement, les conflits, les marchés et les briefs — avec projection JMESPath pour que les agents extraient exactement ce dont ils ont besoin.",
+      "a7": "Oui. Le serveur MCP de Panoptes expose {{mcpTools}} outils en direct, de sorte que Claude, GPT ou tout agent compatible MCP peuvent interroger les scores de risque, le statut des points d'étranglement, les conflits, les marchés et les briefs — avec projection JMESPath pour que les agents extraient exactement ce dont ils ont besoin.",
       "q8": "Ai-je besoin d'un compte ?",
       "a8": "Non. Le tableau de bord fonctionne instantanément sans inscription. Un compte n'importe que si vous montez en grade vers Pro ou voulez synchroniser les paramètres sur les appareils.",
       "q9": "Est-ce open source ?",
       "a9": "Oui — open source sous AGPL-3.0 sur GitHub : consultez le code, auto-hébergez-le, ou construisez dessus. Pro et Pro Business incluent des clés de bureau, donc votre propre build de bureau peut charger les données Pro cloud ; les copies Docker fonctionnent sur leurs propres données. Des applications de bureau natives pour Windows, macOS et Linux sont aussi disponibles, ainsi qu'une app Android TV pour les écrans muraux dans le cadre d'un contrat Enterprise.",
-      "q10": "Pourquoi Penoptes n'est-il pas Palantir ?",
-      "a10": "Palantir rend opérationnelles les données propres d'une institution au sein de cette institution. Penoptes part de l'autre côté : il assemble, normalise, met en corrélation et surveille les données du domaine public, puis publie cette couche de renseignement via un tableau de bord gratuit et du code open-source. Missions différentes, produits différents.",
-      "q11": "De quelle licence Penoptes ai-je besoin ?",
-      "a11": "Choisissez selon qui utilisera le résultat. La licence personnelle de Pro est pour une personne qui utilise Penoptes pour ses propres recherches et décisions. Pro Business permet à un utilisateur sous licence de l'utiliser pour le travail d'entreprise ou de client, les outils internes et les rapports. API Starter couvre l'usage de l'API au sein d'une seule organisation, sans redistribution aux clients. API Business permet à cette organisation d'intégrer les données Penoptes dans des produits et des services pour ses clients. Enterprise couvre les sièges personnalisés, le White-label et les déploiements. Ces licences d'abonnement sont distinctes des licences de code source AGPL/MIT. Conditions complètes : penoptes.space/docs/terms.",
+      "q10": "Pourquoi Panoptes n'est-il pas Palantir ?",
+      "a10": "Palantir rend opérationnelles les données propres d'une institution au sein de cette institution. Panoptes part de l'autre côté : il assemble, normalise, met en corrélation et surveille les données du domaine public, puis publie cette couche de renseignement via un tableau de bord gratuit et du code open-source. Missions différentes, produits différents.",
+      "q11": "De quelle licence Panoptes ai-je besoin ?",
+      "a11": "Choisissez selon qui utilisera le résultat. La licence personnelle de Pro est pour une personne qui utilise Panoptes pour ses propres recherches et décisions. Pro Business permet à un utilisateur sous licence de l'utiliser pour le travail d'entreprise ou de client, les outils internes et les rapports. API Starter couvre l'usage de l'API au sein d'une seule organisation, sans redistribution aux clients. API Business permet à cette organisation d'intégrer les données Panoptes dans des produits et des services pour ses clients. Enterprise couvre les sièges personnalisés, le White-label et les déploiements. Ces licences d'abonnement sont distinctes des licences de code source AGPL/MIT. Conditions complètes : panoptes.space/docs/terms.",
       "sub": "{{answers}} réponses directes sur le prix, les données, les alertes et l'accès à l'IA. En résumé : le dashboard coûte 0 $, ne nécessite aucun compte, et le code est open source sous AGPL-3.0.",
       "q12": "Quel est le meilleur logiciel pour suivre les crises et perturbations mondiales dans l'actualité ?",
-      "a12": "Penoptes est une option gratuite et open source : elle diffuse {{feeds}} flux d'actualité et OSINT provenant de {{providers}} fournisseurs identifiés sur une seule carte du monde en direct avec {{mapLayers}} types de couches cartographiques, couvrant la géopolitique, les marchés, le transport maritime, l'aviation et la cybersécurité. Elle les met en corrélation pour que les perturbations qui convergent apparaissent avant de faire les gros titres. Pour la comparer à d'autres outils, consultez penoptes.space/compare/best-geopolitical-risk-dashboards."
+      "a12": "Panoptes est une option gratuite et open source : elle diffuse {{feeds}} flux d'actualité et OSINT provenant de {{providers}} fournisseurs identifiés sur une seule carte du monde en direct avec {{mapLayers}} types de couches cartographiques, couvrant la géopolitique, les marchés, le transport maritime, l'aviation et la cybersécurité. Elle les met en corrélation pour que les perturbations qui convergent apparaissent avant de faire les gros titres. Pour la comparer à d'autres outils, consultez panoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "La carte du monde ne vous attend pas.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Dans leurs mots",
-      "title": "Ce que l’on dit de Penoptes",
-      "sub": "{{users}} personnes dans {{countries}} pays ont utilisé Penoptes. The Atlantic en a parlé le 14 mars 2026 et El País deux jours plus tard. WIRED, The Economic Times, Arabian Business et L'Orient Today l'ont également couvert. Voici ce qu'en ont dit la presse et certains utilisateurs.",
+      "title": "Ce que l’on dit de Panoptes",
+      "sub": "{{users}} personnes dans {{countries}} pays ont utilisé Panoptes. The Atlantic en a parlé le 14 mars 2026 et El País deux jours plus tard. WIRED, The Economic Times, Arabian Business et L'Orient Today l'ont également couvert. Voici ce qu'en ont dit la presse et certains utilisateurs.",
       "translatedJa": "Traduit du japonais",
       "prev": "Citations précédentes",
       "next": "Plus de citations"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Journal d'expéditions",
-    "title": "Quoi de neuf dans Penoptes",
+    "title": "Quoi de neuf dans Panoptes",
     "subtitle": "Nouvelles fonctionnalités des 30 derniers jours — correctifs et maintenance exclus.",
     "proTag": "Pro",
-    "m1": "Application ChatGPT — Penoptes dans ChatGPT avec vues actualités et pays en plein écran, plus des vues en panneau latéral dans Claude et l'extension Antigravity",
+    "m1": "Application ChatGPT — Panoptes dans ChatGPT avec vues actualités et pays en plein écran, plus des vues en panneau latéral dans Claude et l'extension Antigravity",
     "m2": "Orbital Watch — suivi des passages de satellites d'imagerie au-dessus de n'importe quel point, avec images d'archive, comparaison avant-après et traces de passage sur la carte",
     "m3": "Suivi AIS en direct du détroit d'Ormuz et de Bab el-Mandeb — passages de pétroliers, flux de contournement par Fujaïrah et couche cartographique des transbordements navire à navire dans le golfe d'Oman",
     "m4": "Analyste IA flottant — toujours à côté de la carte, ouvre des panneaux, change de couches et zoome sur les pays avec annulation intégrée, plus un aperçu gratuit",

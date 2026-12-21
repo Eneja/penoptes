@@ -219,7 +219,7 @@ describe('embed map frame', () => {
   });
 
   describe('shared-cache contract', () => {
-    const url = (search: string) => `https://app.penoptes.space${EMBED_MAP_FRAME_PATH}${search}`;
+    const url = (search: string) => `https://app.panoptes.space${EMBED_MAP_FRAME_PATH}${search}`;
 
     it('accepts the canonical free shape and returns its layers', () => {
       assert.deepEqual(
@@ -285,7 +285,7 @@ describe('embed map frame', () => {
       assert.ok(classifyPublicEmbedFrameRequest(url(good), 'HEAD'));
       assert.equal(classifyPublicEmbedFrameRequest(url(good), 'POST'), null);
       assert.equal(
-        classifyPublicEmbedFrameRequest(`https://app.penoptes.space/api/bootstrap${good}`),
+        classifyPublicEmbedFrameRequest(`https://app.panoptes.space/api/bootstrap${good}`),
         null,
       );
     });
@@ -394,7 +394,7 @@ describe('embed map frame', () => {
       };
 
       const response = await handleEmbedMapFrame(
-        new Request('https://app.penoptes.space/api/embed/map-frame?layers=conflicts', {
+        new Request('https://app.panoptes.space/api/embed/map-frame?layers=conflicts', {
           headers: { 'X-WorldMonitor-Grant': 'wmg_test' },
         }),
         deps,
@@ -431,7 +431,7 @@ describe('embed map frame', () => {
         composeFrame: async () => composeEmbedMapFrame(['conflicts'], 'keyed', sources(), NOW),
       };
       const frame = (ip: string, grant: string) => handleEmbedMapFrame(
-        new Request('https://app.penoptes.space/api/embed/map-frame?layers=conflicts', {
+        new Request('https://app.panoptes.space/api/embed/map-frame?layers=conflicts', {
           headers: { 'X-WorldMonitor-Grant': grant, 'cf-connecting-ip': ip },
         }),
         deps,
@@ -464,7 +464,7 @@ describe('embed map frame', () => {
       };
 
       const response = await handleEmbedMapFrame(
-        new Request('https://app.penoptes.space/api/embed/map-frame?layers=conflicts&public=1', {
+        new Request('https://app.panoptes.space/api/embed/map-frame?layers=conflicts&public=1', {
           headers: { 'X-WorldMonitor-Grant': 'wmg_attached' },
         }),
         deps,
@@ -488,7 +488,7 @@ describe('embed map frame', () => {
 
 it('does not publicly cache partial or unavailable requested map layers', async () => {
   for (const state of ['partial', 'unavailable'] as const) {
-    const response = await handleEmbedMapFrame(new Request('https://app.penoptes.space/api/embed/map-frame?layers=weather&public=1'), {
+    const response = await handleEmbedMapFrame(new Request('https://app.panoptes.space/api/embed/map-frame?layers=weather&public=1'), {
       getCorsHeaders: () => ({}),
       verifyGrant: async () => null,
       checkRateLimit: async () => null,

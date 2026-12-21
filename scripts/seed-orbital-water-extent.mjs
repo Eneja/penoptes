@@ -50,7 +50,7 @@ export const TTL_SECONDS = 7 * 86_400;
 export const MAX_STALE_MIN = 4_320;
 export const RUN_BUDGET_MS = 6 * 60_000;
 const REQUEST_TIMEOUT_MS = 45_000;
-const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://app.penoptes.space)';
+const USER_AGENT = 'WorldMonitor-Seed/1.0 (https://app.panoptes.space)';
 
 export const loadWatchlist = (path = WATCHLIST_PATH) => JSON.parse(readFileSync(path, 'utf8')).reservoirs;
 

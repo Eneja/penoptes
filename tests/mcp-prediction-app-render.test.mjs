@@ -14,7 +14,7 @@ const market = { title: 'Controlled contract', source: 'polymarket', yesPrice: 6
 const payload = list => ({ cached_at: '2026-10-03T16:00:00Z', data: { 'markets-bootstrap': { geopolitical: list, tech: [], finance: [] } } });
 
 async function mount(list) {
-  const win = new Window({ url: 'https://penoptes.space/' });
+  const win = new Window({ url: 'https://panoptes.space/' });
   windows.push(win);
   win.document.write(PREDICTION_MARKETS_APP_HTML);
   win.eval(win.document.querySelector('script').textContent);

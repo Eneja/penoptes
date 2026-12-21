@@ -771,21 +771,21 @@ export const exportOwnAccountData = action({
     }
     const data = assembleAccountExport(sections);
     const notes = [
-      "This file holds the account data Penoptes stores in its database. Credential values (key hashes, tokens, webhook secrets, push keys) are replaced with [redacted credential].",
-      "Server logs, error reports and product analytics are kept by the subprocessors listed in the Penoptes Privacy Policy for limited periods and are not included. Write to support@penoptes.space from your account email to request them.",
-      "Company monitoring research results (claims, evidence and scans about the companies you follow) and payment-provider webhook processing records are not included. Write to support@penoptes.space from your account email to request them.",
+      "This file holds the account data Panoptes stores in its database. Credential values (key hashes, tokens, webhook secrets, push keys) are replaced with [redacted credential].",
+      "Server logs, error reports and product analytics are kept by the subprocessors listed in the Panoptes Privacy Policy for limited periods and are not included. Write to support@panoptes.space from your account email to request them.",
+      "Company monitoring research results (claims, evidence and scans about the companies you follow) and payment-provider webhook processing records are not included. Write to support@panoptes.space from your account email to request them.",
     ];
     if (data.tables.resendContacts) {
-      notes.push("resendContacts lists the addresses that Penoptes's email provider, Resend, holds as contacts because a broadcast email was sent to them, taken from Penoptes's own send records. Waves recorded on your account rather than on a waitlist sign-up are listed under your current address; if you changed your email after such a wave ran, it went to your previous address. Deleting your account deletes the contact for your verified address.");
+      notes.push("resendContacts lists the addresses that Panoptes's email provider, Resend, holds as contacts because a broadcast email was sent to them, taken from Panoptes's own send records. Waves recorded on your account rather than on a waitlist sign-up are listed under your current address; if you changed your email after such a wave ran, it went to your previous address. Deleting your account deletes the contact for your verified address.");
     }
     if (!verifiedEmail) {
       notes.push("This account has no verified email, so records kept by email address (waitlist sign-ups, contact messages, email suppressions, team invitations sent to an address) are not included. Verify your email in your account settings and download again.");
     }
     if (data.oversizeTables.length > 0) {
-      notes.push(`These tables were left out because the file reached its size limit: ${data.oversizeTables.join(", ")}. Write to support@penoptes.space from your account email to request them.`);
+      notes.push(`These tables were left out because the file reached its size limit: ${data.oversizeTables.join(", ")}. Write to support@panoptes.space from your account email to request them.`);
     }
     if (data.truncatedTables.length > 0) {
-      notes.push(`These tables reached the export limit of ${ACCOUNT_EXPORT_ROWS_PER_TABLE} rows and may hold more: ${data.truncatedTables.join(", ")}. Write to support@penoptes.space from your account email for the full set.`);
+      notes.push(`These tables reached the export limit of ${ACCOUNT_EXPORT_ROWS_PER_TABLE} rows and may hold more: ${data.truncatedTables.join(", ")}. Write to support@panoptes.space from your account email for the full set.`);
     }
     return {
       exportedAt: new Date().toISOString(),

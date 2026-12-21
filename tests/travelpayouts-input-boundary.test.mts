@@ -42,7 +42,7 @@ afterEach(() => {
 
 function request(overrides: Record<string, string> = {}, withKey = true) {
   const params = new URLSearchParams({ origin: 'IST', destination: 'LHR', departure_date: '2028-02-29', cabin: 'CABIN_CLASS_ECONOMY', currency: 'usd', market: 'us', ...overrides });
-  return new Request(`https://api.penoptes.space${PATH}?${params}`, { headers: withKey ? { 'X-WorldMonitor-Key': KEY, 'x-vercel-forwarded-for': '192.0.2.1' } : {} });
+  return new Request(`https://api.panoptes.space${PATH}?${params}`, { headers: withKey ? { 'X-WorldMonitor-Key': KEY, 'x-vercel-forwarded-for': '192.0.2.1' } : {} });
 }
 const gateway = createDomainGateway(createAviationServiceRoutes(aviationHandler, serverOptions));
 const providerCalls = () => calls.filter(url => url.hostname === 'api.travelpayouts.com');

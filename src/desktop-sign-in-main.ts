@@ -94,11 +94,11 @@ el('continueButton').addEventListener('click', async () => {
     } else {
       error.textContent = outcome.kind === 'failed' && outcome.status === 429
         ? 'Too many attempts. Wait a few minutes, then try again.'
-        : 'Could not reach Penoptes. Try again in a moment.';
+        : 'Could not reach Panoptes. Try again in a moment.';
       error.hidden = false;
     }
   } catch {
-    error.textContent = 'Could not reach Penoptes. Try again in a moment.';
+    error.textContent = 'Could not reach Panoptes. Try again in a moment.';
     error.hidden = false;
   }
   button.disabled = false;

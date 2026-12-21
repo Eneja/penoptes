@@ -1,6 +1,6 @@
 ---
 title: "资本流动"
-description: "Penoptes 如何根据 IMF 国际收支、IMF 证券投资与直接投资头寸以及 BIS 跨境银行统计,衡量约 230 个经济体以及任意两个经济体之间资金的流入与流出。数据全部来自官方统计,唯一的推导值是阶段标签与 z 分数,并在出现处标注为推导值。"
+description: "Panoptes 如何根据 IMF 国际收支、IMF 证券投资与直接投资头寸以及 BIS 跨境银行统计,衡量约 230 个经济体以及任意两个经济体之间资金的流入与流出。数据全部来自官方统计,唯一的推导值是阶段标签与 z 分数,并在出现处标注为推导值。"
 ---
 
 _本方法论基于 Elie Habib 开发的 [World Monitor](https://github.com/koala73/worldmonitor)。已发布的修订记录在[更正日志](/zh/corrections)中。_
@@ -96,7 +96,7 @@ _本方法论基于 Elie Habib 开发的 [World Monitor](https://github.com/koal
 | `include_series` | 为每个国家增加 12 个季度或 6 年的国际收支流量。 |
 
 ```bash
-curl -s "https://api.penoptes.space/api/economic/v1/get-capital-flows?country=DE&counterpart=JP" \
+curl -s "https://api.panoptes.space/api/economic/v1/get-capital-flows?country=DE&counterpart=JP" \
   -H "X-WorldMonitor-Key: $WM_KEY"
 ```
 

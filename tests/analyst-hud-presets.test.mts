@@ -10,7 +10,7 @@ import {
 
 const css = readFileSync(new URL('../src/styles/main.css', import.meta.url), 'utf8');
 
-describe('Penoptes Analyst HUD presets & source count (#11508)', () => {
+describe('Panoptes Analyst HUD presets & source count (#11508)', () => {
   it('returns three domain-native brief presets for every dashboard variant without competitor copy', () => {
     for (const variant of ['full', 'finance', 'energy', 'commodity', 'tech', 'happy', 'unknown']) {
       const presets = getAnalystBriefPresets(variant);

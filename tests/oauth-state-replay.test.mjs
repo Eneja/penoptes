@@ -20,7 +20,7 @@ const ENV_KEYS = [
   'CONVEX_TENANT_RELAY_SECRET',
   'NOTIFICATION_ENCRYPTION_KEY',
 ];
-const OPENER_ORIGIN = 'https://tech.penoptes.space';
+const OPENER_ORIGIN = 'https://tech.panoptes.space';
 const originalFetch = globalThis.fetch;
 
 // The state record and binding cookie `start` would have produced for this

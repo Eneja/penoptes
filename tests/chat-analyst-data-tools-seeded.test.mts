@@ -180,7 +180,7 @@ describe('buildHormuzMonitor', () => {
   it('names the ships whose name matches a sanctions list, says the match is by name only, and says when the check did not run', () => {
     const text = buildHormuzMonitor(data(), input('Did sanctioned tankers cross Hormuz?'))!;
     // The seeder matches crossings on the ship name alone (crossings carry no IMO number).
-    assert.match(text, /Crossings by ships on a sanctions list \(OFAC\/US-CSL\/SEMA \(Penoptes\); by ship name, not IMO\): 3 in the last 24 hours\./);
+    assert.match(text, /Crossings by ships on a sanctions list \(OFAC\/US-CSL\/SEMA \(Panoptes\); by ship name, not IMO\): 3 in the last 24 hours\./);
     assert.doesNotMatch(text, /Sanctioned ships/);
     assert.match(text, /\nName matches that crossed: FORTUNE GAS \(LPG Tanker, PA flag\), ALEXANDRA \(Oil Products Tanker, HK flag\), YOUNES \(General Cargo, GM flag\)\.$/);
     const unchecked = data();
@@ -201,7 +201,7 @@ describe('buildHormuzMonitor', () => {
       Object.assign(c, { sanctioned: true, name: `${'VERY LONG TANKER NAME '.repeat(2)}${i}`.slice(0, 40), category: 'Crude Oil Tanker Very Large Long', flag: 'PA' });
     });
     const capped = capLines(buildHormuzMonitor(long, input('Did sanctioned tankers cross Hormuz?'))!, MAX_DATASET_BLOCK_CHARS);
-    assert.match(capped, /Crossings by ships on a sanctions list \(OFAC\/US-CSL\/SEMA \(Penoptes\); by ship name, not IMO\): 6 in the last 24 hours\./);
+    assert.match(capped, /Crossings by ships on a sanctions list \(OFAC\/US-CSL\/SEMA \(Panoptes\); by ship name, not IMO\): 6 in the last 24 hours\./);
   });
 
   it('says when the crossing list did not load, rather than staying silent on dark crossings', () => {

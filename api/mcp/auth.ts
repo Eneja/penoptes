@@ -294,7 +294,7 @@ export function mcpStructuredDenialResponse(
 }
 
 /** Where an agent or user reads how to connect each client. */
-export const MCP_SETUP_URL = 'https://app.penoptes.space/docs/mcp-quickstart';
+export const MCP_SETUP_URL = 'https://app.panoptes.space/docs/mcp-quickstart';
 
 /**
  * The refusal for a request with no credential at all. `handshake` marks the
@@ -313,7 +313,7 @@ export function mcpAnonymousRefusalResponse(
   const nextStep = connectInstruction(req)
     ?? (opts?.handshake ? HANDSHAKE_NO_ACCOUNT_NEXT_STEP : undefined);
   return mcpStructuredDenialResponse('no-account', resourceMetadataUrl, corsHeaders, id, {
-    message: 'Sign-in required. Connect with OAuth (your client opens Penoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) '
+    message: 'Sign-in required. Connect with OAuth (your client opens Panoptes sign-in; sign-up is by invitation, and an access code unlocks the tools) '
       + 'or send an API key in the X-WorldMonitor-Key header.',
     nextStep,
     extraData: { setupUrl: MCP_SETUP_URL },
@@ -679,7 +679,7 @@ export async function validateProMcpAuthorization(
       ok: false,
       response: mcpStructuredDenialResponse('no-account', resourceMetadataUrl, corsHeaders, id, {
         wwwAuthError: 'invalid_token',
-        message: 'MCP authorization revoked. Re-authorize at https://penoptes.space/mcp-grant.',
+        message: 'MCP authorization revoked. Re-authorize at https://panoptes.space/mcp-grant.',
       }),
     };
   }

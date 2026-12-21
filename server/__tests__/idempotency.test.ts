@@ -24,7 +24,7 @@ const PATH = '/api/scenario/v1/run-scenario';
 const BODY = JSON.stringify({ scenario: 'x' });
 
 function makeRequest(body: string = BODY): Request {
-  return new Request(`https://app.penoptes.space${PATH}`, {
+  return new Request(`https://app.panoptes.space${PATH}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body,

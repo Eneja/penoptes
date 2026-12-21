@@ -119,7 +119,7 @@ describe('claim card on /verify', () => {
     const html = renderClaimCardHtml(checkClaim('Mars colony declares independence from Earth', search('Mars colony declares independence from Earth')), NOW);
     const host = document.createElement('div');
     host.innerHTML = html;
-    expect(host.querySelector('.vc-verdict-title')?.textContent).toBe('Not in Penoptes\'s current sources');
+    expect(host.querySelector('.vc-verdict-title')?.textContent).toBe('Not in Panoptes\'s current sources');
     expect(host.textContent).toContain('does not make it false');
     expect(host.textContent).not.toMatch(/\bfake\b|\bdebunked\b|\bis false\b|\bverified true\b/i);
     expect(host.querySelector('.hl-list')).toBeNull();
@@ -447,7 +447,7 @@ describe('physical verification client and glass-box renderer (#11764)', () => {
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const isSearch = (input: unknown) => String(input).startsWith(`${CLAIM_HEADLINES_URL}?`);
-const claimOf = (input: unknown) => new URL(String(input), 'https://app.penoptes.space').searchParams.get('claim') ?? '';
+const claimOf = (input: unknown) => new URL(String(input), 'https://app.panoptes.space').searchParams.get('claim') ?? '';
 
 // Claim searches get the fake server's answer, fact-check lookups get FACT_CHECKS,
 // and physical corroboration lookups get PHYSICAL_FIXTURE.

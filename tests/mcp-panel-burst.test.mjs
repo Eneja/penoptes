@@ -240,7 +240,7 @@ describe('bounded panel reads with an enabled minute limiter', () => {
   it('retains the anonymous discovery 60-request IP burst', async () => {
     const { deps } = makeProDeps();
     for (let i = 0; i < 61; i++) {
-      const request = new Request('https://penoptes.space/.well-known/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: i, method: 'ping' }) });
+      const request = new Request('https://panoptes.space/.well-known/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: i, method: 'ping' }) });
       const response = await handler(request, deps);
       assert.equal((await response.json()).error?.code, i < 60 ? undefined : -32029);
     }

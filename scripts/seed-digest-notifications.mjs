@@ -197,13 +197,13 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY ?? '';
 // off the `alerts@` mailbox so recipients don't see a scary "alert" from-name
 // in their inbox. normalizeResendSender coerces a bare email address into a
 // "Name <addr>" wrapper at runtime (with a loud warning), so a Railway env
-// like `RESEND_FROM_BRIEF=brief@penoptes.space` can't re-introduce the bug
+// like `RESEND_FROM_BRIEF=brief@panoptes.space` can't re-introduce the bug
 // that `.env.example` documents.
 const RESEND_FROM =
   normalizeResendSender(
     process.env.RESEND_FROM_BRIEF ?? process.env.RESEND_FROM_EMAIL,
-    'Penoptes Brief',
-  ) ?? 'Penoptes Brief <brief@penoptes.space>';
+    'Panoptes Brief',
+  ) ?? 'Panoptes Brief <brief@panoptes.space>';
 const DIGEST_LAST_RUN_KEY = 'digest:last-run';
 const DIGEST_LAST_RUN_META_KEY = 'seed-meta:digest:last-run';
 const DIGEST_LAST_RUN_TTL_SECONDS = 7 * 24 * 60 * 60;
@@ -234,7 +234,7 @@ const ENTITLEMENT_CACHE_TTL = 900; // 15 min
 
 const BRIEF_URL_SIGNING_SECRET = process.env.BRIEF_URL_SIGNING_SECRET ?? '';
 const WORLDMONITOR_PUBLIC_BASE_URL =
-  process.env.WORLDMONITOR_PUBLIC_BASE_URL ?? 'https://penoptes.space';
+  process.env.WORLDMONITOR_PUBLIC_BASE_URL ?? 'https://panoptes.space';
 const BRIEF_TTL_SECONDS = 7 * 24 * 60 * 60; // 7 days
 // Brief story window: derived per-rule from the rule's lastSentAt via
 // digestWindowStartMs, identical to the send-loop window. The previous

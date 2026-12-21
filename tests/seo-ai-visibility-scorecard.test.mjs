@@ -224,7 +224,7 @@ describe('SEO and AI visibility baseline', () => {
         ...window,
         metrics: { totalCitations: 12, averageCitedPages: 2 },
         groundingQueries: [{ phrase: 'geopolitical risk API', citationCount: 3 }],
-        citedPages: [{ url: 'https://app.penoptes.space/docs/api-reference', citationCount: 4 }],
+        citedPages: [{ url: 'https://app.panoptes.space/docs/api-reference', citationCount: 4 }],
       })),
     };
     assert.doesNotThrow(() => validateBaseline(available, querySet));
@@ -234,15 +234,15 @@ describe('SEO and AI visibility baseline', () => {
       'https://example.com/not-world-monitor';
     assert.throws(
       () => validateBaseline(external, querySet),
-      /must be a Penoptes HTTPS URL/,
+      /must be a Panoptes HTTPS URL/,
     );
 
     const insecure = structuredClone(available);
     insecure.search.bingWebmaster.aiPerformance.windows[0].citedPages[0].url =
-      'http://penoptes.space/docs/api-reference';
+      'http://panoptes.space/docs/api-reference';
     assert.throws(
       () => validateBaseline(insecure, querySet),
-      /must be a Penoptes HTTPS URL/,
+      /must be a Panoptes HTTPS URL/,
     );
   });
 
@@ -258,7 +258,7 @@ describe('SEO and AI visibility baseline', () => {
 
     const unavailablePages = structuredClone(baseline);
     unavailablePages.search.bingWebmaster.aiPerformance.windows[0].citedPages = [{
-      url: 'https://app.penoptes.space/docs/api-reference',
+      url: 'https://app.panoptes.space/docs/api-reference',
       citationCount: 1,
     }];
     assert.throws(
@@ -275,7 +275,7 @@ describe('SEO and AI visibility baseline', () => {
         metrics: { totalCitations: 12, averageCitedPages: 2 },
         groundingQueries: [{ phrase: 'geopolitical risk API', citationCount: 3 }],
         citedPages: [{
-          url: 'https://app.penoptes.space/docs/api-reference',
+          url: 'https://app.panoptes.space/docs/api-reference',
           citationCount: 4,
         }],
       })),
@@ -308,7 +308,7 @@ describe('SEO and AI visibility baseline', () => {
     const duplicateUrl = structuredClone(available);
     duplicateUrl.search.bingWebmaster.aiPerformance.windows[0]
       .citedPages.push({
-        url: 'https://app.penoptes.space/docs/api-reference',
+        url: 'https://app.panoptes.space/docs/api-reference',
         citationCount: 1,
       });
     assert.throws(
@@ -318,10 +318,10 @@ describe('SEO and AI visibility baseline', () => {
 
     const credentialUrl = structuredClone(available);
     credentialUrl.search.bingWebmaster.aiPerformance.windows[0]
-      .citedPages[0].url = 'https://operator:secret@penoptes.space/docs/api-reference';
+      .citedPages[0].url = 'https://operator:secret@panoptes.space/docs/api-reference';
     assert.throws(
       () => validateBaseline(credentialUrl, querySet),
-      /Penoptes HTTPS URL/,
+      /Panoptes HTTPS URL/,
     );
   });
 
@@ -338,7 +338,7 @@ describe('SEO and AI visibility baseline', () => {
           metrics: { totalCitations: 12, averageCitedPages: 2 },
           groundingQueries: [{ phrase: 'geopolitical risk API', citationCount: null }],
           citedPages: [{
-            url: 'https://app.penoptes.space/docs/api-reference',
+            url: 'https://app.panoptes.space/docs/api-reference',
             citationCount: null,
           }],
         },
@@ -364,7 +364,7 @@ describe('SEO and AI visibility baseline', () => {
     invalid.aiObservations[0].citedUrls = [];
     assert.throws(
       () => validateBaseline(invalid, querySet),
-      /directCitation must match Penoptes cited URLs/,
+      /directCitation must match Panoptes cited URLs/,
     );
 
     const citationWithoutBrandText = structuredClone(baseline);
@@ -377,7 +377,7 @@ describe('SEO and AI visibility baseline', () => {
     contradictory.aiObservations[0].directCitation = false;
     assert.throws(
       () => validateBaseline(contradictory, querySet),
-      /directCitation must match Penoptes cited URLs/,
+      /directCitation must match Panoptes cited URLs/,
     );
   });
 
@@ -409,7 +409,7 @@ describe('SEO and AI visibility baseline', () => {
       platform: 'google_ai_mode',
       directCitation: false,
       citedUrls: [],
-      summary: 'Google AI Mode mentioned Penoptes without a direct citation.',
+      summary: 'Google AI Mode mentioned Panoptes without a direct citation.',
     };
     current.aiObservations.push(modeObservation);
     const perplexity = current.aiSurfaces.find(({ platform }) => platform === 'perplexity');
@@ -1020,7 +1020,7 @@ describe('scorecard computation', () => {
       platform: 'chatgpt_search',
       directCitation: false,
       citedUrls: [],
-      summary: 'Penoptes was mentioned without a direct citation.',
+      summary: 'Panoptes was mentioned without a direct citation.',
     });
     const previous = buildScorecard(querySet, previousBaseline);
     const nextBaseline = structuredClone(baseline);
@@ -1033,7 +1033,7 @@ describe('scorecard computation', () => {
       queryId: 'q21',
       platform: 'chatgpt_search',
       directCitation: true,
-      citedUrls: ['https://app.penoptes.space/pricing.md'],
+      citedUrls: ['https://app.panoptes.space/pricing.md'],
     });
     nextBaseline.search.googleSearchConsole = {
       status: 'available',
@@ -1247,7 +1247,7 @@ describe('scorecard computation', () => {
     currentBaseline.aiObservations.push({
       ...structuredClone(currentOverview),
       platform: 'google_ai_mode',
-      summary: 'Google AI Mode directly cited Penoptes.',
+      summary: 'Google AI Mode directly cited Panoptes.',
     });
 
     const previous = buildScorecard(querySet, previousBaseline);
@@ -1285,7 +1285,7 @@ describe('scorecard computation', () => {
       platform: 'google_ai_mode',
       directCitation: false,
       citedUrls: [],
-      summary: 'Google AI Mode mentioned Penoptes without a direct citation.',
+      summary: 'Google AI Mode mentioned Panoptes without a direct citation.',
     });
     const currentBaseline = structuredClone(previousBaseline);
     currentBaseline.baselineId = '2026-08-27';
@@ -1294,8 +1294,8 @@ describe('scorecard computation', () => {
       ({ platform }) => platform === 'google_ai_mode',
     );
     currentMode.directCitation = true;
-    currentMode.citedUrls = ['https://app.penoptes.space/'];
-    currentMode.summary = 'Google AI Mode directly cited Penoptes.';
+    currentMode.citedUrls = ['https://app.panoptes.space/'];
+    currentMode.summary = 'Google AI Mode directly cited Panoptes.';
 
     const comparison = compareScorecards(
       buildScorecard(querySet, previousBaseline),
@@ -1480,7 +1480,7 @@ describe('scorecard computation', () => {
   it('escapes markdown-significant characters in cited URLs and summaries', () => {
     const hostile = structuredClone(baseline);
     const observation = hostile.aiObservations[0];
-    observation.citedUrls = ['https://app.penoptes.space/report(2026)?q=a|b'];
+    observation.citedUrls = ['https://app.panoptes.space/report(2026)?q=a|b'];
     observation.directCitation = true;
     observation.accuracy = 'mixed';
     observation.summary = 'Line one\nwith | pipe';
@@ -1488,7 +1488,7 @@ describe('scorecard computation', () => {
     const markdown = formatScorecardMarkdown(buildScorecard(querySet, hostile));
 
     assert.ok(
-      markdown.includes('[link](https://app.penoptes.space/report%282026%29?q=a\\|b)'),
+      markdown.includes('[link](https://app.panoptes.space/report%282026%29?q=a\\|b)'),
       'cited URL must be rendered with encoded parentheses and escaped pipe',
     );
     assert.ok(markdown.includes('Line one with \\| pipe'));

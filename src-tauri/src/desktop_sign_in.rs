@@ -1,7 +1,7 @@
 //! Desktop sign-in through the system browser (#9396 follow-up).
 //!
 //! Passkeys and Google sign-in cannot run in the WebView (origin
-//! `tauri://localhost`), so the desktop opens app.penoptes.space in the
+//! `tauri://localhost`), so the desktop opens app.panoptes.space in the
 //! default browser and receives a one-time code on a 127.0.0.1 loopback
 //! redirect (RFC 8252) guarded by PKCE and `state`. Rust then exchanges the
 //! code for a Clerk sign-in ticket and redeems it through the Clerk relay, so
@@ -19,8 +19,8 @@ use base64::Engine;
 use reqwest::Url;
 use sha2::{Digest, Sha256};
 
-pub const SIGN_IN_PAGE: &str = "https://app.penoptes.space/desktop-sign-in";
-pub const TOKEN_ENDPOINT: &str = "https://api.penoptes.space/api/desktop-auth/token";
+pub const SIGN_IN_PAGE: &str = "https://app.panoptes.space/desktop-sign-in";
+pub const TOKEN_ENDPOINT: &str = "https://api.panoptes.space/api/desktop-auth/token";
 pub const FLOW_TIMEOUT: Duration = Duration::from_secs(5 * 60);
 pub const START_COOLDOWN: Duration = Duration::from_secs(3);
 const MAX_REQUEST_BYTES: usize = 8 * 1024;
@@ -34,9 +34,9 @@ pub const PENDING_TICKET_MAX_AGE: Duration = Duration::from_secs(50);
 const ACCEPT_POLL: Duration = Duration::from_millis(100);
 
 const RETURN_PAGE: &str = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\
-<title>Penoptes</title><style>body{font:16px -apple-system,system-ui,sans-serif;\
+<title>Panoptes</title><style>body{font:16px -apple-system,system-ui,sans-serif;\
 background:#0f0f0f;color:#e8e8e8;display:grid;place-items:center;height:100vh;margin:0}\
-</style></head><body><p>Return to Penoptes to finish signing in. You can close this tab.</p>\
+</style></head><body><p>Return to Panoptes to finish signing in. You can close this tab.</p>\
 </body></html>";
 
 fn random_token() -> String {
@@ -346,7 +346,7 @@ mod tests {
     fn puts_launch_parameters_in_the_fragment() {
         let url = sign_in_url(51234, STATE, "chal");
         let parsed = Url::parse(&url).unwrap();
-        assert_eq!(parsed.host_str(), Some("app.penoptes.space"));
+        assert_eq!(parsed.host_str(), Some("app.panoptes.space"));
         assert_eq!(parsed.query(), None);
         assert_eq!(parsed.fragment(), Some(format!("port=51234&state={STATE}&challenge=chal").as_str()));
     }
@@ -471,7 +471,7 @@ mod tests {
 
     #[test]
     fn delivers_the_ticket_only_to_the_production_frontend_api() {
-        assert!(is_ticket_host("clerk.penoptes.space"));
+        assert!(is_ticket_host("clerk.panoptes.space"));
         assert!(!is_ticket_host("attacker.clerk.accounts.dev"));
         assert!(!is_ticket_host("evil.com"));
     }

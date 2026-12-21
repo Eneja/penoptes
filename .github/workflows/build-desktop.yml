@@ -1,7 +1,7 @@
 name: 'Build Desktop App'
 run-name: Build Desktop App (${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }})
 
-# One published desktop binary (#5908). Penoptes ships as a single build
+# One published desktop binary (#5908). Panoptes ships as a single build
 # and every variant — tech, finance, commodity, energy, happy — is selected
 # in-app after install. There is deliberately no per-variant build leg or
 # per-variant tag: `/api/version` and `/api/download` read `/releases/latest`,
@@ -346,7 +346,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
           VITE_VARIANT: full
           VITE_DESKTOP_RUNTIME: '1'
-          VITE_WS_API_URL: https://app.penoptes.space
+          VITE_WS_API_URL: https://app.panoptes.space
           # Client env parity (#5905): a key missing here silently disables the
           # capability in every shipped build — checked by
           # scripts/check-desktop-build-env.mjs (desktop-config CI job).
@@ -365,7 +365,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         with:
           tagName: v__VERSION__
-          releaseName: 'Penoptes v__VERSION__'
+          releaseName: 'Panoptes v__VERSION__'
           releaseBody: 'See changelog below.'
           # Always upload into a DRAFT release (#5908). With fail-fast: false and
           # five platforms, a non-draft first leg would make v__VERSION__ the
@@ -388,7 +388,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
           VITE_VARIANT: full
           VITE_DESKTOP_RUNTIME: '1'
-          VITE_WS_API_URL: https://app.penoptes.space
+          VITE_WS_API_URL: https://app.panoptes.space
           # Client env parity (#5905): a key missing here silently disables the
           # capability in every shipped build — checked by
           # scripts/check-desktop-build-env.mjs (desktop-config CI job).
@@ -401,7 +401,7 @@ jobs:
           CONVEX_URL: ${{ secrets.CONVEX_URL }}
         with:
           tagName: v__VERSION__
-          releaseName: 'Penoptes v__VERSION__'
+          releaseName: 'Panoptes v__VERSION__'
           releaseBody: 'See changelog below.'
           # Always upload into a DRAFT release (#5908). With fail-fast: false and
           # five platforms, a non-draft first leg would make v__VERSION__ the
@@ -603,9 +603,9 @@ jobs:
           ASSETS=$(gh release view "$TAG" --json assets --jq '.assets[].name')
           echo "Assets on $TAG:"; printf '  %s\n' $ASSETS
 
-          # Keep only assets that carry the Penoptes identity, applying the
+          # Keep only assets that carry the Panoptes identity, applying the
           # same canonicalisation `/api/download` uses (lowercase, strip
-          # non-alphanumerics, require `penoptes`). Checking the platform
+          # non-alphanumerics, require `panoptes`). Checking the platform
           # suffix alone would let a stray branded artifact satisfy this gate for
           # a platform the endpoint would then refuse to serve — the publisher
           # and the endpoint have to mean the same thing by "an asset exists".
@@ -614,11 +614,11 @@ jobs:
             canon=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9')
             # Prefix-strip test rather than `case`: older bash refuses to parse a
             # `case` nested inside this command substitution.
-            if [ "${canon#*penoptes}" != "$canon" ]; then
+            if [ "${canon#*panoptes}" != "$canon" ]; then
               printf '%s\n' "$name"
             fi
           done)
-          echo "Servable (Penoptes identity) assets:"; printf '  %s\n' $SERVABLE
+          echo "Servable (Panoptes identity) assets:"; printf '  %s\n' $SERVABLE
 
           MISSING=""
           # Mirrors PLATFORM_PATTERNS in api/download.js — every platform the

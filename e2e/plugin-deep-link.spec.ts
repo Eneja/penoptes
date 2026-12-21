@@ -26,7 +26,7 @@ async function installHost(page: Page, deepLink?: string, options: { openingErro
   for (const pattern of ['**/data/*.geojson', '**/data/countries-*m.json']) {
     await page.route(pattern, route => serve(route, join(process.cwd(), 'public/data', new URL(route.request().url()).pathname.split('/').at(-1)!)));
   }
-  await page.route('**/deep-link-host-test', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><title>Deep link</title><body style="margin:0"><iframe title="Penoptes news and maps" sandbox="allow-scripts" style="width:1100px;height:1050px;border:0;display:block"></iframe>' }));
+  await page.route('**/deep-link-host-test', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><title>Deep link</title><body style="margin:0"><iframe title="Panoptes news and maps" sandbox="allow-scripts" style="width:1100px;height:1050px;border:0;display:block"></iframe>' }));
   await page.exposeFunction('recordMessage', (message: Message) => { messages.push(message); });
   await page.exposeFunction('hostCall', async (method: string, params: { name: string; arguments: Record<string, unknown> }) => {
     if (method === 'ui/initialize') {
@@ -47,7 +47,7 @@ async function installHost(page: Page, deepLink?: string, options: { openingErro
     return { structuredContent: { categories: { world: { items: [ARTICLE] }, conflict: { items: [] } }, coverage: { state: 'complete', servedStale: false }, requestedView: {} } };
   });
   await page.goto('/deep-link-host-test');
-  const html = buildPluginShell({ origin: 'https://app.penoptes.space', entry: 'plugin.html', root: 'pluginRoot' });
+  const html = buildPluginShell({ origin: 'https://app.panoptes.space', entry: 'plugin.html', root: 'pluginRoot' });
   await page.evaluate(({ html }) => {
     const frame = document.querySelector('iframe')!;
     const bridge = window as unknown as { recordMessage: (message: object) => Promise<void>; hostCall: (method: string, params: object) => Promise<object> };

@@ -2,8 +2,8 @@
 // the import attribute to load a JSON module and includes that file.
 import docsConfigJson from '../../docs/docs.json' with { type: 'json' };
 import { stripTrailingSlashes } from '../../shared/strip-trailing-slashes.js';
-// Upstream documentation lived on www.; on Penoptes the app host serves it.
-const DOCS_ORIGIN = 'https://app.penoptes.space';
+// Upstream documentation lived on www.; on Panoptes the app host serves it.
+const DOCS_ORIGIN = 'https://app.panoptes.space';
 
 type DocsConfigLike = {
   navigation?: unknown;

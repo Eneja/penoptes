@@ -279,7 +279,7 @@ function initOverviewListeners(area: HTMLElement): void {
   });
 
   area.querySelector('[data-wm-open-pro]')?.addEventListener('click', () => {
-    const url = 'https://app.penoptes.space/access';
+    const url = 'https://app.panoptes.space/access';
     void openExternalUrl(url);
   });
 

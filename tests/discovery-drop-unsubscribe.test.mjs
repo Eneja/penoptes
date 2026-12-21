@@ -47,22 +47,22 @@ describe('Discovery Drop unsubscribe & Variant-Host URLs', () => {
   it('builds origin-safe Variant-Host URLs without ?ref= or userId leakage', () => {
     assert.equal(
       buildDiscoveryDropWarRoomUrl({ variant: 'full', investigationId: 'inv-red-sea-1' }),
-      'https://app.penoptes.space/?investigation=inv-red-sea-1',
+      'https://app.panoptes.space/?investigation=inv-red-sea-1',
     );
     assert.equal(
       buildDiscoveryDropWarRoomUrl({ variant: 'finance', investigationId: 'inv-oil-2' }),
-      'https://finance.penoptes.space/?investigation=inv-oil-2',
+      'https://finance.panoptes.space/?investigation=inv-oil-2',
     );
     assert.equal(
       buildDiscoveryDropWarRoomUrl({ variant: 'tech', investigationId: 'inv-fab-3' }),
-      'https://tech.penoptes.space/?investigation=inv-fab-3',
+      'https://tech.panoptes.space/?investigation=inv-fab-3',
     );
 
-    assert.equal(validateVariantHostInvestigationUrl('http://finance.penoptes.space/?investigation=inv-1'), null);
+    assert.equal(validateVariantHostInvestigationUrl('http://finance.panoptes.space/?investigation=inv-1'), null);
     assert.equal(validateVariantHostInvestigationUrl('https://evil.example/?investigation=inv-1'), null);
-    assert.equal(validateVariantHostInvestigationUrl('https://finance.penoptes.space/?investigation=inv-1&ref=mail'), null);
-    assert.equal(validateVariantHostInvestigationUrl('https://finance.penoptes.space/?investigation=inv-1&userId=u1'), null);
-    assert.equal(validateVariantHostInvestigationUrl('https://user:pass@finance.penoptes.space/?investigation=inv-1'), null);
-    assert.equal(validateVariantHostInvestigationUrl('https://finance.penoptes.space/dashboard?investigation=inv-1'), null);
+    assert.equal(validateVariantHostInvestigationUrl('https://finance.panoptes.space/?investigation=inv-1&ref=mail'), null);
+    assert.equal(validateVariantHostInvestigationUrl('https://finance.panoptes.space/?investigation=inv-1&userId=u1'), null);
+    assert.equal(validateVariantHostInvestigationUrl('https://user:pass@finance.panoptes.space/?investigation=inv-1'), null);
+    assert.equal(validateVariantHostInvestigationUrl('https://finance.panoptes.space/dashboard?investigation=inv-1'), null);
   });
 });

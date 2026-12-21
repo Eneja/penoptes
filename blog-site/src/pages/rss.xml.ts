@@ -26,7 +26,7 @@ function getEnclosure(heroImage: string | undefined) {
   if (!heroImage) return undefined;
   const url = /^https?:\/\//.test(heroImage)
     ? heroImage
-    : `https://app.penoptes.space${heroImage}`;
+    : `https://app.panoptes.space${heroImage}`;
   const localPath = getPublicAssetPath(heroImage);
   const length = localPath && existsSync(localPath) ? statSync(localPath).size : 1;
   return {
@@ -39,7 +39,7 @@ function getEnclosure(heroImage: string | undefined) {
 export async function GET(context: { site: URL }) {
   const posts = await getCollection('blog');
   return rss({
-    title: 'Penoptes Blog',
+    title: 'Panoptes Blog',
     description: 'Real-time global intelligence, OSINT, geopolitics, and markets.',
     site: context.site,
     xmlns: {
@@ -49,7 +49,7 @@ export async function GET(context: { site: URL }) {
     },
     customData: [
       '<language>en-us</language>',
-      `<atom:link href="https://app.penoptes.space/blog/rss.xml" rel="self" type="application/rss+xml" />`,
+      `<atom:link href="https://app.panoptes.space/blog/rss.xml" rel="self" type="application/rss+xml" />`,
     ].join(''),
     items: posts
       .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())

@@ -79,7 +79,7 @@ const EXTRACT_TEXT_MAX_CHARS = 2048; // issue #5697's 2 KB arbitrary-text cap
 // response deadline is 22 s) is reported as a retryable source outage.
 const NLP_DIGEST_TIMEOUT_MS = 18_000;
 const NLP_UA = 'worldmonitor-mcp-edge/1.0';
-/** verify_claim's published fact-checks (#9094): cited ratings, never a Penoptes verdict. */
+/** verify_claim's published fact-checks (#9094): cited ratings, never a Panoptes verdict. */
 type FactCheckBlock = { state: FactCheckLookup['state']; label: string; caveat: string; items: FactCheckLookup['factChecks'] };
 
 /**
@@ -743,7 +743,7 @@ export const NLP_TOOLS: ToolDef[] = [
     name: 'classify_event',
     title: 'Classify a news event',
     _outputBudgetBytes: 4096,
-    description: 'Classify one supplied headline or short text (1-500 characters) into {category, level, severity, confidence} with the enum-validated Penoptes event classifier (temperature 0, cached 24 h per title, never free-form LLM output). classification is null when the classifier cannot produce an enum-valid result; longer input is rejected, not truncated. Operates only on the text passed in; no news lookup. Requires a paid plan; one downstream request, weight 2 on API plans. Read-only.',
+    description: 'Classify one supplied headline or short text (1-500 characters) into {category, level, severity, confidence} with the enum-validated Panoptes event classifier (temperature 0, cached 24 h per title, never free-form LLM output). classification is null when the classifier cannot produce an enum-valid result; longer input is rejected, not truncated. Operates only on the text passed in; no news lookup. Requires a paid plan; one downstream request, weight 2 on API plans. Read-only.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1175,8 +1175,8 @@ export const NLP_TOOLS: ToolDef[] = [
       required: ['claim', 'found', 'state', 'corroboration', 'publishers', 'publishersUnlisted', 'matchedClusters', 'headlines', 'figures', 'caveat', 'generatedAt'],
       properties: {
         claim: { type: 'string', description: 'The claim as checked (trimmed, capped).' },
-        found: { type: 'boolean', description: 'True when at least one digest cluster reports the same event. False means no match: not in Penoptes\'s current sources when state is not-found, or nothing searched when state is unknown. Never false.' },
-        state: { type: 'string', enum: [...CLAIM_CARD_STATES], description: 'not-found when the digest was searched and no cluster reports the claim (not in Penoptes\'s sources, never false); unknown when the digest had no headlines to search (see digestCoverage); otherwise corroboration.state.' },
+        found: { type: 'boolean', description: 'True when at least one digest cluster reports the same event. False means no match: not in Panoptes\'s current sources when state is not-found, or nothing searched when state is unknown. Never false.' },
+        state: { type: 'string', enum: [...CLAIM_CARD_STATES], description: 'not-found when the digest was searched and no cluster reports the claim (not in Panoptes\'s sources, never false); unknown when the digest had no headlines to search (see digestCoverage); otherwise corroboration.state.' },
         corroboration: CORROBORATION_OUTPUT_SCHEMA,
         ...PUBLISHER_ROSTER_OUTPUT_PROPERTIES,
         matchedClusters: { type: 'number', description: 'Digest clusters about this event (one event often spans several).' },

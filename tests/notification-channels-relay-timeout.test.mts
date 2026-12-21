@@ -22,10 +22,10 @@ async function importFreshNotificationChannels() {
 }
 
 function makeSetChannelRequest(): Request {
-  return new Request('https://penoptes.space/api/notification-channels', {
+  return new Request('https://panoptes.space/api/notification-channels', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
       'Idempotency-Key': 'notification-channel-timeout-retry',
@@ -39,10 +39,10 @@ function makeSetChannelRequest(): Request {
 }
 
 function makeSetWebPushRequest(): Request {
-  return new Request('https://penoptes.space/api/notification-channels', {
+  return new Request('https://panoptes.space/api/notification-channels', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
       'Idempotency-Key': 'notification-web-push-timeout-retry',
@@ -167,7 +167,7 @@ describe('/api/notification-channels relay timeout recovery', () => {
 
     assert.equal(first.status, 500);
     assert.deepEqual(await first.json(), { error: 'Operation failed' });
-    assert.equal(first.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space');
+    assert.equal(first.headers.get('Access-Control-Allow-Origin'), 'https://panoptes.space');
     assert.equal(first.headers.get('Idempotency-Key'), 'notification-channel-timeout-retry');
     assert.equal(first.headers.get('Idempotent-Replayed'), 'false');
     assert.equal(relaySignals[0]?.aborted, true);

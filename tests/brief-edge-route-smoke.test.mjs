@@ -46,9 +46,9 @@ describe('api/brief handler behaviour (no secrets / no Redis)', () => {
 
   it('returns 204 on OPTIONS preflight', async () => {
     const { default: handler } = await import('../api/brief/[userId]/[issueDate].ts');
-    const req = new Request('https://penoptes.space/api/brief/user_x/2026-04-17-0800', {
+    const req = new Request('https://panoptes.space/api/brief/user_x/2026-04-17-0800', {
       method: 'OPTIONS',
-      headers: { origin: 'https://penoptes.space' },
+      headers: { origin: 'https://panoptes.space' },
     });
     const res = await handler(req);
     assert.equal(res.status, 204);
@@ -57,9 +57,9 @@ describe('api/brief handler behaviour (no secrets / no Redis)', () => {
   it('returns 405 on disallowed methods', async () => {
     process.env.BRIEF_URL_SIGNING_SECRET ??= 'test-secret-used-only-for-method-gate';
     const { default: handler } = await import('../api/brief/[userId]/[issueDate].ts');
-    const req = new Request('https://penoptes.space/api/brief/user_x/2026-04-17-0800', {
+    const req = new Request('https://panoptes.space/api/brief/user_x/2026-04-17-0800', {
       method: 'POST',
-      headers: { origin: 'https://penoptes.space' },
+      headers: { origin: 'https://panoptes.space' },
     });
     const res = await handler(req);
     assert.equal(res.status, 405);
@@ -70,10 +70,10 @@ describe('api/brief handler behaviour (no secrets / no Redis)', () => {
     const { default: handler } = await import('../api/brief/[userId]/[issueDate].ts');
     // HEAD with a bad token → 403 path; body should still be empty.
     const req = new Request(
-      'https://penoptes.space/api/brief/user_x/2026-04-17-0800?t=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+      'https://panoptes.space/api/brief/user_x/2026-04-17-0800?t=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
       {
         method: 'HEAD',
-        headers: { origin: 'https://penoptes.space' },
+        headers: { origin: 'https://panoptes.space' },
       },
     );
     const res = await handler(req);
@@ -202,8 +202,8 @@ describe('infrastructure-error vs miss (both routes must not collapse)', () => {
       const issueDate = '2026-04-17-0800';
       const token = await signBriefToken(userId, issueDate, process.env.BRIEF_URL_SIGNING_SECRET);
       const req = new Request(
-        `https://penoptes.space/api/brief/${userId}/${issueDate}?t=${token}`,
-        { method: 'GET', headers: { origin: 'https://penoptes.space' } },
+        `https://panoptes.space/api/brief/${userId}/${issueDate}?t=${token}`,
+        { method: 'GET', headers: { origin: 'https://panoptes.space' } },
       );
       const res = await handler(req);
       assert.equal(res.status, 503, 'Upstash outage must surface as 503, not 404');
@@ -247,11 +247,11 @@ describe('infrastructure-error vs miss (both routes must not collapse)', () => {
     __resetJwksForTests();
     try {
       const { default: handler } = await import('../api/latest-brief.ts');
-      const req = new Request('https://penoptes.space/api/latest-brief', {
+      const req = new Request('https://panoptes.space/api/latest-brief', {
         method: 'GET',
         headers: {
           authorization: `Bearer ${jwt}`,
-          origin: 'https://penoptes.space',
+          origin: 'https://panoptes.space',
         },
       });
       const res = await handler(req);

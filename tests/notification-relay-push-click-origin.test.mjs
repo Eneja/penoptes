@@ -69,16 +69,16 @@ before(() => {
 describe('safePushClickUrl', () => {
   it('emits first-party targets as relative paths, carrying no origin', () => {
     assert.equal(
-      safePushClickUrl('https://penoptes.space/api/brief/u/2026-09-19?t=x'),
+      safePushClickUrl('https://panoptes.space/api/brief/u/2026-09-19?t=x'),
       '/api/brief/u/2026-09-19?t=x',
     );
-    assert.equal(safePushClickUrl('https://app.penoptes.space/dashboard'), '/dashboard');
-    assert.equal(safePushClickUrl('https://penoptes.space/'), '/');
+    assert.equal(safePushClickUrl('https://app.panoptes.space/dashboard'), '/dashboard');
+    assert.equal(safePushClickUrl('https://panoptes.space/'), '/');
   });
 
   it('preserves query and fragment', () => {
     assert.equal(
-      safePushClickUrl('https://penoptes.space/brief?t=signed#section'),
+      safePushClickUrl('https://panoptes.space/brief?t=signed#section'),
       '/brief?t=signed#section',
     );
   });
@@ -96,8 +96,8 @@ describe('safePushClickUrl', () => {
 
   it('keeps vertical-subdomain targets absolute — a different surface is not ours to relativize', () => {
     assert.equal(
-      safePushClickUrl('https://tech.penoptes.space/dashboard'),
-      'https://tech.penoptes.space/dashboard',
+      safePushClickUrl('https://tech.panoptes.space/dashboard'),
+      'https://tech.panoptes.space/dashboard',
     );
   });
 
@@ -109,14 +109,14 @@ describe('safePushClickUrl', () => {
     // Matched against the NORMALIZED pathname, so a dot-segment that escapes an
     // exempt prefix is classified by where it actually lands.
     assert.equal(
-      safePushClickUrl('https://penoptes.space/oauth/../dashboard', 'user_abc'),
+      safePushClickUrl('https://panoptes.space/oauth/../dashboard', 'user_abc'),
       '/dashboard',
       'a dot-segment escaping an exempt prefix is not apex-served',
     );
     for (const path of ['/mcp', '/oauth/register', '/.well-known/api-catalog', '/robots.txt']) {
       assert.equal(
-        safePushClickUrl(`https://penoptes.space${path}`),
-        `https://penoptes.space${path}`,
+        safePushClickUrl(`https://panoptes.space${path}`),
+        `https://panoptes.space${path}`,
         `${path} is apex-served`,
       );
     }
@@ -147,7 +147,7 @@ describe('safePushClickUrl', () => {
   });
 
   it('returns a resolved path, never an authority-shaped one', () => {
-    // '//app.penoptes.space/x' is first-party and survives the origin
+    // '//app.panoptes.space/x' is first-party and survives the origin
     // round-trip, so it is not rejected — but emitting it unresolved would pin
     // the click to www even for a worker running on a vertical, re-admitting
     // the origin coupling this function exists to remove.
@@ -259,13 +259,13 @@ describe('relay -> service worker contract', () => {
   });
 
   it('a relay-emitted apex-exempt target keeps its apex through the worker', async () => {
-    const relayOutput = safePushClickUrl('https://penoptes.space/oauth/register', 'user_abc');
+    const relayOutput = safePushClickUrl('https://panoptes.space/oauth/register', 'user_abc');
     const box = makeSwSandbox();
     const client = addWindowClient(box);
     loadHandlerInto(box);
     await clickNotification(box, { url: relayOutput });
     assert.equal(client.navigated, null, 'must not be navigated onto the serving origin');
-    assert.equal(box.opened, 'https://penoptes.space/oauth/register');
+    assert.equal(box.opened, 'https://panoptes.space/oauth/register');
   });
 });
 
@@ -284,7 +284,7 @@ describe('push path carries no origin literal', () => {
   // a SCHEME-BEARING literal only, because the worker names both generic hosts
   // as bare hostnames by design — a bare-hostname ban would forbid in one place
   // what another requires.
-  const ORIGIN_LITERAL = /https:\/\/(?:app\.)?penoptes\.space/;
+  const ORIGIN_LITERAL = /https:\/\/(?:app\.)?panoptes\.space/;
 
   const relaySource = () => {
     const { readFileSync } = require('node:fs');
@@ -360,7 +360,7 @@ describe('push path carries no origin literal', () => {
     ];
     for (const site of removalSites) {
       assert.ok(src.includes(site), `removal site must still exist in source: ${site}`);
-      const poisonedSrc = src.replace(site, site.replace('PUSH_DASHBOARD_PATH', "'https://penoptes.space/'"));
+      const poisonedSrc = src.replace(site, site.replace('PUSH_DASHBOARD_PATH', "'https://panoptes.space/'"));
       assert.notEqual(poisonedSrc, src, `poisoning must change the source for: ${site}`);
 
       const regions = pushPathRegions(poisonedSrc);
@@ -375,7 +375,7 @@ describe('push path carries no origin literal', () => {
     const { readFileSync } = require('node:fs');
     const worker = readFileSync(require.resolve('../public/push-handler.js'), 'utf-8');
     // Comments legitimately quote hostile URLs to explain what the guards stop
-    // (blob:https://app.penoptes.space/x, https://penoptes.space//evil.com).
+    // (blob:https://app.panoptes.space/x, https://panoptes.space//evil.com).
     // The pin is about values the code can EMIT, so strip prose first.
     const code = worker
       .replace(/\/\*[\s\S]*?\*\//g, '')

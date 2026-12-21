@@ -33,7 +33,7 @@ function setup() {
   return convexTest(schema, modules);
 }
 
-describe("Penoptes access codes", () => {
+describe("Panoptes access codes", () => {
   test("only a superadmin can create codes", async () => {
     const t = setup();
     await expect(t.mutation(createCode, {
@@ -128,7 +128,7 @@ describe("Penoptes access codes", () => {
   });
 });
 
-describe("Penoptes guest keys", () => {
+describe("Panoptes guest keys", () => {
   test("a guest key validates by hash with its own plan and stops after revocation", async () => {
     const t = setup();
     const created = await t.mutation(createKey, {

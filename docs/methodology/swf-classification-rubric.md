@@ -1,6 +1,6 @@
 ---
 title: "SWF Classification Rubric"
-description: "How Penoptes classifies sovereign wealth funds and sets haircut factors for the resilience sovereignFiscalBuffer dimension."
+description: "How Panoptes classifies sovereign wealth funds and sets haircut factors for the resilience sovereignFiscalBuffer dimension."
 ---
 
 Central rubric for classifying sovereign wealth funds under the

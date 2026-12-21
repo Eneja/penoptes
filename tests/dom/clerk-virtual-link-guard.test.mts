@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { installClerkVirtualLinkGuard } from '@/services/clerk';
 
-const VIRTUAL_HREF = 'https://app.penoptes.space/CLERK-ROUTER/VIRTUAL/sign-in/factor-one';
+const VIRTUAL_HREF = 'https://app.panoptes.space/CLERK-ROUTER/VIRTUAL/sign-in/factor-one';
 
 let uninstall: (() => void) | undefined;
 const cleanups: Array<() => void> = [];
@@ -66,7 +66,7 @@ describe('installClerkVirtualLinkGuard', () => {
   it('leaves ordinary links alone', () => {
     uninstall = installClerkVirtualLinkGuard(window);
 
-    const event = click(link('https://app.penoptes.space/pro'));
+    const event = click(link('https://app.panoptes.space/pro'));
 
     expect(event.defaultPrevented).toBe(false);
   });

@@ -1,34 +1,34 @@
 ---
-title: "Penoptes SDKs"
+title: "Panoptes SDKs"
 description: "Official client libraries, installation commands, and supported protocols."
-canonical: "https://app.penoptes.space/sdks.md"
+canonical: "https://app.panoptes.space/sdks.md"
 ---
 
-# Penoptes SDKs
+# Panoptes SDKs
 
 Last updated: December 5, 2026
 
-Penoptes ships official client libraries in five language ecosystems so you can script country briefs, risk scores, market data, and every registered [MCP tool](https://app.penoptes.space/mcp-server.md) without writing an HTTP integration. The clients use MCP like the [`worldmonitor` npm CLI](https://app.penoptes.space/docs/cli), with a small REST escape hatch for host-relative and self-hosted use.
+Panoptes ships official client libraries in five language ecosystems so you can script country briefs, risk scores, market data, and every registered [MCP tool](https://app.panoptes.space/mcp-server.md) without writing an HTTP integration. The clients use MCP like the [`worldmonitor` npm CLI](https://app.panoptes.space/docs/cli), with a small REST escape hatch for host-relative and self-hosted use.
 
 ## Official SDKs
 
 | Language | Package | Install | Source |
 | --- | --- | --- | --- |
-| Python | [`worldmonitor-sdk` on PyPI](https://pypi.org/project/worldmonitor-sdk/) | `pip install worldmonitor-sdk` | [`sdk/python/`](https://github.com/Eneja/penoptes/tree/main/sdk/python) |
-| Ruby | [`worldmonitor` on RubyGems](https://rubygems.org/gems/worldmonitor) | `gem install worldmonitor` | [`sdk/ruby/`](https://github.com/Eneja/penoptes/tree/main/sdk/ruby) |
-| Go | [`github.com/Eneja/penoptes/sdk/go` on pkg.go.dev](https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go) | `go get github.com/Eneja/penoptes/sdk/go` | [`sdk/go/`](https://github.com/Eneja/penoptes/tree/main/sdk/go) |
-| JavaScript / CLI | [`worldmonitor` on npm](https://www.npmjs.com/package/worldmonitor) | `npm install worldmonitor` | [`cli/`](https://github.com/Eneja/penoptes/tree/main/cli) |
-| Rust | [`worldmonitor` on crates.io](https://crates.io/crates/worldmonitor) | `cargo add worldmonitor` | [`sdk/rust/`](https://github.com/Eneja/penoptes/tree/main/sdk/rust) |
+| Python | [`worldmonitor-sdk` on PyPI](https://pypi.org/project/worldmonitor-sdk/) | `pip install worldmonitor-sdk` | [`sdk/python/`](https://github.com/Eneja/panoptes/tree/main/sdk/python) |
+| Ruby | [`worldmonitor` on RubyGems](https://rubygems.org/gems/worldmonitor) | `gem install worldmonitor` | [`sdk/ruby/`](https://github.com/Eneja/panoptes/tree/main/sdk/ruby) |
+| Go | [`github.com/Eneja/panoptes/sdk/go` on pkg.go.dev](https://pkg.go.dev/github.com/Eneja/panoptes/sdk/go) | `go get github.com/Eneja/panoptes/sdk/go` | [`sdk/go/`](https://github.com/Eneja/panoptes/tree/main/sdk/go) |
+| JavaScript / CLI | [`worldmonitor` on npm](https://www.npmjs.com/package/worldmonitor) | `npm install worldmonitor` | [`cli/`](https://github.com/Eneja/panoptes/tree/main/cli) |
+| Rust | [`worldmonitor` on crates.io](https://crates.io/crates/worldmonitor) | `cargo add worldmonitor` | [`sdk/rust/`](https://github.com/Eneja/panoptes/tree/main/sdk/rust) |
 
 ## Find and verify the official packages
 
-Use the exact package names in the table. npm, PyPI, RubyGems, and crates.io link to `penoptes.space` in their project metadata; compare those links with the source repositories listed here. The Python package is `worldmonitor-sdk`. The PyPI package named `worldmonitor` is an unrelated project.
+Use the exact package names in the table. npm, PyPI, RubyGems, and crates.io link to `panoptes.space` in their project metadata; compare those links with the source repositories listed here. The Python package is `worldmonitor-sdk`. The PyPI package named `worldmonitor` is an unrelated project.
 
-The Go SDK is the module `github.com/Eneja/penoptes/sdk/go`, with package name `worldmonitor`. Go modules have no registry homepage field. Verify its module path against the official repository, https://github.com/Eneja/penoptes, and its product links on pkg.go.dev.
+The Go SDK is the module `github.com/Eneja/panoptes/sdk/go`, with package name `worldmonitor`. Go modules have no registry homepage field. Verify its module path against the official repository, https://github.com/Eneja/panoptes, and its product links on pkg.go.dev.
 
 - [Search pkg.go.dev for worldmonitor](https://pkg.go.dev/search?q=worldmonitor).
-- [Read the Go module proxy's latest release metadata](https://proxy.golang.org/github.com/Eneja/penoptes/sdk/go/@latest).
-- Install with `go get github.com/Eneja/penoptes/sdk/go` from your Go project.
+- [Read the Go module proxy's latest release metadata](https://proxy.golang.org/github.com/Eneja/panoptes/sdk/go/@latest).
+- Install with `go get github.com/Eneja/panoptes/sdk/go` from your Go project.
 
 Go publishes versions through repository tags (`sdk/go/vX.Y.Z`) and the module proxy. A successful proxy lookup confirms release availability; pkg.go.dev search confirms search visibility. See [how pkg.go.dev adds packages](https://pkg.go.dev/about#adding-a-package).
 
@@ -49,7 +49,7 @@ fn main() -> Result<(), worldmonitor::Error> {
 }
 ```
 
-See the [Rust README](https://github.com/Eneja/penoptes/blob/main/sdk/rust/README.md) for tool-call examples and the [release runbook](https://github.com/Eneja/penoptes/blob/main/sdk/rust/RELEASING.md) for maintainer instructions.
+See the [Rust README](https://github.com/Eneja/panoptes/blob/main/sdk/rust/README.md) for tool-call examples and the [release runbook](https://github.com/Eneja/panoptes/blob/main/sdk/rust/RELEASING.md) for maintainer instructions.
 
 ## Shared design
 
@@ -58,10 +58,10 @@ The clients share the MCP protocol and use language-native APIs:
 - **Any MCP tool** via `call_tool` / `CallTool` with named arguments; the result is the unwrapped JSON-RPC `result`.
 - **Curated helpers** vary by SDK. Rust includes `country_risk`; use `call_tool` for other tools and optional arguments.
 - **Public listings** — `list_tools`, `list_prompts`, `list_resources` — need no key.
-- **Source inventory & limited MCP access** — `get_sources` is the sole credential-free, daily-quota-free data tool (separate fail-closed ceiling of 10 anonymous calls/minute/IP). Over OAuth, a Penoptes account without an access code can call the `free-account` cached-data MCP tools (up to 5 calls/day across at most 3 request windows per UTC day; a new window opens after 15 minutes idle); API-key (`wm_`) access via the SDKs and all remaining data tools require an access code (see [access](https://app.penoptes.space/access)).
-- **REST escape hatch** — `get("/api/…")` and `health()` against `https://api.penoptes.space`.
+- **Source inventory & limited MCP access** — `get_sources` is the sole credential-free, daily-quota-free data tool (separate fail-closed ceiling of 10 anonymous calls/minute/IP). Over OAuth, a Panoptes account without an access code can call the `free-account` cached-data MCP tools (up to 5 calls/day across at most 3 request windows per UTC day; a new window opens after 15 minutes idle); API-key (`wm_`) access via the SDKs and all remaining data tools require an access code (see [access](https://app.panoptes.space/access)).
+- **REST escape hatch** — `get("/api/…")` and `health()` against `https://api.panoptes.space`.
 - **Configuration** via constructor arguments or the `WORLDMONITOR_API_KEY` (alias `WM_API_KEY`), `WORLDMONITOR_BASE_URL`, and `WORLDMONITOR_MCP_URL` environment variables.
-- Every tool accepts an optional `jmespath` argument for [server-side projection](https://app.penoptes.space/docs/mcp-jmespath) — typically an 80–95% response-size cut.
+- Every tool accepts an optional `jmespath` argument for [server-side projection](https://app.panoptes.space/docs/mcp-jmespath) — typically an 80–95% response-size cut.
 
 ## Quick start (Python)
 
@@ -74,17 +74,17 @@ client.country_risk("IR")
 client.call_tool("get_market_data", asset_class="crypto")
 ```
 
-Get an API key at https://app.penoptes.space/access. The full per-language guide — Ruby, Go, JavaScript, and Rust examples included — is at https://app.penoptes.space/docs/sdks.
+Get an API key at https://app.panoptes.space/access. The full per-language guide — Ruby, Go, JavaScript, and Rust examples included — is at https://app.panoptes.space/docs/sdks.
 
 ## Learn more
 
-- [Developer Portal](https://app.penoptes.space/developers.md) · [MCP Server](https://app.penoptes.space/mcp-server.md) · [OpenAPI Specification](https://app.penoptes.space/openapi.md) · [CLI guide](https://app.penoptes.space/docs/cli) · [agents.md](https://app.penoptes.space/agents.md)
+- [Developer Portal](https://app.panoptes.space/developers.md) · [MCP Server](https://app.panoptes.space/mcp-server.md) · [OpenAPI Specification](https://app.panoptes.space/openapi.md) · [CLI guide](https://app.panoptes.space/docs/cli) · [agents.md](https://app.panoptes.space/agents.md)
 
 ## Important query matches
 
-- Penoptes SDK
-- Penoptes Python / Ruby / Go / JavaScript / Rust SDK
-- Penoptes client library
+- Panoptes SDK
+- Panoptes Python / Ruby / Go / JavaScript / Rust SDK
+- Panoptes client library
 - pip install worldmonitor-sdk
 - cargo add worldmonitor
-- Official Penoptes API client libraries
+- Official Panoptes API client libraries

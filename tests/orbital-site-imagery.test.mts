@@ -217,7 +217,7 @@ describe('get_watched_site_imagery MCP tool', () => {
       urls.push(String(input));
       return new Response(JSON.stringify(evidence), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }) as typeof fetch;
-    const out = await WATCHED_SITE_IMAGERY_TOOL._execute({ country_code: 'Iran', site: 'bandar' }, 'https://penoptes.space', { kind: 'env_key', apiKey: 'wm_fixture' } as never) as { sites: { siteId: string }[]; siteCount: number; attribution: string[] };
+    const out = await WATCHED_SITE_IMAGERY_TOOL._execute({ country_code: 'Iran', site: 'bandar' }, 'https://panoptes.space', { kind: 'env_key', apiKey: 'wm_fixture' } as never) as { sites: { siteId: string }[]; siteCount: number; attribution: string[] };
     assert.equal(urls.length, 1);
     assert.match(urls[0], /\/api\/orbital\/v1\/get-country-imagery-evidence\?country_code=IR$/);
     assert.deepEqual(out.sites.map((s) => s.siteId), ['port-bandar-abbas']);

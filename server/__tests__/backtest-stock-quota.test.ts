@@ -26,11 +26,11 @@ describe("backtest-stock provider-work quota", () => {
 
   test("reads the trusted gateway user id and ignores blanks", () => {
     expect(backtestStockQuotaUserId(undefined)).toBeNull();
-    expect(backtestStockQuotaUserId(new Request("https://penoptes.space/api/market/v1/backtest-stock"))).toBeNull();
-    expect(backtestStockQuotaUserId(new Request("https://penoptes.space/api/market/v1/backtest-stock", {
+    expect(backtestStockQuotaUserId(new Request("https://panoptes.space/api/market/v1/backtest-stock"))).toBeNull();
+    expect(backtestStockQuotaUserId(new Request("https://panoptes.space/api/market/v1/backtest-stock", {
       headers: { [TRUSTED_USER_ID_HEADER]: "  " },
     }))).toBeNull();
-    expect(backtestStockQuotaUserId(new Request("https://penoptes.space/api/market/v1/backtest-stock", {
+    expect(backtestStockQuotaUserId(new Request("https://panoptes.space/api/market/v1/backtest-stock", {
       headers: { [TRUSTED_USER_ID_HEADER]: "user_pro" },
     }))).toBe("user_pro");
   });

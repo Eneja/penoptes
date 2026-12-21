@@ -34,7 +34,7 @@ Panels below the fold are mounted lazily by an `IntersectionObserver` whose marg
 - **Reading the call site and concluding it was wired.** `void threatTimelinePanel?.refresh(this.ctx.latestClusters)` reads like a complete hand-off. The optional chain is the bug: when `ctx.panels['threat-timeline']` is `undefined`, the expression evaluates to `undefined` and the clustering result is silently dropped. There is no error to see.
 - **Looking for a retry that would recover it.** Neither panel has a `refreshScheduler` entry (Threat Timeline has none at all; Strategic Posture's is `REFRESH_INTERVALS.strategicPosture` = 15 minutes, `src/config/variants/base.ts:40`). `StrategicPosturePanel`'s own 30/60/90/120s vessel re-augment timers return early on `this.postures.length === 0`, so they cannot recover a panel that never got postures.
 - **Blaming the upstream feed for the posture panel.** The absence of the `[StrategicPosturePanel] Got N total military vessels` log line was the tell: execution never reached `augmentWithVessels()`, so the panel stopped at or before the first `await` — an in-process discard, not a slow feed.
-- **Trying to reproduce against a local `vite` dev server.** `api.penoptes.space` sends `Access-Control-Allow-Origin: https://penoptes.space`, so every data call from `localhost` fails CORS. What the local server *is* good for is the discriminator below.
+- **Trying to reproduce against a local `vite` dev server.** `api.panoptes.space` sends `Access-Control-Allow-Origin: https://panoptes.space`, so every data call from `localhost` fails CORS. What the local server *is* good for is the discriminator below.
 
 ## Solution
 

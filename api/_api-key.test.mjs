@@ -17,13 +17,13 @@ function makeReq({ origin, referer, secFetchSite, key, cookie } = {}) {
   if (secFetchSite) headers.set('sec-fetch-site', secFetchSite);
   if (key) headers.set('x-worldmonitor-key', key);
   if (cookie) headers.set('cookie', cookie);
-  return new Request('https://api.penoptes.space/api/test', { headers });
+  return new Request('https://api.panoptes.space/api/test', { headers });
 }
 
 // ── #3541 regression: header-only signals must NEVER pass ──────────────────
 
 test('#3541: forged Referer alone is rejected', async () => {
-  const r = await validateApiKey(makeReq({ referer: 'https://penoptes.space/' }));
+  const r = await validateApiKey(makeReq({ referer: 'https://panoptes.space/' }));
   assert.equal(r.valid, false);
   assert.equal(r.required, true);
 });
@@ -33,15 +33,15 @@ test('#3541: forged Sec-Fetch-Site: same-origin alone is rejected (this was the 
   assert.equal(r.valid, false);
 });
 
-test('#3541: forged Origin: https://penoptes.space alone is rejected (no key, no session)', async () => {
-  const r = await validateApiKey(makeReq({ origin: 'https://penoptes.space' }));
+test('#3541: forged Origin: https://panoptes.space alone is rejected (no key, no session)', async () => {
+  const r = await validateApiKey(makeReq({ origin: 'https://panoptes.space' }));
   assert.equal(r.valid, false);
 });
 
 test('#3541: combined forged Origin + Sec-Fetch-Site + Referer all together is still rejected', async () => {
   const r = await validateApiKey(makeReq({
-    origin: 'https://penoptes.space',
-    referer: 'https://penoptes.space/',
+    origin: 'https://panoptes.space',
+    referer: 'https://panoptes.space/',
     secFetchSite: 'same-origin',
   }));
   assert.equal(r.valid, false);
@@ -116,7 +116,7 @@ test('dual wm-pro-key cookies use the first value sent by the browser', async ()
 
 test('a stale wm-session cookie does not shadow a later valid one', async () => {
   // Browsers send an older host-only wm-session before a newer
-  // Domain=.penoptes.space one. The tombstone in api/wm-session.js only
+  // Domain=.panoptes.space one. The tombstone in api/wm-session.js only
   // clears it once the browser re-mints on the api host, so the reader must
   // not stop at the first stale value.
   const { token } = await issueSessionToken();
@@ -343,7 +343,7 @@ test('wm_-prefixed user key returns required:true / valid:false so gateway can f
 
 test('getHeaderApiKey centralizes X-WorldMonitor-Key and X-Api-Key aliases', () => {
   assert.equal(getHeaderApiKey(makeReq({ key: 'canonical-key' })), 'canonical-key');
-  const req = new Request('https://api.penoptes.space/api/test', {
+  const req = new Request('https://api.panoptes.space/api/test', {
     headers: { 'X-Api-Key': 'alias-key' },
   });
   assert.equal(getHeaderApiKey(req), 'alias-key');

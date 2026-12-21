@@ -35,7 +35,7 @@ for (const width of [1280, 390]) {
     // Vite serves public directory indexes by filename; Vercel resolves /security/.
     await page.goto('/security/index.html');
     await expect(page.getByRole('heading', { name: 'Security and service status', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Penoptes status page', exact: true })).toHaveAttribute('href', 'https://status.penoptes.space/');
+    await expect(page.getByRole('link', { name: 'Panoptes status page', exact: true })).toHaveAttribute('href', 'https://status.panoptes.space/');
     await expect(page.getByRole('link', { name: 'GitHub private vulnerability reporting', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await evidenceScreenshot(page, { path: testInfo.outputPath(`security-${width}.png`), fullPage: true });

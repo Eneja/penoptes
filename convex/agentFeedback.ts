@@ -23,7 +23,7 @@ import {
 // error payload, or an email (docs/architecture/agent-feedback-threat-model.md,
 // Decision 7).
 
-const ADMIN_EMAIL = "elie@penoptes.space";
+const ADMIN_EMAIL = "elie@panoptes.space";
 
 // Field bounds in code points (threat model, "The accepted input").
 export const FEEDBACK_MAX_SUMMARY = 300;
@@ -303,7 +303,7 @@ async function sendOwnerEmail(
   try {
     const result = await sendResendEmail(ctx, {
       apiKey,
-      from: "Penoptes <noreply@penoptes.space>",
+      from: "Panoptes <noreply@panoptes.space>",
       to: ADMIN_EMAIL,
       subject,
       html,
@@ -323,7 +323,7 @@ async function sendOwnerEmail(
   }
 }
 
-/** An owner email in the Penoptes frame. `bodyHtml` is already escaped. */
+/** An owner email in the Panoptes frame. `bodyHtml` is already escaped. */
 function ownerEmailHtml(args: { title: string; intro?: string; accent?: string; bodyHtml: string }): string {
   return emailFrame({
     preheader: args.title,
@@ -331,7 +331,7 @@ function ownerEmailHtml(args: { title: string; intro?: string; accent?: string; 
     accent: args.accent,
     bodyHtml: `${emailHeading(args.title, args.intro ? escapeHtml(args.intro) : undefined)}
       ${args.bodyHtml}`,
-    footerNote: "Sent to the Penoptes ops inbox.",
+    footerNote: "Sent to the Panoptes ops inbox.",
   });
 }
 

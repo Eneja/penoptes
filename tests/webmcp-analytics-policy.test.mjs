@@ -303,7 +303,7 @@ describe('WebMCP analytics privacy policy', () => {
     });
     Object.defineProperty(globalThis, 'location', {
       configurable: true,
-      value: { hostname: 'penoptes.space' },
+      value: { hostname: 'panoptes.space' },
     });
 
     resetAnalyticsForTesting();

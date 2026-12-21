@@ -40,7 +40,7 @@ const HOST_PREFIX = 'host:';
 const URL_DIGEST_PREFIX = 'sha256:';
 // Same resolution rule as the relay matcher and the delivery classifier
 // (scripts/shared/notify-fields.cjs classifyNotificationLink).
-const LINK_RESOLUTION_BASE = 'https://penoptes.space/';
+const LINK_RESOLUTION_BASE = 'https://panoptes.space/';
 const RESOLVABLE_LINK_PATTERN = /^(?:[a-z][a-z0-9+.-]*:|\/)/i;
 // One shared cache entry: the refusal of a query string is itself cached.
 const CACHEABLE_HEADERS = { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=30' };

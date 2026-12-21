@@ -6,7 +6,7 @@ import type { GetDemographicsCapabilityResponse } from '../src/generated/client/
 
 describe('demographics capability renderer', () => {
   it('renders independent groups, observation years, sources, and retained state', async () => {
-    const window = new Window({ url: 'https://penoptes.space/' });
+    const window = new Window({ url: 'https://panoptes.space/' });
     const previousDocument = globalThis.document;
     const previousNode = globalThis.Node;
     Object.defineProperty(globalThis, 'document', { configurable: true, value: window.document });

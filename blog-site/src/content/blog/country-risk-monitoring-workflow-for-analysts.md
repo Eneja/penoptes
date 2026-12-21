@@ -1,7 +1,7 @@
 ---
 title: "Monitor Country Risk Like an Intelligence Agency"
 description: "A four-step country risk workflow: baseline scores, dossier deep-dives, continuous watch, and automated alerts across free and Pro tools."
-metaTitle: "Country Risk Monitoring Workflow | Penoptes"
+metaTitle: "Country Risk Monitoring Workflow | Panoptes"
 keywords: "country risk monitoring, geopolitical risk assessment workflow, political risk analysis tools, country risk analysis free, monitor country instability"
 audience: "Risk analysts, corporate security teams, procurement and supply chain managers, investors, NGO security officers"
 heroImage: "/blog/images/blog/country-risk-monitoring-workflow-for-analysts.jpg"
@@ -48,7 +48,7 @@ Write down, per country, the two or three signals that would change your posture
 Continuous does not mean constant. It means the same checks, every day, so deviations stand out:
 
 1. **CII panel, sorted by 24-hour delta.** Ignore the levels; read the movers. A jump from 45 to 53 in one day is more informative than a static 70 you already knew about.
-2. **Hotspot trends.** Penoptes tracks 29 named hotspots with escalation scores built from news velocity, instability, geographic convergence, and military activity, plus a 24-hour trend (escalating / stable / de-escalating) fitted over 48 half-hour snapshots. Escalating hotspots near your countries are your early warning.
+2. **Hotspot trends.** Panoptes tracks 29 named hotspots with escalation scores built from news velocity, instability, geographic convergence, and military activity, plus a 24-hour trend (escalating / stable / de-escalating) fitted over 48 half-hour snapshots. Escalating hotspots near your countries are your early warning.
 3. **Custom monitors.** Add your supplier cities, project names, or commodity terms as keyword monitors. Matching items get highlighted across every news panel. This is how "minor news about a minor port" stops slipping past you.
 4. **Convergence alerts.** When three or more independent event types (protests, military flights, naval vessels, earthquakes) cluster in the same one-degree cell within 24 hours, the platform flags it. Convergence of independent signals is the classic indicator that something real is happening, long before a narrative forms.
 
@@ -66,10 +66,10 @@ Developers can go further: poll country scores on a schedule via the REST API, o
 
 ## A Worked Example: Five-Country Supplier Footprint
 
-Say your exposure is [Taiwan](https://app.penoptes.space/countries/taiwan/) (semiconductors), [Mexico](https://app.penoptes.space/countries/mexico/) (assembly), [Poland](https://app.penoptes.space/countries/poland/) (logistics hub), [Egypt](https://app.penoptes.space/countries/egypt/) (Suez transit and cable landings), and [Vietnam](https://app.penoptes.space/countries/vietnam/) (electronics). Open each profile for its published evidence and observation dates.
+Say your exposure is [Taiwan](https://app.panoptes.space/countries/taiwan/) (semiconductors), [Mexico](https://app.panoptes.space/countries/mexico/) (assembly), [Poland](https://app.panoptes.space/countries/poland/) (logistics hub), [Egypt](https://app.panoptes.space/countries/egypt/) (Suez transit and cable landings), and [Vietnam](https://app.panoptes.space/countries/vietnam/) (electronics). Open each profile for its published evidence and observation dates.
 
-- **Baseline:** Taiwan has moderate CII and very high resilience, but a single chokepoint ([Taiwan Strait](https://app.penoptes.space/crises/taiwan-strait-tensions/)) dominates the risk picture. Egypt sits in an elevated CII band with mid-table resilience: the fragile-calm quadrant. Vietnam has low instability; your watch there is purely infrastructure and weather.
-- **Dossier signals:** for Taiwan, PLA exercise activity and [Taiwan Strait](https://app.penoptes.space/chokepoints/taiwan-strait/) transit changes; for Egypt, [Suez](https://app.penoptes.space/chokepoints/suez-canal/) disruption score and [internet outages](https://app.penoptes.space/tools/internet-outages/); for Mexico, cartel-related unrest events near your specific corridors, not the national average.
+- **Baseline:** Taiwan has moderate CII and very high resilience, but a single chokepoint ([Taiwan Strait](https://app.panoptes.space/crises/taiwan-strait-tensions/)) dominates the risk picture. Egypt sits in an elevated CII band with mid-table resilience: the fragile-calm quadrant. Vietnam has low instability; your watch there is purely infrastructure and weather.
+- **Dossier signals:** for Taiwan, PLA exercise activity and [Taiwan Strait](https://app.panoptes.space/chokepoints/taiwan-strait/) transit changes; for Egypt, [Suez](https://app.panoptes.space/chokepoints/suez-canal/) disruption score and [internet outages](https://app.panoptes.space/tools/internet-outages/); for Mexico, cartel-related unrest events near your specific corridors, not the national average.
 - **Daily watch:** CII deltas plus a keyword monitor per supplier city.
 - **Automation:** chokepoint webhooks on Taiwan Strait and Suez at threshold 60; weekly resilience-change report on all five.
 
@@ -87,7 +87,7 @@ For the evergreen task page that keeps this procedure durable and product-handof
 
 Instability (CII) measures short-horizon stress: what is happening now and this week. Country risk in the broad sense also includes structural fragility (resilience), exposure pathways (infrastructure, chokepoints), and persistence (sanctions, advisories). A complete picture needs both clocks.
 
-**How many countries does Penoptes score?**
+**How many countries does Panoptes score?**
 
 The Country Instability Index covers its Tier-1 country registry with full real-time signal fusion; resilience scores cover the public rankable country universe. Country briefs, conflict events, advisories, and news signals are global.
 
@@ -97,4 +97,4 @@ Yes. Every score shown in the dashboard is available through the [REST API](/blo
 
 ---
 
-**Open [penoptes.space](https://app.penoptes.space), press Cmd+K, and type the name of the country that worries you most. The baseline takes thirty seconds; the workflow takes a habit.**
+**Open [panoptes.space](https://app.panoptes.space), press Cmd+K, and type the name of the country that worries you most. The baseline takes thirty seconds; the workflow takes a habit.**

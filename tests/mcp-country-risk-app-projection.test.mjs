@@ -21,7 +21,7 @@ const wire = (value, reshaped = false) => ({ content: [{ type: 'text', text: JSO
 const textWire = value => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
 
 async function mount(result) {
-  const win = new Window({ url: 'https://penoptes.space/' });
+  const win = new Window({ url: 'https://panoptes.space/' });
   windows.push(win);
   const messages = [];
   let requests = 0;

@@ -23,12 +23,12 @@ Server-to-server callers (agents, scripts, SDKs) MUST present an API key in the 
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
-Issue a key at https://app.penoptes.space/access.
+Issue a key at https://app.panoptes.space/access.
 
 ## Endpoint
 
 ```
-GET https://app.penoptes.space/api/trade/v1/get-us-import-duty
+GET https://app.panoptes.space/api/trade/v1/get-us-import-duty
 ```
 
 ## Parameters
@@ -90,7 +90,7 @@ Read each duty's `status` before adding it up:
 
 ```bash
 curl -s --get -H "X-WorldMonitor-Key: $WM_API_KEY" \
-  'https://app.penoptes.space/api/trade/v1/get-us-import-duty' \
+  'https://app.panoptes.space/api/trade/v1/get-us-import-duty' \
   --data-urlencode 'hs_code=610910' \
   --data-urlencode 'partner_country=356' \
   | jq '.lines[] | {htsCode, baseRate, estimatedRate, estimateComplete, duties: [.additionalDuties[] | {heading, addedRate, status}]}'

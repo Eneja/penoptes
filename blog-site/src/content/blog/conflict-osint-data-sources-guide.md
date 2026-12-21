@@ -1,7 +1,7 @@
 ---
 title: "Conflict OSINT Data Sources: What Analysts Use to Track Wars and Crises"
 description: "A structured guide to the five primary open-source intelligence (OSINT) data categories used to monitor armed conflicts: geospatial telemetry, social media, coded event databases, local media, and official records."
-metaTitle: "Conflict OSINT Data Sources Guide (2026) | Penoptes"
+metaTitle: "Conflict OSINT Data Sources Guide (2026) | Panoptes"
 keywords: "conflict OSINT data sources, open-source intelligence conflicts, ACLED UCDP GDELT, NASA FIRMS conflict tracking, ADS-B AIS conflict OSINT, satellite imagery conflict monitoring"
 audience: "OSINT analysts and researchers, think tank researchers and academics, journalists, corporate security teams"
 heroImage: "/blog/images/blog/track-global-conflicts-in-real-time.jpg"
@@ -50,9 +50,9 @@ International newswires provide baseline editorial scrutiny, while native-langua
 
 Notices to Air Missions (NOTAMs), National Geospatial-Intelligence Agency (NGA) maritime navigational warnings, [UNHCR](https://www.unhcr.org/) refugee displacement logs, and government sanctions updates (OFAC, EU, UN) anchor breaking reports in formal operational and humanitarian reality.
 
-## Inspecting conflict OSINT sources together on Penoptes
+## Inspecting conflict OSINT sources together on Panoptes
 
-Penoptes integrates curated public feeds across all five categories — conflict event feeds (UCDP and GDELT on the hosted map, with optional self-hosted ACLED integration using your own credentials), NASA FIRMS thermal hotspots, ADS-B military/civil aviation, maritime AIS and monitored chokepoints, internet outages, UNHCR displacement, and tiered international news with explicit source provenance — onto one free live map at [penoptes.space/dashboard](https://app.penoptes.space/dashboard). Browse the full attributed catalog on the [geopolitics data sources directory](https://app.penoptes.space/sources/geopolitics/), track active theaters on the [global crises hub](https://app.penoptes.space/crises/), or learn how to fuse streams in our [multi-feed OSINT signal correlation guide](/blog/posts/osint-multi-feed-signal-correlation-early-warning/).
+Panoptes integrates curated public feeds across all five categories — conflict event feeds (UCDP and GDELT on the hosted map, with optional self-hosted ACLED integration using your own credentials), NASA FIRMS thermal hotspots, ADS-B military/civil aviation, maritime AIS and monitored chokepoints, internet outages, UNHCR displacement, and tiered international news with explicit source provenance — onto one free live map at [panoptes.space/dashboard](https://app.panoptes.space/dashboard). Browse the full attributed catalog on the [geopolitics data sources directory](https://app.panoptes.space/sources/geopolitics/), track active theaters on the [global crises hub](https://app.panoptes.space/crises/), or learn how to fuse streams in our [multi-feed OSINT signal correlation guide](/blog/posts/osint-multi-feed-signal-correlation-early-warning/).
 
 ## Frequently Asked Questions
 
@@ -70,4 +70,4 @@ NASA FIRMS detects satellite thermal anomalies (MODIS/VIIRS) worldwide. While bu
 
 **Where can I view multiple conflict OSINT feeds on one free map?**
 
-Penoptes aggregates conflict event datasets, NASA FIRMS thermal detections, live ADS-B aviation, maritime AIS, internet outages, and source-tiered news onto a single free, open-source live map with no signup required.
+Panoptes aggregates conflict event datasets, NASA FIRMS thermal detections, live ADS-B aviation, maritime AIS, internet outages, and source-tiered news onto a single free, open-source live map with no signup required.

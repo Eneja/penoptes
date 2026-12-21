@@ -1,7 +1,7 @@
 ---
-title: "Build a Supply Chain Early Warning Dashboard with Penoptes's API"
+title: "Build a Supply Chain Early Warning Dashboard with Panoptes's API"
 description: "A practical blueprint for monitoring chokepoints, port activity, energy disruption, trade policy, and commodity signals before procurement surprises."
-metaTitle: "Supply Chain Early Warning Dashboard | Penoptes API"
+metaTitle: "Supply Chain Early Warning Dashboard | Panoptes API"
 keywords: "supply chain early warning dashboard, supply chain risk API, chokepoint monitoring API, geopolitical supply chain risk, port disruption monitoring"
 audience: "Supply chain teams, logistics analysts, procurement leaders, data engineers"
 heroImage: "/blog/images/blog/supply-chain-early-warning-dashboard-worldmonitor-api.jpg"
@@ -11,15 +11,15 @@ modifiedDate: "2026-09-10"
 
 A supply chain early warning dashboard should answer one question before the weekly operations meeting: which routes, commodities, suppliers, or countries need attention now?
 
-Penoptes is useful here because it does not treat supply chain risk as a single feed. It connects [maritime chokepoints](https://app.penoptes.space/chokepoints/), port activity, fuel shortages, energy disruptions, customs flows, commodity prices, trade policy, natural disasters, conflict events, and country risk into one API surface.
+Panoptes is useful here because it does not treat supply chain risk as a single feed. It connects [maritime chokepoints](https://app.panoptes.space/chokepoints/), port activity, fuel shortages, energy disruptions, customs flows, commodity prices, trade policy, natural disasters, conflict events, and country risk into one API surface.
 
-This guide gives you a practical dashboard design you can build with the [WorldMonitor API](https://app.penoptes.space/docs/api-reference) or the [WorldMonitor MCP server](https://app.penoptes.space/docs/mcp-overview). For a narrower implementation path, see the tutorial on how to [build a supply-chain early-warning system](/blog/posts/build-supply-chain-early-warning-system-api/), then add alert delivery with the [Slack and Teams alert workflow](/blog/posts/geopolitical-risk-alerts-slack-teams-worldmonitor-api/).
+This guide gives you a practical dashboard design you can build with the [WorldMonitor API](https://app.panoptes.space/docs/api-reference) or the [WorldMonitor MCP server](https://app.panoptes.space/docs/mcp-overview). For a narrower implementation path, see the tutorial on how to [build a supply-chain early-warning system](/blog/posts/build-supply-chain-early-warning-system-api/), then add alert delivery with the [Slack and Teams alert workflow](/blog/posts/geopolitical-risk-alerts-slack-teams-worldmonitor-api/).
 
 ## The dashboard shape
 
 The most useful supply chain dashboard has five panels:
 
-| Panel | Question it answers | Penoptes surface |
+| Panel | Question it answers | Panoptes surface |
 |---|---|---|
 | Route stress | Are major chokepoints moving normally? | `get_chokepoint_status`, Supply Chain API |
 | Country exposure | Are supplier or transit countries deteriorating? | `get_country_risk`, conflict and unrest APIs |
@@ -45,13 +45,13 @@ Before writing code, define a compact watchlist:
 }
 ```
 
-This turns Penoptes's broad data surface into a dashboard that matches your actual exposure.
+This turns Panoptes's broad data surface into a dashboard that matches your actual exposure.
 
 ## Pull the right indicators
 
 ### 1. Chokepoint status
 
-Use [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/) data for direct route stress. Penoptes tracks major corridors such as [Hormuz](https://app.penoptes.space/chokepoints/strait-of-hormuz/), [Suez](https://app.penoptes.space/chokepoints/suez-canal/), [Malacca](https://app.penoptes.space/chokepoints/strait-of-malacca/), [Bab-el-Mandeb](https://app.penoptes.space/chokepoints/bab-el-mandeb/), [Panama](https://app.penoptes.space/chokepoints/panama-canal/), and others.
+Use [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/) data for direct route stress. Panoptes tracks major corridors such as [Hormuz](https://app.panoptes.space/chokepoints/strait-of-hormuz/), [Suez](https://app.panoptes.space/chokepoints/suez-canal/), [Malacca](https://app.panoptes.space/chokepoints/strait-of-malacca/), [Bab-el-Mandeb](https://app.panoptes.space/chokepoints/bab-el-mandeb/), [Panama](https://app.panoptes.space/chokepoints/panama-canal/), and others.
 
 MCP path:
 
@@ -64,13 +64,13 @@ MCP path:
 }
 ```
 
-REST path: start from the [API reference](https://app.penoptes.space/docs/api-reference) or the [MCP-to-REST mapping](https://app.penoptes.space/docs/mcp-overview#api-coverage) and use the supply-chain and intelligence endpoints behind chokepoint and port activity.
+REST path: start from the [API reference](https://app.panoptes.space/docs/api-reference) or the [MCP-to-REST mapping](https://app.panoptes.space/docs/mcp-overview#api-coverage) and use the supply-chain and intelligence endpoints behind chokepoint and port activity.
 
 ### 2. Country risk
 
 Country risk is the context layer. A port can be open while the surrounding political, sanctions, or conflict environment worsens.
 
-For the transit-country examples in this watchlist, inspect the [Egypt](https://app.penoptes.space/countries/egypt/) and [Singapore](https://app.penoptes.space/countries/singapore/) profiles before choosing alert thresholds. For each country in your watchlist, pull:
+For the transit-country examples in this watchlist, inspect the [Egypt](https://app.panoptes.space/countries/egypt/) and [Singapore](https://app.panoptes.space/countries/singapore/) profiles before choosing alert thresholds. For each country in your watchlist, pull:
 
 - Country [Instability Index](/blog/posts/country-instability-index-methodology-explained/) score and band
 - Component breakdown
@@ -160,7 +160,7 @@ The archive is not bureaucracy. It lets you explain why an alert fired two weeks
 
 ## Use the scenarios API for what-if checks
 
-For severe route exposure, pair live monitoring with scenario analysis. Penoptes's [Scenarios API](https://app.penoptes.space/docs/api-scenarios) can run predefined supply-chain disruption scenarios such as Hormuz tanker blockade, [Taiwan Strait](https://app.penoptes.space/crises/taiwan-strait-tensions/) closure, Suez and Bab-el-Mandeb simultaneous disruption, Panama drought, Baltic grain disruption, and tariff escalation.
+For severe route exposure, pair live monitoring with scenario analysis. Panoptes's [Scenarios API](https://app.panoptes.space/docs/api-scenarios) can run predefined supply-chain disruption scenarios such as Hormuz tanker blockade, [Taiwan Strait](https://app.panoptes.space/crises/taiwan-strait-tensions/) closure, Suez and Bab-el-Mandeb simultaneous disruption, Panama drought, Baltic grain disruption, and tariff escalation.
 
 Use scenarios when the question shifts from "what is happening?" to "what happens to our exposure if this closes?"
 
@@ -184,7 +184,7 @@ Corroborate trade and route signals with primary datasets such as [UN Comtrade](
 **What is a supply chain early warning dashboard?**
 A supply chain early warning dashboard monitors route, country, energy, commodity, and news signals so teams can see disruption risk before it appears as a missed shipment or surprise price increase.
 
-**Which Penoptes APIs matter most for supply chain risk?**
+**Which Panoptes APIs matter most for supply chain risk?**
 Start with chokepoint status, country risk, energy intelligence, market data, conflict events, and news intelligence. Add scenarios when you need what-if analysis.
 
 **Should I use REST or MCP for this dashboard?**

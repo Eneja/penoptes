@@ -7,7 +7,7 @@ function ctxWithProof(proof) {
   else delete process.env.CF_EDGE_PROOF_SECRET;
   const secret = proof ? 'edge-secret-xyz' : 'wrong';
   return {
-    request: new Request('https://penoptes.space/api/infrastructure/v1/get-ip-geo', {
+    request: new Request('https://panoptes.space/api/infrastructure/v1/get-ip-geo', {
       headers: { 'x-wm-edge-proof': secret },
     }),
     pathParams: {},

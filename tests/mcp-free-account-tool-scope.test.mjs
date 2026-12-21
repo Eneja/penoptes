@@ -39,7 +39,7 @@ afterEach(() => {
 });
 
 function proReq(body) {
-  return new Request('https://penoptes.space/mcp', {
+  return new Request('https://panoptes.space/mcp', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer pro-bearer-uuid' },
     body: JSON.stringify(body),
@@ -54,7 +54,7 @@ describe('free-account allowance — tool scope', () => {
     const userKey = `wm_${'ab12'.repeat(10)}`;
     const request = (args) => credential === 'oauth'
       ? proReq(call('get_supply_chain_data', args))
-      : new Request('https://penoptes.space/mcp', {
+      : new Request('https://panoptes.space/mcp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': userKey },
         body: JSON.stringify(call('get_supply_chain_data', args)),
@@ -217,7 +217,7 @@ describe('free-account allowance — denial envelopes', () => {
     // SERVER_INSTRUCTIONS promises agents `error.data` on unauthenticated gated
     // calls; this is the denial they actually hit first.
     const { deps } = makeProDeps({});
-    const res = await mcpHandler(new Request('https://penoptes.space/mcp', {
+    const res = await mcpHandler(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(call('get_market_data')),

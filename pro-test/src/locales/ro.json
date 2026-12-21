@@ -25,7 +25,7 @@
     "noiseTitle": "Află primul",
     "noiseDesc": "Anomalie AIS → salt Brent → Slack-ul tău în mai puțin de un minut. Semnal, nu titluri.",
     "fasterTitle": "Întreabă orice",
-    "fasterDesc": "Chat pe aceleași servicii live pe care le vede tabloul tău de bord. Penoptes Analyst, mereu activ.",
+    "fasterDesc": "Chat pe aceleași servicii live pe care le vede tabloul tău de bord. Panoptes Analyst, mereu activ.",
     "controlTitle": "Construiește orice",
     "controlDesc": "Custom widget builder (HTML/CSS/JS + IA) plus MCP pentru fluxurile tale IA.",
     "deeperTitle": "Trezește-te informat",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Întreabă-l",
-    "askItDesc": "Penoptes Analyst chat. Serviciile live interogabile în engleză simplă.",
+    "askItDesc": "Panoptes Analyst chat. Serviciile live interogabile în engleză simplă.",
     "subscribeIt": "Abonează-te",
     "subscribeItDesc": "Digest IA în ritmul tău: zilnic, de două ori pe zi sau săptămânal. Slack, Teams, Discord, Telegram, Email, webhook.",
     "buildOnIt": "Construiește deasupra",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · Email · Webhook · Criptare AES-256 · Ore silențioase"
   },
   "livePreview": {
-    "windowTitle": "penoptes.space — Panou live",
+    "windowTitle": "panoptes.space — Panou live",
     "openFullScreen": "Deschide pe ecran complet",
     "tryLiveDashboard": "Încearcă panoul live",
-    "iframeTitle": "Penoptes — Panou live de intelligence",
+    "iframeTitle": "Panoptes — Panou live de intelligence",
     "description": "Glob WebGL 3D · straturi de hartă interactive · date în timp real despre piețe, macro, geopolitică, energie și infrastructură"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Țări atinse"
   },
   "audience": {
-    "title": "Pentru cine este Penoptes?",
+    "title": "Pentru cine este Panoptes?",
     "investorsTitle": "Investitori și manageri de portofoliu",
     "investorsDesc": "Urmărește acțiuni globale, ținte de analiști, metrici de evaluare și indicatori macro alături de semnale de risc geopolitic.",
     "tradersTitle": "Traderi energie și mărfuri",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "NIVEL API",
-    "title": "Cum folosesc API-urile și agenții Penoptes?",
-    "subtitle": "Pentru dezvoltatori, analiști și echipe care construiesc pe date Penoptes. Separat de Pro — folosește ambele sau unul.",
+    "title": "Cum folosesc API-urile și agenții Panoptes?",
+    "subtitle": "Pentru dezvoltatori, analiști și echipe care construiesc pe date Panoptes. Separat de Pro — folosește ambele sau unul.",
     "restApi": "REST API pe domenii de servicii — SDK-uri oficiale pentru JavaScript, Python, Ruby, Go",
     "authenticated": "Autentificat per cheie, rate-limited per nivel",
     "structured": "JSON structurat cu header-e de cache și documentație OpenAPI 3.1",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "NIVEL ENTERPRISE",
-    "title": "Ce include Penoptes Enterprise?",
+    "title": "Ce include Panoptes Enterprise?",
     "subtitle": "Pentru guverne, instituții, trading desk-uri și organizații care au nevoie de platforma completă cu securitate maximă, agenți IA, aplicații TV și profunzime de date.",
     "security": "Securitate la nivel guvernamental, prin contract",
     "securityDesc": "Prin contract: implementare izolată de rețea, Docker local, tenant cloud dedicat, SSO/MFA, jurnal de audit complet și un drum spre SOC 2 Type II.",
     "aiAgents": "Agenți IA și MCP",
-    "aiAgentsDesc": "Agenți de intelligence autonomi cu personalități de investitor. Conectează Penoptes ca instrument la Claude, GPT sau LLM-uri proprii via MCP.",
+    "aiAgentsDesc": "Agenți de intelligence autonomi cu personalități de investitor. Conectează Panoptes ca instrument la Claude, GPT sau LLM-uri proprii via MCP.",
     "dataLayers": "Straturi de date extinse",
     "dataLayersDesc": "Zeci de mii de active de infrastructură cartografiate global. Imagini satelitare cu detectarea schimbărilor și SAR, prin contract.",
     "connectors": "Conectori de Date",
@@ -157,10 +157,10 @@
     "submitContact": "Trimite mesaj",
     "contactSending": "Se trimite...",
     "contactSent": "Mesaj trimis. Vom reveni.",
-    "contactFailed": "Trimitere eșuată. Scrie la enterprise@penoptes.space"
+    "contactFailed": "Trimitere eșuată. Scrie la enterprise@panoptes.space"
   },
   "pricingTable": {
-    "title": "Cum se compară planurile Penoptes?",
+    "title": "Cum se compară planurile Panoptes?",
     "feature": "Caracteristică",
     "rowPrice": "Preț",
     "rowLicense": "Licență",
@@ -192,8 +192,8 @@
     "noteBelow": "Platforma de bază rămâne gratuită. Planurile plătite deblochează equity research, analitică macro, briefinguri IA și utilizare organizațională."
   },
   "faq": {
-    "title": "Întrebări frecvente despre Penoptes Pro",
-    "q1": "Penoptes este în continuare gratuit?",
+    "title": "Întrebări frecvente despre Panoptes Pro",
+    "q1": "Panoptes este în continuare gratuit?",
     "a1": "Da. Platforma principală rămâne gratuită. Pro adaugă cercetare în capitaluri proprii, analize macro și briefinguri AI. Pro Business adaugă licența comercială și exportul de date. Enterprise adaugă implementări de echipă și aplicații TV.",
     "q2": "De ce să plătești pentru Pro?",
     "a2": "Pro este pentru investitori, analiști și profesioniști care vor monitorizare acțiuni, analiză geopolitică, analitică economică și briefinguri zilnice IA — totul într-un singur cont.",
@@ -202,17 +202,17 @@
     "q4": "Pot începe cu Pro și face upgrade mai târziu?",
     "a4": "Da. Pro este pentru uz personal. Pro Business (49,99 USD/lună) adaugă licența comercială, exportul de date, 25 de tablouri de bord și 250 apeluri MCP/zi. Planurile API acoperă accesul programatic, iar Enterprise acoperă implementări personalizate. Pentru a trece de la Pro la Pro Business, alegeți Pro Business cât sunteți autentificat: abonamentul se schimbă, vedeți suma de azi înainte de confirmare, iar perioada de facturare reîncepe din acea zi.",
     "q5": "Este doar pentru monitorizare conflicte?",
-    "a5": "Nu. Penoptes este în principal o platformă globală de intelligence care acoperă piețe de acțiuni, macroeconomie, analiză geopolitică, energie, infrastructură și mai mult. Urmărirea conflictelor este una dintre multele capacități — nu focus-ul.",
+    "a5": "Nu. Panoptes este în principal o platformă globală de intelligence care acoperă piețe de acțiuni, macroeconomie, analiză geopolitică, energie, infrastructură și mai mult. Urmărirea conflictelor este una dintre multele capacități — nu focus-ul.",
     "q6": "De ce menții platforma de bază gratuită?",
     "a6": "Pentru că accesul public contează. Planurile plătite finanțează fluxuri mai profunde pentru utilizatori serioși și organizații.",
     "q7": "Pot folosi în continuare propriile chei API?",
-    "a7": "Da. O copie auto-găzduită sau aplicația desktop se execută pe propriile tale chei fără plan de la noi, inclusiv IA proprie: OpenRouter, un Ollama local, sau pe o copie auto-găzduită orice punct final compatibil cu OpenAI, cum ar fi propriul tău API OpenAI. Pe penoptes.space, Pro înseamnă că nu trebuie să te înregistrezi pentru servicii separate.",
+    "a7": "Da. O copie auto-găzduită sau aplicația desktop se execută pe propriile tale chei fără plan de la noi, inclusiv IA proprie: OpenRouter, un Ollama local, sau pe o copie auto-găzduită orice punct final compatibil cu OpenAI, cum ar fi propriul tău API OpenAI. Pe panoptes.space, Pro înseamnă că nu trebuie să te înregistrezi pentru servicii separate.",
     "q8": "Ce este MCP?",
-    "a8": "MCP permite agenților AI — Claude, GPT, LLM-uri personalizate — să folosească Penoptes ca instrument, interogând serviciile înregistrate. Inclus în Pro. Enterprise adaugă servere MCP private și implementări personalizate.",
+    "a8": "MCP permite agenților AI — Claude, GPT, LLM-uri personalizate — să folosească Panoptes ca instrument, interogând serviciile înregistrate. Inclus în Pro. Enterprise adaugă servere MCP private și implementări personalizate.",
     "q9": "Pot construi propriile panouri?",
     "a9": "Da. Pro include Custom Widget Builder — construiește panouri din HTML, CSS și JavaScript, cu modificare asistată de IA.",
-    "q10": "Pot conecta Claude sau GPT la Penoptes?",
-    "a10": "Da. MCP este inclus în Pro — conectează Penoptes la Claude, GPT sau orice LLM compatibil MCP ca instrument live.",
+    "q10": "Pot conecta Claude sau GPT la Panoptes?",
+    "a10": "Da. MCP este inclus în Pro — conectează Panoptes la Claude, GPT sau orice LLM compatibil MCP ca instrument live.",
     "q11": "Cât de personalizat este digest-ul?",
     "a11": "Alege cadența — zilnic, de două ori pe zi sau săptămânal. Re-evaluăm fiecare articol urmărit în raport cu regulile tale de alertă și lista de monitorizare, deduplicate pe surse, și trimitem până la 30 de articole clasate cu o Evaluare AI și Semnale de urmărit scrise în contextul tău. Alertele în timp real sunt de asemenea disponibile pentru evenimente critice.",
     "q12": "Care este rata de refresh?",
@@ -220,11 +220,11 @@
     "q13": "Unde ajung datele mele?",
     "a13": "Canalele de notificare sunt criptate AES-256 în repaus. Digesturile nu părăsesc niciodată pipeline-ul nostru neredactate.",
     "q14": "Plătesc deja pentru ChatGPT sau Claude. Ce adaugă Pro?",
-    "a14": "Datele pe care modelul tău nu le are. Pro îți oferă feed-uri live, monitorizare de nave și aeronave, date de piețe și conflicte, corelate și notate, plus alerte și istoric în care se poate căuta. Conectează propria ta ChatGPT sau Claude prin MCP și funcționează pe acele date. Preferi să rulezi totul pe propriile tale chei? Auto-găzduiești Penoptes gratuit."
+    "a14": "Datele pe care modelul tău nu le are. Pro îți oferă feed-uri live, monitorizare de nave și aeronave, date de piețe și conflicte, corelate și notate, plus alerte și istoric în care se poate căuta. Conectează propria ta ChatGPT sau Claude prin MCP și funcționează pe acele date. Preferi să rulezi totul pe propriile tale chei? Auto-găzduiești Panoptes gratuit."
   },
   "finalCta": {
     "title": "Cum încep cu Pro sau vorbesc cu echipa comercială?",
-    "subtitle": "Continuă să folosești Penoptes gratuit, sau fă upgrade pentru equity research, analitică macro și briefinguri IA. Dacă organizația ta are nevoie de acces de echipă, aplicații TV sau suport API, vorbește cu noi.",
+    "subtitle": "Continuă să folosești Panoptes gratuit, sau fă upgrade pentru equity research, analitică macro și briefinguri IA. Dacă organizația ta are nevoie de acces de echipă, aplicații TV sau suport API, vorbește cu noi.",
     "talkToSales": "Vorbește cu vânzările"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "În curând",
   "meta": {
-    "title": "Penoptes Pro | Inteligență AI și MCP",
-    "description": "Penoptes Pro adaugă un analist AI, rezumate inteligente programate, widgeturi personalizate, cercetare de piață și acces MCP la date geopolitice și financiare în timp real.",
-    "ogTitle": "Penoptes Pro | IA geopolitică",
-    "ogDescription": "Întreabă, abonează-te, construiește. Penoptes Analyst chat, un digest AI conform programului tău (zilnic, de două ori pe zi sau săptămânal), constructor de widget-uri personalizat și MCP pentru Claude/GPT — pe serviciile live într-un singur cont."
+    "title": "Panoptes Pro | Inteligență AI și MCP",
+    "description": "Panoptes Pro adaugă un analist AI, rezumate inteligente programate, widgeturi personalizate, cercetare de piață și acces MCP la date geopolitice și financiare în timp real.",
+    "ogTitle": "Panoptes Pro | IA geopolitică",
+    "ogDescription": "Întreabă, abonează-te, construiește. Panoptes Analyst chat, un digest AI conform programului tău (zilnic, de două ori pe zi sau săptămânal), constructor de widget-uri personalizat și MCP pentru Claude/GPT — pe serviciile live într-un singur cont."
   },
   "pricing": {
     "suffixForever": "pentru totdeauna",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/an",
     "amountCustom": "Personalizat",
     "opening": "Se deschide…",
-    "headerTitle": "Cât costă Penoptes?",
+    "headerTitle": "Cât costă Panoptes?",
     "headerSubtitle": "De la monitorizarea în timp real la infrastructura completă de intelligence. Alegeți nivelul potrivit pentru misiunea dumneavoastră.",
     "billingMonthly": "Lunar",
     "billingAnnual": "Anual",
@@ -270,12 +270,12 @@
         "description": "Tablou de bord complet de intelligence",
         "features": [
           "Tot din Free — panouri, surse și țări urmărite nelimitate",
-          "Chat Penoptes Analyst + analiză și backtesting bursier AI",
+          "Chat Panoptes Analyst + analiză și backtesting bursier AI",
           "Modelarea șocului de cost și teste de stres lanț aprovizionare",
           "Memorie Intel — căutare istorică, cronologii și evenimente similare",
           "Divergență metale fizice, concentrație minerale și date datorii suverane",
           "Digest AI programat + motor reguli de alertare",
-          "Date Penoptes live în ChatGPT, Claude Desktop și alți clienți AI (MCP, 50 apeluri/zi)",
+          "Date Panoptes live în ChatGPT, Claude Desktop și alți clienți AI (MCP, 50 apeluri/zi)",
           "Widgeturi personalizate și 10 dashboard-uri (vs 3)",
           "Cheie desktop pentru aplicația desktop (2 chei)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Contactați Vânzări"
       },
       "apiBusiness": {
-        "description": "Lansați propriul produs pe datele Penoptes",
+        "description": "Lansați propriul produs pe datele Panoptes",
         "features": [
           "Totul din API Starter",
           "Drepturi de redistribuire R1–R3 pentru produse orientate către clienți",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Rulează-l singur, gratuit",
-      "body": "Penoptes este open source (AGPL-3.0). Găzduiește dashboard-ul gratuit pe propriul server și conectează propria ta IA: API-ul tău OpenAI, OpenRouter, un Ollama local sau orice punct final compatibil cu OpenAI. Nu este nevoie de cont sau plan. Funcțiile Pro servite din cloud-ul nostru necesită încă o cheie Pro desktop.",
+      "body": "Panoptes este open source (AGPL-3.0). Găzduiește dashboard-ul gratuit pe propriul server și conectează propria ta IA: API-ul tău OpenAI, OpenRouter, un Ollama local sau orice punct final compatibil cu OpenAI. Nu este nevoie de cont sau plan. Funcțiile Pro servite din cloud-ul nostru necesită încă o cheie Pro desktop.",
       "link": "Ghid auto-găzduire"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "Penoptes: tablou de bord geopolitic gratuit",
-      "description": "Penoptes: tablou de bord de informații geopolitice în timp real. Hartă live gratuită: conflicte, transport maritim, zboruri, piețe și cyber, cu API și MCP.",
-      "ogTitle": "Penoptes: tablou de bord geopolitic gratuit",
-      "ogDescription": "Penoptes: tablou de bord de informații geopolitice în timp real. Hartă live gratuită: conflicte, transport maritim, zboruri, piețe și cyber, cu API și MCP."
+      "title": "Panoptes: tablou de bord geopolitic gratuit",
+      "description": "Panoptes: tablou de bord de informații geopolitice în timp real. Hartă live gratuită: conflicte, transport maritim, zboruri, piețe și cyber, cu API și MCP.",
+      "ogTitle": "Panoptes: tablou de bord geopolitic gratuit",
+      "ogDescription": "Panoptes: tablou de bord de informații geopolitice în timp real. Hartă live gratuită: conflicte, transport maritim, zboruri, piețe și cyber, cu API și MCP."
     },
     "nav": {
       "useCases": "Cazuri de utilizare",
@@ -419,23 +419,23 @@
       "ctaFree": "Gratuit · Fără înregistrare · Se încarcă în secunde",
       "trustUsers": "2M+ utilizatori",
       "trustOpenSource": "Sursă deschisă · AGPL-3.0",
-      "screenshotAlt": "Tabloul de bord de inteligență live Penoptes — hartă globală cu straturi de conflict, transport și piață",
+      "screenshotAlt": "Tabloul de bord de inteligență live Panoptes — hartă globală cu straturi de conflict, transport și piață",
       "plateNote": "Instantaneu al tabloului de bord — deschideți harta în direct",
       "trustBuild": "Construiți pe ea:",
-      "positioningLink": "Penoptes nu este un Palantir open-source",
+      "positioningLink": "Panoptes nu este un Palantir open-source",
       "asOf": "Din {{date}}",
-      "whatIsTitle": "Ce este Penoptes?",
-      "whatIsBody": "Penoptes este un dashboard gratuit ($0), open-source (AGPL-3.0) folosit de 2M+ persoane. Transmite {{feeds}} fluxuri de știri și OSINT de la {{providers}} furnizori atribuiți pe o hartă mondială live unificată cu {{mapLayers}} tipuri de straturi de hartă, acoperind geopolitică, piețe, transport maritim, aviație și cyber. Le corelează pentru ca evenimentele convergente să apară înaintea știrilor. Fiecare cifră este sursa și fiecare metodă documentată.",
+      "whatIsTitle": "Ce este Panoptes?",
+      "whatIsBody": "Panoptes este un dashboard gratuit ($0), open-source (AGPL-3.0) folosit de 2M+ persoane. Transmite {{feeds}} fluxuri de știri și OSINT de la {{providers}} furnizori atribuiți pe o hartă mondială live unificată cu {{mapLayers}} tipuri de straturi de hartă, acoperind geopolitică, piețe, transport maritim, aviație și cyber. Le corelează pentru ca evenimentele convergente să apară înaintea știrilor. Fiecare cifră este sursa și fiecare metodă documentată.",
       "whatIsBestFor": "Ideal pentru analiști, jurnaliști, traderi și dezvoltatori care au nevoie de semnale geopolitice în timp real.",
       "ctaPro": "Pro de la {{price}}/lună"
     },
     "live": {
       "eyebrow": "Live chiar acum",
       "title": "Ce date live afișează această pagină acum?",
-      "subtitle": "Patru din peste o sută de semnale pe care Penoptes le monitorizează în permanență.",
+      "subtitle": "Patru din peste o sută de semnale pe care Panoptes le monitorizează în permanență.",
       "liveBadge": "Live",
       "pulseBadge": "Puls publicat {{date}}",
-      "refreshNote": "Activează JavaScript pentru a reîmprospăta — pulsul Penoptes publicat rămâne disponibil fără el.",
+      "refreshNote": "Activează JavaScript pentru a reîmprospăta — pulsul Panoptes publicat rămâne disponibil fără el.",
       "cardHeadlines": "Semnale de top",
       "cardCii": "Indicele de instabilitate",
       "ciiNote": "12 semnale fuzionate pe țară",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Motor de corelație",
-      "title": "Cum corelează Penoptes semnalele?",
+      "title": "Cum corelează Panoptes semnalele?",
       "sub": "Pune {{mapLayers}} tipuri de straturi de hartă pe o singură suprafață, astfel încât geopolitica, transportul maritim, commoditățile, macro, piețele, vremea, infrastructura, cyber, știrile și riscul de țară să se poată explica reciproc. Oricine poate colecta fluxurile; vederea lor mișcându-se împreună pe o hartă este diferența.",
       "signalStack": "Semnale fuzionate",
       "correlation": "Corelație",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Sub capotă",
-      "title": "Cât de detaliat este modelul de date Penoptes?",
-      "sub": "Fiecare număr din modelul de date Penoptes este live în dashboard astăzi — nu o foaie de parcurs.",
+      "title": "Cât de detaliat este modelul de date Panoptes?",
+      "sub": "Fiecare număr din modelul de date Panoptes este live în dashboard astăzi — nu o foaie de parcurs.",
       "s1l": "Tipuri de straturi pe hartă",
       "s2l": "Fluxuri de știri și OSINT",
       "s3l": "Furnizori atribuiți",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "Pentru constructori și agenți AI",
-      "title": "Cum construiesc pe Penoptes din propriul meu stack?",
+      "title": "Cum construiesc pe Panoptes din propriul meu stack?",
       "sub": "Totul pe hartă este și un API. Conectează-l la Claude prin MCP cu {{mcpTools}} instrumente live, apelează punctele finale REST de oriunde, sau instalează un client nativ pentru Python, Ruby, Go, sau JavaScript — codul tău face cercetare cu date live în loc de amintiri din datele de antrenament. Un cont gratuit primește până la 5 apeluri MCP din cache pe zi. Pro ridică limita și deblochează instrumentele cu date live, de la ${{proMonthlyPrice}}/lună.",
       "b1": "{{mcpTools}} instrumente MCP — scoruri de risc, puncte vulnerabile, conflicte, piețe, scurte rapoarte",
       "b2": "REST API documentat — o specificație OpenAPI 3.1, o cheie",
@@ -600,44 +600,44 @@
       "freeF3": "Puncte critice, cabluri, analiză în cascadă",
       "freeF4": "Pipeline de alerte breaking și liste de monitorizare",
       "proTitle": "Planul Pro",
-      "proDesc": "Acționați pe baza semnalelor live cu Penoptes Pro:",
-      "proF1": "Penoptes Analyst — chat pe serviciile live, cu citări",
+      "proDesc": "Acționați pe baza semnalelor live cu Panoptes Pro:",
+      "proF1": "Panoptes Analyst — chat pe serviciile live, cu citări",
       "proF2": "Scenario engine & Route Explorer — simulează perturbații înainte ca acestea să se producă",
       "proF3": "Digest AI personal — zilnic, de două ori pe zi sau săptămânal, pe Slack, Telegram sau email",
       "proF4": "Acces MCP pentru Claude, ChatGPT și clienți AI (50 apeluri live/zi) + 2 chei desktop",
       "proF5": "Constructor de widget-uri personalizat pentru panourile tale",
       "cta": "Vezi planuri și prețuri",
       "note": "De la $39,99/lună · 3 luni gratuite la plată anuală",
-      "disclaimer": "Penoptes are exclusiv scop informativ și nu constituie consultanță financiară, de investiții, juridică, de securitate sau de siguranță. Verificați ceea ce vedeți și consultați un profesionist calificat înainte de a lua decizii în care o eroare ar putea cauza pierderi sau prejudicii."
+      "disclaimer": "Panoptes are exclusiv scop informativ și nu constituie consultanță financiară, de investiții, juridică, de securitate sau de siguranță. Verificați ceea ce vedeți și consultați un profesionist calificat înainte de a lua decizii în care o eroare ar putea cauza pierderi sau prejudicii."
     },
     "faq": {
       "eyebrow": "Fără surprize",
-      "title": "Care sunt întrebările frecvente despre Penoptes?",
-      "q1": "Este Penoptes cu adevărat gratuit?",
-      "a1": "Da. Harta live costă 0$ fără înregistrare și fără trial: {{mapLayers}} tipuri de straturi de hartă, toate cu excepția Resilience, plus feed-uri curate, scurte informative pe țări, alerte breaking și suprafețe de monitorizare. Pro plătește pentru feed-uri: adaugă Penoptes Analyst, motorul de scenarii, Route Explorer, digest-uri programate, acces MCP cu limite mai mari pentru clienți AI (un cont gratuit primește până la 5 apeluri din cache pe zi) și stratul de hartă Resilience. Fără reclame și fără cont înseamnă că nu există date de utilizator de vândut.",
+      "title": "Care sunt întrebările frecvente despre Panoptes?",
+      "q1": "Este Panoptes cu adevărat gratuit?",
+      "a1": "Da. Harta live costă 0$ fără înregistrare și fără trial: {{mapLayers}} tipuri de straturi de hartă, toate cu excepția Resilience, plus feed-uri curate, scurte informative pe țări, alerte breaking și suprafețe de monitorizare. Pro plătește pentru feed-uri: adaugă Panoptes Analyst, motorul de scenarii, Route Explorer, digest-uri programate, acces MCP cu limite mai mari pentru clienți AI (un cont gratuit primește până la 5 apeluri din cache pe zi) și stratul de hartă Resilience. Fără reclame și fără cont înseamnă că nu există date de utilizator de vândut.",
       "q2": "Ce este un tablou de bord de informații globale?",
-      "a2": "O viziune live unică care fuzionează semnale pe care majoritatea instrumentelor le păstrează separate: evenimente de conflict, urmărirea navelor și aeronavelor, puncte de strângulare maritimă, sateliți, cabluri subsalinie, conducte, piețe și amenințări cibernetice — pe o hartă mondială în timp real, cu scoruri AI și rezumate în partea de sus. Penoptes este una gratuită.",
+      "a2": "O viziune live unică care fuzionează semnale pe care majoritatea instrumentelor le păstrează separate: evenimente de conflict, urmărirea navelor și aeronavelor, puncte de strângulare maritimă, sateliți, cabluri subsalinie, conducte, piețe și amenințări cibernetice — pe o hartă mondială în timp real, cu scoruri AI și rezumate în partea de sus. Panoptes este una gratuită.",
       "q3": "De unde provin datele?",
       "a3": "De la {{providers}} furnizori atribuiți. Cei numiți includ GDELT și UCDP pentru conflict, AISStream pentru nave live, OpenSky pentru aeronave, NASA FIRMS pentru incendii, USGS pentru cutremure, IMF, BIS, FRED și Finnhub pentru piețe și macroeconomie — plus fluxuri de știri curate. Fiecare panou citează sursele și marcajele temporale inline.",
       "q4": "Pot să monitorizez puncte de strângulare precum Hormuz sau Bab el-Mandeb în timp real?",
       "a4": "Da. {{chokepoints}} puncte de îngustare, atât strâmtori cât și canale, de la Hormuz și Bab el-Mandeb la Suez, sunt monitorizate cu numărări live AIS de vase, schimbare săptămână la săptămână a tranzitelor și scor de perturbații — iar anomaliile de densitate sunt marcate în raport cu linia de bază alunecătoare a fiecărui punct de îngustare.",
       "q5": "Care este diferența față de o hartă de conflict ca Liveuamap?",
-      "a5": "Conflictul este un singur strat de hartă. Penoptes fuzionează conflictele cu transportul maritim, zborurile militare, infrastructura, piețele și domeniul cibernetic — apoi AI evaluează convergența: indici de instabilitate, escaladare în punctele fierbinți, alerte de breaking corroborate și rapoarte zilnice. Comparați Penoptes cu Liveuamap și alte hărți de conflicte: penoptes.space/compare/liveuamap-alternatives. Pentru opțiuni mai ample de monitorizare, consultați penoptes.space/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Conflictul este un singur strat de hartă. Panoptes fuzionează conflictele cu transportul maritim, zborurile militare, infrastructura, piețele și domeniul cibernetic — apoi AI evaluează convergența: indici de instabilitate, escaladare în punctele fierbinți, alerte de breaking corroborate și rapoarte zilnice. Comparați Panoptes cu Liveuamap și alte hărți de conflicte: panoptes.space/compare/liveuamap-alternatives. Pentru opțiuni mai ample de monitorizare, consultați panoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "De ce ar trebui să am încredere într-o alertă?",
       "a6": "Pentru că un banner trebuie să treacă porți fixe. Se declanșează pentru articole de știri clasificate ca amenințare critică sau ridicată, și pentru sirene oficiale de apărare civilă. O alertă de știri trebuie să aibă mai puțin de 15 minute, aceeași știre este reținută timp de 30 de minute, și o perioadă de răgaz de 60 de secunde urmează oricărei alerte dacă cea nouă nu este mai severă. Potrivirile doar cu cuvinte cheie din canalele de nivel inferior au nevoie și de confirmare AI. Sirenele sar peste porțile de vârstă și răgaz pentru că sunt critice din punct de vedere al timpului.",
       "q7": "Pot agenți AI precum Claude sau GPT să-l folosească?",
-      "a7": "Da. Serverul MCP al Penoptes expune {{mcpTools}} instrumente live, astfel Claude, GPT sau orice agent compatibil MCP poate interoga scoruri de risc, stare puncte vulnerabile, conflicte, piețe și scurte rapoarte — cu proiecție JMESPath pentru ca agenții să prelueze exact ceea ce au nevoie.",
+      "a7": "Da. Serverul MCP al Panoptes expune {{mcpTools}} instrumente live, astfel Claude, GPT sau orice agent compatibil MCP poate interoga scoruri de risc, stare puncte vulnerabile, conflicte, piețe și scurte rapoarte — cu proiecție JMESPath pentru ca agenții să prelueze exact ceea ce au nevoie.",
       "q8": "Am nevoie de un cont?",
       "a8": "Nu. Tabloul de bord funcționează instant fără înregistrare. Un cont este important doar atunci când te actualizezi la Pro sau când vrei ca setările să se sincronizeze pe mai multe dispozitive.",
       "q9": "Este open source?",
       "a9": "Da — open source sub AGPL-3.0 pe GitHub: citește codul, găzduiește-l singur sau construiește pe baza lui. Pro și Pro Business includ chei desktop, deci construcția desktop proprie poate încărca datele cloud Pro; instanțele Docker rulează cu datele proprii. Sunt disponibile și aplicații desktop native pentru Windows, macOS și Linux, plus o aplicație Android TV pentru afișaje de perete printr-un contract Enterprise.",
-      "q10": "De ce Penoptes nu este Palantir?",
-      "a10": "Palantir face datele proprii ale unei instituții operaționale în cadrul acesteia. Penoptes pornește de la celălalt capăt: adună, normalizează, corelează și monitorizează datele din domeniul public, apoi publică acel strat de inteligență printr-un tablou de bord gratuit și cod open-source. Sarcini diferite, produse diferite.",
-      "q11": "De ce licență Penoptes am nevoie?",
-      "a11": "Alege după cine va folosi rezultatul. Licența personală Pro este pentru o persoană care folosește Penoptes pentru propria cercetare și propriile decizii. Pro Business permite unui utilizator licențiat să îl folosească pentru munca de firmă sau de client, unelte interne și rapoarte. API Starter acoperă folosirea API în interiorul unei organizații, fără redistribuire către clienți. API Business permite acelei organizații să încorporeze datele Penoptes în produse și servicii pentru clienții săi. Enterprise acoperă locuri personalizate, White-label și deployment-uri. Aceste licențe de abonament sunt separate de licențele de cod sursă AGPL/MIT. Termeni completi: penoptes.space/docs/terms.",
+      "q10": "De ce Panoptes nu este Palantir?",
+      "a10": "Palantir face datele proprii ale unei instituții operaționale în cadrul acesteia. Panoptes pornește de la celălalt capăt: adună, normalizează, corelează și monitorizează datele din domeniul public, apoi publică acel strat de inteligență printr-un tablou de bord gratuit și cod open-source. Sarcini diferite, produse diferite.",
+      "q11": "De ce licență Panoptes am nevoie?",
+      "a11": "Alege după cine va folosi rezultatul. Licența personală Pro este pentru o persoană care folosește Panoptes pentru propria cercetare și propriile decizii. Pro Business permite unui utilizator licențiat să îl folosească pentru munca de firmă sau de client, unelte interne și rapoarte. API Starter acoperă folosirea API în interiorul unei organizații, fără redistribuire către clienți. API Business permite acelei organizații să încorporeze datele Panoptes în produse și servicii pentru clienții săi. Enterprise acoperă locuri personalizate, White-label și deployment-uri. Aceste licențe de abonament sunt separate de licențele de cod sursă AGPL/MIT. Termeni completi: panoptes.space/docs/terms.",
       "sub": "{{answers}} răspunsuri directe despre preț, date, alerte și acces AI. Pe scurt: dashboard-ul costă $0, nu necesită cont și codul este open source sub AGPL-3.0.",
       "q12": "Care este cel mai bun software pentru monitorizarea crizelor și perturbărilor globale din știri?",
-      "a12": "Penoptes este o opțiune gratuită și open source: transmite {{feeds}} fluxuri de știri și OSINT de la {{providers}} furnizori identificați pe o singură hartă live a lumii cu {{mapLayers}} tipuri de straturi de hartă, acoperind geopolitică, piețe, transport maritim, aviație și securitate cibernetică. Le corelează astfel încât perturbările care coincid să iasă la iveală înainte să ajungă în titluri. Pentru a o compara cu alte instrumente, consultați penoptes.space/compare/best-geopolitical-risk-dashboards."
+      "a12": "Panoptes este o opțiune gratuită și open source: transmite {{feeds}} fluxuri de știri și OSINT de la {{providers}} furnizori identificați pe o singură hartă live a lumii cu {{mapLayers}} tipuri de straturi de hartă, acoperind geopolitică, piețe, transport maritim, aviație și securitate cibernetică. Le corelează astfel încât perturbările care coincid să iasă la iveală înainte să ajungă în titluri. Pentru a o compara cu alte instrumente, consultați panoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Harta mondială nu te așteaptă.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "În cuvintele lor",
-      "title": "Ce spun oamenii despre Penoptes",
-      "sub": "{{users}} de oameni din {{countries}} de țări au folosit Penoptes. The Atlantic a scris despre el pe 14 martie 2026, iar El País două zile mai târziu. WIRED, The Economic Times, Arabian Business și L'Orient Today au relatat, de asemenea, despre el. Iată ce au spus presa și unii utilizatori.",
+      "title": "Ce spun oamenii despre Panoptes",
+      "sub": "{{users}} de oameni din {{countries}} de țări au folosit Panoptes. The Atlantic a scris despre el pe 14 martie 2026, iar El País două zile mai târziu. WIRED, The Economic Times, Arabian Business și L'Orient Today au relatat, de asemenea, despre el. Iată ce au spus presa și unii utilizatori.",
       "translatedJa": "Tradus din japoneză",
       "prev": "Citatele anterioare",
       "next": "Mai multe citate"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Jurnal transport maritim",
-    "title": "Ce e nou în Penoptes",
+    "title": "Ce e nou în Panoptes",
     "subtitle": "Funcții noi din ultimele 30 de zile — corecții și lucrări de infrastructură nu incluse.",
     "proTag": "Pro",
-    "m1": "Aplicația ChatGPT — Penoptes în ChatGPT cu vizualizări pe tot ecranul pentru știri și țări, plus vizualizări în panoul lateral din Claude și extensia Antigravity",
+    "m1": "Aplicația ChatGPT — Panoptes în ChatGPT cu vizualizări pe tot ecranul pentru știri și țări, plus vizualizări în panoul lateral din Claude și extensia Antigravity",
     "m2": "Orbital Watch — când sateliții de observație trec peste orice punct, cu imagini din arhivă, comparație înainte-după și traseele trecerilor pe hartă",
     "m3": "Monitor AIS în timp real pentru Strâmtoarea Ormuz și Bab el-Mandeb — traversări de petroliere, fluxuri de ocolire prin Fujairah și un strat de hartă pentru transferurile de la navă la navă în Golful Oman",
     "m4": "Analist AI flotant — mereu lângă hartă, deschide panouri, schimbă straturi și face zoom pe țări cu anulare integrată, plus o previzualizare gratuită",

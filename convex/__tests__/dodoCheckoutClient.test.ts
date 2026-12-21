@@ -46,7 +46,7 @@ describe("Dodo checkout production client seam", () => {
     });
     const payload: CheckoutSessionPayload = {
       product_cart: [{ product_id: "prod_retry_owner", quantity: 1 }],
-      return_url: "https://penoptes.space/?wm_checkout=return",
+      return_url: "https://panoptes.space/?wm_checkout=return",
     };
 
     const result = await createDodoCheckoutSession(payload);

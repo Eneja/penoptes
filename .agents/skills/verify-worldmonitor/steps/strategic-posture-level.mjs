@@ -20,16 +20,16 @@ export default async function ({ page, base, shot, log, expectVisible }) {
   // and CII scores through the branch's own client code.
   await page.route('**/api/bootstrap**', async (route) => {
     const url = new URL(route.request().url());
-    url.protocol = 'https:'; url.host = 'api.penoptes.space'; url.port = '';
+    url.protocol = 'https:'; url.host = 'api.panoptes.space'; url.port = '';
     url.searchParams.set('public', '1');
-    const response = await fetch(url, { headers: { Origin: 'https://app.penoptes.space', 'User-Agent': 'worldmonitor-verify/1.0' }, signal: AbortSignal.timeout(30_000) });
+    const response = await fetch(url, { headers: { Origin: 'https://app.panoptes.space', 'User-Agent': 'worldmonitor-verify/1.0' }, signal: AbortSignal.timeout(30_000) });
     await route.fulfill({ status: response.status, contentType: 'application/json', body: await response.text() });
   });
 
   await seedProfile(page);
   const width = Number(process.env.WM_VERIFY_WIDTH || 1440);
   await page.setViewportSize({ width, height: width < 600 ? 900 : 1000 });
-  // WM_VERIFY_TARGET=https://app.penoptes.space captures production (the "before").
+  // WM_VERIFY_TARGET=https://app.panoptes.space captures production (the "before").
   await page.goto(`${process.env.WM_VERIFY_TARGET || base}/dashboard`, { waitUntil: 'domcontentloaded' });
   // Production builds carry no VITE_E2E readiness markers; there the panel wait below is the gate.
   if (!process.env.WM_VERIFY_TARGET) await waitForBoot(page, { data: true });

@@ -2,7 +2,7 @@ import { getKeyPrefix } from './redis';
 import { PRO_DAILY_QUOTA_TTL_SECONDS, secondsUntilUtcMidnight } from './pro-mcp-token';
 
 /**
- * Daily uncached Yahoo daily-candle budget for Penoptes Analyst stock technicals.
+ * Daily uncached Yahoo daily-candle budget for Panoptes Analyst stock technicals.
  *
  * This is provider-work, not LLM spend: it must stay independent of
  * `llm:direct-usage` so cancelling a turn before the LLM streams cannot refund

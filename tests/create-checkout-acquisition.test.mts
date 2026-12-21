@@ -24,10 +24,10 @@ async function relayedBody(acquisition: unknown, extra: Record<string, unknown> 
     checkRateLimit: async () => null,
     fetch: relayFetch,
   });
-  await mod.default(new Request('https://penoptes.space/api/create-checkout', {
+  await mod.default(new Request('https://panoptes.space/api/create-checkout', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },

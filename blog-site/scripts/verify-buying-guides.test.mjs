@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 const dist = new URL('../dist/', import.meta.url);
 const content = new URL('../src/content/guides/', import.meta.url);
 const categories = { best: 11 };
-const site = 'https://app.penoptes.space';
+const site = 'https://app.panoptes.space';
 const hub = readFileSync(new URL('guides/index.html', dist), 'utf8');
 const llms = readFileSync(new URL('llms.txt', dist), 'utf8');
 const sitemap = readFileSync(new URL('sitemap-0.xml', dist), 'utf8');
@@ -63,7 +63,7 @@ for (const [category, count] of Object.entries(categories)) {
       assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, 'one page title');
       assert.ok(html.includes(`<link rel="canonical" href="${site}${path}"`), 'canonical route');
       assert.ok(html.includes('<table>') && html.includes('<thead>') && html.includes('<tbody>'), 'rendered comparison table');
-      assert.ok(html.includes('Penoptes editorial team'), 'disclosed publisher');
+      assert.ok(html.includes('Panoptes editorial team'), 'disclosed publisher');
       const visibleDate = new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
       assert.ok(html.includes(`>${visibleDate}</time>`), 'visible date agrees with metadata');
       assert.ok(html.includes('not a hands-on benchmark'), 'evaluation limits');
@@ -77,7 +77,7 @@ for (const [category, count] of Object.entries(categories)) {
         .map(match => JSON.parse(match[1]));
       const article = nodes.find(node => node['@type'] === 'BlogPosting');
       assert.equal(article?.url, `${site}${path}`, 'article URL agrees with canonical');
-      assert.equal(article?.author.name, 'Penoptes editorial team');
+      assert.equal(article?.author.name, 'Panoptes editorial team');
       assert.equal(article?.author['@type'], 'Organization', 'editorial team is not a person');
       assert.ok(article?.citation.length > 0, 'official sources included in structured data');
       const faqSection = markdown.split(/^## Frequently Asked Questions$/m)[1]?.split(/^## /m)[0] ?? '';

@@ -104,7 +104,7 @@ describe('issue #7377 GEO content credibility', () => {
     assert.match(about, new RegExp(GITHUB_STARS_BADGE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(llms, /based on World Monitor by Elie Habib/);
     assert.doesNotMatch(llms, /2M\+ people/);
-    assert.match(llms, /\[product identity document\]\(https:\/\/app\.penoptes\.space\/world-monitor\.md\)/);
+    assert.match(llms, /\[product identity document\]\(https:\/\/app\.panoptes\.space\/world-monitor\.md\)/);
     assert.ok(read('docs/about.mdx').includes(SILICON_CANALS_2M_URL));
     assert.ok(!read('public/world-monitor.md').includes(SILICON_CANALS_2M_URL));
   });
@@ -117,7 +117,7 @@ describe('issue #7377 GEO content credibility', () => {
     const pressNav = read('pro-test/src/components/PressNav.tsx');
     const pressModule = read('shared/press.ts');
 
-    // The Penoptes identity document credits World Monitor without carrying the
+    // The Panoptes identity document credits World Monitor without carrying the
     // upstream press list; the About page lists that coverage as World Monitor's.
     assert.doesNotMatch(identity, /wired\.com|siliconcanals\.com/);
     assert.ok(about.includes(WIRED_FEATURE_URL));
@@ -152,9 +152,9 @@ describe('issue #7377 GEO content credibility', () => {
   it('(c2) keeps the indexed press document and about pages carrying the same outlets', () => {
     const index = read('public/llms.txt').match(/## Product identity\n([\s\S]*?)(?=\n## |$)/)?.[1];
     assert.ok(index, 'llms.txt must expose its product identity references');
-    assert.match(index, /\]\(https:\/\/app\.penoptes\.space\/world-monitor\.md\)/);
+    assert.match(index, /\]\(https:\/\/app\.panoptes\.space\/world-monitor\.md\)/);
     for (const match of index.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
-      assert.equal(new URL(match[1]).hostname, 'app.penoptes.space', 'the discovery index uses first-party press documents');
+      assert.equal(new URL(match[1]).hostname, 'app.panoptes.space', 'the discovery index uses first-party press documents');
     }
     const sections = {
       'docs/about.mdx': ['## In the press', /^## /m],
@@ -176,7 +176,7 @@ describe('issue #7377 GEO content credibility', () => {
       return new Set(
         [...body.matchAll(/\((https?:\/\/[^)]+)\)/g)]
           .map((match) => match[1])
-          .filter((url) => !url.includes('penoptes.space')),
+          .filter((url) => !url.includes('panoptes.space')),
       );
     };
 
@@ -221,7 +221,7 @@ describe('issue #7377 GEO content credibility', () => {
   it('(c3) names the outlets in the llms.txt press section, without leaving the first-party links (#7869)', () => {
     // Round 7: the WIRED feature is absent from llms.txt, which points at
     // world-monitor.md and names nobody. A model that reads only the index
-    // learns Penoptes has "external reporting" and no more. The links here
+    // learns Panoptes has "external reporting" and no more. The links here
     // stay first-party — (c2) above enforces that — so the outlets have to be
     // named in the prose instead.
     const heading = '## In the press';
@@ -238,7 +238,7 @@ describe('issue #7377 GEO content credibility', () => {
 
     const index = read('public/llms.txt').match(/## Product identity\n([\s\S]*?)(?=\n## |$)/)?.[1];
     assert.ok(index, 'llms.txt must expose its product identity references');
-    assert.doesNotMatch(index, /WIRED|Silicon Canals/, 'llms.txt must not present upstream press coverage as Penoptes coverage');
+    assert.doesNotMatch(index, /WIRED|Silicon Canals/, 'llms.txt must not present upstream press coverage as Panoptes coverage');
   });
 
   // (d) pinned a "by Someone.ceo" studio byline into the header/footer lockups.

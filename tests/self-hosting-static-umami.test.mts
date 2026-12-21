@@ -15,7 +15,7 @@ import { UMAMI_SCRIPT_TAG } from '../scripts/build-research-reports.mjs';
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const read = (path: string) => readFileSync(join(repoRoot, path), 'utf8');
 
-const TRACKER_RE = /<script[^>]+abacus\.penoptes\.space\/script\.js[^>]*>/;
+const TRACKER_RE = /<script[^>]+abacus\.panoptes\.space\/script\.js[^>]*>/;
 
 const corpusShell = `<!doctype html>
 <html>
@@ -36,7 +36,7 @@ const STATIC_PAGES: Array<[string, string]> = [
 
 describe('VITE_ANALYTICS_ENABLED build switch', () => {
   it('stays off unless the value is exactly true', () => {
-    // Penoptes telemetry is opt-in.
+    // Panoptes telemetry is opt-in.
     assert.equal(isAnalyticsBuildEnabled({}), false);
     assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: undefined }), false);
     assert.equal(isAnalyticsBuildEnabled({ VITE_ANALYTICS_ENABLED: '' }), false);
@@ -50,7 +50,7 @@ describe('Dockerfile build args for the self-hosting switches', () => {
   for (const dockerfile of ['Dockerfile', 'docker/Dockerfile']) {
     it(`${dockerfile} declares every switch before the first frontend build`, () => {
       const source = read(dockerfile);
-      // Penoptes does not build /pro, so the dashboard build is the first frontend build.
+      // Panoptes does not build /pro, so the dashboard build is the first frontend build.
       const firstBuild = source.indexOf('npx vite build');
       assert.ok(firstBuild > 0, `${dockerfile} builds the dashboard`);
       for (const name of SWITCH_ARGS) {
@@ -69,7 +69,7 @@ describe('static pages with a hardcoded Umami tag', () => {
 
     it(`${name} has no Umami tag once stripped and keeps everything else`, () => {
       const stripped = stripUmamiScriptTags(html);
-      assert.doesNotMatch(stripped, /abacus\.penoptes\.space\/script\.js/);
+      assert.doesNotMatch(stripped, /abacus\.panoptes\.space\/script\.js/);
       const removedLines = html.split('\n').filter((line) => !stripped.split('\n').includes(line));
       assert.equal(removedLines.length, 1, `${name}: exactly the tag line is removed`);
       assert.match(removedLines[0], TRACKER_RE);

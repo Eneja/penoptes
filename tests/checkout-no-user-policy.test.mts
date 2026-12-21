@@ -8,7 +8,7 @@ describe('decideNoUserPathOutcome', () => {
     assert.equal(outcome.kind, 'redirect-pro');
     assert.equal(outcome.persist, false);
     if (outcome.kind === 'redirect-pro') {
-      assert.equal(outcome.redirectUrl, 'https://app.penoptes.space/access');
+      assert.equal(outcome.redirectUrl, 'https://app.panoptes.space/access');
     }
   });
 
@@ -32,7 +32,7 @@ describe('runNoUserPath effect sequencing', () => {
   }
 
   it('redirect path navigates and performs NO persistence at all', () => {
-    assert.deepEqual(record(true), ['navigate:https://app.penoptes.space/access']);
+    assert.deepEqual(record(true), ['navigate:https://app.panoptes.space/access']);
   });
 
   it('inline path persists intent AND attempt BEFORE opening sign-in', () => {

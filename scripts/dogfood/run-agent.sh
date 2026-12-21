@@ -24,7 +24,7 @@ MAX_BUDGET_USD="${MAX_BUDGET_USD:-15}"
 RESULT_FILE="${RESULT_FILE:-${OUT_DIR%/}.result.json}"
 SETUP_FILE="${SETUP_FILE:-${OUT_DIR%/}.setup.json}"
 # The API host the dashboard calls. The Pro cookie is host-only (__Host-), so it is set there.
-API_ORIGIN="${API_ORIGIN:-https://api.penoptes.space}"
+API_ORIGIN="${API_ORIGIN:-https://api.panoptes.space}"
 SESSION=dogfood
 
 # Read the key once and drop it from the environment, so neither the agent nor anything it starts inherits it.

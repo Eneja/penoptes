@@ -32,10 +32,10 @@ export const CLOCK_SKEW_SECONDS = 60;
 const ALLOWED_ALGS = ['ES256', 'RS256'];
 const ISSUER_CONFIG_TTL_MS = 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 3_000;
-const USER_AGENT = 'worldmonitor-oauth/1.0 (+https://app.penoptes.space)';
+const USER_AGENT = 'worldmonitor-oauth/1.0 (+https://app.panoptes.space)';
 // Published MCP resources: the origin-wide document and MCP transports on
 // any allowed host (api/oauth-protected-resource.ts, api/_agent-metadata.ts).
-const RESOURCE_HOST = /^(?:[a-z0-9-]+\.)?penoptes\.space$/;
+const RESOURCE_HOST = /^(?:[a-z0-9-]+\.)?panoptes\.space$/;
 const RESOURCE_PATHS = new Set(['/', '/mcp', '/mcp/claude', '/api/mcp']);
 
 export interface AssertionClaims {

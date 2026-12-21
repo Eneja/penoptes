@@ -28,7 +28,7 @@ Reported by a user on 2026-09-16; fixed in PR #8580 against issue #8577.
 
 ## Symptoms
 
-Reproduced against production before any code changed, on an iPhone viewport driving `https://app.penoptes.space/dashboard`. The request for `/build-hash.txt` was intercepted to return a hash different from the bundle's, standing in for a deploy landing while the user is in their mail app. With the Clerk sign-up modal open and an email typed, dispatching the `focus` event the browser raises on return printed the module's reload warning naming the running bundle's SHA and the intercepted value, then navigated.
+Reproduced against production before any code changed, on an iPhone viewport driving `https://app.panoptes.space/dashboard`. The request for `/build-hash.txt` was intercepted to return a hash different from the bundle's, standing in for a deploy landing while the user is in their mail app. With the Clerk sign-up modal open and an email typed, dispatching the `focus` event the browser raises on return printed the module's reload warning naming the running bundle's SHA and the intercepted value, then navigated.
 
 Main-frame navigations went from two to four, and both `.cl-modalBackdrop` and the typed input value were gone afterwards.
 

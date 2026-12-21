@@ -93,7 +93,7 @@ afterEach(() => {
   resetPipelines(); resetStorage(); resetShortages();
 });
 
-describe('country Penoptes Energy hydration', () => {
+describe('country Panoptes Energy hydration', () => {
   it('keeps country assets visible when all Energy measurements are unavailable', async () => {
     const { panel, body } = fixture();
     Reflect.get(panel, 'renderEnergyProfile').call(panel, unavailableEnergy);

@@ -14,7 +14,7 @@ if (!out) {
   process.exit(2);
 }
 
-const url = process.env.WM_HEALTH_URL || 'https://app.penoptes.space/api/health?compact=1';
+const url = process.env.WM_HEALTH_URL || 'https://app.panoptes.space/api/health?compact=1';
 const MAX_SNAPSHOT_AGE_MS = 15 * 60 * 1000;
 
 const res = await fetch(url, {

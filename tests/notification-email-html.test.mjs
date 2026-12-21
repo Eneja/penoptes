@@ -29,7 +29,7 @@ describe('real-time alert email', () => {
 
   it('uses the digest frame: logo, accent bar, footer slot', () => {
     assert.match(out, /android-chrome-192x192\.png/);
-    assert.match(out, /PENOPTES/);
+    assert.match(out, /PANOPTES/);
     assert.match(out, /background: #4ade80; height: 3px/);
     assert.ok(out.includes(UNSUBSCRIBE_SLOT));
   });
@@ -73,8 +73,8 @@ describe('real-time alert email', () => {
     assert.match(out, /<a href="https:\/\/reuters\.com\/world\/asia\/x" rel="noopener" referrerpolicy="strict-origin-when-cross-origin" /);
     assert.ok(!out.includes('noreferrer'));
     // First-party anchors are left as they were.
-    assert.match(out, /<a href="https:\/\/penoptes\.space\/" style=/);
-    const firstParty = html.buildAlertEmailHtml({ ...ALERT, link: 'https://app.penoptes.space/brief/x' });
+    assert.match(out, /<a href="https:\/\/panoptes\.space\/" style=/);
+    const firstParty = html.buildAlertEmailHtml({ ...ALERT, link: 'https://app.panoptes.space/brief/x' });
     assert.ok(!firstParty.includes('referrerpolicy'));
   });
 
@@ -95,7 +95,7 @@ describe('real-time alert email', () => {
     for (const link of ['javascript:alert(1)', 'http://plain.example/x']) {
       const out2 = html.buildAlertEmailHtml({ ...ALERT, link });
       assert.ok(!out2.includes(link), link);
-      assert.match(out2, /href="https:\/\/penoptes\.space\/"/);
+      assert.match(out2, /href="https:\/\/panoptes\.space\/"/);
     }
   });
 
@@ -220,7 +220,7 @@ describe('notification relay email delivery', () => {
     const [email] = sent;
     assert.match(email.text, /Extreme wind warning/);
     assert.match(email.text, /Unsubscribe from alert emails: https:\/\/x\.convex\.site/);
-    assert.match(email.html, /PENOPTES/);
+    assert.match(email.html, /PANOPTES/);
     assert.match(email.html, /Kazakhstan \(KZ\)/);
     assert.match(email.html, />Unsubscribe from alert emails</);
     assert.ok(!email.html.includes(UNSUBSCRIBE_SLOT));
@@ -228,7 +228,7 @@ describe('notification relay email delivery', () => {
 
   // 2026-11-17: a critical alert for an Egypt Independent story arrived with
   // no article link. The link now reaches the email, tagged for the publisher.
-  it('links the article in both parts, tagged as a Penoptes email alert', async () => {
+  it('links the article in both parts, tagged as a Panoptes email alert', async () => {
     sent.length = 0;
     await relay.processEvent({
       eventType: 'rss_alert',

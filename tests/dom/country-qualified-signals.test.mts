@@ -29,7 +29,7 @@ it.each([401, 403])('clears prior observations through the actual MCP HTTP %i ca
   vi.stubGlobal('fetch', vi.fn(async () => new Response('Denied', { status })));
   try {
     const source = await createHostCountryBriefSource(async (_name, args) => {
-      const result = await tool._execute!(args as Record<string, unknown>, 'https://app.penoptes.space', { kind: 'pro', userId: 'controlled-user', mcpTokenId: 'controlled-token' }, { countryPanelCode: 'IR', inboundHostClass: 'www', downstreamOrigin: 'https://app.penoptes.space', downstreamOriginTag: 'controlled' });
+      const result = await tool._execute!(args as Record<string, unknown>, 'https://app.panoptes.space', { kind: 'pro', userId: 'controlled-user', mcpTokenId: 'controlled-token' }, { countryPanelCode: 'IR', inboundHostClass: 'www', downstreamOrigin: 'https://app.panoptes.space', downstreamOriginTag: 'controlled' });
       expect(result).toMatchObject({ state: 'locked' });
       return result;
     });
@@ -44,7 +44,7 @@ describe('qualified country source to rendered view and context', () => {
     const outcomes = qualifiedFixtureOutcomes();
     const envelope = (family: string) => ({ countryCode: 'IR', family, windowIndex: 0, outcomeJson: JSON.stringify(outcomes.find(row => `COUNTRY_SIGNAL_FAMILY_${row.family.toUpperCase()}` === family)) });
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
-      const url = new URL(String(input), 'https://app.penoptes.space');
+      const url = new URL(String(input), 'https://app.panoptes.space');
       return new Response(JSON.stringify(envelope(url.searchParams.get('family')!)), { headers: { 'Content-Type': 'application/json' } });
     }));
     const calls: string[] = [];
@@ -178,7 +178,7 @@ describe('water levels block in the country signals section', () => {
     panel.hide();
   });
 
-  it('labels each source time as the Penoptes fetch, not a reading time', () => {
+  it('labels each source time as the Panoptes fetch, not a reading time', () => {
     const { panel, body } = render(beyond());
     const time = (family: string) => body.querySelector(`.cdp-sources-row[data-family="${family}"] .cdp-sources-time`)?.textContent;
     expect(time('water')).toBe('Fetched 2026-10-18 12:00 UTC');

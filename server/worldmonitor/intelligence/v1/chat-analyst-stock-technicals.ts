@@ -1,5 +1,5 @@
 /**
- * Per-stock technical analysis and derived price-history indicators for Penoptes Analyst
+ * Per-stock technical analysis and derived price-history indicators for Panoptes Analyst
  * (#12097).
  *
  * Uses the same Yahoo daily candle source and `buildTechnicalSnapshot` engine
@@ -91,7 +91,7 @@ export interface AnalystStockTechnicalsResult {
   loaded: boolean;
   /** Resolved symbols attempted, in prompt order. */
   symbols: string[];
-  /** Full section text headed by `Penoptes Data: Stock Technicals`. */
+  /** Full section text headed by `Panoptes Data: Stock Technicals`. */
   text: string;
 }
 
@@ -1087,7 +1087,7 @@ export async function loadAnalystStockTechnicals(
       text: [
         `${DATASET_SECTION_PREFIX}Stock Technicals`,
         'No public stock ticker was resolved from this question or the earlier turn, so live technical indicators could not be computed automatically. Give any relevant company tickers from stable reference knowledge, state plainly which technical indicators could not be computed without resolved tickers, and invite the user to specify ticker symbols or open the Stock Analysis panel.',
-        'In Penoptes: the Stock Analysis panel.',
+        'In Panoptes: the Stock Analysis panel.',
       ].join('\n'),
     };
   }
@@ -1239,7 +1239,7 @@ export async function loadAnalystStockTechnicals(
   if (omittedCount > 0) {
     lines.push(`Note: computed live technicals for the first ${MAX_STOCK_TECHNICAL_SYMBOLS} tickers (${omittedCount} additional ticker${omittedCount === 1 ? '' : 's'} omitted for response latency; open the Stock Analysis panel for the rest).`);
   }
-  lines.push('In Penoptes: the Stock Analysis panel.');
+  lines.push('In Panoptes: the Stock Analysis panel.');
 
   return {
     loaded: loadedCount > 0,

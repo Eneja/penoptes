@@ -469,7 +469,7 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
       : `Keep following ${name}. An access code lets you follow unlimited countries.`;
     const link = doc.createElement('a');
     link.className = 'wm-lifecycle-primary';
-    link.href = 'https://app.penoptes.space/access';
+    link.href = 'https://app.panoptes.space/access';
     link.textContent = 'Enter access code';
     link.setAttribute('data-umami-event', 'lifecycle-d0-follow-pro-click');
     section.append(benefit, link);
@@ -847,7 +847,7 @@ function createTrialConfirmSection(options: TrialConfirmOptions, shell: OverlayS
       proLink.className = 'wm-lifecycle-primary';
       // Absolute, and opened like the other upgrade links, so the desktop
       // app (tauri://localhost) reaches the public plans page.
-      proLink.href = `https://app.penoptes.space/access`;
+      proLink.href = `https://app.panoptes.space/access`;
       proLink.addEventListener('click', (event) => {
         event.preventDefault();
         void openExternalUrl(proLink.href);

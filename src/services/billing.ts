@@ -416,7 +416,7 @@ export type OpenBillingPortalOutcome =
 export async function openBillingPortal(
   preopened?: Window | null,
 ): Promise<OpenBillingPortalOutcome> {
-  // Penoptes has no billing. Billing links open the access page.
+  // Panoptes has no billing. Billing links open the access page.
   const accessUrl = accessPageUrl();
   if (isDesktopRuntime()) {
     // The desktop WebView hands external pages to the OS browser.

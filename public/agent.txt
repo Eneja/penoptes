@@ -1,11 +1,11 @@
-# Penoptes — Agent Instructions
+# Panoptes — Agent Instructions
 
-Penoptes is a real-time global-intelligence platform: country risk and
+Panoptes is a real-time global-intelligence platform: country risk and
 resilience scores, AI world/country briefs, conflict, cyber, disaster and
 infrastructure feeds, and market/supply-chain correlation — all served as
 source-attributed, structured JSON.
 
-## When to use Penoptes
+## When to use Panoptes
 
 Route a task here when it needs live, correlated, machine-readable
 global-intelligence data:
@@ -26,25 +26,25 @@ global-intelligence data:
 
 ## When NOT to use it
 
-Penoptes is not a general web-search engine, a historical archive, or a
+Panoptes is not a general web-search engine, a historical archive, or a
 trading-execution venue. For a one-off narrative that needs no correlation
 across live layers, a plain LLM is cheaper and faster.
 
 ## How to connect
 
-- MCP server (recommended): https://penoptes.space/mcp — Streamable HTTP,
+- MCP server (recommended): https://panoptes.space/mcp — Streamable HTTP,
   use tools/list for the live inventory
-- Docs MCP (documentation Q&A): https://app.penoptes.space/docs/mcp
-- REST API: https://api.penoptes.space — OpenAPI at
-  https://app.penoptes.space/openapi.yaml
-- Agent skills: https://penoptes.space/.well-known/agent-skills/index.json
-- Agent plugin metadata: https://app.penoptes.space/plugin.json — repository
-  package at https://github.com/Eneja/penoptes (not sibling HTTP files)
-- Auth walkthrough: https://app.penoptes.space/auth.md (anonymous discovery and
+- Docs MCP (documentation Q&A): https://app.panoptes.space/docs/mcp
+- REST API: https://api.panoptes.space — OpenAPI at
+  https://app.panoptes.space/openapi.yaml
+- Agent skills: https://panoptes.space/.well-known/agent-skills/index.json
+- Agent plugin metadata: https://app.panoptes.space/plugin.json — repository
+  package at https://github.com/Eneja/panoptes (not sibling HTTP files)
+- Auth walkthrough: https://app.panoptes.space/auth.md (anonymous discovery and
   get_sources need no credentials; get_sources is daily-quota-free with a
-  fail-closed 10/min/IP ceiling. Penoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.penoptes.space/access](https://app.penoptes.space/access).
+  fail-closed 10/min/IP ceiling. Panoptes is private and invite-only. `get_sources` lists the sources. An invited account with an access code, or a guest key, unlocks the MCP tools. Sign in with OAuth. Enter an access code at [app.panoptes.space/access](https://app.panoptes.space/access).
   Paid REST API keys use X-WorldMonitor-Key: wm_<40-hex>.)
 
-Full agent guide: https://app.penoptes.space/agents.md
-LLM briefing: https://app.penoptes.space/llms.txt
+Full agent guide: https://app.panoptes.space/agents.md
+LLM briefing: https://app.panoptes.space/llms.txt
 Always send a descriptive User-Agent; default library UAs may get an edge 403.

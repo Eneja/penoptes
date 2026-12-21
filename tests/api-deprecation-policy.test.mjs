@@ -13,8 +13,8 @@ import handler from '../api/not-found.ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const DEPRECATION_TEST_KEY = 'deprecation-policy-test-operator-key';
-const htmlPolicyUrl = 'https://app.penoptes.space/docs/api-versioning';
-const staticPolicyUrl = 'https://app.penoptes.space/api-versioning.md';
+const htmlPolicyUrl = 'https://app.panoptes.space/docs/api-versioning';
+const staticPolicyUrl = 'https://app.panoptes.space/api-versioning.md';
 
 describe('REST API versioning and deprecation policy', () => {
   it('keeps the policy discoverable from the OpenAPI generator and source bundle', () => {
@@ -88,7 +88,7 @@ describe('REST API versioning and deprecation policy', () => {
     assert.equal(
       apiLink,
       `<${staticPolicyUrl}>; rel="deprecation"; type="text/markdown"`,
-      '/api/(.*) must use the absolute www policy URL so api.penoptes.space callers do not follow a root-relative 404',
+      '/api/(.*) must use the absolute www policy URL so api.panoptes.space callers do not follow a root-relative 404',
     );
   });
 });
@@ -131,23 +131,23 @@ describe('deprecation policy Link on live API handlers', () => {
     ]);
 
     process.env.WORLDMONITOR_VALID_KEYS = DEPRECATION_TEST_KEY;
-    const ok = await gateway(new Request('https://penoptes.space/api/seismology/v1/list-earthquakes', {
+    const ok = await gateway(new Request('https://panoptes.space/api/seismology/v1/list-earthquakes', {
       headers: { 'X-WorldMonitor-Key': DEPRECATION_TEST_KEY },
     }));
     assert.equal(ok.status, 200);
     assert.match(ok.headers.get('link') ?? '', /rel="deprecation"/);
     assert.match(ok.headers.get('link') ?? '', /api-versioning\.md/);
 
-    const options = await gateway(new Request('https://penoptes.space/api/seismology/v1/list-earthquakes', {
+    const options = await gateway(new Request('https://panoptes.space/api/seismology/v1/list-earthquakes', {
       method: 'OPTIONS',
-      headers: { Origin: 'https://penoptes.space' },
+      headers: { Origin: 'https://panoptes.space' },
     }));
     assert.equal(options.status, 204);
     assert.match(options.headers.get('link') ?? '', /rel="deprecation"/);
   });
 
   it('unmatched /api catch-all 404s advertise the same policy Link', async () => {
-    const res = await handler(new Request('https://penoptes.space/api/definitely-missing'));
+    const res = await handler(new Request('https://panoptes.space/api/definitely-missing'));
     assert.equal(res.status, 404);
     assert.match(res.headers.get('link') ?? '', /rel="deprecation"/);
     assert.match(res.headers.get('link') ?? '', /api-versioning\.md/);

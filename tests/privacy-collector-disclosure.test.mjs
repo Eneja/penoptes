@@ -38,7 +38,7 @@ const COLLECTOR_CALL_SITES = [
 // host -> how the privacy policy must account for it.
 const DISCLOSED_COLLECTOR_HOSTS = new Map([
   ['cdn.debugbear.com', /DebugBear/],
-  ['abacus.penoptes.space', /Umami/],
+  ['abacus.panoptes.space', /Umami/],
 ]);
 
 /**
@@ -138,9 +138,9 @@ const SERVER_SUBPROCESSORS = [
   },
   {
     name: /Mintlify/,
-    proof: 'server/_shared/penoptes-docs.ts',
-    pattern: /separate Penoptes Mintlify project/,
-    why: 'serves penoptes.space/docs, including the privacy policy itself',
+    proof: 'server/_shared/panoptes-docs.ts',
+    pattern: /separate Panoptes Mintlify project/,
+    why: 'serves panoptes.space/docs, including the privacy policy itself',
   },
 ];
 

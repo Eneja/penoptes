@@ -80,7 +80,7 @@ afterEach(() => {
 });
 async function request(hex = '000001', session = true, path = PATH) {
   const cookie = session ? { Cookie: `wm-session=${(await issueSessionToken()).token}` } : {};
-  return gateway(new Request(`https://penoptes.space${path}?icao24=${hex}`, { headers: { 'x-real-ip': '192.0.2.47', ...cookie } }), { waitUntil: () => {} });
+  return gateway(new Request(`https://panoptes.space${path}?icao24=${hex}`, { headers: { 'x-real-ip': '192.0.2.47', ...cookie } }), { waitUntil: () => {} });
 }
 
 test('production route has the 30/min fail-closed registration', () => {

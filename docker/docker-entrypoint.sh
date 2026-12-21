@@ -1,5 +1,5 @@
 #!/bin/sh
 set -e
-export API_UPSTREAM="${API_UPSTREAM:-https://api.penoptes.space}"
+export API_UPSTREAM="${API_UPSTREAM:-https://api.panoptes.space}"
 envsubst '${API_UPSTREAM}' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
 exec nginx -g "daemon off;"

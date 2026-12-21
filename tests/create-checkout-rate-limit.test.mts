@@ -50,10 +50,10 @@ it('limits checkout sessions per authenticated user before the relay', async () 
     },
   });
 
-  const requestFor = (ip: string, idempotencyKey?: string) => new Request('https://penoptes.space/api/create-checkout', {
+  const requestFor = (ip: string, idempotencyKey?: string) => new Request('https://panoptes.space/api/create-checkout', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
       'x-real-ip': ip,
@@ -61,7 +61,7 @@ it('limits checkout sessions per authenticated user before the relay', async () 
     },
     body: JSON.stringify({
       productId: 'pdt_pro_monthly',
-      returnUrl: 'https://penoptes.space/?wm_checkout=return',
+      returnUrl: 'https://panoptes.space/?wm_checkout=return',
     }),
   });
 
@@ -123,15 +123,15 @@ it('limits checkout sessions per client IP across accounts before the relay', as
       return Response.json({ url: 'https://billing.test/checkout' });
     },
   });
-  const requestFrom = (ip: string) => new Request('https://penoptes.space/api/create-checkout', {
+  const requestFrom = (ip: string) => new Request('https://panoptes.space/api/create-checkout', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
       'x-real-ip': ip,
     },
-    body: JSON.stringify({ productId: 'pdt_pro_monthly', returnUrl: 'https://penoptes.space/?wm_checkout=return' }),
+    body: JSON.stringify({ productId: 'pdt_pro_monthly', returnUrl: 'https://panoptes.space/?wm_checkout=return' }),
   });
 
   const { CHECKOUT_PER_IP_RATE_POLICY } = await import('../server/_shared/rate-limit.ts');

@@ -67,9 +67,9 @@ test('shouldSampleWebVital defaults to the configured rate and Math.random', () 
 
 test('sanitizeWebVitalUrl redacts query strings and caps malformed URLs', () => {
   assert.equal(
-    sanitizeWebVitalUrl('https://api.penoptes.space/api/bootstrap?tier=fast&wms=secret#frag'),
-    'https://api.penoptes.space/api/bootstrap?[redacted]',
+    sanitizeWebVitalUrl('https://api.panoptes.space/api/bootstrap?tier=fast&wms=secret#frag'),
+    'https://api.panoptes.space/api/bootstrap?[redacted]',
   );
-  assert.equal(sanitizeWebVitalUrl('https://penoptes.space/assets/main.js'), 'https://penoptes.space/assets/main.js');
+  assert.equal(sanitizeWebVitalUrl('https://panoptes.space/assets/main.js'), 'https://panoptes.space/assets/main.js');
   assert.equal(sanitizeWebVitalUrl(`http://[bad?${'x'.repeat(220)}`), 'http://[bad');
 });

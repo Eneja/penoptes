@@ -69,8 +69,8 @@ function harness(responses: Array<() => Response | Promise<Response>>): Harness 
 // A route in neither ENDPOINT_ENTITLEMENTS nor PREMIUM_RPC_PATHS that the
 // legacy-bearer gate still 503s (3 events / 30d — all `user_api_key`, so those
 // particular callers never reach this wrapper; see the header).
-const NON_PREMIUM_TARGET = 'https://api.penoptes.space/api/conflict/v1/list-ucdp-events';
-const PREMIUM_TARGET = 'https://api.penoptes.space/api/economic/v1/list-global-tenders';
+const NON_PREMIUM_TARGET = 'https://api.panoptes.space/api/conflict/v1/list-ucdp-events';
+const PREMIUM_TARGET = 'https://api.panoptes.space/api/economic/v1/list-global-tenders';
 
 describe('withBillingVerificationRetry', () => {
   it('retries an unverifiable-entitlement 503 once and returns the recovered response', async () => {
@@ -142,7 +142,7 @@ describe('withBillingVerificationRetry', () => {
     // read a body or take a wait.
     const h = harness([() => fakeRes(200)]);
 
-    const res = await h.fetch('https://api.penoptes.space/api/news/v1/list-headlines');
+    const res = await h.fetch('https://api.panoptes.space/api/news/v1/list-headlines');
     assert.equal(res.status, 200);
     assert.equal(h.calls(), 1);
     assert.deepEqual(h.slept, []);

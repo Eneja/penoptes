@@ -1,5 +1,5 @@
 /**
- * The names Penoptes Analyst recognizes in a dashboard command. Panel names and map
+ * The names Panoptes Analyst recognizes in a dashboard command. Panel names and map
  * layer labels come from the catalogs (shared/dashboard-vocabulary.generated.ts)
  * and country names from shared/country-mention.js. A name matches only as a
  * whole phrase, so "Market Implications" can never fall back to "Markets".

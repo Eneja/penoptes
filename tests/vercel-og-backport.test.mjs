@@ -98,7 +98,7 @@ it('renders the installed OG package in an Edge runtime without Node modules or 
     /Wasm code generation disallowed by embedder/,
   );
   const png = await vm.evaluate(`(async () => {
-    const response = new og.ImageResponse({ type: 'div', props: { children: 'Penoptes' } });
+    const response = new og.ImageResponse({ type: 'div', props: { children: 'Panoptes' } });
     return new Uint8Array(await response.arrayBuffer());
   })()`);
   assert.deepEqual(Array.from(png.slice(0, 8)), [137, 80, 78, 71, 13, 10, 26, 10]);

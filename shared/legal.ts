@@ -67,15 +67,15 @@ export const LEGAL_FOOTER_LINKS: ReadonlyArray<{ label: string; path: string }> 
  * whitespace collapsed, so editorial notes do not force a version bump.
  */
 export const LEGAL_DOCUMENT_DIGESTS: Readonly<Record<string, string>> = {
-  'docs/eula.mdx': '7d051a4e19c908bbe71c823436a88ebc5c224d1f814547b20ac02568b174a079',
-  'docs/terms.mdx': '6e38dd76a5bb413b318eaff266edf61bcb3e535d76ffda06520243acb82f206f',
-  'docs/dpa.mdx': '22a6e02a9e5b3d1d68c1d181eb823baa2d2e0a2ad73838039c6b5c0799f61b69',
-  'docs/privacy.mdx': '1c59d70753ab2339778bed6d629c0b878ae2579b7b231834a82a4c41e4fa89e7',
+  'docs/eula.mdx': '4d1468cb78406ec986d3b65155bc736ff1028440c4b29d1fc25f11c0a4cef664',
+  'docs/terms.mdx': 'b346533df63b964519a4260b09717a8584a05528c2627fd615803422fc2486be',
+  'docs/dpa.mdx': '1a1c2a9418fe84dbf5a90ba1401267fadceca8743664a0b33071edd435e23714',
+  'docs/privacy.mdx': '6658e162f93c9f70ea2f838d911575d08cd577034da1081d7c1eaca9b26cb8b2',
 };
 
 /** Where the text behind any recorded version can be read back. */
 export function legalHistoryUrl(docPath: string): string {
-  return `https://github.com/Eneja/penoptes/commits/main/${docPath}`;
+  return `https://github.com/Eneja/panoptes/commits/main/${docPath}`;
 }
 
 /**

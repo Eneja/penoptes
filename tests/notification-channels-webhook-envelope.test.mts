@@ -47,10 +47,10 @@ function proShapedEntitlements() {
 }
 
 function makeSetChannelRequest(webhookEnvelope: string, channelType = 'slack'): Request {
-  return new Request('https://penoptes.space/api/notification-channels', {
+  return new Request('https://panoptes.space/api/notification-channels', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },

@@ -1,6 +1,6 @@
 ---
 title: "Platform Endpoints"
-description: "Bootstrap, health, version, cache-purge, and user-preference endpoints — the plumbing every Penoptes client talks to on startup and cleanup."
+description: "Bootstrap, health, version, cache-purge, and user-preference endpoints — the plumbing every Panoptes client talks to on startup and cleanup."
 ---
 
 These endpoints are not part of a domain RPC service — they sit at the root of the API surface and handle platform concerns.
@@ -14,7 +14,7 @@ Single round-trip hydration for the dashboard. Returns **all bootstrap-registere
 - **Auth**: browser `wm-session` cookie, `X-WorldMonitor-Key`, or the `X-Api-Key` alias. User-issued keys are validated for current API access.
 - **Anonymous weather**: `?keys=weatherAlerts` is public **only when no API key header is sent**. If you attach `X-WorldMonitor-Key` / `X-Api-Key`, the request is fully validated even for weather — a malformed key returns `401`, a key without current API access returns `403`. Callers that always send a key must send a valid, entitled key (or omit the header to use the anonymous weather path). This URL is `no-store`, which is what makes that contract hold at the edge as well as the origin: nothing caches it, so an invalid key can never be answered by a warm anonymous entry.
 - **Public weather**: `?keys=weatherAlerts&public=1` is the CDN-cached weather read. Like `?tier=fast&public=1`, it returns the same shared seed payload to every caller and ignores any credentials you attach — a CDN hit precedes auth, so the marker is what lets the response be cached safely. Prefer it for high-volume anonymous reads; use the bare URL when you need your key validated.
-- **Server-to-server**: call `https://api.penoptes.space/api/bootstrap` directly with `X-WorldMonitor-Key: wm_...`. There is no separate gateway host, token exchange, activation step, or IP allow-list requirement for this endpoint.
+- **Server-to-server**: call `https://api.panoptes.space/api/bootstrap` directly with `X-WorldMonitor-Key: wm_...`. There is no separate gateway host, token exchange, activation step, or IP allow-list requirement for this endpoint.
 - **Cache**: only the explicitly-marked `?...&public=1` URLs are shared-cacheable, because only they answer every caller identically. `?tier=fast&public=1` / `?tier=slow&public=1` use browser `max-age=60` / `max-age=300` and CDN `s-maxage=600` / `s-maxage=7200`. Single-key public URLs: on-demand keys (`?keys=<onDemandName>&public=1`) inherit the slow profile — browser `max-age=300`, CDN `s-maxage=7200` — unless the key declares its own, which every key published more often than that shield does: `ukmtoIncidents` (browser `max-age=60`, CDN `s-maxage=60`), `gridDisruptionClock` (browser `max-age=60`, CDN `s-maxage=300`), `correlationCards` (browser `max-age=60`, CDN `s-maxage=300`), `notamAirspace` (browser `max-age=60`, CDN `s-maxage=300`), `hyperliquidFlow` (browser `max-age=60`, CDN `s-maxage=300`), `chinaDecisionSignals` (browser `max-age=60`, CDN `s-maxage=900`), `canadaRoads` (browser `max-age=60`, CDN `s-maxage=900`), `albertaRoads` (browser `max-age=60`, CDN `s-maxage=900`), `manitobaRoads` (browser `max-age=60`, CDN `s-maxage=900`), `marketCorrelationSeries` (browser `max-age=60`, CDN `s-maxage=900`), `imdCycloneMarine` (browser `max-age=60`, CDN `s-maxage=900`), `cyberIncidents` (browser `max-age=300`, CDN `s-maxage=1500`), `bcOpen511` (browser `max-age=60`, CDN `s-maxage=1800`), `flightDelays` (browser `max-age=60`, CDN `s-maxage=1800`), `climateNews` (browser `max-age=60`, CDN `s-maxage=1800`), `liveVideoResolved` (browser `max-age=300`, CDN `s-maxage=1800`), `ucdpEvents` (browser `max-age=300`, CDN `s-maxage=1800`), and `forecasts` (browser `max-age=300`, CDN `s-maxage=3600`); `?keys=weatherAlerts&public=1` uses `Cache-Control: public, s-maxage=600, stale-while-revalidate=120, stale-if-error=900` with the fast-tier CDN shield. Everything else — key-authenticated, session-authenticated, the unmarked `?tier=...` URLs, and the anonymous `?keys=weatherAlerts` path — uses `Cache-Control: no-store` and emits no CDN cache headers. That split is deliberate: a CDN hit precedes auth, so a URL whose answer depends on credentials must never be cacheable.
 - **Rate limit**: user API key validation on this endpoint has a fail-closed fixed 60 s per-IP pre-validation limit of 600 attempts, separate from the default API sliding-window limiter.
 - **Shape**: `{ "data": { "earthquakes": ..., "outages": ..., "marketQuotes": ... }, "missing": [] }` — ~40+ unwrapped seeded-domain payloads nested under `data`, plus a `missing` list for cache keys not present in Redis.
@@ -30,13 +30,13 @@ provenance; see [China Decision Signals](/china-decision-signals).
 
 ### `GET /api/version`
 
-Returns the latest **GitHub Release** of `Eneja/penoptes`. Used by the desktop app to detect a newer published release and prompt the user to update. It is **not** the currently-deployed Vercel commit.
+Returns the latest **GitHub Release** of `Eneja/panoptes`. Used by the desktop app to detect a newer published release and prompt the user to update. It is **not** the currently-deployed Vercel commit.
 
 ```json
 {
   "version": "2.6.7",
   "tag": "v2.6.7",
-  "url": "https://github.com/Eneja/penoptes/releases/tag/v2.6.7",
+  "url": "https://github.com/Eneja/panoptes/releases/tag/v2.6.7",
   "prerelease": false
 }
 ```
@@ -165,7 +165,7 @@ Settings-UI revocation of one Pro MCP token. Requires a Clerk session; the user 
 
 ## Operational endpoints
 
-These anonymous internal-operations surfaces are not part of the public API contract. `/api/analytics-health` and `/api/correlation-runtime-mode` are origin-gated to Penoptes origins (other origins get a plain `403 Forbidden`). `/api/security/report` is the bounded, wildcard-CORS exception described below.
+These anonymous internal-operations surfaces are not part of the public API contract. `/api/analytics-health` and `/api/correlation-runtime-mode` are origin-gated to Panoptes origins (other origins get a plain `403 Forbidden`). `/api/security/report` is the bounded, wildcard-CORS exception described below.
 
 ### `POST /api/security/report`
 
@@ -183,7 +183,7 @@ Read-only control-plane switch: returns `{"mode": "legacy"|"exact"|"fuzzy"}` tel
 
 ### `GET /api/download?platform=<id>&variant=<id>`
 
-Redirects to the matching asset on the latest GitHub release of `Eneja/penoptes`. Returns `302` to the asset URL on success, or `302` to [releases/latest](https://github.com/Eneja/penoptes/releases/latest) on any failure (unknown platform, no match, GitHub error).
+Redirects to the matching asset on the latest GitHub release of `Eneja/panoptes`. Returns `302` to the asset URL on success, or `302` to [releases/latest](https://github.com/Eneja/panoptes/releases/latest) on any failure (unknown platform, no match, GitHub error).
 
 **`platform`** (required, exact string):
 
@@ -199,10 +199,10 @@ Redirects to the matching asset on the latest GitHub release of `Eneja/penoptes`
 **`variant`** (optional): `full`, `world`, `tech`, `finance`, `commodity`, `energy`, `happy`.
 
 One desktop binary ships and every variant is selected in-app after install, so
-each supported value resolves to the same Penoptes asset for the requested
+each supported value resolves to the same Panoptes asset for the requested
 platform — the parameter records which variant the caller came from, it does not
 select a different download. An unrecognized value redirects to
-[releases/latest](https://github.com/Eneja/penoptes/releases/latest)
+[releases/latest](https://github.com/Eneja/panoptes/releases/latest)
 without calling GitHub. Omitting `variant` resolves the same way a supported value does —
 the identity filter applies on every path, so a release carrying a stray asset that merely
 matches the platform suffix never wins.
@@ -213,7 +213,7 @@ Caches the 302 for 5 minutes (`s-maxage=300`, `stale-while-revalidate=60`, `stal
 
 Lets an agent report a bug, a missing capability, bad data, or a security concern. No key is needed, and REST callers are always treated as anonymous. Send `kind` (`bug`, `missing_capability`, `data_quality`, or `security`), `summary` (up to 300 characters), and optionally `surface` (a tool name or API path, even one that does not exist yet), `expected`, `actual`, `requestId` (the failing call's `x-vercel-id`), and `clientName`. The response returns a `reportId`.
 
-Credentials and email addresses are redacted before storage, so do not rely on sending them. A human reads every report, and nothing is acted on automatically. For `kind: security` the response adds `advisoryUrl`. Send exploit details through that private [advisory form](https://github.com/Eneja/penoptes/security/advisories/new), not here. Bodies over 24 KB return 413. See [rate limits](/usage-rate-limits) for the per-IP budget. Part of `FeedbackService`.
+Credentials and email addresses are redacted before storage, so do not rely on sending them. A human reads every report, and nothing is acted on automatically. For `kind: security` the response adds `advisoryUrl`. Send exploit details through that private [advisory form](https://github.com/Eneja/panoptes/security/advisories/new), not here. Bodies over 24 KB return 413. See [rate limits](/usage-rate-limits) for the per-IP budget. Part of `FeedbackService`.
 
 ### `POST /api/leads/v1/submit-contact`
 

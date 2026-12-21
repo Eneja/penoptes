@@ -111,7 +111,7 @@ function hosts(sent: Sent[]): string[] {
 }
 
 const ctxFor = (path: string, userId?: string, extraHeaders: Record<string, string> = {}) => ({
-  request: new Request(`https://penoptes.space${path}`, {
+  request: new Request(`https://panoptes.space${path}`, {
     headers: { ...(userId ? { 'x-user-id': userId } : {}), ...extraHeaders },
   }),
   pathParams: {},

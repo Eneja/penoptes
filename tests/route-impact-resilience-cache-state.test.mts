@@ -33,7 +33,7 @@ after(() => {
 });
 
 test('an outer Route Impact cache hit overlays the current education-state score', async () => {
-  const request = new Request('https://penoptes.space/api/supply-chain/v1/get-route-impact', {
+  const request = new Request('https://panoptes.space/api/supply-chain/v1/get-route-impact', {
     headers: { 'X-WorldMonitor-Key': 'route-impact-test-key' },
   });
   const req = { fromIso2: 'US', toIso2: 'FR', hs2: '27' };
@@ -109,7 +109,7 @@ test('legacy partner identity is consistent in lane and top-product fields', asy
     }],
     fetchedAt: '2026-09-01T00:00:00.000Z',
   }, 86_400);
-  const request = new Request('https://penoptes.space/api/supply-chain/v1/get-route-impact', {
+  const request = new Request('https://panoptes.space/api/supply-chain/v1/get-route-impact', {
     headers: { 'X-WorldMonitor-Key': 'route-impact-test-key' },
   });
   const result = await routeImpact.getRouteImpact({ request } as never, { fromIso2: 'US', toIso2: 'JP', hs2: '28' });
@@ -125,7 +125,7 @@ test('getRouteImpact returns comtradeSource=unavailable across repeated and conc
     throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
   };
   try {
-    const request = new Request('https://penoptes.space/api/supply-chain/v1/get-route-impact', {
+    const request = new Request('https://panoptes.space/api/supply-chain/v1/get-route-impact', {
       headers: { 'X-WorldMonitor-Key': 'route-impact-test-key' },
     });
     const [first, concurrent] = await Promise.all([
@@ -144,7 +144,7 @@ test('getRouteImpact returns comtradeSource=unavailable across repeated and conc
 
 test('getRouteImpact treats legacy __WM_NEG__ sentinel as unavailable instead of spreading string', async () => {
   sidecarCacheSet(ROUTE_IMPACT_KEY('US', 'HN', '27'), '__WM_NEG__', 120);
-  const request = new Request('https://penoptes.space/api/supply-chain/v1/get-route-impact', {
+  const request = new Request('https://panoptes.space/api/supply-chain/v1/get-route-impact', {
     headers: { 'X-WorldMonitor-Key': 'route-impact-test-key' },
   });
   const result = await routeImpact.getRouteImpact({ request } as never, { fromIso2: 'US', toIso2: 'HN', hs2: '27' });
@@ -173,7 +173,7 @@ test('getRouteImpact returns comtradeSource=lazy without negative-caching when a
     }), { status: 200 });
   };
   try {
-    const request = new Request('https://penoptes.space/api/supply-chain/v1/get-route-impact', {
+    const request = new Request('https://panoptes.space/api/supply-chain/v1/get-route-impact', {
       headers: { 'X-WorldMonitor-Key': 'route-impact-test-key' },
     });
     const blockingCall = routeImpact.getRouteImpact({ request } as never, { fromIso2: 'US', toIso2: 'AL', hs2: '27' });
@@ -213,7 +213,7 @@ test('getCountryChokepointIndex returns empty exposures when bilateral products 
     throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
   };
   try {
-    const request = new Request('https://penoptes.space/api/supply-chain/v1/get-country-chokepoint-index', {
+    const request = new Request('https://panoptes.space/api/supply-chain/v1/get-country-chokepoint-index', {
       headers: { 'X-WorldMonitor-Key': 'route-impact-test-key' },
     });
     const result = await getCountryChokepointIndex({ request } as never, { iso2: 'PA', hs2: '27' });

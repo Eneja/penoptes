@@ -1,12 +1,12 @@
 ---
-title: "Penoptes access"
-description: "Penoptes is private and invite-only. Access comes from an account access code or a guest key issued by a superadmin."
-canonical: "https://app.penoptes.space/access"
+title: "Panoptes access"
+description: "Panoptes is private and invite-only. Access comes from an account access code or a guest key issued by a superadmin."
+canonical: "https://app.panoptes.space/access"
 ---
 
-# Access - Penoptes
+# Access - Panoptes
 
-Penoptes is private and invite-only. It has no paid plans, prices, checkout, or billing portal.
+Panoptes is private and invite-only. It has no paid plans, prices, checkout, or billing portal.
 
 ## Ways to get access
 
@@ -14,6 +14,6 @@ Penoptes is private and invite-only. It has no paid plans, prices, checkout, or 
 - **Guest key:** a superadmin issues guest keys that unlock Pro panels and AI in one browser, including the Resilience map layer.
 - **Invitation:** sign-up is invite-only. A superadmin sends invitations to new accounts.
 
-Enter an access code or guest key at https://app.penoptes.space/access.
+Enter an access code or guest key at https://app.panoptes.space/access.
 
 A superadmin can revoke an access code, a guest key, or an account's access.

@@ -185,7 +185,7 @@ describe('api/mcp.ts — MCP 2026-07-28 era detection and validation', () => {
 
   // Calls the handler in process, for tests that stub globalThis.fetch.
   async function invoke(body, headers, path = '/mcp') {
-    const res = await handler(new Request(`https://penoptes.space${path}`, {
+    const res = await handler(new Request(`https://panoptes.space${path}`, {
       method: 'POST', headers, body: JSON.stringify(body),
     }), deps);
     const text = await res.text();
@@ -718,7 +718,7 @@ describe('api/mcp.ts — MCP 2026-07-28 era detection and validation', () => {
     });
 
     it('keeps the 410 migration answer for a valid modern request on a product alias host', async () => {
-      const res = await handler(new Request('https://tech.penoptes.space/mcp', {
+      const res = await handler(new Request('https://tech.panoptes.space/mcp', {
         method: 'POST',
         headers: modernHeaders('server/discover'),
         body: JSON.stringify(modernBody(22, 'server/discover')),
@@ -1135,7 +1135,7 @@ describe('api/mcp/modern.ts — era recorded on the usage object', () => {
   }
 
   function req(headers) {
-    return new Request('https://penoptes.space/mcp', { method: 'POST', headers });
+    return new Request('https://panoptes.space/mcp', { method: 'POST', headers });
   }
 
   it('defaults to legacy', async () => {

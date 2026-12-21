@@ -7,7 +7,7 @@
 // production still returned `cf-cache-status: DYNAMIC` on 14/14 sampled routes.
 // The reason is a zone-level cache rule named "Bypass cache - WWW documents"
 // that sets `cache: false` for every extensionless/HTML path on
-// app.penoptes.space. Origin headers never get a vote once a cache rule has
+// app.panoptes.space. Origin headers never get a vote once a cache rule has
 // declared the response ineligible, so no vercel.json change can fix it — only a
 // later rule in the same phase, which is what scripts/cloudflare-cache-rule.mjs
 // generates.
@@ -195,7 +195,7 @@ function retiredEntryRule(overrides = {}) {
     id: 'entry-id',
     ref: 'www_entry_html_origin_cache',
     description: 'WWW entry HTML - use origin CDN cache headers',
-    expression: '(http.host eq "app.penoptes.space" and http.request.method eq "GET" and http.request.uri.path in {"/" "/dashboard"} and http.request.uri.query eq "")',
+    expression: '(http.host eq "app.panoptes.space" and http.request.method eq "GET" and http.request.uri.path in {"/" "/dashboard"} and http.request.uri.query eq "")',
     action: 'set_cache_settings',
     action_parameters: { cache: true, browser_ttl: { mode: 'respect_origin' }, edge_ttl: { mode: 'bypass_by_default' } },
     enabled: true,
@@ -739,7 +739,7 @@ describe('cloudflare corpus cache rule', () => {
       action: 'set_cache_settings',
       action_parameters: { cache: true, edge_ttl: { mode: 'bypass_by_default' } },
       enabled: true,
-      expression: '(http.host eq "app.penoptes.space" and http.request.uri.path in {"/" "/dashboard"} and http.request.uri.query eq "")',
+      expression: '(http.host eq "app.panoptes.space" and http.request.uri.path in {"/" "/dashboard"} and http.request.uri.query eq "")',
     };
     const plan = planApply([bypass, stray, { ...rule, id: 'mine' }], rule);
     assert.equal(plan.op, 'blocked');
@@ -755,7 +755,7 @@ describe('cloudflare corpus cache rule', () => {
     // A cache-disabling earlier rule is the bypass this rule exists to override, never a blocker.
     assert.equal(planApply([bypass, { ...stray, action_parameters: { cache: false } }, { ...rule, id: 'mine' }], rule).op, 'none');
     // A claimant scoped to another host cannot match a www URL.
-    const elsewhere = { ...stray, expression: '(http.host eq "maps.penoptes.space" and http.request.uri.path eq "/")' };
+    const elsewhere = { ...stray, expression: '(http.host eq "maps.panoptes.space" and http.request.uri.path eq "/")' };
     assert.equal(planApply([bypass, elsewhere, { ...rule, id: 'mine' }], rule).op, 'none');
     // A retired rule is deleted, not reported as a claimant.
     const retiring = planApply([bypass, retiredEntryRule(), { ...rule, id: 'mine' }], rule);
@@ -772,9 +772,9 @@ describe('cloudflare corpus cache rule', () => {
     // literals.
     const writers = [
       { id: 'static', description: 'Static assets - WWW use cache-control', expression: '(starts_with(http.request.uri.path, "/assets/")) or (starts_with(http.request.uri.path, "/map-styles/")) or (starts_with(http.request.uri.path, "/data/")) or (starts_with(http.request.uri.path, "/textures/")) or (starts_with(http.request.uri.path, "/pro/assets/")) or (starts_with(http.request.uri.path, "/favico/")) or (starts_with(http.request.uri.path, "/blog/_astro/"))' },
-      { id: 'api', description: 'API - api.penoptes.space use cache-control', expression: '(http.host eq "api.penoptes.space") and\n(http.request.method eq "GET") and\nstarts_with(http.request.uri.path, "/api/") and\nnot starts_with(http.request.uri.path, "/api/health")' },
-      { id: 'proxy', description: 'Proxy - proxy.penoptes.space use cache-control', expression: '(http.host eq "proxy.penoptes.space") and\n(http.request.method eq "GET")' },
-      { id: 'maps', description: ' maps.penoptes.space', expression: '(http.host eq " maps.penoptes.space")' },
+      { id: 'api', description: 'API - api.panoptes.space use cache-control', expression: '(http.host eq "api.panoptes.space") and\n(http.request.method eq "GET") and\nstarts_with(http.request.uri.path, "/api/") and\nnot starts_with(http.request.uri.path, "/api/health")' },
+      { id: 'proxy', description: 'Proxy - proxy.panoptes.space use cache-control', expression: '(http.host eq "proxy.panoptes.space") and\n(http.request.method eq "GET")' },
+      { id: 'maps', description: ' maps.panoptes.space', expression: '(http.host eq " maps.panoptes.space")' },
       { id: 'blog', description: 'Blog', expression: '(http.request.uri.path wildcard r"/blog/og/*") or (http.request.uri.path wildcard r"/blog/images/*") or (http.request.uri.path wildcard r"/blog/_astro/*")' },
     ].map((entry) => ({ ...entry, action: 'set_cache_settings', action_parameters: { cache: true }, enabled: true }));
     const diff = diffLiveRuleset([...writers, { ...rule, id: 'mine' }], rule);
@@ -1057,7 +1057,7 @@ describe('cloudflare cache rule runner', () => {
   it('accepts CLOUDFLARE_ALL_ACCESS_TOKEN when it is the only token', async () => {
     const rule = buildCorpusCacheRule();
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '1', rules: [{ ...rule, id: 'managed-id' }] }),
     ]);
     const code = await runCloudflareCacheRule(['--check'], {
@@ -1080,7 +1080,7 @@ describe('cloudflare cache rule runner', () => {
     delete legacy.ref;
     const renamed = { ...rule, id: 'managed-id', description: 'renamed in dashboard' };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '3', rules: [renamed, legacy] }),
     ]);
     const stderr = outputSink();
@@ -1110,7 +1110,7 @@ describe('cloudflare cache rule runner', () => {
       enabled: true,
     };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '4', rules: [managed, later] }),
       cloudflareResponse({ ...rule, id: 'managed-id' }),
       cloudflareResponse({ id: 'ruleset-id', version: '5', rules: [later, { ...rule, id: 'managed-id' }] }),
@@ -1143,7 +1143,7 @@ describe('cloudflare cache rule runner', () => {
     // Cloudflare echoes the default ref (the id) back; that must read as current.
     const adopted = { ...rule, id: 'legacy-id', ref: 'legacy-id' };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '8', rules: [legacy] }),
       cloudflareResponse(adopted),
       cloudflareResponse({ id: 'ruleset-id', version: '9', rules: [adopted] }),
@@ -1185,7 +1185,7 @@ describe('cloudflare cache rule runner', () => {
     };
     const after = { ...live, expression: rule.expression };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '59', rules: [bypass, live] }),
       cloudflareResponse(after),
       cloudflareResponse({ id: 'ruleset-id', version: '60', rules: [bypass, after] }),
@@ -1212,7 +1212,7 @@ describe('cloudflare cache rule runner', () => {
     const rule = buildCorpusCacheRule();
     const other = { id: 'other-id', description: 'unrelated', action: 'skip', enabled: true };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '1', rules: [other] }),
       cloudflareResponse({ ...rule, id: 'managed-id' }),
       cloudflareResponse({ id: 'ruleset-id', version: '2', rules: [other, { ...rule, id: 'managed-id' }] }),
@@ -1244,7 +1244,7 @@ describe('cloudflare cache rule runner', () => {
     const live = { ...rule, id: 'corpus-id', ref: 'corpus-id', expression: '(http.host eq "the #7747 expression")' };
     const claimed = { ...live, expression: rule.expression };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [bypass, entry, live] }),
       cloudflareResponse(claimed),
       cloudflareResponse({ id: 'ruleset-id', version: '63', rules: [bypass, entry, claimed] }),
@@ -1271,7 +1271,7 @@ describe('cloudflare cache rule runner', () => {
     const out = stdout.chunks.join('');
     assert.match(
       out,
-      /retiring "WWW entry HTML - use origin CDN cache headers" \(entry-id\): \(http\.host eq "app\.penoptes\.space"/,
+      /retiring "WWW entry HTML - use origin CDN cache headers" \(entry-id\): \(http\.host eq "app\.panoptes\.space"/,
       'the deleted expression is logged: it is recorded nowhere else once it is gone',
     );
     assert.match(out, /applied \(update, retired 1\)/);
@@ -1283,7 +1283,7 @@ describe('cloudflare cache rule runner', () => {
     const entry = retiredEntryRule();
     const managed = { ...rule, id: 'corpus-id' };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '1', rules: [bypass, entry] }),
       cloudflareResponse(managed),
       cloudflareResponse({ id: 'ruleset-id', version: '2', rules: [bypass, entry, managed] }),
@@ -1315,7 +1315,7 @@ describe('cloudflare cache rule runner', () => {
     const entry = retiredEntryRule();
     const managed = { ...rule, id: 'corpus-id' };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [entry, managed] }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [entry, managed] }),
       cloudflareResponse({ id: 'ruleset-id', version: '63', rules: [managed] }),
@@ -1351,11 +1351,11 @@ describe('cloudflare cache rule runner', () => {
     const takenOver = {
       ...entry,
       description: 'Homepage cache (dashboard)',
-      expression: '(http.host eq "app.penoptes.space" and http.request.uri.path eq "/pricing")',
+      expression: '(http.host eq "app.panoptes.space" and http.request.uri.path eq "/pricing")',
       last_updated: '2026-09-06T14:00:00Z',
     };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [entry, managed] }),
       cloudflareResponse({ id: 'ruleset-id', version: '63', rules: [takenOver, managed] }),
     ]);
@@ -1378,7 +1378,7 @@ describe('cloudflare cache rule runner', () => {
     const rule = buildCorpusCacheRule();
     const managed = { ...rule, id: 'corpus-id' };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [retiredEntryRule(), managed] }),
       cloudflareResponse({ id: 'ruleset-id', version: '63', rules: [managed] }),
       cloudflareResponse({ id: 'ruleset-id', version: '63', rules: [managed] }),
@@ -1401,7 +1401,7 @@ describe('cloudflare cache rule runner', () => {
   it('--check goes red on a leftover entry rule alone', async () => {
     const rule = buildCorpusCacheRule();
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [retiredEntryRule(), { ...rule, id: 'corpus-id' }] }),
     ]);
     const stderr = outputSink();
@@ -1421,7 +1421,7 @@ describe('cloudflare cache rule runner', () => {
     const rule = buildCorpusCacheRule();
     const stray = retiredEntryRule({ id: 'stray', ref: 'stray', description: 'Homepage cache (dashboard)' });
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [stray, { ...rule, id: 'corpus-id' }] }),
     ]);
     const stderr = outputSink();
@@ -1442,7 +1442,7 @@ describe('cloudflare cache rule runner', () => {
     const entry = retiredEntryRule();
     const managed = { ...rule, id: 'corpus-id' };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [entry, managed] }),
       cloudflareResponse({ id: 'ruleset-id', version: '62', rules: [entry, managed] }),
       cloudflareResponse(null, { status: 500, success: false, errors: [{ message: 'delete failed' }] }),
@@ -1466,7 +1466,7 @@ describe('cloudflare cache rule runner', () => {
     const rule = buildCorpusCacheRule();
     const edited = { ...rule, id: 'managed-id', expression: '(http.host eq "wrong.example")' };
     const responses = [
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '2', rules: [edited] }),
     ];
     const stderr = outputSink();
@@ -1488,7 +1488,7 @@ describe('cloudflare cache rule runner', () => {
     const rule = buildCorpusCacheRule();
     const edited = { ...rule, id: 'managed-id', expression: '(http.host eq "wrong.example")' };
     const intercepted = interceptedFetch([
-      cloudflareResponse({ id: 'zone-id', name: 'penoptes.space' }),
+      cloudflareResponse({ id: 'zone-id', name: 'panoptes.space' }),
       cloudflareResponse({ id: 'ruleset-id', version: '2', rules: [edited] }),
       cloudflareResponse(null, { status: 500, success: false, errors: [{ message: 'write failed' }] }),
     ]);

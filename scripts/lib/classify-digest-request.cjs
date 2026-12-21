@@ -8,7 +8,7 @@
 // and header contract can execute in tests without importing the boot-on-require
 // relay — same reason as digest-stale-gate.cjs.
 
-const DEFAULT_CLASSIFY_API_HOST = 'api.penoptes.space';
+const DEFAULT_CLASSIFY_API_HOST = 'api.panoptes.space';
 const DEFAULT_CLASSIFY_API_BASE = `https://${DEFAULT_CLASSIFY_API_HOST}`;
 
 function resolveClassifyApiBase(env = process.env) {

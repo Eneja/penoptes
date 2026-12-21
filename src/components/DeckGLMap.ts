@@ -2346,7 +2346,7 @@ export class DeckGLMap {
     // 80-89 (tanker class). Refreshed every 60s; one Map<chokepointId, ...>
     // fetch per layer-tick. renderers: ['deck'] per src/config/map-layer-definitions.ts.
     // Powered by the relay's tankerReports field (added in PR 3 U7 alongside
-    // the existing military-only candidateReports). Penoptes Energy parity-push.
+    // the existing military-only candidateReports). Panoptes Energy parity-push.
     if (mapLayers.liveTankers) {
       // Start (or keep) the refresh loop while the layer is on. The
       // ensure helper handles the "first time on" kick + the 60s

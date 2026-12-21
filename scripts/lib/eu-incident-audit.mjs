@@ -548,7 +548,7 @@ export async function runSyntheticReplayAudit(fixtureData, deps) {
           if (expiredCount > 0) {
             misses.push({
               missClass: MISS_CLASSES.REQUEST_WINDOW_EXCLUSION,
-              evidence: `${expiredCount} seeded event(s) excluded by the request time bounds (separately, penoptes.space GDELT unrest seeds retain ~2h)`,
+              evidence: `${expiredCount} seeded event(s) excluded by the request time bounds (separately, panoptes.space GDELT unrest seeds retain ~2h)`,
             });
           }
 

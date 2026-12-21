@@ -48,7 +48,7 @@ const HAPPY_FEEDS: Record<string, Feed[]> = browserFeeds('happy');
 // Commodity variant feeds
 const COMMODITY_FEEDS: Record<string, Feed[]> = browserFeeds('commodity');
 
-// Energy variant feeds — energy.penoptes.space
+// Energy variant feeds — energy.panoptes.space
 const ENERGY_FEEDS: Record<string, Feed[]> = browserFeeds('energy');
 
 // Variant-aware exports

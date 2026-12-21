@@ -83,7 +83,7 @@ describe('crisis map reading (#11513)', () => {
   });
 
   it('opens the dashboard on the same area with the conflict layers', () => {
-    const params = new URL(crisisMapDashboardPath({ bbox: [22, 44, 41, 53], zoom: 5 }), 'https://app.penoptes.space').searchParams;
+    const params = new URL(crisisMapDashboardPath({ bbox: [22, 44, 41, 53], zoom: 5 }), 'https://app.panoptes.space').searchParams;
     assert.equal(params.get('lat'), '48.5000');
     assert.equal(params.get('lon'), '31.5000');
     assert.equal(params.get('zoom'), '5.00');
@@ -110,7 +110,7 @@ describe('crisis map pages (#11513)', () => {
     const pulsePath = join(outDir, 'pulse.json');
     writeFileSync(pulsePath, JSON.stringify(snapshot));
     try {
-      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space', livePulseSnapshotPath: pulsePath });
+      await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.panoptes.space', livePulseSnapshotPath: pulsePath });
       const read = (path) => readFileSync(join(outDir, path));
       return {
         ukraine: read('crises/ukraine-war/index.html').toString(),
@@ -125,14 +125,14 @@ describe('crisis map pages (#11513)', () => {
   it('puts a dated map above the tracker and says "map" in the title and heading', async () => {
     assert.deepEqual(fixture.crisisMaps, { 'ukraine-war': ukraineMap }, 'the fixture carries the Ukraine reading');
     const { ukraine, syria, image } = await build(fixture);
-    assert.match(ukraine, /<title>Ukraine war map and tracker \d{4} \| Penoptes<\/title>/);
+    assert.match(ukraine, /<title>Ukraine war map and tracker \d{4} \| Panoptes<\/title>/);
     assert.match(ukraine, /<h1>Ukraine war map: what is happening in Ukraine\?<\/h1>/);
     const figure = ukraine.indexOf('data-crisis-map');
     assert.ok(figure > ukraine.indexOf('<h1>') && figure < ukraine.indexOf('class="lede"'), 'the map sits right under the heading');
     assert.match(ukraine, /<img src="\/crises\/ukraine-war\/map-2025-12-31\.webp" width="1200" height="750" alt="Ukraine war map: 2 violent events recorded by UCDP[^"]*" fetchpriority="high"/);
     assert.match(ukraine, /<time datetime="2025-12-02">[^<]+<\/time> to <time datetime="2025-12-31">/);
     assert.match(ukraine, /<time datetime="2026-01-15">/, 'dated by the snapshot capture');
-    assert.match(ukraine, /href="https:\/\/app\.penoptes\.space\/dashboard\?lat=48\.5000&amp;lon=31\.5000&amp;zoom=5\.00&amp;timeRange=all&amp;layers=conflicts%2CucdpEvents"/);
+    assert.match(ukraine, /href="https:\/\/app\.panoptes\.space\/dashboard\?lat=48\.5000&amp;lon=31\.5000&amp;zoom=5\.00&amp;timeRange=all&amp;layers=conflicts%2CucdpEvents"/);
     assert.doesNotMatch(syria, /data-crisis-map/, 'a pilot without a reading keeps its tracker page');
     const { format, width, height } = await sharp(image).metadata();
     assert.deepEqual({ format, width, height }, { format: 'webp', width: 1200, height: 750 });

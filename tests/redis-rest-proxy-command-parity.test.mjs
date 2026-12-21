@@ -691,7 +691,7 @@ describe('Idempotency-Key lock release passes the proxy EVAL allowlist (#12705)'
     try {
       const { beginStandaloneIdempotency } = await import(`../api/_idempotency.js?parity=${Date.now()}`);
       const out = await beginStandaloneIdempotency({
-        request: new Request('https://penoptes.space/api/x', { method: 'POST', body: '{}' }),
+        request: new Request('https://panoptes.space/api/x', { method: 'POST', body: '{}' }),
         pathname: '/api/x',
         scope: 'user:u1',
         idempotencyKey: 'k1',

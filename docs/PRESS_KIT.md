@@ -1,8 +1,8 @@
-# Penoptes: Press Kit & FAQ
+# Panoptes: Press Kit & FAQ
 
-## What Is Penoptes?
+## What Is Panoptes?
 
-Penoptes is a real-time global intelligence dashboard that brings together news, markets, military activity, infrastructure data, and AI-powered analysis into a single, interactive map interface. Think of it as a situational awareness tool that was previously only available to government agencies and large corporations with six-figure OSINT budgets, now accessible to journalists, analysts, researchers, and curious citizens through a web browser or desktop app.
+Panoptes is a real-time global intelligence dashboard that brings together news, markets, military activity, infrastructure data, and AI-powered analysis into a single, interactive map interface. Think of it as a situational awareness tool that was previously only available to government agencies and large corporations with six-figure OSINT budgets, now accessible to journalists, analysts, researchers, and curious citizens through a web browser or desktop app.
 
 The platform provides global coverage through curated news feeds, live news streams, satellite tracking, military flight and naval vessel data, prediction markets, and a registry-backed layer catalog. All of this is visualized on either a photorealistic 3D globe or a flat WebGL map, with AI summarization that distills large headline volumes into actionable intelligence briefs.
 
@@ -12,26 +12,26 @@ The platform provides global coverage through curated news feeds, live news stre
 
 ### The Core Experience
 
-When a user opens Penoptes, they see a globe (or flat map) populated with live data points. Each point represents something happening in the world right now: a military flight over the Black Sea, an earthquake in Turkey, a protest in Nairobi, a cyberattack origin in Eastern Europe, or a spike in GPS jamming near a conflict zone.
+When a user opens Panoptes, they see a globe (or flat map) populated with live data points. Each point represents something happening in the world right now: a military flight over the Black Sea, an earthquake in Turkey, a protest in Nairobi, a cyberattack origin in Eastern Europe, or a spike in GPS jamming near a conflict zone.
 
 Users can toggle the registered map layer types on and off, zoom into regions, click on any event for details, and read AI-generated summaries that connect dots across multiple data streams. A command palette (Cmd+K) provides instant search across countries, layers, and intelligence categories.
 
 ### Specialized Dashboards
 
-Penoptes runs named thematic variants from a single codebase, each tailored to a different audience:
+Panoptes runs named thematic variants from a single codebase, each tailored to a different audience:
 
 | Variant | Domain | Focus |
 |---------|--------|-------|
-| **Penoptes** | penoptes.space | Geopolitics, military, conflicts, infrastructure |
-| **Penoptes Tech** | tech.penoptes.space | AI/ML, startups, cybersecurity, tech ecosystems |
-| **Penoptes Finance** | finance.penoptes.space | Markets, central banks, Gulf FDI, commodities |
-| **Penoptes Commodity** | commodity.penoptes.space | Mining, metals, energy, critical minerals |
-| **Penoptes Good News** | happy.penoptes.space | Good news, conservation, positive global trends |
-| **Energy Monitor** | energy.penoptes.space | Energy security, oil and gas, chokepoints, policy response |
+| **Panoptes** | panoptes.space | Geopolitics, military, conflicts, infrastructure |
+| **Panoptes Tech** | tech.panoptes.space | AI/ML, startups, cybersecurity, tech ecosystems |
+| **Panoptes Finance** | finance.panoptes.space | Markets, central banks, Gulf FDI, commodities |
+| **Panoptes Commodity** | commodity.panoptes.space | Mining, metals, energy, critical minerals |
+| **Panoptes Good News** | happy.panoptes.space | Good news, conservation, positive global trends |
+| **Energy Monitor** | energy.panoptes.space | Energy security, oil and gas, chokepoints, policy response |
 
 ### AI Intelligence Layer
 
-Penoptes uses a multi-tier AI pipeline to process and summarize information:
+Panoptes uses a multi-tier AI pipeline to process and summarize information:
 
 1. **World Brief**: An AI-generated summary of the most significant global events, updated regularly, using a chain of language models that prioritizes speed and cost efficiency.
 2. **AI Deduction**: Users can ask free-text geopolitical questions (e.g., "What are the implications of rising tensions in the South China Sea?") and receive analysis grounded in live headlines.
@@ -45,7 +45,7 @@ Browser-side ML features can run locally using lightweight models, with no data 
 
 ## Where Does the Data Come From?
 
-Penoptes aggregates publicly available data from dozens of sources. No proprietary or classified information is used. Key source categories:
+Panoptes aggregates publicly available data from dozens of sources. No proprietary or classified information is used. Key source categories:
 
 ### News & Media
 
@@ -134,7 +134,7 @@ Penoptes aggregates publicly available data from dozens of sources. No proprieta
 
 ## Who Is It For?
 
-Penoptes serves several audiences:
+Panoptes serves several audiences:
 
 - **Journalists & Newsrooms**: Real-time situational awareness during breaking events. Layer military flights over conflict zones, cross-reference with news feeds and prediction markets.
 - **Security & Risk Analysts**: Country instability scoring (CII), threat classification, infrastructure monitoring, and AI-generated intelligence briefs.
@@ -147,7 +147,7 @@ Penoptes serves several audiences:
 
 ## How Is It Different from Existing Tools?
 
-| Feature | Penoptes | Traditional OSINT Tools | News Aggregators |
+| Feature | Panoptes | Traditional OSINT Tools | News Aggregators |
 |---------|--------------|------------------------|-----------------|
 | Real-time map visualization | Yes (3D globe + flat map) | Often static or delayed | No map |
 | AI summarization | Yes (multi-tier LLM) | Rarely | Basic or none |
@@ -209,7 +209,7 @@ The system identifies emerging crises by blending news clustering, geographic co
 
 ## Availability
 
-- **Web**: Available at penoptes.space and variant subdomains
+- **Web**: Available at panoptes.space and variant subdomains
 - **Desktop**: Native apps for macOS, Windows, and Linux (via Tauri)
 - **PWA**: Installable as a progressive web app with offline map tile caching
 - **Mobile**: Mobile-optimized responsive layout with touch gestures
@@ -219,7 +219,7 @@ The system identifies emerging crises by blending news clustering, geographic co
 
 ## What's Next: Roadmap Highlights
 
-Penoptes is actively developed with planned expansions across several areas:
+Panoptes is actively developed with planned expansions across several areas:
 
 ### Pro And API Tiers
 
@@ -227,7 +227,7 @@ Penoptes is actively developed with planned expansions across several areas:
 - **Scheduled AI briefings** delivered via email, Slack, Telegram, Discord, or WhatsApp
 - **Advanced equity research** with financials, analyst targets, valuation metrics, and backtesting
 - **Custom alert rules** for specific countries, topics, or threshold triggers
-- **API and MCP access** for developers and organizations to integrate Penoptes data into their own tools
+- **API and MCP access** for developers and organizations to integrate Panoptes data into their own tools
 
 ### Enterprise Features (Planned)
 
@@ -249,10 +249,10 @@ Penoptes is actively developed with planned expansions across several areas:
 
 ## Frequently Asked Questions
 
-**Q: Is Penoptes free?**
+**Q: Is Panoptes free?**
 A: Yes. The core dashboard with map layers, news feeds, live streams, and many AI features is free to use. Pro and API tiers add higher-value workflows, API keys, MCP access, and heavier operational use cases.
 
-**Q: Where does Penoptes get its data?**
+**Q: Where does Panoptes get its data?**
 A: Exclusively from publicly available, open-source data. This includes government agencies (USGS, NASA, NOAA, EIA, FRED), academic institutions (ACLED, UCDP), open tracking networks (ADS-B, AIS), news RSS feeds, and public APIs. No classified or proprietary intelligence is used.
 
 **Q: Is this legal?**
@@ -264,26 +264,26 @@ A: Most data layers update every 1 to 15 minutes. Military flight and vessel tra
 **Q: Can I trust the AI analysis?**
 A: The AI summarization and deduction features are tools, not oracles. They synthesize patterns from aggregated headlines and data, but should be treated as one input among many. All AI outputs cite their source headlines, allowing users to verify claims. The system is designed to surface signals, not make definitive predictions.
 
-**Q: Does Penoptes track users or sell data?**
+**Q: Does Panoptes track users or sell data?**
 A: No. There are no tracking cookies, no user profiling, and no data sales. The free tier requires no account. AI features can run entirely in-browser with no data sent to external servers.
 
 **Q: Is the code open source?**
-A: Yes. Penoptes is licensed under AGPL-3.0, meaning anyone can inspect, audit, modify, and redistribute the code. If you run a modified version as a service, you must share your modifications under the same license.
+A: Yes. Panoptes is licensed under AGPL-3.0, meaning anyone can inspect, audit, modify, and redistribute the code. If you run a modified version as a service, you must share your modifications under the same license.
 
 **Q: Who built this?**
-A: Penoptes was created by Elie Habib. It is an independent project, not affiliated with any government, intelligence agency, or defense contractor.
+A: Panoptes was created by Elie Habib. It is an independent project, not affiliated with any government, intelligence agency, or defense contractor.
 
-**Q: Can I embed Penoptes or use its data in my reporting?**
-A: The web interface can be referenced and linked in reporting. For data integration, use the documented REST API, OpenAPI specs, or MCP server. Please attribute "Penoptes (penoptes.space)" when referencing the platform in published work.
+**Q: Can I embed Panoptes or use its data in my reporting?**
+A: The web interface can be referenced and linked in reporting. For data integration, use the documented REST API, OpenAPI specs, or MCP server. Please attribute "Panoptes (panoptes.space)" when referencing the platform in published work.
 
 **Q: How is this different from Janes, Palantir, or Dataminr?**
-A: Those are enterprise products costing tens to hundreds of thousands of dollars per year, typically sold to governments and large corporations. Penoptes aims to democratize access to situational awareness by aggregating public data and using AI to make it digestible. It is open source, free to use, and designed for individual analysts and small teams, not just large organizations.
+A: Those are enterprise products costing tens to hundreds of thousands of dollars per year, typically sold to governments and large corporations. Panoptes aims to democratize access to situational awareness by aggregating public data and using AI to make it digestible. It is open source, free to use, and designed for individual analysts and small teams, not just large organizations.
 
 **Q: What does "Country Instability Index" mean and how reliable is it?**
 A: The CII is a documented composite stress score (0-100) for 31 Tier-1 countries. CII v14 combines baseline risk with unrest, conflict, security, information, and capped/floored live-signal terms, and emits methodology version plus provenance fields. It is not a predictive model and should not be used as the sole basis for security or investment decisions. It is most useful for identifying countries experiencing unusual activity relative to their baseline.
 
 **Q: How many people work on this?**
-A: Penoptes is primarily a solo project by its creator, with occasional open-source contributions from the community.
+A: Panoptes is primarily a solo project by its creator, with occasional open-source contributions from the community.
 
 ---
 
@@ -291,9 +291,9 @@ A: Penoptes is primarily a solo project by its creator, with occasional open-sou
 
 For press inquiries, interview requests, or additional information:
 
-- **GitHub**: github.com/Eneja/penoptes
-- **Website**: penoptes.space
+- **GitHub**: github.com/Eneja/panoptes
+- **Website**: panoptes.space
 
 ---
 
-*This document was last updated March 2026. Penoptes is an independent, open-source project licensed under AGPL-3.0.*
+*This document was last updated March 2026. Panoptes is an independent, open-source project licensed under AGPL-3.0.*

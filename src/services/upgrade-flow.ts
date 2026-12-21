@@ -11,7 +11,7 @@ function reportPlanOpenFailure(): void {
 }
 
 /**
- * Penoptes has no paid plans. Every upgrade prompt opens the access page,
+ * Panoptes has no paid plans. Every upgrade prompt opens the access page,
  * where a signed-in user enters an access code or a guest enters a guest key.
  * Desktop WebViews hand the URL to the OS browser through `openExternalUrl`.
  */

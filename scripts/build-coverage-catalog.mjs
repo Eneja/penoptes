@@ -26,12 +26,12 @@ export const COVERAGE_INPUT_PATHS = Object.freeze([
 ]);
 
 const VARIANTS = Object.freeze([
-  { id: 'full', name: 'Penoptes', host: 'app.penoptes.space' },
-  { id: 'tech', name: 'Penoptes Tech', host: 'tech.penoptes.space' },
-  { id: 'finance', name: 'Penoptes Finance', host: 'finance.penoptes.space' },
-  { id: 'commodity', name: 'Penoptes Commodity', host: 'commodity.penoptes.space' },
-  { id: 'energy', name: 'Energy Monitor', host: 'energy.penoptes.space' },
-  { id: 'happy', name: 'Penoptes Good News', host: 'happy.penoptes.space' },
+  { id: 'full', name: 'Panoptes', host: 'app.panoptes.space' },
+  { id: 'tech', name: 'Panoptes Tech', host: 'tech.panoptes.space' },
+  { id: 'finance', name: 'Panoptes Finance', host: 'finance.panoptes.space' },
+  { id: 'commodity', name: 'Panoptes Commodity', host: 'commodity.panoptes.space' },
+  { id: 'energy', name: 'Energy Monitor', host: 'energy.panoptes.space' },
+  { id: 'happy', name: 'Panoptes Good News', host: 'happy.panoptes.space' },
 ]);
 const VARIANT_IDS = VARIANTS.map((variant) => variant.id);
 const VARIANT_NAME = new Map(VARIANTS.map((variant) => [variant.id, variant.name]));
@@ -325,7 +325,7 @@ function variantList(variants) {
 }
 
 export function coverageAnswer(counts) {
-  return `Penoptes covers geopolitics, conflict, military activity, markets, commodities, energy, shipping and supply chains, aviation, infrastructure, cyber threats, natural hazards, climate and live news. It does so across ${counts.panels} dashboard panels in ${counts.panelGroups} groups, ${counts.layers} map layers and ${counts.tools} MCP tools, spread over ${counts.dashboards} dashboards. Every item is listed below by name with what it shows.`;
+  return `Panoptes covers geopolitics, conflict, military activity, markets, commodities, energy, shipping and supply chains, aviation, infrastructure, cyber threats, natural hazards, climate and live news. It does so across ${counts.panels} dashboard panels in ${counts.panelGroups} groups, ${counts.layers} map layers and ${counts.tools} MCP tools, spread over ${counts.dashboards} dashboards. Every item is listed below by name with what it shows.`;
 }
 
 // On a phone each row becomes a card, so a description reads at full width
@@ -389,11 +389,11 @@ export function renderCoveragePage({ catalog, baseUrl, lastmod, tpl }) {
   const { escapeHtml, absoluteUrl, breadcrumbLd, pageDocument } = tpl;
   const counts = coverageCounts(catalog);
   const url = absoluteUrl(baseUrl, COVERAGE_PAGE_PATH);
-  const description = `Every Penoptes dashboard panel, map layer and MCP tool by name: ${counts.panels} panels, ${counts.layers} map layers and ${counts.tools} agent tools, with what each one shows.`;
+  const description = `Every Panoptes dashboard panel, map layer and MCP tool by name: ${counts.panels} panels, ${counts.layers} map layers and ${counts.tools} agent tools, with what each one shows.`;
   const answer = coverageAnswer(counts);
   const groupLinks = catalog.panelGroups.map((group) => `<a href="#panels-${slug(group.label)}">${escapeHtml(group.label)}</a>`).join(' · ');
   const body = `      <p class="eyebrow">Coverage catalog</p>
-      <h1>What Penoptes covers</h1>
+      <h1>What Panoptes covers</h1>
       <p class="lede">${escapeHtml(answer)}</p>
       <div class="grid">
         <div class="metric"><small>Dashboard panels</small><strong>${counts.panels}</strong><span>${counts.proPanels} ${counts.proPanels === 1 ? 'needs' : 'need'} Pro</span></div>
@@ -410,13 +410,13 @@ ${catalog.panelGroups.map((group) => renderPanelTable(group, escapeHtml)).join('
       <p>Layers with a published explanation card list their source and freshness. "Layer catalog" means the layer is not on by default on any dashboard but can be added from the map's layer catalog.</p>
 ${renderLayerTable(catalog.layers, escapeHtml)}
       <h2 id="mcp-tools">MCP tools for AI agents</h2>
-      <p>Agents reach the same data through the <a href="/docs/mcp">Penoptes MCP server</a>. Call <code>tools/list</code> for the live inventory and <code>describe_tool</code> for a tool's full definition.</p>
+      <p>Agents reach the same data through the <a href="/docs/mcp">Panoptes MCP server</a>. Call <code>tools/list</code> for the live inventory and <code>describe_tool</code> for a tool's full definition.</p>
 ${renderToolTable(catalog.tools, escapeHtml)}
       <p class="source">Generated from src/config/panels.ts, src/config/map-layer-definitions.ts, src/locales/en.json and api/mcp/registry at build time. Open the <a href="/dashboard">live dashboard</a> to use any of them.</p>`;
   return pageDocument({
     baseUrl,
     path: COVERAGE_PAGE_PATH,
-    title: 'What Penoptes Covers: Panels, Map Layers and MCP Tools',
+    title: 'What Panoptes Covers: Panels, Map Layers and MCP Tools',
     description,
     lastmod,
     ogType: 'website',
@@ -425,7 +425,7 @@ ${renderToolTable(catalog.tools, escapeHtml)}
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         '@id': `${url}#webpage`,
-        name: 'What Penoptes covers',
+        name: 'What Panoptes covers',
         description,
         url,
         inLanguage: 'en-US',
@@ -436,7 +436,7 @@ ${renderToolTable(catalog.tools, escapeHtml)}
         '@type': 'FAQPage',
         mainEntity: [{
           '@type': 'Question',
-          name: 'What does Penoptes cover?',
+          name: 'What does Panoptes cover?',
           acceptedAnswer: { '@type': 'Answer', text: answer },
         }],
       },

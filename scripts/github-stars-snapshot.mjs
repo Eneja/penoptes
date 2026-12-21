@@ -121,7 +121,7 @@ export function starsInteractionCounter(snapshot) {
   };
 }
 
-const SOFTWARE_ID = 'https://app.penoptes.space/#software';
+const SOFTWARE_ID = 'https://app.panoptes.space/#software';
 
 /**
  * Insert the star InteractionCounter into every #software JSON-LD node in the

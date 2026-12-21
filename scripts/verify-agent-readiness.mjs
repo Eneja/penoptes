@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import policy from '../shared/agent-request-policy.json' with { type: 'json' };
 
-const origin = new URL(process.argv[2] ?? 'https://app.penoptes.space').origin;
+const origin = new URL(process.argv[2] ?? 'https://app.panoptes.space').origin;
 const checks = [];
 
 async function check(name, path, headers, verify) {
@@ -33,8 +33,8 @@ function markdown(response, body) {
 
 function authMarkdown(response, body) {
   assertMarkdownResponse(response, body);
-  assert.match(body, /^# Penoptes — Agent Authentication \(auth\.md\)\n/);
-  assert.match(response.headers.get('link') ?? '', /<https:\/\/app\.penoptes\.space\/auth\.md>;\s*rel="canonical"/);
+  assert.match(body, /^# Panoptes — Agent Authentication \(auth\.md\)\n/);
+  assert.match(response.headers.get('link') ?? '', /<https:\/\/app\.panoptes\.space\/auth\.md>;\s*rel="canonical"/);
 }
 
 await check('JSON agent mode', '/?mode=agent', { Accept: 'application/json' }, (response, body) => {

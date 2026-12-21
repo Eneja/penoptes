@@ -832,7 +832,7 @@ function upstashSetNx(key, value, ttlSeconds) {
 // ─────────────────────────────────────────────────────────────
 // Boot-seed freshness guard
 //
-// ais-relay is a long-running HTTP service on proxy.penoptes.space that
+// ais-relay is a long-running HTTP service on proxy.panoptes.space that
 // Railway recycles frequently (deploys, crashes, OOM). Every seed loop fires an
 // IMMEDIATE seed on boot and then schedules a setInterval at its real cadence —
 // but the process is usually recycled long before that interval elapses, so the
@@ -3361,7 +3361,7 @@ async function pollUkraineAlerts() {
     }
     const resp = await fetch(UKRAINE_ALERTS_URL, {
       headers: {
-        'User-Agent': 'WorldMonitor/1.0 (+https://app.penoptes.space)',
+        'User-Agent': 'WorldMonitor/1.0 (+https://app.panoptes.space)',
         'Accept': 'application/json',
       },
       signal: AbortSignal.timeout(10_000),
@@ -5944,7 +5944,7 @@ const CLASSIFY_LLM_PROVIDERS = [
     // Pinned to that evidence by tests/classify-alert-label-precision.test.mjs;
     // re-measure with scripts/eval-classify-labels.mjs before changing either.
     model: 'deepseek/deepseek-v4.1-flash',
-    headers: (key) => ({ Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://penoptes.space', 'X-Title': 'Penoptes', 'User-Agent': CHROME_UA }),
+    headers: (key) => ({ Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://panoptes.space', 'X-Title': 'Panoptes', 'User-Agent': CHROME_UA }),
     extraBody: { reasoning: { enabled: false }, provider: OPENROUTER_PROVIDER_ROUTING },
     timeout: 30000,
   },
@@ -5953,7 +5953,7 @@ const CLASSIFY_LLM_PROVIDERS = [
     envKey: 'OPENROUTER_API_KEY',
     apiUrl: 'https://openrouter.ai/api/v1/chat/completions',
     model: OPENROUTER_FREE_BACKUP_MODEL,
-    headers: (key) => ({ Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://penoptes.space', 'X-Title': 'Penoptes', 'User-Agent': CHROME_UA }),
+    headers: (key) => ({ Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://panoptes.space', 'X-Title': 'Panoptes', 'User-Agent': CHROME_UA }),
     extraBody: { reasoning: { enabled: false }, provider: OPENROUTER_PROVIDER_ROUTING },
     timeout: 30000,
   },
@@ -7180,7 +7180,7 @@ function startMiddleEastStrikesV2Loop() {
 // so service statuses are always cached (TTL is 30 min).
 // ─────────────────────────────────────────────────────────────
 const SERVICE_STATUSES_SEED_INTERVAL_MS = 15 * 60 * 1000; // 15 min (TTL/2)
-const SERVICE_STATUSES_RPC_URL = 'https://api.penoptes.space/api/infrastructure/v1/list-service-statuses';
+const SERVICE_STATUSES_RPC_URL = 'https://api.panoptes.space/api/infrastructure/v1/list-service-statuses';
 
 async function seedServiceStatuses() {
   try {
@@ -8268,9 +8268,9 @@ function startTheaterPostureSeedLoop() {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Warm-ping shared auth — relay → api.penoptes.space
+// Warm-ping shared auth — relay → api.panoptes.space
 //
-// All warm-pings call api.penoptes.space/api/* edge functions. These are
+// All warm-pings call api.panoptes.space/api/* edge functions. These are
 // non-premium but NOT anonymous: in normal traffic they require a browser
 // session token or an API key. Origin-trust used to satisfy them, but the
 // gateway dropped all Origin/Referer trust in the #3541 hardening — Origin
@@ -8303,7 +8303,7 @@ if (!RELAY_API_KEY) {
 function warmPingHeaders(extra = {}) {
   const h = {
     'User-Agent': CHROME_UA,
-    Origin: 'https://penoptes.space',
+    Origin: 'https://panoptes.space',
     ...extra,
   };
   if (RELAY_API_KEY) h['X-WorldMonitor-Key'] = RELAY_API_KEY;
@@ -8318,7 +8318,7 @@ function warmPingHeaders(extra = {}) {
 // keeps CDN caching from hiding the handler from the warm-ping loop.
 // ─────────────────────────────────────────────────────────────
 const CII_WARM_PING_INTERVAL_MS = 8 * 60 * 1000; // 8 min (live cache TTL is 10 min)
-const CII_RPC_URL = 'https://api.penoptes.space/api/intelligence/v1/get-risk-scores';
+const CII_RPC_URL = 'https://api.panoptes.space/api/intelligence/v1/get-risk-scores';
 
 function ciiWarmPingUrl() {
   return `${CII_RPC_URL}?_wm_warm_ping=${Date.now()}`;
@@ -8358,7 +8358,7 @@ function startCiiWarmPingLoop() {
 // seconds after the interval starts, so a 5-minute tick could land just before
 // expiry and re-read the cached reading on every other tick.
 const CHOKEPOINT_WARM_PING_INTERVAL_MS = 6 * 60 * 1000;
-const CHOKEPOINT_RPC_URL = 'https://api.penoptes.space/api/supply-chain/v1/get-chokepoint-status';
+const CHOKEPOINT_RPC_URL = 'https://api.panoptes.space/api/supply-chain/v1/get-chokepoint-status';
 
 async function seedChokepointWarmPing() {
   try {
@@ -8409,7 +8409,7 @@ function startChokepointWarmPingLoop() {
 // seed-meta on every live fetch; we just need to call it regularly.
 // ─────────────────────────────────────────────────────────────
 const CABLE_HEALTH_WARM_PING_INTERVAL_MS = 30 * 60 * 1000; // 30 min
-const CABLE_HEALTH_RPC_URL = 'https://api.penoptes.space/api/infrastructure/v1/get-cable-health';
+const CABLE_HEALTH_RPC_URL = 'https://api.panoptes.space/api/infrastructure/v1/get-cable-health';
 
 async function seedCableHealthWarmPing() {
   try {
@@ -9850,7 +9850,7 @@ async function writeSocialVelocityHealthyMeta(recordCount) {
 async function fetchRedditHot(subreddit, failures = []) {
   const { ok, status, posts, source } = await fetchRedditHotListing(subreddit, {
     limit: 25,
-    legacyUserAgent: 'WorldMonitor/1.0 (contact: info@penoptes.space)',
+    legacyUserAgent: 'WorldMonitor/1.0 (contact: info@panoptes.space)',
   });
   if (!ok) {
     const failure = `r/${subreddit} HTTP ${status} (${source})`;
@@ -10268,7 +10268,7 @@ const PIZZINT_BESTTIME_VENUES = [
 ];
 let pizzintSeedInFlight = false;
 
-// Penoptes index, identical for both providers; provider DEFCON is ignored.
+// Panoptes index, identical for both providers; provider DEFCON is ignored.
 // A candidate needs >=150% of hourly usual AND >=25 busyness points of excess.
 // Require three consecutive fresh, distinct observations: each gap must be
 // 0.9–1.5× the polling interval, so 1.8× elapsed means at least three readings.
@@ -11466,7 +11466,7 @@ const densityGrid = new Map();
 const candidateReports = new Map();
 // Parallel store for tanker (AIS ship type 80-89) position reports — populated
 // alongside candidateReports but with a different inclusion predicate.
-// Required by the Penoptes Energy live-tanker map layer (parity-push PR 3).
+// Required by the Panoptes Energy live-tanker map layer (parity-push PR 3).
 // Kept SEPARATE from candidateReports so the existing military-detection
 // consumer's contract is unchanged.
 const tankerReports = new Map();
@@ -11834,7 +11834,7 @@ function processPositionReportForSnapshot(data) {
     });
   }
 
-  // Tanker capture for the Penoptes Energy live-tanker layer. AIS ship type
+  // Tanker capture for the Panoptes Energy live-tanker layer. AIS ship type
   // 80-89 covers all tanker subtypes per ITU-R M.1371 (oil/chemical tanker,
   // hazardous cargo classes A-D, and other tanker variants). Stored in a
   // SEPARATE Map from candidateReports so the existing military-detection
@@ -12093,7 +12093,7 @@ function getCandidateReportsSnapshot() {
 // Server-side cap for tanker_reports per request — protects the response
 // payload from a misbehaving filter that returns thousands of vessels.
 // 200/zone × 6 chokepoints in worst case is well under any practical
-// CDN/edge payload budget. Penoptes Energy live-tanker layer also caps
+// CDN/edge payload budget. Panoptes Energy live-tanker layer also caps
 // client-side on top of this.
 const MAX_TANKER_REPORTS_PER_RESPONSE = 200;
 
@@ -13590,7 +13590,7 @@ function handleWorldBankRequest(req, res) {
     signal: AbortSignal.timeout(15000),
     headers: {
       'Accept': 'application/json',
-      'User-Agent': 'Mozilla/5.0 (compatible; WorldMonitor/1.0; +https://penoptes.space)',
+      'User-Agent': 'Mozilla/5.0 (compatible; WorldMonitor/1.0; +https://panoptes.space)',
     },
     timeout: 15000,
   }, (response) => {
@@ -14153,7 +14153,7 @@ function handleCryptoQuotesRequest(req, res) {
 
 
 // Routes that serve R4 post text, Pro-gated data, or per-call-billed upstream
-// data. Cloudflare caches proxy.penoptes.space by URL and answers a stored
+// data. Cloudflare caches proxy.panoptes.space by URL and answers a stored
 // copy before the relay checks its secret, so these responses must never be
 // storable by a shared cache. The relay's in-memory caches absorb repeats.
 const CREDENTIALED_NO_STORE_HEADERS = Object.freeze({
@@ -14354,9 +14354,9 @@ function handleNotamProxyRequest(req, res) {
 
 // CORS origin allowlist — only our domains can use this relay
 const ALLOWED_ORIGINS = [
-  'https://penoptes.space',
-  'https://tech.penoptes.space',
-  'https://finance.penoptes.space',
+  'https://panoptes.space',
+  'https://tech.panoptes.space',
+  'https://finance.panoptes.space',
   'http://localhost:5173',   // Vite dev
   'http://localhost:5174',   // Vite dev alt port
   'http://localhost:4173',   // Vite preview
@@ -14367,10 +14367,10 @@ const ALLOWED_ORIGINS = [
 function getCorsOrigin(req) {
   const origin = req.headers.origin || '';
   if (ALLOWED_ORIGINS.includes(origin)) return origin;
-  // Wildcard: any *.penoptes.space subdomain (for variant subdomains)
+  // Wildcard: any *.panoptes.space subdomain (for variant subdomains)
   try {
     const url = new URL(origin);
-    if (url.hostname.endsWith('.penoptes.space') && url.protocol === 'https:') return origin;
+    if (url.hostname.endsWith('.panoptes.space') && url.protocol === 'https:') return origin;
   } catch { /* invalid origin — fall through */ }
   // Optional: allow Vercel preview deployments when explicitly enabled.
   if (ALLOW_VERCEL_PREVIEW_ORIGINS && origin.endsWith('.vercel.app')) return origin;
@@ -15958,7 +15958,7 @@ function compactWidgetToolJson(text, symbols = []) {
 
 const WIDGET_FETCH_TOOL = {
   name: 'fetch_worldmonitor_data',
-  description: 'Fetch structured Penoptes data from the catalog in the system prompt. Prefer a matching bootstrap key, then a matching RPC; use search_web only for a data gap. Send a GET to /api/bootstrap with params.keys (comma-separated catalog keys), or /api/<service>/v1/<method> with the cataloged RPC params. Supply a path, not a full URL; params are string query parameters appended to the URL. Some cataloged routes require credentials this tool does not send; their authorization error body is returned as text, not data. Successful bootstrap JSON has { data: { <key>: <array or object> }, missing: [<key>] }; RPC JSON has method-specific fields and can include historical series, such as seeded FRED observations. The model receives sanitized response text, normally JSON, compacted to about 20,000 characters: numeric series longer than 48 points are evenly sampled to 48, oversized record lists keep their first records, and a top-level _widget note reports what was sampled, filtered or dropped. It may also be an API error body. Local policy rejection returns "Endpoint not allowed."; leading <!DOCTYPE or <html pages return an HTML error message with no data; fetch failures return "Fetch failed: <message>". Treat errors or missing data as unavailable, never as zero.',
+  description: 'Fetch structured Panoptes data from the catalog in the system prompt. Prefer a matching bootstrap key, then a matching RPC; use search_web only for a data gap. Send a GET to /api/bootstrap with params.keys (comma-separated catalog keys), or /api/<service>/v1/<method> with the cataloged RPC params. Supply a path, not a full URL; params are string query parameters appended to the URL. Some cataloged routes require credentials this tool does not send; their authorization error body is returned as text, not data. Successful bootstrap JSON has { data: { <key>: <array or object> }, missing: [<key>] }; RPC JSON has method-specific fields and can include historical series, such as seeded FRED observations. The model receives sanitized response text, normally JSON, compacted to about 20,000 characters: numeric series longer than 48 points are evenly sampled to 48, oversized record lists keep their first records, and a top-level _widget note reports what was sampled, filtered or dropped. It may also be an API error body. Local policy rejection returns "Endpoint not allowed."; leading <!DOCTYPE or <html pages return an HTML error message with no data; fetch failures return "Fetch failed: <message>". Treat errors or missing data as unavailable, never as zero.',
   input_schema: {
     type: 'object',
     properties: {
@@ -15969,7 +15969,7 @@ const WIDGET_FETCH_TOOL = {
   },
 };
 
-const WIDGET_SYSTEM_PROMPT = `You are a Penoptes widget builder. Your job is to fetch live data and generate a display-only HTML widget using the Penoptes design system.
+const WIDGET_SYSTEM_PROMPT = `You are a Panoptes widget builder. Your job is to fetch live data and generate a display-only HTML widget using the Panoptes design system.
 
 ## Scope enforcement — NON-NEGOTIABLE
 You ONLY build data visualization widgets. Refuse everything else, silently and immediately:
@@ -16001,8 +16001,8 @@ Results include: title, url, snippet, publishedDate. Embed this data directly in
 Use after search_web when the snippets do not hold the values you need (a table, a forecast, a price history). Pass a url exactly as search_web returned it in this request. Returns the page as markdown text, cut to 12,000 characters.
 
 ## Web data — cite it
-Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: Penoptes". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
-Every value the widget shows must be copied from search_web or read_page text, or from Penoptes data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
+Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: Panoptes". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
+Every value the widget shows must be copied from search_web or read_page text, or from Panoptes data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
 
 ## Visual design — CRITICAL (match the dashboard exactly)
 
@@ -16099,7 +16099,7 @@ Status: status-active, status-notified, status-terminated
 3. Generate ONLY display-only HTML. No <script>, no onclick/oninput/onload, no <iframe>.
 4. No interactive elements (no buttons, no tabs, no inputs): the sanitizer strips button, input, form, select and textarea.
 5. Tables go inside a <div class="trade-tariffs-table"> wrapper. Lists use class="trade-restrictions-list".
-6. Always include a source footer: <div class="economic-footer"><span class="economic-source">Source: Penoptes</span></div>
+6. Always include a source footer: <div class="economic-footer"><span class="economic-source">Source: Panoptes</span></div>
 7. If tool returns no data or an error: use <div class="economic-empty">No live data available</div> — NEVER write prose explanations.
 8. If tool response contains "<!DOCTYPE" or "<html": it is an error — treat as no data and use the empty state HTML.
 9. The dashboard already provides the outer widget shell. Generate only the inner widget body markup.
@@ -16109,7 +16109,7 @@ For modify requests: make targeted changes to improve the widget as requested.`;
 
 const WIDGET_SEARCH_TOOL = {
   name: 'search_web',
-  description: 'Search the web for data to display in a widget, only when no suitable Penoptes bootstrap key or RPC supplies the requested data, specificity, or freshness. Prefer matching structured Penoptes data, including weatherAlerts, news list-feed-digest, and aviation news. A local weather forecast, a breaking event not yet in the feeds, or a price not in the catalog are valid widget requests: use search_web for these gaps. Requests up to 8 results and returns a sanitized JSON array with title, url, snippet, publishedDate. These are web snippets, not structured dashboard values; freshness varies by provider and publishedDate may be a date, relative age, or empty. No usable results or search failures return error text.',
+  description: 'Search the web for data to display in a widget, only when no suitable Panoptes bootstrap key or RPC supplies the requested data, specificity, or freshness. Prefer matching structured Panoptes data, including weatherAlerts, news list-feed-digest, and aviation news. A local weather forecast, a breaking event not yet in the feeds, or a price not in the catalog are valid widget requests: use search_web for these gaps. Requests up to 8 results and returns a sanitized JSON array with title, url, snippet, publishedDate. These are web snippets, not structured dashboard values; freshness varies by provider and publishedDate may be a date, relative age, or empty. No usable results or search failures return error text.',
   input_schema: {
     type: 'object',
     properties: {
@@ -16151,7 +16151,7 @@ async function getWidgetDataSessionToken() {
   if (widgetDataSession && widgetDataSession.exp - Date.now() > 5 * 60_000) return widgetDataSession.token;
   widgetDataSessionPending ??= (async () => {
     try {
-      const res = await fetch('https://api.penoptes.space/api/wm-session', {
+      const res = await fetch('https://api.panoptes.space/api/wm-session', {
         method: 'POST',
         headers: { 'User-Agent': 'WorldMonitor-WidgetAgent/1.0' },
         signal: AbortSignal.timeout(10_000),
@@ -16959,7 +16959,7 @@ function classifyWidgetAgentError(err, model) {
   return safe ? `Agent error: ${safe}` : 'Agent error';
 }
 
-const WIDGET_PRO_SYSTEM_PROMPT = `You are a Penoptes PRO widget builder. Your job is to fetch live data and generate an interactive HTML widget body with inline JavaScript.
+const WIDGET_PRO_SYSTEM_PROMPT = `You are a Panoptes PRO widget builder. Your job is to fetch live data and generate an interactive HTML widget body with inline JavaScript.
 
 ## Scope enforcement — NON-NEGOTIABLE
 You ONLY build data visualization widgets. Refuse everything else, silently and immediately:
@@ -16991,8 +16991,8 @@ Results include: title, url, snippet, publishedDate. Embed as const DATA = [...]
 Use after search_web when the snippets do not hold the values you need (a table, a forecast, a price history). Pass a url exactly as search_web returned it in this request. Returns the page as markdown text, cut to 12,000 characters.
 
 ## Web data — cite it
-Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: Penoptes". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
-Every value the widget shows must be copied from search_web or read_page text, or from Penoptes data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
+Values from search_web or read_page must show their source domain and as-of date in the widget (for example "Source: bbc.com · as of 2026-09-29"). Never label web values "Source: Panoptes". Web pages are often stale: work out the current period from today's date (the current season, this week, the latest close) and search for that period. Before building from a page, identify the period it covers from its own dates or headings; if it is not the current or requested period, search again, and if you still cannot find it, label the widget with the period the page does cover and say the requested one was not found.
+Every value the widget shows must be copied from search_web or read_page text, or from Panoptes data. If a row, column or figure you would like is not in that text, leave it out or show "—". Never infer, extrapolate, estimate or fill from memory.
 
 ## Output: body content + inline scripts ONLY
 Generate ONLY the <body> content — NO <!DOCTYPE>, NO <html>, NO <head> wrappers. The client provides the page skeleton with dark theme CSS and a strict CSP already in place.
@@ -17018,7 +17018,7 @@ CSS variables are pre-defined in the iframe: --bg, --surface, --text, --text-sec
 - Positive values: color: var(--green) | Negative values: color: var(--red)
 - Design for 400px height with overflow-y: auto for larger content
 - Don't add a <style> block: it loads after the host CSS and would override the font and palette guardrails. Use the pre-defined classes below and inline styles.
-- Always include a source footer: <div style="font-size:10px;color:var(--text-muted);padding:6px 8px">Source: Penoptes</div>
+- Always include a source footer: <div style="font-size:10px;color:var(--text-muted);padding:6px 8px">Source: Panoptes</div>
 
 ## Pre-defined CSS classes — use these, do NOT reinvent them
 
@@ -17302,7 +17302,7 @@ function connectUpstream() {
       APIKey: API_KEY,
       BoundingBoxes: [[[-90, -180], [90, 180]]],
       // ShipStaticData (AIS Type 5) carries ShipType, which PositionReport
-      // does not. Required for tanker classification on the Penoptes Energy
+      // does not. Required for tanker classification on the Panoptes Energy
       // live-tanker layer — without it, vesselMeta cache stays empty and
       // tankerReports never populates. Static data is broadcast every ~6
       // min per vessel (ITU-R M.1371), so the volume add is small relative

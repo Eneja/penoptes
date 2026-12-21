@@ -232,7 +232,7 @@ export default async function handler(
       {
         error: 'pro_required',
         message: 'The Brief is available on the Pro plan.',
-        upgradeUrl: 'https://app.penoptes.space/access',
+        upgradeUrl: 'https://app.panoptes.space/access',
       },
       403,
       cors,

@@ -46,7 +46,7 @@ async function gatewayFor(domain: 'scorecard' | 'intelligence') {
 
 async function call(domain: 'scorecard' | 'intelligence', path: string, query: string) {
   const gateway = await gatewayFor(domain);
-  const response = await gateway(new Request(`https://api.penoptes.space${path}?${query}`, {
+  const response = await gateway(new Request(`https://api.panoptes.space${path}?${query}`, {
     headers: { 'X-WorldMonitor-Key': session, 'x-real-ip': '192.0.2.10' },
   }));
   const text = await response.text();
@@ -83,7 +83,7 @@ describe('country code query alias (#12657)', { concurrency: 1 }, () => {
 
   it('HEAD accepts the other spelling, like GET', async () => {
     const gateway = await gatewayFor('scorecard');
-    const response = await gateway(new Request(`https://api.penoptes.space${CAMEL_ROUTE}?country_code=DE`, {
+    const response = await gateway(new Request(`https://api.panoptes.space${CAMEL_ROUTE}?country_code=DE`, {
       method: 'HEAD',
       headers: { 'X-WorldMonitor-Key': session, 'x-real-ip': '192.0.2.10' },
     }));
@@ -109,7 +109,7 @@ describe('country code query alias (#12657)', { concurrency: 1 }, () => {
         return Response.json({ ok: true });
       },
     }]);
-    const url = `https://api.penoptes.space${SNAKE_ROUTE}?countryCode=DE`;
+    const url = `https://api.panoptes.space${SNAKE_ROUTE}?countryCode=DE`;
     const headers: Record<string, string> = { 'X-WorldMonitor-Key': session, 'x-real-ip': '192.0.2.10' };
     const admission = await issueSubRequestAdmission(new Request(url, { headers }));
     assert.ok(admission);
@@ -129,10 +129,10 @@ describe('country code query alias (#12657)', { concurrency: 1 }, () => {
 
   it('fast-path skips cloning unrelated queries while still aliasing percent-encoded names', async () => {
     const { withCountryCodeQueryAlias } = await import('../server/gateway.ts');
-    const unrelated = new Request(`https://api.penoptes.space${CAMEL_ROUTE}?variant=full&lang=en`);
+    const unrelated = new Request(`https://api.panoptes.space${CAMEL_ROUTE}?variant=full&lang=en`);
     assert.strictEqual(withCountryCodeQueryAlias(unrelated), unrelated);
 
-    const encoded = new Request(`https://api.penoptes.space${SNAKE_ROUTE}?%63ountryCode=DE`);
+    const encoded = new Request(`https://api.panoptes.space${SNAKE_ROUTE}?%63ountryCode=DE`);
     const aliased = withCountryCodeQueryAlias(encoded);
     assert.notStrictEqual(aliased, encoded);
     assert.equal(new URL(aliased.url).searchParams.get('country_code'), 'DE');

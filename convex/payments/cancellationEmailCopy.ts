@@ -5,7 +5,7 @@
  * without touching eligibility, persistence, pacing, or scan orchestration.
  */
 
-const ADMIN_EMAIL = "elie@penoptes.space";
+const ADMIN_EMAIL = "elie@panoptes.space";
 
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
@@ -41,10 +41,10 @@ function cancellationEmailShell(
     <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto 32px;">
       <tr>
         <td style="width: 40px; height: 40px; vertical-align: middle;">
-          <img src="https://app.penoptes.space/favico/android-chrome-192x192.png" width="40" height="40" alt="Penoptes" style="border-radius: 50%; display: block;" />
+          <img src="https://app.panoptes.space/favico/android-chrome-192x192.png" width="40" height="40" alt="Panoptes" style="border-radius: 50%; display: block;" />
         </td>
         <td style="padding-left: 12px;">
-          <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px;">PENOPTES</div>
+          <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px;">PANOPTES</div>
         </td>
       </tr>
     </table>
@@ -60,7 +60,7 @@ function cancellationEmailShell(
   <div style="border-top: 1px solid #1a1a1a; padding: 24px 32px; text-align: center;">
     <p style="font-size: 11px; color: #444; margin: 0; line-height: 1.6;">
       ${footerNote}<br />
-      <a href="https://penoptes.space" style="color: #f59e0b; text-decoration: none;">penoptes.space</a>
+      <a href="https://panoptes.space" style="color: #f59e0b; text-decoration: none;">panoptes.space</a>
     </p>
   </div>
 </div>`;
@@ -99,13 +99,13 @@ export function buildCancellationConfirmEmail(
     ? `<p style="font-size: 13px; color: #999; margin: 12px 0 0; line-height: 1.5;">Sent to your sign-in email because billing messages to <strong style="color: #fff;">${escapeHtml(bouncedBillingEmail)}</strong> bounced.</p>`
     : "";
   return {
-    subject: `Your Penoptes ${planName} access continues ${untilPhrase}`,
+    subject: `Your Panoptes ${planName} access continues ${untilPhrase}`,
     html: cancellationEmailShell(
       `Your access continues ${untilPhrase}.`,
       `<p style="font-size: 14px; color: #999; margin: 0; line-height: 1.5;">We've cancelled the renewal on your ${planName} subscription — you won't be charged again. Nothing is switched off today: your ${planName} access keeps working ${untilPhrase}, the period you've already paid for. After that, this subscription ends.</p>${bounceNoteHtml}`,
       "Open dashboard",
       ctaUrl,
-      "You're receiving this because you cancelled a Penoptes subscription. No further charges will be taken.",
+      "You're receiving this because you cancelled a Panoptes subscription. No further charges will be taken.",
     ),
   };
 }

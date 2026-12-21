@@ -53,7 +53,7 @@ are committed. The public capture was obtained with:
 
 ```sh
 curl -fsSL -A 'WorldMonitor-agent/7782' -o tmp/full-digest.json \
-  'https://app.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&public=1'
+  'https://app.panoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&public=1'
 node scripts/profile-news-hybrid-clustering-7782.mjs tmp/full-digest.json
 ```
 

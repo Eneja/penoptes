@@ -84,7 +84,7 @@ const informOnlyOutputSchema = (name) => informOnlyPublicTool(
 
 describe('ChatGPT host detection', () => {
   it('matches ChatGPT user agents and leaves Codex and other clients alone', () => {
-    const req = (ua) => new Request('https://penoptes.space/mcp', { headers: ua === null ? {} : { 'User-Agent': ua } });
+    const req = (ua) => new Request('https://panoptes.space/mcp', { headers: ua === null ? {} : { 'User-Agent': ua } });
     // Seen in wm_api_usage: plain and "(ChatGPT)" from ChatGPT, "(Codex)" from the Codex CLI.
     for (const ua of ['openai-mcp/1.0.0', 'openai-mcp/1.0.0 (ChatGPT)', 'OpenAI-MCP/2.0']) assert.equal(isChatGptHost(req(ua)), true, ua);
     // "(Responses API)" is a developer calling MCP through OpenAI's API, not the ChatGPT app.
@@ -193,7 +193,7 @@ describe('what ChatGPT is offered', () => {
     }
     // Everyone else gets the pricing link to open in a browser, and no checkout tool.
     for (const text of [SERVER_INSTRUCTIONS, MODERN_SERVER_INSTRUCTIONS]) {
-      assert.match(text, /Access code: give the user https:\/\/app\.penoptes\.space\/access\S* to open in a browser/);
+      assert.match(text, /Access code: give the user https:\/\/app\.panoptes\.space\/access\S* to open in a browser/);
       assert.doesNotMatch(text, /start_upgrade/);
     }
 
@@ -292,16 +292,16 @@ describe('denials sent to ChatGPT inform without selling', () => {
 
   it('auth-layer denials: no-account, the API-plan gate and a confirmed lapse', async () => {
     const chatgpt = (response) => applyInformOnlyCommercePolicy(response);
-    const noAccount = await (await chatgpt(mcpStructuredDenialResponse('no-account', 'https://penoptes.space/.well-known/oauth-protected-resource', {}, 1))).json();
+    const noAccount = await (await chatgpt(mcpStructuredDenialResponse('no-account', 'https://panoptes.space/.well-known/oauth-protected-resource', {}, 1))).json();
     assertInformsOnly(noAccount.error, 'no-account');
 
     const apiPlan = await (await chatgpt(mcpStructuredDenialResponse('upgrade-required', 'https://x', {}, 1, {
       code: -32002,
       status: 403,
-      message: 'API access subscription required. MCP with an API key needs an active API plan; a desktop key or a Pro-only account cannot use it. Upgrade at https://penoptes.space/pricing.',
+      message: 'API access subscription required. MCP with an API key needs an active API plan; a desktop key or a Pro-only account cannot use it. Upgrade at https://panoptes.space/pricing.',
     }))).json();
     assertInformsOnly(apiPlan.error, 'api-plan gate');
-    assert.match(apiPlan.error.message, /requires Penoptes access/);
+    assert.match(apiPlan.error.message, /requires Panoptes access/);
 
     const lapsed = await (await chatgpt(getMcpBillingVerificationDenial({ billingStatus: 'subscription_lapsed' }, {}, 1))).json();
     assert.equal(lapsed.error.data.reason, 'lapsed-subscription');
@@ -407,13 +407,13 @@ describe('denials sent to ChatGPT inform without selling', () => {
         id: 1,
         result: {
           isError: true,
-          content: [{ type: 'text', text: 'Upgrade to Pro ($14.99/mo) at https://app.penoptes.space/mcp-upgrade or call start_upgrade.' }],
+          content: [{ type: 'text', text: 'Upgrade to Pro ($14.99/mo) at https://app.panoptes.space/mcp-upgrade or call start_upgrade.' }],
           _meta: {
             'worldmonitor/refusal': {
               reason: 'upgrade-required',
               message: 'This tool requires Pro ($14.99/mo).',
-              nextStep: 'Upgrade at https://app.penoptes.space/mcp-upgrade',
-              upgradeUrl: 'https://app.penoptes.space/mcp-upgrade',
+              nextStep: 'Upgrade at https://app.panoptes.space/mcp-upgrade',
+              upgradeUrl: 'https://app.panoptes.space/mcp-upgrade',
               recommendedPlan: 'pro_monthly_mcp',
               checkoutTool: 'start_upgrade',
               ctaLabel: 'Upgrade to Pro ($14.99/mo)',
@@ -435,7 +435,7 @@ describe('denials sent to ChatGPT inform without selling', () => {
     const claudeTool = await invoke(fixture({ planKey: 'free' }).deps, callBody('get_mcp_allowance', {}), 'Claude-User');
     assert.equal(claudeTool.body.result.structuredContent.upgradeOffer.plan, 'pro_monthly_mcp');
     assert.equal(claudeTool.body.result.structuredContent.upgradeOffer.priceUsd, 0);
-    assert.match(claudeTool.body.result.structuredContent.upgradeOffer.upgradeUrl, /https:\/\/app\.penoptes\.space\/access/);
+    assert.match(claudeTool.body.result.structuredContent.upgradeOffer.upgradeUrl, /https:\/\/app\.panoptes\.space\/access/);
 
     const claudeRes = await invoke(
       fixture({ planKey: 'free' }).deps,

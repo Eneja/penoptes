@@ -1,11 +1,11 @@
 /**
- * Penoptes private-access checks shared by the routing middleware and the API.
+ * Panoptes private-access checks shared by the routing middleware and the API.
  *
  * Access comes from one of:
  * - a signed-in Clerk user who is a superadmin or holds an active entitlement
  *   (granted by redeeming an access code),
  * - a bare guest key (`pnx_…`) in the `pnx-guest-key` cookie or the
- *   `X-Penoptes-Guest-Key` header,
+ *   `X-Panoptes-Guest-Key` header,
  * - an operator key from WORLDMONITOR_VALID_KEYS,
  * - a service credential that the target route verifies itself.
  */
@@ -13,7 +13,7 @@
 import { validateBearerToken } from '../auth-session.js';
 
 export const GUEST_KEY_COOKIE = 'pnx-guest-key';
-export const GUEST_KEY_HEADER = 'X-Penoptes-Guest-Key';
+export const GUEST_KEY_HEADER = 'X-Panoptes-Guest-Key';
 const GUEST_KEY_PATTERN = /^pnx_[A-Za-z0-9]{40}$/;
 const CACHE_TTL_SECONDS = 60;
 const CONVEX_TIMEOUT_MS = 4_000;
@@ -28,7 +28,7 @@ export interface GuestKeyGrant {
 }
 
 export function accessGateEnabled(): boolean {
-  if ((process.env.PENOPTES_ACCESS_GATE ?? '').trim().toLowerCase() === 'off') return false;
+  if ((process.env.PANOPTES_ACCESS_GATE ?? '').trim().toLowerCase() === 'off') return false;
   // Local development without the cloud services stays usable. Deployed
   // environments enforce the gate unless it is explicitly switched off.
   if (!process.env.VERCEL && !process.env.CONVEX_SITE_URL) return false;
@@ -66,7 +66,7 @@ async function redisCommand(command: unknown[]): Promise<unknown> {
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
-        'User-Agent': 'penoptes-access/1.0',
+        'User-Agent': 'panoptes-access/1.0',
       },
       body: JSON.stringify(command),
       signal: AbortSignal.timeout(1_500),
@@ -103,7 +103,7 @@ async function convexPost(path: string, body: unknown): Promise<Record<string, u
       headers: {
         'Content-Type': 'application/json',
         'x-convex-shared-secret': secret,
-        'User-Agent': 'penoptes-access/1.0',
+        'User-Agent': 'panoptes-access/1.0',
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(CONVEX_TIMEOUT_MS),
@@ -124,10 +124,10 @@ export function presentedGuestKey(request: Request): string {
 export async function validateGuestKey(key: string): Promise<GuestKeyGrant> {
   if (!GUEST_KEY_PATTERN.test(key)) return { valid: false };
   const keyHash = await sha256Hex(key);
-  const cacheKey = `penoptes:guest-key:${keyHash}`;
+  const cacheKey = `panoptes:guest-key:${keyHash}`;
   const cached = await cacheGet<GuestKeyGrant>(cacheKey);
   if (cached) return cached;
-  const result = await convexPost('/api/internal-penoptes-guest-key', { keyHash });
+  const result = await convexPost('/api/internal-panoptes-guest-key', { keyHash });
   if (!result) return { valid: false };
   const grant: GuestKeyGrant = result.valid === true
     ? {
@@ -154,10 +154,10 @@ export async function guestPrincipalEntitlements(userId: string): Promise<{
   if (!userId.startsWith(GUEST_PRINCIPAL_PREFIX)) return null;
   const keyId = userId.slice(GUEST_PRINCIPAL_PREFIX.length);
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(keyId)) return null;
-  const cacheKey = `penoptes:guest-principal:${keyId}`;
+  const cacheKey = `panoptes:guest-principal:${keyId}`;
   const cached = await cacheGet<{ planKey: string; features: Record<string, unknown>; validUntil: number } | { missing: true }>(cacheKey);
   if (cached) return 'missing' in cached ? null : cached;
-  const result = await convexPost('/api/internal-penoptes-guest-key-id', { keyId });
+  const result = await convexPost('/api/internal-panoptes-guest-key-id', { keyId });
   if (!result || result.valid !== true) {
     if (result) await cacheSet(cacheKey, { missing: true });
     return null;
@@ -179,10 +179,10 @@ export async function guestGrantForRequest(request: Request): Promise<GuestKeyGr
 }
 
 export async function userHasAccess(userId: string): Promise<{ allowed: boolean; superadmin: boolean; planKey: string }> {
-  const cacheKey = `penoptes:user-access:${userId}`;
+  const cacheKey = `panoptes:user-access:${userId}`;
   const cached = await cacheGet<{ allowed: boolean; superadmin: boolean; planKey: string }>(cacheKey);
   if (cached) return cached;
-  const result = await convexPost('/api/internal-penoptes-user-access', { userId });
+  const result = await convexPost('/api/internal-panoptes-user-access', { userId });
   if (!result) return { allowed: false, superadmin: false, planKey: 'free' };
   const access = {
     allowed: result.allowed === true,

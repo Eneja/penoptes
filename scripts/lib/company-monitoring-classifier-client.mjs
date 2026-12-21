@@ -8,9 +8,9 @@ export const COMPANY_MONITORING_CLASSIFIER_ENDPOINT =
 const COMPANY_MONITORING_CLASSIFIER_DEFAULT_TIMEOUT_MS = 20_000;
 export const COMPANY_MONITORING_CLASSIFIER_MAX_TIMEOUT_MS = 60_000;
 
-const OPENROUTER_SITE_URL = 'https://penoptes.space';
-const OPENROUTER_APP_TITLE = 'Penoptes';
-const SERVICE_USER_AGENT = 'WorldMonitor-CompanyMonitoring/1.0 (+https://penoptes.space)';
+const OPENROUTER_SITE_URL = 'https://panoptes.space';
+const OPENROUTER_APP_TITLE = 'Panoptes';
+const SERVICE_USER_AGENT = 'WorldMonitor-CompanyMonitoring/1.0 (+https://panoptes.space)';
 const MAX_PROVIDER_RESPONSE_BYTES = 256 * 1024;
 const ATTEMPT_ID = /^cm_attempt_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 

@@ -24,15 +24,15 @@ import {
 const DESIRED = {
   $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
   name: 'app.worldmonitor/mcp',
-  title: 'Penoptes',
+  title: 'Panoptes',
   description: 'Live markets, conflicts, country risk, chokepoints, energy, and China decision signals. 69 tools.',
-  websiteUrl: 'https://app.penoptes.space',
+  websiteUrl: 'https://app.panoptes.space',
   repository: {
-    url: 'https://github.com/Eneja/penoptes',
+    url: 'https://github.com/Eneja/panoptes',
     source: 'github',
   },
   version: '1.17.0',
-  remotes: [{ type: 'streamable-http', url: 'https://penoptes.space/mcp' }],
+  remotes: [{ type: 'streamable-http', url: 'https://panoptes.space/mcp' }],
 };
 
 function shuffledDesired() {

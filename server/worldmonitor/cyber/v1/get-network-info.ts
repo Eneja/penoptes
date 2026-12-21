@@ -30,7 +30,7 @@ async function ripe(endpoint: string, ip: string, signal: AbortSignal): Promise<
   url.searchParams.set('resource', ip);
   url.searchParams.set('sourceapp', 'worldmonitor');
   const response = await fetch(url.toString(), {
-    headers: { 'User-Agent': 'WorldMonitor/2.0 (https://app.penoptes.space)', Accept: 'application/json' },
+    headers: { 'User-Agent': 'WorldMonitor/2.0 (https://app.panoptes.space)', Accept: 'application/json' },
     redirect: 'error', signal,
   });
   if (!response.ok) throw new Error('RIPEstat unavailable');

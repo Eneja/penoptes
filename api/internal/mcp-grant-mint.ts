@@ -2,8 +2,8 @@
  * POST /api/internal/mcp-grant-mint
  *
  * Apex-domain edge function. Bridges the Clerk session at
- * `penoptes.space/mcp-grant` to the api-subdomain consent flow at
- * `api.penoptes.space/oauth/authorize-pro` (U5).
+ * `panoptes.space/mcp-grant` to the api-subdomain consent flow at
+ * `api.panoptes.space/oauth/authorize-pro` (U5).
  *
  * Flow:
  *   1. Caller is the Clerk-authenticated apex page; sends Bearer JWT +
@@ -26,7 +26,7 @@
  *      `{userId, exp}` payload (5-min TTL).
  *   8. Return JSON `{redirect: '<fixed url>?nonce=<n>&grant=<token>'}`.
  *
- * The redirect URL host is FIXED to `https://api.penoptes.space` —
+ * The redirect URL host is FIXED to `https://api.panoptes.space` —
  * never user-controllable — to defeat the consent-phishing class
  * (see plan Risks: "Cross-subdomain CSRF / consent phishing").
  *
@@ -97,7 +97,7 @@ import { markMcpEligibleUserInRedis } from '../_mcp-eligible-user';
 import { getMcpProOfferPlan, isChatGptOAuthGrant } from './_mcp-oauth-nonce';
 
 // Fixed return URL — NOT user-controllable (anti-phishing).
-const AUTHORIZE_PRO_URL = 'https://api.penoptes.space/oauth/authorize-pro';
+const AUTHORIZE_PRO_URL = 'https://api.panoptes.space/oauth/authorize-pro';
 
 /** 5-minute exp for the signed grant + matching Redis one-shot. */
 const GRANT_TTL_MS = 5 * 60 * 1000;
@@ -369,7 +369,7 @@ export async function mintGrantHandler(req: Request, deps: MintDeps): Promise<Re
       return jsonError('SERVICE_UNAVAILABLE', 'Account lookup is temporarily unavailable.', 503);
     }
     if (ema.kind === 'not_admin') {
-      return jsonError('NOT_WORKSPACE_ADMIN', 'Only an admin of an active Penoptes Enterprise account can turn on Enterprise Managed Auth.', 403);
+      return jsonError('NOT_WORKSPACE_ADMIN', 'Only an admin of an active Panoptes Enterprise account can turn on Enterprise Managed Auth.', 403);
     }
     emaAccountId = ema.accountId;
   }

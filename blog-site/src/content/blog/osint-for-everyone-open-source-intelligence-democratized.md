@@ -1,7 +1,7 @@
 ---
 title: "Free OSINT Dashboard and Live Tracker Map"
-description: "Track conflict, ships and aircraft on Penoptes's free live OSINT map. Follow a regional workflow and understand AI access, timestamps and coverage limits."
-metaTitle: "Free OSINT Dashboard and Live Tracker Map | Penoptes"
+description: "Track conflict, ships and aircraft on Panoptes's free live OSINT map. Follow a regional workflow and understand AI access, timestamps and coverage limits."
+metaTitle: "Free OSINT Dashboard and Live Tracker Map | Panoptes"
 keywords: "OSINT tools free, open source intelligence software, OSINT dashboard, intelligence gathering tools, OSINT for beginners"
 audience: "OSINT researchers, security analysts, journalists, hobbyist investigators"
 heroImage: "/blog/images/blog/osint-for-everyone-open-source-intelligence-democratized.jpg"
@@ -9,9 +9,9 @@ pubDate: "2026-02-17"
 modifiedDate: "2026-11-17"
 ---
 
-Penoptes combines attributed news, conflict context, available aircraft observations and maritime signals in a free public dashboard. It helps researchers compare sources and follow links back to evidence. Hosted analyst tools and some integrations have separate access requirements. A shared map does not make every observation complete, current or independently verified.
+Panoptes combines attributed news, conflict context, available aircraft observations and maritime signals in a free public dashboard. It helps researchers compare sources and follow links back to evidence. Hosted analyst tools and some integrations have separate access requirements. A shared map does not make every observation complete, current or independently verified.
 
-**[Open the live OSINT map](https://app.penoptes.space/dashboard)** to track conflict reports, ships and aircraft as they update. The map is free and needs no account.
+**[Open the live OSINT map](https://app.panoptes.space/dashboard)** to track conflict reports, ships and aircraft as they update. The map is free and needs no account.
 
 *Cover: an archived dashboard image. Displayed readings and interface details are illustrative, not current observations.*
 
@@ -19,7 +19,7 @@ Penoptes combines attributed news, conflict context, available aircraft observat
 
 Suppose you want to investigate reports of disruption near a port. Keep the location and time window fixed while checking reporting, ship observations and relevant aviation context. This is a hypothetical research exercise, not a report of a current incident.
 
-1. Open [Penoptes](https://app.penoptes.space) and locate the area.
+1. Open [Panoptes](https://app.panoptes.space) and locate the area.
 2. Read the attributed reports. Identify their original sources and publication times; several outlets may repeat one statement.
 3. Enable relevant map layers, such as **Ship Traffic** or **Military Activity**, rather than assuming every marker is relevant.
 4. Inspect each observation's time and source. A recent page refresh does not mean a position was observed recently.
@@ -35,7 +35,7 @@ Open-source code and access to the hosted service are different things. Running 
 
 ## Where AI fits
 
-Penoptes has browser-side summarization paths when a supported model can load, alongside entitled server-side tools and configured local options. Device capability, model downloads and provider availability matter. “AI included” does not mean every request runs locally, every model is available anonymously or every answer is correct.
+Panoptes has browser-side summarization paths when a supported model can load, alongside entitled server-side tools and configured local options. Device capability, model downloads and provider availability matter. “AI included” does not mean every request runs locally, every model is available anonymously or every answer is correct.
 
 Use summaries to identify material to read. Check the linked source before repeating a factual claim, and preserve qualifications such as “reported” or “unconfirmed.” The [AI reliability guide](/blog/posts/ai-intelligence-summary-reliability/) explains how to evaluate generated analysis.
 
@@ -53,11 +53,11 @@ A useful note might say: “Two articles repeat the port authority's statement. 
 
 Read [what real-time data means](/blog/posts/real-time-intelligence-data-freshness/) before comparing timestamps across different sources. Specialist archives and primary reporting remain necessary when the dashboard does not cover your question. For an event class with its own authoritative catalogue, go to the publisher: the [USGS earthquake catalog](https://earthquake.usgs.gov/earthquakes/search/) for seismic events, [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) for active-fire detections, [gpsjam.org](https://gpsjam.org/) for reported GPS interference and [ACLED](https://acleddata.com/) for coded conflict events. Those catalogues can corroborate a specific claim; they do not authenticate an image or an eyewitness account.
 
-The public [summarization implementation](https://github.com/Eneja/penoptes/blob/5c50df116c/src/services/summarization.ts) documents the behavior behind this guide.
+The public [summarization implementation](https://github.com/Eneja/panoptes/blob/5c50df116c/src/services/summarization.ts) documents the behavior behind this guide.
 
 ## Frequently Asked Questions
 
-**Is Penoptes free for OSINT research?**
+**Is Panoptes free for OSINT research?**
 
 The public dashboard is free. Hosted tools, integrations and exports have separate requirements; consult current plans for the particular task.
 
@@ -73,4 +73,4 @@ No. Compare provenance, time and coverage. Multiple displays can reuse the same 
 
 Keep source links, observation and publication times, your question, and unresolved gaps in your own notes. This manual practice does not require or imply a universal product export.
 
-Open [the dashboard](https://app.penoptes.space), choose one region and follow one claim back to its sources.
+Open [the dashboard](https://app.panoptes.space), choose one region and follow one claim back to its sources.

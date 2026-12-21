@@ -50,7 +50,7 @@ function createNavigationHarness({ fetchImpl, offlineResponse = { offline: true 
       addEventListener(type, listener) {
         listeners.set(type, listener);
       },
-      location: { origin: 'https://app.penoptes.space' },
+      location: { origin: 'https://app.panoptes.space' },
     },
     setTimeout(callback, delay) {
       const id = ++nextTimerId;
@@ -84,7 +84,7 @@ describe('PWA navigation recovery', () => {
 
     const response = await harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://app.penoptes.space/briefs',
+      url: 'https://app.panoptes.space/briefs',
     });
 
     assert.equal(response, networkResponse);
@@ -106,7 +106,7 @@ describe('PWA navigation recovery', () => {
 
     const responsePromise = harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://app.penoptes.space/dashboard',
+      url: 'https://app.panoptes.space/dashboard',
     });
     for (const { callback } of [...harness.timers.values()]) callback();
     resolveFetch(networkResponse);
@@ -124,7 +124,7 @@ describe('PWA navigation recovery', () => {
 
     const response = await harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://app.penoptes.space/briefs',
+      url: 'https://app.panoptes.space/briefs',
     });
 
     assert.equal(response, offlineResponse);
@@ -136,7 +136,7 @@ describe('PWA navigation recovery', () => {
 
     assert.equal(harness.dispatchFetch({
       mode: 'navigate',
-      url: 'https://app.penoptes.space/api/health',
+      url: 'https://app.panoptes.space/api/health',
     }), undefined);
     assert.equal(harness.dispatchFetch({
       mode: 'navigate',

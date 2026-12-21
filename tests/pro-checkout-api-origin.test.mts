@@ -15,15 +15,15 @@ const PRO_YEARLY_PRODUCT_ID = (tiers as Array<{ name?: string; annualProductId?:
   .find((t) => t.name === 'Pro')!.annualProductId!;
 
 describe('shared/checkout-api-origin', () => {
-  it('routes /pro same-origin and enables cross-host failover on production Penoptes subdomains', () => {
+  it('routes /pro same-origin and enables cross-host failover on production Panoptes subdomains', () => {
     for (const origin of [
-      'https://app.penoptes.space',
-      'https://app.penoptes.space',
-      'https://tech.penoptes.space',
-      'https://finance.penoptes.space',
-      'https://commodity.penoptes.space',
-      'https://happy.penoptes.space',
-      'https://energy.penoptes.space',
+      'https://app.panoptes.space',
+      'https://app.panoptes.space',
+      'https://tech.panoptes.space',
+      'https://finance.panoptes.space',
+      'https://commodity.panoptes.space',
+      'https://happy.panoptes.space',
+      'https://energy.panoptes.space',
     ]) {
       const apiBase = resolveProApiBase(`${origin}/pro#pricing`);
       assert.equal(apiBase, `${origin}/api`);
@@ -46,25 +46,25 @@ describe('shared/checkout-api-origin', () => {
     assert.equal(resolveDashboardCheckoutFallbackUrl(false, `${previewOrigin}/dashboard`), undefined);
   });
 
-  it('never routes POSTs same-origin on bare apex penoptes.space (301 redirect)', () => {
-    assert.equal(resolveProApiBase('https://penoptes.space/pro'), CANONICAL_API_BASE);
-    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://penoptes.space/'), undefined);
+  it('never routes POSTs same-origin on bare apex panoptes.space (301 redirect)', () => {
+    assert.equal(resolveProApiBase('https://panoptes.space/pro'), CANONICAL_API_BASE);
+    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://panoptes.space/'), undefined);
   });
 
-  it('returns undefined fallback when primary is already api.penoptes.space', () => {
-    const apiBase = resolveProApiBase('https://api.penoptes.space/pro');
+  it('returns undefined fallback when primary is already api.panoptes.space', () => {
+    const apiBase = resolveProApiBase('https://api.panoptes.space/pro');
     assert.equal(apiBase, CANONICAL_API_BASE);
     assert.equal(resolveProCheckoutFallbackUrl(apiBase), undefined);
-    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://api.penoptes.space/'), undefined);
+    assert.equal(resolveDashboardCheckoutFallbackUrl(false, 'https://api.panoptes.space/'), undefined);
   });
 
   it('falls back to canonical API base on local dev, non-HTTPS, custom ports, and untrusted hosts', () => {
     for (const href of [
       'http://localhost:5173/pro',
-      'http://app.penoptes.space/pro',
-      'https://app.penoptes.space:8443/pro',
-      'https://evil-penoptes.space/pro',
-      'https://penoptes.space.evil.com/pro',
+      'http://app.panoptes.space/pro',
+      'https://app.panoptes.space:8443/pro',
+      'https://evil-panoptes.space/pro',
+      'https://panoptes.space.evil.com/pro',
       'https://sub.preview.vercel.app/pro',
       'not-a-valid-url',
       '',
@@ -76,30 +76,30 @@ describe('shared/checkout-api-origin', () => {
 
   it('disables dashboard same-origin fallback in desktop runtime', () => {
     assert.equal(
-      resolveDashboardCheckoutFallbackUrl(true, 'https://app.penoptes.space/dashboard'),
+      resolveDashboardCheckoutFallbackUrl(true, 'https://app.panoptes.space/dashboard'),
       undefined,
     );
   });
 
   it('resolves dashboard same-origin fallback for arbitrary API paths like /user-api-keys', () => {
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://app.penoptes.space/'),
-      'https://app.penoptes.space/api/user-api-keys',
+      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://app.panoptes.space/'),
+      'https://app.panoptes.space/api/user-api-keys',
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('user-api-keys', false, 'https://finance.penoptes.space/'),
-      'https://finance.penoptes.space/api/user-api-keys',
+      resolveDashboardApiFallbackUrl('user-api-keys', false, 'https://finance.panoptes.space/'),
+      'https://finance.panoptes.space/api/user-api-keys',
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', true, 'https://app.penoptes.space/'),
+      resolveDashboardApiFallbackUrl('/user-api-keys', true, 'https://app.panoptes.space/'),
       undefined,
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://api.penoptes.space/'),
+      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://api.panoptes.space/'),
       undefined,
     );
     assert.equal(
-      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://penoptes.space/'),
+      resolveDashboardApiFallbackUrl('/user-api-keys', false, 'https://panoptes.space/'),
       undefined,
     );
   });
@@ -157,7 +157,7 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
   }) {
     mock.method(console, 'error', () => {});
     mock.timers.enable({ apis: ['setTimeout'] });
-    const href = options.href ?? 'https://app.penoptes.space/pro#pricing';
+    const href = options.href ?? 'https://app.panoptes.space/pro#pricing';
     browser = new Window({ url: href });
     const navigations: string[] = [];
     const requests: Array<{ url: string; init: RequestInit }> = [];
@@ -203,20 +203,20 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     return { checkout, navigations, requests, messages, exceptions, analyticsEvents };
   }
 
-  it('sends create-checkout same-origin on https://app.penoptes.space/pro', async () => {
+  it('sends create-checkout same-origin on https://app.panoptes.space/pro', async () => {
     const f = await setupProCheckout({
       onFetch: async () => Response.json({ checkout_url: 'https://checkout.dodopayments.com/same-origin' }),
     });
     assert.equal(await f.checkout.startCheckout('synthetic-product'), true);
     assert.equal(f.requests.length, 1);
-    assert.equal(f.requests[0]!.url, 'https://app.penoptes.space/api/create-checkout');
+    assert.equal(f.requests[0]!.url, 'https://app.panoptes.space/api/create-checkout');
     assert.deepEqual(f.navigations, ['https://checkout.dodopayments.com/same-origin']);
   });
 
-  it('fails over from app.penoptes.space to api.penoptes.space on 403 with the same Idempotency-Key', async () => {
+  it('fails over from app.panoptes.space to api.panoptes.space on 403 with the same Idempotency-Key', async () => {
     const f = await setupProCheckout({
       onFetch: async (url) => {
-        if (url === 'https://app.penoptes.space/api/create-checkout') {
+        if (url === 'https://app.panoptes.space/api/create-checkout') {
           return new Response('<html>blocked</html>', { status: 403 });
         }
         return Response.json({ checkout_url: 'https://checkout.dodopayments.com/fallback-ok' });
@@ -226,8 +226,8 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     assert.deepEqual(
       f.requests.map((r) => r.url),
       [
-        'https://app.penoptes.space/api/create-checkout',
-        'https://api.penoptes.space/api/create-checkout',
+        'https://app.panoptes.space/api/create-checkout',
+        'https://api.panoptes.space/api/create-checkout',
       ],
     );
     const key0 = (f.requests[0]!.init.headers as Record<string, string>)['Idempotency-Key'];
@@ -263,7 +263,7 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     assert.equal(opts.extra.cfRay, '9abc123-SIN');
     assert.equal(opts.extra.server, 'cloudflare');
     assert.equal(opts.extra.vercelId, 'sin1::edge-1');
-    assert.equal(opts.extra.responseHost, 'api.penoptes.space');
+    assert.equal(opts.extra.responseHost, 'api.panoptes.space');
     assert.match(String(opts.extra.bodySnippet), /Access denied/);
     assert.doesNotMatch(String(opts.extra.bodySnippet), /secret_tok_123/);
     const unavail = f.analyticsEvents.filter((e) => e.event === 'checkout-unavailable');
@@ -311,10 +311,10 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
   it('routes follow-up plan-change quote to the fallback host that answered 409 ACTIVE_SUBSCRIPTION_EXISTS', async () => {
     const f = await setupProCheckout({
       onFetch: async (url) => {
-        if (url === 'https://app.penoptes.space/api/create-checkout') {
+        if (url === 'https://app.panoptes.space/api/create-checkout') {
           return new Response('<html>blocked</html>', { status: 403 });
         }
-        if (url === 'https://api.penoptes.space/api/create-checkout') {
+        if (url === 'https://api.panoptes.space/api/create-checkout') {
           const resp = Response.json(
             {
               error: 'ACTIVE_SUBSCRIPTION_EXISTS',
@@ -335,9 +335,9 @@ describe('/pro checkout same-origin routing, failover, and upstream telemetry', 
     assert.deepEqual(
       f.requests.map((r) => r.url),
       [
-        'https://app.penoptes.space/api/create-checkout',
-        'https://api.penoptes.space/api/create-checkout',
-        'https://api.penoptes.space/api/pro-annual-switch',
+        'https://app.panoptes.space/api/create-checkout',
+        'https://api.panoptes.space/api/create-checkout',
+        'https://api.panoptes.space/api/pro-annual-switch',
       ],
     );
   });

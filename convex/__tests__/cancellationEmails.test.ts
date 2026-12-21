@@ -596,16 +596,16 @@ describe("cancellation confirmation copy (#7314)", () => {
   test("copy stays plan-neutral so API subscribers aren't told about Pro features", () => {
     // This step fires for EVERY plan key. The winback template names Pro
     // features unconditionally; this one must not copy that, or an
-    // api_starter canceller is told their "briefs and Penoptes Analyst" continue.
+    // api_starter canceller is told their "briefs and Panoptes Analyst" continue.
     const { subject, html } = buildCancellationConfirmEmail(
       "API Starter (Monthly)",
-      "https://app.penoptes.space/dashboard",
+      "https://app.panoptes.space/dashboard",
       Date.parse("2026-09-28T19:01:10Z"),
     );
     expect(subject).toContain("API Starter (Monthly)");
     expect(subject).toContain("28 September 2026");
     expect(html).toContain("28 September 2026");
-    for (const proOnly of ["Penoptes Analyst", "Pro panels", "briefs"]) {
+    for (const proOnly of ["Panoptes Analyst", "Pro panels", "briefs"]) {
       expect(html).not.toContain(proOnly);
     }
     // And it must not claim the account drops to free — the canceller may
@@ -616,7 +616,7 @@ describe("cancellation confirmation copy (#7314)", () => {
   test("falls back to a dateless phrase rather than printing an invalid date", () => {
     const { subject, html } = buildCancellationConfirmEmail(
       "Pro (Monthly)",
-      "https://app.penoptes.space/dashboard",
+      "https://app.panoptes.space/dashboard",
     );
     expect(subject).toContain("until the end of your paid period");
     expect(html).toContain("until the end of your paid period");
@@ -630,13 +630,13 @@ describe("cancellation confirmation copy (#7314)", () => {
       buildDunningEmail(
         "cancellation_confirm",
         "Pro (Monthly)",
-        "https://app.penoptes.space/dashboard",
+        "https://app.panoptes.space/dashboard",
         accessUntil,
       ),
     ).toEqual(
       buildCancellationConfirmEmail(
         "Pro (Monthly)",
-        "https://app.penoptes.space/dashboard",
+        "https://app.panoptes.space/dashboard",
         accessUntil,
       ),
     );

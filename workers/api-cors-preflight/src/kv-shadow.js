@@ -100,7 +100,7 @@ export async function emit(env, event) {
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
-        'User-Agent': 'Penoptes Bootstrap KV Shadow/1.0',
+        'User-Agent': 'Panoptes Bootstrap KV Shadow/1.0',
       },
       body: JSON.stringify([{ _time: new Date().toISOString(), ...event }]),
       signal: controller.signal,

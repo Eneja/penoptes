@@ -88,7 +88,7 @@ describe("internal MCP Convex HTTP bridges, admin reads, and zero-PII audit log"
       kind: "digest",
       now: BASE_NOW,
       payload: {
-        to: "elie@penoptes.space",
+        to: "elie@panoptes.space",
         subject: "[WM] Daily readout 2026-12-08: 1 ready to close",
         html: "<html><body>exact-html</body></html>",
         text: "exact-plain-text\n",
@@ -562,7 +562,7 @@ describe("internal MCP Convex HTTP bridges, admin reads, and zero-PII audit log"
       kind: "digest",
       now: BASE_NOW,
       payload: {
-        to: "elie@penoptes.space",
+        to: "elie@panoptes.space",
         subject: "[WM] Daily readout 2026-12-09",
         html: "<html>pending</html>",
         text: "pending",
@@ -601,7 +601,7 @@ describe("internal MCP Convex HTTP bridges, admin reads, and zero-PII audit log"
       kind: "digest",
       now: BASE_NOW - 40 * DAY_MS,
       payload: {
-        to: "elie@penoptes.space",
+        to: "elie@panoptes.space",
         subject: "[WM] Daily readout 2026-11-01",
         html: "<html>old-sent</html>",
         text: "old-sent",
@@ -629,7 +629,7 @@ describe("internal MCP Convex HTTP bridges, admin reads, and zero-PII audit log"
         kind: "digest",
         now: BASE_NOW + i * 1000,
         payload: {
-          to: "elie@penoptes.space",
+          to: "elie@panoptes.space",
           subject: `[WM] Daily readout 2026-12-${String(i).padStart(2, "0")}`,
           html: "<html>pending</html>",
           text: "pending",

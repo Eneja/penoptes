@@ -45,7 +45,7 @@ module.exports = {
   noun: 'Headline',
   display: {
     label: 'Find News by Keyword',
-    description: 'Finds current Penoptes digest headlines containing a keyword, most important first.',
+    description: 'Finds current Panoptes digest headlines containing a keyword, most important first.',
   },
   operation: {
     inputFields: [
@@ -71,7 +71,7 @@ module.exports = {
         required: false,
         default: 'full',
         choices: Object.fromEntries(VARIANTS.map((v) => [v, v])),
-        helpText: 'Which Penoptes digest to search: full (geopolitics, default), tech, finance, commodity or happy.',
+        helpText: 'Which Panoptes digest to search: full (geopolitics, default), tech, finance, commodity or happy.',
       },
     ],
     perform,

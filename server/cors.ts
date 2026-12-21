@@ -7,7 +7,7 @@
 
 // App-serving hosts only; sibling vendor hosts do not inherit browser trust.
 // Keep aligned with convex/payments/returnUrlOrigin.ts and CORS parity tests.
-const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
+const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?panoptes\.space$/;
 const MAX_ORIGIN_BYTES = 300;
 const ORIGIN_ENCODER = new TextEncoder();
 
@@ -98,7 +98,7 @@ function stripTrailingDnsDots(hostname: string): string {
 
 /**
  * Strip trailing DNS dots before allowlist match so
- * `https://tech.penoptes.space.` is treated as first-party (#6411).
+ * `https://tech.panoptes.space.` is treated as first-party (#6411).
  * Matching only — ACAO still echoes the raw Origin.
  */
 function originForAllowlistMatch(origin: string): string {
@@ -117,7 +117,7 @@ function originForAllowlistMatch(origin: string): string {
 /**
  * Decode Google Translate's hostname rewrite and require the reconstructed
  * host to be an enumerated app host. Suffix-matching the
- * encoded label would admit evil--penoptes-space.translate.goog (#6411).
+ * encoded label would admit evil--panoptes-space.translate.goog (#6411).
  * Keep in sync with api/_cors.js and workers/api-cors-preflight.
  */
 function isWorldMonitorGoogleTranslateOrigin(origin: string): boolean {
@@ -159,7 +159,7 @@ export function isAllowedOrigin(origin: string): boolean {
 
 export function getCorsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get('origin') || '';
-  const allowOrigin = isAllowedOrigin(origin) ? origin : 'https://penoptes.space';
+  const allowOrigin = isAllowedOrigin(origin) ? origin : 'https://panoptes.space';
   return {
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Credentials': 'true',
@@ -179,7 +179,7 @@ export function getCorsHeaders(req: Request): Record<string, string> {
 export function getOriginDeniedCorsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get('origin') || '';
   return {
-    'Access-Control-Allow-Origin': origin || 'https://penoptes.space',
+    'Access-Control-Allow-Origin': origin || 'https://panoptes.space',
     'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': ALLOWED_HEADERS,

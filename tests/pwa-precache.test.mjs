@@ -92,10 +92,10 @@ describe('dashboard PWA precache', () => {
 describe('optional app chunk runtime cache', () => {
   it('matches only same-origin JS and CSS assets', () => {
     for (const path of ['/assets/panels-risk-abc.js', '/assets/maplibre-abc.js?v=1', '/assets/App-abc.css']) {
-      assert.equal(appChunkRuntimeCache.urlPattern({ url: new URL(path, 'https://app.penoptes.space'), sameOrigin: true }), true);
+      assert.equal(appChunkRuntimeCache.urlPattern({ url: new URL(path, 'https://app.panoptes.space'), sameOrigin: true }), true);
     }
     for (const path of ['/api/example.js', '/dashboard', '/assets/font.woff2', '/assets/data.json', '/assets/script.js/other']) {
-      assert.equal(appChunkRuntimeCache.urlPattern({ url: new URL(path, 'https://app.penoptes.space'), sameOrigin: true }), false);
+      assert.equal(appChunkRuntimeCache.urlPattern({ url: new URL(path, 'https://app.panoptes.space'), sameOrigin: true }), false);
     }
     assert.equal(appChunkRuntimeCache.urlPattern({ url: new URL('https://example.org/assets/script.js'), sameOrigin: false }), false);
     assert.equal(appChunkRuntimeCache.handler, 'StaleWhileRevalidate');

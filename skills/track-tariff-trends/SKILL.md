@@ -25,12 +25,12 @@ Server-to-server callers (agents, scripts, SDKs) MUST present an API key in the 
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
-Issue a key at https://app.penoptes.space/access.
+Issue a key at https://app.panoptes.space/access.
 
 ## Endpoint
 
 ```
-GET https://app.penoptes.space/api/trade/v1/get-tariff-trends
+GET https://app.panoptes.space/api/trade/v1/get-tariff-trends
 ```
 
 ## Parameters
@@ -82,7 +82,7 @@ A WITS answer, US imports from China, all products:
 
 ```bash
 curl -s --get -H "X-WorldMonitor-Key: $WM_API_KEY" \
-  'https://app.penoptes.space/api/trade/v1/get-tariff-trends' \
+  'https://app.panoptes.space/api/trade/v1/get-tariff-trends' \
   --data-urlencode 'reporting_country=840' \
   --data-urlencode 'years=10' \
   | jq '.datapoints[-5:] | .[] | {year, tariffRate}'
@@ -92,7 +92,7 @@ What India applies on machinery and electrical goods, from all partners, with th
 
 ```bash
 curl -s --get -H "X-WorldMonitor-Key: $WM_API_KEY" \
-  'https://app.penoptes.space/api/trade/v1/get-tariff-trends' \
+  'https://app.panoptes.space/api/trade/v1/get-tariff-trends' \
   --data-urlencode 'reporting_country=699' \
   --data-urlencode 'partner_country=000' \
   --data-urlencode 'product_sector=84-85_MachElec' \

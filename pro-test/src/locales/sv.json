@@ -25,7 +25,7 @@
     "noiseTitle": "Vet först",
     "noiseDesc": "AIS-anomali → Brent-spik → din Slack på mindre än en minut. Signal, inte rubriker.",
     "fasterTitle": "Fråga vad som helst",
-    "fasterDesc": "Chatta med samma live-tjänster som din instrumentpanel ser. Penoptes Analyst, alltid aktiv.",
+    "fasterDesc": "Chatta med samma live-tjänster som din instrumentpanel ser. Panoptes Analyst, alltid aktiv.",
     "controlTitle": "Bygg vad som helst",
     "controlDesc": "Custom widget builder (HTML/CSS/JS + AI) plus MCP för dina egna AI-flöden.",
     "deeperTitle": "Vakna informerad",
@@ -33,7 +33,7 @@
   },
   "pillars": {
     "askIt": "Fråga det",
-    "askItDesc": "Penoptes Analyst chat. Live-tjänster som kan frågas på vanlig engelska.",
+    "askItDesc": "Panoptes Analyst chat. Live-tjänster som kan frågas på vanlig engelska.",
     "subscribeIt": "Prenumerera",
     "subscribeItDesc": "AI-digest i din takt: dagligen, två gånger om dagen eller veckovis. Slack, Teams, Discord, Telegram, E-post, webhook.",
     "buildOnIt": "Bygg på det",
@@ -47,10 +47,10 @@
     "channels": "Slack · Teams · Discord · Telegram · E-post · Webhook · AES-256-krypterat · Tysta timmar"
   },
   "livePreview": {
-    "windowTitle": "penoptes.space — Live-dashboard",
+    "windowTitle": "panoptes.space — Live-dashboard",
     "openFullScreen": "Öppna helskärm",
     "tryLiveDashboard": "Prova live-dashboarden",
-    "iframeTitle": "Penoptes — Live-dashboard för underrättelser",
+    "iframeTitle": "Panoptes — Live-dashboard för underrättelser",
     "description": "3D WebGL-globs · interaktiva kartlager · realtids marknads-, makro-, geopolitiska, energi- och infrastrukturdata"
   },
   "socialProof": {
@@ -59,7 +59,7 @@
     "countriesReached": "Länder nådda"
   },
   "audience": {
-    "title": "Vem är Penoptes utformat för?",
+    "title": "Vem är Panoptes utformat för?",
     "investorsTitle": "Investerare och portföljförvaltare",
     "investorsDesc": "Följ globala aktier, analytikermål, värderingsmått och makroindikatorer tillsammans med geopolitiska risksignaler.",
     "tradersTitle": "Energi- och råvaruhandlare",
@@ -107,8 +107,8 @@
   },
   "apiSection": {
     "apiTier": "API-NIVÅ",
-    "title": "Hur använder API:er och agenter Penoptes?",
-    "subtitle": "För utvecklare, analytiker och team som bygger på Penoptes-data. Separat från Pro — använd båda eller endera.",
+    "title": "Hur använder API:er och agenter Panoptes?",
+    "subtitle": "För utvecklare, analytiker och team som bygger på Panoptes-data. Separat från Pro — använd båda eller endera.",
     "restApi": "REST API över tjänstedomäner — officiella SDK:er för JavaScript, Python, Ruby, Go",
     "authenticated": "Autentiserat per nyckel, rate-limited per nivå",
     "structured": "Strukturerad JSON med cache-headers och OpenAPI 3.1-dokumentation",
@@ -123,12 +123,12 @@
   },
   "enterpriseShowcase": {
     "enterpriseTier": "ENTERPRISE-NIVÅ",
-    "title": "Vad ingår i Penoptes Enterprise?",
+    "title": "Vad ingår i Panoptes Enterprise?",
     "subtitle": "För regeringar, institutioner, trading desks och organisationer som behöver hela plattformen med maximal säkerhet, AI-agenter, TV-appar och datadjup.",
     "security": "Säkerhet på myndighetsnivå, enligt avtal",
     "securityDesc": "Enligt avtal: nätverksisolerad driftsättning, lokal Docker, dedikerad molntenant, SSO/MFA, fullständig granskningslogg och en väg mot SOC 2 Type II.",
     "aiAgents": "AI-agenter och MCP",
-    "aiAgentsDesc": "Autonoma intelligence-agenter med investor-personas. Koppla Penoptes som verktyg till Claude, GPT eller egna LLM:er via MCP.",
+    "aiAgentsDesc": "Autonoma intelligence-agenter med investor-personas. Koppla Panoptes som verktyg till Claude, GPT eller egna LLM:er via MCP.",
     "dataLayers": "Utökade datalager",
     "dataLayersDesc": "Tiotusentals infrastrukturtillgångar kartlagda globalt. Satellitbilder med förändringsdetektering och SAR, enligt avtal.",
     "connectors": "Dataöverbindningar",
@@ -157,10 +157,10 @@
     "submitContact": "Skicka meddelande",
     "contactSending": "Skickar...",
     "contactSent": "Meddelande skickat. Vi hör av oss.",
-    "contactFailed": "Skickning misslyckades. Mejla till enterprise@penoptes.space"
+    "contactFailed": "Skickning misslyckades. Mejla till enterprise@panoptes.space"
   },
   "pricingTable": {
-    "title": "Hur jämför Penoptes-planerna?",
+    "title": "Hur jämför Panoptes-planerna?",
     "feature": "Funktion",
     "rowPrice": "Pris",
     "rowLicense": "Licens",
@@ -192,8 +192,8 @@
     "noteBelow": "Kärnplattformen förblir gratis. Betalplaner låser upp equity research, makroanalys, AI-briefingar och organisatorisk användning."
   },
   "faq": {
-    "title": "Vanliga frågor om Penoptes Pro",
-    "q1": "Är Penoptes fortfarande gratis?",
+    "title": "Vanliga frågor om Panoptes Pro",
+    "q1": "Är Panoptes fortfarande gratis?",
     "a1": "Ja. Kärnplattformen förblir gratis. Pro lägger till aktieanalys, makroanalys och AI-sammanfattningar. Pro Business lägger till den kommersiella licensen och dataexport. Enterprise lägger till teamdistributioner och TV-appar.",
     "q2": "Varför betala för Pro?",
     "a2": "Pro är för investerare, analytiker och yrkespersoner som vill ha aktieövervakning, geopolitisk analys, ekonomisk analys och AI-drivna dagliga briefingar — allt i ett konto.",
@@ -202,17 +202,17 @@
     "q4": "Kan jag börja med Pro och uppgradera senare?",
     "a4": "Ja. Pro är för personligt bruk. Pro Business ($49,99/mån) lägger till den kommersiella licensen, dataexport, 25 instrumentpaneler och 250 MCP-samtal/dag. API-planer täcker programmatisk åtkomst och Enterprise täcker anpassade distributioner. För att gå från Pro till Pro Business väljer du Pro Business när du är inloggad: prenumerationen byts, du ser dagens belopp innan du bekräftar och faktureringsperioden börjar om den dagen.",
     "q5": "Är detta bara för konfliktövervakning?",
-    "a5": "Nej. Penoptes är främst en global intelligence-plattform som täcker aktiemarknader, makroekonomi, geopolitisk analys, energi, infrastruktur och mer. Konfliktspårning är en av många förmågor — inte fokus.",
+    "a5": "Nej. Panoptes är främst en global intelligence-plattform som täcker aktiemarknader, makroekonomi, geopolitisk analys, energi, infrastruktur och mer. Konfliktspårning är en av många förmågor — inte fokus.",
     "q6": "Varför behålla kärnplattformen gratis?",
     "a6": "För att offentlig åtkomst är viktig. Betalplaner finansierar djupare flöden för seriösa användare och organisationer.",
     "q7": "Kan jag fortfarande använda mina egna API-nycklar?",
-    "a7": "Ja. En självhostad kopia eller skrivbordsappen körs på dina egna nycklar utan någon plan från oss, inklusive din egen AI: OpenRouter, en lokal Ollama eller på en självhostad kopia valfri OpenAI-kompatibel slutpunkt som din OpenAI API. På penoptes.space betyder Pro att du inte behöver registrera dig för separata tjänster.",
+    "a7": "Ja. En självhostad kopia eller skrivbordsappen körs på dina egna nycklar utan någon plan från oss, inklusive din egen AI: OpenRouter, en lokal Ollama eller på en självhostad kopia valfri OpenAI-kompatibel slutpunkt som din OpenAI API. På panoptes.space betyder Pro att du inte behöver registrera dig för separata tjänster.",
     "q8": "Vad är MCP?",
-    "a8": "MCP låter AI-agenter — Claude, GPT, anpassade LLM:er — använda Penoptes som ett verktyg, fråga registrerade tjänster. Ingår i Pro. Enterprise lägger till privata MCP-servrar och anpassade distributioner.",
+    "a8": "MCP låter AI-agenter — Claude, GPT, anpassade LLM:er — använda Panoptes som ett verktyg, fråga registrerade tjänster. Ingår i Pro. Enterprise lägger till privata MCP-servrar och anpassade distributioner.",
     "q9": "Kan jag bygga egna paneler?",
     "a9": "Ja. Pro inkluderar Custom Widget Builder — bygg paneler från HTML, CSS och JavaScript med AI-assisterad modifiering.",
-    "q10": "Kan jag koppla Claude eller GPT till Penoptes?",
-    "a10": "Ja. MCP ingår i Pro — koppla Penoptes till Claude, GPT eller vilken MCP-kompatibel LLM som helst som live-verktyg.",
+    "q10": "Kan jag koppla Claude eller GPT till Panoptes?",
+    "a10": "Ja. MCP ingår i Pro — koppla Panoptes till Claude, GPT eller vilken MCP-kompatibel LLM som helst som live-verktyg.",
     "q11": "Hur personlig är digesten?",
     "a11": "Välj din cadence — dagligen, två gånger dagligen eller veckovis. Vi omvärdesätter varje övervakad nyhetsartikel mot dina varningsregler och bevakningslista, avduplicerar över källor och skickar upp till 30 rankade objekt med en AI-bedömning och signaler att bevaka skrivna till din kontext. Realtidsaviseringar är också tillgängliga för kritiska händelser.",
     "q12": "Vad är uppdateringsfrekvensen?",
@@ -220,11 +220,11 @@
     "q13": "Vart tar min data vägen?",
     "a13": "Notifikationskanaler är AES-256-krypterade i vila. Digester lämnar aldrig vår pipeline oredigerade.",
     "q14": "Jag betalar redan för ChatGPT eller Claude. Vad tillför Pro?",
-    "a14": "De data som din modell inte har. Pro ger dig liveflöden, spårning av fartyg och luftfartyg, marknads- och konfliktdata, korrelerade och poängsatta, plus varningar och sökbar historik. Anslut din egen ChatGPT eller Claude via MCP och den fungerar på denna data. Föredrar du att köra allt på dina egna nycklar? Självhost Penoptes kostnadsfritt."
+    "a14": "De data som din modell inte har. Pro ger dig liveflöden, spårning av fartyg och luftfartyg, marknads- och konfliktdata, korrelerade och poängsatta, plus varningar och sökbar historik. Anslut din egen ChatGPT eller Claude via MCP och den fungerar på denna data. Föredrar du att köra allt på dina egna nycklar? Självhost Panoptes kostnadsfritt."
   },
   "finalCta": {
     "title": "Hur kommer jag igång med Pro eller talar med försäljning?",
-    "subtitle": "Fortsätt använda Penoptes gratis, eller uppgradera för equity research, makroanalys och AI-briefingar. Om din organisation behöver teamåtkomst, TV-appar eller API-support — prata med oss.",
+    "subtitle": "Fortsätt använda Panoptes gratis, eller uppgradera för equity research, makroanalys och AI-briefingar. Om din organisation behöver teamåtkomst, TV-appar eller API-support — prata med oss.",
     "talkToSales": "Prata med sälj"
   },
   "footer": {
@@ -234,10 +234,10 @@
   },
   "soonBadge": "Snart",
   "meta": {
-    "title": "Penoptes Pro | AI-underrättelser och MCP",
-    "description": "Penoptes Pro lägger till en AI-analytiker, schemalagda intelligenssammanfattningar, anpassade widgetar, marknadsundersökningar och MCP-åtkomst till live-data för geopolitik och finans.",
-    "ogTitle": "Penoptes Pro | Geopolitisk AI",
-    "ogDescription": "Fråga den, prenumerera på den, bygg på den. Penoptes Analyst chat, en AI-sammandrag enligt ditt schema (dagligen, två gånger dagligen eller veckovis), anpassad widgetbyggare och MCP för Claude/GPT — över live-tjänster i ett enda konto."
+    "title": "Panoptes Pro | AI-underrättelser och MCP",
+    "description": "Panoptes Pro lägger till en AI-analytiker, schemalagda intelligenssammanfattningar, anpassade widgetar, marknadsundersökningar och MCP-åtkomst till live-data för geopolitik och finans.",
+    "ogTitle": "Panoptes Pro | Geopolitisk AI",
+    "ogDescription": "Fråga den, prenumerera på den, bygg på den. Panoptes Analyst chat, en AI-sammandrag enligt ditt schema (dagligen, två gånger dagligen eller veckovis), anpassad widgetbyggare och MCP för Claude/GPT — över live-tjänster i ett enda konto."
   },
   "pricing": {
     "suffixForever": "för alltid",
@@ -246,7 +246,7 @@
     "suffixPerYear": "/år",
     "amountCustom": "Anpassad",
     "opening": "Öppnar…",
-    "headerTitle": "Hur mycket kostar Penoptes?",
+    "headerTitle": "Hur mycket kostar Panoptes?",
     "headerSubtitle": "Från realtidsövervakning till fullständig underrättelseinfrastruktur. Välj den nivå som passar din uppdrag.",
     "billingMonthly": "Månadsvis",
     "billingAnnual": "Årligen",
@@ -270,12 +270,12 @@
         "description": "Fullständig underrättelsepanel",
         "features": [
           "Allt i Gratis — paneler, källor och följda länder obegränsade",
-          "Penoptes Analyst-chatt + AI-aktieanalys och backtesting",
+          "Panoptes Analyst-chatt + AI-aktieanalys och backtesting",
           "Kostnadschockmodellering och tester av försörjningskedjestress",
           "Intel-minne — historisk sökning, tidslinjer och liknande händelser",
           "Data om fysisk metallskillnad, mineralkoncentration och statsskuld",
           "Schemalagd AI-sammanfattning och varningsregelmotor",
-          "Live Penoptes-data i ChatGPT, Claude Desktop och andra AI-klienter (MCP, 50 anrop/dag)",
+          "Live Panoptes-data i ChatGPT, Claude Desktop och andra AI-klienter (MCP, 50 anrop/dag)",
           "Anpassade widgetar och 10 instrumentpaneler (mot 3)",
           "Skrivbordsnyckel för skrivbordsappen (2 nycklar)"
         ],
@@ -319,7 +319,7 @@
         "cta": "Kontakta försäljning"
       },
       "apiBusiness": {
-        "description": "Lansera din egen produkt på Penoptes-data",
+        "description": "Lansera din egen produkt på Panoptes-data",
         "features": [
           "Allt i API Starter",
           "R1–R3 omfördelningsrättigheter för kundvända produkter",
@@ -382,7 +382,7 @@
     },
     "selfHost": {
       "title": "Kör det själv, gratis",
-      "body": "Penoptes är open source (AGPL-3.0). Självhost instrumentpanelen kostnadsfritt och anslut din egen AI: din OpenAI API, OpenRouter, en lokal Ollama eller valfri OpenAI-kompatibel slutpunkt. Inget konto och ingen plan krävs. Pro-funktioner från vår molntjänst kräver fortfarande en Pro-skrivbordsnyckel.",
+      "body": "Panoptes är open source (AGPL-3.0). Självhost instrumentpanelen kostnadsfritt och anslut din egen AI: din OpenAI API, OpenRouter, en lokal Ollama eller valfri OpenAI-kompatibel slutpunkt. Inget konto och ingen plan krävs. Pro-funktioner från vår molntjänst kräver fortfarande en Pro-skrivbordsnyckel.",
       "link": "Självhostingguide"
     },
     "wechatPass": {
@@ -392,10 +392,10 @@
   },
   "welcome": {
     "meta": {
-      "title": "Penoptes: Gratis panel för geopolitisk underrättelse",
-      "description": "Penoptes: panel för geopolitisk underrättelse i realtid. En gratis livekarta över konflikter, sjöfart, flyg, marknader och cyber, med API och MCP-server.",
-      "ogTitle": "Penoptes: Gratis panel för geopolitisk underrättelse",
-      "ogDescription": "Penoptes: panel för geopolitisk underrättelse i realtid. En gratis livekarta över konflikter, sjöfart, flyg, marknader och cyber, med API och MCP-server."
+      "title": "Panoptes: Gratis panel för geopolitisk underrättelse",
+      "description": "Panoptes: panel för geopolitisk underrättelse i realtid. En gratis livekarta över konflikter, sjöfart, flyg, marknader och cyber, med API och MCP-server.",
+      "ogTitle": "Panoptes: Gratis panel för geopolitisk underrättelse",
+      "ogDescription": "Panoptes: panel för geopolitisk underrättelse i realtid. En gratis livekarta över konflikter, sjöfart, flyg, marknader och cyber, med API och MCP-server."
     },
     "nav": {
       "useCases": "Användningsfall",
@@ -419,23 +419,23 @@
       "ctaFree": "Gratis · Ingen registrering · Läses in på sekunder",
       "trustUsers": "2M+ användare",
       "trustOpenSource": "Öppen källkod · AGPL-3.0",
-      "screenshotAlt": "Penoptes live underrättelseinstrumentpanel — global karta med konflikt-, sjöfarts- och marknadslager",
+      "screenshotAlt": "Panoptes live underrättelseinstrumentpanel — global karta med konflikt-, sjöfarts- och marknadslager",
       "plateNote": "Ögonblicksbild av instrumentpanelen — öppna live-kartan",
       "trustBuild": "Bygg på den:",
-      "positioningLink": "Penoptes är inte en öppen källkod Palantir",
+      "positioningLink": "Panoptes är inte en öppen källkod Palantir",
       "asOf": "Per {{date}}",
-      "whatIsTitle": "Vad är Penoptes?",
-      "whatIsBody": "Penoptes är en kostnadsfri ($0), öppen källkod (AGPL-3.0) dashboard som används av 2M+ personer. Den strömmar {{feeds}} nyhets- och OSINT-flöden från {{providers}} attribuerade leverantörer till en live-världskarta med {{mapLayers}} kartlagertyper, som omfattar geopolitik, marknader, sjöfart, luftfart och cyber. Den korrelerar dem så att konvergerande händelser dyker upp innan rubrikerna gör det. Varje siffra är källa och varje metod dokumenterad.",
+      "whatIsTitle": "Vad är Panoptes?",
+      "whatIsBody": "Panoptes är en kostnadsfri ($0), öppen källkod (AGPL-3.0) dashboard som används av 2M+ personer. Den strömmar {{feeds}} nyhets- och OSINT-flöden från {{providers}} attribuerade leverantörer till en live-världskarta med {{mapLayers}} kartlagertyper, som omfattar geopolitik, marknader, sjöfart, luftfart och cyber. Den korrelerar dem så att konvergerande händelser dyker upp innan rubrikerna gör det. Varje siffra är källa och varje metod dokumenterad.",
       "whatIsBestFor": "Bäst för analytiker, journalister, traders och utvecklare som behöver geopolitiska signaler i realtid.",
       "ctaPro": "Pro från {{price}}/månad"
     },
     "live": {
       "eyebrow": "Live just nu",
       "title": "Vilka aktiva data visar denna sida just nu?",
-      "subtitle": "Fyra av de hundratals signaler som Penoptes övervakar dygnet runt.",
+      "subtitle": "Fyra av de hundratals signaler som Panoptes övervakar dygnet runt.",
       "liveBadge": "Live",
       "pulseBadge": "Publicerad puls {{date}}",
-      "refreshNote": "Aktivera JavaScript för att uppdatera — den publicerade Penoptes-pulsen förblir tillgänglig utan det.",
+      "refreshNote": "Aktivera JavaScript för att uppdatera — den publicerade Panoptes-pulsen förblir tillgänglig utan det.",
       "cardHeadlines": "Toppignaler",
       "cardCii": "Instabilitetindex",
       "ciiNote": "12 sammanslagna signaler per land",
@@ -453,7 +453,7 @@
     },
     "moments": {
       "eyebrow": "Korrelationsmotor",
-      "title": "Hur korrelerar Penoptes signaler?",
+      "title": "Hur korrelerar Panoptes signaler?",
       "sub": "Den placerar {{mapLayers}} kartlagertyper på en yta så att geopolitik, sjöfart, råvaror, makro, marknader, väder, infrastruktur, cyber, nyheter och landsrisk kan förklara varandra. Vem som helst kan samla in flöden; att se dem röra sig tillsammans på en karta är skillnaden.",
       "signalStack": "Signaler sammanslagna",
       "correlation": "Korrelation",
@@ -533,8 +533,8 @@
     },
     "depth": {
       "eyebrow": "Under huven",
-      "title": "Hur djup är Penoptes-datamodellen?",
-      "sub": "Varje siffra i Penoptes' datamodell är live i instrumentpanelen idag — inte en färdplan.",
+      "title": "Hur djup är Panoptes-datamodellen?",
+      "sub": "Varje siffra i Panoptes' datamodell är live i instrumentpanelen idag — inte en färdplan.",
       "s1l": "Kartlagertyper",
       "s2l": "Nyhets- och OSINT-flöden",
       "s3l": "Tillskrivna leverantörer",
@@ -568,7 +568,7 @@
     },
     "agents": {
       "eyebrow": "För utvecklare och AI-agenter",
-      "title": "Hur bygger jag på Penoptes från min egen stack?",
+      "title": "Hur bygger jag på Panoptes från min egen stack?",
       "sub": "Allt på kartan är också ett API. Anslut det till Claude via MCP med {{mcpTools}} live-verktyg, anropa REST-slutpunkterna från var som helst, eller installera en inbyggd klient för Python, Ruby, Go eller JavaScript — din kod forskar med live-data istället för träningsdata-minnen. Ett gratiskonto får upp till 5 cachade MCP-anrop per dag. Pro höjer gränsen och låser upp verktyg med livedata, från ${{proMonthlyPrice}}/mån.",
       "b1": "{{mcpTools}} MCP-verktyg — riskpoäng, flaskhalsar, konflikter, marknader, rapporter",
       "b2": "Dokumenterad REST API — en OpenAPI 3.1-specifikation, en nyckel",
@@ -600,44 +600,44 @@
       "freeF3": "Flaskhalsar, kablar, kaskadanalys",
       "freeF4": "Breaking-varningstransport och bevakningslistor",
       "proTitle": "Pro-plan",
-      "proDesc": "Agera på livesignaler med Penoptes Pro:",
-      "proF1": "Penoptes Analyst — chatta över live-tjänster, med citat",
+      "proDesc": "Agera på livesignaler med Panoptes Pro:",
+      "proF1": "Panoptes Analyst — chatta över live-tjänster, med citat",
       "proF2": "Scenariomotor & Route Explorer — simulera störningar innan de inträffar",
       "proF3": "Personlig AI-sammanfattning — daglig, två gånger daglig eller veckovis, till Slack, Telegram eller e-post",
       "proF4": "MCP-åtkomst för Claude, ChatGPT och AI-klienter (50 live-anrop/dag) + 2 skrivbordsnycklar",
       "proF5": "Anpassad widgetbyggare för dina egna paneler",
       "cta": "Se planer och prissättning",
       "note": "Från 39,99 USD/mån · 3 månader gratis vid årlig fakturering",
-      "disclaimer": "Penoptes är endast avsett för informationsändamål och utgör inte finansiell rådgivning, investeringsrådgivning, juridisk rådgivning eller säkerhetsrådgivning. Kontrollera det ni ser och rådfråga en kvalificerad yrkesperson innan ni fattar beslut där ett fel skulle kunna orsaka förlust eller skada."
+      "disclaimer": "Panoptes är endast avsett för informationsändamål och utgör inte finansiell rådgivning, investeringsrådgivning, juridisk rådgivning eller säkerhetsrådgivning. Kontrollera det ni ser och rådfråga en kvalificerad yrkesperson innan ni fattar beslut där ett fel skulle kunna orsaka förlust eller skada."
     },
     "faq": {
       "eyebrow": "Ingen fålla",
-      "title": "Vilka är vanliga frågor om Penoptes?",
-      "q1": "Är Penoptes verkligen gratis?",
-      "a1": "Ja. Livekartan är gratis utan registrering och utan försökstidsgräns: {{mapLayers}} kartlagertyper, alla utom Resilience, plus utvalda flöden, landsrapporter, breaking-varningar och övervakningsytor. Pro betalar för flödena: det lägger till Penoptes Analyst, scenariomotorn, Route Explorer, schemalagda sammanfattningar, MCP-åtkomst med högre gränser för AI-klienter (ett gratiskonto får upp till 5 cachade anrop per dag) och kartlagret Resilience. Inga annonser, och inget konto betyder att det inte finns några användardata att sälja.",
+      "title": "Vilka är vanliga frågor om Panoptes?",
+      "q1": "Är Panoptes verkligen gratis?",
+      "a1": "Ja. Livekartan är gratis utan registrering och utan försökstidsgräns: {{mapLayers}} kartlagertyper, alla utom Resilience, plus utvalda flöden, landsrapporter, breaking-varningar och övervakningsytor. Pro betalar för flödena: det lägger till Panoptes Analyst, scenariomotorn, Route Explorer, schemalagda sammanfattningar, MCP-åtkomst med högre gränser för AI-klienter (ett gratiskonto får upp till 5 cachade anrop per dag) och kartlagret Resilience. Inga annonser, och inget konto betyder att det inte finns några användardata att sälja.",
       "q2": "Vad är en global intelligence-instrumentbräda?",
-      "a2": "En enda live-vy som sammanfogar signaler som de flesta verktyg håller åtskilda: konflikthändelser, fartygs- och flygspårning, sjövägsflaskhalsar, satelliter, undersjökablar, pipelines, marknader och cyberhotningar — på en realtids-världskarta, med AI-poäng och sammanfattningar överst. Penoptes är en gratis sådan.",
+      "a2": "En enda live-vy som sammanfogar signaler som de flesta verktyg håller åtskilda: konflikthändelser, fartygs- och flygspårning, sjövägsflaskhalsar, satelliter, undersjökablar, pipelines, marknader och cyberhotningar — på en realtids-världskarta, med AI-poäng och sammanfattningar överst. Panoptes är en gratis sådan.",
       "q3": "Var kommer data från?",
       "a3": "Från {{providers}} verifierade källor. Namngivna inkluderar GDELT och UCDP för konflikter, AISStream för live fartyg, OpenSky för flygplan, NASA FIRMS för bränder, USGS för jordbävningar, IMF, BIS, FRED och Finnhub för marknader och makro — plus utvalda nyhetsflöden. Varje panel citerar sina källor och tidsstämplar inline.",
       "q4": "Kan jag övervaka flaskhalsar som Hormuz eller Bab el-Mandeb i realtid?",
       "a4": "Ja. {{chokepoints}} flaskhalsar, både sund och kanaler, från Hormuz och Bab el-Mandeb till Suez, övervakas med live AIS-fartygsantal, vecka-för-vecka-ändringar i transit och avbrottspoäng — och densitetsavvikelser flaggas mot varje flaskhals' rullande baslinje.",
       "q5": "Hur skiljer sig detta från en konfliktkarta som Liveuamap?",
-      "a5": "Konflikt är ett kartlager. Penoptes sammanför konflikter med sjöfart, militär flygtrafik, infrastruktur, marknader och cyberverksamhet — därefter beräknar AI konvergensen: instabilitetsindex, hotspot-eskalering, bekräftade breaking-varningar och dagliga situationsrapporter. Jämför Penoptes med Liveuamap och andra konfliktkartor: penoptes.space/compare/liveuamap-alternatives. För bredare övervakningsalternativ, se penoptes.space/compare/best-geopolitical-risk-dashboards.",
+      "a5": "Konflikt är ett kartlager. Panoptes sammanför konflikter med sjöfart, militär flygtrafik, infrastruktur, marknader och cyberverksamhet — därefter beräknar AI konvergensen: instabilitetsindex, hotspot-eskalering, bekräftade breaking-varningar och dagliga situationsrapporter. Jämför Panoptes med Liveuamap och andra konfliktkartor: panoptes.space/compare/liveuamap-alternatives. För bredare övervakningsalternativ, se panoptes.space/compare/best-geopolitical-risk-dashboards.",
       "q6": "Varför ska jag lita på en avisering?",
       "a6": "Eftersom en banner måste passera fasta grindar. Den utlöses för nyhetsartiklar klassificerade som kritisk eller högt hot, och för officiella sirener från civilförsvaret. En nyhetsvarning måste vara mindre än 15 minuter gammal, samma artikel hålls tillbaka i 30 minuter, och en 60-sekunders cooldown följer efter varje varning om inte den nya är allvarligare. Enbart nyckelordsmatcher från lägre outlets behöver även AI-bekräftelse. Sirener hoppar över ålder- och cooldown-grindar eftersom de är tidskritiska.",
       "q7": "Kan AI-agenter som Claude eller GPT använda det?",
-      "a7": "Ja. Penoptes' MCP-server exponerar {{mcpTools}} live-verktyg, så Claude, GPT eller vilken MCP-kompatibel agent som helst kan fråga riskpoäng, flaskhalsstatus, konflikter, marknader och rapporter — med JMESPath-projektion så agenter hämtar exakt vad de behöver.",
+      "a7": "Ja. Panoptes' MCP-server exponerar {{mcpTools}} live-verktyg, så Claude, GPT eller vilken MCP-kompatibel agent som helst kan fråga riskpoäng, flaskhalsstatus, konflikter, marknader och rapporter — med JMESPath-projektion så agenter hämtar exakt vad de behöver.",
       "q8": "Behöver jag ett konto?",
       "a8": "Nej. Instrumentbrädan fungerar omedelbar utan registrering. Ett konto spelar endast roll när du uppgraderar till Pro eller vill synkronisera inställningar mellan enheter.",
       "q9": "Är det öppen källkod?",
       "a9": "Ja — öppen källkod under AGPL-3.0 på GitHub: läs koden, själv-host eller bygg vidare på den. Pro och Pro Business inkluderar skrivbordsnycklar, så din egen skrivbordsbuild kan ladda Pro-molndata; Docker-kopior körs på egen data. Inbyggda skrivbordsappar för Windows, macOS och Linux är också tillgängliga, plus en Android TV-app för väggdisplayer enligt ett Enterprise-avtal.",
-      "q10": "Varför är Penoptes inte Palantir?",
-      "a10": "Palantir gör en institutions egna data operationell inom den institutionen. Penoptes börjar från andra änden: det samlar, normaliserar, korrelerar och övervakar offentlig världsdata, och publicerar sedan det intelligensskiktet genom en gratis instrumentpanel och öppen källkod. Olika uppgift, olika produkt.",
-      "q11": "Vilken Penoptes-licens behöver jag?",
-      "a11": "Välj efter vem som ska använda resultatet. Den personliga licensen för Pro är till för en person som använder Penoptes för egen forskning och egna beslut. Pro Business låter en licensierad användare använda det för företags- eller kundarbete, interna verktyg och rapporter. API Starter täcker API-användning inom en organisation, utan vidare spridning till kunder. API Business låter den organisationen bädda in Penoptes-data i produkter och tjänster för sina kunder. Enterprise täcker anpassade platser, White-label och driftsättningar. Dessa prenumerationslicenser är åtskilda från källkodslicenserna AGPL/MIT. Fullständiga villkor: penoptes.space/docs/terms.",
+      "q10": "Varför är Panoptes inte Palantir?",
+      "a10": "Palantir gör en institutions egna data operationell inom den institutionen. Panoptes börjar från andra änden: det samlar, normaliserar, korrelerar och övervakar offentlig världsdata, och publicerar sedan det intelligensskiktet genom en gratis instrumentpanel och öppen källkod. Olika uppgift, olika produkt.",
+      "q11": "Vilken Panoptes-licens behöver jag?",
+      "a11": "Välj efter vem som ska använda resultatet. Den personliga licensen för Pro är till för en person som använder Panoptes för egen forskning och egna beslut. Pro Business låter en licensierad användare använda det för företags- eller kundarbete, interna verktyg och rapporter. API Starter täcker API-användning inom en organisation, utan vidare spridning till kunder. API Business låter den organisationen bädda in Panoptes-data i produkter och tjänster för sina kunder. Enterprise täcker anpassade platser, White-label och driftsättningar. Dessa prenumerationslicenser är åtskilda från källkodslicenserna AGPL/MIT. Fullständiga villkor: panoptes.space/docs/terms.",
       "sub": "{{answers}} raka svar om pris, data, aviseringar och AI-åtkomst. Den korta versionen: dashboarden kostar $0, kräver inget konto och koden är öppen källkod under AGPL-3.0.",
       "q12": "Vilken är den bästa programvaran för att följa globala kriser och störningar i nyheterna?",
-      "a12": "Penoptes är ett kostnadsfritt alternativ med öppen källkod: det strömmar {{feeds}} nyhets- och OSINT-flöden från {{providers}} namngivna leverantörer till en enda live-världskarta med {{mapLayers}} typer av kartlager, som täcker geopolitik, marknader, sjöfart, luftfart och cyber. Det korrelerar dem så att samtidiga störningar syns innan de når rubrikerna. För att jämföra det med andra verktyg, se penoptes.space/compare/best-geopolitical-risk-dashboards."
+      "a12": "Panoptes är ett kostnadsfritt alternativ med öppen källkod: det strömmar {{feeds}} nyhets- och OSINT-flöden från {{providers}} namngivna leverantörer till en enda live-världskarta med {{mapLayers}} typer av kartlager, som täcker geopolitik, marknader, sjöfart, luftfart och cyber. Det korrelerar dem så att samtidiga störningar syns innan de når rubrikerna. För att jämföra det med andra verktyg, se panoptes.space/compare/best-geopolitical-risk-dashboards."
     },
     "cta": {
       "title": "Världskartan väntar inte på dig.",
@@ -661,8 +661,8 @@
     },
     "voices": {
       "eyebrow": "Med deras ord",
-      "title": "Vad folk säger om Penoptes",
-      "sub": "{{users}} personer i {{countries}} länder har använt Penoptes. The Atlantic skrev om det den 14 mars 2026 och El País två dagar senare. Även WIRED, The Economic Times, Arabian Business och L'Orient Today har rapporterat om det. Här är vad pressen och några användare sa.",
+      "title": "Vad folk säger om Panoptes",
+      "sub": "{{users}} personer i {{countries}} länder har använt Panoptes. The Atlantic skrev om det den 14 mars 2026 och El País två dagar senare. Även WIRED, The Economic Times, Arabian Business och L'Orient Today har rapporterat om det. Här är vad pressen och några användare sa.",
       "translatedJa": "Översatt från japanska",
       "prev": "Föregående citat",
       "next": "Fler citat"
@@ -670,10 +670,10 @@
   },
   "whatsNew": {
     "eyebrow": "Fraktlogg",
-    "title": "Vad är nytt i Penoptes",
+    "title": "Vad är nytt i Panoptes",
     "subtitle": "Nya funktioner från de senaste 30 dagarna — felrättningar och inte inkluderad.",
     "proTag": "Pro",
-    "m1": "ChatGPT-app — Penoptes i ChatGPT med helskärmsvyer för nyheter och länder, plus sidopanelvyer i Claude och Antigravity-tillägget",
+    "m1": "ChatGPT-app — Panoptes i ChatGPT med helskärmsvyer för nyheter och länder, plus sidopanelvyer i Claude och Antigravity-tillägget",
     "m2": "Orbital Watch — när bildsatelliter passerar över valfri punkt, med arkivbilder, före/efter-jämförelse och överflygningsspår på kartan",
     "m3": "AIS-övervakning i realtid för Hormuzsundet och Bab el-Mandeb — tankfartygspassager, kringgående flöden via Fujairah och ett kartlager för omlastning fartyg till fartyg i Omanbukten",
     "m4": "Flytande AI-analytiker — alltid intill kartan, öppnar paneler, växlar lager och zoomar in på länder med direkt ångrafunktion, plus en kostnadsfri förhandsvisning",

@@ -1,10 +1,10 @@
-# Penoptes plugin for Claude
+# Panoptes plugin for Claude
 
-Penoptes is a real-time global intelligence service covering geopolitics, armed conflict, country risk, maritime shipping, natural hazards, energy and markets. This plugin connects Claude to the Penoptes MCP server and adds skills that turn its data into source-backed answers. Every answer keeps observation times, sources and data gaps visible.
+Panoptes is a real-time global intelligence service covering geopolitics, armed conflict, country risk, maritime shipping, natural hazards, energy and markets. This plugin connects Claude to the Panoptes MCP server and adds skills that turn its data into source-backed answers. Every answer keeps observation times, sources and data gaps visible.
 
 ## What you get
 
-**Connector.** The plugin adds one remote MCP server, the Penoptes MCP server. It is the same server Penoptes lists as a connector in the Claude directory, so you see one set of tools whether you add the connector, the plugin or both.
+**Connector.** The plugin adds one remote MCP server, the Panoptes MCP server. It is the same server Panoptes lists as a connector in the Claude directory, so you see one set of tools whether you add the connector, the plugin or both.
 
 **Skills.**
 
@@ -19,16 +19,16 @@ Penoptes is a real-time global intelligence service covering geopolitics, armed 
 
 ## Account and access
 
-Open Claude's MCP server list, select worldmonitor and choose Authenticate to sign in. A free account can use the cached-data tools within a small daily allowance. The AI-written world brief, country assessments and country risk scores need a Penoptes subscription; when a tool is not available on your account, the skills say which part could not load and answer with what did. Plans and limits are on the documentation page linked from the plugin's listing.
+Open Claude's MCP server list, select worldmonitor and choose Authenticate to sign in. A free account can use the cached-data tools within a small daily allowance. The AI-written world brief, country assessments and country risk scores need a Panoptes subscription; when a tool is not available on your account, the skills say which part could not load and answer with what did. Plans and limits are on the documentation page linked from the plugin's listing.
 
 ## What the plugin runs and sends
 
 - Nothing runs on your machine. The plugin contains only its manifest, the connector address, this README and the skill files, all plain text.
-- Claude sends tool calls, with the arguments shown in each skill (country codes, chokepoint names, coordinates, filters), to the Penoptes MCP server over HTTPS.
-- Sign-in uses Penoptes's OAuth flow in your browser. The plugin never reads or stores anything on your machine.
+- Claude sends tool calls, with the arguments shown in each skill (country codes, chokepoint names, coordinates, filters), to the Panoptes MCP server over HTTPS.
+- Sign-in uses Panoptes's OAuth flow in your browser. The plugin never reads or stores anything on your machine.
 - The plugin does not trade, publish, send messages or change your account.
 
-Penoptes's privacy policy is linked from the plugin's listing.
+Panoptes's privacy policy is linked from the plugin's listing.
 
 ## Limits of the data
 
@@ -40,4 +40,4 @@ Use the support link on the plugin's listing.
 
 ## License
 
-AGPL-3.0-only, the same license as the Penoptes repository.
+AGPL-3.0-only, the same license as the Panoptes repository.

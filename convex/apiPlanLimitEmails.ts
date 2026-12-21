@@ -5,8 +5,8 @@ import { PRODUCT_CATALOG } from "./config/productCatalog";
 import { MAX_EMAIL_ATTEMPTS } from "./apiPlanLimitNotices";
 import { ResendSendError, sendResendEmail } from "./lib/resendEmail";
 
-const FROM = "Penoptes <noreply@penoptes.space>";
-const SUPPORT_EMAIL = "support@penoptes.space";
+const FROM = "Panoptes <noreply@panoptes.space>";
+const SUPPORT_EMAIL = "support@panoptes.space";
 const MAX_FAILURE_MESSAGES = 3;
 
 type NoticeEmailRow = {
@@ -96,9 +96,9 @@ function upgradeLine(notice: NoticeEmailRow): string {
 
 function noticeSubject(notice: NoticeEmailRow): string {
   const label = dimensionLabel(notice.dimension);
-  if (notice.state === "warning") return `Penoptes usage notice: ${label} nearing plan limit`;
-  if (notice.state === "sustained_burst") return `Penoptes usage notice: ${label} is above plan limit`;
-  return `Penoptes usage notice: ${label} exceeded plan limit`;
+  if (notice.state === "warning") return `Panoptes usage notice: ${label} nearing plan limit`;
+  if (notice.state === "sustained_burst") return `Panoptes usage notice: ${label} is above plan limit`;
+  return `Panoptes usage notice: ${label} exceeded plan limit`;
 }
 
 function noticeHtml(notice: NoticeEmailRow): string {
@@ -110,7 +110,7 @@ function noticeHtml(notice: NoticeEmailRow): string {
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #e0e0e0;">
   <div style="background: #facc15; height: 4px;"></div>
   <div style="padding: 32px;">
-    <h1 style="font-size: 20px; color: #fff; margin: 0 0 12px;">Your Penoptes usage is ${posture} a plan limit</h1>
+    <h1 style="font-size: 20px; color: #fff; margin: 0 0 12px;">Your Panoptes usage is ${posture} a plan limit</h1>
     <p style="font-size: 14px; color: #bbb; line-height: 1.6; margin: 0 0 20px;">This is a heads-up before stricter paid-plan enforcement. Nothing has been changed or charged automatically.</p>
     <div style="background: #111; border: 1px solid #242424; padding: 16px; margin-bottom: 20px;">
       <p style="margin: 0 0 8px; color: #fff;"><strong>Plan:</strong> ${escapeHtml(plan)}</p>

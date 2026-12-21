@@ -1,5 +1,5 @@
 /**
- * Penoptes has no payments. Checkout, plan changes, billing links and upgrade
+ * Panoptes has no payments. Checkout, plan changes, billing links and upgrade
  * prompts open the access page, and none of them contacts a payment provider.
  */
 
@@ -16,7 +16,7 @@ interface HarnessState {
 
 declare global {
   // eslint-disable-next-line no-var
-  var __penoptesNoPayments: HarnessState;
+  var __panoptesNoPayments: HarnessState;
 }
 
 class MemoryStorage {
@@ -28,7 +28,7 @@ class MemoryStorage {
 }
 
 beforeEach(() => {
-  globalThis.__penoptesNoPayments = { openedUrls: [], assignedUrls: [], fetchUrls: [], reservedTabUrls: [] };
+  globalThis.__panoptesNoPayments = { openedUrls: [], assignedUrls: [], fetchUrls: [], reservedTabUrls: [] };
   Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: new MemoryStorage() });
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: new MemoryStorage() });
   Object.defineProperty(globalThis, 'window', {
@@ -41,16 +41,16 @@ beforeEach(() => {
       setInterval: () => 1,
       clearInterval: () => {},
       open: (url: string) => {
-        globalThis.__penoptesNoPayments.openedUrls.push(url);
+        globalThis.__panoptesNoPayments.openedUrls.push(url);
         return null;
       },
       location: {
-        href: 'https://app.penoptes.space/dashboard',
-        origin: 'https://app.penoptes.space',
+        href: 'https://app.panoptes.space/dashboard',
+        origin: 'https://app.panoptes.space',
         pathname: '/dashboard',
         search: '',
         hash: '',
-        assign: (url: string) => globalThis.__penoptesNoPayments.assignedUrls.push(url),
+        assign: (url: string) => globalThis.__panoptesNoPayments.assignedUrls.push(url),
       },
       history: { replaceState: () => {} },
     },
@@ -66,7 +66,7 @@ beforeEach(() => {
   Object.defineProperty(globalThis, 'fetch', {
     configurable: true,
     value: async (url: string) => {
-      globalThis.__penoptesNoPayments.fetchUrls.push(String(url));
+      globalThis.__panoptesNoPayments.fetchUrls.push(String(url));
       throw new Error(`unexpected network request to ${url}`);
     },
   });
@@ -80,7 +80,7 @@ const stubSources: Record<string, string> = {
   `,
   '@/services/external-navigation': `
     export async function openExternalUrl(url) {
-      globalThis.__penoptesNoPayments.openedUrls.push(url);
+      globalThis.__panoptesNoPayments.openedUrls.push(url);
       return 'opened';
     }
     export function prereserveExternalTab() { return null; }
@@ -91,7 +91,7 @@ const stubSources: Record<string, string> = {
 };
 
 const harnessPlugin: Plugin = {
-  name: 'penoptes-no-payments-harness',
+  name: 'panoptes-no-payments-harness',
   setup(buildApi) {
     buildApi.onResolve({ filter: /.*/ }, (args) =>
       Object.hasOwn(stubSources, args.path) ? { path: args.path, namespace: 'pnp-stub' } : null,
@@ -134,15 +134,15 @@ async function loadModules(): Promise<{
   return await import(`${dataUrl}#${Date.now()}-${Math.random()}`);
 }
 
-const ACCESS_URL = 'https://app.penoptes.space/access';
+const ACCESS_URL = 'https://app.panoptes.space/access';
 
 function assertOnlyAccessOpened(): void {
-  const state = globalThis.__penoptesNoPayments;
+  const state = globalThis.__panoptesNoPayments;
   assert.deepEqual(state.openedUrls, [ACCESS_URL]);
   assert.deepEqual(state.fetchUrls, [], 'no payment or other network request is sent');
 }
 
-describe('Penoptes checkout entry points open the access page', () => {
+describe('Panoptes checkout entry points open the access page', () => {
   it('startCheckout opens the access page without contacting a payment provider', async () => {
     const { checkout } = await loadModules();
     const opened = await checkout.startCheckout('prod_monthly' as never, { referralCode: 'affiliate1' });
@@ -180,19 +180,19 @@ describe('Penoptes checkout entry points open the access page', () => {
     assert.equal(await checkout.resumePendingCheckout(), false);
 
     assert.equal(boot.loadPendingCheckoutIntent(), null);
-    assert.deepEqual(globalThis.__penoptesNoPayments.openedUrls, []);
-    assert.deepEqual(globalThis.__penoptesNoPayments.assignedUrls, []);
-    assert.deepEqual(globalThis.__penoptesNoPayments.fetchUrls, []);
+    assert.deepEqual(globalThis.__panoptesNoPayments.openedUrls, []);
+    assert.deepEqual(globalThis.__panoptesNoPayments.assignedUrls, []);
+    assert.deepEqual(globalThis.__panoptesNoPayments.fetchUrls, []);
   });
 });
 
-describe('Penoptes billing links open the access page', () => {
+describe('Panoptes billing links open the access page', () => {
   it('openBillingPortal navigates the current window to the access page', async () => {
     const { billing } = await loadModules();
     const result = await billing.openBillingPortal();
     assert.deepEqual(result, { outcome: 'opened', url: ACCESS_URL });
-    assert.deepEqual(globalThis.__penoptesNoPayments.assignedUrls, [ACCESS_URL]);
-    assert.deepEqual(globalThis.__penoptesNoPayments.fetchUrls, []);
+    assert.deepEqual(globalThis.__panoptesNoPayments.assignedUrls, [ACCESS_URL]);
+    assert.deepEqual(globalThis.__panoptesNoPayments.fetchUrls, []);
   });
 
   it('openBillingPortal uses a tab reserved by the click handler', async () => {
@@ -200,6 +200,6 @@ describe('Penoptes billing links open the access page', () => {
     const tab = { closed: false, location: { href: 'about:blank' } };
     await billing.openBillingPortal(tab as unknown as Window);
     assert.equal(tab.location.href, ACCESS_URL);
-    assert.deepEqual(globalThis.__penoptesNoPayments.assignedUrls, []);
+    assert.deepEqual(globalThis.__panoptesNoPayments.assignedUrls, []);
   });
 });

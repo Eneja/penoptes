@@ -249,7 +249,7 @@ describe('injectStarsInteractionCounter', () => {
     const page = {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      '@id': 'https://app.penoptes.space/#software',
+      '@id': 'https://app.panoptes.space/#software',
     };
     const first = injectStarsInteractionCounter(wrap(page), { stargazers_count: 42 });
     assert.equal(first.injected, true);

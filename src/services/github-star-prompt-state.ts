@@ -12,7 +12,7 @@
  * chunk is worth fetching at all.
  */
 
-export const GITHUB_STAR_REPO_URL = 'https://github.com/Eneja/penoptes';
+export const GITHUB_STAR_REPO_URL = 'https://github.com/Eneja/panoptes';
 
 // Separate keys so a visit count written by another tab can never undo a dismissal.
 export const STAR_PROMPT_VISITS_KEY = 'wm-github-star-prompt:visits';

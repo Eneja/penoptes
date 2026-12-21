@@ -1,6 +1,6 @@
 /**
  * Satellite passes place search: open a share link, search a place by name,
- * share it, and open an older `&view=full` link, proving the point reaches no Penoptes host.
+ * share it, and open an older `&view=full` link, proving the point reaches no Panoptes host.
  * The point is Palm Jumeirah, Dubai, whose fronds make a crop easy to check by eye.
  *
  * WM_VERIFY_ORBITAL_VIEWPORT=mobile drives a phone-sized viewport. The flat map is deck.gl on desktop

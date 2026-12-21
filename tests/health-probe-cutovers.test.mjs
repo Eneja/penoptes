@@ -41,7 +41,7 @@ describe('health-probe cutover enforcement', () => {
         service: 'seed-supply-chain-trade',
         probeKey: 'seed-meta:trade:tariffs',
         compactHealthStatus: 'OK',
-        reference: 'https://github.com/Eneja/penoptes/issues/6377#issuecomment-1',
+        reference: 'https://github.com/Eneja/panoptes/issues/6377#issuecomment-1',
       },
     };
     const headSeedMeta = { ...baseSeedMeta, tariffTrendsUs: { key: 'seed-meta:trade:tariffs', cutover } };

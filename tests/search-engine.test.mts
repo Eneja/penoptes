@@ -346,7 +346,7 @@ describe('querySearchIndex', () => {
     it('finds the headline when the email subject or a message line is pasted whole', () => {
       const news = source('news', [{ id: 'news-same', title: 'Iran closes Hormuz strait to tankers' }]);
       for (const pasted of [
-        'Penoptes Alert: Iran closes Hormuz strait to tankers',
+        'Panoptes Alert: Iran closes Hormuz strait to tankers',
         '[CRITICAL] Iran closes Hormuz strait to tankers',
         '[high]   Iran closes Hormuz strait to tankers',
       ]) {
@@ -358,7 +358,7 @@ describe('querySearchIndex', () => {
     });
 
     it('does not let the alert wording alone match every alert', () => {
-      for (const word of ['critical', 'high', 'info', 'worldmonitor alert', 'penoptes alert', '[critical]', 'worldmonitor alert:', 'penoptes alert:']) {
+      for (const word of ['critical', 'high', 'info', 'worldmonitor alert', 'panoptes alert', '[critical]', 'worldmonitor alert:', 'panoptes alert:']) {
         assert.deepEqual(entityIds(search({ rawInput: word, sources: [alerts] })), [], word);
       }
     });

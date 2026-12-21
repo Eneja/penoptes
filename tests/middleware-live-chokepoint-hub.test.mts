@@ -15,14 +15,14 @@ import { CHOKEPOINT_REGISTRY } from '../src/config/chokepoint-registry';
 // build actually writes.
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
-const HUB_URL = 'https://app.penoptes.space/chokepoints/';
+const HUB_URL = 'https://app.panoptes.space/chokepoints/';
 const BUILT_URL = `${HUB_URL}?wm-built=1`;
 let outDir = '';
 let builtHub = '';
 
 before(async () => {
   outDir = mkdtempSync(join(tmpdir(), 'wm-hub-live-'));
-  await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.penoptes.space' });
+  await buildCorpus({ rootDir: repoRoot, outDir, baseUrl: 'https://app.panoptes.space' });
   builtHub = readFileSync(join(outDir, 'chokepoints/index.html'), 'utf8');
 });
 
@@ -137,7 +137,7 @@ describe('live chokepoint hub', () => {
     assert.equal(response.headers.get('cache-control'), 'public, max-age=300, must-revalidate');
 
     const head = hubHead(html);
-    assert.equal(head.title, 'Maritime Chokepoints: Live Shipping Status | Penoptes');
+    assert.equal(head.title, 'Maritime Chokepoints: Live Shipping Status | Panoptes');
     assert.equal(head.ogTitle, head.title);
     assert.equal(head.twitterTitle, head.title);
     assert.match(head.description ?? '', /^Live status of the 13 maritime chokepoints,/);
@@ -149,8 +149,8 @@ describe('live chokepoint hub', () => {
     assert.match(html, /<caption>Live chokepoint status reading updated /);
     assert.match(html, new RegExp(`<p>The live [^<]+ reading gives the highest disruption score to Strait of Hormuz, at ${liveHormuzScore}\\/100\\.`));
     assert.match(html, /in this reading all 13 waterways publish an AIS congestion reading/);
-    assert.match(html, /Sources: Penoptes live chokepoint status reading \(/);
-    assert.doesNotMatch(html, /weekly pulse snapshot and Penoptes chokepoint registry\. Published/);
+    assert.match(html, /Sources: Panoptes live chokepoint status reading \(/);
+    assert.doesNotMatch(html, /weekly pulse snapshot and Panoptes chokepoint registry\. Published/);
     assert.doesNotMatch(html, new RegExp(`\\b${builtScore}/100`), 'no trace of the built Hormuz score remains');
 
     const nodes = ldNodes(html);

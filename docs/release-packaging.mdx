@@ -1,10 +1,10 @@
 ---
 title: "Reproducible Desktop Release Packaging"
-description: "Reproducible local steps to package the Penoptes desktop app as macOS .app/.dmg or Windows .exe/.msi, with offline Rust builds, signing, and notarization."
+description: "Reproducible local steps to package the Panoptes desktop app as macOS .app/.dmg or Windows .exe/.msi, with offline Rust builds, signing, and notarization."
 ---
 This guide provides reproducible local packaging steps for the [desktop app](/desktop-app).
 
-**One binary ships.** `Penoptes` is the only desktop artifact, and every
+**One binary ships.** `Panoptes` is the only desktop artifact, and every
 variant — tech, finance, commodity, energy, happy — is selected in-app after
 install and persists across restarts. There is no per-variant package, no
 per-variant tag, and no per-variant download.
@@ -14,7 +14,7 @@ That is a deliberate constraint, not an omission: `/api/version` and
 so a second release line could never be served to users (#5908).
 
 Bundle identity is controlled by a single Tauri config,
-`src-tauri/tauri.conf.json` → `Penoptes` / `world-monitor`.
+`src-tauri/tauri.conf.json` → `Panoptes` / `world-monitor`.
 
 ## Prerequisites
 
@@ -226,10 +226,10 @@ npm run desktop:package:windows:sign
 
 ## Bundle identity (names/icons)
 
-`src-tauri/tauri.conf.json` → `Penoptes` / `world-monitor`, with
+`src-tauri/tauri.conf.json` → `Panoptes` / `world-monitor`, with
 `bundle.icon` pointing at the shared icon set. Every packaged build carries that
 identity regardless of which variant the user later switches to, so the window
-title and installed app name are always `Penoptes`.
+title and installed app name are always `Panoptes`.
 
 Adding a second `tauri.*.conf.json` to rebrand a variant is deliberately
 rejected by `tests/desktop-one-binary-model.test.mjs`: nothing publishes it, and
@@ -269,7 +269,7 @@ The native x64 build uses the untargeted `src-tauri/target/release/bundle/appima
    - Map view renders.
    - Initial data loading path does not fatal-error.
 5. Validate bundle identity and in-app variant switching:
-   - Window title and product name are `Penoptes`.
+   - Window title and product name are `Panoptes`.
    - Switching to another variant reloads into that variant's panels/layers and
      survives a restart.
 6. If signing was enabled:

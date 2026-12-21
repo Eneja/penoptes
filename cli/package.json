@@ -1,7 +1,7 @@
 {
   "name": "worldmonitor",
   "version": "0.2.3",
-  "description": "Command-line client for the Penoptes global-intelligence API — script country briefs, risk scores, conflict/cyber/market feeds, and MCP tools without writing an API integration.",
+  "description": "Command-line client for the Panoptes global-intelligence API — script country briefs, risk scores, conflict/cyber/market feeds, and MCP tools without writing an API integration.",
   "keywords": [
     "worldmonitor",
     "cli",
@@ -12,13 +12,13 @@
     "mcp",
     "agent"
   ],
-  "homepage": "https://penoptes.space/docs/cli",
-  "bugs": "https://github.com/Eneja/penoptes/issues",
+  "homepage": "https://panoptes.space/docs/cli",
+  "bugs": "https://github.com/Eneja/panoptes/issues",
   "license": "MIT",
-  "author": "Penoptes",
+  "author": "Panoptes",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Eneja/penoptes.git",
+    "url": "git+https://github.com/Eneja/panoptes.git",
     "directory": "cli"
   },
   "type": "module",

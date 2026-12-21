@@ -36,7 +36,7 @@ import { fileURLToPath } from 'node:url';
 import * as ts from 'typescript';
 
 // Server-side secrets that MUST NOT cross into the browser bundle. Each
-// of these grants access to penoptes.space infrastructure. They are
+// of these grants access to panoptes.space infrastructure. They are
 // distinct from per-user provider credentials (OPENROUTER_API_KEY,
 // OLLAMA_API_URL, etc.) which users legitimately enter via the
 // desktop settings UI.

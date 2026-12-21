@@ -1,7 +1,7 @@
 ---
 title: "MCP Tools Reference"
 sidebarTitle: "Tool index"
-description: "Index of every Penoptes MCP tool by category, linking to pages with parameters, freshness windows, backing API endpoints, and example calls."
+description: "Index of every Panoptes MCP tool by category, linking to pages with parameters, freshness windows, backing API endpoints, and example calls."
 ---
 
 Use the [grouped operation examples](/mcp-tools/discovery#grouped-operations) to match earlier names to the current tool list. Use this alongside the [MCP Server overview](/mcp-overview) (connection, auth, plans, errors).
@@ -23,7 +23,7 @@ export WM_KEY="wm_0123456789abcdef0123456789abcdef01234567"  # or use the OAuth 
 If you've completed the OAuth flow instead, replace `-H "X-WorldMonitor-Key: $WM_KEY"` with `-H "Authorization: Bearer $TOKEN"` in each example.
 
 <Tip>
-The registry grows over time — `tools/list` (or the [server card](https://penoptes.space/.well-known/mcp/server-card.json)) is always the authoritative live inventory. Every tool section below carries an **Access** line (`free`, `free-account`, or `subscription`) matching the `_meta["worldmonitor/access"]` marker the server emits.
+The registry grows over time — `tools/list` (or the [server card](https://panoptes.space/.well-known/mcp/server-card.json)) is always the authoritative live inventory. Every tool section below carries an **Access** line (`free`, `free-account`, or `subscription`) matching the `_meta["worldmonitor/access"]` marker the server emits.
 </Tip>
 
 ## Discovering tools

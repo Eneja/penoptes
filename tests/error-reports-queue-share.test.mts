@@ -138,7 +138,7 @@ function installMemoryRedis() {
 }
 
 const ctxFrom = (ip: string, headers: Record<string, string> = {}) => ({
-  request: new Request('https://api.penoptes.space/api/news/v1/submit-error-report', { method: 'POST', headers: { 'x-real-ip': ip, ...headers } }),
+  request: new Request('https://api.panoptes.space/api/news/v1/submit-error-report', { method: 'POST', headers: { 'x-real-ip': ip, ...headers } }),
   pathParams: {},
   headers: {},
 });

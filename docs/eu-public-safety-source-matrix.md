@@ -35,7 +35,7 @@ Prior to #12533, `scripts/shared/news-catalog.json` contained 14 France-origin o
 
 ## Source Evaluation Matrix (Field-Level Rights and Probe Results)
 
-All sources below were probed live on 2026-12-14 with `User-Agent: WorldMonitor/1.0 (+https://app.penoptes.space)`. Publisher headquarters or feed origin country is recorded only as source metadata and is **never** treated as an event location (`eventLocation` remains `null` at ingestion).
+All sources below were probed live on 2026-12-14 with `User-Agent: WorldMonitor/1.0 (+https://app.panoptes.space)`. Publisher headquarters or feed origin country is recorded only as source metadata and is **never** treated as an event location (`eventLocation` remains `null` at ingestion).
 
 ### Approved and Integrated Sources
 

@@ -191,7 +191,7 @@ test.describe('Pro strip on desktop', () => {
   // click. The deadline starts before the click, because click() itself waits
   // out a handler that blocks.
   test('records a click without delaying the navigation to /pro', async ({ page }) => {
-    await page.route(/abacus\.penoptes\.space/, () => { /* never settles */ });
+    await page.route(/abacus\.panoptes\.space/, () => { /* never settles */ });
     await openFreeDashboard(page);
     await Promise.all([
       page.waitForURL(/\/pro#pricing$/, { waitUntil: 'commit', timeout: 3000 }),

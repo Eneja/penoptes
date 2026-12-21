@@ -85,7 +85,7 @@ function expectedInventoryOutputs({ loadStats = loadStatsForInventoryFacts } = {
 
   const stats = loadStats();
   const inventoryFacts = buildInventoryFacts(stats);
-  // Penoptes has no paid plans. The public file describes access and omits
+  // Panoptes has no paid plans. The public file describes access and omits
   // plan prices; internal generated facts keep the catalog for unused billing code.
   const publicFacts = {
     ...productFacts,
@@ -93,8 +93,8 @@ function expectedInventoryOutputs({ loadStats = loadStatsForInventoryFacts } = {
       planKey: 'access',
       name: 'Access',
       price: null,
-      url: 'https://app.penoptes.space/access',
-      description: 'Penoptes is private and invite-only. An account access code unlocks the full features for an invited account, and a guest key unlocks Pro panels and AI in one browser.',
+      url: 'https://app.panoptes.space/access',
+      description: 'Panoptes is private and invite-only. An account access code unlocks the full features for an invited account, and a guest key unlocks Pro panels and AI in one browser.',
     }],
     capabilities: inventoryFacts.capabilities,
   };

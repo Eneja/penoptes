@@ -5,7 +5,7 @@ interface EntitlementCoverage {
 }
 
 /** Where a paused subscriber updates their card. Same URL as api/customer-portal.ts's fallback. */
-export const BILLING_PORTAL_URL = 'https://app.penoptes.space/access';
+export const BILLING_PORTAL_URL = 'https://app.panoptes.space/access';
 
 /**
  * Billing states the provider confirmed, so retrying cannot change them: the

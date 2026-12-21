@@ -881,7 +881,7 @@ async function applyDeliveryResult(ctx: MutationCtx, { userId, channelType, deli
   }
 }
 
-const NOTIFICATION_SETTINGS_URL = "https://app.penoptes.space/dashboard?settings=notifications";
+const NOTIFICATION_SETTINGS_URL = "https://app.panoptes.space/dashboard?settings=notifications";
 
 const CHANNEL_LABELS: Record<ChannelType, string> = {
   telegram: "Telegram", email: "Email", slack: "Slack", discord: "Discord",
@@ -900,13 +900,13 @@ export function disabledChannelNotice(args: { channelType: ChannelType; error: s
   const label = CHANNEL_LABELS[args.channelType] ?? args.channelType;
   const expiredPush = args.channelType === "web_push" && /^HTTP (404|410)$/.test(args.error);
   const subject = expiredPush
-    ? "Penoptes browser notifications turned off"
-    : "Penoptes notification channel disabled";
+    ? "Panoptes browser notifications turned off"
+    : "Panoptes notification channel disabled";
   const headline = expiredPush
     ? "Your browser ended its notification subscription, so we stopped sending Browser Push alerts."
     : `Your ${label} notification channel was disabled after delivery failures.`;
   const action = expiredPush
-    ? "Open Penoptes in the browser where you want alerts and turn on Browser Push again in notification settings."
+    ? "Open Panoptes in the browser where you want alerts and turn on Browser Push again in notification settings."
     : "Update and save your channel to resume notifications.";
   const heading = expiredPush ? "Browser notifications turned off" : "Notification channel disabled";
   const button = expiredPush ? "Turn notifications back on" : "Fix your channel";
@@ -939,7 +939,7 @@ export const sendDisabledChannelNotice = internalAction({
       if (!apiKey) throw new Error("EMAIL_UNAVAILABLE");
       const { subject, text, html } = disabledChannelNotice(args);
       await sendResendEmail(ctx, {
-        apiKey, from: process.env.RESEND_FROM ?? "Penoptes <notifications@penoptes.space>",
+        apiKey, from: process.env.RESEND_FROM ?? "Panoptes <notifications@panoptes.space>",
         to: email, subject,
         text, html, purpose: "transactional",
         idempotencyKey: `channel-disabled-${args.noticeId}`,

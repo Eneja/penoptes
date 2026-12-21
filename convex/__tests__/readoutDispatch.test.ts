@@ -109,7 +109,7 @@ describe("daily readout dispatcher, failure isolation, alerts, retries & retirem
           if (url.includes("/api/auth/login")) {
             return new Response(JSON.stringify({ token: "umami-tok" }), { status: 200 });
           }
-          if (url.includes("abacus.penoptes.space")) {
+          if (url.includes("abacus.panoptes.space")) {
             return new Response("Cloudflare 524", { status: 524 });
           }
           if (url.includes("api.clerk.com")) {
@@ -563,7 +563,7 @@ describe("daily readout dispatcher, failure isolation, alerts, retries & retirem
       period: "2026-12-05",
       kind: "digest",
       now: monNow - READOUT_RETRY_MAX_AGE_MS - 60_000,
-      payload: { to: "elie@penoptes.space", subject: "old", html: "<p>old</p>", text: "old" },
+      payload: { to: "elie@panoptes.space", subject: "old", html: "<p>old</p>", text: "old" },
     });
     let expiredCalls = 0;
     const expiredRetry = await runReadoutDeliveryRetry(
@@ -1835,7 +1835,7 @@ describe("daily readout dispatcher, failure isolation, alerts, retries & retirem
     });
   });
 
-  describe("lifecycle A/B (#11549) and Penoptes Analyst (#11508) switch from a weekly snapshot to daily runs", () => {
+  describe("lifecycle A/B (#11549) and Panoptes Analyst (#11508) switch from a weekly snapshot to daily runs", () => {
     const liveEnv = {
       RESEND_API_KEY: "re_test",
       UMAMI_API_USERNAME: "viewer",
@@ -2146,7 +2146,7 @@ describe("daily readout dispatcher, failure isolation, alerts, retries & retirem
       if (url.includes("/v1/users/count")) {
         return new Response(JSON.stringify({ total_count: 120 }), { status: 200 });
       }
-      if (!url.includes("abacus.penoptes.space")) {
+      if (!url.includes("abacus.panoptes.space")) {
         return new Response(JSON.stringify([]), { status: 200 });
       }
       umamiActive++;

@@ -8,15 +8,15 @@ import { isReservedTestEmailDomain } from "./_reservedTestEmail";
 
 export const RESEND_EMAILS_BATCH_URL = "https://api.resend.com/emails/batch";
 export const RESEND_BATCH_MAX_SIZE = 100;
-export const BROADCAST_FROM_DOMAIN = "mail.penoptes.space";
-export const DEFAULT_BROADCAST_FROM = `Penoptes <news@${BROADCAST_FROM_DOMAIN}>`;
+export const BROADCAST_FROM_DOMAIN = "mail.panoptes.space";
+export const DEFAULT_BROADCAST_FROM = `Panoptes <news@${BROADCAST_FROM_DOMAIN}>`;
 export const BROADCAST_FROM_ENV = "BROADCAST_FROM_EMAIL";
 export const DEFAULT_BROADCAST_REPLY_TO = DEFAULT_REPLY_TO;
 export const DEFAULT_BATCH_PACING_MS = 400;
 export const MIN_BATCH_PACING_MS = 334;
 
 const DEFAULT_TIMEOUT_MS = 15_000;
-const DEFAULT_USER_AGENT = "worldmonitor-convex-broadcast/1.0 (+https://penoptes.space)";
+const DEFAULT_USER_AGENT = "worldmonitor-convex-broadcast/1.0 (+https://panoptes.space)";
 // RFC 5321 caps forward/reverse-path at 256 octets including angle brackets (254 bare).
 const MAX_EMAIL_LENGTH = 254;
 const LOCAL_PART_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;

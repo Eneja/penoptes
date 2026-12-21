@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SITE_ORIGIN = 'https://app.penoptes.space';
+export const SITE_ORIGIN = 'https://app.panoptes.space';
 export const CONTENT_CORPUS_PREFIXES = ['country-instability-index', 'countries', 'chokepoints', 'compare', 'crises', 'tools', 'research', 'reference', 'changelog', 'sources', 'use-cases', 'accuracy', 'monitor-the-situation'];
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');

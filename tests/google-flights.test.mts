@@ -285,10 +285,10 @@ describe('Google Flights passenger normalization', () => {
     ];
 
     for (const requestPath of requests) {
-      const path = new URL(requestPath, 'https://penoptes.space').pathname;
+      const path = new URL(requestPath, 'https://panoptes.space').pathname;
       const route = routes.find((candidate) => candidate.path === path);
       assert.ok(route);
-      const response = await route.handler(new Request(`https://penoptes.space${requestPath}`));
+      const response = await route.handler(new Request(`https://panoptes.space${requestPath}`));
       assert.equal(response.status, 200);
     }
 

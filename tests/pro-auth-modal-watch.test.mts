@@ -10,7 +10,7 @@ const saved = new Map<string, PropertyDescriptor | undefined>();
 let stops: Array<() => void> = [];
 
 beforeEach(() => {
-  browser = new Window({ url: 'https://app.penoptes.space/pro#pricing' });
+  browser = new Window({ url: 'https://app.panoptes.space/pro#pricing' });
   const values = { window: browser, document: browser.document, MutationObserver: browser.MutationObserver };
   for (const key of GLOBALS) {
     saved.set(key, Object.getOwnPropertyDescriptor(globalThis, key));

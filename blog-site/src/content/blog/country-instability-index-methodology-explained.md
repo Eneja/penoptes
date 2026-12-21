@@ -1,7 +1,7 @@
 ---
 title: "How AI Scores Country Geopolitical Risk in Real Time (and How CII Works)"
-description: "How AI pipelines combine multi-modal feeds, NLP event classification, anomaly baselines, and human-in-the-loop checks to score country geopolitical risk in real time — plus Penoptes's open CII v8 formula."
-metaTitle: "How AI Scores Country Geopolitical Risk in Real Time | Penoptes"
+description: "How AI pipelines combine multi-modal feeds, NLP event classification, anomaly baselines, and human-in-the-loop checks to score country geopolitical risk in real time — plus Panoptes's open CII v8 formula."
+metaTitle: "How AI Scores Country Geopolitical Risk in Real Time | Panoptes"
 keywords: "AI country geopolitical risk scoring, real-time geopolitical risk index, country instability index, political instability index methodology, country risk score calculation, how is country risk measured"
 audience: "Geopolitical risk analysts, quantitative analysts, macro traders, AI developers, international relations researchers"
 heroImage: "/blog/images/blog/country-instability-index-methodology-explained.jpg"
@@ -11,7 +11,7 @@ modifiedDate: "2026-12-05"
 
 AI systems score country geopolitical risk in real time by continuously ingesting **multi-modal data streams** (multilingual news, coded conflict events, regulatory/sanctions filings, physical flight/shipping/outage telemetry, and market spreads), applying **NLP and LLMs** to classify threats vs. realized acts and map bilateral entities, aggregating domain sub-indices against **structural country baselines**, and flagging rapid 24-hour anomalies with **human-in-the-loop (HITL)** verification guardrails.
 
-Every commercial risk platform sells a number — "72/100" or "High Risk" — yet almost none publish how it is computed. Penoptes's **Country Instability Index (CII)** takes the opposite bet: both the architecture and the live v8 formula are public, because **a score you cannot decompose is a score you cannot defend** when capital, staff safety, or supply chains depend on it.
+Every commercial risk platform sells a number — "72/100" or "High Risk" — yet almost none publish how it is computed. Panoptes's **Country Instability Index (CII)** takes the opposite bet: both the architecture and the live v8 formula are public, because **a score you cannot decompose is a score you cannot defend** when capital, staff safety, or supply chains depend on it.
 
 ## How AI real-time country geopolitical risk scoring works (the 4-stage pipeline)
 
@@ -22,7 +22,7 @@ Whether built by academic researchers — such as Caldara and Iacoviello's text-
 3. **Baseline-blended composite scoring (0–100):** Domain sub-indices (conflict, civil unrest, security posture, information field, infrastructure, economic shock) are weighted and blended with a slow-moving structural baseline so a single quiet news day cannot make an active war zone look calm, and bounded caps stop one noisy feed from hijacking the score.
 4. **Anomaly detection & Human-in-the-Loop (HITL) safeguards:** Because LLMs can misread political sarcasm, hallucinate causal links, or be spoofed by coordinated state-media campaigns, production scoring architectures use deterministic formulas and authoritative score floors alongside AI synthesis, keeping human analysts in the loop for high-stakes compliance or operational calls.
 
-## Penoptes's open model: what the Country Instability Index (CII) measures
+## Panoptes's open model: what the Country Instability Index (CII) measures
 
 The CII is a **0–100 real-time instability score** answering one question: **how much acute stress is this country under right now?** It is recomputed continuously for 31 Tier-1 countries whose instability moves markets, borders, and supply chains across the Americas, Europe, the Middle East, and Asia-Pacific.
 
@@ -97,7 +97,7 @@ The three common index types answer different questions:
 
 **It does not measure structural fragility.** That is the job of the Country [Resilience Index](/blog/posts/country-resilience-index-methodology-explained/), a separate 196-country model of structural capacity across 72 indicators, 21 active dimensions, and 6 domains, refreshed every six hours. CII is the fast clock (what is burning now); resilience is the slow clock (what breaks under fire). Reading them together is the [core of a sound country-risk workflow](/blog/posts/country-risk-monitoring-workflow-for-analysts/).
 
-**It does not predict.** The CII describes current pressure. For forward-looking signals, Penoptes pairs it with [prediction markets and AI forecasting](/blog/posts/prediction-markets-ai-forecasting-geopolitics/), different tools for a different question.
+**It does not predict.** The CII describes current pressure. For forward-looking signals, Panoptes pairs it with [prediction markets and AI forecasting](/blog/posts/prediction-markets-ai-forecasting-geopolitics/), different tools for a different question.
 
 **It does not cover every country at full depth.** Tier-1 fusion runs on 31 countries. Pretending sensor-grade coverage exists everywhere would recreate the exact opacity this open index was built to eliminate.
 
@@ -107,7 +107,7 @@ Suppose Country X reads 68 (High), up 6 in 24 hours. With a black-box score, ana
 
 ## Using live country risk scores in dashboards, APIs, and AI agents
 
-- **Dashboard:** The CII panel at [penoptes.space](https://app.penoptes.space) shows all 31 countries with scores, bands, and 24-hour deltas; any country's brief decomposes its score.
+- **Dashboard:** The CII panel at [panoptes.space](https://app.panoptes.space) shows all 31 countries with scores, bands, and 24-hour deltas; any country's brief decomposes its score.
 - **API:** `get-country-risk` returns the score and component breakdown as JSON for [your own models](/blog/posts/build-on-worldmonitor-developer-api-open-source/).
 - **AI agents:** The `get_country_risk` tool on the [MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/) gives Claude and other assistants structured live scores and decompositions so *"why did Egypt's risk score move?"* returns verifiable data instead of guesses.
 
@@ -125,7 +125,7 @@ AI country-risk pipelines ingest live multilingual news, coded conflict datasets
 
 Scores are precomputed server-side on a continuous loop (roughly every eight minutes) from live feeds, with 24-hour deltas tracked against daily snapshots.
 
-**Which countries does Penoptes's CII cover?**
+**Which countries does Panoptes's CII cover?**
 
 31 Tier-1 countries, including the US, China, Russia, Ukraine, Iran, Israel, Saudi Arabia, Turkey, India, Pakistan, Taiwan, North and South Korea, Japan, Germany, France, the UK, Poland, Brazil, Mexico, and Venezuela, plus major Middle East states. For broader 196-country structural capacity, pair CII with the Country Resilience Index (CRI).
 
@@ -135,4 +135,4 @@ Pure text-volume or LLM sentiment models are vulnerable to coordinated state pro
 
 ---
 
-**See every score, band, and delta on the [live Country Instability Index rankings](https://app.penoptes.space/country-instability-index/). When a number surprises you, open the country page and take the score apart. That is what it is for.**
+**See every score, band, and delta on the [live Country Instability Index rankings](https://app.panoptes.space/country-instability-index/). When a number surprises you, open the country page and take the score apart. That is what it is for.**

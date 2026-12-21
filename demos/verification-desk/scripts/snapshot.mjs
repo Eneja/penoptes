@@ -13,12 +13,12 @@ loadEnv();
 
 async function snapshot() {
   const mcp = new WorldMonitorMcp({
-    url: process.env.WORLDMONITOR_MCP_URL || 'https://penoptes.space/mcp',
+    url: process.env.WORLDMONITOR_MCP_URL || 'https://panoptes.space/mcp',
     apiKey: process.env.WORLDMONITOR_API_KEY,
     bearerToken: process.env.WORLDMONITOR_MCP_TOKEN,
   });
   const takenAt = new Date().toISOString();
-  // Three MCP calls per snapshot: Penoptes accounts have a daily allowance
+  // Three MCP calls per snapshot: Panoptes accounts have a daily allowance
   // (50 calls on the plan this was built against), shared with the live show.
   const clusters = new Map();
   const errors = [];

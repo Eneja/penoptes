@@ -29,56 +29,56 @@ end
 
 class TestParseBody < Minitest::Test
   def test_plain_json
-    assert_equal({ "a" => 1 }, Penoptes::Client.parse_body('{"a": 1}', "application/json"))
+    assert_equal({ "a" => 1 }, Panoptes::Client.parse_body('{"a": 1}', "application/json"))
   end
 
   def test_sse_takes_last_data_line
     body = "event: message\ndata: {\"a\": 1}\n\nevent: message\ndata: {\"b\": 2}\n"
-    assert_equal({ "b" => 2 }, Penoptes::Client.parse_body(body, "text/event-stream"))
+    assert_equal({ "b" => 2 }, Panoptes::Client.parse_body(body, "text/event-stream"))
   end
 
   def test_sse_detected_without_content_type
-    assert_equal({ "ok" => true }, Penoptes::Client.parse_body("data: {\"ok\": true}\n"))
+    assert_equal({ "ok" => true }, Panoptes::Client.parse_body("data: {\"ok\": true}\n"))
   end
 
   def test_non_json_falls_back_to_text
-    assert_equal "plain text", Penoptes::Client.parse_body("plain text", "text/plain")
+    assert_equal "plain text", Panoptes::Client.parse_body("plain text", "text/plain")
   end
 end
 
 class TestClientConfig < Minitest::Test
   def test_env_fallbacks
     env = { "WORLDMONITOR_API_KEY" => "wm_env", "WORLDMONITOR_BASE_URL" => "https://self.example/" }
-    client = Penoptes::Client.new(env: env, transport: FakeTransport.new([]))
+    client = Panoptes::Client.new(env: env, transport: FakeTransport.new([]))
     assert_equal "wm_env", client.api_key
     assert_equal "https://self.example", client.base_url
-    assert_equal Penoptes::DEFAULT_MCP_URL, client.mcp_url
+    assert_equal Panoptes::DEFAULT_MCP_URL, client.mcp_url
   end
 
   def test_explicit_args_beat_env
-    client = Penoptes::Client.new(api_key: "wm_arg", env: { "WM_API_KEY" => "wm_env" },
+    client = Panoptes::Client.new(api_key: "wm_arg", env: { "WM_API_KEY" => "wm_env" },
                                       transport: FakeTransport.new([]))
     assert_equal "wm_arg", client.api_key
   end
 
   def test_user_agent_carries_version
-    assert_includes Penoptes::USER_AGENT, Penoptes::VERSION
-    assert Penoptes::USER_AGENT.start_with?("worldmonitor-ruby/")
-    assert_includes Penoptes::USER_AGENT, "+https://penoptes.space"
+    assert_includes Panoptes::USER_AGENT, Panoptes::VERSION
+    assert Panoptes::USER_AGENT.start_with?("worldmonitor-ruby/")
+    assert_includes Panoptes::USER_AGENT, "+https://panoptes.space"
   end
 end
 
 class TestMCPCalls < Minitest::Test
   def test_call_tool_builds_json_rpc_and_unwraps_result
     transport = FakeTransport.new([rpc_result({ "ok" => true })])
-    client = Penoptes::Client.new(api_key: "wm_k", env: {}, transport: transport)
+    client = Panoptes::Client.new(api_key: "wm_k", env: {}, transport: transport)
     assert_equal({ "ok" => true }, client.call_tool("get_country_risk", country_code: "IR"))
 
     request, timeout = transport.requests.first
-    assert_equal Penoptes::DEFAULT_MCP_URL, request[:url]
+    assert_equal Panoptes::DEFAULT_MCP_URL, request[:url]
     assert_equal "POST", request[:method]
     assert_equal "wm_k", request[:headers][WorldMonitor::API_KEY_HEADER]
-    assert_equal Penoptes::USER_AGENT, request[:headers]["user-agent"]
+    assert_equal Panoptes::USER_AGENT, request[:headers]["user-agent"]
     assert_includes request[:headers]["accept"], "text/event-stream"
     assert_equal client.timeout, timeout
     rpc = JSON.parse(request[:body])
@@ -88,7 +88,7 @@ class TestMCPCalls < Minitest::Test
 
   def test_curated_helper_maps_to_tool
     transport = FakeTransport.new([rpc_result({})])
-    Penoptes::Client.new(env: {}, transport: transport).country_risk("IR", jmespath: "scores")
+    Panoptes::Client.new(env: {}, transport: transport).country_risk("IR", jmespath: "scores")
     rpc = JSON.parse(transport.requests.first[0][:body])
     assert_equal "get_country_risk", rpc["params"]["name"]
     assert_equal({ "jmespath" => "scores", "country_code" => "IR" }, rpc["params"]["arguments"])
@@ -96,10 +96,10 @@ class TestMCPCalls < Minitest::Test
 
   def test_list_tools_is_keyless
     transport = FakeTransport.new([rpc_result({ "tools" => [] })])
-    result = Penoptes::Client.new(env: {}, transport: transport).list_tools
+    result = Panoptes::Client.new(env: {}, transport: transport).list_tools
     assert_equal({ "tools" => [] }, result)
     request, = transport.requests.first
-    refute_includes request[:headers], Penoptes::API_KEY_HEADER
+    refute_includes request[:headers], Panoptes::API_KEY_HEADER
     rpc = JSON.parse(request[:body])
     assert_equal "tools/list", rpc["method"]
     refute rpc.key?("params")
@@ -107,10 +107,10 @@ class TestMCPCalls < Minitest::Test
 
   def test_get_sources_is_keyless
     transport = FakeTransport.new([rpc_result({ "sources" => [] })])
-    result = Penoptes::Client.new(env: {}, transport: transport).call_tool("get_sources", view: "summary")
+    result = Panoptes::Client.new(env: {}, transport: transport).call_tool("get_sources", view: "summary")
     assert_equal({ "sources" => [] }, result)
     request, = transport.requests.first
-    refute_includes request[:headers], Penoptes::API_KEY_HEADER
+    refute_includes request[:headers], Panoptes::API_KEY_HEADER
     rpc = JSON.parse(request[:body])
     assert_equal({ "name" => "get_sources", "arguments" => { "view" => "summary" } }, rpc["params"])
   end
@@ -118,12 +118,12 @@ class TestMCPCalls < Minitest::Test
   def test_mcp_error_raises_with_auth_hint
     transport = FakeTransport.new([json_response(
       { "jsonrpc" => "2.0", "id" => 1,
-        "error" => { "code" => Penoptes::MCP_AUTH_ERROR_CODE, "message" => "auth required" } }
+        "error" => { "code" => Panoptes::MCP_AUTH_ERROR_CODE, "message" => "auth required" } }
     )])
-    err = assert_raises(Penoptes::MCPError) do
-      Penoptes::Client.new(env: {}, transport: transport).world_brief
+    err = assert_raises(Panoptes::MCPError) do
+      Panoptes::Client.new(env: {}, transport: transport).world_brief
     end
-    assert_equal Penoptes::MCP_AUTH_ERROR_CODE, err.code
+    assert_equal Panoptes::MCP_AUTH_ERROR_CODE, err.code
     assert_includes err.message, "WORLDMONITOR_API_KEY"
   end
 
@@ -131,22 +131,22 @@ class TestMCPCalls < Minitest::Test
     transport = FakeTransport.new([json_response(
       { "jsonrpc" => "2.0", "id" => 1, "error" => { "code" => -32_602, "message" => "bad params" } }, 200
     )])
-    assert_raises(Penoptes::MCPError) do
-      Penoptes::Client.new(env: {}, transport: transport).call_tool("t")
+    assert_raises(Panoptes::MCPError) do
+      Panoptes::Client.new(env: {}, transport: transport).call_tool("t")
     end
   end
 
   def test_sse_mcp_response_is_unwrapped
     body = "event: message\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"n\":1}}\n"
     transport = FakeTransport.new([[200, "text/event-stream", body]])
-    assert_equal({ "n" => 1 }, Penoptes::Client.new(env: {}, transport: transport).call_tool("t"))
+    assert_equal({ "n" => 1 }, Panoptes::Client.new(env: {}, transport: transport).call_tool("t"))
   end
 end
 
 class TestRest < Minitest::Test
   def test_get_builds_query_and_parses
     transport = FakeTransport.new([json_response({ "status" => "ok" })])
-    client = Penoptes::Client.new(api_key: "wm_k", env: {}, transport: transport)
+    client = Panoptes::Client.new(api_key: "wm_k", env: {}, transport: transport)
     assert_equal({ "status" => "ok" }, client.get("/api/health", verbose: true))
     request, = transport.requests.first
     assert_equal "#{WorldMonitor::DEFAULT_BASE_URL}/api/health?verbose=true", request[:url]
@@ -155,14 +155,14 @@ class TestRest < Minitest::Test
 
   def test_get_requires_host_relative_path
     assert_raises(ArgumentError) do
-      Penoptes::Client.new(env: {}, transport: FakeTransport.new([])).get("api/health")
+      Panoptes::Client.new(env: {}, transport: FakeTransport.new([])).get("api/health")
     end
   end
 
   def test_non_2xx_raises_api_error
     transport = FakeTransport.new([json_response({ "error" => "unauthorized" }, 401)])
-    err = assert_raises(Penoptes::APIError) do
-      Penoptes::Client.new(env: {}, transport: transport).health
+    err = assert_raises(Panoptes::APIError) do
+      Panoptes::Client.new(env: {}, transport: transport).health
     end
     assert_equal 401, err.status
     assert_includes err.message, "WORLDMONITOR_API_KEY"
@@ -172,7 +172,7 @@ end
 class TestTrailingSlashes < Minitest::Test
   def test_preserves_internal_slashes_and_unicode
     ["https://example.com/é", "https://example.com/" + "/" * 20000 + "x"].each do |base|
-      client = Penoptes::Client.new(base_url: base + "///", env: {})
+      client = Panoptes::Client.new(base_url: base + "///", env: {})
       assert_equal base, client.base_url
     end
   end
@@ -209,10 +209,10 @@ class TestDefaultTransportRedirects < Minitest::Test
       path = head[%r{\A\w+ (\S+)}, 1]
       "HTTP/1.1 302 Found\r\nlocation: #{target}#{path}\r\ncontent-length: 0\r\n\r\n"
     end
-    client = Penoptes::Client.new(api_key: "example-client-value", base_url: origin,
+    client = Panoptes::Client.new(api_key: "example-client-value", base_url: origin,
                                       mcp_url: "#{origin}/mcp", env: {})
     [-> { client.health }, -> { client.list_tools }].each do |call|
-      error = assert_raises(Penoptes::APIError) { call.call }
+      error = assert_raises(Panoptes::APIError) { call.call }
       assert_equal 302, error.status
     end
     assert_empty leaked

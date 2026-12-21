@@ -3,7 +3,7 @@
  *
  * On a self-hosted install the sidecar holds the browser's desktop key in an
  * HttpOnly cookie and answers `/api/selfhost-key` with the cloud's verdict on
- * it. penoptes.space and the desktop app answer 404 there, which this
+ * it. panoptes.space and the desktop app answer 404 there, which this
  * service reads as "not self-hosted" and then stays quiet for the page's life.
  *
  * Unlock state: `unknown` -> (active verdict) `unlocked` -> (inactive verdict)
@@ -101,10 +101,10 @@ function defaultEnvironment(): Environment {
   };
 }
 
-/** penoptes.space and its subdomains are never a self-hosted install. */
+/** panoptes.space and its subdomains are never a self-hosted install. */
 export function isHostedWorldMonitorHost(hostname: string | undefined): boolean {
   const host = (hostname ?? '').toLowerCase();
-  return host === 'penoptes.space' || host.endsWith('.penoptes.space');
+  return host === 'panoptes.space' || host.endsWith('.panoptes.space');
 }
 
 let env: Environment = defaultEnvironment();

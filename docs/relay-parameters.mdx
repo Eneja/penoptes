@@ -124,14 +124,14 @@ paths return 404 before consuming quota.
    `RELAY_EDGE_PROOF_SECRET` on the Railway relay service and deploy the relay
    version that reads this variable. Keep this credential separate from
    `RELAY_SHARED_SECRET` and the Vercel edge proof.
-2. Confirm the DNS record for `proxy.penoptes.space` is proxied by Cloudflare,
+2. Confirm the DNS record for `proxy.panoptes.space` is proxied by Cloudflare,
    the origin connection uses HTTPS, and the origin receives `CF-Connecting-IP`.
    Keep Pseudo IPv4 in Off or Add Header mode to preserve the IPv6 /64 limit.
-3. In the penoptes.space zone, create a **Request Header Transform Rule**.
+3. In the panoptes.space zone, create a **Request Header Transform Rule**.
    Use this custom filter expression:
 
    ```text
-   (http.host eq "proxy.penoptes.space" and (starts_with(http.request.uri.path, "/rss") or http.request.uri.path in {"/widget-agent" "/widget-agent/health"}))
+   (http.host eq "proxy.panoptes.space" and (starts_with(http.request.uri.path, "/rss") or http.request.uri.path in {"/widget-agent" "/widget-agent/health"}))
    ```
 
    Select **Set static** for `x-wm-relay-edge-proof` and enter the Railway

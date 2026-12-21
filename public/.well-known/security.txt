@@ -1,6 +1,6 @@
-Contact: mailto:elie@penoptes.space
-Contact: https://github.com/Eneja/penoptes/security/advisories/new
-Policy: https://github.com/Eneja/penoptes/security/policy
+Contact: mailto:elie@panoptes.space
+Contact: https://github.com/Eneja/panoptes/security/advisories/new
+Policy: https://github.com/Eneja/panoptes/security/policy
 Preferred-Languages: en
-Canonical: https://penoptes.space/.well-known/security.txt
+Canonical: https://panoptes.space/.well-known/security.txt
 Expires: 2027-03-02T00:00:00.000Z

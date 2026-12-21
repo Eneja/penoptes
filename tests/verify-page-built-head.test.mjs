@@ -21,7 +21,7 @@ function headTags(html) {
 describe('built /verify page head', { skip: shouldSkipBuiltOutput(builtVerify) }, () => {
   it('keeps its own title, description and canonical instead of the dashboard brand meta', () => {
     const source = headTags(readFileSync(resolve(repoRoot, 'verify.html'), 'utf8'));
-    assert.equal(source.canonical, 'https://app.penoptes.space/verify');
+    assert.equal(source.canonical, 'https://app.panoptes.space/verify');
     assert.deepEqual(headTags(readFileSync(builtVerify, 'utf8')), source);
   });
 

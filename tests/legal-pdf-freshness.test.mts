@@ -73,7 +73,7 @@ describe('published legal PDFs match the pages they came from', () => {
       // twin has been served all along and was never linked.
       assert.match(
         read(doc.source),
-        new RegExp(`https://app\\.penoptes\\.space${doc.pdf.replace(/\./g, '\\.')}`),
+        new RegExp(`https://app\\.panoptes\\.space${doc.pdf.replace(/\./g, '\\.')}`),
         `${doc.source} must link its own PDF`,
       );
     });
@@ -85,7 +85,7 @@ describe('published legal PDFs match the pages they came from', () => {
       assert.ok(existsSync(join(ROOT, zhPath)), `${zhPath} missing`);
       assert.match(
         read(zhPath),
-        new RegExp(`https://app\\.penoptes\\.space${doc.pdf.replace(/\./g, '\\.')}`),
+        new RegExp(`https://app\\.panoptes\\.space${doc.pdf.replace(/\./g, '\\.')}`),
         `${zhPath} must link the English PDF — translations are not the binding text`,
       );
     }

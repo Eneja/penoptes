@@ -37,7 +37,7 @@ import { reservedTestEmailDomain } from "./_reservedTestEmail";
 
 export const RESEND_API_BASE = "https://api.resend.com";
 export const USER_AGENT =
-  "WorldMonitor-PROLaunchExporter/1.0 (+https://penoptes.space)";
+  "WorldMonitor-PROLaunchExporter/1.0 (+https://panoptes.space)";
 
 /**
  * Heuristic for distinguishing duplicate-shaped 422 responses from other

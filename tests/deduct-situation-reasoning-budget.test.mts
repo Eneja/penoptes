@@ -72,7 +72,7 @@ describe('deduct-situation LLM call', () => {
 
   it('returns an analysis when the reasoning model would spend the whole budget on hidden reasoning', async () => {
     const res = await deductSituation(
-      { request: new Request('https://api.penoptes.space/api/intelligence/v1/deduct-situation', { method: 'POST' }) } as never,
+      { request: new Request('https://api.panoptes.space/api/intelligence/v1/deduct-situation', { method: 'POST' }) } as never,
       { query: `Implications of reduced tanker traffic through Hormuz ${Date.now()}`, geoContext: '', framework: '' },
     );
 
@@ -95,7 +95,7 @@ describe('deduct-situation LLM call', () => {
     }) as typeof fetch;
 
     const res = await deductSituation(
-      { request: new Request('https://api.penoptes.space/api/intelligence/v1/deduct-situation', { method: 'POST' }) } as never,
+      { request: new Request('https://api.panoptes.space/api/intelligence/v1/deduct-situation', { method: 'POST' }) } as never,
       { query: `Hormuz truncated analysis ${Date.now()}`, geoContext: '', framework: '' },
     );
 
@@ -131,7 +131,7 @@ describe('deduct-situation LLM call', () => {
       }) as typeof fetch;
 
       const result = await deductSituation(
-        { request: new Request('https://api.penoptes.space/api/intelligence/v1/deduct-situation', { method: 'POST' }) } as never,
+        { request: new Request('https://api.panoptes.space/api/intelligence/v1/deduct-situation', { method: 'POST' }) } as never,
         { query: `Hormuz timeout recovery ${fallbackSucceeds}`, geoContext: '', framework: '' },
       );
 
@@ -146,7 +146,7 @@ describe('deduct-situation LLM call', () => {
   }
 
   describe('with the Anthropic fallback configured', () => {
-    const DEDUCT_URL = 'https://api.penoptes.space/api/intelligence/v1/deduct-situation';
+    const DEDUCT_URL = 'https://api.panoptes.space/api/intelligence/v1/deduct-situation';
     const deduct = (query: string) => deductSituation(
       { request: new Request(DEDUCT_URL, { method: 'POST' }) } as never,
       { query, geoContext: '', framework: '' },

@@ -1,7 +1,7 @@
 ---
-title: "Build on Penoptes: APIs and Developer Platform"
-description: "Build intelligence apps on Penoptes's typed API: generated services, Protocol Buffers, edge functions, and TypeScript clients. AGPL-3.0."
-metaTitle: "Developer API & Open Source Platform | Penoptes"
+title: "Build on Panoptes: APIs and Developer Platform"
+description: "Build intelligence apps on Panoptes's typed API: generated services, Protocol Buffers, edge functions, and TypeScript clients. AGPL-3.0."
+metaTitle: "Developer API & Open Source Platform | Panoptes"
 keywords: "open source intelligence API, OSINT API free, geopolitical data API, intelligence platform developer, proto-first API architecture"
 audience: "Developers, data engineers, startup builders, academic researchers, open-source contributors"
 heroImage: "/blog/images/blog/build-on-worldmonitor-developer-api-open-source.jpg"
@@ -11,11 +11,11 @@ modifiedDate: "2026-10-18"
 
 Most intelligence platforms are walled gardens. You pay for access, you use their interface, and if you want to build something custom, you're out of luck. The data is locked behind a UI.
 
-Penoptes is designed differently. The entire intelligence platform, every data feed, every scoring algorithm, every aggregation pipeline, is built on a **typed API layer** that developers can use, extend, and build upon.
+Panoptes is designed differently. The entire intelligence platform, every data feed, every scoring algorithm, every aggregation pipeline, is built on a **typed API layer** that developers can use, extend, and build upon.
 
 ## Proto-First Architecture
 
-Penoptes uses **Protocol Buffers (protobuf)** as the single source of truth for all API contracts. The codebase contains:
+Panoptes uses **Protocol Buffers (protobuf)** as the single source of truth for all API contracts. The codebase contains:
 
 - **Protocol Buffer definitions** defining every data structure and service
 - **Typed service domains** covering all intelligence verticals
@@ -38,11 +38,11 @@ Protocol Buffers enforce a contract between client and server that can't drift:
 - **Code generation:** TypeScript clients are generated, not handwritten. Zero chance of client/server mismatch.
 - **Documentation:** The proto file IS the documentation. Field names, types, and comments are the API spec.
 
-For developers building on Penoptes, this means you can trust the API contracts completely. If the proto says a field is `int64`, it's `int64`. If it says `repeated string`, it's an array of strings.
+For developers building on Panoptes, this means you can trust the API contracts completely. If the proto says a field is `int64`, it's `int64`. If it says `repeated string`, it's an array of strings.
 
 ## Service Domains
 
-Penoptes's API is organized into domain-specific services:
+Panoptes's API is organized into domain-specific services:
 
 | Domain | What It Covers |
 |--------|---------------|
@@ -95,16 +95,16 @@ The API layer runs on **Vercel Edge Functions**, providing:
 
 API endpoints follow the pattern:
 ```
-api.penoptes.space/api/{domain}/v1/{rpc}
+api.panoptes.space/api/{domain}/v1/{rpc}
 ```
 
 For example:
 
-- `api.penoptes.space/api/market/v1/quotes` for stock quotes
-- `api.penoptes.space/api/conflict/v1/events` for conflict data
-- `api.penoptes.space/api/intelligence/v1/cii` for Country [Instability Index](/blog/posts/country-instability-index-methodology-explained/) scores
+- `api.panoptes.space/api/market/v1/quotes` for stock quotes
+- `api.panoptes.space/api/conflict/v1/events` for conflict data
+- `api.panoptes.space/api/intelligence/v1/cii` for Country [Instability Index](/blog/posts/country-instability-index-methodology-explained/) scores
 
-## Building with Penoptes's API
+## Building with Panoptes's API
 
 ### Custom Dashboards
 
@@ -118,7 +118,7 @@ const cii = await intelligenceClient.getCII({ countries: ['US', 'CN', 'RU'] });
 
 ### Data Pipelines
 
-Feed Penoptes data into your own analytics:
+Feed Panoptes data into your own analytics:
 
 - Pull conflict events into a data warehouse for historical analysis
 - Stream market data alongside geopolitical scores for correlation studies
@@ -130,11 +130,11 @@ Academic researchers can use the API programmatically:
 
 - Study the relationship between news velocity and conflict escalation
 - Analyze prediction market accuracy against actual outcomes (see [prediction markets and AI forecasting](/blog/posts/prediction-markets-ai-forecasting-geopolitics/))
-- Build custom scoring models using Penoptes's raw data feeds
+- Build custom scoring models using Panoptes's raw data feeds
 
 ### Mobile Apps
 
-Build a mobile app that consumes Penoptes's API for a custom mobile intelligence experience. The OpenAPI spec makes it accessible from any language (Swift, Kotlin, Python, Go).
+Build a mobile app that consumes Panoptes's API for a custom mobile intelligence experience. The OpenAPI spec makes it accessible from any language (Swift, Kotlin, Python, Go).
 
 ### Slack/Teams Bots
 
@@ -147,16 +147,16 @@ Build alerting bots that post to your team channel when:
 
 ## Developer Resources
 
-Every developer surface has a dedicated, named page you can jump to directly — the [Penoptes Developer Portal](https://app.penoptes.space/developers.md) links them all in one place:
+Every developer surface has a dedicated, named page you can jump to directly — the [Panoptes Developer Portal](https://app.panoptes.space/developers.md) links them all in one place:
 
-- **[Penoptes MCP Server](https://app.penoptes.space/mcp-server.md)** — the recommended agent surface at `https://penoptes.space/mcp`, with a live tool registry over Streamable HTTP. Connect Claude, Cursor, or any MCP client. See the [MCP Overview](https://app.penoptes.space/docs/mcp-overview) for auth and the full catalog.
-- **[Penoptes OpenAPI Specification](https://app.penoptes.space/openapi.md)** — the OpenAPI 3.1 contract for the REST API ([openapi.yaml](https://app.penoptes.space/openapi.yaml) / [openapi.json](https://app.penoptes.space/openapi.json)), so you can generate a typed client in any language.
-- **[Penoptes SDKs](https://app.penoptes.space/sdks.md)** — official zero-dependency client libraries for Python, Ruby, Go, and JavaScript, plus the [`worldmonitor` CLI](https://app.penoptes.space/docs/cli).
-- **Penoptes API docs** — the full [developer documentation](https://app.penoptes.space/docs/documentation) site, with an [MCP Quickstart](https://app.penoptes.space/docs/mcp-quickstart) and [agent auth walkthrough](https://app.penoptes.space/auth.md).
+- **[Panoptes MCP Server](https://app.panoptes.space/mcp-server.md)** — the recommended agent surface at `https://panoptes.space/mcp`, with a live tool registry over Streamable HTTP. Connect Claude, Cursor, or any MCP client. See the [MCP Overview](https://app.panoptes.space/docs/mcp-overview) for auth and the full catalog.
+- **[Panoptes OpenAPI Specification](https://app.panoptes.space/openapi.md)** — the OpenAPI 3.1 contract for the REST API ([openapi.yaml](https://app.panoptes.space/openapi.yaml) / [openapi.json](https://app.panoptes.space/openapi.json)), so you can generate a typed client in any language.
+- **[Panoptes SDKs](https://app.panoptes.space/sdks.md)** — official zero-dependency client libraries for Python, Ruby, Go, and JavaScript, plus the [`worldmonitor` CLI](https://app.panoptes.space/docs/cli).
+- **Panoptes API docs** — the full [developer documentation](https://app.panoptes.space/docs/documentation) site, with an [MCP Quickstart](https://app.panoptes.space/docs/mcp-quickstart) and [agent auth walkthrough](https://app.panoptes.space/auth.md).
 
 ## Self-Hosting
 
-Penoptes is AGPL-3.0. You can self-host the entire platform, including [local AI capabilities that run without cloud dependencies](/blog/posts/ai-powered-intelligence-without-the-cloud/):
+Panoptes is AGPL-3.0. You can self-host the entire platform, including [local AI capabilities that run without cloud dependencies](/blog/posts/ai-powered-intelligence-without-the-cloud/):
 
 **Frontend:** React + TypeScript + Vite. Standard `npm install && npm run build`.
 
@@ -187,7 +187,7 @@ The proto-first architecture makes contributing safe: the type system catches co
 
 ## The Developer Stack
 
-For reference, Penoptes is built with:
+For reference, Panoptes is built with:
 
 | Layer | Technology |
 |-------|-----------|
@@ -204,11 +204,11 @@ For reference, Penoptes is built with:
 | i18n | i18next localization |
 | Testing | Vitest, Playwright |
 
-## Why Build on Penoptes?
+## Why Build on Panoptes?
 
-The intelligence industry has a consolidation problem. A handful of vendors control the data, the algorithms, and the interfaces. Analysts are locked into ecosystems they can't customize, audit, or extend. See how Penoptes [compares to traditional intelligence tools](/blog/posts/worldmonitor-vs-traditional-intelligence-tools/) in practice.
+The intelligence industry has a consolidation problem. A handful of vendors control the data, the algorithms, and the interfaces. Analysts are locked into ecosystems they can't customize, audit, or extend. See how Panoptes [compares to traditional intelligence tools](/blog/posts/worldmonitor-vs-traditional-intelligence-tools/) in practice.
 
-Penoptes's open, typed, proto-first architecture is the alternative:
+Panoptes's open, typed, proto-first architecture is the alternative:
 
 - **Audit everything:** Every scoring algorithm, every data pipeline, every API contract is in the codebase
 - **Extend anything:** Add data sources, build custom panels, create new service domains
@@ -216,14 +216,14 @@ Penoptes's open, typed, proto-first architecture is the alternative:
 - **Deploy anywhere:** Edge functions, self-hosted, or desktop
 - **Own your intelligence:** No vendor lock-in, no API key revocation, no price hikes
 
-The intelligence platform of the future isn't a product. It's an ecosystem. Penoptes is building the foundation.
+The intelligence platform of the future isn't a product. It's an ecosystem. Panoptes is building the foundation.
 
-Building an AI agent instead of an app? The same platform is exposed as a Model Context Protocol server with a live tool registry. See [how to connect Claude and other agents to Penoptes's MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/).
+Building an AI agent instead of an app? The same platform is exposed as a Model Context Protocol server with a live tool registry. See [how to connect Claude and other agents to Panoptes's MCP server](/blog/posts/worldmonitor-mcp-server-ai-agents-real-time-intelligence/).
 
 ## Frequently Asked Questions
 
-**Is the Penoptes API free to use?**
-Yes. Penoptes is AGPL-3.0 open source. You can use the public API at api.penoptes.space or self-host the entire stack. There are no API keys required for public endpoints and no usage fees.
+**Is the Panoptes API free to use?**
+Yes. Panoptes is AGPL-3.0 open source. You can use the public API at api.panoptes.space or self-host the entire stack. There are no API keys required for public endpoints and no usage fees.
 
 **What languages can I use to consume the API?**
 Any language that supports HTTP. The auto-generated OpenAPI spec provides compatibility with Swift, Kotlin, Python, Go, Java, and more. TypeScript clients are generated directly from the proto files for first-class type safety.
@@ -233,4 +233,4 @@ Define your data structures in a proto file, implement a handler function, wire 
 
 ---
 
-**Start building at [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes). Generated services, Protocol Buffer definitions, and a global intelligence dataset are ready for your application.**
+**Start building at [github.com/Eneja/panoptes](https://github.com/Eneja/panoptes). Generated services, Protocol Buffer definitions, and a global intelligence dataset are ready for your application.**

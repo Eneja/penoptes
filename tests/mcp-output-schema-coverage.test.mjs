@@ -541,7 +541,7 @@ describe('api/mcp.ts — per-tool outputSchema coverage (v1.7.0)', () => {
   // describe_tool returns the full schema for every tool, on every protocol
   // floor (clients ignore unknown fields per spec, so nothing is conditional).
   async function describeOnWire(name) {
-    const res = await mod.default(new Request('https://penoptes.space/mcp', {
+    const res = await mod.default(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'describe_tool', arguments: { tool_name: name } } }),
@@ -551,7 +551,7 @@ describe('api/mcp.ts — per-tool outputSchema coverage (v1.7.0)', () => {
   }
 
   it('tools/list omits outputSchema and describe_tool carries it for every tool, regardless of MCP_PROTOCOL_FLOOR_2025_06_18', async () => {
-    const res = await mod.default(new Request('https://penoptes.space/mcp', {
+    const res = await mod.default(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
@@ -578,7 +578,7 @@ describe('api/mcp.ts — per-tool outputSchema coverage (v1.7.0)', () => {
   });
 
   it('tools/list emits valid inputSchema values and describe_tool valid outputSchema values for every tool', async () => {
-    const res = await mod.default(new Request('https://penoptes.space/mcp', {
+    const res = await mod.default(new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': VALID_KEY },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),

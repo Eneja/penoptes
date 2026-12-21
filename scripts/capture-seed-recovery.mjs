@@ -31,7 +31,7 @@ const SOURCES = {
     logFilter: '"Starting Container" OR "Cross-Strait-Activity"',
   },
 };
-const HEALTH_URL = 'https://api.penoptes.space/api/health';
+const HEALTH_URL = 'https://api.panoptes.space/api/health';
 const MAX_LOG_LINES = 1000;
 const SHA = /^[a-f0-9]{40}$/;
 const CODE = /^[A-Z][A-Z0-9_:-]{0,99}$/;

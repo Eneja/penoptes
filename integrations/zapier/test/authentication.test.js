@@ -61,7 +61,7 @@ describe('authentication', () => {
         authData: { apiKey: 'wm_test' },
         inputData: { country_code: 'xx' },
       }),
-      /Penoptes API error 400: country_code: unknown country/,
+      /Panoptes API error 400: country_code: unknown country/,
     );
   });
 });

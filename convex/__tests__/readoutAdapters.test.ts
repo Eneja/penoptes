@@ -240,7 +240,7 @@ describe("metric adapters", () => {
                   day: "2026-11-30",
                   status: "failed",
                   reason: "audit exited 1",
-                  runUrl: "https://github.com/Eneja/penoptes/actions/runs/1",
+                  runUrl: "https://github.com/Eneja/panoptes/actions/runs/1",
                   failedAt: winStart,
                 }),
                 null,

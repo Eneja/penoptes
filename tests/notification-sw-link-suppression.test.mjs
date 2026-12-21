@@ -61,7 +61,7 @@ describe('notification-suppressions edge endpoint (#8401)', () => {
       json: async () => ({ result: [EVIL, LONG_EVIL, 'host:evil.example', 'garbage {{{', null, 42] }),
     });
     const { default: handler } = await import('../api/notification-suppressions.js?edge-split');
-    const res = await handler(new Request('https://penoptes.space/api/notification-suppressions'));
+    const res = await handler(new Request('https://panoptes.space/api/notification-suppressions'));
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.deepEqual(body.suppressed, [EVIL_DIGEST, LONG_EVIL_DIGEST]);
@@ -80,7 +80,7 @@ describe('notification-suppressions edge endpoint (#8401)', () => {
     // fail-open shape with no-store (never CDN-cache the fail-open).
     const snap = await readSuppressionSnapshot();
     assert.equal(snap.readable, false);
-    const res = await handler(new Request('https://penoptes.space/api/notification-suppressions'));
+    const res = await handler(new Request('https://panoptes.space/api/notification-suppressions'));
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.deepEqual(body.suppressed, []);
@@ -97,7 +97,7 @@ describe('notification-suppressions edge endpoint (#8401)', () => {
     delete process.env.UPSTASH_REDIS_REST_URL;
     delete process.env.UPSTASH_REDIS_REST_TOKEN;
     await readSuppressionSnapshot();
-    await handler(new Request('https://penoptes.space/api/notification-suppressions'));
+    await handler(new Request('https://panoptes.space/api/notification-suppressions'));
 
     process.env.UPSTASH_REDIS_REST_URL = 'https://stub.upstash.io';
     process.env.UPSTASH_REDIS_REST_TOKEN = 'stub-token';
@@ -121,7 +121,7 @@ describe('notification-suppressions edge endpoint (#8401)', () => {
   it('keeps non-ASCII host entries as the punycode host a URL parses to', async () => {
     globalThis.fetch = async () => ({ ok: true, json: async () => ({ result: ['host:b\u00fccher.example'] }) });
     const { default: handler } = await import('../api/notification-suppressions.js?edge-idn');
-    const res = await handler(new Request('https://penoptes.space/api/notification-suppressions'));
+    const res = await handler(new Request('https://panoptes.space/api/notification-suppressions'));
     assert.deepEqual((await res.json()).hosts, ['xn--bcher-kva.example']);
   });
 
@@ -129,7 +129,7 @@ describe('notification-suppressions edge endpoint (#8401)', () => {
     let redisReads = 0;
     globalThis.fetch = async () => { redisReads++; return { ok: true, json: async () => ({ result: [] }) }; };
     const { default: handler } = await import('../api/notification-suppressions.js?edge-query');
-    const res = await handler(new Request('https://penoptes.space/api/notification-suppressions?bust=123'));
+    const res = await handler(new Request('https://panoptes.space/api/notification-suppressions?bust=123'));
     assert.equal(res.status, 400);
     assert.equal(redisReads, 0, 'a cache-busting query must not reach Redis');
     assert.match(res.headers.get('Cache-Control') ?? '', /s-maxage/, 'the refusal itself is cacheable');
@@ -137,7 +137,7 @@ describe('notification-suppressions edge endpoint (#8401)', () => {
 
   it('rejects non-GET methods', async () => {
     const { default: handler } = await import('../api/notification-suppressions.js?edge-method');
-    const res = await handler(new Request('https://penoptes.space/api/notification-suppressions', { method: 'POST' }));
+    const res = await handler(new Request('https://panoptes.space/api/notification-suppressions', { method: 'POST' }));
     assert.equal(res.status, 405);
   });
 });
@@ -152,7 +152,7 @@ function makeSwSandbox({ snapshot = null, fetchImpl = null, showNotificationImpl
   const cacheStore = new Map();
 
   const self = {
-    location: { origin: 'https://penoptes.space' },
+    location: { origin: 'https://panoptes.space' },
     crypto: globalThis.crypto,
     addEventListener(name, fn) {
       if (!listeners.has(name)) listeners.set(name, []);
@@ -338,7 +338,7 @@ describe('push-handler.js notificationclick suppression (#8401)', () => {
       const box = makeSwSandbox({ snapshot: { suppressed: [], hosts: ['evil.example'] } });
       let navigated = null;
       box.windowClients.push({
-        url: 'https://penoptes.space/',
+        url: 'https://panoptes.space/',
         focus: async () => {},
         navigate: async (to) => { navigated = to; },
       });
@@ -402,7 +402,7 @@ describe('alert referrer tag does not defeat suppression (endpoint + service wor
   async function publishedSnapshot(entries, tag) {
     globalThis.fetch = async () => ({ ok: true, json: async () => ({ result: entries }) });
     const { default: handler } = await import(`../api/notification-suppressions.js?${tag}`);
-    const res = await handler(new Request('https://penoptes.space/api/notification-suppressions'));
+    const res = await handler(new Request('https://panoptes.space/api/notification-suppressions'));
     return res.json();
   }
 

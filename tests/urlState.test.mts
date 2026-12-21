@@ -41,7 +41,7 @@ describe('every registered map layer survives the URL', () => {
 
   it('writes each enabled layer back to the URL', () => {
     const dropped = keys.filter((key) => {
-      const url = buildMapUrl('https://penoptes.space/dashboard', {
+      const url = buildMapUrl('https://panoptes.space/dashboard', {
         view: 'global', zoom: 2, center: { lat: 0, lon: 0 }, timeRange: '24h',
         layers: { ...EMPTY_LAYERS, [key]: true },
       });
@@ -149,7 +149,7 @@ describe('parseMapUrlState chokepoint param', () => {
 });
 
 describe('buildMapUrl non-finite centre (#7660)', () => {
-  const base = 'https://penoptes.space/dashboard';
+  const base = 'https://panoptes.space/dashboard';
   const baseState = {
     view: 'global' as const,
     zoom: 2,
@@ -194,7 +194,7 @@ describe('buildMapUrl non-finite centre (#7660)', () => {
 });
 
 describe('buildMapUrl expanded param', () => {
-  const base = 'https://penoptes.space/dashboard';
+  const base = 'https://panoptes.space/dashboard';
   const baseState = {
     view: 'global' as const,
     zoom: 2,
@@ -231,7 +231,7 @@ describe('buildMapUrl expanded param', () => {
 });
 
 describe('expanded param round-trip', () => {
-  const base = 'https://penoptes.space/dashboard';
+  const base = 'https://panoptes.space/dashboard';
   const baseState = {
     view: 'global' as const,
     zoom: 2,
@@ -262,7 +262,7 @@ describe('expanded param round-trip', () => {
 });
 
 describe('withUrlFragment', () => {
-  const synced = 'https://app.penoptes.space/dashboard?zoom=1.00&view=global&layers=hotspots';
+  const synced = 'https://app.panoptes.space/dashboard?zoom=1.00&view=global&layers=hotspots';
 
   it('keeps a hash route another surface is routing on', () => {
     assert.equal(withUrlFragment(synced, '#/verify-email-address'), `${synced}#/verify-email-address`);
@@ -333,18 +333,18 @@ describe('satellite pass share link', () => {
   }
 
   it('is redacted from analytics URLs and error reports', () => {
-    const shared = `https://app.penoptes.space/dashboard?view=global#${buildOrbitalShareFragment(eiffel)}`;
-    assert.equal(redactSensitiveUrl(shared), 'https://app.penoptes.space/dashboard?view=global');
+    const shared = `https://app.panoptes.space/dashboard?view=global#${buildOrbitalShareFragment(eiffel)}`;
+    assert.equal(redactSensitiveUrl(shared), 'https://app.panoptes.space/dashboard?view=global');
     const event = scrubSentryCredentials({ request: { url: shared }, breadcrumbs: [{ data: { from: shared } }] });
     assert.doesNotMatch(JSON.stringify(event), /48\.86/);
   });
 });
 
 describe('withMapCentreOf', () => {
-  const shared = 'https://app.penoptes.space/?lat=25.1120&lon=55.1390&zoom=11.00&view=global&layers=fires';
+  const shared = 'https://app.panoptes.space/?lat=25.1120&lon=55.1390&zoom=11.00&view=global&layers=fires';
 
   it('keeps the previous centre and zoom and takes every other param from the new URL', () => {
-    const next = new URL(withMapCentreOf(shared, 'https://app.penoptes.space/?lat=-15.0000&lon=80.0000&zoom=4.00&view=global&layers=none'));
+    const next = new URL(withMapCentreOf(shared, 'https://app.panoptes.space/?lat=-15.0000&lon=80.0000&zoom=4.00&view=global&layers=none'));
     assert.equal(next.searchParams.get('lat'), '-15.0000');
     assert.equal(next.searchParams.get('lon'), '80.0000');
     assert.equal(next.searchParams.get('zoom'), '4.00');

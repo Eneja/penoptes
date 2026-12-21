@@ -14,7 +14,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
 // workflows cross-check against the release tag — these assertions stop any
 // of that wiring from silently drifting.
 
-const HOMEPAGE = 'https://penoptes.space';
+const HOMEPAGE = 'https://panoptes.space';
 
 describe('Python SDK package (sdk/python → PyPI worldmonitor-sdk)', () => {
   const pyproject = read('sdk/python/pyproject.toml');
@@ -36,7 +36,7 @@ describe('Python SDK package (sdk/python → PyPI worldmonitor-sdk)', () => {
   it('sends a self-identifying User-Agent (Cloudflare WAF blocks the python-urllib default)', () => {
     // Only the two properties the WAF rule depends on: it names the client and
     // carries the product domain. The exact format string is not a contract.
-    assert.match(module, /USER_AGENT = "worldmonitor-python[^"]*penoptes\.space[^"]*"/);
+    assert.match(module, /USER_AGENT = "worldmonitor-python[^"]*panoptes\.space[^"]*"/);
   });
 });
 
@@ -58,7 +58,7 @@ describe('Ruby SDK package (sdk/ruby → gem worldmonitor)', () => {
   });
 
   it('sends a self-identifying User-Agent', () => {
-    assert.match(lib, /USER_AGENT = "worldmonitor-ruby[^"]*penoptes\.space[^"]*"/);
+    assert.match(lib, /USER_AGENT = "worldmonitor-ruby[^"]*panoptes\.space[^"]*"/);
   });
 });
 
@@ -67,7 +67,7 @@ describe('Go SDK module (sdk/go → pkg.go.dev)', () => {
   const source = read('sdk/go/worldmonitor.go');
 
   it('is the sdk/go submodule of this repository', () => {
-    assert.match(gomod, /^module github\.com\/Eneja\/penoptes\/sdk\/go$/m);
+    assert.match(gomod, /^module github\.com\/Eneja\/panoptes\/sdk\/go$/m);
   });
 
   it('declares the Version constant the publish workflow checks against the tag', () => {
@@ -75,7 +75,7 @@ describe('Go SDK module (sdk/go → pkg.go.dev)', () => {
   });
 
   it('documents the product domain and sends a self-identifying User-Agent', () => {
-    assert.match(source, /const UserAgent = "worldmonitor-go[\s\S]{0,80}penoptes\.space/);
+    assert.match(source, /const UserAgent = "worldmonitor-go[\s\S]{0,80}panoptes\.space/);
   });
 });
 
@@ -85,8 +85,8 @@ describe('Rust SDK package (sdk/rust → crates.io worldmonitor)', () => {
 
   it('declares official identity and registry discovery metadata', () => {
     assert.match(manifest, /^name = "worldmonitor"$/m);
-    assert.match(manifest, /^homepage = "https:\/\/penoptes\.space"$/m);
-    assert.match(manifest, /^repository = "https:\/\/github\.com\/Eneja\/penoptes"$/m);
+    assert.match(manifest, /^homepage = "https:\/\/panoptes\.space"$/m);
+    assert.match(manifest, /^repository = "https:\/\/github\.com\/Eneja\/panoptes"$/m);
     assert.match(manifest, /^license = "MIT"$/m);
     assert.match(manifest, /^keywords = .*"osint".*"mcp"/m);
     assert.ok(existsSync(join(ROOT, 'sdk/rust/LICENSE')));
@@ -162,14 +162,14 @@ describe('SDK discovery surfaces', () => {
     const llms = read('public/llms.txt');
     assert.match(llms, /pypi\.org\/project\/worldmonitor-sdk/);
     assert.match(llms, /rubygems\.org\/gems\/worldmonitor/);
-    assert.match(llms, /pkg\.go\.dev\/github\.com\/Eneja\/penoptes\/sdk\/go/);
+    assert.match(llms, /pkg\.go\.dev\/github\.com\/Eneja\/panoptes\/sdk\/go/);
   });
 
   it('api/llms.txt advertises the SDK surface', () => {
     const llms = read('public/api/llms.txt');
     assert.match(llms, /pip install worldmonitor-sdk/);
     assert.match(llms, /gem install worldmonitor/);
-    assert.match(llms, /go get github\.com\/Eneja\/penoptes\/sdk\/go/);
+    assert.match(llms, /go get github\.com\/Eneja\/panoptes\/sdk\/go/);
   });
 
   it('the docs site has an SDKs page wired into navigation', () => {

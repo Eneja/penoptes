@@ -197,7 +197,7 @@ describe('UnifiedSettings billing status colour (#7315)', () => {
   it('shows neutral support guidance when Manage Billing has no safe portal', async () => {
     mockSubscription = subscription();
     settings.open('account');
-    // Penoptes has no billing portal, so the account page offers no billing button.
+    // Panoptes has no billing portal, so the account page offers no billing button.
     expect(document.querySelector<HTMLButtonElement>('.manage-billing-btn')).toBeNull();
   });
 

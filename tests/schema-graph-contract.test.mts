@@ -27,12 +27,12 @@ import {
   withoutUnbuiltProPaths,
 } from './_lib/pro-built-output.mjs';
 
-const ORGANIZATION_ID = 'https://app.penoptes.space/#organization';
-const WEBSITE_ID = 'https://app.penoptes.space/#website';
-const SOFTWARE_ID = 'https://app.penoptes.space/#software';
-const SOURCE_ID = 'https://app.penoptes.space/#source';
-const PERSON_ID = 'https://app.penoptes.space/blog/authors/elie-habib/#person';
-const CANONICAL_ORIGIN = 'https://app.penoptes.space/';
+const ORGANIZATION_ID = 'https://app.panoptes.space/#organization';
+const WEBSITE_ID = 'https://app.panoptes.space/#website';
+const SOFTWARE_ID = 'https://app.panoptes.space/#software';
+const SOURCE_ID = 'https://app.panoptes.space/#source';
+const PERSON_ID = 'https://app.panoptes.space/blog/authors/elie-habib/#person';
+const CANONICAL_ORIGIN = 'https://app.panoptes.space/';
 const PRODUCT_WIKIDATA_URL = 'https://www.wikidata.org/wiki/Q141237754';
 // Person role filler: anchored on the canonical @id AND self-describing, so the
 // reference resolves inside a single document (#7459a). The strong sameAs
@@ -197,7 +197,7 @@ function docsMiddlewareDocuments(): Map<string, string> {
       for (const type of ['WebPage', ['Article', 'TechArticle']]) {
         const html = `<html><head><script type="application/ld+json">${JSON.stringify({
           '@context': 'https://schema.org', '@type': type, name: slug, headline: slug,
-          url: `https://app.penoptes.space/docs/${slug}`,
+          url: `https://app.panoptes.space/docs/${slug}`,
         })}</script></head><body></body></html>`;
         const rewritten = rewriteDocsLocaleHtml(
           rewriteDocsLocaleHtml(html, `/docs/${slug}`),
@@ -282,8 +282,8 @@ describe('canonical schema graph', () => {
     assert.deepEqual(dashboardApp.publisher, { '@id': ORGANIZATION_ID });
     assert.deepEqual(dashboardSite.publisher, { '@id': ORGANIZATION_ID });
     assert.deepEqual(proApp.publisher, { '@id': ORGANIZATION_ID });
-    assert.ok(proApp.sameAs.includes('https://github.com/Eneja/penoptes'));
-    assert.ok(welcomeApp.sameAs.includes('https://github.com/Eneja/penoptes'));
+    assert.ok(proApp.sameAs.includes('https://github.com/Eneja/panoptes'));
+    assert.ok(welcomeApp.sameAs.includes('https://github.com/Eneja/panoptes'));
     assert.doesNotMatch(read('pro-test/prerender.mjs'), /ORGANIZATION_JSONLD|inject Organization JSON-LD/);
   });
 
@@ -298,7 +298,7 @@ describe('canonical schema graph', () => {
     assert.equal(webSite.potentialAction?.['@type'], 'SearchAction');
     assert.equal(
       webSite.potentialAction?.target?.urlTemplate,
-      'https://app.penoptes.space/dashboard?q={search_term_string}',
+      'https://app.panoptes.space/dashboard?q={search_term_string}',
     );
     const webPage = blocksOfType(welcomeBlocks, 'WebPage')[0];
     const crumbs = blocksOfType(welcomeBlocks, 'BreadcrumbList')[0];
@@ -308,7 +308,7 @@ describe('canonical schema graph', () => {
     assert.equal(application['@id'], SOFTWARE_ID);
     assert.deepEqual(application.isBasedOn, { '@id': SOURCE_ID });
     assert.equal(sourceCode['@id'], SOURCE_ID);
-    assert.equal(sourceCode.codeRepository, 'https://github.com/Eneja/penoptes');
+    assert.equal(sourceCode.codeRepository, 'https://github.com/Eneja/panoptes');
     assert.equal(sourceCode.license, 'https://www.gnu.org/licenses/agpl-3.0.html');
     assert.deepEqual(sourceCode.targetProduct, { '@id': SOFTWARE_ID });
   });
@@ -319,7 +319,7 @@ describe('canonical schema graph', () => {
     const webSite = blocksOfType(blocks, 'WebSite')[0];
     const webPage = blocksOfType(blocks, 'WebPage')[0];
     const crumbs = blocksOfType(blocks, 'BreadcrumbList')[0];
-    const dashboardUrl = 'https://app.penoptes.space/dashboard';
+    const dashboardUrl = 'https://app.panoptes.space/dashboard';
 
     assert.equal(application['@id'], SOFTWARE_ID);
     assert.equal(webSite['@id'], WEBSITE_ID);
@@ -335,12 +335,12 @@ describe('canonical schema graph', () => {
     assert.deepEqual(webPage.breadcrumb, { '@id': `${dashboardUrl}#breadcrumb` });
     assert.equal(crumbs['@id'], `${dashboardUrl}#breadcrumb`);
     assert.deepEqual(crumbs.itemListElement, [
-      { '@type': 'ListItem', position: 1, name: 'Penoptes', item: CANONICAL_ORIGIN },
+      { '@type': 'ListItem', position: 1, name: 'Panoptes', item: CANONICAL_ORIGIN },
       { '@type': 'ListItem', position: 2, name: 'Dashboard', item: dashboardUrl },
     ]);
   });
 
-  it('binds every canonical product surface to the Penoptes Wikidata item (#7373)', () => {
+  it('binds every canonical product surface to the Panoptes Wikidata item (#7373)', () => {
     const dashboardBlocks = jsonLdBlocks(read('index.html'));
     const proBlocks = jsonLdBlocks(read('pro-test/index.html'));
     const welcomeBlocks = jsonLdBlocks(read('pro-test/welcome.html'));
@@ -353,9 +353,9 @@ describe('canonical schema graph', () => {
     for (const [surface, product] of productNodes) {
       assert.ok(product, `${surface} must declare its product node`);
       assert.deepEqual(
-        product.sameAs?.filter((url: string) => url === 'https://github.com/Eneja/penoptes'),
-        ['https://github.com/Eneja/penoptes'],
-        `${surface} must identify the product with the Penoptes repository exactly once`,
+        product.sameAs?.filter((url: string) => url === 'https://github.com/Eneja/panoptes'),
+        ['https://github.com/Eneja/panoptes'],
+        `${surface} must identify the product with the Panoptes repository exactly once`,
       );
       assert.ok(
         !product.sameAs?.some((url: string) => /wikidata\.org|worldmonitor|world-monitor/i.test(url)),
@@ -566,7 +566,7 @@ describe('canonical schema graph', () => {
       assert.deepEqual(application.publisher, { '@id': ORGANIZATION_ID });
       assert.deepEqual(application.isPartOf, { '@id': WEBSITE_ID });
       assert.equal(application.author, undefined);
-      assert.ok(application.sameAs.includes('https://github.com/Eneja/penoptes'));
+      assert.ok(application.sameAs.includes('https://github.com/Eneja/panoptes'));
 
       const webPage = blocksOfType(renderedBlocks, 'WebPage')[0];
       const crumbs = blocksOfType(renderedBlocks, 'BreadcrumbList')[0];
@@ -604,7 +604,7 @@ describe('canonical schema graph', () => {
     assert.equal(application['@id'], SOFTWARE_ID);
     assert.deepEqual(application.publisher, { '@id': ORGANIZATION_ID });
     assert.deepEqual(application.author, PERSON_ROLE);
-    assert.equal(webPage['@id'], 'https://app.penoptes.space/pro#webpage');
+    assert.equal(webPage['@id'], 'https://app.panoptes.space/pro#webpage');
     assert.deepEqual(webPage.isPartOf, { '@id': WEBSITE_ID });
     assert.deepEqual(webPage.mainEntity, { '@id': SOFTWARE_ID });
     assert.deepEqual(webPage.speakable, {
@@ -616,9 +616,9 @@ describe('canonical schema graph', () => {
       /<section id="pro-overview"[^>]*>\s*<p>/,
       'the Pro speakable paragraph selector must match the static main content',
     );
-    assert.deepEqual(webPage.breadcrumb, { '@id': 'https://app.penoptes.space/pro#breadcrumb' });
+    assert.deepEqual(webPage.breadcrumb, { '@id': 'https://app.panoptes.space/pro#breadcrumb' });
     const crumbs = blocksOfType(blocks, 'BreadcrumbList')[0];
-    assert.equal(crumbs['@id'], 'https://app.penoptes.space/pro#breadcrumb');
+    assert.equal(crumbs['@id'], 'https://app.panoptes.space/pro#breadcrumb');
   });
 
   it('uses bare publisher references in the blog and includes author breadcrumbs', () => {
@@ -644,11 +644,11 @@ describe('canonical schema graph', () => {
     const docs = JSON.parse(read('docs/docs.json'));
     assert.deepEqual(docs.seo.organization, {
       id: ORGANIZATION_ID,
-      name: 'Penoptes',
+      name: 'Panoptes',
       url: CANONICAL_ORIGIN,
-      logo: 'https://app.penoptes.space/favico/apple-touch-icon.png',
+      logo: 'https://app.panoptes.space/favico/apple-touch-icon.png',
       sameAs: [
-        'https://github.com/Eneja/penoptes',
+        'https://github.com/Eneja/panoptes',
       ],
     });
   });
@@ -663,8 +663,8 @@ describe('canonical schema graph', () => {
 
     assert.doesNotMatch(
       read('index.html'),
-      /"author": \{\s*"@id": "https:\/\/app\.penoptes\.space\/blog\/authors\/elie-habib\/#person"/,
-      'index.html must not present the upstream author as the Penoptes author',
+      /"author": \{\s*"@id": "https:\/\/app\.panoptes\.space\/blog\/authors\/elie-habib\/#person"/,
+      'index.html must not present the upstream author as the Panoptes author',
     );
     for (const path of ['index.html', 'pro-test/index.html', 'pro-test/welcome.html']) {
       const html = read(path);
@@ -697,7 +697,7 @@ describe('canonical schema graph', () => {
     assert.deepEqual(WORLD_MONITOR_ORG, {
       '@id': ORGANIZATION_ID,
       '@type': 'Organization',
-      name: 'Penoptes',
+      name: 'Panoptes',
       url: CANONICAL_ORIGIN,
     });
     // The role filler must stay RESOLVABLE: `@id` alone would reference a node
@@ -708,7 +708,7 @@ describe('canonical schema graph', () => {
 
   it('disambiguates the Organization from the live name collisions (#7373)', () => {
     // Four live confusables share the name: worldmonitor.io, world-monitor.app,
-    // an impersonating "Penoptes Pro" GitHub repo, and three App Store
+    // an impersonating "Panoptes Pro" GitHub repo, and three App Store
     // apps. `alternateName` alone cannot separate them -- it only adds a second
     // string that all four also match. `disambiguatingDescription` is the
     // property schema.org defines for exactly this, and it must state the
@@ -719,20 +719,20 @@ describe('canonical schema graph', () => {
 
       assert.equal(typeof disambiguation, 'string', `${path} must carry disambiguatingDescription`);
       assert.ok(
-        disambiguation.includes('app.penoptes.space'),
+        disambiguation.includes('app.panoptes.space'),
         `${path} disambiguation must name the canonical domain, since the collision is on the name`,
       );
       assert.ok(
         disambiguation.includes('Parker Alliance'),
-        `${path} disambiguation must name the Penoptes operator`,
+        `${path} disambiguation must name the Panoptes operator`,
       );
       assert.doesNotMatch(disambiguation, /Q141237754|Q141437464|Elie Habib/);
       assert.ok(
         disambiguation !== organization.description,
         `${path} disambiguatingDescription must distinguish, not restate description`,
       );
-      assert.match(disambiguation, /github\.com\/Eneja\/penoptes/, `${path} disambiguation must name the source repository`);
-      assert.equal(organization.alternateName, 'Penoptes');
+      assert.match(disambiguation, /github\.com\/Eneja\/panoptes/, `${path} disambiguation must name the source repository`);
+      assert.equal(organization.alternateName, 'Panoptes');
       assert.equal(organization.interactionStatistic, undefined);
     }
   });

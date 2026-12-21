@@ -97,7 +97,7 @@ function markerRequest(
   path = '/api/scenario/v1/run-scenario',
   options: { apiKey?: string; method?: string } = {},
 ): Request {
-  return new Request(`https://api.penoptes.space${path}`, {
+  return new Request(`https://api.panoptes.space${path}`, {
     method: options.method ?? 'POST',
     headers: {
       [INTERNAL_MCP_VERIFIED_HEADER]: getInternalMcpVerifiedNonce(),
@@ -207,7 +207,7 @@ describe('premium RPC billing-denial representation (#5652)', () => {
 
     const response = mapErrorToResponse(
       error,
-      new Request('https://api.penoptes.space/api/scenario/v1/run-scenario'),
+      new Request('https://api.panoptes.space/api/scenario/v1/run-scenario'),
     );
 
     assert.equal(response.status, 503);
@@ -264,7 +264,7 @@ describe('premium RPC billing-denial representation (#5652)', () => {
 
     const response = mapErrorToResponse(
       error,
-      new Request('https://api.penoptes.space/api/scenario/v1/run-scenario'),
+      new Request('https://api.panoptes.space/api/scenario/v1/run-scenario'),
     );
     assert.equal(response.headers.get('X-Billing-Verification'), null);
     assert.deepEqual(await response.json(), { message: 'Forbidden' });

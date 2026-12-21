@@ -481,7 +481,7 @@ afterEach(() => {
 
 function premiumCtx(): ServerContext {
   return {
-    request: new Request(`https://api.penoptes.space${ROUTE}`, { headers: { 'X-WorldMonitor-Key': ENTERPRISE_KEY } }),
+    request: new Request(`https://api.panoptes.space${ROUTE}`, { headers: { 'X-WorldMonitor-Key': ENTERPRISE_KEY } }),
   } as ServerContext;
 }
 
@@ -536,7 +536,7 @@ describe('GetUsImportDuty handler', () => {
   });
 
   test('a free caller gets the entitlement shape and reaches no upstream', async () => {
-    const res = await getUsImportDuty({ request: new Request(`https://api.penoptes.space${ROUTE}`) } as ServerContext, { hsCode: '870323', partnerCountry: '156' });
+    const res = await getUsImportDuty({ request: new Request(`https://api.panoptes.space${ROUTE}`) } as ServerContext, { hsCode: '870323', partnerCountry: '156' });
     assert.equal(res.upstreamUnavailable, true);
     assert.equal(res.unavailableReason, 'US_IMPORT_DUTY_UNAVAILABLE_REASON_UNSPECIFIED');
     assert.equal(htsCalls.length, 0);

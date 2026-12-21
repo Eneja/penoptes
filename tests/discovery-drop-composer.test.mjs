@@ -137,7 +137,7 @@ describe('Discovery Drop composer, audience targeting, and tripwire dispatch', (
 
     const { payload, opts } = sentPayloads[0];
     assert.equal(payload.to, 'analyst@example.com');
-    assert.match(payload.html, /https:\/\/finance\.penoptes\.space\/\?investigation=inv-eg-port-1/);
+    assert.match(payload.html, /https:\/\/finance\.panoptes\.space\/\?investigation=inv-eg-port-1/);
     assert.doesNotMatch(payload.html, /[?&]ref=/);
     assert.doesNotMatch(payload.html, /[?&]userId=/);
     assert.equal(payload.headers['List-Unsubscribe'], '<https://example.convex.site/email/unsubscribe?t=v1.drop.sig>');
@@ -260,7 +260,7 @@ describe('Discovery Drop composer, audience targeting, and tripwire dispatch', (
         domain: 'maritime',
         countryCode: 'EG',
         coalesceKey: 'tripwire:inv-eg-port-1:1796286400000',
-        warRoomUrl: 'https://finance.penoptes.space/?investigation=inv-eg-port-1',
+        warRoomUrl: 'https://finance.panoptes.space/?investigation=inv-eg-port-1',
       },
     };
     const deps = {
@@ -306,7 +306,7 @@ describe('Discovery Drop composer, audience targeting, and tripwire dispatch', (
     assert.deepEqual(first, { matched: 2, sent: 1, deduped: 0, skippedFree: 1, failed: 0, quietSuppressed: 0, quietHeld: 0, requeued: false });
     assert.equal(emailed.length, 1);
     assert.equal(emailed[0].to, 'sub@example.com');
-    assert.match(emailed[0].html, /https:\/\/finance\.penoptes\.space\/\?investigation=inv-eg-port-1/);
+    assert.match(emailed[0].html, /https:\/\/finance\.panoptes\.space\/\?investigation=inv-eg-port-1/);
 
     const retry = await processTripwireTriggeredEvent(event, deps);
     assert.deepEqual(retry, { matched: 2, sent: 0, deduped: 1, skippedFree: 1, failed: 0, quietSuppressed: 0, quietHeld: 0, requeued: false });
@@ -352,7 +352,7 @@ describe('Discovery Drop composer, audience targeting, and tripwire dispatch', (
     assert.equal(webhooks.length, 1);
     assert.equal(webhooks[0].payload.investigationId, 'inv-eg-port-1');
     assert.equal(webhooks[0].payload.coalesceKey, 'tripwire:inv-eg-port-1:1796286400000');
-    assert.equal(webhooks[0].payload.warRoomUrl, 'https://finance.penoptes.space/?investigation=inv-eg-port-1');
+    assert.equal(webhooks[0].payload.warRoomUrl, 'https://finance.panoptes.space/?investigation=inv-eg-port-1');
     assert.equal(released.length, 1);
     assert.equal(released[0].decision.dedupResult, 'new');
     assert.ok(typeof released[0].claim.key === 'string' && typeof released[0].claim.token === 'string');
@@ -384,8 +384,8 @@ describe('Discovery Drop composer, audience targeting, and tripwire dispatch', (
     assert.equal(held.length, 1);
     assert.equal(held[0].uid, 'user_quiet_hold');
     assert.equal(held[0].variant, 'finance');
-    assert.equal(held[0].parsed.payload.url, 'https://finance.penoptes.space/?investigation=inv-eg-port-1');
-    assert.equal(held[0].parsed.payload.link, 'https://finance.penoptes.space/?investigation=inv-eg-port-1');
+    assert.equal(held[0].parsed.payload.url, 'https://finance.panoptes.space/?investigation=inv-eg-port-1');
+    assert.equal(held[0].parsed.payload.link, 'https://finance.panoptes.space/?investigation=inv-eg-port-1');
 
     let requeueArgs = null;
     const lookupFail = await processTripwireTriggeredEvent(event, {

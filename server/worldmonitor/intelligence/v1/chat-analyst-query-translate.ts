@@ -1,5 +1,5 @@
 /**
- * Translate a non-English Penoptes Analyst question into English for retrieval only
+ * Translate a non-English Panoptes Analyst question into English for retrieval only
  * (#12012).
  *
  * `chat-analyst-localized-places.ts` resolves uninflected country names in the

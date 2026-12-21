@@ -125,7 +125,7 @@ describe('frozen titles and descriptions (#12620)', () => {
 
   it('holds every title and description an active experiment freezes', () => {
     const today = new Date().toISOString().slice(0, 10);
-    // Penoptes does not serve the blog, comparison and crawlable corpus pages;
+    // Panoptes does not serve the blog, comparison and crawlable corpus pages;
     // their routes redirect to /dashboard, so upstream experiment freezes on
     // those pages do not apply to this deployment.
     const redirects = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).redirects;
@@ -178,10 +178,10 @@ describe('frozen titles and descriptions (#12620)', () => {
 
   it('reads glossary heads as the page prints them, without the weekly counts', () => {
     const [cri] = heads.get('/blog/glossary/country-resilience-index/');
-    assert.equal(cri.title, 'CRI Definition | Penoptes');
+    assert.equal(cri.title, 'CRI Definition | Panoptes');
     assert.match(cri.description, /ranking # of # countries\.$/);
     const [risk] = heads.get('/blog/glossary/strategic-risk/');
-    assert.equal(risk.title, 'Strategic Risk Definition | Penoptes');
+    assert.equal(risk.title, 'Strategic Risk Definition | Panoptes');
     assert.ok(risk.description.length <= 160 && risk.description.endsWith('...'), risk.description);
   });
 
@@ -241,10 +241,10 @@ describe('frozen titles and descriptions (#12620)', () => {
         rows[index].title = title;
         return rows;
       };
-      assert.deepEqual(found(drift('/tools/fear-and-greed-index/', retitle(1, 'Fear & Greed Index: 56.8 (Neutral) | Penoptes'))), ['tools /tools/fear-and-greed-index/']);
-      assert.deepEqual(found(drift('/tools/internet-outages/', retitle(3, 'Internet Outages Worldwide: 0 Ongoing | Penoptes'))), ['tools /tools/internet-outages/']);
+      assert.deepEqual(found(drift('/tools/fear-and-greed-index/', retitle(1, 'Fear & Greed Index: 56.8 (Neutral) | Panoptes'))), ['tools /tools/fear-and-greed-index/']);
+      assert.deepEqual(found(drift('/tools/internet-outages/', retitle(3, 'Internet Outages Worldwide: 0 Ongoing | Panoptes'))), ['tools /tools/internet-outages/']);
       assert.deepEqual(found(drift('/blog/glossary/pentagon-pizza-index/', (rows) => rows.slice(0, 1))), ['blog /blog/glossary/pentagon-pizza-index/']);
-      assert.deepEqual(found(drift('/monitor-the-situation/', retitle(0, 'Monitor the Situation: Penoptes Live Conflict Board'))), ['crises /monitor-the-situation/']);
+      assert.deepEqual(found(drift('/monitor-the-situation/', retitle(0, 'Monitor the Situation: Panoptes Live Conflict Board'))), ['crises /monitor-the-situation/']);
     });
 
     it('catches a changed description, a control page and a removed page', () => {

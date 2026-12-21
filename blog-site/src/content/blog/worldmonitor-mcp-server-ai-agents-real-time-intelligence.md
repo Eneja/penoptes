@@ -1,7 +1,7 @@
 ---
 title: "Model Context Protocol (MCP) for Live Geopolitical & Market Data"
-description: "What the Model Context Protocol (MCP) is, how to connect Claude, Cursor, or any AI agent to live data sources over streamable HTTP, and how to wire the Penoptes MCP server in five minutes."
-metaTitle: "Model Context Protocol (MCP) Live Data & Penoptes Server | Penoptes"
+description: "What the Model Context Protocol (MCP) is, how to connect Claude, Cursor, or any AI agent to live data sources over streamable HTTP, and how to wire the Panoptes MCP server in five minutes."
+metaTitle: "Model Context Protocol (MCP) Live Data & Panoptes Server | Panoptes"
 keywords: "Model Context Protocol live data, what is MCP, MCP server real-time data, Claude MCP server, Model Context Protocol geopolitics, AI agent live data, geopolitical data for LLMs"
 audience: "AI engineers, agent builders, Claude power users, developers, intelligence analysts automating workflows"
 heroImage: "/blog/images/blog/worldmonitor-mcp-server-ai-agents-real-time-intelligence.jpg"
@@ -11,9 +11,9 @@ modifiedDate: "2026-12-05"
 
 The **[Model Context Protocol (MCP)](https://modelcontextprotocol.io/)** is an open JSON-RPC 2.0 standard originally introduced by [Anthropic](https://www.anthropic.com/) that gives AI assistants and agents (such as Claude Desktop, Claude web, Cursor, ChatGPT connectors, and custom agent frameworks) a universal way to connect to external **tools**, **resources**, and **prompts** without writing bespoke one-off integrations for every model and API pair.
 
-To connect MCP to live external data sources, you either point your MCP client at a hosted remote MCP server over streamable HTTP (the fastest path, requiring a single JSON config block or OAuth connector) or run a local MCP server process over `stdio`. Ask any ungrounded LLM what is happening in the Strait of Hormuz or commodity markets right now and you get a polite version of "my training data ends months ago." Large language models are strong reasoners with no eyes. They cannot see today's vessel traffic, this morning's conflict events, live energy prices, or the [country risk score](https://app.penoptes.space/countries/) that moved overnight.
+To connect MCP to live external data sources, you either point your MCP client at a hosted remote MCP server over streamable HTTP (the fastest path, requiring a single JSON config block or OAuth connector) or run a local MCP server process over `stdio`. Ask any ungrounded LLM what is happening in the Strait of Hormuz or commodity markets right now and you get a polite version of "my training data ends months ago." Large language models are strong reasoners with no eyes. They cannot see today's vessel traffic, this morning's conflict events, live energy prices, or the [country risk score](https://app.panoptes.space/countries/) that moved overnight.
 
-MCP fixes the plumbing problem; **Penoptes** fixes the live geopolitical and market data problem by exposing the entire intelligence platform behind the [free real-time dashboard](/blog/posts/what-is-worldmonitor-real-time-global-intelligence/) as a hosted MCP server with a **live tool registry** covering conflicts, maritime chokepoints, country risk, sanctions, macro indicators, and live market feeds.
+MCP fixes the plumbing problem; **Panoptes** fixes the live geopolitical and market data problem by exposing the entire intelligence platform behind the [free real-time dashboard](/blog/posts/what-is-worldmonitor-real-time-global-intelligence/) as a hosted MCP server with a **live tool registry** covering conflicts, maritime chokepoints, country risk, sanctions, macro indicators, and live market feeds.
 
 Connect the two and your agent can answer questions like *"Which of my supplier countries got riskier this week, and how did oil and shipping react?"* with timestamped live data instead of guesses.
 
@@ -22,7 +22,7 @@ Connect the two and your agent can answer questions like *"Which of my supplier 
 The endpoint is a single URL:
 
 ```
-https://penoptes.space/mcp
+https://panoptes.space/mcp
 ```
 
 It speaks streamable HTTP (JSON-RPC 2.0), handles OAuth automatically on first connection, and serves a live tool registry across domains. The flagship ones:
@@ -47,22 +47,22 @@ The rest cover sanctions, cyber threats, energy intelligence, displacement, natu
 ```json
 {
   "mcpServers": {
-    "worldmonitor": { "url": "https://penoptes.space/mcp" }
+    "worldmonitor": { "url": "https://panoptes.space/mcp" }
   }
 }
 ```
 
-**Claude web (claude.ai):** Settings → Connectors → Add custom connector → name it Penoptes, paste `https://penoptes.space/mcp`.
+**Claude web (claude.ai):** Settings → Connectors → Add custom connector → name it Panoptes, paste `https://panoptes.space/mcp`.
 
 **Cursor:** same JSON shape in `~/.cursor/mcp.json`.
 
 **Anything else:** test the connection with the MCP Inspector:
 
 ```bash
-npx @modelcontextprotocol/inspector https://penoptes.space/mcp
+npx @modelcontextprotocol/inspector https://panoptes.space/mcp
 ```
 
-On first use, the client opens a Penoptes sign-in window. Penoptes is private and invite-only. An invited account with an access code can call the MCP tools, and `get_sources` needs no account at all. Enter an access code on the [access page](https://app.penoptes.space/access). API and Enterprise keys (`X-WorldMonitor-Key`) also work for server-to-server agents. OAuth clients do not need copied keys because the protocol handles token exchange and refresh.
+On first use, the client opens a Panoptes sign-in window. Panoptes is private and invite-only. An invited account with an access code can call the MCP tools, and `get_sources` needs no account at all. Enter an access code on the [access page](https://app.panoptes.space/access). API and Enterprise keys (`X-WorldMonitor-Key`) also work for server-to-server agents. OAuth clients do not need copied keys because the protocol handles token exchange and refresh.
 
 ## Six Pre-Built Workflows
 
@@ -83,7 +83,7 @@ A practical pattern: schedule your agent to run `country-briefing` for your watc
 
 Live intelligence payloads are big. A full market data response can be tens of kilobytes, most of it fields your agent does not need and all of it billed as context tokens.
 
-Every Penoptes tool accepts an optional `jmespath` argument. The server applies the expression server-side and returns only the projection:
+Every Panoptes tool accepts an optional `jmespath` argument. The server applies the expression server-side and returns only the projection:
 
 ```json
 {
@@ -100,14 +100,14 @@ If you have ever watched an agent blow its context window on one verbose API res
 
 ## Built for Agent Discovery
 
-Penoptes treats autonomous agents as first-class clients. From the root URL, an agent can discover everything by itself:
+Panoptes treats autonomous agents as first-class clients. From the root URL, an agent can discover everything by itself:
 
 - `/llms.txt`: LLM-friendly markdown briefing of the whole platform
 - `/.well-known/api-catalog`: RFC 9727 linkset bundling every discovery URL
 - `/.well-known/mcp/server-card.json`: transport, endpoint, OAuth scopes, capability flags
 - `/openapi.yaml`: one bundled OpenAPI 3.1 spec covering the complete REST service registry
 
-So an agent that has never heard of Penoptes can start from `https://app.penoptes.space/`, read the Link headers, and wire itself up without a human in the loop. If you prefer raw REST over MCP, the same data is available through the [developer API](/blog/posts/build-on-worldmonitor-developer-api-open-source/), and the two share authentication.
+So an agent that has never heard of Panoptes can start from `https://app.panoptes.space/`, read the Link headers, and wire itself up without a human in the loop. If you prefer raw REST over MCP, the same data is available through the [developer API](/blog/posts/build-on-worldmonitor-developer-api-open-source/), and the two share authentication.
 
 ## Quotas, Honestly
 
@@ -129,7 +129,7 @@ Fifty calls sounds tight until you use JMESPath and the prompt templates: a comp
 
 ## Protocol Reference
 
-Penoptes follows the official [Model Context Protocol specification](https://modelcontextprotocol.io/specification/latest). Client support and transport behavior can vary, so verify the client's current MCP documentation when configuring production access.
+Panoptes follows the official [Model Context Protocol specification](https://modelcontextprotocol.io/specification/latest). Client support and transport behavior can vary, so verify the client's current MCP documentation when configuring production access.
 
 ## Frequently Asked Questions
 
@@ -137,14 +137,14 @@ Penoptes follows the official [Model Context Protocol specification](https://mod
 
 The Model Context Protocol is an open standard that lets AI assistants call external tools over a uniform interface. An MCP server exposes capabilities (tools, prompts, resources); clients like Claude, Cursor, and custom agents discover and invoke them automatically.
 
-**Does the Penoptes MCP server work with ChatGPT or other non-Claude clients?**
+**Does the Panoptes MCP server work with ChatGPT or other non-Claude clients?**
 
 Any client that implements MCP over streamable HTTP with OAuth can connect. The server is client-agnostic. Claude Desktop, claude.ai connectors, Cursor, and the MCP Inspector are documented paths; custom agents can use an API key instead of OAuth.
 
 **Is there a free tier for MCP access?**
 
-Yes. A free Penoptes account can call the cached-data MCP tools, up to 5 calls a day, and `get_sources` works with no account. The remaining tools need a paid plan: Pro ($39.99/month) includes 50 MCP units a day, Pro Business ($49.99/month) includes 250, and API plans share their daily request quota with MCP. Discovery endpoints (`llms.txt`, the OpenAPI spec, `tools/list`) are open, and `describe_tool` is quota-exempt for any signed-in account. Current limits are on the [pricing page](https://app.penoptes.space/pricing.md).
+Yes. A free Panoptes account can call the cached-data MCP tools, up to 5 calls a day, and `get_sources` works with no account. The remaining tools need a paid plan: Pro ($39.99/month) includes 50 MCP units a day, Pro Business ($49.99/month) includes 250, and API plans share their daily request quota with MCP. Discovery endpoints (`llms.txt`, the OpenAPI spec, `tools/list`) are open, and `describe_tool` is quota-exempt for any signed-in account. Current limits are on the [pricing page](https://app.panoptes.space/pricing.md).
 
 ---
 
-**Add `https://penoptes.space/mcp` to your MCP client and ask your agent what changed in the world today. Setup docs at [penoptes.space/docs/mcp-quickstart](https://app.penoptes.space/docs/mcp-quickstart).**
+**Add `https://panoptes.space/mcp` to your MCP client and ask your agent what changed in the world today. Setup docs at [panoptes.space/docs/mcp-quickstart](https://app.panoptes.space/docs/mcp-quickstart).**

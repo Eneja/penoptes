@@ -46,7 +46,7 @@ function installBrowserHarness(): void {
       removeItem: (key: string) => storage.delete(key),
     },
     location: {
-      href: 'https://app.penoptes.space/pro',
+      href: 'https://app.panoptes.space/pro',
       pathname: '/pro',
       search: '',
       hash: '',

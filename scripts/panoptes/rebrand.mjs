@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Rebrands user-visible World Monitor text, domains and links to Penoptes.
+// Rebrands user-visible World Monitor text, domains and links to Panoptes.
 //
-//   node scripts/penoptes/rebrand.mjs            # apply
-//   node scripts/penoptes/rebrand.mjs --dry-run  # report counts only
+//   node scripts/panoptes/rebrand.mjs            # apply
+//   node scripts/panoptes/rebrand.mjs --dry-run  # report counts only
 //
 // Domain mapping: the upstream app host (www.) becomes APP_HOST; the apex and
 // every other subdomain (api., tech., clerk., mail., ...) keep their label
@@ -22,18 +22,18 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const APEX = 'penoptes.space';
+const APEX = 'panoptes.space';
 const APP_HOST = `app.${APEX}`;
 // Hosts already rewritten by earlier runs of this script.
-const SOURCE_DOMAINS = ['worldmonitor.app', 'penoptes.example'];
+const SOURCE_DOMAINS = ['worldmonitor.app', 'panoptes.example'];
 
 const dryRun = process.argv.includes('--dry-run');
 
 const INCLUDE = ['.'];
 const EXCLUDE_GLOBS = [
   '!.git/**', '!**/node_modules/**', '!**/dist/**', '!**/target/**', '!**/*.lock',
-  '!**/package-lock.json', '!scripts/penoptes/**', '!LICENSE', '!TRADEMARK.md',
-  '!PENOPTES_PLAN.md', '!**/*.{png,jpg,jpeg,gif,webp,ico,icns,woff,woff2,ttf,pmtiles,pbf,gz,br,zip,wasm,pdf}',
+  '!**/package-lock.json', '!scripts/panoptes/**', '!LICENSE', '!TRADEMARK.md',
+  '!PANOPTES_PLAN.md', '!**/*.{png,jpg,jpeg,gif,webp,ico,icns,woff,woff2,ttf,pmtiles,pbf,gz,br,zip,wasm,pdf}',
 ];
 
 const LOCALE_PATH = /(^|\/)locales\//;
@@ -55,36 +55,36 @@ const brandRules = [
   ...SOURCE_DOMAINS.flatMap(domainRules),
   [/WWW\.WORLDMONITOR\.APP/g, APP_HOST.toUpperCase()],
   [/WORLDMONITOR\.APP/g, APEX.toUpperCase()],
-  [/(raw\.githubusercontent\.com|github\.com)\/koala73\/worldmonitor/g, '$1/Eneja/penoptes'],
-  [/github\\\.com\\\/koala73\\\/worldmonitor/g, 'github\\.com\\/Eneja\\/penoptes'],
+  [/(raw\.githubusercontent\.com|github\.com)\/koala73\/worldmonitor/g, '$1/Eneja/panoptes'],
+  [/github\\\.com\\\/koala73\\\/worldmonitor/g, 'github\\.com\\/Eneja\\/panoptes'],
   // Brand matchers written as regex source.
-  [/world\\s\*monitor/g, 'penoptes'],
-  [/wm\\s\+analyst/g, 'penoptes\\s+analyst'],
-  [/World \?Monitor/g, 'Penoptes'],
-  [/(?<=[/^])WorldMonitor(?= )/g, 'Penoptes'],
-  [/ghcr\.io\/koala73\/worldmonitor-/g, 'ghcr.io/eneja/penoptes-'],
-  [/WORLD MONITOR/g, 'PENOPTES'],
-  [/World Monitor/g, 'Penoptes'],
-  [/World monitor/g, 'Penoptes'],
-  [/\bworld monitor\b/g, 'penoptes'],
-  [/\bWM (Analyst|Analist|Analytiker|Analytik|Brief|Enterprise)\b/g, 'Penoptes $1'],
-  [/\b(Tech|Finance|Commodity) ?Monitor\b/g, 'Penoptes $1'],
-  [/\bHappy ?Monitor\b/g, 'Penoptes Good News'],
-  [/\bEnergy ?Atlas\b/g, 'Penoptes Energy'],
+  [/world\\s\*monitor/g, 'panoptes'],
+  [/wm\\s\+analyst/g, 'panoptes\\s+analyst'],
+  [/World \?Monitor/g, 'Panoptes'],
+  [/(?<=[/^])WorldMonitor(?= )/g, 'Panoptes'],
+  [/ghcr\.io\/koala73\/worldmonitor-/g, 'ghcr.io/eneja/panoptes-'],
+  [/WORLD MONITOR/g, 'PANOPTES'],
+  [/World Monitor/g, 'Panoptes'],
+  [/World monitor/g, 'Panoptes'],
+  [/\bworld monitor\b/g, 'panoptes'],
+  [/\bWM (Analyst|Analist|Analytiker|Analytik|Brief|Enterprise)\b/g, 'Panoptes $1'],
+  [/\b(Tech|Finance|Commodity) ?Monitor\b/g, 'Panoptes $1'],
+  [/\bHappy ?Monitor\b/g, 'Panoptes Good News'],
+  [/\bEnergy ?Atlas\b/g, 'Panoptes Energy'],
   // Prose use of the run-together name; identifiers never follow a space.
-  [/(?<=[\s(>"“‘`])WorldMonitor(?=[\s,;:!?)<"”’]|'s|’s|\.(?=\s|$|["<]))/g, 'Penoptes'],
-  [/(?<=')WorldMonitor(?= )/g, 'Penoptes'],
-  [/\bPenoptess\b/g, "Penoptes'"],
+  [/(?<=[\s(>"“‘`])WorldMonitor(?=[\s,;:!?)<"”’]|'s|’s|\.(?=\s|$|["<]))/g, 'Panoptes'],
+  [/(?<=')WorldMonitor(?= )/g, 'Panoptes'],
+  [/\bPanoptess\b/g, "Panoptes'"],
   // Host regex groups such as (?:www\.)?<domain> or (?:www|tech)\.<domain>:
   // upstream's www host is the app host here.
-  [/\((\?:)?([^()]*\bwww\b[^()]*)\)(?=(?:(?:\\)*\.\))?\??(?:\\)*\.?penoptes(?:\\)*\.space)/g, (_m, nc = '', inner) => {
+  [/\((\?:)?([^()]*\bwww\b[^()]*)\)(?=(?:(?:\\)*\.\))?\??(?:\\)*\.?panoptes(?:\\)*\.space)/g, (_m, nc = '', inner) => {
     const tokens = inner.split('|');
     const mapped = tokens.map((t) => t.replace(/^www\b/, 'app'));
     const deduped = mapped.filter((t, i) => mapped.indexOf(t) === i);
     return `(${nc}${deduped.join('|')})`;
   }],
 ];
-const localeRules = [[/(?<![A-Za-z0-9_\-./])WorldMonitor(?![A-Za-z0-9_\-/])/g, 'Penoptes']];
+const localeRules = [[/(?<![A-Za-z0-9_\-./])WorldMonitor(?![A-Za-z0-9_\-/])/g, 'Panoptes']];
 
 function listFiles() {
   const out = execFileSync('rg', ['--files', '--hidden', ...EXCLUDE_GLOBS.flatMap((g) => ['-g', g]), ...INCLUDE], {

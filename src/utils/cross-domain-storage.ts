@@ -1,14 +1,14 @@
 import { safeStorageGet, safeStorageSet } from '@/utils/safe-storage';
 
-const COOKIE_DOMAIN = '.penoptes.space';
+const COOKIE_DOMAIN = '.panoptes.space';
 const MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
 
 function usesCookies(): boolean {
-  return location.hostname.endsWith('penoptes.space');
+  return location.hostname.endsWith('panoptes.space');
 }
 
 export function getDismissed(key: string): boolean {
-  // The shared cookie carries a dismissal across *.penoptes.space. A browser
+  // The shared cookie carries a dismissal across *.panoptes.space. A browser
   // that drops that write still keeps the same-origin copy in localStorage.
   if (usesCookies() && document.cookie.split('; ').some((c) => c === `${key}=1`)) {
     return true;

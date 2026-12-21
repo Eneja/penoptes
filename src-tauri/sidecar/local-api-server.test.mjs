@@ -233,7 +233,7 @@ test('a signed-out desktop sends one cached anonymous session and no user creden
   await withCloudAuthSidecar(async ({ remote, url }) => {
     assert.equal((await authFetch(url)).status, 200);
     assert.equal((await authFetch(url)).status, 200);
-    assert.deepEqual(remote.mints, [{ method: 'POST', origin: 'https://penoptes.space', userAgent: 'WorldMonitor-Desktop/9.8.7 (sidecar)' }]);
+    assert.deepEqual(remote.mints, [{ method: 'POST', origin: 'https://panoptes.space', userAgent: 'WorldMonitor-Desktop/9.8.7 (sidecar)' }]);
     for (const call of remote.calls) {
       assert.equal(call.headers.authorization, undefined);
       assert.equal(call.headers['x-worldmonitor-key'], 'wms_minted_1');
@@ -255,7 +255,7 @@ test('a forwarded Pro bearer reaches the cloud with one cached anonymous session
     const headers = { 'X-WorldMonitor-User-Authorization': 'Bearer clerk-jwt' };
     assert.equal((await authFetch(url, { headers })).status, 200);
     assert.equal((await authFetch(url, { headers })).status, 200);
-    assert.deepEqual(remote.mints, [{ method: 'POST', origin: 'https://penoptes.space', userAgent: 'WorldMonitor-Desktop/9.8.7 (sidecar)' }]);
+    assert.deepEqual(remote.mints, [{ method: 'POST', origin: 'https://panoptes.space', userAgent: 'WorldMonitor-Desktop/9.8.7 (sidecar)' }]);
     for (const call of remote.calls) {
       assert.equal(call.headers.authorization, 'Bearer clerk-jwt');
       assert.equal(call.headers['x-worldmonitor-key'], 'wms_minted_1');
@@ -1634,7 +1634,7 @@ for (const registrationStatus of ['registered', 'already_registered']) {
     const app = await createLocalApiServer({
       port: 0,
       apiDir: localApi.apiDir,
-      remoteBase: 'https://penoptes.space',
+      remoteBase: 'https://panoptes.space',
       logger: { log() { }, warn() { }, error() { } },
     });
     const { port } = await app.start();
@@ -2492,8 +2492,8 @@ test('uses canonical app origin when proxying to cloud fallback (cloudFallback e
     assert.equal(response.status, 200);
     const body = await response.json();
     assert.equal(body.source, 'remote');
-    assert.equal(body.origin, 'https://penoptes.space');
-    assert.equal(remote.origins[0], 'https://penoptes.space');
+    assert.equal(body.origin, 'https://panoptes.space');
+    assert.equal(remote.origins[0], 'https://panoptes.space');
   } finally {
     await app.close();
     await localApi.cleanup();
@@ -5283,7 +5283,7 @@ test('selfhost-key: POST with an active key sets an HttpOnly SameSite=Strict coo
     const call = cloud.statusCalls[0];
     assert.equal(call.method, 'GET');
     assert.equal(call.headers['x-worldmonitor-key'], SELFHOST_ACTIVE_KEY);
-    assert.equal(call.headers.origin, 'https://penoptes.space');
+    assert.equal(call.headers.origin, 'https://panoptes.space');
     assert.equal(call.headers['user-agent'], 'WorldMonitor-SelfHost/9.8.7 (relay)');
     assert.equal(call.headers.cookie, undefined);
     assert.equal(call.headers['x-worldmonitor-local-token'], undefined);
@@ -5623,7 +5623,7 @@ test('relay: a premium path with the cookie goes to the cloud with only the cook
     assert.equal(call.search, '?symbol=AAPL');
     assert.equal(call.headers['x-worldmonitor-key'], SELFHOST_ACTIVE_KEY);
     assert.equal(call.headers.cookie, undefined);
-    assert.equal(call.headers.origin, 'https://penoptes.space');
+    assert.equal(call.headers.origin, 'https://panoptes.space');
     assert.equal(call.headers['user-agent'], 'WorldMonitor-SelfHost/9.8.7 (relay)');
     assert.equal(call.headers['x-worldmonitor-local-token'], undefined);
     assert.equal(call.headers.authorization, undefined);

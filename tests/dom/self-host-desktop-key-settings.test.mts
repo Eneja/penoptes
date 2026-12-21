@@ -2,7 +2,7 @@
  * Settings -> Desktop key on a self-hosted dashboard (plan 2026-11-04-001, U6).
  *
  * The section renders only when the verdict service has seen the sidecar's
- * /api/selfhost-key route; penoptes.space answers 404 there. The real
+ * /api/selfhost-key route; panoptes.space answers 404 there. The real
  * self-host-key service runs against a scripted route, so these tests also
  * pin the POST and DELETE requests the Settings form sends.
  *
@@ -199,7 +199,7 @@ describe('Settings -> Desktop key on a self-hosted install', () => {
     const text = section()!.textContent ?? '';
     expect(text).toContain('Desktop key');
     expect(text).toContain("this install's server");
-    expect(text).toContain('forwards your Pro requests to Penoptes');
+    expect(text).toContain('forwards your Pro requests to Panoptes');
     expect(text).toContain('desktop key allowance');
     expect(text).toContain('Settings → API Keys → Create desktop key');
     expect(text).toContain('separate desktop key');
@@ -211,7 +211,7 @@ describe('Settings -> Desktop key on a self-hosted install', () => {
     expect(removeButton()).toBeNull();
   });
 
-  it('does not render on penoptes.space (the route answers 404)', async () => {
+  it('does not render on panoptes.space (the route answers 404)', async () => {
     onGet = () => new Response('{}', { status: 404 });
     await mount();
     expect(section()).toBeNull();
@@ -303,7 +303,7 @@ describe('Settings -> Desktop key on a self-hosted install', () => {
     ['not_desktop_key', 'API key'],
     ['over_cap', 'more desktop keys than its plan allows'],
     ['lapsed', 'Pro plan is not active'],
-    ['unavailable', 'Could not reach Penoptes'],
+    ['unavailable', 'Could not reach Panoptes'],
   ])('shows the %s state', async (state, copy) => {
     onGet = () => verdict(state, state === 'unavailable' ? { verifiedAt: null } : {});
     await mount();
@@ -316,7 +316,7 @@ describe('Settings -> Desktop key on a self-hosted install', () => {
     onGet = () => verdict('active', { stale: true, verifiedAt: NOW - 60 * 60 * 1000 });
     await mount();
     expect(status()!.dataset.state).toBe('active');
-    expect(status()!.textContent).toContain('could not reach Penoptes');
+    expect(status()!.textContent).toContain('could not reach Panoptes');
   });
 
   it('a server that reports disabled shows the operator message and no input', async () => {

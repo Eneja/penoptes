@@ -70,12 +70,12 @@ export function fearGreedRecord(payload, now = Date.now()) {
 }
 
 function answerText(record) {
-  if (!record) return 'Penoptes has no current Fear & Greed reading. The seeded index is older than 24 hours or unavailable.';
+  if (!record) return 'Panoptes has no current Fear & Greed reading. The seeded index is older than 24 hours or unavailable.';
   // CNN first: it is the reading most searchers came for; the proprietary
   // composite second, so the snippet stops contradicting the SERP.
   const parts = record.cnn
-    ? [`As of ${formatStaticDateTime(record.asOf)}, CNN's Fear & Greed Index reads ${record.cnn.score} (${record.cnn.label}), and the Penoptes Fear & Greed Index reads ${record.score} out of 100, which is ${record.label}.`]
-    : [`As of ${formatStaticDateTime(record.asOf)}, the Penoptes Fear & Greed Index reads ${record.score} out of 100, which is ${record.label}.`];
+    ? [`As of ${formatStaticDateTime(record.asOf)}, CNN's Fear & Greed Index reads ${record.cnn.score} (${record.cnn.label}), and the Panoptes Fear & Greed Index reads ${record.score} out of 100, which is ${record.label}.`]
+    : [`As of ${formatStaticDateTime(record.asOf)}, the Panoptes Fear & Greed Index reads ${record.score} out of 100, which is ${record.label}.`];
   if (record.aaii) parts.push(`The latest AAII survey shows ${record.aaii.bull}% bullish and ${record.aaii.bear}% bearish.`);
   return parts.join(' ');
 }
@@ -86,8 +86,8 @@ function spectrumMeterSvg(record) {
   const cnnX = record.cnn ? 12 + (clamp(record.cnn.score) / 100) * 296 : null;
   const close = cnnX !== null && Math.abs(wmX - cnnX) < 54;
   const label = record.cnn
-    ? `Fear & Greed spectrum: Penoptes ${record.score} (${record.label}), CNN ${record.cnn.score} (${record.cnn.label}) on a 0 to 100 scale`
-    : `Fear & Greed spectrum: Penoptes ${record.score} (${record.label}) on a 0 to 100 scale`;
+    ? `Fear & Greed spectrum: Panoptes ${record.score} (${record.label}), CNN ${record.cnn.score} (${record.cnn.label}) on a 0 to 100 scale`
+    : `Fear & Greed spectrum: Panoptes ${record.score} (${record.label}) on a 0 to 100 scale`;
   return `        <div class="table-scroll" role="region" aria-label="Sentiment spectrum">
           <svg viewBox="0 0 320 ${close ? 64 : 56}" width="100%" height="${close ? 64 : 56}" role="img" aria-label="${escapeHtml(label)}">
             <defs>
@@ -114,7 +114,7 @@ function bodyHtml(record) {
   if (!record) return '        <p class="tool-note">Open the live dashboard for the latest market sentiment panels.</p>';
   const metrics = [
     record.cnn ? metric('CNN Fear & Greed', String(record.cnn.score), record.cnn.label) : '',
-    metric('Penoptes index', String(record.score), record.label),
+    metric('Panoptes index', String(record.score), record.label),
     record.aaii ? metric('AAII bullish / bearish', `${record.aaii.bull}% / ${record.aaii.bear}%`) : '',
     record.vix !== null ? metric('VIX', String(record.vix)) : '',
   ].filter(Boolean).join('\n');
@@ -126,7 +126,7 @@ ${metrics}
         </div>
         <div class="table-scroll">
           <table>
-            <caption>The ten categories behind the Penoptes index (0 is extreme fear, 100 is extreme greed)</caption>
+            <caption>The ten categories behind the Panoptes index (0 is extreme fear, 100 is extreme greed)</caption>
             <thead><tr><th scope="col">Category</th><th scope="col">Score</th><th scope="col">Weight</th></tr></thead>
             <tbody>
 ${rows}
@@ -139,11 +139,11 @@ export const fearGreedPage = Object.freeze({
   slug: 'fear-and-greed-index',
   path: '/tools/fear-and-greed-index/',
   statusPath: '/api/market/v1/get-fear-greed-index?public=1',
-  title: 'Fear & Greed Index Today: Live Sentiment | Penoptes',
+  title: 'Fear & Greed Index Today: Live Sentiment | Panoptes',
   h1: 'Fear & Greed Index today',
   question: 'What is the Fear & Greed Index today?',
-  description: 'Today\'s Fear & Greed Index: CNN\'s stock reading beside Penoptes\'s ten-category composite and the AAII sentiment survey, updated live.',
-  publishedDescription: 'Fear & Greed Index readings: CNN\'s stock index beside Penoptes\'s ten-category composite and the AAII sentiment survey, latest published.',
+  description: 'Today\'s Fear & Greed Index: CNN\'s stock reading beside Panoptes\'s ten-category composite and the AAII sentiment survey, updated live.',
+  publishedDescription: 'Fear & Greed Index readings: CNN\'s stock index beside Panoptes\'s ten-category composite and the AAII sentiment survey, latest published.',
   dashboardPanel: 'Fear & Greed',
   record: fearGreedRecord,
   liveMeta(record) {
@@ -154,16 +154,16 @@ export const fearGreedPage = Object.freeze({
       ? [
         `Fear & Greed Index Today: CNN ${record.cnn.score} (${record.cnn.label}), WM ${record.score}`,
         `Fear & Greed Today: CNN ${record.cnn.score} (${record.cnn.label}), WM ${record.score}`,
-        `Fear & Greed Today: CNN ${record.cnn.score} (${record.cnn.label}) | Penoptes`,
+        `Fear & Greed Today: CNN ${record.cnn.score} (${record.cnn.label}) | Panoptes`,
       ]
       : [
-        `Fear & Greed Index: ${record.score} (${record.label}) | Penoptes`,
-        `Fear & Greed Today: ${record.score} (${record.label}) | Penoptes`,
+        `Fear & Greed Index: ${record.score} (${record.label}) | Panoptes`,
+        `Fear & Greed Today: ${record.score} (${record.label}) | Panoptes`,
       ];
     const title = (candidates.find((candidate) => candidate.length <= 60) ?? candidates.at(-1)).slice(0, 60);
     const vixClause = record.vix !== null ? ` VIX ${record.vix}.` : '';
     const description = (record.cnn
-      ? `Fear & Greed Index today: CNN reads ${record.cnn.score} (${record.cnn.label}); Penoptes composite ${record.score} (${record.label}).${vixClause} Live 10-category breakdown & AAII survey.`
+      ? `Fear & Greed Index today: CNN reads ${record.cnn.score} (${record.cnn.label}); Panoptes composite ${record.score} (${record.label}).${vixClause} Live 10-category breakdown & AAII survey.`
       : `Today's stock market Fear & Greed Index is ${record.score}/100 (${record.label}).${vixClause} Live 10-category composite covering volatility, breadth & AAII survey.`).slice(0, 160);
     return { title, description };
   },
@@ -176,13 +176,13 @@ export const fearGreedPage = Object.freeze({
       answer: answerText(record),
       bodyHtml: bodyHtml(record),
       asOf: record?.asOf,
-      sourceHtml: 'Sources: Penoptes composite; CNN Business Fear &amp; Greed (<a href="https://www.cnn.com/markets/fear-and-greed" rel="nofollow">cnn.com</a>); AAII Sentiment Survey (<a href="https://www.aaii.com/sentimentsurvey" rel="nofollow">aaii.com</a>); Cboe VIX.',
+      sourceHtml: 'Sources: Panoptes composite; CNN Business Fear &amp; Greed (<a href="https://www.cnn.com/markets/fear-and-greed" rel="nofollow">cnn.com</a>); AAII Sentiment Survey (<a href="https://www.aaii.com/sentimentsurvey" rel="nofollow">aaii.com</a>); Cboe VIX.',
     });
   },
-  explainer: `      <h2>How the Penoptes index is built</h2>
+  explainer: `      <h2>How the Panoptes index is built</h2>
       <p>The index blends ten categories of market evidence into one 0 to 100 score: sentiment, volatility, positioning, price trend, market breadth, momentum, liquidity, credit spreads, macro stress and cross-asset moves. Each category is scored on its own and weighted; a category scored from only some of its inputs is marked "partial inputs" in the table above. A score of 20 or below reads as extreme fear, 21 to 40 as fear, 41 to 60 as neutral, 61 to 80 as greed and above 80 as extreme greed.</p>
       <h2>How it differs from CNN's Fear &amp; Greed Index</h2>
-      <p>CNN's index uses seven US stock market indicators. Penoptes shows CNN's reading beside its own composite, with credit to CNN, so the two can be compared at a glance. They often differ: Penoptes's composite also weighs credit, liquidity, macro and cross-asset conditions.</p>
+      <p>CNN's index uses seven US stock market indicators. Panoptes shows CNN's reading beside its own composite, with credit to CNN, so the two can be compared at a glance. They often differ: Panoptes's composite also weighs credit, liquidity, macro and cross-asset conditions.</p>
       <h2>The AAII investor sentiment survey</h2>
-      <p>The American Association of Individual Investors asks its members each week whether they expect stocks to rise, fall or stay flat over the next six months. The bullish and bearish shares above are the latest weekly results as captured by Penoptes.</p>`,
+      <p>The American Association of Individual Investors asks its members each week whether they expect stocks to rise, fall or stay flat over the next six months. The bullish and bearish shares above are the latest weekly results as captured by Panoptes.</p>`,
 });

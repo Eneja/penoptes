@@ -42,7 +42,7 @@ afterEach(() => {
   __resetRateLimitForTest();
 });
 const defaults: SearchGoogleDatesRequest = { origin: 'DXB', destination: 'LHR', startDate: '2026-10-01', endDate: '2026-10-31', tripDuration: 0, isRoundTrip: false, cabinClass: '', maxStops: '', departureWindow: '', airlines: [], sortByPrice: false, passengers: 1 };
-const request = (overrides: Record<string, string> = {}) => new Request(`https://api.penoptes.space${PATH}?${new URLSearchParams({ origin: 'DXB', destination: 'LHR', start_date: '2026-10-01', end_date: '2026-10-31', ...overrides })}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.8' } });
+const request = (overrides: Record<string, string> = {}) => new Request(`https://api.panoptes.space${PATH}?${new URLSearchParams({ origin: 'DXB', destination: 'LHR', start_date: '2026-10-01', end_date: '2026-10-31', ...overrides })}`, { headers: { 'X-WorldMonitor-Key': session, 'x-vercel-forwarded-for': '192.0.2.8' } });
 const ctx = () => ({ request: request(), pathParams: {}, headers: {} });
 const feeds = () => calls.filter(url => url.hostname !== 'redis.example');
 const read = (overrides: Partial<typeof defaults> = {}) => searchGoogleDates(ctx(), { ...defaults, ...overrides });

@@ -25,10 +25,10 @@ import {
   passReminderRecipient,
 } from "./subscriptionHelpers";
 
-const FROM = "Penoptes <noreply@penoptes.space>";
-const ADMIN_EMAIL = "elie@penoptes.space";
-const DASHBOARD_URL = "https://app.penoptes.space/";
-const PRICING_URL = "https://app.penoptes.space/access";
+const FROM = "Panoptes <noreply@panoptes.space>";
+const ADMIN_EMAIL = "elie@panoptes.space";
+const DASHBOARD_URL = "https://app.panoptes.space/";
+const PRICING_URL = "https://app.panoptes.space/access";
 // A reminder is for the pass end it was booked for. Coverage that moved past
 // it (another pass, a subscription) means the buyer already kept Pro.
 const SAME_END_TOLERANCE_MS = 60_000;
@@ -59,7 +59,7 @@ function passEmailShell(parts: {
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #e0e0e0;">
   <div style="background: #4ade80; height: 4px;"></div>
   <div style="padding: 40px 32px 0;">
-    <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px; text-align: center; margin-bottom: 32px;">PENOPTES</div>
+    <div style="font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.5px; text-align: center; margin-bottom: 32px;">PANOPTES</div>
     <div style="background: #111; border: 1px solid #1a1a1a; border-left: 3px solid #4ade80; padding: 20px 24px; margin-bottom: 28px;">
       <p style="font-size: 18px; font-weight: 600; color: #fff; margin: 0 0 12px;">${parts.headline}</p>
       <p style="font-size: 14px; line-height: 1.6; color: #ccc; margin: 0 0 12px;">${parts.bodyEn}</p>
@@ -77,11 +77,11 @@ export function passPurchaseEmail(accessUntil: number): { subject: string; html:
   const en = formatAccessEndDate(accessUntil);
   const zh = formatAccessEndDateZh(accessUntil);
   return {
-    subject: `Penoptes Pro is active until ${en} / Pro 已开通至 ${zh}`,
+    subject: `Panoptes Pro is active until ${en} / Pro 已开通至 ${zh}`,
     html: passEmailShell({
       headline: `Pro is active until ${en} (UTC)`,
-      bodyEn: `Your access is active for 30 days and does not renew. To keep access after ${en}, enter an access code on the Penoptes access page.`,
-      bodyZh: `访问权限已开通，有效期至 ${zh}（UTC），不会自动续期。如需在到期后继续使用，请在 Penoptes 访问页面输入访问码。`,
+      bodyEn: `Your access is active for 30 days and does not renew. To keep access after ${en}, enter an access code on the Panoptes access page.`,
+      bodyZh: `访问权限已开通，有效期至 ${zh}（UTC），不会自动续期。如需在到期后继续使用，请在 Panoptes 访问页面输入访问码。`,
       ctaLabel: "Open dashboard / 打开仪表板",
       ctaHref: DASHBOARD_URL,
     }),
@@ -92,11 +92,11 @@ export function passExpiryReminderEmail(accessUntil: number): { subject: string;
   const en = formatAccessEndDate(accessUntil);
   const zh = formatAccessEndDateZh(accessUntil);
   return {
-    subject: `Your Penoptes Pro ends on ${en} / 您的 Pro 将于 ${zh} 到期`,
+    subject: `Your Panoptes Pro ends on ${en} / 您的 Pro 将于 ${zh} 到期`,
     html: passEmailShell({
       headline: `Your Pro ends on ${en} (UTC)`,
-      bodyEn: `Your 30 days of Pro end on ${en}. They do not renew. To keep access, enter an access code on the Penoptes access page.`,
-      bodyZh: `您的 Pro 将于 ${zh}（UTC）到期，不会自动续费。如需继续使用，请在 Penoptes 访问页面输入访问码。`,
+      bodyEn: `Your 30 days of Pro end on ${en}. They do not renew. To keep access, enter an access code on the Panoptes access page.`,
+      bodyZh: `您的 Pro 将于 ${zh}（UTC）到期，不会自动续费。如需继续使用，请在 Panoptes 访问页面输入访问码。`,
       ctaLabel: "Enter access code / 输入访问码",
       ctaHref: PRICING_URL,
     }),

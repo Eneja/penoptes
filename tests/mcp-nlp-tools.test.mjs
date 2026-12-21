@@ -202,7 +202,7 @@ describe('#5697 NLP MCP tools', () => {
   }
 
   it('lists all four operations and their caps', async () => {
-    const listed = await mcpHandler(new Request('https://penoptes.space/mcp', {
+    const listed = await mcpHandler(new Request('https://panoptes.space/mcp', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
     }));
@@ -1622,7 +1622,7 @@ describe('#5697 spike-tool Redis key drift', () => {
       ...readdirSync(registryDir)
         .filter((f) => f.endsWith('.ts') && f !== 'index.ts')
         .map((f) => readFileSync(new URL(f, registryDir), 'utf8')),
-      // The spike computation moved here so Penoptes Analyst can share it (#12114).
+      // The spike computation moved here so Panoptes Analyst can share it (#12114).
       readFileSync(new URL('../server/_shared/keyword-spikes.ts', import.meta.url), 'utf8'),
     ].join('\n');
     assert.ok(

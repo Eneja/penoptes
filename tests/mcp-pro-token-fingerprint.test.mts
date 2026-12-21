@@ -58,7 +58,7 @@ after(() => {
 });
 
 const PRO_CONTEXT = { kind: 'pro', userId: PRO_USER_ID, mcpTokenId: PRO_TOKEN_ID } as never;
-const RESOURCE_METADATA_URL = 'https://penoptes.space/.well-known/oauth-protected-resource';
+const RESOURCE_METADATA_URL = 'https://panoptes.space/.well-known/oauth-protected-resource';
 
 /**
  * Drive the Pro-token gate against a stubbed `validateProMcpToken` and return

@@ -1,8 +1,8 @@
 ---
 title: "Features & Interface"
-description: "Complete guide to Penoptes features: interactive 3D globe, data layers, intelligence panels, market data, mobile UX, and keyboard shortcuts."
+description: "Complete guide to Panoptes features: interactive 3D globe, data layers, intelligence panels, market data, mobile UX, and keyboard shortcuts."
 ---
-Penoptes provides a comprehensive set of features for real-time global intelligence monitoring, from interactive maps and data layers to market tracking and customizable panel layouts.
+Panoptes provides a comprehensive set of features for real-time global intelligence monitoring, from interactive maps and data layers to market tracking and customizable panel layouts.
 
 A family of derived datasets — physical-metals premiums and divergence, mineral production concentration, defense industrial base, demographics capability, food stocks, resilience indicators, commodity supply vulnerability, and the five-factor country scorecard — requires an access code on each supported surface. The [Pro Intelligence Suite](/pro-intelligence-suite) documents dashboard, REST, and MCP availability per dataset because not every dataset has every surface. Where a account without an access code meets a supported dashboard surface, the section renders an upgrade card rather than an empty or failed state.
 
@@ -272,7 +272,7 @@ Universal command palette for navigating the entire application. Every panel, ma
 - **Map navigation**: jump to any region (Global, MENA, Europe, Asia-Pacific, Americas, Africa, Oceania)
 - **Layer presets and individual layers**: flip presets (Military, Finance, Infrastructure, Intel, All, None, Minimal) or toggle individual layers by name (AIS, flights, conflicts, cables, fires, GPS jamming, satellites, etc.)
 - **Panels by family**:
-  - **AI & intelligence**: [AI Forecasts](/panels/forecast), [Latest Brief](/panels/latest-brief), [Penoptes Analyst](/panels/chat-analyst), [AI Market Implications](/panels/market-implications), [Deduct Situation](/panels/deduction), [Daily Market Brief](/panels/daily-market-brief), [Regional Intelligence](/panels/regional-intelligence), [AI Strategic Posture](/panels/strategic-posture), [Threat Timeline](/panels/threat-timeline)
+  - **AI & intelligence**: [AI Forecasts](/panels/forecast), [Latest Brief](/panels/latest-brief), [Panoptes Analyst](/panels/chat-analyst), [AI Market Implications](/panels/market-implications), [Deduct Situation](/panels/deduction), [Daily Market Brief](/panels/daily-market-brief), [Regional Intelligence](/panels/regional-intelligence), [AI Strategic Posture](/panels/strategic-posture), [Threat Timeline](/panels/threat-timeline)
   - **Markets & trading**: [Premium Stock Analysis](/panels/stock-analysis), [Premium Backtesting](/panels/stock-backtest), [WSB Ticker Scanner](/panels/wsb-ticker-scanner), plus the [Indicators & Signals](/panels/indicators-and-signals) catalogue (Fear & Greed, Macro Tiles, Yield Curve, Earnings / Economic calendars, ETF flows, crypto sectors, etc.)
   - **Geopolitical & risk**: [Country Instability](/country-instability-index), [Country Resilience](/methodology/country-resilience-index), [Strategic Risk](/strategic-risk), [Infrastructure Cascade](/infrastructure-cascade)
   - **Trade & supply chain**: [Trade Policy](/panels/trade-policy), [Supply Chain](/panels/supply-chain), [Sanctions Pressure](/panels/sanctions-pressure), [Hormuz Trade Tracker](/panels/hormuz-tracker), [Energy Crisis Tracker](/panels/energy-crisis)
@@ -290,7 +290,7 @@ The full panel inventory lives in the app itself — Cmd+K surfaces what's avail
 
 ## Data Export
 
-- Dashboard data export — CSV, JSON, and PDF reports of the current dashboard state — on plans that include data export (Pro Business, the API plans, and Enterprise); see [Access](https://app.penoptes.space/access)
+- Dashboard data export — CSV, JSON, and PDF reports of the current dashboard state — on plans that include data export (Pro Business, the API plans, and Enterprise); see [Access](https://app.panoptes.space/access)
 - Country dossier evidence bundles as portable Markdown with source links and freshness notes where available (Pro and above)
 - Historical playback from snapshots
 
@@ -308,7 +308,7 @@ To share a map position and its layers, copy the browser URL. See [Shareable lin
 
 Team dashboards share a tab's panel layout and map settings with signed-in teammates. API Business owners and accepted members of their [Pro seats](/accounts#api-business-team-seats) have access while the subscription covers them. Enterprise members need an active membership and a current contract.
 
-Only one team is available at a time. Penoptes selects your eligible Enterprise account first, then your own API Business subscription, then an accepted seat on another owner's API Business subscription. If your Enterprise account or own subscription takes priority, you will not see the inviting team's dashboards. If no higher-priority team applies and several accepted seats qualify, Penoptes selects the first eligible seat it finds. Other inviting teams' dashboards are unavailable.
+Only one team is available at a time. Panoptes selects your eligible Enterprise account first, then your own API Business subscription, then an accepted seat on another owner's API Business subscription. If your Enterprise account or own subscription takes priority, you will not see the inviting team's dashboards. If no higher-priority team applies and several accepted seats qualify, Panoptes selects the first eligible seat it finds. Other inviting teams' dashboards are unavailable.
 
 Standalone Pro, Pro Business, and API Starter subscriptions do not create a team. The 25 custom dashboards on Pro Business are personal tabs, not 25 shared team dashboards. See [Plans & Pricing](/pricing#dashboard-sharing-by-plan).
 
@@ -327,7 +327,7 @@ The dashboard appears in your team's list under the tab's name. It includes pane
 1. Click **Team** in the same dashboard variant as your teammate.
 2. Click the shared dashboard's name.
 
-The dashboard opens as a new tab. If it is already open, Penoptes switches to that tab. Your personal tab limit still applies when opening a new tab.
+The dashboard opens as a new tab. If it is already open, Panoptes switches to that tab. Your personal tab limit still applies when opening a new tab.
 
 Your changes are not published to teammates until you click **Team**, then **Share this tab's changes with your team**. Use **Get the latest version** to apply a newer shared layout. This replaces the tab's panel layout, including any unpublished local panel edits.
 
@@ -472,7 +472,7 @@ APT markers appear as warning triangles with distinct styling. Clicking a marker
 
 ## Social Unrest Tracking
 
-The Protests layer shows unrest from GDELT. penoptes.space holds no ACLED data, so on the hosted site every protest row comes from GDELT.
+The Protests layer shows unrest from GDELT. panoptes.space holds no ACLED data, so on the hosted site every protest row comes from GDELT.
 
 ### GDELT (Global Database of Events, Language, and Tone)
 
@@ -495,7 +495,7 @@ Events near intelligence hotspots are cross-referenced to provide geopolitical c
 
 ### Map Display
 
-The WebGL map and the 3D globe show every protest row that has coordinates, grouped into clusters on the WebGL map as you zoom out; neither filters by severity. The SVG fallback map shows GDELT rows, riots and high-severity rows only, so on a self-hosted deployment it hides medium-severity ACLED rows. On penoptes.space every row is GDELT, so every renderer shows all of them. The dashboard displays GDELT media signals as low severity. Clusters that contain a high-severity row or a riot pulse, so they stand out from routine activity.
+The WebGL map and the 3D globe show every protest row that has coordinates, grouped into clusters on the WebGL map as you zoom out; neither filters by severity. The SVG fallback map shows GDELT rows, riots and high-severity rows only, so on a self-hosted deployment it hides medium-severity ACLED rows. On panoptes.space every row is GDELT, so every renderer shows all of them. The dashboard displays GDELT media signals as low severity. Clusters that contain a high-severity row or a riot pulse, so they stand out from routine activity.
 
 ---
 

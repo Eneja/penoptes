@@ -15,7 +15,7 @@ import {
 const ISSUER = 'https://clerk.ensure-test';
 const REDIS = 'https://redis.ensure-test';
 const CONVEX_SITE = 'https://convex.ensure-test';
-const ORIGIN = 'https://app.penoptes.space';
+const ORIGIN = 'https://app.panoptes.space';
 
 const ENV = {
   CLERK_JWT_ISSUER_DOMAIN: ISSUER,
@@ -166,14 +166,14 @@ describe('pro-test ensure-user client helper', () => {
       userId: 'user_dedup_1',
       getConvexToken: async () => 'jwt_1',
       fetchFn,
-      apiBase: 'https://app.penoptes.space/api',
+      apiBase: 'https://app.panoptes.space/api',
       payload: { localeTag: 'en-US', localePrimary: 'en' },
     });
     const second = await ensureProUserRecord({
       userId: 'user_dedup_1',
       getConvexToken: async () => 'jwt_1',
       fetchFn,
-      apiBase: 'https://app.penoptes.space/api',
+      apiBase: 'https://app.panoptes.space/api',
       payload: { localeTag: 'en-US', localePrimary: 'en' },
     });
 
@@ -202,7 +202,7 @@ describe('pro-test ensure-user client helper', () => {
       userId: 'user_cookie_ref_1',
       getConvexToken: async () => 'jwt_cookie',
       fetchFn,
-      apiBase: 'https://app.penoptes.space/api',
+      apiBase: 'https://app.panoptes.space/api',
       refStorage,
     });
 

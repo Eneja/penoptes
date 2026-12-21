@@ -16,7 +16,7 @@ import { SOURCE_TIERS, declaredSourceTier } from '../server/_shared/source-tiers
 import { withOutletProfile } from '../server/_shared/outlet-profile.ts';
 
 const ENV_KEY = 'operator_test_key_world_brief_corroboration';
-const MCP_URL = 'https://penoptes.space/mcp';
+const MCP_URL = 'https://panoptes.space/mcp';
 
 const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };

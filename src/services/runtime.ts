@@ -38,7 +38,7 @@ const ENV = (() => {
 })();
 
 const WS_API_URL = ENV.VITE_WS_API_URL || '';
-const DEFAULT_WEB_API_URL = 'https://api.penoptes.space';
+const DEFAULT_WEB_API_URL = 'https://api.panoptes.space';
 
 const DEFAULT_REMOTE_HOSTS: Record<string, string> = {
   tech: WS_API_URL,
@@ -108,9 +108,9 @@ export function getApiBaseUrl(): string {
 }
 
 function isWorldMonitorWebHost(hostname: string): boolean {
-  return hostname === 'penoptes.space'
-    || hostname === 'app.penoptes.space'
-    || hostname.endsWith('.penoptes.space');
+  return hostname === 'panoptes.space'
+    || hostname === 'app.panoptes.space'
+    || hostname.endsWith('.panoptes.space');
 }
 
 // Loopback page origins the API deliberately refuses in production. Keep in
@@ -134,7 +134,7 @@ function hostnameOf(url: string): string {
  *
  * `api/_cors.js` and `server/cors.ts` both drop bare localhost/127.0.0.1 from
  * the allow-list in production, so every such call returns 403 and the whole
- * dashboard renders unavailable. `VITE_WS_API_URL=https://api.penoptes.space`
+ * dashboard renders unavailable. `VITE_WS_API_URL=https://api.panoptes.space`
  * in a developer's .env.local used to do exactly that to `npm run dev`, where
  * the Vite sebuf plugin serves those routes same-origin anyway.
  *
@@ -197,7 +197,7 @@ export function getRemoteApiBaseUrl(): string {
   if (fromHosts) return fromHosts;
 
   // Desktop builds may not set VITE_WS_API_URL; default to production.
-  if (isDesktopRuntime()) return 'https://app.penoptes.space';
+  if (isDesktopRuntime()) return 'https://app.panoptes.space';
   return '';
 }
 
@@ -241,10 +241,10 @@ function extractHostnames(...urls: (string | undefined)[]): string[] {
 }
 
 const APP_HOSTS = new Set([
-  'penoptes.space',
-  'app.penoptes.space',
-  'tech.penoptes.space',
-  'api.penoptes.space',
+  'panoptes.space',
+  'app.panoptes.space',
+  'tech.panoptes.space',
+  'api.panoptes.space',
   'localhost',
   '127.0.0.1',
   ...extractHostnames(WS_API_URL, ENV.VITE_WS_RELAY_URL),
@@ -254,7 +254,7 @@ function isAppOriginUrl(urlStr: string): boolean {
   try {
     const u = new URL(urlStr);
     const host = u.hostname;
-    return APP_HOSTS.has(host) || host.endsWith('.penoptes.space');
+    return APP_HOSTS.has(host) || host.endsWith('.panoptes.space');
   } catch {
     return false;
   }
@@ -483,7 +483,7 @@ export function installRuntimeFetchPatch(): void {
 
 import { PREMIUM_RPC_PATHS as WEB_PREMIUM_API_PATHS } from '@/shared/premium-paths';
 
-const ALLOWED_REDIRECT_HOSTS = /^https:\/\/([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*penoptes\.space(:\d+)?$/;
+const ALLOWED_REDIRECT_HOSTS = /^https:\/\/([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*panoptes\.space(:\d+)?$/;
 
 function isAllowedRedirectTarget(url: string): boolean {
   try {
@@ -596,7 +596,7 @@ export function installWebApiRedirect(): void {
         // Generated clients construct an absolute API-base URL, so they cannot
         // rely on the relative-path branch above for origin recovery. Keep the
         // same fallback here: browser extensions and network policy can block
-        // api.penoptes.space while the page's own /api/ route remains usable.
+        // api.panoptes.space while the page's own /api/ route remains usable.
         if (input.startsWith(`${API_BASE}/api/`)) {
           const pathAndSearch = input.slice(API_BASE.length);
           const enriched = await enrichInitForPremium(pathAndSearch, init);

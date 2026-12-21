@@ -88,7 +88,7 @@ function stripFrontmatter(source) {
   return redactInternalApiOrigins(String(source).replace(/^---\n[\s\S]*?\n---\n/, '').trim());
 }
 
-const PUBLIC_API_HOSTNAME = 'api.penoptes.space';
+const PUBLIC_API_HOSTNAME = 'api.panoptes.space';
 const PUBLIC_API_ALLOWLIST_COMMENT = ' <!-- // pragma: allowlist secret -->';
 
 export function redactInternalApiOrigins(text) {
@@ -313,7 +313,7 @@ function renderSnapshotTable(rootDir) {
  * ship without an entry and a renamed one cannot leave a stale link.
  */
 export function renderComparisons() {
-  // Penoptes does not serve the marketing comparison pages, so discovery
+  // Panoptes does not serve the marketing comparison pages, so discovery
   // files do not link to them.
   if (!SERVE_COMPARISON_PAGES) return '';
   const entries = comparisonDiscoveryEntries(SITE_ORIGIN);
@@ -340,7 +340,7 @@ function renderSourceDirectory(rootDir) {
   return [
     '## Source provider directory',
     '',
-    `Penoptes publishes ${catalog.length} named providers across ${pages.length} source catalog pages. Each linked page contains provider names, source hosts, origins and coverage in static HTML; no search or JavaScript is required.`,
+    `Panoptes publishes ${catalog.length} named providers across ${pages.length} source catalog pages. Each linked page contains provider names, source hosts, origins and coverage in static HTML; no search or JavaScript is required.`,
     '',
     ...pages.map((page) => `- [${page.name}](${SITE_ORIGIN}${page.path}): ${page.providers.length} providers.`),
   ].join('\n');
@@ -446,7 +446,7 @@ export function renderCurrentFigures(facts, capturedAt) {
     '',
     ...lines,
     '',
-    `Cite as Penoptes (${SITE_ORIGIN}) with the page and its date. The [chokepoint dataset](${SITE_ORIGIN}/data/v1/chokepoints/README.md) is CC BY 4.0; other pages fall under the [Terms](${SITE_ORIGIN}/docs/terms). UCDP and IMF PortWatch figures remain their owners'.`,
+    `Cite as Panoptes (${SITE_ORIGIN}) with the page and its date. The [chokepoint dataset](${SITE_ORIGIN}/data/v1/chokepoints/README.md) is CC BY 4.0; other pages fall under the [Terms](${SITE_ORIGIN}/docs/terms). UCDP and IMF PortWatch figures remain their owners'.`,
     '',
   ].join('\n');
 }
@@ -522,7 +522,7 @@ export function buildLlmsFullText({ rootDir = ROOT } = {}) {
     renderChokepointBlurbs().trim(),
   ].join('\n');
   return withCorpusNavigation([
-    { title: 'Penoptes', text: prefix },
+    { title: 'Panoptes', text: prefix },
     { title: 'Generated corpus', text: introduction },
     { title: 'Forecast accuracy', text: renderAccuracyFromSnapshot(rootDir) },
     { title: 'Chokepoint methodology', text: `## Chokepoint methodology\n\n${stripMdx(read(rootDir, 'docs/methodology/chokepoints.mdx'))}` },

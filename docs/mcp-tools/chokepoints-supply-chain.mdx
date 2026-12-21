@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: Chokepoints & supply chain"
 sidebarTitle: "Chokepoints & supply chain"
-description: "Penoptes MCP tools for shipping chokepoints, supply vulnerabilities, and supply-chain data: parameters, freshness, API endpoints, and examples."
+description: "Panoptes MCP tools for shipping chokepoints, supply vulnerabilities, and supply-chain data: parameters, freshness, API endpoints, and examples."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -33,7 +33,7 @@ Live maritime chokepoint status: per-chokepoint vessel transit counts (10-min ca
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -117,7 +117,7 @@ Return seeded supply-chain pressure and trade data: freight-rate indices, the NY
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

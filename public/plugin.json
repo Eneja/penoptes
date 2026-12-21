@@ -2,14 +2,14 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "worldmonitor",
   "version": "2.11.11",
-  "description": "Penoptes agent plugin: live global-intelligence MCP servers plus task-focused agent skills for country risk, conflict, markets, chokepoints, energy, climate, and related situational awareness.",
+  "description": "Panoptes agent plugin: live global-intelligence MCP servers plus task-focused agent skills for country risk, conflict, markets, chokepoints, energy, climate, and related situational awareness.",
   "author": {
-    "name": "Penoptes",
-    "email": "support@penoptes.space",
-    "url": "https://app.penoptes.space"
+    "name": "Panoptes",
+    "email": "support@panoptes.space",
+    "url": "https://app.panoptes.space"
   },
-  "homepage": "https://app.penoptes.space/docs/agent-discovery",
-  "repository": "https://github.com/Eneja/penoptes",
+  "homepage": "https://app.panoptes.space/docs/agent-discovery",
+  "repository": "https://github.com/Eneja/panoptes",
   "license": "AGPL-3.0-only",
   "keywords": [
     "geopolitical-intelligence",
@@ -23,10 +23,10 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Penoptes",
+        "displayName": "Panoptes",
         "shortDescription": "Global risk and market data",
-        "longDescription": "Explore country risk, conflicts, markets, energy and maritime chokepoints with live Penoptes data. Inspect gold positioning and holdings, traffic anomalies and global DDoS observations. Compare dated CPI and rate histories, research stocks and technical backtests, and model energy or import-cost exposure to chokepoint closures. Check recent and upcoming imaging-satellite passes over a location, and the latest archive images and confirmed change flags at watched sites. Research and scenario results retain model limitations and do not establish future performance. News results list headlines from publishers' public RSS feeds with the publisher's name, the time and a link to the original article; Penoptes does not summarize, rewrite or reproduce articles. Open a headline dashboard and a 2D map or 3D globe of events. Data can be partial, stale or unavailable; answers retain coverage and attribution. Sign in with your Penoptes account through OAuth. Research generation may save shared snapshots. The plugin does not trade, publish articles or change account settings. Map controls work in the UI; model control of an already-open map depends on host support.",
-        "developerName": "Penoptes",
+        "longDescription": "Explore country risk, conflicts, markets, energy and maritime chokepoints with live Panoptes data. Inspect gold positioning and holdings, traffic anomalies and global DDoS observations. Compare dated CPI and rate histories, research stocks and technical backtests, and model energy or import-cost exposure to chokepoint closures. Check recent and upcoming imaging-satellite passes over a location, and the latest archive images and confirmed change flags at watched sites. Research and scenario results retain model limitations and do not establish future performance. News results list headlines from publishers' public RSS feeds with the publisher's name, the time and a link to the original article; Panoptes does not summarize, rewrite or reproduce articles. Open a headline dashboard and a 2D map or 3D globe of events. Data can be partial, stale or unavailable; answers retain coverage and attribution. Sign in with your Panoptes account through OAuth. Research generation may save shared snapshots. The plugin does not trade, publish articles or change account settings. Map controls work in the UI; model control of an already-open map depends on host support.",
+        "developerName": "Panoptes",
         "category": "Data & Analytics",
         "capabilities": [
           "Browse headlines linked to publishers",
@@ -37,10 +37,10 @@
           "Model chokepoint supply and cost exposure",
       "Check satellite passes and imagery changes"
         ],
-        "websiteURL": "https://app.penoptes.space",
-        "supportURL": "https://app.penoptes.space/support.md",
-        "privacyPolicyURL": "https://app.penoptes.space/docs/privacy",
-        "termsOfServiceURL": "https://app.penoptes.space/legal/terms.pdf",
+        "websiteURL": "https://app.panoptes.space",
+        "supportURL": "https://app.panoptes.space/support.md",
+        "privacyPolicyURL": "https://app.panoptes.space/docs/privacy",
+        "termsOfServiceURL": "https://app.panoptes.space/legal/terms.pdf",
         "defaultPrompt": [
           "Show today’s world headlines with links to the sources.",
           "What is the current risk picture for Taiwan?",

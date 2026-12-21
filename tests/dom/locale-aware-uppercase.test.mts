@@ -213,7 +213,7 @@ describe('story card layout', () => {
     const drawn = stubStoryCanvas();
     // Avoid tens of thousands of Intl.DateTimeFormat constructions in a pure layout check.
     vi.spyOn(Date.prototype, 'toLocaleDateString').mockReturnValue('Mon, 1 Jan 2026');
-    const footer = /^PENOPTES\.SPACE$|^Real-time global|UTC$/;
+    const footer = /^PANOPTES\.SPACE$|^Real-time global|UTC$/;
     const overlaps: string[] = [];
     const missing: string[] = [];
     const seen = new Set<string>();

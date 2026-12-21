@@ -19,7 +19,7 @@ const originalError = console.error;
 const { default: handler } = await import('../api/notification-suppressions.js');
 const { __resetRateLimitForTest } = await import('../api/_rate-limit.js');
 
-const ENDPOINT = 'https://penoptes.space/api/notification-suppressions';
+const ENDPOINT = 'https://panoptes.space/api/notification-suppressions';
 
 let ipCounter = 0;
 function uniqueCallerIp() {

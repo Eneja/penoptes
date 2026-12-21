@@ -25,7 +25,7 @@ function yearSpan(acquisitions: readonly MatchedAcquisition[]): string {
   return first === last ? String(first) : `${first}-${last}`;
 }
 
-export const ORBITAL_WATCH_DOCS_URL = 'https://app.penoptes.space/docs/orbital-watch';
+export const ORBITAL_WATCH_DOCS_URL = 'https://app.panoptes.space/docs/orbital-watch';
 
 export interface ResultCredit {
   source: string;

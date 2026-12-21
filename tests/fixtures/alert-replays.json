@@ -5,7 +5,7 @@
       "id": "adnoc-hormuz-vessel-attack",
       "date": "2026-11-18",
       "summary": "ADNOC said one of its vessels was attacked in the Strait of Hormuz, 11 crew injured and one missing. No realtime subscriber was alerted. The Gulf News live blog had already alerted at 03:38 under its earlier headline; at about 07:00 it added \"ADNOC vessel hit in Hormuz\" and kept its 03:21 pubDate. Today that copy alerts at 83 because recency runs from when its new headline was first seen (#11001), and the reworded-repeat check (#10916) does not skip it for subscribers who had the 03:38 alert: the judge calls the vessel attack a new development. The OilPrice.com copy (tier 4) scores 79 and reaches nobody: the cross-wording check counts three publisher families for it, its own included (#10995). The Rock Hill Herald copy ran the Reuters headline, so it counts with Reuters, not as a fourth publisher. The OilPrice headline names no country, so no country-scoped rule takes it at 79 either. The National's ADNOC article was never served or recorded, so it is not in the set.",
-      "evidence": "https://github.com/Eneja/penoptes/issues/10975",
+      "evidence": "https://github.com/Eneja/panoptes/issues/10975",
       "expected": "alert",
       "matchesRecorded": {
         "embedModel": "openai/text-embedding-3-small",
@@ -177,7 +177,7 @@
       "id": "hormuz-lpg-tanker-strike",
       "date": "2026-11-17",
       "summary": "An LPG tanker was struck in the Strait of Hormuz and its crew abandoned ship. Every critical label came from an energy or commodity topic feed (tier 4, 72 to 73); the full-edition copies were labelled high. No realtime subscriber was alerted. Today the topic-feed copies score on their original publisher's tier (#10993), so The Guardian, NBC News and The Independent copies alert at 83. They reach energy and commodity edition subscribers only; the full-edition copies were labelled high, so a full-edition subscriber still gets no alert. The commodity copy from The Independent is a reworded repeat of The Guardian's, so a commodity subscriber gets one alert (#10916).",
-      "evidence": "https://github.com/Eneja/penoptes/issues/10976",
+      "evidence": "https://github.com/Eneja/panoptes/issues/10976",
       "expected": "alert",
       "matchesRecorded": {
         "embedModel": "openai/text-embedding-3-small",
@@ -347,7 +347,7 @@
       "id": "crimean-bridge-collapse",
       "date": "2026-11-18",
       "summary": "A section of the Crimean Bridge collapsed after Ukrainian strikes. The BBC copy scored 83 on 2026-11-17 and reached 13 realtime subscribers. The 2026-11-18 copies scored under the bar, but they repeat a story that had already alerted. Kyiv Independent's copy now scores 83 (#11001), and the reworded-repeat check skips it for full-edition subscribers who had the BBC alert (#10916).",
-      "evidence": "https://github.com/Eneja/penoptes/issues/10975",
+      "evidence": "https://github.com/Eneja/panoptes/issues/10975",
       "expected": "alert",
       "matchesRecorded": {
         "embedModel": "openai/text-embedding-3-small",
@@ -475,7 +475,7 @@
       "id": "us-strike-near-hormuz",
       "date": "2026-11-12",
       "summary": "US strikes on Iranian missile launchers near the Strait of Hormuz.",
-      "evidence": "https://github.com/Eneja/penoptes/issues/10975",
+      "evidence": "https://github.com/Eneja/panoptes/issues/10975",
       "expected": "alert",
       "knownMiss": "One tier-4 wording (EnergyNow.com through Strategic Chokepoints) is all the set holds; the score log and relay logs from 2026-11-12 no longer hold the other wordings, so nothing corroborates it, and a lone tier-4 wording must not alert (#10977).",
       "wordings": [
@@ -499,7 +499,7 @@
       "id": "hormuz-mine-strikes",
       "date": "2026-11-14",
       "summary": "Two oil tankers hit mines and caught fire in the Strait of Hormuz. The National's copy scored 83 twelve minutes after CNA's 73, so the story cleared the bar at the time; delivery is unverified because the sent-alert history starts on 2026-11-17. CNA stays tier 4 in the relay: its tier 2 comes from the Telegram channel registry, which only the digest's tier map includes. The National's copy is a reworded repeat of CNA's for full-edition subscribers (#10916); the energy and commodity copies reach other editions' subscribers.",
-      "evidence": "https://github.com/Eneja/penoptes/issues/10975",
+      "evidence": "https://github.com/Eneja/panoptes/issues/10975",
       "expected": "alert",
       "matchesRecorded": {
         "embedModel": "openai/text-embedding-3-small",

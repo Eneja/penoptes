@@ -71,7 +71,7 @@ export function isAuthUnavailableAction(value: unknown): value is AuthUnavailabl
 }
 
 /**
- * Chinese in-app WebViews (WeChat, Weibo, QQ, UC, Baidu) block clerk.penoptes.space
+ * Chinese in-app WebViews (WeChat, Weibo, QQ, UC, Baidu) block clerk.panoptes.space
  * environmentally (WORLDMONITOR-T7). Suppressing load/timeout failures for these
  * UAs keeps both Sentry and the daily auth-unavailable readout free of unactionable
  * environmental noise while a real Clerk CDN outage still alarms via every other browser.
@@ -110,7 +110,7 @@ export function isAuthUnavailableReason(value: unknown): value is AuthUnavailabl
  * (Sentry WORLDMONITOR-1HV / -1HW: one visitor retried five times).
  */
 export const AUTH_BLOCKED_HINT =
-  'An ad blocker, privacy extension or VPN may be blocking clerk.penoptes.space. Allow it or try another browser. Still stuck? Email support@penoptes.space.';
+  'An ad blocker, privacy extension or VPN may be blocking clerk.panoptes.space. Allow it or try another browser. Still stuck? Email support@panoptes.space.';
 
 /**
  * Bucket a thrown Clerk load/bootstrap error into a closed auth-unavailable

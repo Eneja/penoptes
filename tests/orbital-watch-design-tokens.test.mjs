@@ -1,5 +1,5 @@
 /**
- * Orbital Watch is styled with Penoptes's tokens only, so it follows the
+ * Orbital Watch is styled with Panoptes's tokens only, so it follows the
  * dark, light and happy themes and looks like the rest of the dashboard. Its
  * first sheet carried its own palette (amber accents and edges, a separate
  * sans font) that matched no other panel.

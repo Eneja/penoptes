@@ -20,10 +20,10 @@
  * in PRODUCT_CATALOG; only deliberately public facts belong here.
  */
 export const PUBLIC_PRODUCT_METADATA = {
-  name: "Penoptes",
+  name: "Panoptes",
   lifecycle: "launched",
-  canonicalUrl: "https://app.penoptes.space/",
-  pricingUrl: "https://app.penoptes.space/access",
+  canonicalUrl: "https://app.panoptes.space/",
+  pricingUrl: "https://app.panoptes.space/access",
   primaryCtaLabel: "Enter access code",
   currency: "USD",
   availability: "https://schema.org/InStock",
@@ -594,12 +594,12 @@ export const PRODUCT_CATALOG: Record<string, CatalogEntry> = {
     features: PRO_FEATURES,
     marketingFeatures: [
       "Everything in Free — panels, sources & followed countries uncapped",
-      "Penoptes Analyst chat + AI stock analysis & backtesting",
+      "Panoptes Analyst chat + AI stock analysis & backtesting",
       "Cost-shock modelling & supply-chain stress tests",
       "Intel memory — historical search, timelines & similar events",
       "Physical metals divergence, minerals concentration & sovereign debt data",
       "Scheduled AI digest + alert rules engine",
-      "Live Penoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)",
+      "Live Panoptes data inside ChatGPT, Claude Desktop & other AI clients (MCP, 50 calls/day)",
       "Custom widgets & 10 dashboards (vs 3)",
       "Desktop key for the desktop app (2 keys)",
     ],

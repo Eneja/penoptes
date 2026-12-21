@@ -63,7 +63,7 @@ describe('notification-notion document builders', () => {
 
   it('builds dated title for create_page digests and stable title for update_latest_brief', () => {
     const base = {
-      title: 'Penoptes Daily Brief — Dec 12',
+      title: 'Panoptes Daily Brief — Dec 12',
       summary: 'Key regional tensions escalated.\n- Strait traffic slowed.',
       stories: [
         {
@@ -75,26 +75,26 @@ describe('notification-notion document builders', () => {
           corroboration: { state: 'corroborated', publishers: 2 },
         },
       ],
-      briefUrl: 'https://app.penoptes.space/brief/abc',
+      briefUrl: 'https://app.panoptes.space/brief/abc',
       updatedAt: '2026-12-12T08:00:00.000Z',
     };
     const created = buildNotionDigestDocument({ ...base, updateMode: false });
     const updated = buildNotionDigestDocument({ ...base, updateMode: true });
-    assert.equal(created.title, 'Penoptes Daily Brief — Dec 12');
-    assert.equal(updated.title, 'Penoptes — Latest Brief');
+    assert.equal(created.title, 'Panoptes Daily Brief — Dec 12');
+    assert.equal(updated.title, 'Panoptes — Latest Brief');
     assert.ok(updated.markdown.includes('Updated 2026-12-12T08:00:00.000Z'));
     assert.ok(updated.markdown.includes('Naval exercise begins'));
-    assert.ok(updated.markdown.includes('https://app.penoptes.space/brief/abc'));
+    assert.ok(updated.markdown.includes('https://app.panoptes.space/brief/abc'));
   });
 
   it('builds notice documents for welcome and quiet-hours batches', () => {
     const doc = buildNotionNoticeDocument({
-      title: 'Penoptes connected',
+      title: 'Panoptes connected',
       lines: ['Alerts will arrive here.'],
-      link: 'https://penoptes.space/',
+      link: 'https://panoptes.space/',
       linkTitle: 'Open WorldMonitor',
     });
-    assert.equal(doc.title, 'Penoptes connected');
+    assert.equal(doc.title, 'Panoptes connected');
     assert.ok(doc.markdown.includes('- Alerts will arrive here.'));
     assert.ok(doc.markdown.includes('Open WorldMonitor'));
   });
@@ -230,7 +230,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel,
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 1' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 1' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       persistState: async (state) => { persisted.push(state); return { ok: true, updated: true }; },
@@ -253,7 +253,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel,
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 2' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 2' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       persistState: async (state) => { persisted.push(state); return { ok: true, updated: true }; },
@@ -326,7 +326,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel,
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       sleepFn: async () => {},
@@ -494,7 +494,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel,
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       sleepFn: async () => {},
@@ -514,7 +514,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel,
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 1' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 1' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       sleepFn: async () => {},
@@ -533,7 +533,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel,
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 2' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 2' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       sleepFn: async () => {},
@@ -557,7 +557,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel,
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 3' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 3' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       persistState: async () => ({ ok: true, updated: true }),
@@ -577,7 +577,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel: { ...channel, notionTargetGeneration: 2 },
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 4' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 4' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       persistState: async (state) => { committedPersisted.push(state); return { ok: true, updated: true }; },
@@ -602,7 +602,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel: { ...channel, notionLatestBriefPageId: LATEST_PAGE_ID, notionTargetGeneration: 3 },
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 5' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 5' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       persistState: async (state) => { replacementPersisted.push(state); return { ok: true, updated: true }; },
@@ -672,7 +672,7 @@ describe('deliverNotionDocument orchestration', () => {
       userId: 'u1',
       channel: { ...channel, notionLatestBriefPageId: LATEST_PAGE_ID },
       mode: 'update_latest_brief',
-      document: { title: 'Penoptes — Latest Brief', markdown: '# Brief 6' },
+      document: { title: 'Panoptes — Latest Brief', markdown: '# Brief 6' },
       decrypt: (v) => withKey(() => cryptoMod.decrypt(v)),
       encrypt: (v) => withKey(() => cryptoMod.encrypt(v)),
       loadPendingLatestPage: async () => ({ ok: false, pending: null }),

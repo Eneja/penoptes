@@ -9,7 +9,7 @@ import { ArchiveSource, CombinedSource, LiveSource } from './sources.mjs';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA_DIR = path.join(ROOT, 'data');
 export const ARCHIVE_DIR = path.join(DATA_DIR, 'archive');
-// Committed, dated snapshots of real Penoptes data (see snapshots/README.md).
+// Committed, dated snapshots of real Panoptes data (see snapshots/README.md).
 export const SNAPSHOT_DIR = path.join(ROOT, 'snapshots');
 
 /**
@@ -17,7 +17,7 @@ export const SNAPSHOT_DIR = path.join(ROOT, 'snapshots');
  * the repository's own .env.local and .env two levels up. A variable that is
  * already set, or set to an empty value, is never overwritten, and an empty
  * assignment (every line of .env.example) never blocks a later file. The
- * presenter's keys (Penoptes, Anthropic, LiveAvatar) already live in the
+ * presenter's keys (Panoptes, Anthropic, LiveAvatar) already live in the
  * repo's .env.local; they need not be copied here.
  */
 export function loadEnv(files = envFiles()) {
@@ -35,9 +35,9 @@ export function envFiles() {
 }
 
 /**
- * Live Penoptes MCP when a key is set, with the archived and committed
+ * Live Panoptes MCP when a key is set, with the archived and committed
  * snapshots behind it. DESK_OFFLINE=1 (npm run offline) reads the snapshots
- * only: real Penoptes data, no network, no keys: no Claude, no article
+ * only: real Panoptes data, no network, no keys: no Claude, no article
  * fetches, no live backdrop.
  */
 export function buildDesk({ offline = process.env.DESK_OFFLINE === '1' } = {}) {
@@ -45,7 +45,7 @@ export function buildDesk({ offline = process.env.DESK_OFFLINE === '1' } = {}) {
   const apiKey = process.env.WORLDMONITOR_API_KEY;
   const bearerToken = process.env.WORLDMONITOR_MCP_TOKEN;
   const live = !offline && (apiKey || bearerToken)
-    ? new LiveSource(new WorldMonitorMcp({ url: process.env.WORLDMONITOR_MCP_URL || 'https://penoptes.space/mcp', apiKey, bearerToken }))
+    ? new LiveSource(new WorldMonitorMcp({ url: process.env.WORLDMONITOR_MCP_URL || 'https://panoptes.space/mcp', apiKey, bearerToken }))
     : null;
   // Rolling snapshots age out; the committed ones are the offline fallback and never do.
   const archiveDirs = [{ dir: ARCHIVE_DIR }, { dir: SNAPSHOT_DIR, days: Infinity }].filter((d) => existsSync(d.dir));

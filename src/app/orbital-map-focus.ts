@@ -4,7 +4,7 @@ import type { MapContainer } from '@/components/MapContainer';
 
 /**
  * The deepest the map zooms while the lookup is open (#10704). The basemap is
- * PMTiles on a Penoptes host, and a tile request names the tile that holds
+ * PMTiles on a Panoptes host, and a tile request names the tile that holds
  * the viewport: 0.18 degrees wide at zoom 11 puts the point inside the request,
  * 2.8 degrees wide at zoom 7 does not.
  */

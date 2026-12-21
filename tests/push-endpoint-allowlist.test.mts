@@ -71,10 +71,10 @@ async function loadHandler() {
   async function register(endpoint: string): Promise<{ status: number; body: unknown }> {
     request += 1;
     const res: Response = await mod.default(
-      new Request('https://penoptes.space/api/notification-channels', {
+      new Request('https://panoptes.space/api/notification-channels', {
         method: 'POST',
         headers: {
-          Origin: 'https://penoptes.space',
+          Origin: 'https://panoptes.space',
           Authorization: 'Bearer clerk-token',
           'Content-Type': 'application/json',
           'Idempotency-Key': `push-hosts-${request}`,

@@ -1,10 +1,10 @@
 ---
 title: "账户与注册"
-description: "Penoptes 为私有且仅限邀请的服务。注册通过 Clerk 邀请完成，超级管理员签发的账户访问码或访客密钥可解锁访问权限，包括 Resilience 地图图层。本文介绍邀请注册、访问码兑换、访客密钥、账户设置、数据下载与账户删除，以及团队仪表盘和智能体访问的相关说明。"
+description: "Panoptes 为私有且仅限邀请的服务。注册通过 Clerk 邀请完成，超级管理员签发的账户访问码或访客密钥可解锁访问权限，包括 Resilience 地图图层。本文介绍邀请注册、访问码兑换、访客密钥、账户设置、数据下载与账户删除，以及团队仪表盘和智能体访问的相关说明。"
 ---
 
 <Info>
-**Penoptes 为私有且仅限邀请的服务。** 没有访问权限的访客会被拦截。超级管理员负责邀请账户，并签发账户访问码和访客密钥。账户访问码可为受邀账户解锁全部功能，包括 Resilience 图层在内的所有地图图层，以及提醒、摘要和已保存的仪表盘。访客密钥可在一个浏览器中解锁 Pro 面板和 AI。
+**Panoptes 为私有且仅限邀请的服务。** 没有访问权限的访客会被拦截。超级管理员负责邀请账户，并签发账户访问码和访客密钥。账户访问码可为受邀账户解锁全部功能，包括 Resilience 图层在内的所有地图图层，以及提醒、摘要和已保存的仪表盘。访客密钥可在一个浏览器中解锁 Pro 面板和 AI。
 </Info>
 
 ## 注册流程如何运作
@@ -12,7 +12,7 @@ description: "Penoptes 为私有且仅限邀请的服务。注册通过 Clerk �
 账户创建是一个交互式的浏览器流程，而非 API：
 
 1. 超级管理员发送邀请。[Clerk](https://clerk.com) 注册仅限受邀人员。
-2. 打开 [app.penoptes.space/access](https://app.penoptes.space/access) 并登录，或使用仪表盘的登录按钮。页面内会打开一个 Clerk 模态框。
+2. 打开 [app.panoptes.space/access](https://app.panoptes.space/access) 并登录，或使用仪表盘的登录按钮。页面内会打开一个 Clerk 模态框。
 3. 使用受邀的邮箱地址和密码，或某个 OAuth 提供方注册。邮箱注册会收到一个验证码。
 4. 在访问页面输入账户访问码。访问码的格式为 `PNX-XXXX-XXXX-XXXX-XXXX`。
 
@@ -25,17 +25,17 @@ description: "Penoptes 为私有且仅限邀请的服务。注册通过 Clerk �
 - **访问权限** 会直接打开 **Account（账户）** 页面。
 - **Settings** 会打开设置列表。顶部的账户卡片通向同一个 **Account（账户）** 页面；其余各行分别打开 Panels、Sources、Notifications、Display、Map、AI、API keys、AI agents 等页面，每项各占一页。
 
-**Account（账户）** 页面会显示当前的访问权限。如果没有访问权限或访问权限已结束，请选择 **输入访问码**，打开 [app.penoptes.space/access](https://app.penoptes.space/access)。
+**Account（账户）** 页面会显示当前的访问权限。如果没有访问权限或访问权限已结束，请选择 **输入访问码**，打开 [app.panoptes.space/access](https://app.panoptes.space/access)。
 
-超级管理员可以撤销访问码、访客密钥或账户的访问权限。Penoptes 没有付费套餐、价格、结账或账单门户。
+超级管理员可以撤销访问码、访客密钥或账户的访问权限。Panoptes 没有付费套餐、价格、结账或账单门户。
 
 ## 删除账户
 
-若要删除当前已登录的 Penoptes 账户，请留在 **Account（账户）** 页面，打开 **Delete account**，并输入 `DELETE`。这会立即吊销密钥与令牌，删除或匿名化个人 Convex 数据，移除该账户的访问码兑换记录，并删除我们的邮件服务商（Resend）为你已验证邮箱地址保存的联系人记录。出于会计、争议处理与合法请求的需要，相关记录会连同其中的联系信息一并保留；这些记录不再标明你的登录账户，因为用户 id 会被替换为删除占位符，其中存储的载荷也会清除已签名的身份标记。本机仪表盘偏好与桌面钥匙串密钥无法被远程擦除 — 请在其他设备上退出登录，并清除本机站点数据。
+若要删除当前已登录的 Panoptes 账户，请留在 **Account（账户）** 页面，打开 **Delete account**，并输入 `DELETE`。这会立即吊销密钥与令牌，删除或匿名化个人 Convex 数据，移除该账户的访问码兑换记录，并删除我们的邮件服务商（Resend）为你已验证邮箱地址保存的联系人记录。出于会计、争议处理与合法请求的需要，相关记录会连同其中的联系信息一并保留；这些记录不再标明你的登录账户，因为用户 id 会被替换为删除占位符，其中存储的载荷也会清除已签名的身份标记。本机仪表盘偏好与桌面钥匙串密钥无法被远程擦除 — 请在其他设备上退出登录，并清除本机站点数据。
 
 如需下载账户所存数据，请在同一页面打开 **Your data → Download my data**。它会保存一个 JSON 文件，包含个人资料、偏好、告警、密钥与 MCP 客户端记录（凭据值已脱敏）以及邮件记录。服务器日志、错误报告和分析数据不包含在内；详见[数据请求](/zh/privacy#数据请求)。
 
-如果无法登录，请使用账户邮箱写信至 [support@penoptes.space](mailto:support@penoptes.space)。支持人员会先确认 Clerk 用户 id（`user_...`）再执行同一套擦除流程；仅匹配电子邮件是不够的。
+如果无法登录，请使用账户邮箱写信至 [support@panoptes.space](mailto:support@panoptes.space)。支持人员会先确认 Clerk 用户 id（`user_...`）再执行同一套擦除流程；仅匹配电子邮件是不够的。
 
 ## 团队仪表盘
 
@@ -43,13 +43,13 @@ description: "Penoptes 为私有且仅限邀请的服务。注册通过 Clerk �
 
 ## 面向 agent
 
-- 你无法通过抓取页面来代表用户完成浏览器注册 — 该流程存在于客户端的 Clerk 模态框中。请引导用户前往 [app.penoptes.space/access](https://app.penoptes.space/access)。
-- 若要以 *agent* 身份使用你自己的凭证进行操作，请使用 [auth.md](https://app.penoptes.space/auth.md) 中的 OAuth 路径（匿名动态客户端注册，然后由人类在授权时同意）。
-- 访问权限信息可机器读取：[`GET /api/product-catalog`](https://app.penoptes.space/api/product-catalog)。访问权限端点的说明见[访问权限端点](/zh/api-commerce)。
+- 你无法通过抓取页面来代表用户完成浏览器注册 — 该流程存在于客户端的 Clerk 模态框中。请引导用户前往 [app.panoptes.space/access](https://app.panoptes.space/access)。
+- 若要以 *agent* 身份使用你自己的凭证进行操作，请使用 [auth.md](https://app.panoptes.space/auth.md) 中的 OAuth 路径（匿名动态客户端注册，然后由人类在授权时同意）。
+- 访问权限信息可机器读取：[`GET /api/product-catalog`](https://app.panoptes.space/api/product-catalog)。访问权限端点的说明见[访问权限端点](/zh/api-commerce)。
 
 ## 相关
 
-- [访问权限](https://app.penoptes.space/access)
+- [访问权限](https://app.panoptes.space/access)
 - [访问权限端点](/zh/api-commerce)
 - [身份验证与使用](/zh/usage-auth)
 - [支持与联系](/zh/support)

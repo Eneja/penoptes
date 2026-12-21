@@ -309,7 +309,7 @@ describe('localized chat chrome', () => {
     const plain = formatDigest(items, NOW, 'plain', 'fr');
     assert.ok(plain.startsWith(`${briefT('fr', 'digest.header', { date: '17 octobre 2026' })}`), plain.split('\n')[0]);
     assert.ok(plain.includes(briefT('fr', 'digest.viewDashboard')));
-    const bodies = buildChannelBodies({ plain, telegram: plain, slack: plain, discord: plain }, 'Résumé', 'https://penoptes.space/brief/x', 'fr');
+    const bodies = buildChannelBodies({ plain, telegram: plain, slack: plain, discord: plain }, 'Résumé', 'https://panoptes.space/brief/x', 'fr');
     assert.ok(bodies.text.startsWith(briefT('fr', 'digest.execSummaryCaps')));
     assert.ok(bodies.text.includes(briefT('fr', 'digest.openMagazine')));
     assert.ok(!bodies.slackText.includes('EXECUTIVE SUMMARY'));
@@ -332,10 +332,10 @@ describe('localized chat chrome', () => {
 
   it('English output is unchanged', () => {
     const plain = formatDigest([story(1, { severity: 'critical' })], NOW);
-    assert.ok(plain.startsWith('Penoptes Daily Digest — October 17, 2026'));
+    assert.ok(plain.startsWith('Panoptes Daily Digest — October 17, 2026'));
     assert.ok(plain.includes('CRITICAL (1 event)'));
-    const bodies = buildChannelBodies({ plain, telegram: plain, slack: plain, discord: plain }, 'Lead', 'https://penoptes.space/brief/x');
+    const bodies = buildChannelBodies({ plain, telegram: plain, slack: plain, discord: plain }, 'Lead', 'https://panoptes.space/brief/x');
     assert.ok(bodies.text.startsWith('EXECUTIVE SUMMARY'));
-    assert.ok(bodies.telegramText.includes('Open your Penoptes Brief magazine</a>'));
+    assert.ok(bodies.telegramText.includes('Open your Panoptes Brief magazine</a>'));
   });
 });

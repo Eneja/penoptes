@@ -1,7 +1,7 @@
 ---
 title: "MCP 工具：交通与基础设施"
 sidebarTitle: "交通与基础设施"
-description: "Penoptes MCP 工具参考：航空、空域、海运、航班、网络摄像头与基础设施。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
+description: "Panoptes MCP 工具参考：航空、空域、海运、航班、网络摄像头与基础设施。逐一列出每个工具的输入参数与类型、数据新鲜度窗口、对应的后端 REST API 端点，以及可直接复制使用的示例调用负载，帮助开发者构建情报智能体、工作流自动化与自定义 MCP 客户端集成。"
 ---
 
 本页属于 [MCP 工具参考](/zh/mcp-tools-reference)，该索引列出全部工具。连接、认证、套餐与错误见 [MCP Server 概览](/zh/mcp-overview)。
@@ -30,7 +30,7 @@ description: "Penoptes MCP 工具参考：航空、空域、海运、航班、�
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -54,12 +54,12 @@ curl -s https://penoptes.space/mcp \
 | `type` | string (all / civilian / military) | 否 | 筛选：所有航班（默认）、仅民用或仅军用 |
 
 - **API 端点：** `GET /api/aviation/v1/track-aircraft`, `GET /api/military/v1/list-military-flights`
-- **类型：** 实时 RPC — 每次调用代理对 Penoptes API 的请求。Edge 运行时超时：**8.0s**。
+- **类型：** 实时 RPC — 每次调用代理对 Panoptes API 的请求。Edge 运行时超时：**8.0s**。
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -83,12 +83,12 @@ curl -s https://penoptes.space/mcp \
 | `view` | `traffic / ports` | 否 | 默认 `traffic`；`ports` 为定期采集的港口油轮活动。 |
 
 - **API 端点：** `GET /api/maritime/v1/get-vessel-snapshot`, `GET /api/intelligence/v1/get-country-port-activity`
-- **类型：** 实时 RPC — 每次调用代理对 Penoptes API 的请求。Edge 运行时超时：**8.0s**。
+- **类型：** 实时 RPC — 每次调用代理对 Panoptes API 的请求。Edge 运行时超时：**8.0s**。
 
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -126,12 +126,12 @@ curl -s https://penoptes.space/mcp \
 | `sort_by` | string | 否 | 排序方式："price"（最便宜）、"duration"、"departure" 或 "arrival"（可选）。日期范围只接受 "price"，否则按日期排序。 |
 
 - **API 端点：** `GET /api/aviation/v1/search-google-flights`、`GET /api/aviation/v1/search-google-dates`
-- **类型：** 实时 RPC — 每次调用代理对 Penoptes API 的请求。Edge 运行时超时：**25.0s**。
+- **类型：** 实时 RPC — 每次调用代理对 Panoptes API 的请求。Edge 运行时超时：**25.0s**。
 
 <CodeGroup>
 
 ```bash 单日
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -142,7 +142,7 @@ curl -s https://penoptes.space/mcp \
 ```
 
 ```bash 日期范围
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -178,7 +178,7 @@ curl -s https://penoptes.space/mcp \
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

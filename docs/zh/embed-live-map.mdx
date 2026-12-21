@@ -1,11 +1,11 @@
 ---
-title: "嵌入 Penoptes 面板"
-description: "在你的网站中加入免费实时地图或付费 Penoptes 面板。先复制嵌入代码，再查看图层、密钥和集成方式的开发者参考。免费地图无需账户或密钥；付费嵌入密钥可开放更多地图图层、咽喉要道监测与恐惧与贪婪仪表，每个嵌入都带有 Penoptes 归属链接。"
+title: "嵌入 Panoptes 面板"
+description: "在你的网站中加入免费实时地图或付费 Panoptes 面板。先复制嵌入代码，再查看图层、密钥和集成方式的开发者参考。免费地图无需账户或密钥；付费嵌入密钥可开放更多地图图层、咽喉要道监测与恐惧与贪婪仪表，每个嵌入都带有 Panoptes 归属链接。"
 ---
 
-你可以在自己的网站中放置 Penoptes 地图、咽喉要道监测面板或恐惧与贪婪仪表。将嵌入代码复制到网页 HTML 中即可。访客无需 Penoptes 账户。
+你可以在自己的网站中放置 Panoptes 地图、咽喉要道监测面板或恐惧与贪婪仪表。将嵌入代码复制到网页 HTML 中即可。访客无需 Panoptes 账户。
 
-免费地图无需账户或密钥。付费套餐通过嵌入密钥提供更多地图图层，并开放其他受支持的面板。每个嵌入都带有可见的 Penoptes 归属链接。
+免费地图无需账户或密钥。付费套餐通过嵌入密钥提供更多地图图层，并开放其他受支持的面板。每个嵌入都带有可见的 Panoptes 归属链接。
 
 ## 允许嵌入的面板
 
@@ -50,7 +50,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ### 如何隐藏菜单并充分利用显示区域？
 
-`/embed` 地图已省略仪表盘导航、图层选择器和地图控件。无需添加 `?view=kiosk` 或 `?menu=hidden`；这些不是受支持的设置。Penoptes 归属链接仍然可见。
+`/embed` 地图已省略仪表盘导航、图层选择器和地图控件。无需添加 `?view=kiosk` 或 `?menu=hidden`；这些不是受支持的设置。Panoptes 归属链接仍然可见。
 
 调整 iframe 或其容器的尺寸以适应分屏布局。使用显示浏览器或数字标牌播放器的自助显示（kiosk）或全屏设置来隐藏浏览器控件。嵌入内容不会将浏览器切换为自助显示模式。
 
@@ -58,7 +58,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ## 从仪表盘复制地图
 
-1. 打开 [Penoptes 仪表盘](https://app.penoptes.space/dashboard)。
+1. 打开 [Panoptes 仪表盘](https://app.panoptes.space/dashboard)。
 2. 设置地图位置、缩放、主题和图层。
 3. 点击地图上的 **Embed**。
 4. 在 **Free — no key needed** 或 **With your embed key** 下点击 **Copy snippet**。
@@ -72,7 +72,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ## 创建和管理嵌入密钥
 
-免费地图可以跳过本节。每个[付费套餐](https://app.penoptes.space/access)都提供嵌入权限，包括不提供 REST API 访问的套餐。
+免费地图可以跳过本节。每个[付费套餐](https://app.panoptes.space/access)都提供嵌入权限，包括不提供 REST API 访问的套餐。
 
 1. 登录用于提供嵌入内容的账户。
 2. 打开 **Settings → Embeds**。也可以点击地图嵌入对话框中的 **Manage embed keys**。
@@ -100,7 +100,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ```html 免费地图
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="map"
   data-layers="conflicts,earthquakes,weather"
   data-theme="dark"
@@ -111,7 +111,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ```html 付费地图
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="map"
   data-key="YOUR_WME_EMBED_KEY"
   data-layers="conflicts,earthquakes,weather,protests,cables"
@@ -125,7 +125,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ```html 咽喉要道监测
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="chokepoint-strip"
   data-key="YOUR_WME_EMBED_KEY"
   data-theme="dark"
@@ -136,7 +136,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ```html 恐惧与贪婪
 <script
-  src="https://app.penoptes.space/embed.js"
+  src="https://app.panoptes.space/embed.js"
   data-panel="fear-greed"
   data-key="YOUR_WME_EMBED_KEY"
   data-theme="light"
@@ -153,7 +153,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 | 现象 | 检查方法 |
 | --- | --- |
-| 没有显示嵌入内容。 | 确认编辑器保留了 script 或 iframe。如果网站配置了内容安全策略，请在 `frame-src` 中允许 `https://app.penoptes.space`；使用加载器时，还需在 `script-src` 中允许该来源。 |
+| 没有显示嵌入内容。 | 确认编辑器保留了 script 或 iframe。如果网站配置了内容安全策略，请在 `frame-src` 中允许 `https://app.panoptes.space`；使用加载器时，还需在 `script-src` 中允许该来源。 |
 | 付费地图只显示免费图层。 | 检查 `wme_` 密钥、账户嵌入权限和 `data-layers`。占位符不会启用付费访问。仪表盘中的预览始终免费。 |
 | 付费面板提示需要嵌入 API 密钥。 | 通过 `data-key` 提供 `wme_` 嵌入密钥。错误信息沿用了旧称“API key”。访客登录不会为嵌入提供授权。 |
 | 提示账户无权访问。 | 检查创建密钥的账户套餐。恢复权限后重新加载 iframe。 |
@@ -174,7 +174,7 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 嵌入内容的 CSP 还包含 `frame-src 'none'`。它阻止嵌入内容加载嵌套框架，不会阻止网站嵌入该内容。`frame-ancestors` 决定哪些父页面可以嵌入它。
 
-如果宿主页面设置了 CSP，请在 `frame-src` 中允许 `https://app.penoptes.space`；使用加载器时，也需在 `script-src` 中允许该来源。自托管时，请检查经过反向代理后的最终响应头；额外的嵌入限制可能阻止显示。
+如果宿主页面设置了 CSP，请在 `frame-src` 中允许 `https://app.panoptes.space`；使用加载器时，也需在 `script-src` 中允许该来源。自托管时，请检查经过反向代理后的最终响应头；额外的嵌入限制可能阻止显示。
 
 ### 查询参数
 
@@ -234,8 +234,8 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 ```html
 <iframe
-  src="https://app.penoptes.space/embed?layers=conflicts,earthquakes,weather&center=20,0&zoom=1&theme=dark&variant=full"
-  title="Penoptes live map"
+  src="https://app.panoptes.space/embed?layers=conflicts,earthquakes,weather&center=20,0&zoom=1&theme=dark&variant=full"
+  title="Panoptes live map"
   loading="lazy"
   referrerpolicy="strict-origin-when-cross-origin"
   style="width:100%;height:420px;border:0;display:block"
@@ -247,15 +247,15 @@ description: "在你的网站中加入免费实时地图或付费 Penoptes 面�
 
 优先使用 `embed.js`，由它完成凭据交换。自定义集成必须先安装消息监听器，再设置 iframe URL。iframe 在最初的三秒等待期内接受来自父页面的凭据。
 
-iframe 发送 `{ source: "worldmonitor-embed", type: "ready" }`。检查消息来源和发送窗口。向准确的 Penoptes 来源回复 `{ source: "worldmonitor-embed", type: "credential", key }`。
+iframe 发送 `{ source: "worldmonitor-embed", type: "ready" }`。检查消息来源和发送窗口。向准确的 Panoptes 来源回复 `{ source: "worldmonitor-embed", type: "credential", key }`。
 
 ```html
 <div id="wm-embed"></div>
 <script>
-  const origin = 'https://app.penoptes.space';
+  const origin = 'https://app.panoptes.space';
   const key = 'YOUR_WME_EMBED_KEY';
   const frame = document.createElement('iframe');
-  frame.title = 'Penoptes Fear & Greed';
+  frame.title = 'Panoptes Fear & Greed';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.style.cssText = 'width:100%;height:360px;border:0;display:block';
 
@@ -299,7 +299,7 @@ iframe 发送 `{ source: "worldmonitor-embed", type: "ready" }`。检查消息�
 
 ### 允许的网站
 
-创建时填写了网站列表的密钥只能在这些网站上使用。嵌入框架读取发送密钥的页面来源，Penoptes 会在框架用密钥换取地图授权、检查付费面板权限或读取付费面板数据时校验该来源。在其他网站上，付费地图保持免费层级，仅限付费的面板会提示该密钥未对此网站启用。校验精确比较协议、主机名和端口，不支持通配符。
+创建时填写了网站列表的密钥只能在这些网站上使用。嵌入框架读取发送密钥的页面来源，Panoptes 会在框架用密钥换取地图授权、检查付费面板权限或读取付费面板数据时校验该来源。在其他网站上，付费地图保持免费层级，仅限付费的面板会提示该密钥未对此网站启用。校验精确比较协议、主机名和端口，不支持通配符。
 
 创建时未填写列表的密钥可以在任何网站上使用。此选项推出之前创建的密钥没有列表。
 
@@ -332,4 +332,4 @@ map-frame 响应包含 `tier`、`refreshMs`、`generatedAt`、`layers` 和 `data
 
 ### 其他集成
 
-[WebMCP](/zh/webmcp) 让浏览器智能体在 Penoptes 主站上使用工具，嵌入路由不暴露 WebMCP 工具。[MCP Apps](/zh/mcp-apps) 在兼容的 AI 客户端中提供组件。要在网站上放置面板，请使用 `/embed`。
+[WebMCP](/zh/webmcp) 让浏览器智能体在 Panoptes 主站上使用工具，嵌入路由不暴露 WebMCP 工具。[MCP Apps](/zh/mcp-apps) 在兼容的 AI 客户端中提供组件。要在网站上放置面板，请使用 `/embed`。

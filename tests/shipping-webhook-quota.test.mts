@@ -27,7 +27,7 @@ test('real Redis enforces webhook quotas across concurrency, keys and lifecycle'
     return JSON.parse(result.stdout);
   };
   const request = (key: string, id?: string, method = 'POST', suffix = '') => new Request(
-    `https://penoptes.space/api/v2/shipping/webhooks${id ? `/${id}${suffix}` : ''}`,
+    `https://panoptes.space/api/v2/shipping/webhooks${id ? `/${id}${suffix}` : ''}`,
     { method, headers: { 'X-WorldMonitor-Key': key } },
   );
   const register = (key = 'pro-test-key') => registerWebhook({ request: request(key), pathParams: {}, headers: {} }, {

@@ -80,10 +80,10 @@ const centredOn = () => center.mock.calls.map(([p]) => `${p.lat.toFixed(2)},${p.
 const sendBeacon = vi.fn(() => true);
 const writeText = vi.fn(async (_text: string) => {});
 
-/** Every request the page made to a Penoptes host: same origin, relative, or a penoptes.space domain. */
+/** Every request the page made to a Panoptes host: same origin, relative, or a panoptes.space domain. */
 const worldMonitorRequests = () => fetchMock.mock.calls
   .map(([input]) => String(input instanceof Request ? input.url : input))
-  .filter((url) => !/^https?:/.test(url) || new URL(url).origin === location.origin || /penoptes\.space$/.test(new URL(url).hostname));
+  .filter((url) => !/^https?:/.test(url) || new URL(url).origin === location.origin || /panoptes\.space$/.test(new URL(url).hostname));
 
 /** Numbers that carry the exact point at better than 0.1 degree. */
 const precisePoint = (value: string) => (value.match(/-?\d+\.\d{2,}/g) ?? [])
@@ -276,7 +276,7 @@ describe('satellite pass share link', () => {
       await vi.waitFor(() => expect(sheet()!.querySelector('.ies-evidence-line')).not.toBeNull());
       button('[data-action="share"]').click();
       await vi.waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
-      expect(writeText.mock.calls[0]![0]).toBe('https://app.penoptes.space/dashboard#orbital=48.86,2.29');
+      expect(writeText.mock.calls[0]![0]).toBe('https://app.panoptes.space/dashboard#orbital=48.86,2.29');
     } finally {
       desktop.value = false;
     }
@@ -378,7 +378,7 @@ describe('satellite pass share link', () => {
     expect(sheet()!.querySelector<HTMLElement>('.ow-note')!.hidden).toBe(true);
   });
 
-  it('sends the point to no Penoptes host and no analytics beacon, and keeps it out of the page URL', async () => {
+  it('sends the point to no Panoptes host and no analytics beacon, and keeps it out of the page URL', async () => {
     history.replaceState(null, '', `/dashboard#orbital=48.86,2.29`);
     scheduleOrbitalShareLink(takeOrbitalShareLink()!, 0, () => false);
     await vi.waitFor(() => expect(evidenceMock).toHaveBeenCalled());

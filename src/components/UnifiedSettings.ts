@@ -359,7 +359,7 @@ export class UnifiedSettings {
 
       if (this.config.isDesktopApp && target.closest('.upgrade-corporate-team-link')) {
         e.preventDefault();
-        void openExternalUrl(`https://app.penoptes.space/access`);
+        void openExternalUrl(`https://app.panoptes.space/access`);
         return;
       }
 
@@ -509,7 +509,7 @@ export class UnifiedSettings {
         if (panelItem.dataset.proLocked) {
           // Absolute + routed: a relative /pro resolves against tauri://localhost
           // in the desktop WebView, where no such route is served (#5911).
-          void openExternalUrl('https://app.penoptes.space/access');
+          void openExternalUrl('https://app.panoptes.space/access');
           return;
         }
         const panelKey = panelItem.dataset.panel;
@@ -1738,7 +1738,7 @@ export class UnifiedSettings {
    * have loaded.
    */
   private renderProAnnualSwitch(sub: SubscriptionInfo | null, now: number): string {
-    // Penoptes has no payments, so plan switches are not offered.
+    // Panoptes has no payments, so plan switches are not offered.
     void sub;
     void now;
     return '';
@@ -1753,7 +1753,7 @@ export class UnifiedSettings {
   }
 
   private clearSwitchPromoExpiry(): void {
-    // Penoptes offers no plan switches, so no promotion timer is scheduled.
+    // Panoptes offers no plan switches, so no promotion timer is scheduled.
   }
 
   /**
@@ -1763,7 +1763,7 @@ export class UnifiedSettings {
    * Business checkout while already on Pro. English only, like its dialog.
    */
   private renderProBusinessUpgrade(sub: SubscriptionInfo | null): string {
-    // Penoptes has no payments, so plan upgrades are not offered.
+    // Panoptes has no payments, so plan upgrades are not offered.
     void sub;
     return '';
   }
@@ -1782,7 +1782,7 @@ export class UnifiedSettings {
    * "resume first" answer). English only, like the switch dialog it opens.
    */
   private renderApiStarterSwitch(sub: SubscriptionInfo | null): string {
-    // Penoptes has no payments, so plan switches are not offered.
+    // Panoptes has no payments, so plan switches are not offered.
     void sub;
     return '';
   }
@@ -1902,7 +1902,7 @@ export class UnifiedSettings {
           <div class="upgrade-pro-title">${escapeHtml(t('settings.account.unavailable.heading'))}</div>
           <div class="upgrade-pro-desc">${escapeHtml(t('settings.account.unavailable.desc'))}</div>
           <button class="manage-billing-btn retry-plan-status-btn" style="margin-bottom:8px;">${escapeHtml(t('components.checkoutFailureBanner.retry'))}</button>
-          <a class="upgrade-pro-cta-link" href="https://app.penoptes.space/access" target="_blank" rel="noopener">${escapeHtml(t('modals.settingsWindow.worldMonitor.register.submitBtn'))} →</a>
+          <a class="upgrade-pro-cta-link" href="https://app.panoptes.space/access" target="_blank" rel="noopener">${escapeHtml(t('modals.settingsWindow.worldMonitor.register.submitBtn'))} →</a>
         </div>
       `;
     }
@@ -2151,7 +2151,7 @@ export class UnifiedSettings {
     }
     this.close();
     import('@/services/upgrade-flow').then(m => m.openUpgradePlans()).catch(() => {
-      void openExternalUrl('https://app.penoptes.space/access');
+      void openExternalUrl('https://app.panoptes.space/access');
     });
   }
 
@@ -2627,7 +2627,7 @@ export class UnifiedSettings {
           return;
         }
         if (result.outcome === 'no-customer') {
-          showToast('Billing portal unavailable. Email support@penoptes.space for help.');
+          showToast('Billing portal unavailable. Email support@panoptes.space for help.');
         }
       });
       return;
@@ -2661,7 +2661,7 @@ export class UnifiedSettings {
             return;
           }
           if (result.outcome === 'no-customer') {
-            showToast('Billing portal unavailable. Email support@penoptes.space for help.');
+            showToast('Billing portal unavailable. Email support@panoptes.space for help.');
           }
         });
         return;
@@ -2673,12 +2673,12 @@ export class UnifiedSettings {
           : p.DODO_PRODUCTS.PRO_MONTHLY;
         return m.startCheckout(product);
       })).catch(() => {
-        void openExternalUrl('https://app.penoptes.space/access');
+        void openExternalUrl('https://app.panoptes.space/access');
       });
       return;
     }
     if (notice.ctaKind === 'contact_support') {
-      window.location.href = `mailto:support@penoptes.space?subject=${encodeURIComponent('Penoptes API plan limit upgrade')}`;
+      window.location.href = `mailto:support@panoptes.space?subject=${encodeURIComponent('Panoptes API plan limit upgrade')}`;
     }
   }
 
@@ -2705,7 +2705,7 @@ export class UnifiedSettings {
         } else {
           this.close();
           import('@/services/checkout').then(m => import('@/config/products').then(p => m.startCheckout(p.DODO_PRODUCTS.API_STARTER_MONTHLY))).catch(() => {
-            void openExternalUrl('https://app.penoptes.space/access');
+            void openExternalUrl('https://app.panoptes.space/access');
           });
         }
       });
@@ -3026,7 +3026,7 @@ export class UnifiedSettings {
         <div class="panel-locked-state settings-access-gate">
           <div class="panel-locked-icon" aria-hidden="true">${lockIcon}</div>
           <h3>API and desktop keys</h3>
-          <p class="panel-locked-desc">Connect your own tools to Penoptes data, or activate Pro in the desktop app.</p>
+          <p class="panel-locked-desc">Connect your own tools to Panoptes data, or activate Pro in the desktop app.</p>
           <p class="panel-locked-desc">Sign in to see the keys available with your plan.</p>
           <button class="panel-locked-cta api-keys-gate-btn" data-dashboard-interaction="signin">Sign In</button>
         </div>`;
@@ -3053,7 +3053,7 @@ export class UnifiedSettings {
       <div class="api-keys-section">
         <div data-plan-limit-notices>${this.renderPlanLimitNotices()}</div>
         <div class="api-keys-header">
-          <p class="api-keys-desc">Create API keys to access Penoptes data programmatically. Keys are shown once on creation — store them securely.</p>
+          <p class="api-keys-desc">Create API keys to access Panoptes data programmatically. Keys are shown once on creation — store them securely.</p>
         </div>
         <div class="api-keys-create-form">
           <input type="text" class="api-keys-name-input" placeholder="Key name (e.g. my-app)" aria-label="API key name" maxlength="64" />
@@ -3291,14 +3291,14 @@ export class UnifiedSettings {
       return `
         <div class="panel-locked-state">
           <div class="panel-locked-icon">${upgradeIcon}</div>
-          <div class="panel-locked-desc">Put Penoptes panels on your own site with a scoped embed key.</div>
+          <div class="panel-locked-desc">Put Panoptes panels on your own site with a scoped embed key.</div>
         </div>`;
     }
 
     return `
       <div class="embed-keys-section">
         <div class="embed-keys-header">
-          <p class="embed-keys-desc">Embed keys authorise Penoptes panels on your site and nothing else, and each one is shown once at creation. Paste it into the <code>data-key</code> attribute of the <a class="embed-keys-docs-link" ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/docs/embed-live-map`)}" target="_blank" rel="noopener noreferrer">embed loader</a>.</p>
+          <p class="embed-keys-desc">Embed keys authorise Panoptes panels on your site and nothing else, and each one is shown once at creation. Paste it into the <code>data-key</code> attribute of the <a class="embed-keys-docs-link" ${LEGAL_LINK_ATTR} href="${escapeHtml(`${WEB_APP_ORIGIN}/docs/embed-live-map`)}" target="_blank" rel="noopener noreferrer">embed loader</a>.</p>
         </div>
         <div class="embed-keys-note">
           <strong>These are meant to be public.</strong> An embed key sits in your page's HTML where anyone can read it — that is the point, and it is why it exists as its own credential. Never put an API key (<code>wm_…</code>) there instead: that one carries your whole REST allowance. New reads with a revoked key are denied within about a minute. Already rendered paid-only panels remain visible until reload. A live map already showing its paid tier holds a session grant for up to 30 more minutes, then drops to the free tier.
@@ -3524,16 +3524,16 @@ export class UnifiedSettings {
         <p class="mcp-agents-plan-note">
           ${signedIn
             ? 'An invited account with an access code, or a guest key, unlocks the MCP tools.'
-            : 'Your agent asks you to sign in with your invited Penoptes account.'}
+            : 'Your agent asks you to sign in with your invited Panoptes account.'}
           An access code unlocks every tool.
-          <a ${LEGAL_LINK_ATTR} href="https://app.penoptes.space/access" target="_blank" rel="noopener noreferrer">Enter access code</a>
+          <a ${LEGAL_LINK_ATTR} href="https://app.panoptes.space/access" target="_blank" rel="noopener noreferrer">Enter access code</a>
         </p>`;
 
     return `
       <div class="mcp-clients-section">
         <div class="mcp-clients-header">
-          <h3 class="mcp-agents-title">Connect Penoptes to your AI agent</h3>
-          <p class="mcp-clients-desc">Pick your assistant and sign in with your Penoptes account. No API key to copy. Each agent gets its own credential you can revoke any time.</p>
+          <h3 class="mcp-agents-title">Connect Panoptes to your AI agent</h3>
+          <p class="mcp-clients-desc">Pick your assistant and sign in with your Panoptes account. No API key to copy. Each agent gets its own credential you can revoke any time.</p>
         </div>
         <div class="mcp-agents-url">
           <span class="mcp-agents-url-label">Server URL</span>

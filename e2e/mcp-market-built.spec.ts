@@ -29,7 +29,7 @@ test.beforeAll(async () => {
   sharedChunk = firstImport;
   const previous = globalThis.fetch;
   globalThis.fetch = async url => {
-    expect(String(url)).toBe('https://app.penoptes.space/plugin/market.html');
+    expect(String(url)).toBe('https://app.panoptes.space/plugin/market.html');
     return new Response(readFileSync('dist/plugin/market.html', 'utf8'), { headers: { 'Content-Type': 'text/html' } });
   };
   try {
@@ -70,7 +70,7 @@ for (const [name, width, height] of [['desktop', 1280, 1000], ['mobile', 390, 90
     let failDocument = true;
     const retryRewrite = JSON.parse(readFileSync('vercel.json', 'utf8')).rewrites.find((rule: { source: string }) => rule.source.startsWith('/plugin/assets/boot-'));
     expect(retryRewrite).toEqual({ source: '/plugin/assets/boot-:attempt([0-9]+)/:asset([a-zA-Z0-9_.-]+\\.js)', destination: '/plugin/assets/:asset' });
-    await page.route('https://app.penoptes.space/plugin/**', async route => {
+    await page.route('https://app.panoptes.space/plugin/**', async route => {
       const url = new URL(route.request().url());
       expect(url.pathname).toMatch(/^\/plugin\/(market.html|assets\/(boot-\d+\/)?[a-zA-Z0-9_.-]+\.(js|css))$/);
       assets.push(url.pathname);

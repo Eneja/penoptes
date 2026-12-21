@@ -81,14 +81,14 @@ describe('embed public data auth', () => {
     const gateway = makeGateway();
 
     for (const path of EMBED_PUBLIC_RPC_PATHS) {
-      const res = await gateway(new Request(`https://penoptes.space${path}`, {
-        headers: { Origin: 'https://penoptes.space' },
+      const res = await gateway(new Request(`https://panoptes.space${path}`, {
+        headers: { Origin: 'https://panoptes.space' },
       }));
       assert.equal(res.status, 401, `${path} must not answer a credential-less request`);
     }
 
-    const gated = await gateway(new Request('https://penoptes.space/api/conflict/v1/list-ucdp-events', {
-      headers: { Origin: 'https://penoptes.space' },
+    const gated = await gateway(new Request('https://panoptes.space/api/conflict/v1/list-ucdp-events', {
+      headers: { Origin: 'https://panoptes.space' },
     }));
     assert.equal(gated.status, 401);
   });
@@ -97,13 +97,13 @@ describe('embed public data auth', () => {
     const gateway = makeGateway();
 
     for (const path of EMBED_PUBLIC_RPC_PATHS) {
-      const viaCookie = await gateway(new Request(`https://penoptes.space${path}`, {
-        headers: { Origin: 'https://penoptes.space', Cookie: `wm-session=${sessionToken}` },
+      const viaCookie = await gateway(new Request(`https://panoptes.space${path}`, {
+        headers: { Origin: 'https://panoptes.space', Cookie: `wm-session=${sessionToken}` },
       }));
       assert.equal(viaCookie.status, 200, `${path} must answer a wms_ session cookie`);
 
-      const viaHeader = await gateway(new Request(`https://penoptes.space${path}`, {
-        headers: { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': sessionToken },
+      const viaHeader = await gateway(new Request(`https://panoptes.space${path}`, {
+        headers: { Origin: 'https://panoptes.space', 'X-WorldMonitor-Key': sessionToken },
       }));
       assert.equal(viaHeader.status, 200, `${path} must answer a wms_ session header`);
     }
@@ -119,10 +119,10 @@ describe('embed public data auth', () => {
     // request (#5386). No in-repo caller reads it; closing it would break
     // documented third-party server-to-server access, not the embed.
     for (const url of [
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts&public=1',
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts',
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts&public=1',
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts',
     ]) {
-      const publicReq = new Request(url, { headers: { Origin: 'https://penoptes.space' } });
+      const publicReq = new Request(url, { headers: { Origin: 'https://panoptes.space' } });
 
       const publicRes = await bootstrapHandler(publicReq);
       // This test intentionally has no Redis credentials. The public route still
@@ -133,28 +133,28 @@ describe('embed public data auth', () => {
     }
 
     assert.equal(isPublicWeatherBootstrapRequest(new Request(
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts&public=1',
-      { headers: { Origin: 'https://penoptes.space' } },
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts&public=1',
+      { headers: { Origin: 'https://panoptes.space' } },
     )), true);
     assert.equal(isAnonymousWeatherBootstrapRequest(new Request(
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts',
-      { headers: { Origin: 'https://penoptes.space' } },
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts',
+      { headers: { Origin: 'https://panoptes.space' } },
     )), true);
 
     const rejected = [
-      'https://penoptes.space/api/bootstrap',
-      'https://penoptes.space/api/bootstrap?tier=fast',
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts,marketQuotes',
-      'https://penoptes.space/api/bootstrap?keys=marketQuotes',
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts&debug=1',
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts&keys=marketQuotes',
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts&public=1&debug=1',
-      'https://penoptes.space/api/bootstrap?keys=weatherAlerts&public=0',
-      'https://penoptes.space/api/bootstrap?keys=marketQuotes&public=1',
+      'https://panoptes.space/api/bootstrap',
+      'https://panoptes.space/api/bootstrap?tier=fast',
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts,marketQuotes',
+      'https://panoptes.space/api/bootstrap?keys=marketQuotes',
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts&debug=1',
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts&keys=marketQuotes',
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts&public=1&debug=1',
+      'https://panoptes.space/api/bootstrap?keys=weatherAlerts&public=0',
+      'https://panoptes.space/api/bootstrap?keys=marketQuotes&public=1',
     ];
 
     for (const url of rejected) {
-      const req = new Request(url, { headers: { Origin: 'https://penoptes.space' } });
+      const req = new Request(url, { headers: { Origin: 'https://panoptes.space' } });
       assert.equal(isPublicWeatherBootstrapRequest(req), false, url);
       assert.equal(isAnonymousWeatherBootstrapRequest(req), false, url);
       const res = await bootstrapHandler(req);

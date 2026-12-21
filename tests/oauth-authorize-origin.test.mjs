@@ -3,9 +3,9 @@
  *
  * The OAuth discovery metadata (PRM/AS) and the /agent/auth challenge are all
  * host-derived, so an agent can be pointed at the apex OR www OR api consent
- * page. Previously the POST handler accepted only Origin=https://api.penoptes.space
+ * page. Previously the POST handler accepted only Origin=https://api.panoptes.space
  * and 403'd every other first-party host, dead-ending the www/apex flow. The gate
- * now accepts any penoptes.space apex/subdomain origin (foreign origins still
+ * now accepts any panoptes.space apex/subdomain origin (foreign origins still
  * 403). The CSRF nonce remains the real protection.
  *
  * The origin check is the FIRST statement in the POST branch (before rate-limit
@@ -28,7 +28,7 @@ const { default: handler } = await import('../api/oauth/authorize.js');
 const postWithOrigin = (origin) => {
   const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
   if (origin !== undefined) headers.origin = origin;
-  return handler(new Request('https://app.penoptes.space/oauth/authorize', {
+  return handler(new Request('https://app.panoptes.space/oauth/authorize', {
     method: 'POST',
     headers,
     body: '', // no _nonce → 400 "Missing session token" once the origin gate passes
@@ -37,11 +37,11 @@ const postWithOrigin = (origin) => {
 
 describe('OAuth authorize — consent POST origin gate (P1)', () => {
   const firstPartyOrigins = [
-    'https://penoptes.space',          // apex — the scanned host, previously 403'd
-    'https://app.penoptes.space',      // canonical Vercel host
-    'https://api.penoptes.space',      // the only host that worked before
-    'https://tech.penoptes.space',     // variant subdomain
-    'https://finance.penoptes.space',
+    'https://panoptes.space',          // apex — the scanned host, previously 403'd
+    'https://app.panoptes.space',      // canonical Vercel host
+    'https://api.panoptes.space',      // the only host that worked before
+    'https://tech.panoptes.space',     // variant subdomain
+    'https://finance.panoptes.space',
   ];
 
   for (const origin of firstPartyOrigins) {
@@ -66,12 +66,12 @@ describe('OAuth authorize — consent POST origin gate (P1)', () => {
 
   const foreignOrigins = [
     'https://evil.example',
-    'https://penoptes.space.evil.example', // suffix attack — must stay anchored
-    'https://evilpenoptes.space',          // prefix attack — no subdomain dot
-    'http://penoptes.space',               // non-https
-    'https://penoptes.space:8443',         // port smuggling
-    'https://clerk.penoptes.space',        // vendor CNAME, not an app host
-    'https://abacus.penoptes.space',       // vendor CNAME, not an app host
+    'https://panoptes.space.evil.example', // suffix attack — must stay anchored
+    'https://evilpanoptes.space',          // prefix attack — no subdomain dot
+    'http://panoptes.space',               // non-https
+    'https://panoptes.space:8443',         // port smuggling
+    'https://clerk.panoptes.space',        // vendor CNAME, not an app host
+    'https://abacus.panoptes.space',       // vendor CNAME, not an app host
   ];
 
   for (const origin of foreignOrigins) {

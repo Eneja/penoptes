@@ -13,12 +13,12 @@ export const MCP_ATTRIBUTION_SOURCE = MCP_UPGRADE_UTM_CAMPAIGN;
 export const MCP_UPGRADE_WEB_ATTRIBUTION_SOURCE = 'mcp-upgrade-web';
 
 export const MCP_UPGRADE_URL =
-  `https://app.penoptes.space/access`
+  `https://app.panoptes.space/access`
   + `?utm_source=${MCP_UPGRADE_UTM_SOURCE}`
   + `&utm_medium=${MCP_UPGRADE_UTM_MEDIUM}`
   + `&utm_campaign=${MCP_UPGRADE_UTM_CAMPAIGN}`;
 
-export const MCP_FREE_UPGRADE_BASE_URL = 'https://app.penoptes.space/access';
+export const MCP_FREE_UPGRADE_BASE_URL = 'https://app.panoptes.space/access';
 export const MCP_FREE_UPGRADE_RETURN_URL = `${MCP_FREE_UPGRADE_BASE_URL}?checkout=success`;
 export const MCP_ELIGIBLE_USER_TTL_SECONDS = 30 * 24 * 60 * 60;
 

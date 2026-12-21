@@ -138,7 +138,7 @@ const COUNTRY_CODES = {
 function r1(n) { return Math.round(n * 10) / 10; }
 function r2(n) { return Math.round(n * 100) / 100; }
 
-// Maps Penoptes curated slugs to their current TeleGeography upstream slug
+// Maps Panoptes curated slugs to their current TeleGeography upstream slug
 // when TeleGeography renames a cable while we preserve our stable internal ID.
 const UPSTREAM_SLUG_BY_CURATED = new Map([
   ['sat-3wasc', 'sat-3'],

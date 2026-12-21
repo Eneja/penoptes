@@ -27,7 +27,7 @@ const workflowSource = readFileSync(
 );
 const workflow = YAML.parse(workflowSource);
 
-const RESOLVER_EMAIL = 'resolver@penoptes.space';
+const RESOLVER_EMAIL = 'resolver@panoptes.space';
 
 // The `actor` block Sentry attaches to a pinned resolution. It is the reason
 // the report is built from named fields rather than from statusDetails.

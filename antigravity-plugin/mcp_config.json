@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "penoptes": {
-      "serverUrl": "https://penoptes.space/mcp"
+    "panoptes": {
+      "serverUrl": "https://panoptes.space/mcp"
     },
     "worldmonitor-docs": {
-      "serverUrl": "https://app.penoptes.space/docs/mcp"
+      "serverUrl": "https://app.panoptes.space/docs/mcp"
     }
   }
 }

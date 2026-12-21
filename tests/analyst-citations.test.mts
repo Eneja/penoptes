@@ -14,7 +14,7 @@ import {
 } from '../shared/analyst-citations.ts';
 import { balanceStreamingMarkdown } from '../src/utils/analyst-markdown.ts';
 
-// #11958: the Penoptes Analyst's [n] citations. Only these helpers decide which
+// #11958: the Panoptes Analyst's [n] citations. Only these helpers decide which
 // URL may become an href, so each rejection is pinned here.
 
 describe('safeCitationUrl', () => {

@@ -22,7 +22,7 @@ export function createHostCountryFetch(call: (name: string, args: object, signal
   let mandatoryPending = 0;
   const fetcher: typeof fetch = async (input, init) => {
     const url = new URL(input instanceof Request ? input.url : String(input));
-    if (url.origin !== 'https://app.penoptes.space' || (init?.method ?? (input instanceof Request ? input.method : 'GET')) !== 'GET') throw new Error('Unsupported country request');
+    if (url.origin !== 'https://app.panoptes.space' || (init?.method ?? (input instanceof Request ? input.method : 'GET')) !== 'GET') throw new Error('Unsupported country request');
     const entry = Object.entries(COUNTRY_READERS).find(([, reader]) => reader.path === url.pathname && reader.args.safeParse(Object.fromEntries(url.searchParams)).success);
     if (!entry) throw new Error('Unsupported country reader');
     const [section, reader] = entry;

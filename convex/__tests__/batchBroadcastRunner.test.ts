@@ -61,7 +61,7 @@ describe("batchBroadcastRunner", () => {
 
   beforeEach(() => {
     process.env.EMAIL_UNSUBSCRIBE_SECRET = "test-batch-runner-secret-32-chars!!";
-    process.env.CONVEX_SITE_URL = "https://convex.penoptes.space";
+    process.env.CONVEX_SITE_URL = "https://convex.panoptes.space";
     delete process.env.BROADCAST_FROM_EMAIL;
     restoreSleep = setBatchPacingSleepForTests(async () => {});
   });
@@ -112,7 +112,7 @@ describe("batchBroadcastRunner", () => {
       campaignId: "q2_launch",
       waveId: "wave_1",
       source: "registrations",
-      subject: "Penoptes Q2 Launch",
+      subject: "Panoptes Q2 Launch",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
       physicalAddress: PHYSICAL_ADDRESS,
@@ -123,8 +123,8 @@ describe("batchBroadcastRunner", () => {
     expect(result.eligibleCount).toBe(1);
     expect(result.skippedInvalidCount).toBe(1);
     expect(result.skippedSuppressedCount).toBe(1);
-    expect(result.from).toBe("Penoptes <news@mail.penoptes.space>");
-    expect(result.replyTo).toBe("support@penoptes.space");
+    expect(result.from).toBe("Panoptes <news@mail.panoptes.space>");
+    expect(result.replyTo).toBe("support@panoptes.space");
     expect(result.sampleTags).toEqual([
       { name: "campaign_id", value: "q2_launch" },
       { name: "wave_id", value: "wave_1" },
@@ -206,7 +206,7 @@ describe("batchBroadcastRunner", () => {
       campaignId: "q2_launch",
       waveId: "wave_1",
       source: "registrations",
-      subject: "Penoptes Q2 Launch",
+      subject: "Panoptes Q2 Launch",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
       physicalAddress: PHYSICAL_ADDRESS,
@@ -225,10 +225,10 @@ describe("batchBroadcastRunner", () => {
 
     // Verify RFC 8058 headers + zero-PII v2 token + tags
     const firstMsg = calls[0]!.messages[0]!;
-    expect(firstMsg.from).toBe("Penoptes <news@mail.penoptes.space>");
+    expect(firstMsg.from).toBe("Panoptes <news@mail.panoptes.space>");
     expect(firstMsg.headers?.["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
     const listUnsub = firstMsg.headers?.["List-Unsubscribe"] ?? "";
-    const urlMatch = listUnsub.match(/^<(https:\/\/convex\.penoptes\.space\/email\/unsubscribe\?t=([^>]+))>$/);
+    const urlMatch = listUnsub.match(/^<(https:\/\/convex\.panoptes\.space\/email\/unsubscribe\?t=([^>]+))>$/);
     expect(urlMatch).not.toBeNull();
     expect(urlMatch![1]).not.toContain("alice@realdomain.com");
     const verified = await verifyUnsubscribeToken(urlMatch![2]!);
@@ -253,7 +253,7 @@ describe("batchBroadcastRunner", () => {
       campaignId: "q2_launch",
       waveId: "wave_2",
       source: "registrations",
-      subject: "Penoptes Q2 Launch",
+      subject: "Panoptes Q2 Launch",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
       physicalAddress: PHYSICAL_ADDRESS,
@@ -432,8 +432,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "resume_campaign",
       waveId: "wave_resume",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Resume Test",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -497,8 +497,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Crash Recovery",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -630,8 +630,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "withdraw_campaign",
       waveId: "wave_withdraw",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Withdraw Test",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -688,8 +688,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Ambiguous Test",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -826,8 +826,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "paused",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Overlap Test",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -980,8 +980,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "preserve_key_campaign",
       waveId: "wave_preserve_key",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Preserve Key Test",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -1449,8 +1449,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "lease_guard_campaign",
       waveId: "wave_lease_guard",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Lease Guard",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -1532,8 +1532,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "partial_reconcile_campaign",
       waveId: "wave_partial_reconcile",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Partial Reconcile",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -1623,8 +1623,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "campaign_alpha",
       waveId: "wave_alpha_1",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Alpha",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -1680,8 +1680,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "rotate_campaign",
       waveId: "wave_rotate",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Rotate Test",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -1793,8 +1793,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "sending",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Atomic Dispatch",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -1880,8 +1880,8 @@ describe("batchBroadcastRunner", () => {
         status: "failed",
         needsReconciliation: true,
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Reconciled Kill Gate",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -1992,8 +1992,8 @@ describe("batchBroadcastRunner", () => {
       campaignId: "breaker_500_campaign",
       waveId: "wave_breaker_500",
       source: "registrations",
-      from: "Penoptes <news@mail.penoptes.space>",
-      replyTo: "support@penoptes.space",
+      from: "Panoptes <news@mail.panoptes.space>",
+      replyTo: "support@panoptes.space",
       subject: "Breaker + 500",
       htmlTemplate: HTML_TEMPLATE,
       textTemplate: TEXT_TEMPLATE,
@@ -2063,8 +2063,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Killed Dispatched Test",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -2228,8 +2228,8 @@ describe("batchBroadcastRunner", () => {
         status: "failed",
         needsReconciliation: true,
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Reconcile Strip",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -2314,8 +2314,8 @@ describe("batchBroadcastRunner", () => {
         source: "users",
         status: "stopped",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Email Change Test",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -2427,8 +2427,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Explicit Pending Reconcile",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -2551,7 +2551,7 @@ describe("batchBroadcastRunner", () => {
         status: "failed",
         stopRequested: false,
         from: "Invalid Bad From <bad@unverified.invalid>",
-        replyTo: "support@penoptes.space",
+        replyTo: "support@panoptes.space",
         subject: "Bad From Run",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -2668,8 +2668,8 @@ describe("batchBroadcastRunner", () => {
         source: "users",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Dispatched Email Change",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -2789,8 +2789,8 @@ describe("batchBroadcastRunner", () => {
           source: "registrations",
           status: "failed",
           stopRequested: false,
-          from: "Penoptes <news@mail.penoptes.space>",
-          replyTo: "support@penoptes.space",
+          from: "Panoptes <news@mail.panoptes.space>",
+          replyTo: "support@panoptes.space",
           subject: "Presend Denom Test",
           htmlTemplate: HTML_TEMPLATE,
           textTemplate: TEXT_TEMPLATE,
@@ -2927,8 +2927,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Settled Failed History",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -3067,14 +3067,14 @@ describe("batchBroadcastRunner", () => {
     }
   });
 
-  it("rejects sender overrides outside mail.penoptes.space on both dry-run and live start", async () => {
+  it("rejects sender overrides outside mail.panoptes.space on both dry-run and live start", async () => {
     const t = convexTest(schema, modules);
     await expect(
       t.action(internal.broadcast.batchRunner.startBatchBroadcast, {
         campaignId: "bad_sender_campaign",
         waveId: "wave_bad_sender_dry",
         source: "registrations",
-        from: "Penoptes <noreply@penoptes.space>",
+        from: "Panoptes <noreply@panoptes.space>",
         subject: "Bad Sender Dry",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -3088,7 +3088,7 @@ describe("batchBroadcastRunner", () => {
         campaignId: "bad_sender_campaign",
         waveId: "wave_bad_sender_live",
         source: "registrations",
-        from: "Penoptes <noreply@penoptes.space>",
+        from: "Panoptes <noreply@panoptes.space>",
         subject: "Bad Sender Live",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -3163,8 +3163,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Replay Withdraw Test",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -3276,8 +3276,8 @@ describe("batchBroadcastRunner", () => {
         status: "failed",
         needsReconciliation: true,
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Stale Binding",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -3391,8 +3391,8 @@ describe("batchBroadcastRunner", () => {
         source: "registrations",
         status: "failed",
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Expiry Margin",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -3489,8 +3489,8 @@ describe("batchBroadcastRunner", () => {
         status: "failed",
         needsReconciliation: true,
         stopRequested: false,
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Scrubbed Count Test",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -3651,7 +3651,7 @@ describe("batchBroadcastRunner", () => {
 
   it("rejects non-canonical physicalAddress values and defaults omitted physicalAddress to PRO_LAUNCH_PHYSICAL_ADDRESS", async () => {
     const t = convexTest(schema, modules);
-    const wrongAddress = "Penoptes Inc., 548 Market St, San Francisco, CA 94104";
+    const wrongAddress = "Panoptes Inc., 548 Market St, San Francisco, CA 94104";
     await expect(
       t.action(internal.broadcast.batchRunner.startBatchBroadcast, {
         campaignId: "bad_address_campaign",
@@ -3926,8 +3926,8 @@ describe("batchBroadcastRunner", () => {
         campaignId: "slow_bisect_campaign",
         waveId: "wave_slow_bisect",
         source: "registrations",
-        from: "Penoptes <news@mail.penoptes.space>",
-        replyTo: "support@penoptes.space",
+        from: "Panoptes <news@mail.panoptes.space>",
+        replyTo: "support@panoptes.space",
         subject: "Slow Bisect Yield",
         htmlTemplate: HTML_TEMPLATE,
         textTemplate: TEXT_TEMPLATE,
@@ -4117,8 +4117,8 @@ describe("batchBroadcastRunner", () => {
           source: "registrations",
           status: "sending",
           stopRequested: false,
-          from: "Penoptes <news@mail.penoptes.space>",
-          replyTo: "support@penoptes.space",
+          from: "Panoptes <news@mail.panoptes.space>",
+          replyTo: "support@panoptes.space",
           subject: "Replay Budget 422",
           htmlTemplate: HTML_TEMPLATE,
           textTemplate: TEXT_TEMPLATE,

@@ -31,7 +31,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SRC = join(ROOT, 'src');
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');
 
-const ORIGIN = 'https://penoptes.space';
+const ORIGIN = 'https://panoptes.space';
 
 /**
  * Call sites only. A bare `startCheckout` substring also matches the dozen
@@ -107,10 +107,10 @@ describe('every checkout entry point presents the Terms first', () => {
   });
 
   it('the shared upgrade helper opens the access page and starts no checkout', () => {
-    // Penoptes has no payments, so upgrade prompts lead to the access page.
+    // Panoptes has no payments, so upgrade prompts lead to the access page.
     assert.ok(!checkoutCallers.includes('src/services/upgrade-flow.ts'));
     assert.match(stripComments(read('src/services/upgrade-flow.ts')), /openExternalUrl\(accessPageUrl\(\)/);
-    assert.match(read('src/services/access-page.ts'), /APP_ACCESS_URL = 'https:\/\/app\.penoptes\.space\/access'/);
+    assert.match(read('src/services/access-page.ts'), /APP_ACCESS_URL = 'https:\/\/app\.panoptes\.space\/access'/);
   });
 
   for (const file of checkoutCallers) {

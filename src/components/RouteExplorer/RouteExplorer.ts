@@ -393,7 +393,7 @@ export class RouteExplorer {
         });
         void import('@/services/upgrade-flow')
           .then((m) => m.openUpgradePlans())
-          .catch(() => openExternalUrl('https://app.penoptes.space/access'));
+          .catch(() => openExternalUrl('https://app.panoptes.space/access'));
       }, { once: true });
     }
   }

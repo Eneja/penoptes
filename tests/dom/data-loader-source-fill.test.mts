@@ -88,7 +88,7 @@ function digestOf(category: string, items: ProtoNewsItem[]): ListFeedDigestRespo
 /** Serves list-source-items from `rows`; any other request is a test failure. */
 function sourceRowsFetch(rows: Record<string, ProtoNewsItem[]>, status = 200) {
   return vi.fn(async (input: RequestInfo | URL) => {
-    const url = new URL(String(input), 'https://app.penoptes.space');
+    const url = new URL(String(input), 'https://app.panoptes.space');
     if (!url.pathname.endsWith('/list-source-items')) throw new Error(`unexpected request ${url}`);
     if (status !== 200) return new Response('', { status });
     const items = url.searchParams.getAll('sources').flatMap(source => rows[source] ?? []);
@@ -274,7 +274,7 @@ describe('cross-edition panels fill from sources no carrying digest includes', (
 
   function crossEditionFetch(rows: ReturnType<typeof sourceRowsFetch>) {
     return vi.fn(async (input: RequestInfo | URL) => {
-      const url = new URL(String(input), 'https://app.penoptes.space');
+      const url = new URL(String(input), 'https://app.panoptes.space');
       if (!url.pathname.endsWith('/list-feed-digest')) return rows(input);
       const edition = url.searchParams.get('variant');
       const body = digestOf('markets', protoItems(edition === 'finance' ? 'Finance Wire' : 'Commodity Desk', 2));

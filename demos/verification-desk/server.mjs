@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The Verification Desk: stage server.
-//   npm start                 live Penoptes data (needs .env)
+//   npm start                 live Panoptes data (needs .env)
 //   npm run offline           committed real snapshots only, no keys, no network
 // Open http://localhost:4317 on the stage laptop, press F for fullscreen.
 
@@ -71,7 +71,7 @@ async function recap() {
     const week = desk.source.weekClusters ? await desk.source.weekClusters() : [];
     let stories;
     let scope;
-    // Every story is graded by Penoptes: coverage state, publishers, credibility.
+    // Every story is graded by Panoptes: coverage state, publishers, credibility.
     const grade = (title, labels, reported, credibilityScore) => {
       const { verdict, roster } = coverage(labels, reported);
       const lead = roster[0];
@@ -98,7 +98,7 @@ async function recap() {
   });
 }
 
-// Today's board, rebuilt at most once per DESK_BOARD_REFRESH_MIN (Penoptes
+// Today's board, rebuilt at most once per DESK_BOARD_REFRESH_MIN (Panoptes
 // allowance: two MCP calls per rebuild, both cached by LiveSource).
 const BOARD_REFRESH_MS = Number(process.env.DESK_BOARD_REFRESH_MIN || 15) * 60_000;
 let boardMemo = null;
@@ -229,7 +229,7 @@ const server = createServer(async (req, res) => {
         // The documented embed URL on the www host: the apex redirects, and a
         // layer-less /embed is not the dashboard map. DESK_BACKDROP_URL= (empty) turns it off.
         // Offline never loads it; DESK_BACKDROP_URL=off turns it off on stage (a blank .env line can't: blanks are placeholders).
-        backdropUrl: desk.noNetwork || /^(off|none)$/i.test(process.env.DESK_BACKDROP_URL ?? '') ? '' : (process.env.DESK_BACKDROP_URL || 'https://app.penoptes.space/embed?layers=conflicts,earthquakes,weather&center=20,0&zoom=1&theme=dark&variant=full'),
+        backdropUrl: desk.noNetwork || /^(off|none)$/i.test(process.env.DESK_BACKDROP_URL ?? '') ? '' : (process.env.DESK_BACKDROP_URL || 'https://app.panoptes.space/embed?layers=conflicts,earthquakes,weather&center=20,0&zoom=1&theme=dark&variant=full'),
         avatar: liveavatar.configured(),
         boardRefreshMin: BOARD_REFRESH_MS / 60_000,
         stepDelayMs: Number(process.env.DESK_STEP_DELAY_MS || 1400),
@@ -247,7 +247,7 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
       const log = [];
       // When the deck replaces this check, stop at the next step instead of
-      // spending the rest of its Penoptes and Claude calls on a closed socket.
+      // spending the rest of its Panoptes and Claude calls on a closed socket.
       let gone = false;
       res.on('close', () => { gone = true; });
       try {

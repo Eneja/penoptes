@@ -1,7 +1,7 @@
 // @ts-check
 //
 // Shared utility module for the strategic storage facility registry used by
-// the Penoptes Energy. NOT an entry point — see seed-storage-facilities.mjs.
+// the Panoptes Energy. NOT an entry point — see seed-storage-facilities.mjs.
 //
 // Data is hand-curated in scripts/data/storage-facilities.json. Covers five
 // facility classes:

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const INSTALLER = resolve(dirname(fileURLToPath(import.meta.url)), '../scripts/install.sh');
 
 const STUB_GIT = `#!/bin/sh
-# git clone --depth 1 --branch B REPO DIR -> a minimal Penoptes checkout
+# git clone --depth 1 --branch B REPO DIR -> a minimal Panoptes checkout
 if [ "$1" = clone ]; then
   for last; do :; done
   mkdir -p "$last/scripts"
@@ -175,7 +175,7 @@ describe('scripts/install.sh', () => {
     writeFileSync(join(dir, 'docker-compose.yml'), 'services: {}\n');
     const r = run(['--no-seed', '--dir', dir]);
     assert.notEqual(r.status, 0);
-    assert.match(r.out, /is not a Penoptes checkout/);
+    assert.match(r.out, /is not a Panoptes checkout/);
     assert.ok(!existsSync(join(dir, '.env')));
   });
 

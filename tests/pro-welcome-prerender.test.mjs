@@ -14,7 +14,7 @@ const proofFacts = () =>
   JSON.parse(readFileSync(new URL('../pro-test/src/generated/depth-stats.json', import.meta.url), 'utf8'));
 const fillProofFacts = (text, facts) => text.replace(/\{\{(\w+)\}\}/g, (_, key) => String(facts[key]));
 const WELCOME_FAQ_COUNT = 12;
-const CANONICAL_ORIGIN = 'https://app.penoptes.space/';
+const CANONICAL_ORIGIN = 'https://app.panoptes.space/';
 
 let cachedJsonLdBlocks;
 const welcomeJsonLdBlocks = () =>
@@ -114,13 +114,13 @@ test('welcome FAQPage JSON-LD matches every visible FAQ entry', { skip }, () => 
   assert.match(faqPage.mainEntity[3].acceptedAnswer.text, new RegExp(`^Yes\\. ${facts.chokepoints} chokepoints`));
   // The structured answer to the Liveuamap question must carry the compare
   // destination itself, not only the DOM anchor derived from it (#7746).
-  assert.match(faqPage.mainEntity[4].acceptedAnswer.text, /penoptes\.space\/compare\/liveuamap-alternatives/);
+  assert.match(faqPage.mainEntity[4].acceptedAnswer.text, /panoptes\.space\/compare\/liveuamap-alternatives/);
   // The software-choice question opens with the answer and its measured
   // inventory, so an answer engine can quote the first sentence alone.
   const softwareAnswer = faqPage.mainEntity[11];
   assert.equal(softwareAnswer.name, 'What is the best software for tracking global news disruptions?');
-  assert.match(softwareAnswer.acceptedAnswer.text, new RegExp(`^Penoptes is a free, open-source option: it streams ${facts.feeds} news and OSINT feeds from ${facts.providers} attributed providers onto one live world map with ${facts.mapLayers} map layer types`));
-  assert.match(softwareAnswer.acceptedAnswer.text, /penoptes\.space\/compare\/best-geopolitical-risk-dashboards\.$/);
+  assert.match(softwareAnswer.acceptedAnswer.text, new RegExp(`^Panoptes is a free, open-source option: it streams ${facts.feeds} news and OSINT feeds from ${facts.providers} attributed providers onto one live world map with ${facts.mapLayers} map layer types`));
+  assert.match(softwareAnswer.acceptedAnswer.text, /panoptes\.space\/compare\/best-geopolitical-risk-dashboards\.$/);
 });
 
 // AI answers quote one passage, not the stat rail beside it, so each
@@ -133,10 +133,10 @@ test('question-headed welcome passages state their own measured figures', { skip
     assert.ok(at >= 0, `missing heading: ${heading}`);
     return content.slice(at).match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
   };
-  const whatIs = passageAfter('What is Penoptes?');
+  const whatIs = passageAfter('What is Panoptes?');
   assert.match(whatIs, new RegExp(`${facts.feeds} news and OSINT feeds from ${facts.providers} attributed providers`));
   assert.match(whatIs, new RegExp(`${facts.mapLayers} map layer types`));
-  assert.match(passageAfter('How do I build on Penoptes from my own stack?'), new RegExp(`${facts.mcpTools} live tools`));
+  assert.match(passageAfter('How do I build on Panoptes from my own stack?'), new RegExp(`${facts.mcpTools} live tools`));
   assert.match(content, new RegExp(`${facts.mcpTools} MCP tools`));
 });
 
@@ -171,8 +171,8 @@ test('sections state a price or percentage the audit credits', { skip }, () => {
     assert.ok(at >= 0, `missing heading: ${heading}`);
     return tagsToText(content.slice(at).match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', '');
   };
-  assert.match(passageAfter('What is Penoptes?'), /^Penoptes is a free \(\$0\), open-source/);
-  const build = passageAfter('How do I build on Penoptes from my own stack?');
+  assert.match(passageAfter('What is Panoptes?'), /^Panoptes is a free \(\$0\), open-source/);
+  const build = passageAfter('How do I build on Panoptes from my own stack?');
   assert.ok(build.includes(`A free account gets up to 5 cached MCP calls a day. Pro raises the limit and unlocks live-data tools, from $${copy.proMonthlyPrice}/mo.`), build);
   const gps = passageAfter('GPS jamming zones');
   assert.match(gps, /at least 2% of aircraft/);
@@ -190,7 +190,7 @@ test('Voices subtitle dates the press it names', { skip }, async () => {
   assert.match(THE_ATLANTIC_URL, /\/2026\/03\//);
   assert.match(EL_PAIS_URL, /\/2026-03-16\//);
   const { content } = welcomeRoot();
-  const at = content.indexOf('>What people say about Penoptes</h2>');
+  const at = content.indexOf('>What people say about Panoptes</h2>');
   assert.ok(at >= 0, 'missing Voices heading');
   const sub = tagsToText(content.slice(at).match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', '');
   assert.match(sub, /The Atlantic wrote about it on 14 March 2026 and El País two days later/);
@@ -203,7 +203,7 @@ test('Voices subtitle dates the press it names', { skip }, async () => {
 // never seen, so it lives under the pricing teaser, once, and not in the footer.
 test('the not-advice line sits early in <main>, under the pricing teaser, once', { skip }, () => {
   const html = welcomeHtml();
-  const line = /Penoptes is for informational purposes only and is not financial, investment, legal, security or safety advice\./g;
+  const line = /Panoptes is for informational purposes only and is not financial, investment, legal, security or safety advice\./g;
   assert.equal(tagsToText(html, ' ').replace(/\s+/g, ' ').match(line)?.length, 1);
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   const pricing = main.slice(main.indexOf('id="pricing"'), main.indexOf('id="faq"'));
@@ -211,7 +211,7 @@ test('the not-advice line sits early in <main>, under the pricing teaser, once',
   assert.match(tagsToText(pricing, ' ').replace(/\s+/g, ' '), /consult a qualified professional/);
   const body = html.slice(html.indexOf('<body')).replace(/<(script|style|noscript)[\s\S]*?<\/\1>/g, ' ');
   const words = tagsToText(body, ' ').split(/\s+/).filter(Boolean);
-  const at = words.join(' ').indexOf('Penoptes is for informational purposes only');
+  const at = words.join(' ').indexOf('Panoptes is for informational purposes only');
   const position = words.join(' ').slice(0, at).split(' ').length;
   assert.ok(position < 2400, `the not-advice line starts at word ${position}, past the ~2,500 words geo.new reads`);
 });
@@ -222,7 +222,7 @@ test('the not-advice line sits early in <main>, under the pricing teaser, once',
 // under the <h2> and before the first <details>.
 test('FAQ heading carries its own figure paragraph before the answers', { skip }, () => {
   const { content } = welcomeRoot();
-  const at = content.indexOf('>What are common questions about Penoptes?</h2>');
+  const at = content.indexOf('>What are common questions about Panoptes?</h2>');
   assert.ok(at >= 0, 'missing FAQ heading');
   const beforeAnswers = content.slice(at, content.indexOf('<details', at));
   const subtitle = tagsToText(beforeAnswers.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '', '');
@@ -291,19 +291,19 @@ test('built welcome page ships the real hero in #root before JavaScript', { skip
   assert.match(rootContent, /Launch the dashboard/);
   assert.match(rootContent, /Open source · AGPL-3\.0/);
   assert.match(rootContent, /href="\/blog\/posts\/worldmonitor-is-not-palantir\/"/);
-  assert.match(rootContent, /Penoptes is not an open-source Palantir/);
-  assert.match(rootContent, /Which Penoptes license do I need\?/);
-  assert.match(rootContent, /API Business lets that organization embed Penoptes data/);
-  assert.match(rootContent, /href="\/docs\/terms"[^>]*>penoptes\.space\/docs\/terms<\/a>/);
+  assert.match(rootContent, /Panoptes is not an open-source Palantir/);
+  assert.match(rootContent, /Which Panoptes license do I need\?/);
+  assert.match(rootContent, /API Business lets that organization embed Panoptes data/);
+  assert.match(rootContent, /href="\/docs\/terms"[^>]*>panoptes\.space\/docs\/terms<\/a>/);
   // Comparison links must remain real anchors in the static FAQ;
   // it has to survive prerender so non-JS crawlers see it (#7746).
   const faqStart = rootContent.indexOf('id="faq"');
   assert.ok(faqStart >= 0, 'the FAQ section must be prerendered');
   const faqContent = rootContent.slice(faqStart);
-  assert.match(faqContent, /href="\/compare\/best-geopolitical-risk-dashboards\/"[^>]*>penoptes\.space\/compare\/best-geopolitical-risk-dashboards<\/a>/);
-  assert.match(faqContent, /href="\/compare\/liveuamap-alternatives\/"[^>]*>penoptes\.space\/compare\/liveuamap-alternatives<\/a>/);
+  assert.match(faqContent, /href="\/compare\/best-geopolitical-risk-dashboards\/"[^>]*>panoptes\.space\/compare\/best-geopolitical-risk-dashboards<\/a>/);
+  assert.match(faqContent, /href="\/compare\/liveuamap-alternatives\/"[^>]*>panoptes\.space\/compare\/liveuamap-alternatives<\/a>/);
   // a5 and a12 both link the dashboard comparison.
-  assert.equal(faqContent.match(/href="\/compare\/best-geopolitical-risk-dashboards\/"[^>]*>penoptes\.space\/compare\/best-geopolitical-risk-dashboards<\/a>/g)?.length, 2);
+  assert.equal(faqContent.match(/href="\/compare\/best-geopolitical-risk-dashboards\/"[^>]*>panoptes\.space\/compare\/best-geopolitical-risk-dashboards<\/a>/g)?.length, 2);
   // Untagged since #8603: middleware 308s utm_* away, so every one of these
   // was a redirect hop. Each link is still identified individually, by the
   // Umami target or link text that replaced its utm tag as the attribution.
@@ -432,12 +432,12 @@ test('built welcome root hides no SSR content and links every primary reference 
     '/docs/documentation',
     '/docs/mcp-tools-reference',
     '/pro#pricing',
-    'https://github.com/Eneja/penoptes',
+    'https://github.com/Eneja/panoptes',
   ]) {
     assert.ok(anchorHrefs.has(href), `visible welcome content should contain an <a href="${href}">`);
   }
   // One spelling per destination: the page only renders on www, and mixing
-  // `/blog/` with `https://app.penoptes.space/blog/` reads to audits as one
+  // `/blog/` with `https://app.panoptes.space/blog/` reads to audits as one
   // link text pointing at two targets.
   const absoluteSameSite = [...anchorHrefs].filter((href) => href.startsWith(CANONICAL_ORIGIN));
   assert.deepEqual(absoluteSameSite, [], 'same-site welcome links should be root-relative');
@@ -540,7 +540,7 @@ test('built welcome page prerenders task routes and agent discovery links', { sk
   const agentSection = rootContent.slice(rootContent.indexOf('<section id="agents"'));
   const agentLinks = [
     /href="\/llms\.txt"[^>]*data-umami-event="welcome-cta"[^>]*data-umami-event-target="welcome-agent-briefing"/,
-    /href="https:\/\/penoptes\.space\/mcp"[^>]*data-umami-event="welcome-cta"[^>]*data-umami-event-target="welcome-agent-mcp"/,
+    /href="https:\/\/panoptes\.space\/mcp"[^>]*data-umami-event="welcome-cta"[^>]*data-umami-event-target="welcome-agent-mcp"/,
     // #8603: the bare api host root is a 308 to the www homepage, so the card
     // now links the API reference itself, and its displayed string tracks the
     // destination — see the display assertion below.
@@ -556,7 +556,7 @@ test('built welcome page prerenders task routes and agent discovery links', { sk
   // not just the one #8603 repointed.
   for (const [href, display] of [
     ['/llms.txt', '/llms.txt'],
-    ['https://penoptes.space/mcp', 'penoptes.space/mcp'],
+    ['https://panoptes.space/mcp', 'panoptes.space/mcp'],
     ['/docs/api-reference', '/docs/api-reference'],
     ['/?mode=agent', '/?mode=agent'],
     ['https://chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba', 'chatgpt.com/plugins/plugin_asdk_app_6ae6004c179c81918401363068a661ba'],
@@ -564,7 +564,7 @@ test('built welcome page prerenders task routes and agent discovery links', { sk
     const escapeRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     // Two bounds, both load-bearing. `[^>]*>` forces the match past the end
     // of the opening tag, because an absolute href CONTAINS its own display
-    // string (https://penoptes.space/mcp contains penoptes.space/mcp)
+    // string (https://panoptes.space/mcp contains panoptes.space/mcp)
     // and without it this passed
     // vacuously against the very attribute it exists to compare. Refusing to
     // cross the closing tag keeps it inside the one card, so it cannot pass on
@@ -609,22 +609,22 @@ test('hero proof rail renders measured numerals with extractable labels', { skip
   assert.doesNotMatch(rail, /Independent alert origins/, 'a five-origin count beside 800+ providers reads as thin');
 });
 
-test('homepage answers "What is Penoptes?" and carries page date metadata', { skip }, () => {
+test('homepage answers "What is Panoptes?" and carries page date metadata', { skip }, () => {
   const html = welcomeHtml();
-  const heading = html.match(/<h2[^>]*>What is Penoptes\?<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/);
-  assert.ok(heading, 'homepage must define Penoptes under an answer-style H2');
+  const heading = html.match(/<h2[^>]*>What is Panoptes\?<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/);
+  assert.ok(heading, 'homepage must define Panoptes under an answer-style H2');
   const words = heading[1].replace(/<[^>]+>/g, '').trim().split(/\s+/).length;
   assert.ok(words >= 40 && words <= 60, `definition must be 40-60 words, got ${words}`);
   // The audience line Elie approved sits in its own paragraph, so it never
   // counts against the 40-60 word definition budget.
   assert.match(
     html,
-    /<h2[^>]*>What is Penoptes\?<\/h2>\s*<p[^>]*>[\s\S]*?<\/p>\s*<p[^>]*>Best for analysts, journalists, traders and builders who need live geopolitical signals\.<\/p>/,
+    /<h2[^>]*>What is Panoptes\?<\/h2>\s*<p[^>]*>[\s\S]*?<\/p>\s*<p[^>]*>Best for analysts, journalists, traders and builders who need live geopolitical signals\.<\/p>/,
     'the "Best for" line must follow the definition',
   );
   assert.match(
     html,
-    /<h2[^>]*>What is Penoptes\?<\/h2>\s*<p class="welcome-seo-summary[^"]*">Penoptes is a free/,
+    /<h2[^>]*>What is Panoptes\?<\/h2>\s*<p class="welcome-seo-summary[^"]*">Panoptes is a free/,
     'speakable .welcome-seo-summary must select the definition paragraph',
   );
   assert.match(html, /<meta name="lastmod" content="\d{4}-\d{2}-\d{2}"\s*\/>/);
@@ -667,7 +667,7 @@ test('built homepage markdown twin states each hero line once', { skip }, () => 
 test('closing welcome CTA is a statement with no unlinked address', () => {
   // Any scheme, www. prefix, or host-shaped token (label.tld), in any case.
   const ADDRESS = /https?:\/\/|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,}\b/i;
-  for (const sample of ['penoptes.space/dashboard', 'WORLDMonitor.APP', 'see example.org', 'https://x']) {
+  for (const sample of ['panoptes.space/dashboard', 'WORLDMonitor.APP', 'see example.org', 'https://x']) {
     assert.match(sample, ADDRESS, `address pattern misses: ${sample}`);
   }
   const dir = new URL('../pro-test/src/locales/', import.meta.url);

@@ -1,4 +1,4 @@
-# Penoptes verification map
+# Panoptes verification map
 
 This directory indexes browser verification recipes. Start with the matching
 feature and use its strict test when available. Read the

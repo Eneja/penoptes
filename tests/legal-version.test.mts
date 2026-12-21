@@ -131,7 +131,7 @@ describe('legal version ↔ published text', () => {
   it('points a reader at the history that holds previous versions', () => {
     assert.equal(
       legalHistoryUrl('docs/terms.mdx'),
-      'https://github.com/Eneja/penoptes/commits/main/docs/terms.mdx',
+      'https://github.com/Eneja/panoptes/commits/main/docs/terms.mdx',
     );
     for (const doc of ['docs/terms.mdx', 'docs/eula.mdx']) {
       const text = readFileSync(join(ROOT, doc), 'utf8');

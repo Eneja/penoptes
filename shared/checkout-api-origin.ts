@@ -2,26 +2,26 @@
  * API origin resolution shared by the /pro marketing surface and the dashboard
  * checkout flow.
  *
- * Hosted Penoptes origins (www/app/variant subdomains and Vercel previews)
+ * Hosted Panoptes origins (www/app/variant subdomains and Vercel previews)
  * serve `/api/*` directly from the same Vercel deployment as
- * `api.penoptes.space`. Routing `/pro` same-origin first (and giving the
+ * `api.panoptes.space`. Routing `/pro` same-origin first (and giving the
  * dashboard checkout POST a same-origin fallback) prevents checkout failures
  * when a buyer's VPN, corporate proxy, browser extension, or edge challenge
- * blocks `api.penoptes.space` while `app.penoptes.space/api/*` works.
+ * blocks `api.panoptes.space` while `app.panoptes.space/api/*` works.
  *
- * Bare apex `penoptes.space` is deliberately excluded because it 301-redirects
- * to `app.penoptes.space`, which breaks POST requests.
+ * Bare apex `panoptes.space` is deliberately excluded because it 301-redirects
+ * to `app.panoptes.space`, which breaks POST requests.
  *
  * Vercel previews (`*.vercel.app`) route same-origin to stay within the preview
  * deployment, and do NOT fail over cross-deployment to production
- * `api.penoptes.space` because preview Redis idempotency keys are prefixed
+ * `api.panoptes.space` because preview Redis idempotency keys are prefixed
  * (`preview:<sha>:`) separately from production.
  */
 
-export const CANONICAL_API_BASE = 'https://api.penoptes.space/api';
+export const CANONICAL_API_BASE = 'https://api.panoptes.space/api';
 
 const PRODUCTION_DIRECT_API_HOST_RE =
-  /^(?:app|api|tech|finance|commodity|happy|energy)\.penoptes\.space$/i;
+  /^(?:app|api|tech|finance|commodity|happy|energy)\.panoptes\.space$/i;
 
 const PREVIEW_API_HOST_RE =
   /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i;
@@ -43,7 +43,7 @@ function isPreviewHttpsOrigin(parsed: URL): boolean {
 /**
  * Resolve the absolute `/api` base URL for the `/pro` page.
  * Returns `${origin}/api` on first-party hosted HTTPS origins and Vercel
- * previews (excluding bare apex), and `https://api.penoptes.space/api`
+ * previews (excluding bare apex), and `https://api.panoptes.space/api`
  * everywhere else (local dev, non-HTTPS, custom origins).
  */
 export function resolveProApiBase(locationHref?: string): string {
@@ -64,8 +64,8 @@ export function resolveProApiBase(locationHref?: string): string {
  * Alternate host URL for any `/pro` API endpoint (`endpointPath` like
  * `'/create-checkout'`, `'/customer-portal'`, `'/me/entitlement'`).
  *
- * Only production `*.penoptes.space` origins fail over to
- * `https://api.penoptes.space/api<endpointPath>` (same deployment & Redis
+ * Only production `*.panoptes.space` origins fail over to
+ * `https://api.panoptes.space/api<endpointPath>` (same deployment & Redis
  * idempotency namespace). Preview (`*.vercel.app`) and already-canonical bases
  * return `undefined`.
  */
@@ -88,7 +88,7 @@ export function resolveProEndpointFallbackUrl(
 
 /**
  * HTTP statuses that indicate a host-specific edge/WAF/origin failure where
- * failing over to the alternate Penoptes host can still succeed.
+ * failing over to the alternate Panoptes host can still succeed.
  */
 export function isRetryableProFailoverStatus(status: number): boolean {
   return status === 403
@@ -153,10 +153,10 @@ export function resolveProCheckoutFallbackUrl(primaryApiBase: string): string | 
  * or `'/user-api-keys'`).
  *
  * On production web hosts, `installWebApiRedirect()` rewrites relative
- * `/api/...` calls to `https://api.penoptes.space/api/...` and does not retry
+ * `/api/...` calls to `https://api.panoptes.space/api/...` and does not retry
  * POST on failure. Passing an absolute same-origin URL bypasses the redirect
  * wrapper and hits `${origin}/api<endpointPath>` directly if
- * `api.penoptes.space` blocks or drops the first attempt.
+ * `api.panoptes.space` blocks or drops the first attempt.
  *
  * Disabled on desktop runtimes, bare apex (301 redirect), and Vercel previews.
  */

@@ -1,7 +1,7 @@
 ---
 title: "What Changed Since Your Last Country Briefing?"
 description: "Compare daily country snapshots, check score versions and source times, and write a briefing update that keeps missing dates and uncertainty visible."
-metaTitle: "Daily country history and risk trends | Penoptes"
+metaTitle: "Daily country history and risk trends | Panoptes"
 keywords: "country risk history, CII timeline, resilience history, daily country snapshots"
 audience: "Country-risk analysts and monitoring teams"
 heroImage: "/blog/images/blog/country-risk-monitoring-workflow-for-analysts.jpg"
@@ -9,7 +9,7 @@ pubDate: "2026-10-19"
 modifiedDate: "2026-11-17"
 ---
 
-To assess what changed since your last country briefing, compare two available daily snapshots for the same country. Check dates, score versions and source times before interpreting a difference, then open the selected headline sources. Penoptes's daily country history supports this review; it does not automatically compare two saved briefing documents or establish why a score moved.
+To assess what changed since your last country briefing, compare two available daily snapshots for the same country. Check dates, score versions and source times before interpreting a difference, then open the selected headline sources. Panoptes's daily country history supports this review; it does not automatically compare two saved briefing documents or establish why a score moved.
 
 *Cover: an illustration of an intelligence research workspace, not evidence of a current event.*
 
@@ -63,7 +63,7 @@ The API exposes requested, allowed, effective and returned windows so developers
 
 For a wider monitoring routine, use the [country-risk workflow](/blog/posts/country-risk-monitoring-workflow-for-analysts/). Keep generated assessments separate from historical observations; the [AI reliability guide](/blog/posts/ai-intelligence-summary-reliability/) explains why.
 
-The public [daily history methodology](https://github.com/Eneja/penoptes/blob/5c50df116c/docs/methodology/country-history.mdx) documents the behavior behind this guide.
+The public [daily history methodology](https://github.com/Eneja/panoptes/blob/5c50df116c/docs/methodology/country-history.mdx) documents the behavior behind this guide.
 
 ## Frequently Asked Questions
 
@@ -83,4 +83,4 @@ Do not interpret that difference as continuous measured change. Respect formula 
 
 No. Access determines the permitted window; capture coverage determines which dates exist.
 
-Open [Penoptes](https://app.penoptes.space), select two available country-history dates, and record what is comparable before writing your update.
+Open [Panoptes](https://app.panoptes.space), select two available country-history dates, and record what is comparable before writing your update.

@@ -15,7 +15,7 @@ export const DASHBOARD_REFERENCE_LINKS = [
 ] as const;
 
 /** Absolute origin used when the dashboard runs on a production hostname. */
-export const DASHBOARD_SITE_ORIGIN = 'https://app.penoptes.space';
+export const DASHBOARD_SITE_ORIGIN = 'https://app.panoptes.space';
 
 /**
  * Absolute www origin for desktop/public hosts; empty for local and self-hosted
@@ -25,13 +25,13 @@ export function resolveDashboardSiteOrigin(options: {
   isDesktopApp: boolean;
   hostname: string;
 }): string {
-  return options.isDesktopApp || options.hostname.endsWith('.penoptes.space')
+  return options.isDesktopApp || options.hostname.endsWith('.panoptes.space')
     ? DASHBOARD_SITE_ORIGIN
     : '';
 }
 
 export const DASHBOARD_EXTERNAL_SITE_LINKS = [
-  { label: 'Docs', href: 'https://app.penoptes.space/docs/documentation' },
-  { label: 'Status', href: 'https://status.penoptes.space/' },
-  { label: 'GitHub', href: 'https://github.com/Eneja/penoptes' },
+  { label: 'Docs', href: 'https://app.panoptes.space/docs/documentation' },
+  { label: 'Status', href: 'https://status.panoptes.space/' },
+  { label: 'GitHub', href: 'https://github.com/Eneja/panoptes' },
 ] as const;

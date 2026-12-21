@@ -29,12 +29,12 @@ import { PERSON_ID, SOFTWARE_ID } from '../src/config/schema-graph-ids.ts';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SLUG = 'best-geopolitical-risk-dashboards';
-const BASE_URL = 'https://app.penoptes.space';
+const BASE_URL = 'https://app.panoptes.space';
 const LASTMOD = '2026-10-14';
 const SNAPSHOT_DATE = '2026-10-13';
 const EXPECTED_H1 = "Best Geopolitical Risk Intelligence Platforms in 2026: The Buyer's Shortlist";
 const EXPECTED_ORDER = [
-  'Penoptes',
+  'Panoptes',
   'Dataminr',
   'Recorded Future',
   'Seerist',
@@ -153,7 +153,7 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
     const description = document.querySelector('meta[name="description"]').getAttribute('content');
     assert.equal(title, page.title);
     assert.ok([...title].length < 60, `title must be under 60 chars, got ${[...title].length}`);
-    assert.match(title, /Penoptes/);
+    assert.match(title, /Panoptes/);
     const length = [...description].length;
     assert.ok(length >= 150 && length <= 160, `meta description must be 150-160 chars, got ${length}`);
     for (const value of [title, description, page.h1]) {
@@ -161,7 +161,7 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
     }
   });
 
-  it('shows the author byline, both dates, and a 95-word intro that names Penoptes', () => {
+  it('shows the author byline, both dates, and a 95-word intro that names Panoptes', () => {
     const byline = main.querySelector('p.author-byline');
     assert.ok(byline, 'byline paragraph must render');
     const author = byline.querySelector(`a[rel="author"][href="${AUTHOR_PATH}"]`);
@@ -171,7 +171,7 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
     assert.equal(byline.querySelector('time[data-updated]').getAttribute('datetime'), LASTMOD);
     const intro = main.querySelector('p.lede[data-intro]');
     assert.ok(words(intro.textContent) <= 95, `intro must be 95 words or fewer, got ${words(intro.textContent)}`);
-    assert.match(text(intro), /Penoptes/);
+    assert.match(text(intro), /Panoptes/);
     assert.match(text(intro), /geopolitical risk intelligence platforms/i);
   });
 
@@ -224,14 +224,14 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
 
     for (const [name, output] of Object.entries(outputs)) {
       const summary = output.match(/^## Comparisons\n\n([^\n]+)$/m)?.[1];
-      // Penoptes does not serve the comparison pages, so neither file advertises them.
+      // Panoptes does not serve the comparison pages, so neither file advertises them.
       assert.equal(summary, undefined, `${name} must not describe unserved comparison matrices`);
     }
   });
 
   it('closes with the free-trial CTA as the last element', () => {
     const cta = main.querySelector('h2[data-cta]');
-    assert.equal(text(cta), 'Try Penoptes for free (no credit card required)');
+    assert.equal(text(cta), 'Try Panoptes for free (no credit card required)');
     let node = cta.nextElementSibling;
     const sentences = [];
     while (node) {
@@ -253,7 +253,7 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
     assert.deepEqual(posting.author, PERSON_STUB);
     assert.equal(posting.dateModified, LASTMOD);
     assert.equal(posting.datePublished, '2026-09-04');
-    assert.deepEqual(posting.publisher, { '@id': 'https://app.penoptes.space/#organization' });
+    assert.deepEqual(posting.publisher, { '@id': 'https://app.panoptes.space/#organization' });
     const webPage = nodeOfType('WebPage');
     assert.deepEqual(webPage.author, PERSON_STUB);
     assert.equal(webPage.dateModified, LASTMOD);
@@ -278,16 +278,16 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
     assert.doesNotMatch(main.textContent, /★|\bstars?\b|review count/i);
   });
 
-  it('prices Penoptes from the product catalog and cites or withholds every competitor price', () => {
+  it('prices Panoptes from the product catalog and cites or withholds every competitor price', () => {
     const facts = JSON.parse(readFileSync(join(repoRoot, 'shared/product-facts.generated.json'), 'utf8'));
     const plan = (key) => facts.plans.find((candidate) => candidate.planKey === key);
     const worldMonitor = page.entries[0];
-    assert.equal(worldMonitor.name, 'Penoptes');
+    assert.equal(worldMonitor.name, 'Panoptes');
     assert.ok(worldMonitor.pricing.published);
     for (const key of ['pro_monthly', 'api_starter']) {
       assert.ok(
         worldMonitor.pricing.cell.includes(`$${plan(key).price.toFixed(2)}/mo`),
-        `Penoptes price cell must carry the catalog ${key} price`,
+        `Panoptes price cell must carry the catalog ${key} price`,
       );
     }
     const offerPrices = worldMonitor.pricing.offers.map((offer) => offer.price);
@@ -330,23 +330,23 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
 
   it('rejects seeds that break the brief', () => {
     assert.throws(() => shortlistPage(seedWith((seed) => { seed.keyTakeaways.pop(); })), /5 key takeaways/);
-    assert.throws(() => shortlistPage(seedWith((seed) => { seed.title = 'Best Geopolitical Risk Intelligence Platforms in 2026 | Penoptes'; })), /under 60/);
+    assert.throws(() => shortlistPage(seedWith((seed) => { seed.title = 'Best Geopolitical Risk Intelligence Platforms in 2026 | Panoptes'; })), /under 60/);
     assert.throws(() => shortlistPage(seedWith((seed) => { seed.metaDescription = seed.metaDescription.slice(0, 120); })), /150-160/);
     assert.throws(() => shortlistPage(seedWith((seed) => { seed.metaDescription = seed.metaDescription.replace(/[,.]/, '\u2014'); })), /dash/);
     assert.throws(() => shortlistPage(seedWith((seed) => { seed.entries[1].pricing.cell = '$65,000/yr'; })), /published/);
-    assert.throws(() => shortlistPage(seedWith((seed) => { seed.entries.reverse(); })), /Penoptes/);
+    assert.throws(() => shortlistPage(seedWith((seed) => { seed.entries.reverse(); })), /Panoptes/);
     assert.throws(() => shortlistPage(seedWith((seed) => { seed.useCases.pop(); })), /use case/i);
     assert.throws(() => shortlistPage(seedWith((seed) => { seed.intro = `${seed.intro} ${'word '.repeat(60)}`; })), /95 words/);
   });
 
   it('rejects price claims the brief does not allow', () => {
-    const published = (seed) => seed.entries.find((entry) => entry.name !== 'Penoptes' && entry.pricing.published);
+    const published = (seed) => seed.entries.find((entry) => entry.name !== 'Panoptes' && entry.pricing.published);
     const unpublished = (seed) => seed.entries.find((entry) => !entry.pricing.published);
     assert.throws(() => shortlistPage(seedWith((seed) => { published(seed).pricing.sources = []; })), /cited (price )?source/);
     assert.throws(() => shortlistPage(seedWith((seed) => { published(seed).pricing.sources[0].url = 'http://example.com/pricing'; })), /https URL/);
     assert.throws(() => shortlistPage(seedWith((seed) => { unpublished(seed).pricing.offers = []; })), /offers/);
     assert.throws(() => shortlistPage(seedWith((seed) => { unpublished(seed).pricing.sources = []; })), /in prose without a cited price source/);
-    assert.throws(() => shortlistPage(seedWith((seed) => { seed.entries[0].paragraphs[0] += ' Pro costs $1.99/mo.'; })), /Penoptes prose prices/);
+    assert.throws(() => shortlistPage(seedWith((seed) => { seed.entries[0].paragraphs[0] += ' Pro costs $1.99/mo.'; })), /Panoptes prose prices/);
     const recordedFuture = (seed) => seed.entries.find((entry) => entry.name === 'Recorded Future');
     // #11144: one unrelated source must not cover every amount an entry prints.
     assert.throws(
@@ -365,7 +365,7 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
       () => shortlistPage(seedWith((seed) => { recordedFuture(seed).pricing.sources[0].amounts.push('$1,234'); })),
       /Recorded Future source "Vendr Recorded Future benchmark" lists \$1,234, which the entry does not print/,
     );
-    // A Penoptes catalog price is USD; the same digits in pounds are not a catalog price.
+    // A Panoptes catalog price is USD; the same digits in pounds are not a catalog price.
     assert.throws(
       () => shortlistPage(seedWith((seed) => { recordedFuture(seed).paragraphs[1] += ' A reseller adds a £39.99 fee.'; })),
       /Recorded Future quotes £39.99 with no source that cites them/,
@@ -386,7 +386,7 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
       () => shortlistPage(seedWith((seed) => { dataminr(seed).paragraphs[1] += ' One reseller quoted $1,234, then withdrew it.'; })),
       /Dataminr quotes \$1,234 with no source that cites them/,
     );
-    // A competitor price equal to a Penoptes catalog price still needs a source.
+    // A competitor price equal to a Panoptes catalog price still needs a source.
     assert.throws(
       () => shortlistPage(seedWith((seed) => { dataminr(seed).paragraphs[1] += ' A starter alert pack costs $99.99 a month.'; })),
       /Dataminr quotes \$99.99 with no source that cites them/,
@@ -400,13 +400,13 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
       );
     }
     assert.throws(() => shortlistPage(seedWith((seed) => { delete seed.pricesCheckedOn; })), /pricesCheckedOn/);
-    // Naming Penoptes earlier in the sentence does not exempt a rival's price.
+    // Naming Panoptes earlier in the sentence does not exempt a rival's price.
     assert.throws(
-      () => shortlistPage(seedWith((seed) => { dataminr(seed).paragraphs[1] += ' Unlike Penoptes, Dataminr sells a $99.99 add-on.'; })),
+      () => shortlistPage(seedWith((seed) => { dataminr(seed).paragraphs[1] += ' Unlike Panoptes, Dataminr sells a $99.99 add-on.'; })),
       /Dataminr quotes \$99.99 with no source that cites them/,
     );
     assert.throws(
-      () => shortlistPage(seedWith((seed) => { seed.faqs[0][1] += ' Unlike Penoptes, Crisis24 charges $39.99 per alert.'; })),
+      () => shortlistPage(seedWith((seed) => { seed.faqs[0][1] += ' Unlike Panoptes, Crisis24 charges $39.99 per alert.'; })),
       /page prose quotes \$39.99, which no entry source or catalog price covers/,
     );
     // Use-case labels render as link text, so their amounts are checked too.
@@ -414,10 +414,10 @@ describe('the 2026 buyer\'s shortlist page contract', () => {
       () => shortlistPage(seedWith((seed) => { seed.useCases[0].useCase += ' ($12,345/mo)'; })),
       /page prose quotes \$12,345, which no entry source or catalog price covers/,
     );
-    // A use-case row Penoptes wins still holds its runner-up to a cited source.
+    // A use-case row Panoptes wins still holds its runner-up to a cited source.
     assert.throws(
       () => shortlistPage(seedWith((seed) => {
-        const row = seed.useCases.find((candidate) => candidate.recommended.startsWith('Penoptes'));
+        const row = seed.useCases.find((candidate) => candidate.recommended.startsWith('Panoptes'));
         row.runnerUp = 'Liveuamap PRO at $49.99';
       })),
       /page prose quotes \$49.99, which no entry source or catalog price covers/,

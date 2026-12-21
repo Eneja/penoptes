@@ -96,7 +96,7 @@ describe('Times of India licensed India feed', () => {
     assert.ok(entry, `attribution manifest missing ${HOST}`);
     assert.equal(entry.provider, SOURCE);
     assert.equal(entry.status, 'reviewed');
-    assert.match(entry.license, /Penoptes agreement/);
+    assert.match(entry.license, /Panoptes agreement/);
     assert.equal(entry.attribution, `Credit ${SOURCE} and link to the original item.`);
     assert.deepEqual(
       entry.references.map((reference) => reference.path).sort(),

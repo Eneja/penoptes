@@ -143,7 +143,7 @@ describe('open data chokepoint handler', () => {
   const realFetch = globalThis.fetch;
   const env = { url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN };
   const get = (file, method = 'GET') =>
-    handler(new Request(`https://app.penoptes.space/api/open-data-chokepoints?file=${encodeURIComponent(file)}`, { method }));
+    handler(new Request(`https://app.panoptes.space/api/open-data-chokepoints?file=${encodeURIComponent(file)}`, { method }));
 
   before(() => {
     process.env.UPSTASH_REDIS_REST_URL = UPSTASH_URL;

@@ -137,16 +137,16 @@ describe('api/notion/oauth/callback', () => {
   it('exchanges code with Basic auth, auto-selects duplicated_template_id, stores tokens, and queues welcome', async () => {
     process.env.NOTION_CLIENT_ID = 'notion-cid';
     process.env.NOTION_CLIENT_SECRET = 'notion-csec';
-    process.env.NOTION_REDIRECT_URI = 'https://penoptes.space/api/notion/oauth/callback';
+    process.env.NOTION_REDIRECT_URI = 'https://panoptes.space/api/notion/oauth/callback';
     process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.test';
     process.env.UPSTASH_REDIS_REST_TOKEN = 'upstash-token';
     process.env.CONVEX_SITE_URL = 'https://convex.test';
     process.env.CONVEX_TENANT_RELAY_SECRET = 'relay-secret';
     process.env.NOTIFICATION_ENCRYPTION_KEY = KEY_B64;
 
-    const startReq = new Request('https://penoptes.space/api/notion/oauth/start', {
+    const startReq = new Request('https://panoptes.space/api/notion/oauth/start', {
       method: 'POST',
-      headers: { Origin: 'https://penoptes.space', Host: 'penoptes.space' },
+      headers: { Origin: 'https://panoptes.space', Host: 'panoptes.space' },
     });
     const oauthState = await createChannelOAuthState('notion', startReq, 'user_notion_1');
     const cookieName = JSON.parse(oauthState.record).cookieName as string;
@@ -189,7 +189,7 @@ describe('api/notion/oauth/callback', () => {
         return Response.json({
           object: 'page',
           id: PAGE_ID,
-          properties: { title: { type: 'title', title: [{ plain_text: 'Penoptes Briefs' }] } },
+          properties: { title: { type: 'title', title: [{ plain_text: 'Panoptes Briefs' }] } },
         });
       }
       if (url === 'https://convex.test/relay/notification-channels') {
@@ -201,7 +201,7 @@ describe('api/notion/oauth/callback', () => {
 
     const mod = await import(`../api/notion/oauth/callback.ts?test=${Date.now()}`);
     const waited: Promise<unknown>[] = [];
-    const req = new Request('https://penoptes.space/api/notion/oauth/callback?code=auth_code&state=state123456789012345678901', {
+    const req = new Request('https://panoptes.space/api/notion/oauth/callback?code=auth_code&state=state123456789012345678901', {
       headers: {
         Cookie: `${cookieName}=${oauthState.bindValue}`,
         'x-forwarded-for': '203.0.113.10',
@@ -227,7 +227,7 @@ describe('api/notion/oauth/callback', () => {
     const V1_KEY = Buffer.alloc(32, 9).toString('base64');
     process.env.NOTION_CLIENT_ID = 'notion-cid';
     process.env.NOTION_CLIENT_SECRET = 'notion-csec';
-    process.env.NOTION_REDIRECT_URI = 'https://penoptes.space/api/notion/oauth/callback';
+    process.env.NOTION_REDIRECT_URI = 'https://panoptes.space/api/notion/oauth/callback';
     process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.test';
     process.env.UPSTASH_REDIS_REST_TOKEN = 'upstash-token';
     process.env.CONVEX_SITE_URL = 'https://convex.test';
@@ -235,9 +235,9 @@ describe('api/notion/oauth/callback', () => {
     process.env.NOTIFICATION_ENCRYPTION_KEY = KEY_B64;
     process.env.ENCRYPTION_KEY_V1 = V1_KEY;
 
-    const startReq = new Request('https://penoptes.space/api/notion/oauth/start', {
+    const startReq = new Request('https://panoptes.space/api/notion/oauth/start', {
       method: 'POST',
-      headers: { Origin: 'https://penoptes.space', Host: 'penoptes.space' },
+      headers: { Origin: 'https://panoptes.space', Host: 'panoptes.space' },
     });
     const oauthState = await createChannelOAuthState('notion', startReq, 'user_notion_v1');
     const cookieName = JSON.parse(oauthState.record).cookieName as string;
@@ -276,7 +276,7 @@ describe('api/notion/oauth/callback', () => {
     }) as typeof fetch;
 
     const mod = await import(`../api/notion/oauth/callback.ts?test=${Date.now()}-v1`);
-    const req = new Request('https://penoptes.space/api/notion/oauth/callback?code=auth_code&state=state123456789012345678902', {
+    const req = new Request('https://panoptes.space/api/notion/oauth/callback?code=auth_code&state=state123456789012345678902', {
       headers: { Cookie: `${cookieName}=${oauthState.bindValue}`, 'x-forwarded-for': '203.0.113.11' },
     });
     const res = await mod.default(req, { waitUntil: () => {} });
@@ -303,10 +303,10 @@ describe('api/notification-channels Notion actions', () => {
   }
 
   function makeReq(body: Record<string, unknown>): Request {
-    return new Request('https://penoptes.space/api/notification-channels', {
+    return new Request('https://panoptes.space/api/notification-channels', {
       method: 'POST',
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         Authorization: 'Bearer clerk-token',
         'Content-Type': 'application/json',
       },

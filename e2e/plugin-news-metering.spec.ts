@@ -116,7 +116,7 @@ async function installNewsHost(page: Page, deniedInitially = false, serverTools 
   await page.route('**/data/*.geojson', route => route.fulfill({ path: join(process.cwd(), 'public/data', new URL(route.request().url()).pathname.split('/').at(-1)!), headers: { 'Access-Control-Allow-Origin': '*' } }));
   await page.route('**/data/countries-*m.json', route => route.fulfill({ path: join(process.cwd(), 'public/data', new URL(route.request().url()).pathname.split('/').at(-1)!), headers: { 'Access-Control-Allow-Origin': '*' } }));
   await page.route('**/textures/**', route => route.fulfill({ path: join(process.cwd(), 'public/textures', new URL(route.request().url()).pathname.split('/').at(-1)!), headers: { 'Access-Control-Allow-Origin': '*' } }));
-  await page.route('**/news-host-test', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>News plugin metering acceptance</title><h1>Built news plugin — controlled host and data</h1><p>Checks rendering and request reuse. Does not test live OAuth, ChatGPT installation or source freshness.</p><iframe title="Penoptes news and maps" sandbox="allow-scripts" style="width:100%;height:1050px;border:0"></iframe>' }));
+  await page.route('**/news-host-test', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>News plugin metering acceptance</title><h1>Built news plugin — controlled host and data</h1><p>Checks rendering and request reuse. Does not test live OAuth, ChatGPT installation or source freshness.</p><iframe title="Panoptes news and maps" sandbox="allow-scripts" style="width:100%;height:1050px;border:0"></iframe>' }));
   await page.exposeFunction('newsHost', async (method: string, params: HostCall) => {
     methods.push(method);
     if (method === 'ui/initialize') return { hostCapabilities: { ...(serverTools ? { serverTools: {} } : {}), ...(modelContext ? { updateModelContext: {} } : {}) }, hostContext: { theme: 'dark' } };
@@ -147,7 +147,7 @@ async function installNewsHost(page: Page, deniedInitially = false, serverTools 
     throw new Error(`Unexpected tool: ${params.name}`);
   });
   await page.goto('/news-host-test');
-  const html = buildPluginShell({ origin: 'https://app.penoptes.space', entry: 'plugin.html', root: 'pluginRoot' });
+  const html = buildPluginShell({ origin: 'https://app.panoptes.space', entry: 'plugin.html', root: 'pluginRoot' });
   await page.evaluate(({ html, initialView }) => {
     const frame = document.querySelector('iframe')!;
     const host = (window as unknown as { newsHost: (method: string, params: object) => Promise<object> }).newsHost;

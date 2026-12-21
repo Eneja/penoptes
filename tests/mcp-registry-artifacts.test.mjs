@@ -56,7 +56,7 @@ describe('mcp registry publication artifacts', () => {
   });
 
   it('server.json stays in the app.worldmonitor namespace with the canonical remote', () => {
-    assert.equal(serverJson.name, 'space.penoptes/mcp');
+    assert.equal(serverJson.name, 'space.panoptes/mcp');
     assert.equal(serverJson.remotes.length, 1);
     assert.equal(serverJson.remotes[0].type, 'streamable-http');
     assert.equal(
@@ -64,7 +64,7 @@ describe('mcp registry publication artifacts', () => {
       serverCard.url,
       'registry remote must match the server card MCP endpoint',
     );
-    assert.equal(serverJson.websiteUrl, 'https://app.penoptes.space');
+    assert.equal(serverJson.websiteUrl, 'https://app.panoptes.space');
   });
 
   it('server.json version tracks the server card (bump both + republish on SERVER_VERSION change)', () => {
@@ -159,7 +159,7 @@ describe('mcp registry publication artifacts', () => {
       'a reworded description under a published version must fail in the PR, not in the publish job',
     );
     assert.throws(
-      () => buildMcpRegistryManifest({ ...serverJson, title: 'Penoptes MCP' }, serverCard, ledger),
+      () => buildMcpRegistryManifest({ ...serverJson, title: 'Panoptes MCP' }, serverCard, ledger),
       /published payload for version .* changed/,
       'every published field is pinned, not only the derived tool count',
     );
@@ -274,7 +274,7 @@ describe('mcp registry publication artifacts', () => {
       'Node 24 must be pinned before the registry manifest generator runs',
     );
     assert.match(stepNamed('Authenticate to MCP Registry').run, /login http/);
-    assert.match(stepNamed('Authenticate to MCP Registry').run, /--domain penoptes\.space/);
+    assert.match(stepNamed('Authenticate to MCP Registry').run, /--domain panoptes\.space/);
     // Run 43073409701 died on one 10s TLS handshake timeout to the registry; a
     // re-run succeeded. Both registry-facing steps must retry transient failures.
     for (const name of ['Authenticate to MCP Registry', 'Publish server']) {

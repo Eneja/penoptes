@@ -19,7 +19,7 @@
 
 export const ACQUISITION_COOKIE_NAME = 'wm-acq';
 export const ACQUISITION_TTL_MS = 90 * 24 * 60 * 60 * 1000;
-export const ACQUISITION_COOKIE_DOMAIN = 'penoptes.space';
+export const ACQUISITION_COOKIE_DOMAIN = 'panoptes.space';
 const MAX_TOKEN_LENGTH = 64;
 const MAX_PATH_LENGTH = 120;
 const PATH_PATTERN = /^\/[A-Za-z0-9/._~%-]*$/;

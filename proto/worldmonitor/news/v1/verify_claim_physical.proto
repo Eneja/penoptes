@@ -5,7 +5,7 @@ package worldmonitor.news.v1;
 import "buf/validate/validate.proto";
 import "sebuf/http/annotations.proto";
 
-// VerifyClaimPhysicalRequest supplies a claim to corroborate against live Penoptes physical sensors and media provenance.
+// VerifyClaimPhysicalRequest supplies a claim to corroborate against live Panoptes physical sensors and media provenance.
 message VerifyClaimPhysicalRequest {
   // Claim text or headline to verify, up to 300 characters.
   string claim = 1 [
@@ -65,7 +65,7 @@ message PhysicalSensorObservation {
   optional double distance_km = 5;
   // Cloud cover percentage [0, 100] when reported by optical orbital imagery.
   optional double cloud_cover_pct = 6;
-  // Underlying Penoptes cache key or upstream feed identifier.
+  // Underlying Panoptes cache key or upstream feed identifier.
   string source_key = 7;
   // Grounding evidence identifiers emitted by this modality.
   repeated string evidence_ids = 8;

@@ -1,5 +1,5 @@
 // NLWeb /ask endpoint (Microsoft NLWeb protocol, github.com/microsoft/NLWeb)
-// — natural-language queries over Penoptes's public agent surface.
+// — natural-language queries over Panoptes's public agent surface.
 //
 // Answers are the same honest, anonymous, quota-free material the A2A
 // concierge serves: the live MCP tool catalog (what tools/list publishes
@@ -33,9 +33,9 @@ const RATE_LIMIT_MAX = RATE_LIMIT_POLICY.limit;
 const RATE_LIMIT_WINDOW = RATE_LIMIT_POLICY.window;
 
 const NLWEB_VERSION = '0.1';
-const SITE = 'penoptes.space';
-const TOOLS_DOC_URL = 'https://app.penoptes.space/docs/mcp-tools-reference';
-const MCP_ENDPOINT = 'https://penoptes.space/mcp';
+const SITE = 'panoptes.space';
+const TOOLS_DOC_URL = 'https://app.panoptes.space/docs/mcp-tools-reference';
+const MCP_ENDPOINT = 'https://panoptes.space/mcp';
 const MAX_QUERY_CHARS = 2048;
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -82,24 +82,24 @@ export function buildResults(query: string): NlwebResult[] {
       documentation: TOOLS_DOC_URL,
       // The actionable endpoint: call the tool via MCP tools/call.
       url: MCP_ENDPOINT,
-      provider: { '@type': 'Organization', name: 'Penoptes', url: 'https://app.penoptes.space' },
+      provider: { '@type': 'Organization', name: 'Panoptes', url: 'https://app.panoptes.space' },
     },
   }));
   if (results.length === 0) {
     // Honest fallback: point the asker at the discovery surfaces instead of
     // fabricating a match.
     results.push({
-      url: 'https://penoptes.space/llms.txt',
-      name: 'Penoptes agent guidance (llms.txt)',
+      url: 'https://panoptes.space/llms.txt',
+      name: 'Panoptes agent guidance (llms.txt)',
       site: SITE,
       score: 0,
       description:
-        'No specific tool matched that query. Penoptes covers conflicts, sanctions, country risk, markets, commodities, energy, maritime/aviation activity, chokepoints, cyber threats, natural disasters, forecasts and prediction markets — start from the agent guidance, or issue tools/list on the MCP server for the full catalog.',
+        'No specific tool matched that query. Panoptes covers conflicts, sanctions, country risk, markets, commodities, energy, maritime/aviation activity, chokepoints, cyber threats, natural disasters, forecasts and prediction markets — start from the agent guidance, or issue tools/list on the MCP server for the full catalog.',
       schema_object: {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Penoptes',
-        url: 'https://app.penoptes.space',
+        name: 'Panoptes',
+        url: 'https://app.panoptes.space',
       },
     });
   }

@@ -1,12 +1,12 @@
 {
-  "$comment": "Sandbox fixture — a deterministic, schema-valid sample response derived from the published OpenAPI contract. No auth, no quota. Do not treat the payload as live data; call the production endpoint for real values. Guide: https://app.penoptes.space/docs/sandbox",
+  "$comment": "Sandbox fixture — a deterministic, schema-valid sample response derived from the published OpenAPI contract. No auth, no quota. Do not treat the payload as live data; call the production endpoint for real values. Guide: https://app.panoptes.space/docs/sandbox",
   "sandbox": true,
   "operation": {
     "operationId": "GetForecasts",
     "method": "GET",
     "path": "/api/forecast/v1/get-forecasts",
     "summary": "GetForecasts",
-    "productionUrl": "https://api.penoptes.space/api/forecast/v1/get-forecasts",
+    "productionUrl": "https://api.panoptes.space/api/forecast/v1/get-forecasts",
     "service": "ForecastService"
   },
   "request": {
@@ -63,7 +63,7 @@
                 "rounds": [
                   {}
                 ],
-                "summary": "Example Penoptes observation."
+                "summary": "Example Panoptes observation."
               }
             ],
             "changeItems": [

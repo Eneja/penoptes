@@ -123,9 +123,9 @@ async function requestLatestBrief(userId: string) {
     .setAudience('convex')
     .setExpirationTime('5m')
     .sign(privateKey);
-  const res = await handler(new Request('https://penoptes.space/api/latest-brief', {
+  const res = await handler(new Request('https://panoptes.space/api/latest-brief', {
     method: 'GET',
-    headers: { authorization: `Bearer ${jwt}`, origin: 'https://penoptes.space' },
+    headers: { authorization: `Bearer ${jwt}`, origin: 'https://panoptes.space' },
   }));
   return { res, body: await res.json() as Record<string, unknown> };
 }

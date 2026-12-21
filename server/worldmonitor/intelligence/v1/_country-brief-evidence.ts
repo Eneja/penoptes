@@ -1,4 +1,4 @@
-// Public-safe Penoptes data points the English country intel brief may
+// Public-safe Panoptes data points the English country intel brief may
 // cite (plan 2026-09-23-001, KTD2/KTD3/KTD5). Each item carries a `factText`
 // sentence stating exactly the values a claim citing it may use: the claim
 // validator grounds a claim against the fact texts it cites and nothing else,
@@ -80,7 +80,7 @@ const MARKETS_COUNTRY_INDEX_KEY = 'prediction:markets-country-index:v1';
 // The ~41 KB dashboard projection, not the 188 KB canonical key with dossiers.
 const FORECASTS_KEY = 'forecast:predictions-bootstrap:v1';
 
-const SITE_ORIGIN = 'https://app.penoptes.space';
+const SITE_ORIGIN = 'https://app.panoptes.space';
 export const FORECAST_SCORECARD_URL = `${SITE_ORIGIN}/accuracy/`;
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -271,7 +271,7 @@ function advisoryEvidence(raw: unknown, code: string, name: string, nowMs: numbe
     label: 'Travel advisory',
     value: label,
     // byCountry keeps the most severe level across the government feeds.
-    factText: `The most severe government travel advisory Penoptes tracks for ${name} is ${label}, as of ${formatDate(fetchedAt)}.`,
+    factText: `The most severe government travel advisory Panoptes tracks for ${name} is ${label}, as of ${formatDate(fetchedAt)}.`,
     asOf: new Date(fetchedAt).toISOString(),
   }];
 }
@@ -439,7 +439,7 @@ function chokepointEvidence(code: string, name: string, nowMs: number): Evidence
       kind: 'chokepoint',
       label: 'Chokepoint tracker',
       value: entry.displayName,
-      factText: `${entry.displayName} is a shipping chokepoint Penoptes tracks for ${name}.`,
+      factText: `${entry.displayName} is a shipping chokepoint Panoptes tracks for ${name}.`,
       // An editorial relation, not a measurement: dated to when it was read.
       asOf: new Date(nowMs).toISOString(),
       url: `${SITE_ORIGIN}/chokepoints/${chokepointTrackerSlug(entry.displayName)}/`,
@@ -495,9 +495,9 @@ function forecastEvidence(raw: unknown, code: string, name: string, nowMs: numbe
     const value = formatPercent(probability * 100);
     items.push({
       kind: 'forecast',
-      label: 'Penoptes forecast',
+      label: 'Panoptes forecast',
       value,
-      factText: `A Penoptes forecast related to ${name}, "${title}", gives a ${value} probability by ${formatDate(deadline)}, as of ${formatDate(generatedAt)}.`,
+      factText: `A Panoptes forecast related to ${name}, "${title}", gives a ${value} probability by ${formatDate(deadline)}, as of ${formatDate(generatedAt)}.`,
       asOf: new Date(generatedAt).toISOString(),
       url: FORECAST_SCORECARD_URL,
     });

@@ -126,7 +126,7 @@ const HAND_REFRESHED = {
 const FAILED_BEFORE_REFRESH = {
   conclusion: 'failure',
   createdAt: '2026-09-14T04:50:09Z',
-  url: 'https://github.com/Eneja/penoptes/actions/runs/34807475235',
+  url: 'https://github.com/Eneja/panoptes/actions/runs/34807475235',
 };
 
 describe('pulse freshness thresholds', () => {

@@ -8,7 +8,7 @@ import {
 } from "./index";
 
 export const DEFAULT_RAW_REPO_BASE =
-  "https://raw.githubusercontent.com/Eneja/penoptes/main";
+  "https://raw.githubusercontent.com/Eneja/panoptes/main";
 const GSC_UA = "worldmonitor-convex/1.0 (readout-gsc-snapshot)";
 
 export type RepoFileResult<T = Record<string, unknown>> =

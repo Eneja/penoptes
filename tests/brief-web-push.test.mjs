@@ -92,7 +92,7 @@ describe('push-handler.js — push event', () => {
     box.emit('push', pushEvent({
       title: 'Your brief is ready',
       body: 'Iran threatens Strait of Hormuz closure · 11 more threads',
-      url: 'https://penoptes.space/api/brief/user_abc/2026-04-18?t=xxx',
+      url: 'https://panoptes.space/api/brief/user_abc/2026-04-18?t=xxx',
       tag: 'brief_ready:user_abc',
       eventType: 'brief_ready',
     }));
@@ -121,7 +121,7 @@ describe('push-handler.js — push event', () => {
     assert.equal(box.shown[0].opts.requireInteraction, false);
   });
 
-  it('falls back to "Penoptes" title when payload omits it', () => {
+  it('falls back to "Panoptes" title when payload omits it', () => {
     const box = makeSwSandbox();
     loadHandlerInto(box);
     box.emit('push', pushEvent({ body: 'body only, no title' }));
@@ -158,7 +158,7 @@ describe('push-handler.js — notificationclick', () => {
   it('opens the target url when no existing window matches', async () => {
     const box = makeSwSandbox();
     loadHandlerInto(box);
-    const ev = notifClickEvent({ url: 'https://penoptes.space/api/brief/user_a/2026-04-18?t=abc' });
+    const ev = notifClickEvent({ url: 'https://panoptes.space/api/brief/user_a/2026-04-18?t=abc' });
     box.emit('notificationclick', ev);
     assert.equal(ev.closed, true);
     // Wait for the waitUntil chain
@@ -176,7 +176,7 @@ describe('push-handler.js — notificationclick', () => {
       navigate(url) { navigated = url; return Promise.resolve(); },
     });
     loadHandlerInto(box);
-    const ev = notifClickEvent({ url: 'https://penoptes.space/api/brief/u/d?t=t' });
+    const ev = notifClickEvent({ url: 'https://panoptes.space/api/brief/u/d?t=t' });
     box.emit('notificationclick', ev);
     for (const p of ev.waits) await p;
     assert.equal(focused, true);
@@ -201,13 +201,13 @@ describe('push-handler.js — notificationclick', () => {
 // The article must stay reachable, so an off-origin https link is kept and
 // opened in its OWN tab. What must never happen is navigating the
 // already-open dashboard tab there: that replaces a trusted surface with a
-// page Penoptes does not control (phishing pivot / tab-nabbing).
+// page Panoptes does not control (phishing pivot / tab-nabbing).
 // Relay-side scheme discipline: tests/notification-relay-push-click-origin.test.mjs.
 describe('push-handler.js — off-origin click targets', () => {
   const OFF_ORIGIN = [
     ['https://example.com/wm-verify-account', 'https://example.com/wm-verify-account'],
     ['//example.com/wm-verify-account', 'https://example.com/wm-verify-account'],
-    ['https://penoptes.space.evil.com/', 'https://penoptes.space.evil.com/'],
+    ['https://panoptes.space.evil.com/', 'https://panoptes.space.evil.com/'],
   ];
   // Not same-origin, not plain https, or carrying credentials purely to make a
   // hostile host read as ours — these can never become a navigation. Taken from
@@ -284,7 +284,7 @@ describe('push-handler.js — off-origin click targets', () => {
       navigate(url) { navigated = url; return Promise.resolve(); },
     });
     loadHandlerInto(box);
-    box.emit('push', pushEvent({ title: 't', url: 'https://penoptes.space/dashboard?x=1' }));
+    box.emit('push', pushEvent({ title: 't', url: 'https://panoptes.space/dashboard?x=1' }));
     assert.equal(box.shown[0].opts.data.url, `${box.origin}/dashboard?x=1`);
     const ev = notifClickEvent({ url: '/settings' });
     box.emit('notificationclick', ev);
@@ -375,7 +375,7 @@ describe('setWebPushChannelForUser endpoint dedupe', () => {
 
 // REGRESSION: the service worker must be origin-agnostic.
 //
-// The worker is served from app.penoptes.space and from five vertical
+// The worker is served from app.panoptes.space and from five vertical
 // subdomains; the apex only ever 301s. But the relay stamps apex-absolute URLs
 // into payloads, so an origin comparison classifies them cross-origin and opens
 // a duplicate tab instead of reusing the dashboard — the row PR #8384's own
@@ -396,7 +396,7 @@ describe('push-handler.js — origin-agnostic click targets', () => {
       const box = makeSwSandbox(origin);
       const client = addWindowClient(box);
       loadHandlerInto(box);
-      await clickNotification(box, { url: 'https://penoptes.space/dashboard' });
+      await clickNotification(box, { url: 'https://panoptes.space/dashboard' });
       assert.equal(box.opened, null, 'must not open a second tab');
       assert.ok(client.navigated, 'must navigate the open tab');
       assert.equal(
@@ -419,7 +419,7 @@ describe('push-handler.js — origin-agnostic click targets', () => {
       const box = makeSwSandbox(origin);
       const client = addWindowClient(box);
       loadHandlerInto(box);
-      await clickNotification(box, { url: `https://penoptes.space${brief}` });
+      await clickNotification(box, { url: `https://panoptes.space${brief}` });
       assert.equal(
         new URL(client.navigated, origin).href,
         `${origin}${brief}`,
@@ -467,7 +467,7 @@ describe('push-handler.js — origin-agnostic click targets', () => {
       const box = makeSwSandbox(PRIMARY_ORIGIN);
       const client = addWindowClient(box);
       loadHandlerInto(box);
-      await clickNotification(box, { url: 'https://penoptes.space/oauth/../dashboard' });
+      await clickNotification(box, { url: 'https://panoptes.space/oauth/../dashboard' });
       assert.equal(box.opened, null, 'a dot-segment escaping /oauth/ is not apex-served');
       assert.equal(client.navigated, `${PRIMARY_ORIGIN}/dashboard`);
     }
@@ -475,11 +475,11 @@ describe('push-handler.js — origin-agnostic click targets', () => {
       const box = makeSwSandbox(PRIMARY_ORIGIN);
       const client = addWindowClient(box);
       loadHandlerInto(box);
-      await clickNotification(box, { url: `https://penoptes.space${path}` });
+      await clickNotification(box, { url: `https://panoptes.space${path}` });
       assert.equal(client.navigated, null, `${path} must not be navigated onto www`);
       assert.equal(
         box.opened,
-        `https://penoptes.space${path}`,
+        `https://panoptes.space${path}`,
         `${path} is served on the apex and must keep it`,
       );
     }

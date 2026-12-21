@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Collect weekly Google AI Overview citation counts for penoptes.space from
+ * Collect weekly Google AI Overview citation counts for panoptes.space from
  * DataForSEO Labs (`ranked_keywords` filtered to `ai_overview_reference`),
  * reached through OpenSEO's MCP endpoint with an OpenSEO API key, and
  * write a dated JSON snapshot plus markdown summary beside the GSC, Bing, and
@@ -20,7 +20,7 @@
  *
  * When writing files, the newest earlier snapshot in the output directory is
  * the comparison: the snapshot records the change in cited searches and which
- * searches started or stopped citing penoptes.space since then.
+ * searches started or stopped citing panoptes.space since then.
  */
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -33,10 +33,10 @@ import { isMainModule } from './lib/main-module.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const OPENSEO_MCP_ENDPOINT = 'https://app.openseo.so/mcp';
-// The penoptes.space project in OpenSEO; an id, not a credential. Credits are
+// The panoptes.space project in OpenSEO; an id, not a credential. Credits are
 // billed to the organization the API key was created in.
 export const OPENSEO_PROJECT_ID = '140b42c8-0ec6-4457-8961-d2a44a4675c6';
-export const TARGET_DOMAIN = 'penoptes.space';
+export const TARGET_DOMAIN = 'panoptes.space';
 const LOCATION_CODE_US = 2840;
 const LANGUAGE_CODE = 'en';
 // OpenSEO's get_ranked_keywords returns up to 100 rows per call and accepts

@@ -248,7 +248,7 @@ export function buildEmbedMapUrl(
     variant?: EmbedVariant;
   } = {},
 ): string {
-  const url = new URL(baseUrl, 'https://app.penoptes.space');
+  const url = new URL(baseUrl, 'https://app.panoptes.space');
   const layerIds = state.layerIds ?? embedLayerIdsFromMapLayers(state.layers ?? mapLayersFromEmbedIds(DEFAULT_EMBED_LAYER_IDS));
   const center = normalizeCenter(state.center ?? DEFAULT_EMBED_CENTER);
   const zoom = Number.isFinite(state.zoom) ? clamp(state.zoom as number, 1, 10) : DEFAULT_EMBED_ZOOM;
@@ -280,7 +280,7 @@ export function buildEmbedPanelUrl(
   if (panel === 'map') {
     return buildEmbedMapUrl(baseUrl, state);
   }
-  const url = new URL(baseUrl, 'https://app.penoptes.space');
+  const url = new URL(baseUrl, 'https://app.panoptes.space');
   const theme = VALID_THEMES.has(state.theme as EmbedTheme) ? state.theme as EmbedTheme : DEFAULT_EMBED_THEME;
   const variant = VALID_VARIANTS.has(state.variant as EmbedVariant) ? state.variant as EmbedVariant : DEFAULT_EMBED_VARIANT;
   url.search = '';
@@ -354,11 +354,11 @@ export function embedLayerIdsFromMapLayers(layers: MapLayers): EmbedLayerId[] {
 export function buildEmbedIframeSnippet(url: string, options: { width?: string; height?: string } = {}): string {
   const width = sanitizeCssDimension(options.width ?? '100%');
   const height = sanitizePixelDimension(options.height ?? '420', 120, 1200);
-  return `<iframe src="${escapeAttribute(url)}" title="Penoptes live map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:${width};height:${height}px;border:0;display:block" allowfullscreen></iframe>`;
+  return `<iframe src="${escapeAttribute(url)}" title="Panoptes live map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:${width};height:${height}px;border:0;display:block" allowfullscreen></iframe>`;
 }
 
 export function buildWorldMonitorAttributionUrl(baseUrl: string, referrerHost: string | null): string {
-  const url = new URL(baseUrl, 'https://app.penoptes.space');
+  const url = new URL(baseUrl, 'https://app.panoptes.space');
   url.searchParams.set('utm_source', 'embed');
   url.searchParams.set('utm_medium', 'iframe');
   url.searchParams.set('utm_campaign', referrerHost ? referrerHost.slice(0, 80) : 'direct');

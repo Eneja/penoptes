@@ -30,7 +30,7 @@ plugins:
     opt:
       - format=json
 
-  # Unified bundle spanning all Penoptes services (sebuf >= 0.11.0).
+  # Unified bundle spanning all Panoptes services (sebuf >= 0.11.0).
   # Emits docs/api/worldmonitor.openapi.yaml alongside the per-service files.
   - local: protoc-gen-openapiv3
     out: ../docs/api
@@ -41,7 +41,7 @@ plugins:
       - bundle_output=worldmonitor.openapi.yaml
       - bundle_title=WorldMonitor API
       - bundle_version=1.0.0
-      - "bundle_description=Unified OpenAPI bundle spanning all Penoptes services. Versioning and deprecation policy: https://app.penoptes.space/api-versioning.md (HTML: https://app.penoptes.space/docs/api-versioning)"
-      - bundle_server=https://api.penoptes.space
+      - "bundle_description=Unified OpenAPI bundle spanning all Panoptes services. Versioning and deprecation policy: https://app.panoptes.space/api-versioning.md (HTML: https://app.panoptes.space/docs/api-versioning)"
+      - bundle_server=https://api.panoptes.space
       - bundle_contact_name=WorldMonitor
-      - bundle_contact_email=support@penoptes.space
+      - bundle_contact_email=support@panoptes.space

@@ -339,7 +339,7 @@ export function getBillingGateOverride(state: BillingUxState): BillingGateOverri
  * resolves the product from the live pricing catalog.
  */
 export function getReactivationHref(_planKey?: string | null): string {
-  // Penoptes has no paid plans; returning users enter an access code.
+  // Panoptes has no paid plans; returning users enter an access code.
   // Relative, because gate actions prefix this path with the web app origin.
   return '/access';
 }

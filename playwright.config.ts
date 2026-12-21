@@ -17,9 +17,9 @@ if (webMcpProduction) {
       'WM_WEBMCP_PRODUCTION=1 requires WM_REQUIRE_WEBMCP=1 so only the strict WebMCP smoke can target production.',
     );
   }
-  if (webMcpProductionUrl !== 'https://app.penoptes.space') {
+  if (webMcpProductionUrl !== 'https://app.panoptes.space') {
     throw new Error(
-      'WM_WEBMCP_PRODUCTION_URL must be https://app.penoptes.space for the bounded production smoke.',
+      'WM_WEBMCP_PRODUCTION_URL must be https://app.panoptes.space for the bounded production smoke.',
     );
   }
   if (!validWebMcpDeployedSha) {

@@ -16,12 +16,12 @@ Server-to-server callers (agents, scripts, SDKs) must present an API key in the 
 X-WorldMonitor-Key: wm_0123456789abcdef0123456789abcdef01234567
 ```
 
-Issue a key at https://app.penoptes.space/access and set `WM_API_KEY` to that key before running the example below.
+Issue a key at https://app.panoptes.space/access and set `WM_API_KEY` to that key before running the example below.
 
 ## Endpoint
 
 ```
-GET https://app.penoptes.space/api/unrest/v1/list-unrest-events
+GET https://app.panoptes.space/api/unrest/v1/list-unrest-events
 ```
 
 ## Parameters
@@ -75,7 +75,7 @@ START_MS=$(node -e 'console.log(Date.now() - 7 * 24 * 60 * 60 * 1000)')
 curl -s --get \
   -H "X-WorldMonitor-Key: $WM_API_KEY" \
   -H "User-Agent: worldmonitor-agent-skill/1.0" \
-  'https://app.penoptes.space/api/unrest/v1/list-unrest-events' \
+  'https://app.panoptes.space/api/unrest/v1/list-unrest-events' \
   --data-urlencode 'country=FR' \
   --data-urlencode "start=$START_MS" \
   | jq '.events[:10] | .[] | {title, city, eventType, severity, occurredAt}'
@@ -99,9 +99,9 @@ Use this skill for aggregate situational awareness and source-attributed reporti
 - For armed-conflict battle events and fatality bands, use `track-conflict-events`.
 - For broad news coverage about a protest topic, use `fetch-news-digest` or `GET /api/intelligence/v1/search-gdelt-documents`.
 - For Telegram OSINT chatter, use `GET /api/intelligence/v1/list-telegram-feed`.
-- Via MCP, use the unrest/conflict intelligence tools on `https://penoptes.space/mcp`.
+- Via MCP, use the unrest/conflict intelligence tools on `https://panoptes.space/mcp`.
 
 ## References
 
-- OpenAPI: https://app.penoptes.space/openapi.json - operation `ListUnrestEvents`.
-- Auth matrix: https://app.penoptes.space/docs/usage-auth
+- OpenAPI: https://app.panoptes.space/openapi.json - operation `ListUnrestEvents`.
+- Auth matrix: https://app.panoptes.space/docs/usage-auth

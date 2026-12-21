@@ -1,6 +1,6 @@
 ---
 title: "Capital Flows"
-description: "How Penoptes measures capital entering, leaving, and moving between ~230 economies using IMF balance-of-payments, portfolio, direct, and BIS data."
+description: "How Panoptes measures capital entering, leaving, and moving between ~230 economies using IMF balance-of-payments, portfolio, direct, and BIS data."
 ---
 
 _Methodology based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Published revisions are recorded in the [corrections log](/corrections)._
@@ -96,7 +96,7 @@ FDI positions are by *immediate* counterpart. Conduit economies carry large posi
 | `include_series` | Adds 12 quarters or 6 years of BOP flows per country. |
 
 ```bash
-curl -s "https://api.penoptes.space/api/economic/v1/get-capital-flows?country=DE&counterpart=JP" \
+curl -s "https://api.panoptes.space/api/economic/v1/get-capital-flows?country=DE&counterpart=JP" \
   -H "X-WorldMonitor-Key: $WM_KEY"
 ```
 

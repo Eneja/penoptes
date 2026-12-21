@@ -39,7 +39,7 @@ describe('getForecastScorecard market-alert read failure (#8867)', () => {
     }) as typeof fetch;
     console.error = () => {};
 
-    await getForecastScorecard({ request: new Request('https://penoptes.space/x'), pathParams: {}, headers: {} }, {});
+    await getForecastScorecard({ request: new Request('https://panoptes.space/x'), pathParams: {}, headers: {} }, {});
     for (let i = 0; i < 50 && events.length === 0; i += 1) await new Promise((resolve) => setTimeout(resolve, 10));
 
     assert.equal(events.length, 1);

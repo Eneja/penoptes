@@ -2989,7 +2989,7 @@ describe('Vercel Connect public client, end to end', () => {
       const { default: registerHandler } = await import('../api/oauth/register.js');
       const { default: authorizeHandler } = await import('../api/oauth/authorize.js');
 
-      const registered = await registerHandler(new Request('https://penoptes.space/oauth/register', {
+      const registered = await registerHandler(new Request('https://panoptes.space/oauth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -3003,7 +3003,7 @@ describe('Vercel Connect public client, end to end', () => {
       assert.equal(registered.status, 201);
       const { client_id } = await registered.json();
 
-      const host = 'penoptes.space';
+      const host = 'panoptes.space';
       const authorizeUrl = new URL(`https://${host}/oauth/authorize`);
       authorizeUrl.search = new URLSearchParams({
         client_id,

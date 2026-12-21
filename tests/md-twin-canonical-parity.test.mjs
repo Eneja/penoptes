@@ -17,7 +17,7 @@ import { load } from 'js-yaml';
 import { buildMarkdownTwinResponse } from '../api/_md-url-twin.ts';
 import { declaredHtmlCanonical, pageCanonicalUrl } from '../shared/page-canonical.js';
 
-const ORIGIN = 'https://app.penoptes.space';
+const ORIGIN = 'https://app.panoptes.space';
 const root = new URL('../', import.meta.url);
 
 function sitemapPages() {
@@ -115,7 +115,7 @@ describe('markdown twin canonical parity', () => {
 
 describe('shared page canonical helper', () => {
   it('reads the declared canonical whatever the attribute order or quoting', () => {
-    assert.equal(declaredHtmlCanonical('<link rel="canonical" href="https://app.penoptes.space/a/">'), 'https://app.penoptes.space/a/');
+    assert.equal(declaredHtmlCanonical('<link rel="canonical" href="https://app.panoptes.space/a/">'), 'https://app.panoptes.space/a/');
     assert.equal(declaredHtmlCanonical("<link href='/b/' rel='canonical' />"), '/b/');
     assert.equal(declaredHtmlCanonical('<link rel=canonical href=/c/>'), '/c/');
     assert.equal(declaredHtmlCanonical('<link rel="alternate" href="/x">'), null);
@@ -142,8 +142,8 @@ describe('shared page canonical helper', () => {
   });
 
   it('preserves the accepted canonical origin while removing query and fragment', () => {
-    assert.equal(pageCanonicalUrl('https://tech.penoptes.space/agent/', `${ORIGIN}/agent/?utm_source=a#tools`), `${ORIGIN}/agent/`);
-    assert.equal(pageCanonicalUrl(`${ORIGIN}/x`, 'https://penoptes.space/x/'), 'https://penoptes.space/x/');
+    assert.equal(pageCanonicalUrl('https://tech.panoptes.space/agent/', `${ORIGIN}/agent/?utm_source=a#tools`), `${ORIGIN}/agent/`);
+    assert.equal(pageCanonicalUrl(`${ORIGIN}/x`, 'https://panoptes.space/x/'), 'https://panoptes.space/x/');
   });
 });
 
@@ -151,7 +151,7 @@ describe('canonical parity with the real agent HTML page', () => {
   const html = readFileSync(new URL('public/agent/index.html', root), 'utf8');
   const canonical = `${ORIGIN}/agent/`;
 
-  for (const origin of [ORIGIN, 'https://tech.penoptes.space']) {
+  for (const origin of [ORIGIN, 'https://tech.panoptes.space']) {
     for (const method of ['GET', 'HEAD']) {
       for (const representation of ['html', 'markdown']) {
         it(`${origin} ${method} with ${representation} sibling preserves the HTML declaration`, async () => {
@@ -164,7 +164,7 @@ describe('canonical parity with the real agent HTML page', () => {
               fetchCount += 1;
               const markdown = representation === 'markdown'
                 && new Headers(init?.headers).get('accept').startsWith('text/markdown');
-              const body = markdown ? '# Penoptes for AI agents\n' : html;
+              const body = markdown ? '# Panoptes for AI agents\n' : html;
               return new Response(init?.method === 'HEAD' ? null : body, {
                 headers: { 'content-type': markdown ? 'text/markdown' : 'text/html' },
               });

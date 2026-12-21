@@ -25,7 +25,7 @@ message FujairahCall {
   double lat = 8;
   // Longitude in WGS84 decimal degrees.
   double lon = 9;
-  // True when matched against Penoptes OFAC/EU/UK/UN sanctions index.
+  // True when matched against Panoptes OFAC/EU/UK/UN sanctions index.
   bool sanctioned = 10;
   // Call lifecycle status (e.g. loading, departed).
   string status = 11;
@@ -51,7 +51,7 @@ message GulfStsTransfer {
   double lat = 8;
   // Transfer longitude in WGS84 decimal degrees.
   double lon = 9;
-  // True when either vessel matched Penoptes OFAC/EU/UK/UN sanctions index.
+  // True when either vessel matched Panoptes OFAC/EU/UK/UN sanctions index.
   bool sanctioned = 10;
   // Transfer status (e.g. active, completed).
   string status = 11;
@@ -79,7 +79,7 @@ message StraitCrossing {
   double gap_hours = 9;
   // Estimated oil barrels carried (0 for non-oil vessels).
   int32 est_barrels = 10;
-  // True when matched against Penoptes OFAC/EU/UK/UN sanctions index.
+  // True when matched against Panoptes OFAC/EU/UK/UN sanctions index.
   bool sanctioned = 11;
   // Crossing timestamp in ISO-8601 UTC.
   string timestamp = 12;

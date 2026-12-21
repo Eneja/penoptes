@@ -1,6 +1,6 @@
 // App-serving hosts only; sibling vendor hosts do not inherit browser trust.
 // Keep aligned with convex/payments/returnUrlOrigin.ts and CORS parity tests.
-const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
+const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?panoptes\.space$/;
 const MAX_ORIGIN_BYTES = 300;
 const ORIGIN_ENCODER = new TextEncoder();
 
@@ -46,14 +46,14 @@ const EXPOSED_HEADERS = [
   'Idempotency-Key',
   'Idempotent-Replayed',
   // Poll URL on a gateway 202 Accepted async job (#4810). The Worker stamps
-  // this list over every api.penoptes.space response, so it must be here
+  // this list over every api.panoptes.space response, so it must be here
   // for browser agents to read it, not only in server/cors.ts.
   'Location',
   // Billing-verification denials (server/_shared/entitlement-check.ts) carry
   // the reason here alongside `Retry-After`. Docs advertise the header
   // (docs/usage-errors.mdx) but it was not exposed, so a cross-origin browser
   // client — the Tauri desktop shell, widget embeds, anything on
-  // api.penoptes.space — could not read it and had to parse `code` from the
+  // api.panoptes.space — could not read it and had to parse `code` from the
   // body to tell a retryable verification blip from a terminal lapse (#5622).
   'X-Billing-Verification',
   // IETF RateLimit fields (draft-ietf-httpapi-ratelimit-headers): RateLimit-Policy
@@ -99,7 +99,7 @@ function stripTrailingDnsDots(hostname) {
 
 /**
  * Browsers occasionally emit the FQDN form of a hostname (trailing DNS dot),
- * e.g. `https://tech.penoptes.space.`. Allowlist patterns are anchored at `$`,
+ * e.g. `https://tech.panoptes.space.`. Allowlist patterns are anchored at `$`,
  * so that form would otherwise be refused even though it is first-party (#6411).
  * Normalize only for matching; callers still echo the raw Origin into ACAO
  * because browsers compare ACAO to the request Origin byte-for-byte.
@@ -118,10 +118,10 @@ function originForAllowlistMatch(origin) {
 }
 
 /**
- * Google Translate rewrites `https://app.penoptes.space` to
- * `https://app-penoptes-space.translate.goog` (`.` → `-`, and literal `-` →
+ * Google Translate rewrites `https://app.panoptes.space` to
+ * `https://app-panoptes-space.translate.goog` (`.` → `-`, and literal `-` →
  * `--`). Suffix-matching the encoded label would admit
- * `evil--penoptes-space.translate.goog` (`evil-penoptes.space`). Decode
+ * `evil--panoptes-space.translate.goog` (`evil-panoptes.space`). Decode
  * first, then require the reconstructed host to be an enumerated app host (#6411 review).
  */
 function isWorldMonitorGoogleTranslateOrigin(origin) {
@@ -165,7 +165,7 @@ function isAllowedOrigin(origin) {
 
 export function getCorsHeaders(req, methods = 'GET, OPTIONS') {
   const origin = req.headers.get('origin') || '';
-  const allowOrigin = isAllowedOrigin(origin) ? origin : 'https://penoptes.space';
+  const allowOrigin = isAllowedOrigin(origin) ? origin : 'https://panoptes.space';
   return {
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Credentials': 'true',
@@ -180,7 +180,7 @@ export function getCorsHeaders(req, methods = 'GET, OPTIONS') {
 /**
  * CORS headers for an explicit origin refusal.
  *
- * `getCorsHeaders` falls back to `https://penoptes.space` for disallowed
+ * `getCorsHeaders` falls back to `https://panoptes.space` for disallowed
  * origins, which makes a 403 opaque to the calling browser (same class of blind
  * spot as WORLDMONITOR-WG: the client cannot tell "refused" from "never
  * arrived"). Echo the request Origin with credentials so a credentials:include
@@ -188,13 +188,13 @@ export function getCorsHeaders(req, methods = 'GET, OPTIONS') {
  * successful authenticated responses (#6411).
  *
  * Preflight (OPTIONS) for disallowed origins must also use these headers (or
- * the browser never sends the POST). On api.penoptes.space the Cloudflare
+ * the browser never sends the POST). On api.panoptes.space the Cloudflare
  * Worker mirrors this: echo on OPTIONS / denial statuses, allowlist on success.
  */
 export function getOriginDeniedCorsHeaders(req, methods = 'GET, OPTIONS') {
   const origin = req.headers.get('origin') || '';
   return {
-    'Access-Control-Allow-Origin': origin || 'https://penoptes.space',
+    'Access-Control-Allow-Origin': origin || 'https://panoptes.space',
     'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods': methods,
     'Access-Control-Allow-Headers': ALLOWED_HEADERS,

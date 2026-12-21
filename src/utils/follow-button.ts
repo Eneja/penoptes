@@ -101,7 +101,7 @@ type UpgradeTrigger = (source: string) => void;
  * route exists (#5911). Never throws.
  */
 function openProPricingPage(): void {
-  void openExternalUrl(`https://app.penoptes.space/access`).catch(() => {
+  void openExternalUrl(`https://app.panoptes.space/access`).catch(() => {
     /* swallow — non-browser env, or the OS opener refused */
   });
 }

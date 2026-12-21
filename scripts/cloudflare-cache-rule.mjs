@@ -10,7 +10,7 @@
  * on 14/14 sampled routes, and CrUX TTFB sat flat at ~725 ms across 25 windows.
  *
  * The cause is a zone cache rule, "Bypass cache - WWW documents", that sets
- * `cache: false` for every extensionless/HTML path on app.penoptes.space. Once
+ * `cache: false` for every extensionless/HTML path on app.panoptes.space. Once
  * a cache rule declares a response ineligible, origin cache headers get no vote,
  * so no vercel.json change can reach this. The zone already contains the shape of
  * the answer: "WWW entry HTML - use origin CDN cache headers" sits after the
@@ -96,7 +96,7 @@
  *   node scripts/cloudflare-cache-rule.mjs --apply   # idempotent upsert into the zone
  *
  * `--check` and `--apply` need `CLOUDFLARE_API_TOKEN` carrying **Zone > Cache
- * Rules > Edit on penoptes.space**. That is NOT the `CLOUDFLARE_API_TOKEN`
+ * Rules > Edit on panoptes.space**. That is NOT the `CLOUDFLARE_API_TOKEN`
  * .github/workflows/deploy-worker.yml uses: that secret is scoped to Workers
  * Scripts:Edit + Workers Routes:Edit (see its header comment) and will fail here.
  * Wiring this into CI means provisioning a separate, cache-rules-scoped token.
@@ -118,10 +118,10 @@ import agentRequestPolicy from '../shared/agent-request-policy.json' with { type
 
 const CLOUDFLARE_API = 'https://api.cloudflare.com/client/v4';
 
-const ZONE_NAME = 'penoptes.space';
+const ZONE_NAME = 'panoptes.space';
 
 /** Apex and the variant subdomains serve different documents from these paths. */
-export const CORPUS_HOST = 'app.penoptes.space';
+export const CORPUS_HOST = 'app.panoptes.space';
 
 /**
  * The document families the rule claims by prefix. The corpus families are the
@@ -536,7 +536,7 @@ function stableStringify(value) {
 }
 
 /** Identifies this caller in Cloudflare's audit log; AGENTS.md requires it on server-side fetches. */
-const USER_AGENT = 'Penoptes Cloudflare Cache Rule/1.0';
+const USER_AGENT = 'Panoptes Cloudflare Cache Rule/1.0';
 
 /** Matches the ceiling scripts/_kv-storage.mjs uses for its Cloudflare API writes. */
 const REQUEST_TIMEOUT_MS = 15_000;

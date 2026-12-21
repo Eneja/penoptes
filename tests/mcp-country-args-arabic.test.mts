@@ -244,7 +244,7 @@ describe('MCP tools accept Arabic country arguments end to end', () => {
   }
 
   async function callTool(tool: string, params: Record<string, unknown>) {
-    const request = new Request('https://penoptes.space/mcp', {
+    const request = new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': ENV_KEY },
       body: JSON.stringify(callBody(tool, params, 1)),
@@ -316,7 +316,7 @@ describe('MCP tools accept Arabic country arguments end to end', () => {
 describe('tools that resolve the country themselves accept Arabic names', () => {
   const originalFetch = globalThis.fetch;
   const CTX = { kind: 'env_key', apiKey: 'fixture-key' } as const;
-  const BASE = 'https://app.penoptes.space';
+  const BASE = 'https://app.panoptes.space';
   const tool = (name: string) => {
     const found = TOOL_REGISTRY.find((t) => t.name === name);
     assert.ok(found, `missing tool ${name}`);
@@ -372,7 +372,7 @@ describe('analyze_news_headlines returns Arabic summaries on request', () => {
         sent = JSON.parse(String(init?.body));
         return Response.json({ summary: 'ملخص', status: 'success' });
       };
-      await tool._execute!({ headlines: ['Gulf talks resume', 'Oil prices rise'], lang }, 'https://app.penoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined);
+      await tool._execute!({ headlines: ['Gulf talks resume', 'Oil prices rise'], lang }, 'https://app.panoptes.space', { kind: 'env_key', apiKey: 'fixture-key' }, undefined);
       assert.equal(sent.mode, 'brief');
       assert.equal(sent.lang, 'ar');
     });
@@ -391,7 +391,7 @@ describe('analyze_news_headlines returns Arabic summaries on request', () => {
 describe('country tools that accepted only ISO-2 resolve names through the shared resolver', () => {
   const originalFetch = globalThis.fetch;
   const CTX = { kind: 'env_key', apiKey: 'fixture-key' } as const;
-  const BASE = 'https://app.penoptes.space';
+  const BASE = 'https://app.panoptes.space';
   const tool = (name: string) => {
     const found = TOOL_REGISTRY.find((t) => t.name === name);
     assert.ok(found, `missing tool ${name}`);
@@ -516,7 +516,7 @@ describe('get_resilience_indicators accepts Arabic names end to end', () => {
   }
 
   async function callTool(params: Record<string, unknown>) {
-    const request = new Request('https://penoptes.space/mcp', {
+    const request = new Request('https://panoptes.space/mcp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': ENV_KEY },
       body: JSON.stringify(callBody('get_resilience_indicators', params, 1)),

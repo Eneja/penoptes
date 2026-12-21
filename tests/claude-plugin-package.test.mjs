@@ -65,7 +65,7 @@ describe('claude-plugin bundle', () => {
   it('declares exactly the connector URL the MCP registry publishes', () => {
     const mcp = JSON.parse(readFileSync(join(PLUGIN, '.mcp.json'), 'utf8'));
     const registryRemote = JSON.parse(readFileSync(join(ROOT, 'server.json'), 'utf8')).remotes[0].url;
-    assert.deepEqual(mcp, { mcpServers: { penoptes: { type: 'http', url: registryRemote } } });
+    assert.deepEqual(mcp, { mcpServers: { panoptes: { type: 'http', url: registryRemote } } });
   });
 
   it('ships only manifest, connector config, README, icon and skills', () => {

@@ -59,14 +59,14 @@ function installTracker(): Umami {
 }
 
 function trackerScriptsAppended(spy: { mock: { calls: unknown[][] } }): number {
-  return spy.mock.calls.filter(([node]) => (node as HTMLScriptElement).src?.includes('abacus.penoptes.space')).length;
+  return spy.mock.calls.filter(([node]) => (node as HTMLScriptElement).src?.includes('abacus.panoptes.space')).length;
 }
 
 describe('product analytics opt-out', () => {
   let appendSpy: { mock: { calls: unknown[][] } };
 
   beforeEach(() => {
-    // Penoptes loads analytics only when the deployment opts in.
+    // Panoptes loads analytics only when the deployment opts in.
     vi.stubEnv('VITE_ANALYTICS_ENABLED', 'true');
     localStorage.clear();
     appendSpy = vi.spyOn(document.head, 'appendChild').mockImplementation((node) => node);
@@ -274,7 +274,7 @@ describe('product analytics opt-out', () => {
       restoreFinished('user_1');
       await vi.waitFor(() => expect(vercelInject).toHaveBeenCalledTimes(1));
       const { beforeSend } = vercelInject.mock.calls[0]![0] as { beforeSend: (event: { type: string; url: string }) => unknown };
-      expect(beforeSend({ type: 'pageview', url: 'https://app.penoptes.space/dashboard' })).toBeNull();
+      expect(beforeSend({ type: 'pageview', url: 'https://app.panoptes.space/dashboard' })).toBeNull();
     });
 
     function cloudPrefsApplied(keys: string[]): void {

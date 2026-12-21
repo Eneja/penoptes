@@ -98,7 +98,7 @@ function activeWarsSource(activeWars) {
 
 export const MILITARY_AIR_CREDIT = 'adsb.lol (ODbL, https://adsb.lol/) and Wingbits';
 
-export const MILITARY_AIR_DEFINITION = 'It counts aircraft whose transponder address adsb.lol lists as military, plus Wingbits tracks that Penoptes matches to a military address block or call sign. Aircraft flying with transponders switched off or beyond receiver range are not counted, and the figure is one instant: it rises and falls through the day.';
+export const MILITARY_AIR_DEFINITION = 'It counts aircraft whose transponder address adsb.lol lists as military, plus Wingbits tracks that Panoptes matches to a military address block or call sign. Aircraft flying with transponders switched off or beyond receiver range are not counted, and the figure is one instant: it rises and falls through the day.';
 
 /**
  * The pulse's global military air reading with its instant split out, or null
@@ -149,7 +149,7 @@ export const ANSWER_FACTS = Object.freeze([
       const countries = activeWars.countryCount;
       return {
         value: `${plural(conflicts, 'armed conflict')} in ${plural(countries, 'country', 'countries')}`,
-        sentence: `In ${activeWars.monthLabel}, the latest month of UCDP conflict data, Penoptes counts ${plural(conflicts, 'armed conflict')} across ${plural(countries, 'country', 'countries')} that each recorded at least ${activeWars.threshold} deaths in fighting with a government on at least one side.`,
+        sentence: `In ${activeWars.monthLabel}, the latest month of UCDP conflict data, Panoptes counts ${plural(conflicts, 'armed conflict')} across ${plural(countries, 'country', 'countries')} that each recorded at least ${activeWars.threshold} deaths in fighting with a government on at least one side.`,
         asOf: activeWars.referenceMonth,
         source: activeWarsSource(activeWars),
         definition: ACTIVE_WARS_DEFINITION,
@@ -168,9 +168,9 @@ export const ANSWER_FACTS = Object.freeze([
       if (reading === null || portwatchDay === null) return null;
       return {
         value: `${reading.traffic}, ships at ${reading.share} of normal`,
-        sentence: `${reading.traffic}: ships through the Strait of Hormuz averaged ${reading.share} of their year-earlier level in the seven days to ${reading.day} (IMF PortWatch). Penoptes's disruption score is ${reading.score}/100 (${reading.band}).`,
+        sentence: `${reading.traffic}: ships through the Strait of Hormuz averaged ${reading.share} of their year-earlier level in the seven days to ${reading.day} (IMF PortWatch). Panoptes's disruption score is ${reading.score}/100 (${reading.band}).`,
         asOf: portwatchDay,
-        source: `IMF PortWatch; Penoptes score ${reading.score}/100 ${reading.band}`,
+        source: `IMF PortWatch; Panoptes score ${reading.score}/100 ${reading.band}`,
         definition: `The share is the PortWatch seven-day average of daily transits against the daily average for the twelve months that ended a year earlier: ${TRAFFIC_BAND_DEFINITION}. It measures traffic, not an official open or closed declaration.`,
       };
     },
@@ -196,7 +196,7 @@ export const ANSWER_FACTS = Object.freeze([
         value: `${red.length} of ${rows.length} rated Red${named ? `: ${named}` : ''}`,
         sentence: `Chokepoints rated Red: ${red.length} of ${rows.length}${named ? ` (${named})` : ''}. ${count('Yellow')} and ${count('Green')}.`,
         asOf: rows.map((row) => row.asOf).sort().at(-1),
-        source: 'Penoptes disruption score',
+        source: 'Panoptes disruption score',
         definition: `The disruption score runs from 0 to 100. ${SCORE_BAND_DEFINITION}. It is a risk signal, not an official open or closed declaration.`,
       };
     },
@@ -223,7 +223,7 @@ export const ANSWER_FACTS = Object.freeze([
         ...(namesTied ? { compactValue: `${leaders}; ${tiedCount} also ${cutoffLabel}` } : {}),
         sentence: `The highest Country Instability Index scores, out of 100, are ${leaders}.${tied.length === 0 ? '' : ` ${tiedNames} also ${tied.length === 1 ? 'scores' : 'score'} ${cutoffLabel}.`}`,
         asOf,
-        source: `Penoptes CII ${ciiRanking.methodologyVersion}`,
+        source: `Panoptes CII ${ciiRanking.methodologyVersion}`,
         definition: `A 0-100 score of current country stress from conflict, unrest, security and information signals, for ${entries.length} Tier-1 countries.`,
       };
     },
@@ -239,9 +239,9 @@ export const ANSWER_FACTS = Object.freeze([
       if (trackers === 0 || asOf === null) return null;
       return {
         value: `${plural(trackers, 'tracker')}, each a fixed set of countries`,
-        sentence: `Penoptes maintains ${plural(trackers, 'bounded crisis tracker')}, each covering a fixed, named set of countries.`,
+        sentence: `Panoptes maintains ${plural(trackers, 'bounded crisis tracker')}, each covering a fixed, named set of countries.`,
         asOf,
-        source: 'Penoptes crisis registry',
+        source: 'Panoptes crisis registry',
         definition: `A tracker is a fixed set of countries, not a count of wars. For the war count, see ${HOW_MANY_WARS_PATH}.`,
       };
     },
@@ -256,7 +256,7 @@ export const ANSWER_FACTS = Object.freeze([
       if (reading === null) return null;
       return {
         value: `${reading.total} worldwide at ${reading.time}`,
-        sentence: `At ${reading.time} on ${reading.dayLabel}, Penoptes tracked ${reading.total} military aircraft worldwide in adsb.lol and Wingbits flight-tracking data, leaving out any reported on the ground.`,
+        sentence: `At ${reading.time} on ${reading.dayLabel}, Panoptes tracked ${reading.total} military aircraft worldwide in adsb.lol and Wingbits flight-tracking data, leaving out any reported on the ground.`,
         asOf: reading.day,
         source: MILITARY_AIR_CREDIT,
         definition: MILITARY_AIR_DEFINITION,

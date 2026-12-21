@@ -95,9 +95,9 @@ export default function handler(req: Request): Response | Promise<Response> {
     error: {
       code: 'not_found',
       message: `No API endpoint matches ${pathname}.`,
-      hint: 'Check the endpoint path against the OpenAPI spec at https://app.penoptes.space/openapi.yaml or the API reference at https://app.penoptes.space/docs/api-reference.',
+      hint: 'Check the endpoint path against the OpenAPI spec at https://app.panoptes.space/openapi.yaml or the API reference at https://app.panoptes.space/docs/api-reference.',
     },
-    documentation: 'https://app.penoptes.space/docs/api-reference',
+    documentation: 'https://app.panoptes.space/docs/api-reference',
   };
 
   const headers = {

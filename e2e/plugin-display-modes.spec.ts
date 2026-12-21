@@ -36,7 +36,7 @@ async function installHost(page: Page, options: HostOptions = {}) {
     await page.route(pattern, route => { dataRequests.push(Date.now()); return serve(route, join(process.cwd(), 'public/data', new URL(route.request().url()).pathname.split('/').at(-1)!)); });
   }
   const size = options.frame ?? { width: 1100, height: 1050 };
-  await page.route('**/display-host-test', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><title>Display modes</title><body style="margin:0"><iframe title="Penoptes news and maps" sandbox="allow-scripts" style="width:${size.width}px;height:${size.height}px;border:0;display:block"></iframe>` }));
+  await page.route('**/display-host-test', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><title>Display modes</title><body style="margin:0"><iframe title="Panoptes news and maps" sandbox="allow-scripts" style="width:${size.width}px;height:${size.height}px;border:0;display:block"></iframe>` }));
   const digest = () => ({ structuredContent: { categories: { world: { items: [ARTICLE] } }, coverage: { state: 'complete', servedStale: false }, requestedView: { country: 'JP' } } });
   const pointer = () => ({ content: [{ type: 'text', text: '/mnt/user-data/tool_results/open_news_dashboard_1.json' }] });
   const respond = (kind: 'digest' | 'text' | 'pointer' | 'error' | 'fail') => {
@@ -60,7 +60,7 @@ async function installHost(page: Page, options: HostOptions = {}) {
     return respond(fromView ? options.reload ?? 'digest' : options.initialResult ?? 'digest');
   });
   await page.goto('/display-host-test');
-  const html = buildPluginShell({ origin: 'https://app.penoptes.space', entry: 'plugin.html', root: 'pluginRoot' });
+  const html = buildPluginShell({ origin: 'https://app.panoptes.space', entry: 'plugin.html', root: 'pluginRoot' });
   await page.evaluate(({ html, initialView }) => {
     const frame = document.querySelector('iframe')!;
     const bridge = window as unknown as {

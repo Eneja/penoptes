@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "space.penoptes/mcp",
-  "title": "Penoptes",
+  "name": "space.panoptes/mcp",
+  "title": "Panoptes",
   "description": "Real-time global intelligence on conflict, markets, energy, trade, shipping and cyber.",
-  "websiteUrl": "https://app.penoptes.space",
+  "websiteUrl": "https://app.panoptes.space",
   "repository": {
-    "url": "https://github.com/Eneja/penoptes",
+    "url": "https://github.com/Eneja/panoptes",
     "source": "github"
   },
   "version": "1.65.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://penoptes.space/mcp"
+      "url": "https://panoptes.space/mcp"
     }
   ]
 }

@@ -68,7 +68,7 @@ async function fixture(options: {
 }) {
   mock.method(console, 'error', () => {});
   mock.timers.enable({ apis: ['setTimeout'] });
-  const href = options.href ?? 'https://app.penoptes.space/pro#pricing';
+  const href = options.href ?? 'https://app.panoptes.space/pro#pricing';
   browser = new Window({ url: href });
   const state = {
     user: options.browserUser
@@ -224,7 +224,7 @@ it('carries the desktop account through the auth detour of a signed-out browser'
 it('checks the account again when checkout resumes after a sign-in to the wrong account', async () => {
   const f = await fixture({
     browserUser: BROWSER_USER,
-    href: 'https://app.penoptes.space/pro?wm_checkout_product=synthetic-product'
+    href: 'https://app.panoptes.space/pro?wm_checkout_product=synthetic-product'
       + `&wm_checkout_handoff=desktop&wm_checkout_account=${digest(DESKTOP_USER)}#pricing`,
   });
   const resumed = f.checkout.tryResumeCheckoutFromUrl();
@@ -252,14 +252,14 @@ it('asks again when the browser account changes while the dialog is open', async
 it('keeps the desktop handoff on the page after a canceled resume, so a retry checks again', async () => {
   const f = await fixture({
     browserUser: BROWSER_USER,
-    href: 'https://app.penoptes.space/pro?wm_checkout_product=synthetic-product'
+    href: 'https://app.panoptes.space/pro?wm_checkout_product=synthetic-product'
       + `&wm_checkout_handoff=desktop&wm_checkout_account=${digest(DESKTOP_USER)}#pricing`,
   });
   const resumed = f.checkout.tryResumeCheckoutFromUrl();
   await waitFor(() => dialog() !== null, 'the account dialog opens');
   button(/cancel/i)?.click();
   assert.equal(await resumed, false);
-  const kept = new URL(f.replacedUrls[0]!, 'https://app.penoptes.space');
+  const kept = new URL(f.replacedUrls[0]!, 'https://app.panoptes.space');
   assert.equal(kept.searchParams.get('wm_checkout_product'), null);
   assert.equal(kept.searchParams.get('wm_checkout_account'), digest(DESKTOP_USER));
 });
@@ -358,7 +358,7 @@ for (const [name, createdAt, expected] of [
     const f = await fixture({
       browserUser: BROWSER_USER,
       createdAt,
-      href: 'https://app.penoptes.space/pro?wm_checkout_product=synthetic-product#pricing',
+      href: 'https://app.panoptes.space/pro?wm_checkout_product=synthetic-product#pricing',
     });
     assert.equal(await f.checkout.tryResumeCheckoutFromUrl(), true);
     const resume = f.analyticsEvents.find((item) => item.event === 'checkout-start');

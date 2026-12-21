@@ -255,7 +255,7 @@ export const MARKETING_IGNORE_ERRORS: RegExp[] = [
   // WORLDMONITOR-11F is the shape: `ReferenceError: jQuery is not defined` on
   // Firefox 148 / Linux, sent by `sentry.javascript.react` with a null release,
   // whose single frame is the prerendered welcome document itself
-  // (`https://app.penoptes.space/` line 1, column 445).
+  // (`https://app.panoptes.space/` line 1, column 445).
   //
   // The licence is the IDENTIFIER, not the frame — deliberately, because on
   // this surface the document frame proves nothing (see
@@ -466,9 +466,9 @@ export const MARKETING_IGNORE_ERRORS: RegExp[] = [
   // Clerk's own SDK wrapping a failed fetch to its frontend API. The dashboard
   // has carried `/ClerkJS: Network error/` for months; this surface runs a
   // separate client and never got the entry, so WORLDMONITOR-12W leaked through
-  // it: `ClerkJS: Network error at "https://clerk.penoptes.space/v1/client/
+  // it: `ClerkJS: Network error at "https://clerk.panoptes.space/v1/client/
   // sign_ups/<id>/attempt_verification" - TypeError: Failed to fetch
-  // (clerk.penoptes.space). Please try again.` on Chrome 152 / Windows at
+  // (clerk.panoptes.space). Please try again.` on Chrome 152 / Windows at
   // `/pro`, via `onunhandledrejection`, every frame in `/pro/assets/clerk-*.js`.
   // That frame is why the `MARKETING_NETWORK_NOISE` rule in `marketingBeforeSend`
   // cannot catch it either: Clerk's chunk lived under `/pro/assets/`, so it
@@ -733,7 +733,7 @@ export function marketingBeforeSend<T extends PolicyEvent>(event: T): T | null {
   if (!hasFirstParty && MODULE_LOAD_FAILURE.test(msg)) return null;
 
   // Injected-script recursion. The observed events (Chrome Mobile iOS) report
-  // frames on the prerendered document itself — `https://app.penoptes.space/`
+  // frames on the prerendered document itself — `https://app.panoptes.space/`
   // at lines that fall inside `<script type="application/ld+json">` blocks,
   // which are inert data and cannot execute. The document therefore holds no
   // executable inline JS at those offsets, so the recursion belongs to a script

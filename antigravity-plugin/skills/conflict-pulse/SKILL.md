@@ -1,6 +1,6 @@
 ---
 name: conflict-pulse
-description: Report active armed-conflict and unrest events with fatalities, dates and locations, alongside alert-flagged news for the same place, from Penoptes. Use when the user asks where fighting is happening, about a specific war or unrest, or for a conflict update on a country or region.
+description: Report active armed-conflict and unrest events with fatalities, dates and locations, alongside alert-flagged news for the same place, from Panoptes. Use when the user asks where fighting is happening, about a specific war or unrest, or for a conflict update on a country or region.
 ---
 
 # Conflict pulse
@@ -26,4 +26,4 @@ Report current conflict activity from event-level data, then add the alert-flagg
 - Fatality counts are best estimates from the source dataset (UCDP or the unrest feed). Say which one, and do not round them into totals the data does not give.
 - Say how recent the newest event is. Conflict datasets lag events by hours to days.
 - Name sides only as the data names them. Do not assign blame or predict escalation.
-- An empty result means Penoptes has no recorded events in that filter, not that the area is calm. Say so.
+- An empty result means Panoptes has no recorded events in that filter, not that the area is calm. Say so.

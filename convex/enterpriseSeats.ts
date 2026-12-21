@@ -337,14 +337,14 @@ export function enterpriseInviteEmailHtml(args: {
   acceptUrl: string;
 }): string {
   return emailFrame({
-    preheader: `${args.adminEmail} invited you to ${args.accountName} on Penoptes Enterprise.`,
+    preheader: `${args.adminEmail} invited you to ${args.accountName} on Panoptes Enterprise.`,
     kicker: "Team invite",
-    bodyHtml: `${emailHeading("You're invited to Penoptes Enterprise")}
-      ${emailCard(`${emailParagraph(`${escapeEmailHtml(args.adminEmail)} has invited you to the <strong style="color: #fff;">${escapeEmailHtml(args.accountName)}</strong> Penoptes Enterprise account.`)}
+    bodyHtml: `${emailHeading("You're invited to Panoptes Enterprise")}
+      ${emailCard(`${emailParagraph(`${escapeEmailHtml(args.adminEmail)} has invited you to the <strong style="color: #fff;">${escapeEmailHtml(args.accountName)}</strong> Panoptes Enterprise account.`)}
         ${emailParagraph(`Accept the invite while signed in as <strong style="color: #fff;">${escapeEmailHtml(args.inviteeEmail)}</strong>. If you don't have an account yet, you can create one from the same link.`)}`)}
       ${emailButton(args.acceptUrl, "Accept invite")}
       ${emailNote("This invite expires in 14 days. If you didn't expect this email, you can ignore it.")}`,
-    footerNote: "You're receiving this because a Penoptes Enterprise admin invited this address.",
+    footerNote: "You're receiving this because a Panoptes Enterprise admin invited this address.",
   });
 }
 
@@ -364,7 +364,7 @@ export const sendEnterpriseInviteEmail = internalAction({
       await ctx.runMutation(internal.enterpriseSeats.markInviteEmailFailed, { memberId: args.memberId });
       return;
     }
-    const acceptUrl = `https://app.penoptes.space/dashboard?accept-enterprise-invite=${encodeURIComponent(args.memberId)}&token=${encodeURIComponent(args.token)}`;
+    const acceptUrl = `https://app.panoptes.space/dashboard?accept-enterprise-invite=${encodeURIComponent(args.memberId)}&token=${encodeURIComponent(args.token)}`;
     const html = enterpriseInviteEmailHtml({
       adminEmail: args.adminEmail,
       accountName: args.accountName,
@@ -374,9 +374,9 @@ export const sendEnterpriseInviteEmail = internalAction({
     const sendInvite = () =>
       sendResendEmail(ctx, {
         apiKey,
-        from: "Penoptes <noreply@penoptes.space>",
+        from: "Panoptes <noreply@panoptes.space>",
         to: args.inviteeEmail,
-        subject: `You've been invited to ${args.accountName} on Penoptes Enterprise`,
+        subject: `You've been invited to ${args.accountName} on Panoptes Enterprise`,
         html,
         purpose: "transactional",
         userAgent: USER_AGENT,
@@ -433,7 +433,7 @@ export const markInviteEmailFailed = internalMutation({
 //
 // Claude signs an identity assertion for a member of a customer's Claude
 // organization, and /oauth/token (api/oauth/token.ts) exchanges it for an MCP
-// access token without a browser sign-in. Penoptes accepts only
+// access token without a browser sign-in. Panoptes accepts only
 // Claude-issued assertions (shared/ema-issuer.js). The workspace is the
 // Enterprise account; its id is the tenant ID (`aud_tenant`). The account
 // admin turns the feature on and lists trusted issuers in Settings, or once

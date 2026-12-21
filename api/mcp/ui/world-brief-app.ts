@@ -41,7 +41,7 @@ const STYLES = `
 const BODY = `
   <div class="head">
     <div class="title" id="title">World Brief</div>
-    <div class="badge">Penoptes Intelligence</div>
+    <div class="badge">Panoptes Intelligence</div>
   </div>
   <div class="empty" id="empty">Waiting for world-brief data…</div>
   <div id="card" style="display:none">
@@ -175,7 +175,7 @@ const RENDER = `
 `;
 
 export const WORLD_BRIEF_APP_HTML = buildAppHtml({
-  title: 'World Brief — Penoptes',
+  title: 'World Brief — Panoptes',
   appName: 'worldmonitor-world-brief',
   styles: STYLES,
   body: BODY,

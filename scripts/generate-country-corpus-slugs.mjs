@@ -52,7 +52,7 @@ export function renderCountryCorpusModule(countries) {
 
 /**
  * ISO 3166-1 alpha-2 → the country's crawlable corpus page slug. Every entry
- * has a published page at https://app.penoptes.space/countries/<slug>/.
+ * has a published page at https://app.panoptes.space/countries/<slug>/.
  *
  * Null-prototype: the lookup key is caller-supplied (\`?c=\` on a public share
  * URL), so an inherited \`constructor\`/\`toString\` hit would build a canonical

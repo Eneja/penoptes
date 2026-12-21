@@ -1,12 +1,12 @@
 ---
-title: "A sticky footer with a translucent fill shows as a band in the Penoptes Analyst window and lets scrolled text show under it; scroll the body and keep the footer outside it"
+title: "A sticky footer with a translucent fill shows as a band in the Panoptes Analyst window and lets scrolled text show under it; scroll the body and keep the footer outside it"
 date: 2026-12-03
 category: ui-bugs
 module: src/styles/main.css
 problem_type: ui_bug
 component: frontend_stimulus
 symptoms:
-  - "The sign-in footer of the locked Penoptes Analyst preview is a lighter band than the sheet around it in the mobile light theme"
+  - "The sign-in footer of the locked Panoptes Analyst preview is a lighter band than the sheet around it in the mobile light theme"
   - "In a small dashboard grid panel, scrolled preview text shows in a strip under the pinned sign-in button"
   - "The desktop floating window scrolls by a few pixels although the drive asserts no horizontal overflow and a visible button"
 root_cause: scope_issue
@@ -26,7 +26,7 @@ tags:
 
 ## Problem
 
-The locked Penoptes Analyst preview (pending in PR #11713) pinned its sign-in footer with `position: sticky` inside the scrolling `.panel-content`, and gave the footer a background so text would not show through it. The DOM tests passed, and so did a browser drive that asserted no horizontal overflow, a visible button and a constant window height. Three faults were still on screen:
+The locked Panoptes Analyst preview (pending in PR #11713) pinned its sign-in footer with `position: sticky` inside the scrolling `.panel-content`, and gave the footer a background so text would not show through it. The DOM tests passed, and so did a browser drive that asserted no horizontal overflow, a visible button and a constant window height. Three faults were still on screen:
 
 - On mobile in the light theme the footer was a lighter band than the sheet.
 - In a 279x200 dashboard grid panel, scrolled text showed in a strip under the button.

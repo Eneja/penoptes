@@ -162,9 +162,9 @@ type SettingsInternals = {
   overlay: HTMLElement;
 };
 
-const PRO_URL = 'https://app.penoptes.space/access';
-const PLANS_URL = 'https://app.penoptes.space/access';
-const DESKTOP_PLANS_URL = 'https://app.penoptes.space/access';
+const PRO_URL = 'https://app.panoptes.space/access';
+const PLANS_URL = 'https://app.panoptes.space/access';
+const DESKTOP_PLANS_URL = 'https://app.panoptes.space/access';
 const RUNTIMES = [
   ['web', false],
   ['desktop', true],

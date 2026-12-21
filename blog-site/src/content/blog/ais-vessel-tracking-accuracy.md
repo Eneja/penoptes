@@ -1,7 +1,7 @@
 ---
 title: "How Accurate Is AIS Vessel Tracking? A Guide for OSINT Research"
-description: "Read AIS vessel positions, identity fields and transmission gaps with care. Learn what ship-tracking data can support in a Penoptes investigation."
-metaTitle: "AIS Vessel Tracking Accuracy and Limits | Penoptes"
+description: "Read AIS vessel positions, identity fields and transmission gaps with care. Learn what ship-tracking data can support in a Panoptes investigation."
+metaTitle: "AIS Vessel Tracking Accuracy and Limits | Panoptes"
 keywords: "AIS vessel tracking accuracy, ship tracking OSINT, AIS gaps, military ship tracking, maritime data coverage"
 audience: "Maritime researchers, journalists and supply-chain analysts"
 heroImage: "/blog/images/blog/what-is-a-maritime-chokepoint.jpg"
@@ -10,9 +10,9 @@ pubDate: "2026-10-26"
 
 AIS vessel tracking is useful evidence of reported ship positions and movement. Its value depends on the transmitted data, reception coverage, observation age and correct vessel identity. A dot on a map is not a guarantee of a vessel's present location, and a gap is not proof that the vessel deliberately went dark.
 
-Penoptes lets researchers compare maritime observations with [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/) conditions and reporting. Use that combined view to decide what to investigate next, while keeping the limits of each input visible.
+Panoptes lets researchers compare maritime observations with [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/) conditions and reporting. Use that combined view to decide what to investigate next, while keeping the limits of each input visible.
 
-*The cover is an archive Penoptes maritime view. Its values are not current traffic measurements.*
+*The cover is an archive Panoptes maritime view. Its values are not current traffic measurements.*
 
 ## What an AIS record actually says
 
@@ -44,7 +44,7 @@ This distinction is especially important near a conflict zone. Geographic proxim
 
 No. The IMO guidelines explicitly include warships among vessels that may not be fitted with AIS. An AIS map cannot establish a complete military order of battle.
 
-Penoptes also uses sources with different roles, including [maritime observations and navigational warnings](https://app.penoptes.space/docs/maritime-intelligence). A reported naval deployment and a transponder observation should retain their separate source and time labels. Do not present a reported operating area as an exact current AIS position.
+Panoptes also uses sources with different roles, including [maritime observations and navigational warnings](https://app.panoptes.space/docs/maritime-intelligence). A reported naval deployment and a transponder observation should retain their separate source and time labels. Do not present a reported operating area as an exact current AIS position.
 
 The same principle applies when comparing aircraft with ships: each dataset has its own visibility limits. The [military flight tracking guide](/blog/posts/military-flight-tracking-osint/) explains the aviation side.
 
@@ -64,7 +64,7 @@ If identifiers disagree, preserve both records and the conflict. Do not force a 
 
 Record the source, observation time and retrieval time. Review the available observations around the period of interest. A later point does not reveal the route taken through an unobserved interval.
 
-Penoptes's [vessel snapshot implementation](https://github.com/Eneja/penoptes/blob/0e64055aad55aeedf38136f0322905054a014b38/server/worldmonitor/maritime/v1/get-vessel-snapshot.ts) can retain earlier data when a relay request fails. Check the record rather than assuming every response contains new positions. The [data freshness guide](/blog/posts/real-time-intelligence-data-freshness/) explains the difference.
+Panoptes's [vessel snapshot implementation](https://github.com/Eneja/panoptes/blob/0e64055aad55aeedf38136f0322905054a014b38/server/worldmonitor/maritime/v1/get-vessel-snapshot.ts) can retain earlier data when a relay request fails. Check the record rather than assuming every response contains new positions. The [data freshness guide](/blog/posts/real-time-intelligence-data-freshness/) explains the difference.
 
 ### 4. Compare independent context
 
@@ -93,9 +93,9 @@ This gives the next researcher a concrete task rather than a speculative story.
 
 ## Choose coverage for the question you need to answer
 
-Open [WorldMonitor](https://app.penoptes.space/) for maritime context alongside other signals. Before choosing any tracking service, check whether it provides the geography, historical period, identity detail and permitted use your investigation needs. A subscription price is not an accuracy measurement, and public access does not imply a complete history.
+Open [WorldMonitor](https://app.panoptes.space/) for maritime context alongside other signals. Before choosing any tracking service, check whether it provides the geography, historical period, identity detail and permitted use your investigation needs. A subscription price is not an accuracy measurement, and public access does not imply a complete history.
 
-For Penoptes's analyst and integration features, consult [current access and plans](https://app.penoptes.space/docs/pricing). Use primary vessel and port records when a conclusion depends on identity or a specific visit.
+For Panoptes's analyst and integration features, consult [current access and plans](https://app.panoptes.space/docs/pricing). Use primary vessel and port records when a conclusion depends on identity or a specific visit.
 
 ## Frequently Asked Questions
 

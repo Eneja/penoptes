@@ -1,6 +1,6 @@
 # Panel System Documentation
 
-> **Penoptes** — Config-driven panel architecture powering three site variants.
+> **Panoptes** — Config-driven panel architecture powering three site variants.
 >
 > Source of truth: [`src/config/panels.ts`](../src/config/panels.ts) · Panel base class: [`src/components/Panel.ts`](../src/components/Panel.ts) · App wiring: [`src/App.ts`](../src/App.ts)
 
@@ -25,7 +25,7 @@
 
 ## 1. Overview
 
-Penoptes uses a **config-driven panel system** where every dashboard tile — from live news feeds to AI insights to market data — is declared as a `PanelConfig` entry inside a variant-specific configuration object. The system is designed around three principles:
+Panoptes uses a **config-driven panel system** where every dashboard tile — from live news feeds to AI insights to market data — is declared as a `PanelConfig` entry inside a variant-specific configuration object. The system is designed around three principles:
 
 1. **Variant isolation** — Each site variant (`full`, `tech`, `finance`) declares its own panel set with variant-appropriate display names and priorities. The build-time environment variable `VITE_VARIANT` selects which set is exported.
 2. **User customization** — Users can toggle panel visibility, reorder panels via drag-and-drop, and resize panels via a drag handle. All preferences persist to `localStorage`.
@@ -35,12 +35,12 @@ Penoptes uses a **config-driven panel system** where every dashboard tile — fr
 
 | Variant | Domain | Focus | Panel Count |
 |---------|--------|-------|-------------|
-| `full` | penoptes.space | Geopolitical intelligence, OSINT, defense | 44 |
-| `tech` | tech.penoptes.space | Technology, AI/ML, startups, VC | Tech-focused |
-| `finance` | finance.penoptes.space | Markets, trading, macro, commodities | Finance-focused |
-| `commodity` | commodity.penoptes.space | Mining, metals, energy, supply chains | Commodity-focused |
-| `happy` | happy.penoptes.space | Positive news, breakthroughs, conservation | Happy-focused |
-| `energy` | energy.penoptes.space | Oil, gas, chokepoints, energy security | Energy-focused |
+| `full` | panoptes.space | Geopolitical intelligence, OSINT, defense | 44 |
+| `tech` | tech.panoptes.space | Technology, AI/ML, startups, VC | Tech-focused |
+| `finance` | finance.panoptes.space | Markets, trading, macro, commodities | Finance-focused |
+| `commodity` | commodity.panoptes.space | Mining, metals, energy, supply chains | Commodity-focused |
+| `happy` | happy.panoptes.space | Positive news, breakthroughs, conservation | Happy-focused |
+| `energy` | energy.panoptes.space | Oil, gas, chokepoints, energy security | Energy-focused |
 
 ### Key Files
 
@@ -244,7 +244,7 @@ Span values are persisted per-panel in the `worldmonitor-panel-spans` localStora
 
 ---
 
-## 4. Full Variant Panels (penoptes.space)
+## 4. Full Variant Panels (panoptes.space)
 
 The full (geopolitical) variant ships **37 panels** focused on OSINT, defense intelligence, geopolitical risk, and global situational awareness.
 
@@ -292,7 +292,7 @@ The full (geopolitical) variant ships **37 panels** focused on OSINT, defense in
 
 ---
 
-## 5. Tech Variant Panels (tech.penoptes.space)
+## 5. Tech Variant Panels (tech.panoptes.space)
 
 The tech variant ships **34 panels** focused on technology news, AI/ML, startup ecosystems, and developer tooling.
 
@@ -337,7 +337,7 @@ The tech variant ships **34 panels** focused on technology news, AI/ML, startup 
 
 ---
 
-## 6. Finance Variant Panels (finance.penoptes.space)
+## 6. Finance Variant Panels (finance.panoptes.space)
 
 The finance variant ships **29 panels** focused on markets, trading, macro indicators, and financial data.
 
@@ -613,7 +613,7 @@ if (storedVariant !== currentVariant) {
 }
 ```
 
-This ensures users switching between variant domains (e.g. from penoptes.space to tech.penoptes.space) get a clean default experience for the new variant.
+This ensures users switching between variant domains (e.g. from panoptes.space to tech.panoptes.space) get a clean default experience for the new variant.
 
 ### 9.3 Full Reset
 
@@ -726,7 +726,7 @@ Panels are destroyed when the App instance is torn down. The `Panel.destroy()` m
 
 ## 11. Adding a New Panel
 
-Step-by-step guide to adding a new panel to Penoptes.
+Step-by-step guide to adding a new panel to Panoptes.
 
 ### Step 1: Define the Panel Config
 

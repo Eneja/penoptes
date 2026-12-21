@@ -15,7 +15,7 @@ module.exports = {
   display: {
     label: 'New Disease Outbreak',
     description:
-      'Triggers when Penoptes lists a new disease outbreak report from WHO, ECDC, CDC, CIDRAP, or ThinkGlobalHealth.',
+      'Triggers when Panoptes lists a new disease outbreak report from WHO, ECDC, CDC, CIDRAP, or ThinkGlobalHealth.',
   },
   operation: {
     type: 'polling',

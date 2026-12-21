@@ -766,7 +766,7 @@
         "configured": "Skonfigurowano ustawienia pulpitu",
         "needsKeys": "Skonfiguruj klucze API, aby odblokować funkcje",
         "some": "Niektóre funkcje wymagają kluczy API",
-        "pro": "Penoptes Pro jest aktywny"
+        "pro": "Panoptes Pro jest aktywny"
       },
       "summary": {
         "desktop": "Tryb pulpitu",
@@ -796,9 +796,9 @@
         "OLLAMA_API_URL": "np. http://127.0.0.1:11434 (Ollama) lub http://127.0.0.1:1234/v1 (LM Studio) — endpoint zgodny z OpenAI.",
         "OLLAMA_MODEL": "np. llama3.1:8b — tag modelu używanego do streszczeń."
       },
-      "proCloud": "Funkcje bez lokalnego klucza API korzystają z danych chmury Penoptes.",
-      "skipSetupPro": "Pomiń konfigurację: zaloguj się za pomocą Penoptes Pro, aby używać danych z chmury zamiast własnych kluczy API.",
-      "getPro": "Pobierz Penoptes Pro"
+      "proCloud": "Funkcje bez lokalnego klucza API korzystają z danych chmury Panoptes.",
+      "skipSetupPro": "Pomiń konfigurację: zaloguj się za pomocą Panoptes Pro, aby używać danych z chmury zamiast własnych kluczy API.",
+      "getPro": "Pobierz Panoptes Pro"
     },
     "countryBrief": {
       "infra": {
@@ -832,7 +832,7 @@
       "logCleared": "Log wyczyszczony.",
       "worldMonitor": {
         "apiKey": {
-          "description": "Dla wersji bez logowania. Pro: utwórz klucz w Settings → API Keys na stronie; klucze z planu API też działają. Do użytku osobistego; wdrożenia współdzielone lub publiczne wymagają planu API. Pomoc: penoptes.space/docs/api-keys",
+          "description": "Dla wersji bez logowania. Pro: utwórz klucz w Settings → API Keys na stronie; klucze z planu API też działają. Do użytku osobistego; wdrożenia współdzielone lub publiczne wymagają planu API. Pomoc: panoptes.space/docs/api-keys",
           "placeholder": "wm_xxxxxxxxxxxxxxxxxxxxxxxx",
           "title": "Klucz desktopowy"
         },
@@ -845,7 +845,7 @@
           "description": "Pro działa tutaj po zalogowaniu się z głównego okna. Klucz nie jest potrzebny."
         }
       },
-      "shellTitle": "Ustawienia Penoptes",
+      "shellTitle": "Ustawienia Panoptes",
       "shellSearchPlaceholder": "Przeszukaj ustawienia…",
       "shellCancel": "Anuluj",
       "shellSaveClose": "Zapisz i zamknij",
@@ -1468,7 +1468,7 @@
       "info": "INFO"
     },
     "pizzint": {
-      "indexSource": "Indeks: Penoptes",
+      "indexSource": "Indeks: Panoptes",
       "venueSource": "dane lokali:",
       "statusNormal": "NORMALNIE",
       "statusNoData": "BRAK DANYCH",
@@ -1746,7 +1746,7 @@
       "staleReport": "Nieaktualny raport",
       "reported": "Liczba",
       "period": "Okres",
-      "movementNote": "Każdy wiersz zachowuje źródło, datę raportu i rodzaj pomiaru. Stany ludności, przybycia i zdarzenia kontroli granicznej to różne miary. Źródła mogą się pokrywać; nie sumuj ich wartości. Penoptes opracowuje ten widok na podstawie podanych źródeł; nie oznacza to poparcia ze strony dostawców.",
+      "movementNote": "Każdy wiersz zachowuje źródło, datę raportu i rodzaj pomiaru. Stany ludności, przybycia i zdarzenia kontroli granicznej to różne miary. Źródła mogą się pokrywać; nie sumuj ich wartości. Panoptes opracowuje ten widok na podstawie podanych źródeł; nie oznacza to poparcia ze strony dostawców.",
       "recent": "Ostatnie",
       "last30Days": "Ostatnie 30 dni",
       "newThisWeek": "Nowe w tym tygodniu",
@@ -2380,7 +2380,7 @@
       "tripDays": "Dni podróży"
     },
     "chatAnalyst": {
-      "infoTooltip": "<strong>Analityk WM</strong> Analityk AI z kontekstem na żywo w domenach geopolitycznej, rynkowej, wojskowej i ekonomicznej. Zasilany przez Claude z danymi w czasie rzeczywistym z aktywnych kanałów Penoptes."
+      "infoTooltip": "<strong>Analityk WM</strong> Analityk AI z kontekstem na żywo w domenach geopolitycznej, rynkowej, wojskowej i ekonomicznej. Zasilany przez Claude z danymi w czasie rzeczywistym z aktywnych kanałów Panoptes."
     },
     "cotPositioning": {
       "infoTooltip": "<strong>Futures positioning</strong> Tygodniowe pozycje netto dla handlowców komercyjnych, dużych spekulantów i małych handlowców na rynkach towarowych i finansowych. Źródło: raport Commitments of Traders Commodity Futures Trading Commission, publikowany w piątki."
@@ -2453,7 +2453,7 @@
       "infoTooltip": "<strong>Economic Calendar</strong> Zaplanowane publikacje makroekonomiczne: wskaźnik cen konsumpcyjnych, zatrudnienie poza rolnictwem, produkt krajowy brutto, wskaźnik menedżerów zakupów i decyzje banków centralnych. Wyświetla prognozę versus rzeczywistość versus poprzednia wartość. Zdarzenia o wysokim wpływie są wyróżnione. Źródło: dostawcy danych ekonomicznych."
     },
     "fsi": {
-      "infoTooltip": "<strong>Financial Stress Indicator</strong> Penoptes stosunek kredytów wysokodochodowych do długoterminowych obligacji skarbowych, skorygowany o zmienność akcji i spread wysokodochodowy: (HYG / TLT) / (VIX × High-yield spread / 100). To nie jest Financial Stress Index Kansas City Fed. Odczyt 1,5 lub wyższy oznacza niski stress; poniżej 0,3 oznacza wysoki stress.",
+      "infoTooltip": "<strong>Financial Stress Indicator</strong> Panoptes stosunek kredytów wysokodochodowych do długoterminowych obligacji skarbowych, skorygowany o zmienność akcji i spread wysokodochodowy: (HYG / TLT) / (VIX × High-yield spread / 100). To nie jest Financial Stress Index Kansas City Fed. Odczyt 1,5 lub wyższy oznacza niski stress; poniżej 0,3 oznacza wysoki stress.",
       "title": "Wskaźnik Stresu Finansowego",
       "usFsiValue": "Wartość Financial Stress Indicator USA",
       "asOf": "Stan na {{date}}",
@@ -2541,7 +2541,7 @@
       "infoTooltip": "<strong>Macro indicators</strong> Wskaźniki cen, aktywności, polityki i walut dla USA, strefy euro i Chin. Chiny wymagają aktualnego pokrycia. Każdy kafelek pokazuje jego źródło i datę obserwacji."
     },
     "monitors": {
-      "infoTooltip": "<strong>Monitory słów kluczowych</strong> Dodaj dowolny termin, aby śledzić wzmianki w wiadomościach w czasie rzeczywistym ze wszystkich źródeł Penoptes. Wyniki aktualizują się w czasie rzeczywistym w miarę pozyskiwania pasujących artykułów."
+      "infoTooltip": "<strong>Monitory słów kluczowych</strong> Dodaj dowolny termin, aby śledzić wzmianki w wiadomościach w czasie rzeczywistym ze wszystkich źródeł Panoptes. Wyniki aktualizują się w czasie rzeczywistym w miarę pozyskiwania pasujących artykułów."
     },
     "renewable": {
       "infoTooltip": "<strong>Renewable Energy</strong> Udział energii elektrycznej z odnawialnych źródeł energii według regionu i roku, plus zainstalowana pojemność USA dla energii słonecznej, wiatru i węgla (MW). Źródła: Bank Światowy (EG.ELC.RNEW.ZS) i US Energy Information Administration."
@@ -2785,7 +2785,7 @@
     "proBanner": {
       "badge": "PRO",
       "headline": "Codzienne raporty AI e-mailem lub na Slacku",
-      "tagline": "plus Penoptes Analyst, reguły alertów i MCP dla Claude",
+      "tagline": "plus Panoptes Analyst, reguły alertów i MCP dla Claude",
       "cta": "Wpisz kod dostępu →",
       "dismiss": "Odrzuć",
       "promoBadge": "DOSTĘP",
@@ -2803,7 +2803,7 @@
       "refreshStatus": "Odśwież status",
       "renewalFailedDesc": "Nie udało się zweryfikować Twojego dostępu. Wpisz kod dostępu lub skontaktuj się z pomocą techniczną, jeśli problem nadal występuje.",
       "manageBilling": "Wpisz kod dostępu",
-      "lapsedDesc": "Twój dostęp do Penoptes zakończył się. Wpisz kod dostępu, aby odzyskać dostęp.",
+      "lapsedDesc": "Twój dostęp do Panoptes zakończył się. Wpisz kod dostępu, aby odzyskać dostęp.",
       "resubscribe": "Wpisz kod dostępu",
       "billingEmailBouncedMessage": "E-maile rozliczeniowe wysyłane na {{email}} są odrzucane. Zaktualizuj adres e-mail do rozliczeń, aby otrzymywać paragony i powiadomienia o płatnościach.",
       "fixBillingEmail": "Popraw e-mail rozliczeniowy",
@@ -2872,7 +2872,7 @@
           }
         },
         "about": {
-          "heading": "Ostatnia rzecz: do czego będziesz używać Penoptes?",
+          "heading": "Ostatnia rzecz: do czego będziesz używać Panoptes?",
           "body": "Trzy szybkie odpowiedzi pomogą nam stworzyć dla Ciebie odpowiednie narzędzia. Możesz pominąć, które chcesz.",
           "confirmCta": "Zapisz moje odpowiedzi",
           "confirming": "Zapisywanie…",
@@ -3309,7 +3309,7 @@
       "global": "Globalny miesięczny indeks FAO"
     },
     "aboutYou": {
-      "title": "Pomóż nam budować Penoptes dla ciebie",
+      "title": "Pomóż nam budować Panoptes dla ciebie",
       "ariaLabel": "O tobie",
       "progress": "{{current}} z {{total}}",
       "skip": "Pomiń",
@@ -3321,7 +3321,7 @@
       "thanks": "Dzięki. To pomaga nam zdecydować, co budować dalej.",
       "questions": {
         "primaryUse": {
-          "label": "Do czego głównie używasz Penoptes?",
+          "label": "Do czego głównie używasz Panoptes?",
           "options": {
             "news": "Wiadomości i światowe wydarzenia",
             "markets": "Rynki i handel",
@@ -3363,13 +3363,13 @@
           }
         },
         "alternative": {
-          "label": "Co byś używał, gdyby Penoptes nie istniał?",
+          "label": "Co byś używał, gdyby Panoptes nie istniał?",
           "placeholder": "Opcjonalnie"
         }
       }
     },
     "githubStarPrompt": {
-      "title": "Podoba Ci się Penoptes?",
+      "title": "Podoba Ci się Panoptes?",
       "body": "Gwiazdka na GitHub-ie pomaga innym osobom je znaleźć.",
       "star": "Gwiazdka na GitHub-ie",
       "dismiss": "Ukryj i nie pytaj ponownie"
@@ -3530,7 +3530,7 @@
       "loadingStories": "Wczytywanie relacji z kanałów informacyjnych…",
       "noStories": "Żadna wiadomość nie ma jeszcze relacji z 3 lub więcej mediów.",
       "storyMethodCluster": "Każda wiadomość grupuje nagłówki z jednego klastra wiadomości. Pojawiają się tylko wiadomości relacjonowane przez 3 lub więcej różnych mediów.",
-      "storyMethodGroups": "Grupy mediów pochodzą ze zweryfikowanej listy źródeł Penoptes: najpierw powiązanie z państwem, potem typ medium.",
+      "storyMethodGroups": "Grupy mediów pochodzą ze zweryfikowanej listy źródeł Panoptes: najpierw powiązanie z państwem, potem typ medium.",
       "storyMethodNoCoverage": "„Brak relacji” wymienia grupy, które relacjonowały inne bieżące wiadomości, ale nie tę.",
       "storyMethodWording": "„Inne sformułowanie” oznacza nagłówek z kilkoma słowami, których żadne inne medium nie użyło dla tej samej wiadomości. Porównywane są tylko nagłówki w głównym języku wiadomości.",
       "coveredBy": "Relacjonowane przez",
@@ -3710,7 +3710,7 @@
         "copied": "Skopiowano.",
         "copyFailed": "Kopiowanie nie powiodło się. Zaznacz tekst, aby go skopiować."
       },
-      "firstSeenNote": "Jest to najwcześniejsza dostępna data wskaźnika z feedów lub obserwacji Penoptes; może różnić się od daty podanego źródła."
+      "firstSeenNote": "Jest to najwcześniejsza dostępna data wskaźnika z feedów lub obserwacji Panoptes; może różnić się od daty podanego źródła."
     },
     "nuclear": {
       "types": {
@@ -4857,9 +4857,9 @@
     "followGlobalFontScale": "Użyj ustawienia globalnego",
     "selfHostKey": {
       "heading": "Klucz desktopowy",
-      "description": "Odblokuj Pro na tym dashboardzie za pomocą własnego klucza desktopowego. Utwórz go na penoptes.space w sekcji Ustawienia → Klucze API → Utwórz klucz desktopowy.",
-      "relay": "Klucz trafia na serwer tej instalacji, która przekazuje Twoje żądania Pro do Penoptes. Użycie wlicza się do limitu klucza desktopowego przypisanego do Twojego konta, tak samo jak w aplikacji desktopowej.",
-      "trust": "Jeśli tę instalację uruchamia ktoś inny, utwórz dla niej osobny klucz desktopowy. Możesz go cofnąć na penoptes.space w dowolnym momencie.",
+      "description": "Odblokuj Pro na tym dashboardzie za pomocą własnego klucza desktopowego. Utwórz go na panoptes.space w sekcji Ustawienia → Klucze API → Utwórz klucz desktopowy.",
+      "relay": "Klucz trafia na serwer tej instalacji, która przekazuje Twoje żądania Pro do Panoptes. Użycie wlicza się do limitu klucza desktopowego przypisanego do Twojego konta, tak samo jak w aplikacji desktopowej.",
+      "trust": "Jeśli tę instalację uruchamia ktoś inny, utwórz dla niej osobny klucz desktopowy. Możesz go cofnąć na panoptes.space w dowolnym momencie.",
       "inputLabel": "Klucz desktopowy",
       "placeholder": "wm_…",
       "save": "Zapisz klucz",
@@ -4874,7 +4874,7 @@
       "insecure": "Ta strona nie używa HTTPS, więc Twój klucz będzie przesyłany przez sieć bez szyfrowania.",
       "insecureConfirm": "Ta strona nie używa HTTPS, więc Twój klucz będzie przesyłany przez sieć bez szyfrowania. Wyślij go tylko w sieci, której ufasz.",
       "insecureConfirmButton": "Wyślij klucz",
-      "staleNote": "Ostatnia weryfikacja nie mogła połączyć się z Penoptes.",
+      "staleNote": "Ostatnia weryfikacja nie mogła połączyć się z Panoptes.",
       "disabled": "Operator tej instalacji wyłączył klucze desktopowe.",
       "state": {
         "none": "Brak klucza",
@@ -4891,9 +4891,9 @@
         "active": "Pro jest odblokowany w tej przeglądarce.",
         "invalid": "Ten klucz jest nieprawidłowy lub został cofnięty.",
         "not_desktop_key": "To jest klucz API. Użyj zamiast tego klucza desktopowego.",
-        "over_cap": "Konto posiada więcej kluczy desktopowych niż pozwala na to plan. Cofnij jeden na penoptes.space.",
+        "over_cap": "Konto posiada więcej kluczy desktopowych niż pozwala na to plan. Cofnij jeden na panoptes.space.",
         "lapsed": "Plan Pro konta nie jest aktywny.",
-        "unavailable": "Nie udało się połączyć z Penoptes, aby zweryfikować ten klucz. Spróbuj później."
+        "unavailable": "Nie udało się połączyć z Panoptes, aby zweryfikować ten klucz. Spróbuj później."
       }
     },
     "productAnalytics": "Analityka produktu",
@@ -4906,10 +4906,10 @@
     "imageryEvidenceHere": "Dowody ze zdjęć satelitarnych tutaj"
   },
   "shell": {
-    "documentTitle": "Penoptes — Tablica bieżącej analizy globalnej",
+    "documentTitle": "Panoptes — Tablica bieżącej analizy globalnej",
     "metaDescription": "Platforma inteligencji w czasie rzeczywistym. Polecana przez WIRED. Używana przez 2M+ osób w 190 krajach. Konflikty, rynki, wojskowość, wywiad open-source w jednym widoku.",
     "offlineTitle": "Jesteś offline",
-    "offlineMessage": "Penoptes wymaga połączenia internetowego do otrzymywania danych wywiadowczych w czasie rzeczywistym.",
+    "offlineMessage": "Panoptes wymaga połączenia internetowego do otrzymywania danych wywiadowczych w czasie rzeczywistym.",
     "offlineRetry": "Ponów próbę"
   },
   "widgets": {
@@ -4947,12 +4947,12 @@
     "phaseError": "Błąd",
     "previewCheckingHeading": "Łączenie konstruktora widgetów",
     "previewReadyHeading": "Opisz widget, który chcesz",
-    "previewFetchingHeading": "Pobieranie bieżących danych Penoptes",
+    "previewFetchingHeading": "Pobieranie bieżących danych Panoptes",
     "previewComposingHeading": "Tworzenie układu widgetu",
     "previewErrorHeading": "Podgląd wymaga uwagi",
     "previewCheckingCopy": "Sprawdzamy Twój klucz widgetu i dostępność backendu przed włączeniem generowania.",
     "previewReadyCopy": "Użyj przykładu polecenia lub opisz dokładnie żywy widok, który chcesz. Podgląd zostanie tutaj zaktualizowany przed zapisaniem.",
-    "previewFetchingCopy": "Agent wywołuje zatwierdzone punkty końcowe Penoptes i formatuje zestaw danych dla widgetu.",
+    "previewFetchingCopy": "Agent wywołuje zatwierdzone punkty końcowe Panoptes i formatuje zestaw danych dla widgetu.",
     "previewComposingCopy": "Podgląd jest renderowany z najnowszymi danymi na żywo i stylowaniem tablicy.",
     "previewErrorCopy": "Napraw problem, a następnie spróbuj ponownie. Twoje istniejące widgety nie zostaną zmienione.",
     "createInteractive": "Utwórz interaktywny widget",
@@ -4981,7 +4981,7 @@
   },
   "premium": {
     "pro": "PRO",
-    "lockedDesc": "Wymaga klucza licencji Penoptes",
+    "lockedDesc": "Wymaga klucza licencji Panoptes",
     "signInToUnlock": "Zaloguj się, aby odblokować funkcje premium",
     "signIn": "Zaloguj się, aby odblokować",
     "upgradeDesc": "Wpisz kod dostępu, aby uzyskać pełny dostęp do analityki premium",
@@ -5120,7 +5120,7 @@
       "hotspots": {
         "category": "Wiadomości / hotspoty",
         "purpose": "Wyróżnia monitorowane hotspoty geopolityczne i podnosi ich poziom, gdy zbiegają się powiązane wiadomości oraz sygnały eskalacji.",
-        "source": "Rejestr hotspotów Penoptes, wywiad wiadomości RSS/GDELT, ocena eskalacji hotspotów, działalność wojskowa i kontekst niestabilności kraju.",
+        "source": "Rejestr hotspotów Panoptes, wywiad wiadomości RSS/GDELT, ocena eskalacji hotspotów, działalność wojskowa i kontekst niestabilności kraju.",
         "freshness": "Położenia hotspotów są opracowane i statyczne. Aktualność kanałów wiadomości jest śledzona osobno. Poziomy hotspotów są liczone od nowa, gdy odświeżają się kanały wiadomości pulpitu, mniej więcej co 10 minut. Wywiad GDELT ma dłuższy budżet zasilania i pamięci podręcznej.",
         "confidence": "Przydatne jako sygnał do wstępnej selekcji. Bez otwarcia wiadomości źródłowych i kontekstu kraju nie jest twierdzeniem do cytowania.",
         "limitations": {
@@ -5167,7 +5167,7 @@
       "conflicts": {
         "category": "Konflikt",
         "purpose": "Pokazuje opracowane strefy konfliktu i nakładki granic geopolitycznych, żeby sygnały na żywo dało się osadzić w znanych teatrach działań.",
-        "source": "Rejestr stref konfliktu Penoptes, kontekst konfliktu UCDP/ACLED oraz udokumentowane metadane granic, takie jak koreańska DMZ.",
+        "source": "Rejestr stref konfliktu Panoptes, kontekst konfliktu UCDP/ACLED oraz udokumentowane metadane granic, takie jak koreańska DMZ.",
         "freshness": "Strefy bazowe są opracowane i statyczne. Dynamiczne zdarzenia konfliktowe są śledzone osobno przez kanały ACLED/UCDP i sygnały kondycji.",
         "confidence": "Dobre do orientacji geograficznej. Samo w sobie nie potwierdza incydentu w czasie rzeczywistym.",
         "limitations": {
@@ -5200,7 +5200,7 @@
       "ais": {
         "category": "Morskie",
         "purpose": "Pokazuje zagęszczenie statków i sygnały zakłóceń AIS wokół wód strategicznych i punktów krytycznych.",
-        "source": "Migawki przekaźnika AISStream, usługa morska Penoptes i klasyfikatory zakłóceń w punktach krytycznych.",
+        "source": "Migawki przekaźnika AISStream, usługa morska Panoptes i klasyfikatory zakłóceń w punktach krytycznych.",
         "freshness": "Migawki przekaźnika AIS są domyślnie budowane od nowa co 5 sekund. Serwer może trzymać bazową migawkę zagęszczenia przez 5 minut. Warstwa jest wyłączona albo nieaktualna, gdy brakuje danych logowania przekaźnika albo łączności.",
         "confidence": "Przydatne do przesiewania anomalii morskich. AIS jest zgłaszany przez same statki i jednostki mogą zejść z nasłuchu.",
         "limitations": {
@@ -5217,7 +5217,7 @@
       "tradeRoutes": {
         "category": "Morskie",
         "purpose": "Rysuje główne trasy kontenerowe, energetyczne i masowe przez strategiczne punkty krytyczne, żeby dało się śledzić ścieżki zakłóceń.",
-        "source": "Rejestr szlaków handlowych Penoptes oraz status punktów krytycznych łańcucha dostaw i podsumowania tranzytu.",
+        "source": "Rejestr szlaków handlowych Panoptes oraz status punktów krytycznych łańcucha dostaw i podsumowania tranzytu.",
         "freshness": "Geometria tras jest statyczna. Status punktów krytycznych jest podtrzymywany zapytaniem co 6 minut. Podsumowania tranzytu odświeżają się co 10 minut przez pamięć podręczną łańcucha dostaw i ścieżki przekaźnika.",
         "confidence": "Dobre jako kontekst ekspozycji na poziomie trasy. To nie jest kanał trasowania pojedynczych statków.",
         "limitations": {
@@ -5271,7 +5271,7 @@
       "weather": {
         "category": "Pogoda",
         "purpose": "Pokazuje aktywne oficjalne ostrzeżenia o groźnej pogodzie ze służb meteorologicznych, scalone w jeden kanał weather:alerts:v1.",
-        "source": "National Weather Service Stanów Zjednoczonych (NWS), Environment and Climate Change Canada (ECCC) oraz agregacja CAP z WMO Severe Weather Information Centre (SWIC), zasilane przez przekaźnik Penoptes.",
+        "source": "National Weather Service Stanów Zjednoczonych (NWS), Environment and Climate Change Canada (ECCC) oraz agregacja CAP z WMO Severe Weather Information Centre (SWIC), zasilane przez przekaźnik Panoptes.",
         "freshness": "Ostrzeżenia NWS, ECCC i SWIC są zasilane co 15 minut przez przekaźnik i pilnowane względem budżetu aktualności 45 minut.",
         "confidence": "Wiążące dla ostrzeżeń wydanych przez uczestniczące służby krajowe, z zastrzeżeniem czasu publikacji u źródła. NWS i ECCC są rysowane jako poligony. Geokodowane ostrzeżenia SWIC są rysowane w centroidzie kraju służby wydającej, z jawnym znacznikiem precyzji.",
         "limitations": {
@@ -5288,7 +5288,7 @@
       "canadaRoads": {
         "category": "Transport",
         "purpose": "Pokazuje oficjalne zdarzenia drogowe, alerty, warunki, zamknięcia, roboty i zagrożenia w obsługiwanych jurysdykcjach kanadyjskich.",
-        "source": "Kanały prowincjonalne Ontario 511, Alberta 511 i Manitoba 511, City of Toronto Road Restrictions oraz DriveBC Open511, zasilane przez Penoptes.",
+        "source": "Kanały prowincjonalne Ontario 511, Alberta 511 i Manitoba 511, City of Toronto Road Restrictions oraz DriveBC Open511, zasilane przez Panoptes.",
         "freshness": "Ontario 511, Alberta 511 i Manitoba 511 są zasilane co 15 minut i pilnowane względem budżetu aktualności 45 minut. Ograniczenia Toronto są zasilane co 2 godziny. DriveBC Open511 jest zasilane co 30 minut.",
         "confidence": "Wiążące dla obsługiwanych wydawców prowincjonalnych i miejskich, z zastrzeżeniem czasu publikacji u źródła i zmapowanej geometrii.",
         "limitations": {
@@ -5353,7 +5353,7 @@
       "waterways": {
         "category": "Morskie",
         "purpose": "Zaznacza strategiczne drogi wodne i punkty krytyczne, żeby sygnały zakłóceń dało się czytać na tle stałej geografii morskiej.",
-        "source": "Rejestr strategicznych dróg wodnych Penoptes z nakładkami statusu punktów krytycznych łańcucha dostaw z AIS, ostrzeżeń NGA i kanałów pochodzących z PortWatch.",
+        "source": "Rejestr strategicznych dróg wodnych Panoptes z nakładkami statusu punktów krytycznych łańcucha dostaw z AIS, ostrzeżeń NGA i kanałów pochodzących z PortWatch.",
         "freshness": "Położenia dróg wodnych są statyczne. Status punktów krytycznych na żywo jest podtrzymywany zapytaniem co 6 minut. Podsumowania tranzytu odświeżają się co 10 minut, gdy ścieżka przekaźnika i PortWatch jest sprawna.",
         "confidence": "Wysoka dla stałej geografii. Pewność zakłócenia na żywo zależy od towarzyszących kanałów AIS, NGA i PortWatch.",
         "limitations": {
@@ -5370,7 +5370,7 @@
       "ciiChoropleth": {
         "category": "Ryzyko kraju",
         "purpose": "Koloruje kraje według bieżącego wyniku Country Instability Index, do szerokiej wstępnej selekcji ryzyka strategicznego.",
-        "source": "Usługa punktacji Country Instability Index w Penoptes korzysta z sygnałów konfliktu, niepokojów, ostrzeżeń, cyber, śledzenia statków, lotnictwa, zdarzeń naturalnych i wiadomości.",
+        "source": "Usługa punktacji Country Instability Index w Panoptes korzysta z sygnałów konfliktu, niepokojów, ostrzeżeń, cyber, śledzenia statków, lotnictwa, zdarzeń naturalnych i wiadomości.",
         "freshness": "Pamięć podręczna wyników ryzyka jest podtrzymywana zapytaniem co 8 minut. seed-meta i health.riskScores pokazują stan na żywo, nieaktualny, częściowy albo zdegradowany względem budżetu aktualności 30 minut.",
         "confidence": "To złożony sygnał modelu. To nie jest oficjalna ocena kraju ani prognoza prawdopodobieństwa.",
         "limitations": {
@@ -5403,7 +5403,7 @@
       "cyberIncidents": {
         "category": "Cyberzagrożenia",
         "purpose": "Oznacza każdy kraj, gdzie zgłoszono atak na organizację w ciągu ostatnich 7 dni: wycieki danych, ransomware, ataki DDoS i włamania. Znacznik to ofiara, nigdy atakujący.",
-        "source": "Nagłówki biuletynu wiadomości Penoptes zaklasyfikowane jako cyber. Model językowy identyfikuje ofiarę, jej kraj i typ ataku, a każdy znacznik prowadzi do nagłówków, z których pochodzi.",
+        "source": "Nagłówki biuletynu wiadomości Panoptes zaklasyfikowane jako cyber. Model językowy identyfikuje ofiarę, jej kraj i typ ataku, a każdy znacznik prowadzi do nagłówków, z których pochodzi.",
         "freshness": "Wyodrębniane co 30 minut z bieżącego biuletynu wiadomości. Incydent pozostaje przez 7 dni od ostatniego zgłoszenia.",
         "confidence": "Dobrze nadaje się do identyfikacji organizacji i krajów, które pojawiają się w wiadomościach jako ofiary. Zgłoszenie jest zachowywane tylko wtedy, gdy wskazana ofiara pojawia się w nagłówku lub jego streszczeniu.",
         "limitations": {
@@ -5470,9 +5470,9 @@
     "title": "Zainstaluj aplikację",
     "share": "W Safari stuknij Udostępnij (kwadrat ze strzałką w górę). Może być konieczne wcześniejsze otwarcie menu Więcej.",
     "add": "Wybierz Do ekranu początkowego.",
-    "confirm": "Stuknij Dodaj, a następnie otwórz Penoptes z ekranu początkowego.",
+    "confirm": "Stuknij Dodaj, a następnie otwórz Panoptes z ekranu początkowego.",
     "close": "Zamknij",
-    "alertsHint": "Zainstaluj Penoptes na ekranie początkowym, aby otrzymywać alerty na tym iPhonie lub iPadzie.",
+    "alertsHint": "Zainstaluj Panoptes na ekranie początkowym, aby otrzymywać alerty na tym iPhonie lub iPadzie.",
     "how": "Jak zainstalować"
   },
   "teamDashboards": {
@@ -5738,7 +5738,7 @@
       "placeholder": "Miejsce lub 25.11, 55.14",
       "submit": "Szukaj",
       "locate": "Moja lokalizacja",
-      "hint": "Wpisane współrzędne i Twoja lokalizacja nigdy nie są wysyłane do Penoptes. Wpisane nazwy miejsc trafiają do Penoptes i OpenStreetMap Nominatim.",
+      "hint": "Wpisane współrzędne i Twoja lokalizacja nigdy nie są wysyłane do Panoptes. Wpisane nazwy miejsc trafiają do Panoptes i OpenStreetMap Nominatim.",
       "results": "Miejsca",
       "searching": "Wyszukiwanie…",
       "tooShort": "Wpisz co najmniej dwa znaki lub współrzędne takie jak 25.11, 55.14.",
@@ -5948,7 +5948,7 @@
     "privacy": {
       "line": "Twój punkt trafia tylko do archiwów obrazów.",
       "more": "Szczegóły",
-      "body": "Przejścia są obliczane na tym urządzeniu. Aby znaleźć obrazy, Twoja przeglądarka wysyła punkt bezpośrednio do Earth Search, Planetary Computer, NASA GIBS i EUMETSAT; Penoptes go nie otrzymuje. W monitorowanym miejscu Penoptes otrzymuje prośbę o dzienny zapis tego miejsca według jego identyfikatora, a nie Twojego punktu. Wpisana nazwa miejsca trafia do Penoptes i OpenStreetMap Nominatim w celu jej zlokalizowania. Udostępniane linki zachowują dwa miejsca dziesiętne (0,01°)."
+      "body": "Przejścia są obliczane na tym urządzeniu. Aby znaleźć obrazy, Twoja przeglądarka wysyła punkt bezpośrednio do Earth Search, Planetary Computer, NASA GIBS i EUMETSAT; Panoptes go nie otrzymuje. W monitorowanym miejscu Panoptes otrzymuje prośbę o dzienny zapis tego miejsca według jego identyfikatora, a nie Twojego punktu. Wpisana nazwa miejsca trafia do Panoptes i OpenStreetMap Nominatim w celu jej zlokalizowania. Udostępniane linki zachowują dwa miejsca dziesiętne (0,01°)."
     },
     "sources": {
       "heading": "Źródła ({{count}})",
@@ -6082,7 +6082,7 @@
       "map": "Dostawca, motyw i globus",
       "ai": "Modele, pamięć i frameworki",
       "video": "Jakość i automatyczne odtwarzanie",
-      "apiKeys": "Klucze API Penoptes",
+      "apiKeys": "Klucze API Panoptes",
       "embeds": "Widgety na własną stronę",
       "aiAgents": "Połączeni klienci MCP",
       "about": "Linki, warunki i prywatność"
@@ -6119,16 +6119,16 @@
         "desc": "Nie mogliśmy zweryfikować bieżącego planu. Spróbuj ponownie lub wyświetl plany w nowej karcie."
       },
       "free": {
-        "heading": "Penoptes Bezpłatny",
+        "heading": "Panoptes Bezpłatny",
         "desc": "Twój obecny plan to Bezpłatny. Wpisz kod dostępu, aby uzyskać dostęp do wszystkich paneli, analizy AI i priorytetowego odświeżania danych."
       },
       "portal": {
         "openFailed": "Nie udało się otworzyć portalu rozliczeń. Zezwól na wyskakujące okienka i spróbuj ponownie.",
-        "unavailable": "Portal rozliczeń niedostępny. Wyślij wiadomość na support@penoptes.space, aby uzyskać pomoc."
+        "unavailable": "Portal rozliczeń niedostępny. Wyślij wiadomość na support@panoptes.space, aby uzyskać pomoc."
       },
       "deletion": {
         "heading": "Usuń konto",
-        "desc": "Trwale usuń to konto Penoptes. Dostęp kończy się natychmiast. Klucze API, klucze osadzania i tokeny MCP przestają działać. Dokumentacja rozliczeniowa potrzebna do celów księgowych, sporów i żądań wynikających z przepisów prawa jest przechowywana wraz z zawartymi w niej danymi kontaktowymi klienta; nie wskazuje już Twojego konta logowania, choć dzienniki webhooków dostawcy płatności zapisane przed usunięciem zachowują identyfikatory, z którymi zostały dostarczone. Preferencje pulpitu nawigacyjnego i sekrety aplikacji desktopowej w systemowym pęku kluczy (Keychain) na tym urządzeniu nie są usuwane zdalnie.",
+        "desc": "Trwale usuń to konto Panoptes. Dostęp kończy się natychmiast. Klucze API, klucze osadzania i tokeny MCP przestają działać. Dokumentacja rozliczeniowa potrzebna do celów księgowych, sporów i żądań wynikających z przepisów prawa jest przechowywana wraz z zawartymi w niej danymi kontaktowymi klienta; nie wskazuje już Twojego konta logowania, choć dzienniki webhooków dostawcy płatności zapisane przed usunięciem zachowują identyfikatory, z którymi zostały dostarczone. Preferencje pulpitu nawigacyjnego i sekrety aplikacji desktopowej w systemowym pęku kluczy (Keychain) na tym urządzeniu nie są usuwane zdalnie.",
         "dialogTitle": "Usunąć to konto?",
         "dialogCopy": "Tej operacji nie można cofnąć. Dostęp się zakończy, klucze natychmiast przestaną działać, a dokumentacja rozliczeniowa zostanie zachowana do celów księgowych, sporów i żądań wynikających z przepisów prawa — wraz z zawartymi w niej danymi kontaktowymi. Następnie wyloguj się na innych urządzeniach i wyczyść dane witryny na tym urządzeniu — serwer nie ma do nich dostępu.",
         "phraseLabel": "Wpisz {{phrase}}, aby potwierdzić",
@@ -6209,7 +6209,7 @@
           "statusOff": "Wyłączone",
           "turnOn": "Włącz",
           "turnOff": "Wyłącz",
-          "description": "Dzięki Enterprise Managed Auth członkowie Twojej organizacji Claude łączą się z Penoptes w Claude bez osobnego logowania. Tylko logowania wydane przez Claude; członkowie uzyskują dostęp tylko do odczytu.",
+          "description": "Dzięki Enterprise Managed Auth członkowie Twojej organizacji Claude łączą się z Panoptes w Claude bez osobnego logowania. Tylko logowania wydane przez Claude; członkowie uzyskują dostęp tylko do odczytu.",
           "setupGuide": "Przewodnik konfiguracji",
           "tenantId": "ID dzierżawcy",
           "copy": "Kopiuj",
@@ -6256,10 +6256,10 @@
         "cancelScheduledBody": "Twoja subskrypcja Pro Monthly zostanie anulowana na koniec tego okresu. Najpierw wznów ją w portalu rozliczeń, a następnie przejdź na Pro Yearly.",
         "openPortal": "Otwórz portal rozliczeń",
         "failedTitle": "Przejście niepotwierdzone",
-        "failedBody": "Nie udało się potwierdzić przejścia. Zanim spróbujesz ponownie, sprawdź swój plan w portalu rozliczeń lub napisz na support@penoptes.space.",
+        "failedBody": "Nie udało się potwierdzić przejścia. Zanim spróbujesz ponownie, sprawdź swój plan w portalu rozliczeń lub napisz na support@panoptes.space.",
         "accountChangedTitle": "Zmieniono konto",
         "accountChangedBody": "Konto zostało zmienione po otrzymaniu tej wyceny. Rozpocznij przejście od nowa z konta, które chcesz przenieść na Pro Yearly.",
-        "unavailable": "Nie udało się teraz obliczyć ceny przejścia. Spróbuj ponownie za kilka minut lub napisz na support@penoptes.space.",
+        "unavailable": "Nie udało się teraz obliczyć ceny przejścia. Spróbuj ponownie za kilka minut lub napisz na support@panoptes.space.",
         "declinedTitle": "Płatność odrzucona",
         "declinedBody": "Twoja płatność została odrzucona i Twój plan się nie zmienił. Zaktualizuj metodę płatności w portalu rozliczeń, a następnie spróbuj ponownie."
       },

@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "penoptes": {
+    "panoptes": {
       "type": "streamable-http",
-      "url": "https://penoptes.space/mcp"
+      "url": "https://panoptes.space/mcp"
     },
     "worldmonitor-docs": {
       "type": "streamable-http",
-      "url": "https://app.penoptes.space/docs/mcp"
+      "url": "https://app.panoptes.space/docs/mcp"
     }
   }
 }

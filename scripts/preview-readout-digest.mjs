@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
  *
  * Usage:
  *   npx tsx scripts/preview-readout-digest.mjs --dry-run /tmp/out
- *   npx tsx scripts/preview-readout-digest.mjs --send-test --to elie@penoptes.space
+ *   npx tsx scripts/preview-readout-digest.mjs --send-test --to elie@panoptes.space
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -273,11 +273,11 @@ export function buildCompositePreviewData(date = "2026-12-08") {
             links: [
               {
                 label: "GSC 2026-12-08",
-                href: "https://github.com/Eneja/penoptes/blob/main/docs/research/seo-ai-visibility/gsc/2026-12-08.json",
+                href: "https://github.com/Eneja/panoptes/blob/main/docs/research/seo-ai-visibility/gsc/2026-12-08.json",
               },
               {
                 label: "AnswerRank 2026-12-08",
-                href: "https://github.com/Eneja/penoptes/blob/main/docs/research/seo-ai-visibility/answerrank/2026-12-08.json",
+                href: "https://github.com/Eneja/panoptes/blob/main/docs/research/seo-ai-visibility/answerrank/2026-12-08.json",
               },
             ],
           },
@@ -356,7 +356,7 @@ async function main() {
       "User-Agent": "worldmonitor-scripts/1.0 (preview-readout-digest)",
     },
     body: JSON.stringify({
-      from: "Penoptes <noreply@penoptes.space>",
+      from: "Panoptes <noreply@panoptes.space>",
       to: [args.to],
       subject: testSubject,
       html: rendered.html,

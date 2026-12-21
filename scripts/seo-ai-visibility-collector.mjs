@@ -375,8 +375,8 @@ function pageRoute(value, field) {
   const normalizedPath = parsed.pathname.replace(/\/+$/, '') || '/';
   // Historical research records upstream World Monitor hosts; compare them by route.
   const hostname = parsed.hostname
-    .replace(/(^|\.)worldmonitor\.app$/, '$1penoptes.space')
-    .replace(/^www\.penoptes\.space$/, 'app.penoptes.space');
+    .replace(/(^|\.)worldmonitor\.app$/, '$1panoptes.space')
+    .replace(/^www\.panoptes\.space$/, 'app.panoptes.space');
   return `${hostname}${normalizedPath}`;
 }
 
@@ -640,10 +640,10 @@ function normalizeBingAiWindow(window) {
     );
     invariant(
       isWorldMonitorUrl(parsed.toString()),
-      `citedPages[${index}].url must be a Penoptes HTTPS URL`,
+      `citedPages[${index}].url must be a Panoptes HTTPS URL`,
     );
-    // Upstream `www.` maps to `app.` on Penoptes.
-    if (parsed.hostname === 'www.penoptes.space') parsed.hostname = 'app.penoptes.space';
+    // Upstream `www.` maps to `app.` on Panoptes.
+    if (parsed.hostname === 'www.panoptes.space') parsed.hostname = 'app.panoptes.space';
     return {
       url: parsed.toString(),
       citationCount: finiteNumber(

@@ -597,7 +597,7 @@ const PERSONAL_ROW_SEEDERS: Record<
     claimedAt: now,
     payload: {
       to: email,
-      subject: "Welcome to Penoptes",
+      subject: "Welcome to Panoptes",
       html: "<p>Welcome</p>",
       text: "Welcome",
       unsubscribeUrl: null,

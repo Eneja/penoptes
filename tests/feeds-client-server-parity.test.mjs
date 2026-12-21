@@ -91,7 +91,7 @@ function extractFeedNamesByCategory(side) {
 }
 
 function canonicalizeUpstreamUrl(upstream) {
-  const url = new URL(upstream, 'https://api.penoptes.space');
+  const url = new URL(upstream, 'https://api.panoptes.space');
   url.hash = '';
   url.host = url.host.toLowerCase();
   const parameters = [...url.searchParams.entries()].sort(([left], [right]) => left.localeCompare(right));

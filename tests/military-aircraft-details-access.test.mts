@@ -46,7 +46,7 @@ afterEach(() => {
 
 function ctx(headers: Record<string, string> = {}) {
   return {
-    request: new Request(`https://api.penoptes.space${AIRCRAFT_DETAILS_PATH}?icao24=a835af`, { headers }),
+    request: new Request(`https://api.panoptes.space${AIRCRAFT_DETAILS_PATH}?icao24=a835af`, { headers }),
     pathParams: {},
     headers: {},
   };
@@ -88,7 +88,7 @@ describe('Wingbits aircraft-details access contract', () => {
       assert.match(url, /customer-api\.wingbits\.com\/v1\/flights\/details\/a835af$/);
       return Response.json({
         registration: 'N123WM',
-        manufacturerName: 'Penoptes Aerospace',
+        manufacturerName: 'Panoptes Aerospace',
         model: 'WM-1',
       });
     };

@@ -132,10 +132,10 @@ describe('buildPublicBriefUrl', () => {
     const { url, hash } = await buildPublicBriefUrl({
       userId: 'user_abc',
       issueDate: '2026-04-18-0800',
-      baseUrl: 'https://penoptes.space',
+      baseUrl: 'https://panoptes.space',
       secret: SECRET_A,
     });
-    assert.match(url, /^https:\/\/penoptes\.space\/api\/brief\/public\/[A-Za-z0-9_-]{12}$/);
+    assert.match(url, /^https:\/\/panoptes\.space\/api\/brief\/public\/[A-Za-z0-9_-]{12}$/);
     assert.ok(url.endsWith(hash));
   });
 
@@ -143,7 +143,7 @@ describe('buildPublicBriefUrl', () => {
     const { url } = await buildPublicBriefUrl({
       userId: 'user_abc',
       issueDate: '2026-04-18-0800',
-      baseUrl: 'https://penoptes.space',
+      baseUrl: 'https://panoptes.space',
       secret: SECRET_A,
       refCode: 'ABC123',
     });
@@ -154,7 +154,7 @@ describe('buildPublicBriefUrl', () => {
     const { url } = await buildPublicBriefUrl({
       userId: 'user_abc',
       issueDate: '2026-04-18-0800',
-      baseUrl: 'https://penoptes.space',
+      baseUrl: 'https://panoptes.space',
       secret: SECRET_A,
       refCode: 'a b+c',
     });
@@ -165,11 +165,11 @@ describe('buildPublicBriefUrl', () => {
     const { url } = await buildPublicBriefUrl({
       userId: 'user_abc',
       issueDate: '2026-04-18-0800',
-      baseUrl: 'https://penoptes.space///',
+      baseUrl: 'https://panoptes.space///',
       secret: SECRET_A,
     });
-    assert.ok(url.startsWith('https://penoptes.space/api/brief/public/'));
-    assert.ok(!url.startsWith('https://penoptes.space///'));
+    assert.ok(url.startsWith('https://panoptes.space/api/brief/public/'));
+    assert.ok(!url.startsWith('https://panoptes.space///'));
   });
 });
 
@@ -208,7 +208,7 @@ describe('preview share route reachability', () => {
 
     process.env.VERCEL_ENV = 'preview';
     process.env.VERCEL_GIT_COMMIT_SHA = 'deadbeefcafebabe';
-    process.env.WORLDMONITOR_PUBLIC_BASE_URL = 'https://penoptes.space';
+    process.env.WORLDMONITOR_PUBLIC_BASE_URL = 'https://panoptes.space';
     process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.test';
     process.env.UPSTASH_REDIS_REST_TOKEN = 'test-token';
 

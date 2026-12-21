@@ -1,7 +1,7 @@
 ---
 title: "How Undersea Cable Disruptions Affect Global Internet and Finance"
 description: "Why submarine fiber-optic cables carry ~99% of intercontinental internet traffic and trillions in daily financial settlements, how cuts happen, and how to monitor subsea cable risk live."
-metaTitle: "How Undersea Cable Disruptions Affect Global Internet & Finance | Penoptes"
+metaTitle: "How Undersea Cable Disruptions Affect Global Internet & Finance | Panoptes"
 keywords: "undersea cable disruption, submarine cable cuts global internet, submarine cables global finance, SWIFT undersea cables, subsea cable sabotage Red Sea Baltic Taiwan, monitor undersea cables"
 audience: "Cybersecurity threat intelligence teams, macro and FX traders, corporate risk analysts, telecom and infrastructure teams"
 heroImage: "/blog/images/blog/cyber-threat-intelligence-for-security-teams.jpg"
@@ -47,7 +47,7 @@ However, three geographic chokepoints concentrate both commercial traffic and **
 
 Because an anchor drag or sabotage incident happens physically at sea before BGP alerts propagate ashore, analysts pair **cable route geometry** with **maritime AIS** and **live internet outage feeds**:
 
-1. **Map infrastructure corridors:** Toggle the **Undersea Cables** layer alongside **Internet Outages** and **AIS Vessels** on [Penoptes's live dashboard](https://app.penoptes.space/dashboard) (or inspect our [internet outage monitoring workflow](/use-cases/monitor-internet-outages/)).
+1. **Map infrastructure corridors:** Toggle the **Undersea Cables** layer alongside **Internet Outages** and **AIS Vessels** on [Panoptes's live dashboard](https://app.panoptes.space/dashboard) (or inspect our [internet outage monitoring workflow](/use-cases/monitor-internet-outages/)).
 2. **Correlate anomalies in time and space:** If a regional connectivity drop appears on [IODA](https://ioda.inetintel.cc.gatech.edu/) or Cloudflare Radar, check nearby shallow-water cable landings for abnormal vessel loitering, sharp speed drops (characteristic of a dragged anchor), or active maritime warnings — the exact cross-domain method detailed in our [multi-feed OSINT signal correlation guide](/blog/posts/osint-multi-feed-signal-correlation-early-warning/).
 3. **Track compounding cyber-physical threats:** Pair physical cable visibility with [cyber threat intelligence monitoring](/blog/posts/cyber-threat-intelligence-for-security-teams/) so infrastructure disruptions are triaged alongside DDoS, BGP hijacking, or state-backed cyber campaigns.
 

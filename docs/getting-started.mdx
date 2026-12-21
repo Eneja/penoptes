@@ -1,8 +1,8 @@
 ---
 title: "Getting Started"
-description: "Install, configure, and run Penoptes locally with a step-by-step setup guide covering the tech stack, project layout, and required API dependencies."
+description: "Install, configure, and run Panoptes locally with a step-by-step setup guide covering the tech stack, project layout, and required API dependencies."
 ---
-This guide covers everything you need to set up Penoptes locally, from prerequisites and installation to understanding the project structure and API dependencies.
+This guide covers everything you need to set up Panoptes locally, from prerequisites and installation to understanding the project structure and API dependencies.
 
 ## Tech Stack
 
@@ -67,12 +67,12 @@ define: {
 }
 
 // App.ts
-const header = `Penoptes v${__APP_VERSION__}`;
+const header = `Panoptes v${__APP_VERSION__}`;
 ```
 
 ## Installation
 
-Penoptes has three setup tracks depending on what you're doing.
+Panoptes has three setup tracks depending on what you're doing.
 
 ### 1. App-only local dev
 
@@ -81,7 +81,7 @@ Runs the Vite dashboard with **no required environment variables**. Optional API
 **Requires Node.js 24**, the version pinned in `.nvmrc`. Distribution packages are often older. Debian 12 and Raspberry Pi OS ship Node.js 18 with npm 9.2.0, where `npm install` stops with `Invalid comparator: file:vendor/braces`. Install Node.js 24 with [nvm](https://github.com/nvm-sh/nvm) (`nvm install` inside the checkout reads `.nvmrc`) or from [nodejs.org](https://nodejs.org/en/download).
 
 ```bash
-git clone https://github.com/Eneja/penoptes.git
+git clone https://github.com/Eneja/panoptes.git
 cd worldmonitor
 npm install
 npm run dev          # http://localhost:3000
@@ -103,7 +103,7 @@ Run `make generate` before building or pushing whenever you modify `.proto` file
 
 ### 3. Self-hosted Docker stack
 
-The full self-hosted stack (dashboard + Railway-style relay + Redis + seed scripts) requires **Node.js 24** (the version in `.nvmrc`), Docker or Podman, and secrets with no safe defaults: `RELAY_SHARED_SECRET`, `REDIS_PASSWORD`, `REDIS_TOKEN`, and `WM_SESSION_SECRET` must be set before `docker compose up`. `curl -fsSL https://app.penoptes.space/install.sh | bash` does all of this in one step: it clones the repository, generates those secrets, starts the stack and seeds public data. See the `SELF_HOSTING.md` guide in the repository for the complete walkthrough. For what self-hosting includes, what it does not, and the licence position, see [Self-hosting](/self-hosting).
+The full self-hosted stack (dashboard + Railway-style relay + Redis + seed scripts) requires **Node.js 24** (the version in `.nvmrc`), Docker or Podman, and secrets with no safe defaults: `RELAY_SHARED_SECRET`, `REDIS_PASSWORD`, `REDIS_TOKEN`, and `WM_SESSION_SECRET` must be set before `docker compose up`. `curl -fsSL https://app.panoptes.space/install.sh | bash` does all of this in one step: it clones the repository, generates those secrets, starts the stack and seeds public data. See the `SELF_HOSTING.md` guide in the repository for the complete walkthrough. For what self-hosting includes, what it does not, and the licence position, see [Self-hosting](/self-hosting).
 
 ## API Dependencies
 
@@ -305,7 +305,7 @@ Original dashboard concept inspired by Reggie James ([@HipCityReg](https://x.com
 
 Special thanks to **Yanal at [Wingbits](https://wingbits.com)** for providing API access for aircraft enrichment data, enabling military aircraft classification and ownership tracking.
 
-Thanks to **[@fai9al](https://github.com/fai9al)** for the inspiration and original PR that led to the Penoptes Tech variant.
+Thanks to **[@fai9al](https://github.com/fai9al)** for the inspiration and original PR that led to the Panoptes Tech variant.
 
 ## Limitations & Caveats
 
@@ -342,7 +342,7 @@ The system degrades gracefully. Blocked sources are skipped while others continu
 
 ## License
 
-Penoptes is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0-only)](/license). Commercial use is permitted under the AGPL when you comply with its copyleft and source-availability terms. Separate commercial licensing is available as an alternative option for private-source or custom contractual terms. See the [License](/license) page for full details.
+Panoptes is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0-only)](/license). Commercial use is permitted under the AGPL when you comply with its copyleft and source-availability terms. Separate commercial licensing is available as an alternative option for private-source or custom contractual terms. See the [License](/license) page for full details.
 
 ## Author
 

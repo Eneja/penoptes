@@ -39,7 +39,7 @@ test("actual edge to relay to checkout chain masks provider exceptions", async (
     fetch: async (input, init) => t.fetch(new URL(String(input)).pathname, init),
   });
   try {
-    const response = await edge.default(new Request("https://penoptes.space/api/create-checkout", {
+    const response = await edge.default(new Request("https://panoptes.space/api/create-checkout", {
       method: "POST",
       headers: { Authorization: "Bearer synthetic-clerk-token", "Content-Type": "application/json" },
       body: JSON.stringify({ productId }),
@@ -52,7 +52,7 @@ test("actual edge to relay to checkout chain masks provider exceptions", async (
 
 test.each([
   ["not a URL", "Invalid returnUrl: must be a valid absolute URL"],
-  ["https://untrusted.example", "Invalid returnUrl: must use a trusted penoptes.space origin"],
+  ["https://untrusted.example", "Invalid returnUrl: must use a trusted panoptes.space origin"],
 ])("relay masks returnUrl validation for %s and logs it server-side", async (returnUrl, message) => {
   vi.stubEnv("CONVEX_TENANT_RELAY_SECRET", "synthetic-relay-secret");
   const log = vi.spyOn(console, "error").mockImplementation(() => {});

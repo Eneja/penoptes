@@ -1,6 +1,6 @@
-# Contributing to Penoptes
+# Contributing to Panoptes
 
-Thank you for your interest in contributing to Penoptes! This project thrives on community contributions — whether it's code, data sources, documentation, or bug reports.
+Thank you for your interest in contributing to Panoptes! This project thrives on community contributions — whether it's code, data sources, documentation, or bug reports.
 
 ## Table of Contents
 
@@ -21,7 +21,7 @@ Thank you for your interest in contributing to Penoptes! This project thrives on
 
 ## Architecture Overview
 
-Penoptes is a real-time OSINT dashboard built with **Vanilla TypeScript** (no UI framework), **MapLibre GL + deck.gl** for map rendering, and a custom Proto-first RPC framework called **Sebuf** for all API communication.
+Panoptes is a real-time OSINT dashboard built with **Vanilla TypeScript** (no UI framework), **MapLibre GL + deck.gl** for map rendering, and a custom Proto-first RPC framework called **Sebuf** for all API communication.
 
 ### Key Technologies
 
@@ -85,7 +85,7 @@ Variants share all code but differ in default panels, map layers, and RSS feeds.
 3. **Configure the remotes** in this new clone:
    ```bash
    git remote rename origin fork
-   git remote add origin https://github.com/Eneja/penoptes.git
+   git remote add origin https://github.com/Eneja/panoptes.git
    git config remote.pushDefault fork
    git fetch origin main
    ```
@@ -196,7 +196,7 @@ when it prints them. Corrections welcome.
 
 For full functionality, copy `.env.example` to `.env.local` and fill in the API keys you need. The app runs without any API keys — external data sources will simply be unavailable.
 
-See the [API dependencies docs](https://app.penoptes.space/docs/getting-started#api-dependencies) for the full list.
+See the [API dependencies docs](https://app.panoptes.space/docs/getting-started#api-dependencies) for the full list.
 
 ### Worktrees and preflight
 
@@ -364,7 +364,7 @@ checks. These tests do not execute CodeQL or prove SARIF upload access.
 - **Performance optimizations** — faster loading, better caching
 - **Documentation** — improve docs, add examples, fix typos
 - **Accessibility** — make the dashboard usable by everyone
-- **Internationalization** — help make Penoptes available in more languages
+- **Internationalization** — help make Panoptes available in more languages
 - **Tests** — add unit or integration tests
 
 ### What We're Especially Looking For
@@ -560,7 +560,7 @@ To add a new data layer to the map:
 6. **Create the service module** in `src/services/{domain}/` wrapping the generated client
 7. **Add the layer config** and implement the map renderer following existing layer patterns
 8. **Add to layer toggles** — make it toggleable in the UI
-9. **Document the source** — add it to the [data sources docs](https://app.penoptes.space/docs/data-sources)
+9. **Document the source** — add it to the [data sources docs](https://app.panoptes.space/docs/data-sources)
 
 For endpoints that deal with non-JSON payloads (XML feeds, binary data, HTML embeds), you can add a standalone Edge Function in `api/` instead of Sebuf. For anything returning JSON, prefer Sebuf — the typed contracts are always worth it.
 
@@ -615,7 +615,7 @@ When filing a bug report, please include:
 - **Browser/OS** — your environment details
 - **Console errors** — any relevant browser console output
 
-Use the [Bug Report issue template](https://github.com/Eneja/penoptes/issues/new/choose) when available.
+Use the [Bug Report issue template](https://github.com/Eneja/panoptes/issues/new/choose) when available.
 
 ## Feature Requests
 
@@ -626,7 +626,7 @@ We welcome feature ideas! When suggesting a feature:
 - **Consider alternatives** you've thought about
 - **Provide context** — who would benefit from this feature?
 
-Use the [Feature Request issue template](https://github.com/Eneja/penoptes/issues/new/choose) when available.
+Use the [Feature Request issue template](https://github.com/Eneja/panoptes/issues/new/choose) when available.
 
 ## Code of Conduct
 
@@ -634,4 +634,4 @@ This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.
 
 ---
 
-Thank you for helping make Penoptes better! 🌍
+Thank you for helping make Panoptes better! 🌍

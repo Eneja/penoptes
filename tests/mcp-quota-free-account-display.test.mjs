@@ -45,7 +45,7 @@ function makeDeps(ent, store) {
   };
 }
 
-const req = () => new Request('https://api.penoptes.space/api/user/mcp-quota', { method: 'GET' });
+const req = () => new Request('https://api.panoptes.space/api/user/mcp-quota', { method: 'GET' });
 
 beforeEach(() => {
   // A configured backend makes `null`/insufficient-tier a real verdict rather

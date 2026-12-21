@@ -10,7 +10,7 @@ symptoms:
   - "Sentry WORLDMONITOR-172 `Initialize error: MCP server rejected request` regrew to 226 events / 69 IPs in two weeks after the 401/403 exclusion shipped"
   - "Every event targets one remote host; the Axiom audit log shows one browser IP with `header_names: []` (a panel saved without its key)"
   - "Sentry WORLDMONITOR-17A `API 504: /api/mcp-proxy` at `error` level from the browser while the server already captured `MCP server timed out` at `warning`"
-  - "WORLDMONITOR-17A kept firing from releases that contained the #9140 marker skip; the live `Access-Control-Expose-Headers` on api.penoptes.space did not list `X-Wm-Upstream-Timeout`"
+  - "WORLDMONITOR-17A kept firing from releases that contained the #9140 marker skip; the live `Access-Control-Expose-Headers` on api.panoptes.space did not list `X-Wm-Upstream-Timeout`"
 root_cause: logic_error
 resolution_type: code_fix
 severity: medium
@@ -22,7 +22,7 @@ tags: [sentry, mcp-proxy, upstream-outcome, json-rpc, canary, double-report, exp
 
 ## Problem
 
-`api/mcp-proxy.ts` relays a caller-chosen remote MCP server. Two of that server's outcomes reached Sentry as if the proxy had failed: a JSON-RPC `error` object answered on HTTP 200, and the proxy's own 504 relaying the remote's timeout. Both are the remote server's verdict on the caller's request, not a Penoptes defect, and together they produced the two noisiest edge issues of the 2026-10-14 triage. Fixed in #9140. The 504 half only took effect with #9453, because a third CORS layer hid the marker header (see "Third regrowth" below).
+`api/mcp-proxy.ts` relays a caller-chosen remote MCP server. Two of that server's outcomes reached Sentry as if the proxy had failed: a JSON-RPC `error` object answered on HTTP 200, and the proxy's own 504 relaying the remote's timeout. Both are the remote server's verdict on the caller's request, not a Panoptes defect, and together they produced the two noisiest edge issues of the 2026-10-14 triage. Fixed in #9140. The 504 half only took effect with #9453, because a third CORS layer hid the marker header (see "Third regrowth" below).
 
 ## Symptoms
 
@@ -64,14 +64,14 @@ WORLDMONITOR-17A kept firing after #9140 deployed: 7 more `API 504: /api/mcp-pro
 
 - **The events came from builds that had the skip.** `git merge-base --is-ancestor <#9140 commit> <event release>` was true for every event after 2026-10-14. The browser-side check in `premium-fetch` was deployed and still did not fire.
 - **The server set the marker.** Each Sentry event matched an Axiom `wm_api_usage` row for `/api/mcp-proxy` with status 504, to the second. Each took 3.5 to 21 s, which is the proxy's own timeout path. That path is the only 504 the handler mints, and it always sets `X-Wm-Upstream-Timeout: 1` (`api/mcp-proxy.ts:1117-1118`).
-- **The browser could not read it.** A live `POST https://api.penoptes.space/api/mcp-proxy` with `Origin: https://finance.penoptes.space` returned an `Access-Control-Expose-Headers` value that did not contain `X-Wm-Upstream-Timeout`. Without that, `res.headers.get('X-Wm-Upstream-Timeout')` returns `null` cross-origin, so `reportServerError` reported every relayed timeout.
+- **The browser could not read it.** A live `POST https://api.panoptes.space/api/mcp-proxy` with `Origin: https://finance.panoptes.space` returned an `Access-Control-Expose-Headers` value that did not contain `X-Wm-Upstream-Timeout`. Without that, `res.headers.get('X-Wm-Upstream-Timeout')` returns `null` cross-origin, so `reportServerError` reported every relayed timeout.
 
-The served list came from neither CORS helper. It came from the Cloudflare Worker `workers/api-cors-preflight/src/index.js`, which is bound to `api.penoptes.space/*`. The Worker keeps its own hardcoded `EXPOSE_HEADERS` and replaces the function's header on every non-public `/api/` response. #9140 updated `api/_cors.js` and `server/cors.ts` but not the Worker. Nothing in CI caught it, for two reasons:
+The served list came from neither CORS helper. It came from the Cloudflare Worker `workers/api-cors-preflight/src/index.js`, which is bound to `api.panoptes.space/*`. The Worker keeps its own hardcoded `EXPOSE_HEADERS` and replaces the function's header on every non-public `/api/` response. #9140 updated `api/_cors.js` and `server/cors.ts` but not the Worker. Nothing in CI caught it, for two reasons:
 
 - `tests/cors-fail-closed.test.mts` already included the Worker as a CORS surface, but it asserted named headers one suite at a time (`X-Billing-Verification`, `X-RateLimit-Mode`, the IETF RateLimit fields). No suite named `X-Wm-Upstream-Timeout`.
 - The Worker's own `workers/api-cors-preflight/index.test.mjs` compared against a third hardcoded copy of the list. It runs only in `deploy-worker.yml`, on pushes to `main` that touch the Worker's paths. A PR that changes `api/_cors.js` never runs it.
 
-The same gap hid `Location` from browser callers on `api.penoptes.space`. `Location` is the poll URL on the gateway's 202 Accepted async jobs (#4810), and only `server/cors.ts` listed it.
+The same gap hid `Location` from browser callers on `api.panoptes.space`. `Location` is the poll URL on the gateway's 202 Accepted async jobs (#4810), and only `server/cors.ts` listed it.
 
 #9453 fixed this. The Worker's list now includes `X-Wm-Upstream-Timeout` and `Location`, and `api/_cors.js` includes `Location`. A new suite, `every CORS surface exposes the same header set` (`tests/cors-fail-closed.test.mts:235`), requires all four surfaces (`server/cors.ts`, `api/_cors.js` private and public, the Worker) to expose exactly the set `api/_cors.js` does. It runs in `unit-shards` on every PR, and it failed on both gaps before the fix. After `deploy-worker.yml` ran on the merge commit, the same live probe listed both headers.
 
@@ -81,7 +81,7 @@ The same gap hid `Location` from browser callers on `api.penoptes.space`. `Locat
 - **Every captured upstream outcome must have an audit-log twin.** If a class of failure stops reporting, add the discriminating field (`upstream_status`, `upstream_rpc_code`) to the structured log in the same change, and pin it with a test that reads the log entry (`tests/mcp-proxy.test.mjs` "audits the JSON-RPC code of an upstream rejection").
 - **Diagnose proxy issues from the Axiom audit row, not the Sentry event.** `vercel_platform_logs`, `message contains '<target host>'`, regex the `[mcp-proxy] {...}` object literal for `ip`, `header_names`, `status`, `upstream_status`. A single IP with empty `header_names` is a keyless panel, not a fleet.
 - **Probe the remote before assuming the failure mode.** One `curl` with no key, one with a bogus key, tells you which shape the remote uses for each refusal.
-- **A browser-side 5xx canary needs a way to tell relayed from origin.** Any new route that mints a 5xx on behalf of an upstream should set a fixed marker header, expose it in every CORS layer, and skip it in `reportServerError`, following the three existing skips. There are three layers: `api/_cors.js`, `server/cors.ts`, and the `api-cors-preflight` Worker. The Worker's list is the one browsers on `api.penoptes.space` actually see, and the set-equality suite in `tests/cors-fail-closed.test.mts` fails until all three match.
+- **A browser-side 5xx canary needs a way to tell relayed from origin.** Any new route that mints a 5xx on behalf of an upstream should set a fixed marker header, expose it in every CORS layer, and skip it in `reportServerError`, following the three existing skips. There are three layers: `api/_cors.js`, `server/cors.ts`, and the `api-cors-preflight` Worker. The Worker's list is the one browsers on `api.panoptes.space` actually see, and the set-equality suite in `tests/cors-fail-closed.test.mts` fails until all three match.
 - **When a fix ships but the issue keeps firing, find which layer drops the signal.** Check that the event's `release` contains the fix (`git merge-base --is-ancestor`). Match the server's audit rows to the Sentry events. Then probe production and print the full response header. Truncating the printed header nearly hid the missing entry during this triage.
 
 ## Related Issues

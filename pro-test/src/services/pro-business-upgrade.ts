@@ -73,7 +73,7 @@ const UPGRADE_SUCCESS_BODY =
 const UPGRADE_CANCEL_SCHEDULED_BODY =
   'Your Pro subscription is set to cancel at the end of this period. Resume it in the billing portal first, then upgrade to Pro Business.';
 const UPGRADE_FAILED_BODY =
-  'We could not confirm the upgrade. Check your plan in the billing portal before you try again, or email support@penoptes.space.';
+  'We could not confirm the upgrade. Check your plan in the billing portal before you try again, or email support@panoptes.space.';
 const UPGRADE_ACCOUNT_CHANGED_BODY =
   'You switched accounts after this quote. Start the upgrade again from the account you want to upgrade.';
 
@@ -132,7 +132,7 @@ const SWITCH_CANCEL_SCHEDULED_BODY =
   'Your Pro Monthly subscription is set to cancel at the end of this period. Resume it in the billing portal first, then switch to Pro Yearly.';
 const SWITCH_FAILED_TITLE = 'Switch not confirmed';
 const SWITCH_FAILED_BODY =
-  'We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@penoptes.space.';
+  'We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@panoptes.space.';
 const SWITCH_ACCOUNT_CHANGED_BODY =
   'You switched accounts after this quote. Start the switch again from the account you want to move to Pro Yearly.';
 const SWITCH_QUOTE_CHANGED_NOTICE =
@@ -391,7 +391,7 @@ export async function runProBusinessUpgradeFlow(options: {
             body: UPGRADE_SUCCESS_BODY,
             confirmLabel: 'Go to dashboard',
             dismissLabel: 'Close',
-            onConfirm: () => { window.location.assign('https://app.penoptes.space/dashboard'); },
+            onConfirm: () => { window.location.assign('https://app.panoptes.space/dashboard'); },
           });
           return;
         }
@@ -527,7 +527,7 @@ export async function runProAnnualSwitchFlow(options: {
               body: SWITCH_SUCCESS_BODY,
               confirmLabel: 'Go to dashboard',
               dismissLabel: 'Close',
-              onConfirm: () => { window.location.assign('https://app.penoptes.space/dashboard'); },
+              onConfirm: () => { window.location.assign('https://app.panoptes.space/dashboard'); },
             });
             return;
           }
@@ -621,11 +621,11 @@ const API_SWITCH_ACCOUNT_CHANGED_BODY =
   'You switched accounts after this quote. Start the switch again from the account you want to move to API Starter.';
 const API_SWITCH_FAILED_TITLE = 'Switch not confirmed';
 const API_SWITCH_FAILED_BODY =
-  'We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@penoptes.space.';
+  'We could not confirm the switch. Check your plan in the billing portal before you try again, or email support@panoptes.space.';
 const API_SWITCH_CHARGE_CHANGED_NOTICE =
   'The price changed since your quote and your plan has not changed. Here is the new price.';
 const API_SWITCH_UNAVAILABLE_BODY =
-  'We could not price the switch right now. Try again in a few minutes, or email support@penoptes.space.';
+  'We could not price the switch right now. Try again in a few minutes, or email support@panoptes.space.';
 
 /**
  * Refusals the server sends only after it picked the Pro subscription to
@@ -751,7 +751,7 @@ export async function runApiStarterSwitchFlow(options: {
               body: API_SWITCH_SUCCESS_BODY,
               confirmLabel: 'Go to dashboard',
               dismissLabel: 'Close',
-              onConfirm: () => { window.location.assign('https://app.penoptes.space/dashboard'); },
+              onConfirm: () => { window.location.assign('https://app.panoptes.space/dashboard'); },
             });
             return;
           }

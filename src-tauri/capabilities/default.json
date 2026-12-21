@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Capabilities for the primary Penoptes window",
+  "description": "Capabilities for the primary Panoptes window",
   "windows": ["main"],
   "permissions": ["core:default"]
 }

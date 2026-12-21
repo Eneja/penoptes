@@ -1,11 +1,11 @@
-// Live Penoptes scenes for the stage deck (public/deck.html).
+// Live Panoptes scenes for the stage deck (public/deck.html).
 //
 // The deck is a hand-researched, scripted show. These two scenes are the
-// live part: "Live board" (today's Penoptes stories, split by its own
+// live part: "Live board" (today's Panoptes stories, split by its own
 // coverage verdict) and "Live check" (a headline from the room, checked
-// against Penoptes in real time). They use the deck's own components,
+// against Panoptes in real time). They use the deck's own components,
 // voice, captions and avatar; every judgment comes from the desk server
-// (/api/board, /api/grade), which calls Penoptes's code.
+// (/api/board, /api/grade), which calls Panoptes's code.
 //
 // Loaded as a module after the deck's scripts and before its boot, so it can
 // register scenes and extend the keyboard. If the desk server is not running
@@ -99,7 +99,7 @@ async function toggleHeygen() {
       console.debug('[avatar] switch off requested');
       await heygen.stop();
       a.classList.remove('heygen');
-      toast('Penoptes Analyst: animated avatar');
+      toast('Panoptes Analyst: animated avatar');
       return;
     }
     if (!LIVE.config.avatar) { toast('Live avatar not configured: staying on the animated avatar'); return; }
@@ -130,7 +130,7 @@ async function loadBoard(force = false) {
 }
 
 /**
- * Streams one check. Resolves as soon as Penoptes's verdict is in, so the
+ * Streams one check. Resolves as soon as Panoptes's verdict is in, so the
  * scene starts playing while the anchor's line is still being written; the
  * line arrives through `result.script` (a promise, null if it never comes).
  * Only one check streams at a time: opening a new one closes the last, and
@@ -196,7 +196,7 @@ addScene({
     body.innerHTML = `<div class="totals"><div class="tot"><b class="n0">0</b><span>stories<br>tracked</span></div><div class="tot"><b class="n1 c-ver">0</b><span>corroborated<br>2+ publishers</span></div><div class="tot"><b class="n2 c-unv">0</b><span>single<br>publisher</span></div></div>
       <div class="cols"><div class="col"><div class="secthead c-ver"><span class="dot"></span>CORROBORATED · WORLDMONITOR</div><div class="vstack"></div></div>
       <div class="col"><div class="secthead c-unv"><span class="dot"></span>IN CIRCULATION · ONE PUBLISHER</div><div class="posts"></div></div></div>
-      <div class="foot">Penoptes's coverage verdict and CRED score on every story. Tiers rank sources; they do not judge the claim. Click a story, or press its number, to check it live.</div>`;
+      <div class="foot">Panoptes's coverage verdict and CRED score on every story. Tiers rank sources; they do not judge the claim. Click a story, or press its number, to check it live.</div>`;
     root._totals = [t.stories, t.corroborated, t.singlePublisher + t.lowTierOnly + t.unknown];
     const vs = body.querySelector('.vstack');
     b.supported.slice(0, 4).forEach((s, i) => {
@@ -239,7 +239,7 @@ addScene({
     });
   },
   notes: [
-    'LIVE from Penoptes. The counters are today\'s stories, graded by WorldMonitor\'s own corroboration rule. PageDown builds the columns. V: the analyst reads the board.',
+    'LIVE from Panoptes. The counters are today\'s stories, graded by WorldMonitor\'s own corroboration rule. PageDown builds the columns. V: the analyst reads the board.',
     'Corroborated: 2+ independent publishers, with WorldMonitor\'s CRED score and the best-tier sources. 1–4 checks one live.',
     'In circulation: one publisher only. Point at the stamp: "coverage, not accuracy". 5–7 checks one live. PageDown goes to the live check.',
   ],
@@ -261,7 +261,7 @@ addScene({
   id: 'livecheck', title: 'Live check', sub: 'A headline from the room', globe: 'horizon', steps: 2, factual: true,
   voice: (step) => (step >= 1 && LIVE.checkVoice ? LIVE.checkVoice : null),
   build(root) {
-    root.innerHTML = `<div class="head"><div class="kick"><span class="n">LIVE</span>WORLDMONITOR DATA · NOT A SCRIPT</div><div class="h1">Name a headline. Watch Penoptes check it.</div></div><div class="pick"></div>
+    root.innerHTML = `<div class="head"><div class="kick"><span class="n">LIVE</span>WORLDMONITOR DATA · NOT A SCRIPT</div><div class="h1">Name a headline. Watch Panoptes check it.</div></div><div class="pick"></div>
       <div class="typebox"><input id="lcin" placeholder="Type the headline the room shouts…" maxlength="160"><div class="hint">ENTER to check<br>ESC to cancel</div></div>
       <div class="run"><div class="glass claimbar"><div class="lb">HEADLINE</div><div class="tx"></div></div><div class="parsed"></div>
       <div class="pipe">${['CAPTURE', 'FIND IN WORLDMONITOR', 'PUBLISHERS', 'SOURCE QUALITY', 'GROUNDING', 'VERDICT'].map((x, i) => `<div class="st" data-i="${i}"><i>${i + 1}</i>${x}</div>`).join('')}</div>
@@ -288,7 +288,7 @@ addScene({
       e.onclick = (ev) => { ev.stopPropagation(); checkPick(i); };
       pk.appendChild(e);
     });
-    const cu = h('div', 'glass pc custom', '<div class="n">T · TYPE WHAT THE ROOM SHOUTS</div><div class="t">Any headline from this week: Penoptes checks it live.</div>');
+    const cu = h('div', 'glass pc custom', '<div class="n">T · TYPE WHAT THE ROOM SHOUTS</div><div class="t">Any headline from this week: Panoptes checks it live.</div>');
     cu.onclick = (ev) => { ev.stopPropagation(); openType(); };
     pk.appendChild(cu);
     if (!b) pk.insertAdjacentHTML('beforebegin', `<div class="glass offline"><b>Live desk not reachable.</b> Typed headlines still work if the server comes back.</div>`);
@@ -353,7 +353,7 @@ async function runCheck(headline) {
   const cl = root.querySelector('.dialw .cl'); cl.textContent = '—'; cl.style.color = '';
   const setSt = (i) => pipe.forEach((p, j) => { p.classList.toggle('done', j < i); p.classList.toggle('act', j === i); });
 
-  // Type the headline while Penoptes is queried.
+  // Type the headline while Panoptes is queried.
   setSt(0);
   let k = 0;
   const typer = () => { k += 2; tx.innerHTML = `${esc(headline.slice(0, k))}<span class="cur"></span>`; if (k < headline.length) at(24, typer); else tx.textContent = headline; };
@@ -427,7 +427,7 @@ function play(root, r, { setSt, parsed, lanes, vd, cl, run }) {
     setSt(4);
     const ul = root.querySelector('.issues ul');
     // The card's flags, without the two lines the tiles and dial already show.
-    const flags = (r.verdict?.reasons ?? []).filter((x) => !/^Reported by|^Penoptes credibility/.test(x));
+    const flags = (r.verdict?.reasons ?? []).filter((x) => !/^Reported by|^Panoptes credibility/.test(x));
     (flags.length ? flags : ['Nothing flagged.']).slice(0, 4).forEach((x, i) => { const li = h('li', '', esc(x)); ul.appendChild(li); at(120 + i * 300, () => li.classList.add('in')); });
   });
   t += 1100;
@@ -484,7 +484,7 @@ window.onKey = function onKeyLive(e) {
   const d = cur();
   if (k === 'g' || k === 'G') { $('#start')?.classList.add('gone'); toggleHeygen(); return; }
   if (d.id === 'liveboard' && /^Digit[1-9]$/.test(code)) { checkPick(+code[5] - 1); return; }
-  // Shift+U: plain U is the deck's mute key, and a reflex mute must not spend Penoptes calls.
+  // Shift+U: plain U is the deck's mute key, and a reflex mute must not spend Panoptes calls.
   if (d.id === 'liveboard' && k === 'U' && e.shiftKey) {
     toast('Refreshing from WorldMonitor…');
     loadBoard(true).then(async () => {
@@ -510,7 +510,7 @@ window.onKey = function onKeyLive(e) {
 const LIVE_BUTTONS = [
   { key: 'g', label: '👤 G AVATAR', title: 'G: live avatar on / off (metered while on)', always: true, on: () => heygen.isWanted() },
   { key: 'l', label: '▶ L AUTO', title: 'L: speak each beat on arrival', always: true, on: () => S.autoNarrate },
-  { key: 'U', shift: true, label: '⟳ ⇧U REFRESH', title: 'Shift+U: refresh the board from Penoptes (2 calls)', scene: 'liveboard' },
+  { key: 'U', shift: true, label: '⟳ ⇧U REFRESH', title: 'Shift+U: refresh the board from Panoptes (2 calls)', scene: 'liveboard' },
   { key: 't', label: '⌨ T TYPE', title: 'T: type a headline from the room', scene: 'livecheck' },
   { key: 'Enter', label: '↵ RE-RUN', title: 'Enter: run the last headline again', scene: 'livecheck', enabled: () => Boolean(LIVE.lastHeadline) },
   { key: 'Backspace', label: '⌫ PICKS', title: 'Backspace: back to the story picks', scene: 'livecheck' },

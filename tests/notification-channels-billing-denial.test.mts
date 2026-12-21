@@ -32,10 +32,10 @@ async function importFreshNotificationChannels() {
 }
 
 function makeSetChannelRequest(): Request {
-  return new Request('https://penoptes.space/api/notification-channels', {
+  return new Request('https://panoptes.space/api/notification-channels', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },
@@ -50,10 +50,10 @@ function makeSetChannelRequest(): Request {
 // A channel past the free ladder (#4273): the one shape the gate still
 // terminally denies for a confirmed free caller, without reaching the relay.
 function makeProChannelRequest(): Request {
-  return new Request('https://penoptes.space/api/notification-channels', {
+  return new Request('https://panoptes.space/api/notification-channels', {
     method: 'POST',
     headers: {
-      Origin: 'https://penoptes.space',
+      Origin: 'https://panoptes.space',
       Authorization: 'Bearer clerk-token',
       'Content-Type': 'application/json',
     },
@@ -227,7 +227,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
     assert.equal(res.status, 503);
     assert.equal(res.headers.get('X-Billing-Verification'), 'entitlement_verification_unavailable');
     assert.equal(res.headers.get('Retry-After'), '5');
-    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://penoptes.space');
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://panoptes.space');
     assert.deepEqual(await res.json(), {
       error: 'Unable to verify API access',
       code: 'entitlement_verification_unavailable',
@@ -282,10 +282,10 @@ describe('/api/notification-channels POST billing-verification contract', () => 
     });
     mock.method(console, 'warn', () => {});
 
-    const res = await mod.default(new Request('https://penoptes.space/api/notification-channels', {
+    const res = await mod.default(new Request('https://panoptes.space/api/notification-channels', {
       method: 'POST',
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         Authorization: 'Bearer clerk-token',
         'Content-Type': 'application/json',
       },
@@ -356,7 +356,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://app.penoptes.space/access',
+      upgradeUrl: 'https://app.panoptes.space/access',
     });
   });
 
@@ -381,7 +381,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://app.penoptes.space/access',
+      upgradeUrl: 'https://app.panoptes.space/access',
     });
   });
 
@@ -401,10 +401,10 @@ describe('/api/notification-channels POST billing-verification contract', () => 
     });
     mock.method(console, 'warn', () => {});
 
-    const res = await mod.default(new Request('https://penoptes.space/api/notification-channels', {
+    const res = await mod.default(new Request('https://panoptes.space/api/notification-channels', {
       method: 'POST',
       headers: {
-        Origin: 'https://penoptes.space',
+        Origin: 'https://panoptes.space',
         Authorization: 'Bearer clerk-token',
         'Content-Type': 'application/json',
       },
@@ -417,7 +417,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'teams',
       message: 'The teams channel is available on the Pro plan.',
-      upgradeUrl: 'https://app.penoptes.space/access',
+      upgradeUrl: 'https://app.panoptes.space/access',
     });
   });
 
@@ -499,7 +499,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://app.penoptes.space/access',
+      upgradeUrl: 'https://app.panoptes.space/access',
     });
   });
 
@@ -556,7 +556,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       return new Response(JSON.stringify({
         error: 'ALERT_CHANNEL_UPGRADE_REQUIRED',
         message: 'The email channel is available on the Pro plan.',
-        upgradeUrl: 'https://app.penoptes.space/access',
+        upgradeUrl: 'https://app.panoptes.space/access',
         value: 'email',
       }), { status: 402, headers: { 'Content-Type': 'application/json' } });
     });
@@ -581,7 +581,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
     assert.deepEqual(await res.json(), {
       error: 'ALERT_CHANNEL_UPGRADE_REQUIRED',
       message: 'The email channel is available on the Pro plan.',
-      upgradeUrl: 'https://app.penoptes.space/access',
+      upgradeUrl: 'https://app.panoptes.space/access',
       value: 'email',
     });
   });
@@ -660,9 +660,9 @@ describe('/api/notification-channels POST billing-verification contract', () => 
     mock.method(console, 'warn', () => {});
 
     const res = await mod.default(
-      new Request('https://penoptes.space/api/notification-channels', {
+      new Request('https://panoptes.space/api/notification-channels', {
         method: 'GET',
-        headers: { Origin: 'https://penoptes.space', Authorization: 'Bearer clerk-token' },
+        headers: { Origin: 'https://panoptes.space', Authorization: 'Bearer clerk-token' },
       }),
       ctx,
     );
@@ -699,7 +699,7 @@ describe('/api/notification-channels POST billing-verification contract', () => 
       reason: 'channel_not_in_plan',
       channel: 'slack',
       message: 'The slack channel is available on the Pro plan.',
-      upgradeUrl: 'https://app.penoptes.space/access',
+      upgradeUrl: 'https://app.panoptes.space/access',
     });
   });
 });

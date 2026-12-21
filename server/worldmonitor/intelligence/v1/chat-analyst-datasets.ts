@@ -1,5 +1,5 @@
 /**
- * Penoptes datasets Penoptes Analyst loads when the question asks for them
+ * Panoptes datasets Panoptes Analyst loads when the question asks for them
  * (#12011).
  *
  * The analyst's fixed context covered news, risk scores, forecasts, markets
@@ -70,7 +70,7 @@ export const MAX_DATASET_BLOCKS = 4;
 /** No block's body may exceed this many characters. */
 export const MAX_DATASET_BLOCK_CHARS = 1800;
 
-export const DATASET_SECTION_PREFIX = 'Penoptes Data: ';
+export const DATASET_SECTION_PREFIX = 'Panoptes Data: ';
 export const DEFAULT_DATASET_FAILURE_LINE =
   'This dataset did not load for this answer. That is a loading failure, not a reading of zero: do not report it as "none" and do not rebuild it from the other sections. Say that it could not be loaded.';
 const DAY_MS = 86_400_000;
@@ -2032,7 +2032,7 @@ async function computeRead(def: DatasetBlockDefinition, source: DatasetSourceInp
 
 function section(def: Pick<DatasetBlockDefinition, 'title' | 'panels' | 'layers'>, body: string): string {
   const where = datasetLocation(def);
-  return `${DATASET_SECTION_PREFIX}${def.title}\n${body}${where ? `\nIn Penoptes: ${where}.` : ''}`;
+  return `${DATASET_SECTION_PREFIX}${def.title}\n${body}${where ? `\nIn Panoptes: ${where}.` : ''}`;
 }
 
 export function datasetFailureSection(

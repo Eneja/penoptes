@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Writes neutral "P" monogram icons over every favicon/PWA/OG asset path the
 // app references. File names are kept so no reference needs to change.
-//   node scripts/penoptes/generate-placeholder-icons.mjs
+//   node scripts/panoptes/generate-placeholder-icons.mjs
 
 import { readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -34,7 +34,7 @@ function ogSvg(accent, label) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#0a0f0a"/>
   <rect x="40" y="40" width="1120" height="550" rx="24" fill="none" stroke="${accent}" stroke-width="4"/>
-  <text x="600" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="120" letter-spacing="12" fill="${accent}">PENOPTES</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="120" letter-spacing="12" fill="${accent}">PANOPTES</text>
   <text x="600" y="410" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#9ca3af">${label}</text>
 </svg>`;
 }

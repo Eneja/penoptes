@@ -26,8 +26,8 @@ afterEach(() => {
 
 function makeReq(q?: string, method = 'GET'): Request {
   const url = q === undefined
-    ? 'https://penoptes.space/api/symbol-search'
-    : `https://penoptes.space/api/symbol-search?q=${encodeURIComponent(q)}`;
+    ? 'https://panoptes.space/api/symbol-search'
+    : `https://panoptes.space/api/symbol-search?q=${encodeURIComponent(q)}`;
   return new Request(url, { method, headers: { 'X-WorldMonitor-Key': TEST_KEY } });
 }
 
@@ -327,7 +327,7 @@ describe('symbol-search handler', () => {
   let calls = 0;
   globalThis.fetch = async () => { calls++; throw new Error('unexpected I/O'); };
   for (const q of ['a'.repeat(65), ' '.repeat(65), 'nv\nda', 'name/other', 'name\u0000']) {
-    const response = await handler(new Request(`https://penoptes.space/api/symbol-search?q=${encodeURIComponent(q)}`));
+    const response = await handler(new Request(`https://panoptes.space/api/symbol-search?q=${encodeURIComponent(q)}`));
     assert.equal(response.status, 400);
   }
   assert.equal(calls, 0);

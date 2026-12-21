@@ -57,8 +57,8 @@ function harness(path: string, handler: () => Promise<Response>) {
     return Response.json(commands.map(() => ({ result: [allowed ? 599 : -1, 600] })));
   };
   const gateway = createDomainGateway([{ method: 'GET', path, handler }]);
-  const request = () => new Request(`https://app.penoptes.space${path}`, {
-    headers: { Origin: 'https://app.penoptes.space', Cookie: `wm-session=${token}`, 'x-real-ip': '192.0.2.42' },
+  const request = () => new Request(`https://app.panoptes.space${path}`, {
+    headers: { Origin: 'https://app.panoptes.space', Cookie: `wm-session=${token}`, 'x-real-ip': '192.0.2.42' },
   });
   return { gateway, request, started, decision };
 }
@@ -102,7 +102,7 @@ describe('gateway read-only cache handler / global limiter overlap', () => {
       const response = await pending;
       assert.equal(response.status, 429);
       assert.ok(response.headers.has('Retry-After'));
-      assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://app.penoptes.space');
+      assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://app.panoptes.space');
       const limitedBody = await response.text();
       const control = harness(OTHER_PATH, async () => { throw new Error('limited control must not run'); });
       const baseline = control.gateway(control.request());
@@ -193,8 +193,8 @@ describe('gateway read-only cache handler / global limiter overlap', () => {
       calls += 1;
       return Response.json({});
     } }]);
-    const request = () => new Request(`https://app.penoptes.space${SOURCE_PATH}`, {
-      headers: { Origin: 'https://app.penoptes.space', Cookie: `wm-session=${token}`, 'x-real-ip': '192.0.2.42' },
+    const request = () => new Request(`https://app.panoptes.space${SOURCE_PATH}`, {
+      headers: { Origin: 'https://app.panoptes.space', Cookie: `wm-session=${token}`, 'x-real-ip': '192.0.2.42' },
     });
     assert.equal((await gateway(request())).status, 429);
     assert.ok(commandsSeen.includes('INCR'), 'fixture premise: the fixed-window fallback decided');
@@ -240,7 +240,7 @@ describe('gateway read-only cache handler / global limiter overlap', () => {
       }
       return Response.json([{ result: 601 }, { result: 0 }, { result: 30 }]);
     }) as typeof fetch;
-    const caller = (n: number) => new Request('https://app.penoptes.space/x', {
+    const caller = (n: number) => new Request('https://app.panoptes.space/x', {
       headers: { 'x-real-ip': `10.${(n >> 16) & 255}.${(n >> 8) & 255}.${n & 255}` },
     });
     const total = GLOBAL_BLOCKED_MAX_ENTRIES + 50;
@@ -281,7 +281,7 @@ describe('gateway read-only cache handler / global limiter overlap', () => {
   it('still gates an allowlisted handler on authentication', async () => {
     let called = false;
     const h = harness(SOURCE_PATH, async () => { called = true; return Response.json({}); });
-    const response = await h.gateway(new Request(`https://app.penoptes.space${SOURCE_PATH}`));
+    const response = await h.gateway(new Request(`https://app.panoptes.space${SOURCE_PATH}`));
     assert.equal(response.status, 401);
     assert.equal(called, false);
   });
@@ -293,9 +293,9 @@ describe('gateway read-only cache handler / global limiter overlap', () => {
         called = true;
         return Response.json({ items: [] });
       });
-      const publicUrl = `https://app.penoptes.space${SOURCE_PATH}?editions=full&category=europe&sources=Reuters&sources=zzz-unplaced&lang=en&public=1`;
+      const publicUrl = `https://app.panoptes.space${SOURCE_PATH}?editions=full&category=europe&sources=Reuters&sources=zzz-unplaced&lang=en&public=1`;
       const pending = h.gateway(new Request(publicUrl, {
-        headers: { Origin: 'https://app.penoptes.space', 'x-real-ip': '192.0.2.99' },
+        headers: { Origin: 'https://app.panoptes.space', 'x-real-ip': '192.0.2.99' },
       }));
       await h.started.promise;
       await setImmediate();

@@ -245,7 +245,7 @@ anchors through an endpoint requiring `WORLDMONITOR_API_KEY`.
 
 1. **Capture a pre-flip baseline** (owner):
    ```bash
-   API_BASE=https://app.penoptes.space \
+   API_BASE=https://app.panoptes.space \
      WORLDMONITOR_API_KEY=<pro-api-key> \
      RESILIENCE_RANKING_OUTPUT_BASENAME=resilience-ranking-live-pre-education-$(date -u +%F).json \
      node scripts/freeze-resilience-ranking.mjs

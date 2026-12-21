@@ -19,7 +19,7 @@ const repoPath = (relativePath) => fileURLToPath(new URL(`../${relativePath}`, i
 
 const FIXTURES = 'tests/fixtures/bing/';
 const FAILED_CRAWL = 'tests/fixtures/bing/failed-crawl/';
-const SITE_URL = 'https://penoptes.space/';
+const SITE_URL = 'https://panoptes.space/';
 const silent = () => {};
 
 const collect = (fixtures = FIXTURES) => runCli(['--fixtures', fixtures, '--stdout'], { log: silent });
@@ -405,7 +405,7 @@ describe('Bing Webmaster collector secrecy', () => {
       return true;
     });
     assert.equal(requested.length, 1, 'a 4xx must not be retried');
-    assert.match(requested[0], /^https:\/\/ssl\.bing\.com\/webmaster\/api\.svc\/json\/GetQueryStats\?siteUrl=https%3A%2F%2Fpenoptes\.space%2F&apikey=/);
+    assert.match(requested[0], /^https:\/\/ssl\.bing\.com\/webmaster\/api\.svc\/json\/GetQueryStats\?siteUrl=https%3A%2F%2Fpanoptes\.space%2F&apikey=/);
   });
 
   it('retries a transient 503 and then succeeds', async () => {

@@ -46,7 +46,7 @@ const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
 const ctx = {
-  request: new Request('https://penoptes.space/api/intelligence/v1/get-country-coverage'),
+  request: new Request('https://panoptes.space/api/intelligence/v1/get-country-coverage'),
   pathParams: {},
   headers: {},
 } as ServerContext;

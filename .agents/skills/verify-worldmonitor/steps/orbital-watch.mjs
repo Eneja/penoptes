@@ -331,7 +331,7 @@ export default async function ({ page, base, shot, log, expectVisible }) {
   await sheet.locator('.ies-privacy-more').click();
   const privacyBody = await sheet.locator('.ies-privacy-body').innerText();
   log('privacy details', privacyBody);
-  if (!/Penoptes does not receive it/.test(privacyBody)) throw new Error('privacy details do not say Penoptes never receives the point');
+  if (!/Panoptes does not receive it/.test(privacyBody)) throw new Error('privacy details do not say Panoptes never receives the point');
   await sheet.locator('.ies-privacy-more').click();
   const mapBox = await page.locator('#mapContainer').boundingBox();
   await close();

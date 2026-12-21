@@ -1,12 +1,12 @@
 import { formatSafeError, safeUrlLabel } from './mcp-smoke-http.mjs';
 
-const ORIGIN = 'https://app.penoptes.space';
+const ORIGIN = 'https://app.panoptes.space';
 const AUTH_ERROR = 'Pro authentication required';
 
 function expectedApexRedirect(url) {
   const requestUrl = new URL(url);
-  if (requestUrl.origin !== 'https://penoptes.space') return null;
-  requestUrl.hostname = 'app.penoptes.space';
+  if (requestUrl.origin !== 'https://panoptes.space') return null;
+  requestUrl.hostname = 'app.panoptes.space';
   return requestUrl.href;
 }
 

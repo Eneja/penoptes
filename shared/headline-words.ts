@@ -1,7 +1,7 @@
 /**
  * The content words of a news headline, for comparing one headline with
  * another (is this the same story?) or with a sentence (does this sentence
- * report what the headline says?). Shared by the Penoptes Analyst's article
+ * report what the headline says?). Shared by the Panoptes Analyst's article
  * retrieval on the server and its citation check in the panel.
  */
 

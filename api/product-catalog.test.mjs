@@ -36,7 +36,7 @@ async function importHandler({ relaySecret, upstash = false }) {
 }
 
 function getRequest() {
-  return new Request('https://api.penoptes.space/api/product-catalog', {
+  return new Request('https://api.panoptes.space/api/product-catalog', {
     method: 'GET',
   });
 }
@@ -44,14 +44,14 @@ function getRequest() {
 function deleteRequest(authHeader) {
   const headers = new Headers();
   if (authHeader != null) headers.set('Authorization', authHeader);
-  return new Request('https://api.penoptes.space/api/product-catalog', {
+  return new Request('https://api.panoptes.space/api/product-catalog', {
     method: 'DELETE',
     headers,
   });
 }
 
-function optionsRequest({ origin = 'https://penoptes.space', requestHeaders = 'x-worldmonitor-key' } = {}) {
-  return new Request('https://api.penoptes.space/api/product-catalog', {
+function optionsRequest({ origin = 'https://panoptes.space', requestHeaders = 'x-worldmonitor-key' } = {}) {
+  return new Request('https://api.panoptes.space/api/product-catalog', {
     method: 'OPTIONS',
     headers: {
       Origin: origin,
@@ -109,7 +109,7 @@ test('GET fallback publishes generated lifecycle, pricing, and capability facts'
 
   const body = await response.json();
   assert.equal(body.product.lifecycle, 'launched');
-  assert.equal(body.product.pricingUrl, 'https://app.penoptes.space/access');
+  assert.equal(body.product.pricingUrl, 'https://app.panoptes.space/access');
   assert.equal(body.currency, 'USD');
   assert.equal(body.capabilities.mcpTools, PUBLIC_INVENTORY_FACTS.capabilities.mcpTools);
   assert.equal(body._generated, PUBLIC_PRODUCT_FACTS._generated);

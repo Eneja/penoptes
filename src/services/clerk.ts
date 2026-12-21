@@ -83,7 +83,7 @@ let clerkInstance: ClerkInstance | null = null;
 let lastHydrationError: { name: string; message: string } | null = null;
 /** True once Frontend API calls go through the desktop Rust relay (#9396). */
 let desktopRelayActive = false;
-const PRODUCTION_CLERK_FAPI_HOST = 'clerk.penoptes.space';
+const PRODUCTION_CLERK_FAPI_HOST = 'clerk.panoptes.space';
 
 /**
  * Only production desktop builds sign in through the browser: the page and
@@ -667,7 +667,7 @@ function openClerkSurface(action: 'open-sign-in' | 'open-sign-up'): Promise<void
     openClerk();
   };
   // Desktop: passkeys and Google cannot run in the WebView, so sign-in and
-  // sign-up happen on app.penoptes.space in the default browser, with the
+  // sign-up happen on app.panoptes.space in the default browser, with the
   // in-app card as the fallback.
   const openForRuntime = (): void => {
     if (PUBLISHABLE_KEY && usesDesktopBrowserSignIn(desktopRelayActive, clerkFapiHost(PUBLISHABLE_KEY))) {

@@ -16,39 +16,39 @@ const posts = (await getCollection('blog')).sort(
 // WebP covers high-DPI ones.
 
 const DEFAULT_AUTHOR = 'Elie Habib';
-const DEFAULT_AUTHOR_URL = 'https://app.penoptes.space/blog/authors/elie-habib/';
+const DEFAULT_AUTHOR_URL = 'https://app.panoptes.space/blog/authors/elie-habib/';
 const DEFAULT_AUTHOR_ID = `${DEFAULT_AUTHOR_URL}#person`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://app.penoptes.space/blog/#webpage",
-  "url": "https://app.penoptes.space/blog/",
-  "name": "Penoptes Blog",
-  "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools that power Penoptes.",
+  "@id": "https://app.panoptes.space/blog/#webpage",
+  "url": "https://app.panoptes.space/blog/",
+  "name": "Panoptes Blog",
+  "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools that power Panoptes.",
   "inLanguage": "en-US",
   "isPartOf": {
-    "@id": "https://app.penoptes.space/#website"
+    "@id": "https://app.panoptes.space/#website"
   },
   "publisher": {
-    "@id": "https://app.penoptes.space/#organization"
+    "@id": "https://app.panoptes.space/#organization"
   },
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": ["h1", ".subtitle"]
   },
   "breadcrumb": {
-    "@id": "https://app.penoptes.space/blog/#breadcrumb"
+    "@id": "https://app.panoptes.space/blog/#breadcrumb"
   },
   "mainEntity": {
     "@type": "Blog",
-    "@id": "https://app.penoptes.space/blog/#blog",
-    "name": "Penoptes Blog",
-    "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools that power Penoptes.",
-    "url": "https://app.penoptes.space/blog/",
+    "@id": "https://app.panoptes.space/blog/#blog",
+    "name": "Panoptes Blog",
+    "description": "Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools that power Panoptes.",
+    "url": "https://app.panoptes.space/blog/",
     "inLanguage": "en-US",
     "publisher": {
-      "@id": "https://app.penoptes.space/#organization"
+      "@id": "https://app.panoptes.space/#organization"
     },
     "blogPost": posts.map(post => {
       const authorName = post.data.author || DEFAULT_AUTHOR;
@@ -56,7 +56,7 @@ const jsonLd = {
 
       return {
         "@type": "BlogPosting",
-        "@id": `https://app.penoptes.space/blog/posts/${post.id}/#article`,
+        "@id": `https://app.panoptes.space/blog/posts/${post.id}/#article`,
         "headline": post.data.title,
         "description": post.data.description,
         "datePublished": post.data.pubDate.toISOString(),
@@ -67,8 +67,8 @@ const jsonLd = {
           ...(authorUrl ? { "url": authorUrl } : {}),
           ...(authorName === DEFAULT_AUTHOR ? { "@id": DEFAULT_AUTHOR_ID } : {})
         },
-        "url": `https://app.penoptes.space/blog/posts/${post.id}/`,
-        "image": post.data.heroImage ? `https://app.penoptes.space${post.data.heroImage}` : "https://app.penoptes.space/favico/og-image.png"
+        "url": `https://app.panoptes.space/blog/posts/${post.id}/`,
+        "image": post.data.heroImage ? `https://app.panoptes.space${post.data.heroImage}` : "https://app.panoptes.space/favico/og-image.png"
       };
     })
   }
@@ -77,19 +77,19 @@ const jsonLd = {
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://app.penoptes.space/blog/#breadcrumb",
+  "@id": "https://app.panoptes.space/blog/#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://app.penoptes.space/"
+      "item": "https://app.panoptes.space/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blog",
-      "item": "https://app.penoptes.space/blog/"
+      "item": "https://app.panoptes.space/blog/"
     }
   ]
 };
@@ -105,9 +105,9 @@ const lcpPreload = firstCover?.avif && firstCover.avif640
 ---
 
 <Base
-  title="Penoptes Blog"
-  description="Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools that power Penoptes."
-  metaTitle="Penoptes Blog | Intelligence & OSINT"
+  title="Panoptes Blog"
+  description="Evidence-led analysis and practical guides on real-time global intelligence, OSINT, geopolitics, markets, and the open-source tools that power Panoptes."
+  metaTitle="Panoptes Blog | Intelligence & OSINT"
   jsonLd={jsonLd}
   breadcrumbLd={breadcrumbLd}
   preloadImage={lcpPreload}
@@ -119,7 +119,7 @@ const lcpPreload = firstCover?.avif && firstCover.avif640
     </div>
     <h1>Noise<span class="green">.</span>Signal<span class="green">.</span>Blog</h1>
     <p class="subtitle">
-      Analysis, guides, and deep dives on real-time intelligence, OSINT, geopolitics, markets, and the open-source tools that power Penoptes.
+      Analysis, guides, and deep dives on real-time intelligence, OSINT, geopolitics, markets, and the open-source tools that power Panoptes.
     </p>
   </div>
   <div class="blog-list">

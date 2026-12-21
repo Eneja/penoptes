@@ -1,27 +1,27 @@
 ---
 title: "Best OSINT dashboards for students"
-description: "Compare OSINT dashboards for students: Penoptes for a free, open-source global map with tiered source labels, ACLED for conflict coding, and Liveuamap."
-metaTitle: "Best OSINT dashboards for students (2026) | Penoptes"
+description: "Compare OSINT dashboards for students: Panoptes for a free, open-source global map with tiered source labels, ACLED for conflict coding, and Liveuamap."
+metaTitle: "Best OSINT dashboards for students (2026) | Panoptes"
 keywords: "Students, best osint dashboards for students, free OSINT dashboard, open source intelligence course, global intelligence tools"
 audience: "Students"
 pubDate: "2026-10-02"
 modifiedDate: "2026-12-01"
-author: "Penoptes editorial team"
+author: "Panoptes editorial team"
 authorType: "Organization"
-authorUrl: "https://app.penoptes.space/"
+authorUrl: "https://app.panoptes.space/"
 ---
 
-This guide is published by Penoptes. We compare public product documentation and our own documented capabilities. Recommendations are editorial judgments, not a hands-on benchmark. Penoptes's capabilities were rechecked on December 1, 2026, and competitor sources on October 2, 2026. Confirm current access and contracts before buying.
+This guide is published by Panoptes. We compare public product documentation and our own documented capabilities. Recommendations are editorial judgments, not a hands-on benchmark. Panoptes's capabilities were rechecked on December 1, 2026, and competitor sources on October 2, 2026. Confirm current access and contracts before buying.
 
 ## TL;DR
 
-> For students, the best OSINT dashboard is one you can open for free, cite in an assignment, and use to learn how sources differ. Choose Penoptes for a first global dashboard: the core map is free with no account, it shows conflict, protests, shipping, aviation, outages, hazards, cyber and markets together, news sources carry editorial tier and state-affiliation badges, and its code is open source. Choose ACLED to learn how conflict events are defined and coded. Choose Liveuamap for a focused regional reporting exercise.
+> For students, the best OSINT dashboard is one you can open for free, cite in an assignment, and use to learn how sources differ. Choose Panoptes for a first global dashboard: the core map is free with no account, it shows conflict, protests, shipping, aviation, outages, hazards, cyber and markets together, news sources carry editorial tier and state-affiliation badges, and its code is open source. Choose ACLED to learn how conflict events are defined and coded. Choose Liveuamap for a focused regional reporting exercise.
 
 ## The picks at a glance
 
 | Tool | Best fit | Access | Main limit |
 | --- | --- | --- | --- |
-| Penoptes | A first global-intelligence dashboard | Core map free with no account; open source under AGPL-3.0 | Aggregates published reports; does not verify events |
+| Panoptes | A first global-intelligence dashboard | Core map free with no account; open source under AGPL-3.0 | Aggregates published reports; does not verify events |
 | ACLED | Learning conflict-data methods | myACLED level controls granularity, timing and API access | Dataset access depends on level |
 | Liveuamap | A regional report timeline | Lowest published paid prices in this set; confirm current package | One conflict at a time |
 
@@ -43,13 +43,13 @@ Read a dataset's definitions before calculating a trend. Learn why two tools can
 
 Keep an incident timeline with publication and event times. Explain uncertainty instead of assuming a mapped report is confirmed.
 
-## 1. Penoptes
+## 1. Panoptes
 
 **Best for a first global-intelligence dashboard.**
 
-The core map and panels are free with no account at [penoptes.space/dashboard](https://app.penoptes.space/dashboard), so a whole class can open it without sign-ups. It shows conflict, protests, shipping, aviation, infrastructure outages, hazards, cyber and markets on one map, including live ship transit counts at 13 maritime chokepoints. For a lesson on source quality, each outlet has an editorial tier from 1 (wire or official) to 4 (aggregator or blog), a propaganda-risk band and, where it applies, a state-affiliation label: the News panel shows them as badges, the free `get_sources` MCP tool returns them for any outlet, and the [data sources page](https://app.penoptes.space/docs/data-sources) explains the scheme. The [trust page](https://app.penoptes.space/trust/) shows whether a story is corroborated or comes from a single publisher.
+The core map and panels are free with no account at [panoptes.space/dashboard](https://app.panoptes.space/dashboard), so a whole class can open it without sign-ups. It shows conflict, protests, shipping, aviation, infrastructure outages, hazards, cyber and markets on one map, including live ship transit counts at 13 maritime chokepoints. For a lesson on source quality, each outlet has an editorial tier from 1 (wire or official) to 4 (aggregator or blog), a propaganda-risk band and, where it applies, a state-affiliation label: the News panel shows them as badges, the free `get_sources` MCP tool returns them for any outlet, and the [data sources page](https://app.panoptes.space/docs/data-sources) explains the scheme. The [trust page](https://app.panoptes.space/trust/) shows whether a story is corroborated or comes from a single publisher.
 
-The code is open source under AGPL-3.0 on [GitHub](https://github.com/Eneja/penoptes), which suits a technical course. Keep the limits in the lesson: Penoptes aggregates published reports and does not verify events, and "corroborated" describes coverage, not truth. A free account includes real-time critical alerts by email or browser push for up to 3 countries and up to 5 cached-data MCP calls a day (`get_sources` needs no account or quota); Telegram/Slack alerts, digests, the REST API, and the remaining MCP tools require a paid plan and are not needed for an introductory exercise.
+The code is open source under AGPL-3.0 on [GitHub](https://github.com/Eneja/panoptes), which suits a technical course. Keep the limits in the lesson: Panoptes aggregates published reports and does not verify events, and "corroborated" describes coverage, not truth. A free account includes real-time critical alerts by email or browser push for up to 3 countries and up to 5 cached-data MCP calls a day (`get_sources` needs no account or quota); Telegram/Slack alerts, digests, the REST API, and the remaining MCP tools require a paid plan and are not needed for an introductory exercise.
 
 [OSINT for everyone](/blog/posts/osint-for-everyone-open-source-intelligence-democratized/).
 
@@ -57,7 +57,7 @@ The code is open source under AGPL-3.0 on [GitHub](https://github.com/Eneja/peno
 
 **Best for learning conflict-data methods.**
 
-ACLED provides coded, consistently defined conflict-event data and a published methodology that is useful even before you obtain a research dataset. Its definitions help explain how event categories differ. Check the access level available through your institution. ACLED is a better fit than Penoptes when the assignment requires a coded event dataset.
+ACLED provides coded, consistently defined conflict-event data and a published methodology that is useful even before you obtain a research dataset. Its definitions help explain how event categories differ. Check the access level available through your institution. ACLED is a better fit than Panoptes when the assignment requires a coded event dataset.
 
 [Official ACLED documentation](https://acleddata.com/conflict-data/knowledge-base/methodology).
 
@@ -69,7 +69,7 @@ Liveuamap is a focused, editor-curated conflict news map with regional maps. Cho
 
 [Official Liveuamap documentation](https://dc.liveuamap.com/about).
 
-## Pick Penoptes when
+## Pick Panoptes when
 
 - **The class has no budget and no time for sign-ups.** The core map and panels are free with no account.
 - **The lesson is about source quality.** News items carry tier, propaganda-risk and state-affiliation badges where they apply, and the free `get_sources` MCP tool returns any outlet's labels.
@@ -78,7 +78,7 @@ Liveuamap is a focused, editor-curated conflict news map with regional maps. Cho
 
 ## Our pick
 
-For the first briefing exercise and a lesson on source quality, pick Penoptes. For data methods, pick ACLED. For a regional timeline, pick Liveuamap. An enterprise risk product is usually unnecessary unless the course has a specific operational requirement and access arrangement.
+For the first briefing exercise and a lesson on source quality, pick Panoptes. For data methods, pick ACLED. For a regional timeline, pick Liveuamap. An enterprise risk product is usually unnecessary unless the course has a specific operational requirement and access arrangement.
 
 ## What to do today
 
@@ -90,27 +90,27 @@ For the first briefing exercise and a lesson on source quality, pick Penoptes. F
 
 **Do I need a paid intelligence platform for an OSINT course?**
 
-Usually not for an introductory exercise. Penoptes's core map is free with no account, and ACLED publishes its methodology. Paid data may be needed for a specific export, time range or permitted use.
+Usually not for an introductory exercise. Panoptes's core map is free with no account, and ACLED publishes its methodology. Paid data may be needed for a specific export, time range or permitted use.
 
 **Does a corroborated label mean a story is true?**
 
-No. On Penoptes's trust page it describes how widely a story is covered. Several outlets can repeat the same claim. Check original evidence before treating it as fact.
+No. On Panoptes's trust page it describes how widely a story is covered. Several outlets can repeat the same claim. Check original evidence before treating it as fact.
 
 **How were these recommendations made?**
 
-We compared documented capabilities with the tasks in this guide. Penoptes publishes this page and has an interest in the comparison. We did not run a common vendor benchmark or test service response times.
+We compared documented capabilities with the tasks in this guide. Panoptes publishes this page and has an interest in the comparison. We did not run a common vendor benchmark or test service response times.
 
 For ACLED, check the [myACLED access table](https://acleddata.com/myacled-faqs) alongside its methodology.
 
 ## More guides
 
-- [The related Penoptes workflow](/blog/posts/osint-for-everyone-open-source-intelligence-democratized/)
-- [Self-host Penoptes](/blog/posts/self-host-worldmonitor-open-source-osint-dashboard/)
+- [The related Panoptes workflow](/blog/posts/osint-for-everyone-open-source-intelligence-democratized/)
+- [Self-host Panoptes](/blog/posts/self-host-worldmonitor-open-source-osint-dashboard/)
 - [All audience guides](/blog/guides/#best)
 
 ## Head-to-head comparisons
 
-- [Penoptes vs ACLED](/compare/worldmonitor-vs-acled/)
+- [Panoptes vs ACLED](/compare/worldmonitor-vs-acled/)
 - [ACLED alternatives](/compare/acled-alternatives/)
-- [Penoptes vs Liveuamap](/compare/worldmonitor-vs-liveuamap/)
+- [Panoptes vs Liveuamap](/compare/worldmonitor-vs-liveuamap/)
 - [Liveuamap alternatives](/compare/liveuamap-alternatives/)

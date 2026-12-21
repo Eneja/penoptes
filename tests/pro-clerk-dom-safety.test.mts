@@ -23,7 +23,7 @@ function source(relativePath: string): string {
 
 function browserWindow(): Window {
   const window = new Window({
-    url: 'https://app.penoptes.space/pro?wm_referral=private#pricing',
+    url: 'https://app.panoptes.space/pro?wm_referral=private#pricing',
   });
   window.document.documentElement.setAttribute('lang', 'fr');
   return window;

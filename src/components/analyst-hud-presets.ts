@@ -130,7 +130,7 @@ export function getAnalystStripSummary(variant: string): string {
 
 /**
  * Count enabled intelligence panels feeding the current dashboard view,
- * excluding map chrome and Penoptes Analyst itself. Always returns at least 1.
+ * excluding map chrome and Panoptes Analyst itself. Always returns at least 1.
  */
 export function countActiveAnalystSources(
   panelSettings: Readonly<Record<string, { enabled?: boolean } | undefined>>,

@@ -76,7 +76,7 @@ const ConsoleFrame = () => (
       className="relative block border border-wm-border rounded-xl overflow-hidden bg-wm-card hover:border-white/20 transition-colors"
     >
       <div className="flex items-center justify-between gap-3 px-4 h-10 border-b border-wm-border bg-wm-bg font-mono text-xs text-wm-muted">
-        <span className="hidden sm:block truncate">penoptes.space/dashboard</span>
+        <span className="hidden sm:block truncate">panoptes.space/dashboard</span>
         <span className="inline-flex min-w-0 items-center gap-2">
           <span className="h-2 w-2 shrink-0 rounded-full bg-wm-green" aria-hidden="true" />
           <span className="truncate">{t('welcome.hero.plateNote')}</span>
@@ -161,7 +161,7 @@ export const Hero = () => (
         </a>
         <span aria-hidden="true" className="text-wm-border">|</span>
         <a
-          href="https://github.com/Eneja/penoptes"
+          href="https://github.com/Eneja/panoptes"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2 hover:text-wm-text transition-colors"

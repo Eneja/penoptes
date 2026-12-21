@@ -1,4 +1,4 @@
-# Component Documentation — Penoptes
+# Component Documentation — Panoptes
 
 > Auto-generated reference for all UI components in `src/components/`.
 > Last updated: 2026-02-19
@@ -34,7 +34,7 @@
 
 ## Overview
 
-Penoptes's UI is built entirely with **vanilla TypeScript** — no React, Vue, or
+Panoptes's UI is built entirely with **vanilla TypeScript** — no React, Vue, or
 Angular. Every component is a plain ES class that owns its own DOM subtree and
 communicates through method calls, callbacks, and a handful of
 `document`/`window`-level custom events.
@@ -173,7 +173,7 @@ None — `Panel` is a pure base class and renders identically in all variants.
 
 ## Map System
 
-Penoptes ships two independent map renderers and an adapter that picks the
+Panoptes ships two independent map renderers and an adapter that picks the
 right one at runtime.
 
 ### DeckGLMap

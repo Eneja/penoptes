@@ -197,7 +197,7 @@ export const INTERNAL_MCP_TOOLS: readonly InternalMcpToolDef[] = [
   {
     name: 'list_sentry_issues',
     description:
-      'List recent Sentry issues for Penoptes (list mode) or inspect a single issue plus its latest PII-scrubbed event when issueId is supplied (detail mode; ignores list filters, though any supplied filter must still satisfy schema types/bounds).',
+      'List recent Sentry issues for Panoptes (list mode) or inspect a single issue plus its latest PII-scrubbed event when issueId is supplied (detail mode; ignores list filters, though any supplied filter must still satisfy schema types/bounds).',
     inputSchema: {
       type: 'object',
       additionalProperties: false,

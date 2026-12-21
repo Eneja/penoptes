@@ -40,7 +40,7 @@ describe('DebugBear RUM without a project key', () => {
   it('never enables either loader, so no build reports into a foreign project', () => {
     assert.equal(getDebugBearRumSnippetKey(), '');
     assert.equal(getMarketingDebugBearRumSnippetKey(), '');
-    for (const host of ['penoptes.space', 'app.penoptes.space', 'happy.penoptes.space']) {
+    for (const host of ['panoptes.space', 'app.panoptes.space', 'happy.panoptes.space']) {
       assert.equal(shouldEnableDebugBearRum(host), false);
       assert.equal(shouldEnableMarketingDebugBearRum(host), false);
     }
@@ -182,15 +182,15 @@ describe('DebugBear RUM loader', () => {
   });
 
   it('enables only first-party production dashboard hosts', () => {
-    assert.equal(shouldEnableDebugBearRum('app.penoptes.space'), true);
-    assert.equal(shouldEnableDebugBearRum('happy.penoptes.space'), true);
+    assert.equal(shouldEnableDebugBearRum('app.panoptes.space'), true);
+    assert.equal(shouldEnableDebugBearRum('happy.panoptes.space'), true);
     assert.equal(shouldEnableDebugBearRum('localhost'), false);
     assert.equal(shouldEnableDebugBearRum('worldmonitor-git-codex-preview-eliewm.vercel.app'), false);
-    assert.equal(shouldEnableDebugBearRum('evilpenoptes.space'), false);
+    assert.equal(shouldEnableDebugBearRum('evilpanoptes.space'), false);
   });
 
   it('installs DebugBear RUM with presampling and pre-script error buffering', () => {
-    const h = installDebugBearHarness('app.penoptes.space');
+    const h = installDebugBearHarness('app.panoptes.space');
     try {
       initDebugBearRum();
 
@@ -219,7 +219,7 @@ describe('DebugBear RUM loader', () => {
   });
 
   it('bounds preload errors, forwards to the loaded collector, and cleans up on failure', () => {
-    const h = installDebugBearHarness('app.penoptes.space');
+    const h = installDebugBearHarness('app.panoptes.space');
     try {
       initDebugBearRum();
       for (let i = 0; i < 1000; i++) h.listeners.get('error')!(new Event('error'));
@@ -240,7 +240,7 @@ describe('DebugBear RUM loader', () => {
   });
 
   it('/pro loader bounds preload errors, forwards to the loaded collector, and cleans up on failure', () => {
-    const h = installDebugBearHarness('app.penoptes.space');
+    const h = installDebugBearHarness('app.panoptes.space');
     try {
       initMarketingDebugBearRum();
       for (let i = 0; i < 1000; i++) h.listeners.get('error')!(new Event('error'));
@@ -264,7 +264,7 @@ describe('DebugBear RUM loader', () => {
   });
 
   it('queues transfer metrics and closed low-cardinality tags in the documented slots', () => {
-    const h = installDebugBearHarness('app.penoptes.space');
+    const h = installDebugBearHarness('app.panoptes.space');
     try {
       initDebugBearRum();
       reportBootstrapTransferRum({
@@ -292,7 +292,7 @@ describe('DebugBear RUM loader', () => {
   });
 
   it('queues the first-data north star in metric4 with its source in tag5', () => {
-    const h = installDebugBearHarness('app.penoptes.space');
+    const h = installDebugBearHarness('app.panoptes.space');
     try {
       reportFirstDataRum(1200, 'shell-brief');
       assert.equal(h.win.dbbRum, undefined, 'an unsampled page queues nothing');
@@ -309,7 +309,7 @@ describe('DebugBear RUM loader', () => {
 
   it('tags each sampled session with the device tier in tag4', () => {
     const savedNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
-    const h = installDebugBearHarness('app.penoptes.space');
+    const h = installDebugBearHarness('app.panoptes.space');
     try {
       Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { deviceMemory: 2 } });
       resetDeviceTierForTesting();
@@ -348,7 +348,7 @@ describe('DebugBear RUM loader', () => {
     it(`${label}: skips browsers driven by automation (navigator.webdriver)`, () => {
       const savedNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
       Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { webdriver: true } });
-      const h = installDebugBearHarness('app.penoptes.space');
+      const h = installDebugBearHarness('app.panoptes.space');
       try {
         init();
 
@@ -365,7 +365,7 @@ describe('DebugBear RUM loader', () => {
 
   it('does not append a duplicate script when one already exists', () => {
     const existing = { async: true, src: DEBUGBEAR_RUM_SCRIPT_SRC };
-    const h = installDebugBearHarness('penoptes.space', existing);
+    const h = installDebugBearHarness('panoptes.space', existing);
     try {
       initDebugBearRum();
 
@@ -379,7 +379,7 @@ describe('DebugBear RUM loader', () => {
   it('keeps the RUM sample rate at 10% and skips out-of-sample loads', () => {
     assert.equal(DEBUGBEAR_RUM_SAMPLE_RATE, 10);
 
-    const h = installDebugBearHarness('penoptes.space', null, () => 0.1);
+    const h = installDebugBearHarness('panoptes.space', null, () => 0.1);
     try {
       initDebugBearRum();
 
@@ -406,7 +406,7 @@ describe('DebugBear RUM request window', () => {
   });
 
   it('holds point-bearing requests while a sampled collector would still report them, until aborted', async () => {
-    const h = installDebugBearHarness('penoptes.space', null, () => 0);
+    const h = installDebugBearHarness('panoptes.space', null, () => 0);
     try {
       initDebugBearRum();
       const controller = new AbortController();
@@ -429,13 +429,13 @@ describe('DebugBear RUM sensitive-URL gate', () => {
   // have deferred readers, so they cannot be stripped at boot; the collector
   // must instead not load until they are gone from the live URL.
   const SENSITIVE_LANDINGS = [
-    'https://app.penoptes.space/dashboard?ref=abc',
-    'https://app.penoptes.space/dashboard?wm_referral=abc',
-    'https://app.penoptes.space/settings?accept-business-invite=g1&token=tok123',
-    'https://app.penoptes.space/?__clerk_ticket=tkt_1',
-    'https://app.penoptes.space/?__clerk_status=verified&__clerk_created_session=sess_1',
-    'https://app.penoptes.space/dashboard?checkoutProduct=pro&checkoutReferral=abc',
-    'https://app.penoptes.space/dashboard#/r?ref=abc',
+    'https://app.panoptes.space/dashboard?ref=abc',
+    'https://app.panoptes.space/dashboard?wm_referral=abc',
+    'https://app.panoptes.space/settings?accept-business-invite=g1&token=tok123',
+    'https://app.panoptes.space/?__clerk_ticket=tkt_1',
+    'https://app.panoptes.space/?__clerk_status=verified&__clerk_created_session=sess_1',
+    'https://app.panoptes.space/dashboard?checkoutProduct=pro&checkoutReferral=abc',
+    'https://app.panoptes.space/dashboard#/r?ref=abc',
   ];
 
   for (const [label, init, reset] of [
@@ -445,7 +445,7 @@ describe('DebugBear RUM sensitive-URL gate', () => {
     for (const href of SENSITIVE_LANDINGS) {
       it(`${label}: holds the collector while the URL carries ${new URL(href).search || new URL(href).hash}`, (t) => {
         t.mock.timers.enable({ apis: ['setTimeout'] });
-        const h = installDebugBearHarness('app.penoptes.space', null, () => 0, href);
+        const h = installDebugBearHarness('app.panoptes.space', null, () => 0, href);
         try {
           init();
           assert.equal(h.appendedScripts.length, 0, 'collector must not read a URL carrying sensitive params');
@@ -457,11 +457,11 @@ describe('DebugBear RUM sensitive-URL gate', () => {
 
     it(`${label}: loads once the deferred consumers have cleaned the URL`, (t) => {
       t.mock.timers.enable({ apis: ['setTimeout'] });
-      const h = installDebugBearHarness('app.penoptes.space', null, () => 0, 'https://app.penoptes.space/dashboard?ref=abc&tab=news');
+      const h = installDebugBearHarness('app.panoptes.space', null, () => 0, 'https://app.panoptes.space/dashboard?ref=abc&tab=news');
       try {
         init();
         assert.equal(h.appendedScripts.length, 0);
-        (h.win.location as { href: string }).href = 'https://app.penoptes.space/dashboard?tab=news';
+        (h.win.location as { href: string }).href = 'https://app.panoptes.space/dashboard?tab=news';
         t.mock.timers.tick(1_000);
         assert.equal(h.appendedScripts.length, 1);
         assert.equal(h.appendedScripts[0]!.src, DEBUGBEAR_RUM_SCRIPT_SRC);
@@ -470,7 +470,7 @@ describe('DebugBear RUM sensitive-URL gate', () => {
 
     it(`${label}: gives up and detaches when the URL never cleans`, (t) => {
       t.mock.timers.enable({ apis: ['setTimeout'] });
-      const h = installDebugBearHarness('app.penoptes.space', null, () => 0, 'https://app.penoptes.space/settings?accept-business-invite=g1&token=tok123');
+      const h = installDebugBearHarness('app.panoptes.space', null, () => 0, 'https://app.panoptes.space/settings?accept-business-invite=g1&token=tok123');
       try {
         init();
         // Step the clock: each recheck schedules the next one.
@@ -481,7 +481,7 @@ describe('DebugBear RUM sensitive-URL gate', () => {
     });
 
     it(`${label}: loads immediately on a clean URL`, () => {
-      const h = installDebugBearHarness('app.penoptes.space', null, () => 0, 'https://app.penoptes.space/dashboard?tab=news&utm_source=x');
+      const h = installDebugBearHarness('app.panoptes.space', null, () => 0, 'https://app.panoptes.space/dashboard?tab=news&utm_source=x');
       try {
         init();
         assert.equal(h.appendedScripts.length, 1);
@@ -501,16 +501,16 @@ describe('DebugBear RUM marketing loader', () => {
 
   it('uses the same production-host gate as the dashboard loader', () => {
     for (const host of [
-      'penoptes.space',
-      'app.penoptes.space',
-      'tech.penoptes.space',
-      'finance.penoptes.space',
-      'commodity.penoptes.space',
-      'happy.penoptes.space',
-      'energy.penoptes.space',
+      'panoptes.space',
+      'app.panoptes.space',
+      'tech.panoptes.space',
+      'finance.panoptes.space',
+      'commodity.panoptes.space',
+      'happy.panoptes.space',
+      'energy.panoptes.space',
       'localhost',
       'worldmonitor-git-codex-preview-eliewm.vercel.app',
-      'evilpenoptes.space',
+      'evilpanoptes.space',
     ]) {
       assert.equal(
         shouldEnableMarketingDebugBearRum(host),
@@ -521,7 +521,7 @@ describe('DebugBear RUM marketing loader', () => {
   });
 
   it('installs DebugBear RUM on marketing pages', () => {
-    const h = installDebugBearHarness('app.penoptes.space');
+    const h = installDebugBearHarness('app.panoptes.space');
     try {
       initMarketingDebugBearRum();
 
@@ -539,7 +539,7 @@ describe('DebugBear RUM marketing loader', () => {
   });
 
   it('skips out-of-sample marketing page loads', () => {
-    const h = installDebugBearHarness('penoptes.space', null, () => 0.1);
+    const h = installDebugBearHarness('panoptes.space', null, () => 0.1);
     try {
       initMarketingDebugBearRum();
 

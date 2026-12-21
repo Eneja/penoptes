@@ -1,22 +1,22 @@
 ---
 title: "Agent Discovery"
-description: "Point any AI agent, codegen tool, or MCP client at penoptes.space and discover every API, OpenAPI spec, MCP server, and OAuth endpoint from a single root URL."
+description: "Point any AI agent, codegen tool, or MCP client at panoptes.space and discover every API, OpenAPI spec, MCP server, and OAuth endpoint from a single root URL."
 ---
 
-Penoptes is built to be **agent-native**. An autonomous agent — Claude, Cursor, an MCP client, or your own LangChain / LangGraph workflow — can start from a single root URL and discover everything it needs: REST schemas, MCP transport, OAuth flow, skill bundles, and human-readable briefings.
+Panoptes is built to be **agent-native**. An autonomous agent — Claude, Cursor, an MCP client, or your own LangChain / LangGraph workflow — can start from a single root URL and discover everything it needs: REST schemas, MCP transport, OAuth flow, skill bundles, and human-readable briefings.
 
-No prior knowledge required. Just `GET https://app.penoptes.space/`.
+No prior knowledge required. Just `GET https://app.panoptes.space/`.
 
 ## The one URL to remember
 
 ```
-https://app.penoptes.space/
+https://app.panoptes.space/
 ```
 
 The HTTP response carries an [RFC 8288](https://datatracker.ietf.org/doc/html/rfc8288) `Link:` header with `rel` values pointing at every machine-readable surface below. An agent that follows the links resolves the full picture without hardcoding a single path.
 
 ```bash
-curl -sI https://app.penoptes.space/ | grep -i '^link:'
+curl -sI https://app.panoptes.space/ | grep -i '^link:'
 ```
 
 You'll see entries like:
@@ -29,7 +29,7 @@ Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+j
       </api/health?compact=1>; rel="status"; type="application/json",
       </.well-known/oauth-protected-resource>; rel="...oauth-protected-resource",
       </.well-known/oauth-authorization-server>; rel="...oauth-authorization-server",
-      </.well-known/mcp/server-card.json>; rel="mcp-server-card"; anchor="https://penoptes.space/mcp",
+      </.well-known/mcp/server-card.json>; rel="mcp-server-card"; anchor="https://panoptes.space/mcp",
       </.well-known/mcp/docs-server-card.json>; rel="mcp-server-card"; anchor="/docs/mcp",
       </.well-known/agent-skills/index.json>; rel="agent-skills-index"; type="application/json"
 ```
@@ -38,25 +38,25 @@ Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+j
 
 | Endpoint | Standard | What it returns |
 |---|---|---|
-| [`/.well-known/api-catalog`](https://penoptes.space/.well-known/api-catalog) | [RFC 9727](https://datatracker.ietf.org/doc/html/rfc9727) | JSON linkset bundling every other discovery URL — start here if you want one fetch and a map |
-| [`/openapi.yaml`](https://app.penoptes.space/openapi.yaml) | OpenAPI 3.1 | Single bundled spec covering **every** REST service (Conflict, Resilience, Market, Economic, Maritime, Aviation, Climate, …) — feed it to any code-generator |
-| [`/openapi.json`](https://app.penoptes.space/openapi.json) | OpenAPI 3.1 | Minified JSON bundle for tooling and scanners that only parse JSON. Same operations, parameters, request bodies and responses as `/openapi.yaml`; shared structures are `$ref`-collapsed and component schemas no operation can reach are omitted, to stay under scanner body caps |
-| [`/api-versioning.md`](https://app.penoptes.space/api-versioning.md) | Policy | Static markdown REST compatibility, deprecation, and sunset contract (RFC 9745 `Link rel="deprecation"`) |
-| [`/docs/api-versioning`](https://app.penoptes.space/docs/api-versioning) | Policy | HTML twin of the same REST compatibility, deprecation notice, and sunset-header contract |
-| [`/.well-known/mcp/server-card.json`](https://penoptes.space/.well-known/mcp/server-card.json) | MCP | Transport (`streamableHttp`), endpoint, OAuth resource, scopes, streaming, capability flags |
-| [`/.well-known/mcp/server.json`](https://penoptes.space/.well-known/mcp/server.json) | MCP | Same payload as `server-card.json` under the newer well-known filename. This is **not** the MCP registry `server.json` at the repository root |
+| [`/.well-known/api-catalog`](https://panoptes.space/.well-known/api-catalog) | [RFC 9727](https://datatracker.ietf.org/doc/html/rfc9727) | JSON linkset bundling every other discovery URL — start here if you want one fetch and a map |
+| [`/openapi.yaml`](https://app.panoptes.space/openapi.yaml) | OpenAPI 3.1 | Single bundled spec covering **every** REST service (Conflict, Resilience, Market, Economic, Maritime, Aviation, Climate, …) — feed it to any code-generator |
+| [`/openapi.json`](https://app.panoptes.space/openapi.json) | OpenAPI 3.1 | Minified JSON bundle for tooling and scanners that only parse JSON. Same operations, parameters, request bodies and responses as `/openapi.yaml`; shared structures are `$ref`-collapsed and component schemas no operation can reach are omitted, to stay under scanner body caps |
+| [`/api-versioning.md`](https://app.panoptes.space/api-versioning.md) | Policy | Static markdown REST compatibility, deprecation, and sunset contract (RFC 9745 `Link rel="deprecation"`) |
+| [`/docs/api-versioning`](https://app.panoptes.space/docs/api-versioning) | Policy | HTML twin of the same REST compatibility, deprecation notice, and sunset-header contract |
+| [`/.well-known/mcp/server-card.json`](https://panoptes.space/.well-known/mcp/server-card.json) | MCP | Transport (`streamableHttp`), endpoint, OAuth resource, scopes, streaming, capability flags |
+| [`/.well-known/mcp/server.json`](https://panoptes.space/.well-known/mcp/server.json) | MCP | Same payload as `server-card.json` under the newer well-known filename. This is **not** the MCP registry `server.json` at the repository root |
 | `/mcp/server-card` | MCP server-card extension | Same payload as `server-card.json` at the per-server location (`<server URL>/server-card`). It also answers on `www`, and names the canonical apex transport |
-| [`/.well-known/oauth-authorization-server`](https://api.penoptes.space/.well-known/oauth-authorization-server) | [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) | OAuth 2.1 authorization-server metadata (PKCE, DCR, token endpoints) |
-| [`/.well-known/oauth-protected-resource`](https://penoptes.space/.well-known/oauth-protected-resource) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | Resource metadata whose `resource` is the site origin itself, not the MCP endpoint |
-| [`/.well-known/oauth-protected-resource/mcp`](https://penoptes.space/.well-known/oauth-protected-resource/mcp) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | Resource metadata for the MCP endpoint, naming `https://penoptes.space/mcp` (the deployed `/api/mcp` route has its own document at the matching path) |
-| [`/.well-known/mcp/docs-server-card.json`](https://penoptes.space/.well-known/mcp/docs-server-card.json) | MCP | Server card for the **documentation** MCP server at `/docs/mcp` (see below) — separate from the data server card above |
-| [`/.well-known/agent-card.json`](https://penoptes.space/.well-known/agent-card.json) | [A2A](https://a2a-protocol.org) | Agent card for the `/a2a` JSON-RPC concierge (see below) — transport, protocol version, skills, no auth required |
-| [`/.well-known/http-message-signatures-directory`](https://penoptes.space/.well-known/http-message-signatures-directory) | [RFC 9421](https://datatracker.ietf.org/doc/html/rfc9421) / Web Bot Auth | Ed25519 public-key directory (`application/http-message-signatures-directory+json`) so third parties can verify WorldMonitor-originated signed automated requests. Keys advertise a rolling 24 h `nbf`/`exp` window; cached `public, max-age=3600` |
-| [`/.well-known/agent-skills/index.json`](https://penoptes.space/.well-known/agent-skills/index.json) | (custom) | Index of pre-packaged agent skills (`fetch-country-brief`, `fetch-resilience-score`, …) — each skill is a self-contained recipe |
-| [`/plugin.json`](https://app.penoptes.space/plugin.json) | [Agent Plugins 1.0.0](https://agent-plugins.org/specification) | Manifest for the Penoptes agent plugin (`name: worldmonitor`). The GitHub repository is the plugin package: root `plugin.json`, `mcp.json`, and regular `skills/*/SKILL.md` files (not git symlinks — Windows checkouts and zip extracts still get YAML frontmatter). Plugin recipes match the well-known catalog except REST examples use the public site origin `https://app.penoptes.space` |
-| [`/llms.txt`](https://app.penoptes.space/llms.txt) | [llmstxt.org](https://llmstxt.org) | LLM-friendly markdown briefing — overview, capabilities, links |
-| [`/llms-full.txt`](https://app.penoptes.space/llms-full.txt) | (extension) | Full LLM corpus: product brief plus inlined glossary, chokepoint methodology and explainers, Country Resilience Index methodology, corrections log, and the published ranking snapshot |
-| [`/api/health?compact=1`](https://api.penoptes.space/api/health?compact=1) | (custom) | Public platform availability plus per-key seed problems, freshness, and record counts — agents can gate fetches on this |
+| [`/.well-known/oauth-authorization-server`](https://api.panoptes.space/.well-known/oauth-authorization-server) | [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) | OAuth 2.1 authorization-server metadata (PKCE, DCR, token endpoints) |
+| [`/.well-known/oauth-protected-resource`](https://panoptes.space/.well-known/oauth-protected-resource) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | Resource metadata whose `resource` is the site origin itself, not the MCP endpoint |
+| [`/.well-known/oauth-protected-resource/mcp`](https://panoptes.space/.well-known/oauth-protected-resource/mcp) | [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) | Resource metadata for the MCP endpoint, naming `https://panoptes.space/mcp` (the deployed `/api/mcp` route has its own document at the matching path) |
+| [`/.well-known/mcp/docs-server-card.json`](https://panoptes.space/.well-known/mcp/docs-server-card.json) | MCP | Server card for the **documentation** MCP server at `/docs/mcp` (see below) — separate from the data server card above |
+| [`/.well-known/agent-card.json`](https://panoptes.space/.well-known/agent-card.json) | [A2A](https://a2a-protocol.org) | Agent card for the `/a2a` JSON-RPC concierge (see below) — transport, protocol version, skills, no auth required |
+| [`/.well-known/http-message-signatures-directory`](https://panoptes.space/.well-known/http-message-signatures-directory) | [RFC 9421](https://datatracker.ietf.org/doc/html/rfc9421) / Web Bot Auth | Ed25519 public-key directory (`application/http-message-signatures-directory+json`) so third parties can verify WorldMonitor-originated signed automated requests. Keys advertise a rolling 24 h `nbf`/`exp` window; cached `public, max-age=3600` |
+| [`/.well-known/agent-skills/index.json`](https://panoptes.space/.well-known/agent-skills/index.json) | (custom) | Index of pre-packaged agent skills (`fetch-country-brief`, `fetch-resilience-score`, …) — each skill is a self-contained recipe |
+| [`/plugin.json`](https://app.panoptes.space/plugin.json) | [Agent Plugins 1.0.0](https://agent-plugins.org/specification) | Manifest for the Panoptes agent plugin (`name: worldmonitor`). The GitHub repository is the plugin package: root `plugin.json`, `mcp.json`, and regular `skills/*/SKILL.md` files (not git symlinks — Windows checkouts and zip extracts still get YAML frontmatter). Plugin recipes match the well-known catalog except REST examples use the public site origin `https://app.panoptes.space` |
+| [`/llms.txt`](https://app.panoptes.space/llms.txt) | [llmstxt.org](https://llmstxt.org) | LLM-friendly markdown briefing — overview, capabilities, links |
+| [`/llms-full.txt`](https://app.panoptes.space/llms-full.txt) | (extension) | Full LLM corpus: product brief plus inlined glossary, chokepoint methodology and explainers, Country Resilience Index methodology, corrections log, and the published ranking snapshot |
+| [`/api/health?compact=1`](https://api.panoptes.space/api/health?compact=1) | (custom) | Public platform availability plus per-key seed problems, freshness, and record counts — agents can gate fetches on this |
 
 The header-discoverable static assets (`.well-known/*`, `/openapi.yaml`, `/openapi.json`, `/plugin.json`) serve `Access-Control-Allow-Origin: *` and are cached `public, max-age=3600` — safe to memoize. `/api/health?compact=1` uses the normal API CORS allowlist and is **not** cached (`private, no-store`) because it reflects real-time seed freshness; agents should hit it fresh whenever they need to gate on data availability. Top-level `HEALTHY` means the platform is available and can coexist with contained source warnings. Strict data-quality gates must inspect `summary.warn` and `problems`, not the top-level status alone.
 
@@ -71,7 +71,7 @@ POST bodies are limited to 16 KiB before JSON or form parsing. Oversized bodies 
 An [NLWeb](https://github.com/microsoft/NLWeb)-style front door: send a question, get back the MCP tools that answer it. Accepts `query` (max 2048 chars) as JSON body, form body, or `?query=`; optional `mode` (default `"list"`), `query_id`, and `streaming` (also triggered by `Accept: text/event-stream`).
 
 ```bash
-curl -s https://app.penoptes.space/ask -H 'Content-Type: application/json' \
+curl -s https://app.panoptes.space/ask -H 'Content-Type: application/json' \
   -d '{"query": "is there unusual military air activity near Taiwan?"}'
 ```
 
@@ -100,12 +100,12 @@ Every page on the site has an agent-readable markdown twin: append `.md` to the 
 ```bash
 # 1. Discover the bundled OpenAPI URL (linkset[0] enumerates every API via
 #    RFC 9727 `item` links; select the REST API context object by anchor)
-curl -s https://penoptes.space/.well-known/api-catalog \
-  | jq -r '.linkset[] | select(.anchor == "https://api.penoptes.space/")."service-desc"[0].href'
-# → https://app.penoptes.space/openapi.yaml
+curl -s https://panoptes.space/.well-known/api-catalog \
+  | jq -r '.linkset[] | select(.anchor == "https://api.panoptes.space/")."service-desc"[0].href'
+# → https://app.panoptes.space/openapi.yaml
 
 # 2. Generate clients
-curl -s https://app.penoptes.space/openapi.yaml -o worldmonitor.openapi.yaml
+curl -s https://app.panoptes.space/openapi.yaml -o worldmonitor.openapi.yaml
 npx @openapitools/openapi-generator-cli generate \
   -i worldmonitor.openapi.yaml -g typescript-fetch -o ./client
 ```
@@ -122,12 +122,12 @@ The bundled spec covers the service contracts in a single document, so one codeg
 
 ```bash
 # 1. Read the server card — this is the canonical descriptor for MCP
-curl -s https://penoptes.space/.well-known/mcp/server-card.json
-# → endpoint (https://penoptes.space/mcp), transport, OAuth scopes,
-#   streaming support, and authorization_servers: ["https://api.penoptes.space"]
+curl -s https://panoptes.space/.well-known/mcp/server-card.json
+# → endpoint (https://panoptes.space/mcp), transport, OAuth scopes,
+#   streaming support, and authorization_servers: ["https://api.panoptes.space"]
 
 # 2. Fetch authorization-server metadata from that host
-curl -s https://api.penoptes.space/.well-known/oauth-authorization-server
+curl -s https://api.panoptes.space/.well-known/oauth-authorization-server
 # → token / authorize / registration endpoints, PKCE required, etc.
 ```
 
@@ -136,7 +136,7 @@ curl -s https://api.penoptes.space/.well-known/oauth-authorization-server
 Or skip the manual flow entirely — most clients (Claude Desktop, claude.ai, Cursor, MCP Inspector, Claude Code) accept the MCP URL directly and run discovery + OAuth automatically:
 
 ```
-https://penoptes.space/mcp
+https://panoptes.space/mcp
 ```
 
 See [MCP Server](/mcp-overview) for client-specific config snippets.
@@ -146,11 +146,11 @@ See [MCP Server](/mcp-overview) for client-specific config snippets.
 If you don't want OAuth, REST endpoints and the MCP endpoint accept a user API key or operator-issued enterprise key in `X-WorldMonitor-Key`:
 
 ```bash
-curl -s https://api.penoptes.space/api/resilience/v1/get-resilience-ranking \
+curl -s https://api.panoptes.space/api/resilience/v1/get-resilience-ranking \
   -H "X-WorldMonitor-Key: $WM_KEY"
 ```
 
-PRO subscribers get a key from [penoptes.space/pro](https://app.penoptes.space/access). See [Authentication](/usage-auth).
+PRO subscribers get a key from [panoptes.space/pro](https://app.panoptes.space/access). See [Authentication](/usage-auth).
 
 ### Drop-in agent skills
 
@@ -160,7 +160,7 @@ MCP `skills/list` returns a bounded catalog in one complete response, with no co
 
 ## Why this matters
 
-The point isn't novelty — RFCs 8414, 8288, 9727, 9728 are old. The point is that **every** Penoptes surface (REST, MCP, OAuth, skills, LLM briefings) is reachable from one root URL via well-known conventions, with no out-of-band setup. An agent can:
+The point isn't novelty — RFCs 8414, 8288, 9727, 9728 are old. The point is that **every** Panoptes surface (REST, MCP, OAuth, skills, LLM briefings) is reachable from one root URL via well-known conventions, with no out-of-band setup. An agent can:
 
 - Discover the API without reading our docs.
 - Authenticate without us telling it which OAuth flow we use.
@@ -173,6 +173,6 @@ The point isn't novelty — RFCs 8414, 8288, 9727, 9728 are old. The point is th
 - [WebMCP](/webmcp) — experimental tools discovered from the current browser page, not through the MCP server card
 - [Agent Skills Catalog](/agent-skills) — human-readable catalog of the public agent recipes
 - [API Reference](/api-reference) — human-readable service catalog and MCP→REST tool mapping
-- [API versioning and deprecation](/api-versioning) — compatibility guarantees and retirement signals ([static markdown](https://app.penoptes.space/api-versioning.md))
+- [API versioning and deprecation](/api-versioning) — compatibility guarantees and retirement signals ([static markdown](https://app.panoptes.space/api-versioning.md))
 - [Authentication](/usage-auth) — browser, API key, and OAuth modes
 - [Quickstart](/usage-quickstart) — first call in under a minute

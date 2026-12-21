@@ -39,7 +39,7 @@ function citedTools(text) {
   return [...new Set([...text.matchAll(TOOL_TOKEN_RE)].map((m) => m[1]))].sort();
 }
 
-// Guards the "When to Use Penoptes (Agent Guidance)" section of the
+// Guards the "When to Use Panoptes (Agent Guidance)" section of the
 // public agent files (orank Identity when-to-use gap, PR #4690). llms.txt is
 // hand-maintained and no other test reads its content — docs-stats only checks
 // numeric layer claims in llms-full.txt, and lint:md globs `**/*.md` (skips
@@ -99,10 +99,10 @@ describe('agent readiness: llms.txt MCP tool citations', () => {
     for (const [rel, text] of LLMS_TEXTS) {
       assert.doesNotMatch(
         text,
-        /https:\/\/api\.penoptes\.space\/api\//,
+        /https:\/\/api\.panoptes\.space\/api\//,
         `${rel} must not present key-required API operations as directly callable examples`,
       );
-      assert.match(text, /https:\/\/app\.penoptes\.space\/sandbox\/index\.json/);
+      assert.match(text, /https:\/\/app\.panoptes\.space\/sandbox\/index\.json/);
       assert.match(text, /API key required/i);
     }
   });

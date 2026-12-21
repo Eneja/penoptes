@@ -1,7 +1,7 @@
 ---
 title: "Specialized Intelligence Dashboards on One Platform"
-description: "Explore Penoptes dashboards for geopolitics, technology, finance, commodities, positive news, and energy, all built on one platform."
-metaTitle: "Specialized Intelligence Dashboards | Penoptes"
+description: "Explore Panoptes dashboards for geopolitics, technology, finance, commodities, positive news, and energy, all built on one platform."
+metaTitle: "Specialized Intelligence Dashboards | Panoptes"
 keywords: "intelligence dashboard variants, tech monitoring dashboard, positive news dashboard, energy security dashboard, multi-purpose intelligence platform, specialized monitoring tools"
 audience: "General tech audience, product managers, developers, knowledge workers, content creators"
 heroImage: "/blog/images/blog/five-dashboards-one-platform-worldmonitor-variants.jpg"
@@ -11,15 +11,15 @@ modifiedDate: "2026-07-22"
 
 Most intelligence platforms force you into a single vertical. A financial terminal. A cybersecurity feed. A [conflict tracker](/blog/posts/best-global-conflict-trackers-2026/). If your work spans multiple domains, you're left juggling subscriptions.
 
-Penoptes runs specialized dashboards from a single codebase. Switch between them with one click. Each variant curates panels, layers, and data feeds for its specific audience while sharing the same underlying intelligence engine, map infrastructure, and AI capabilities.
+Panoptes runs specialized dashboards from a single codebase. Switch between them with one click. Each variant curates panels, layers, and data feeds for its specific audience while sharing the same underlying intelligence engine, map infrastructure, and AI capabilities.
 
-## 1. Penoptes: The Geopolitical Command Center
+## 1. Panoptes: The Geopolitical Command Center
 
-**URL:** penoptes.space
+**URL:** panoptes.space
 **Panel set:** Full geopolitical catalog
 **Focus:** Conflicts, military, infrastructure, geopolitical risk
 
-This is the flagship. Penoptes is built for OSINT analysts, defense researchers, journalists, and anyone who needs to [understand global security dynamics](/blog/posts/track-global-conflicts-in-real-time/).
+This is the flagship. Panoptes is built for OSINT analysts, defense researchers, journalists, and anyone who needs to [understand global security dynamics](/blog/posts/track-global-conflicts-in-real-time/).
 
 **Key features:**
 
@@ -36,13 +36,13 @@ This is the flagship. Penoptes is built for OSINT analysts, defense researchers,
 
 **Who it's for:** OSINT researchers, geopolitical analysts, defense academics, journalists covering conflict, humanitarian organizations monitoring field conditions.
 
-## 2. Penoptes Tech: The Silicon Valley Radar
+## 2. Panoptes Tech: The Silicon Valley Radar
 
-**URL:** tech.penoptes.space
+**URL:** tech.panoptes.space
 **Panel set:** Technology catalog
 **Focus:** AI/ML, startups, cybersecurity, cloud infrastructure
 
-Penoptes Tech maps the global technology landscape: where AI is being built, where startups are funded, where data centers are concentrated, and where the next unicorn might emerge.
+Panoptes Tech maps the global technology landscape: where AI is being built, where startups are funded, where data centers are concentrated, and where the next unicorn might emerge.
 
 **Key features:**
 
@@ -59,13 +59,13 @@ Penoptes Tech maps the global technology landscape: where AI is being built, whe
 
 **Who it's for:** VC investors evaluating markets, tech executives tracking competitors, developers following industry trends, cybersecurity professionals monitoring threats.
 
-## 3. Penoptes Finance: Markets with Context
+## 3. Panoptes Finance: Markets with Context
 
-**URL:** finance.penoptes.space
+**URL:** finance.panoptes.space
 **Panel set:** Finance catalog
 **Focus:** Markets, central banks, forex, Gulf FDI, macro signals
 
-Penoptes Finance is for [traders and analysts](/blog/posts/real-time-market-intelligence-for-traders-and-analysts/) who know that markets move on geopolitics. It combines traditional financial data with the intelligence layers that drive price action.
+Panoptes Finance is for [traders and analysts](/blog/posts/real-time-market-intelligence-for-traders-and-analysts/) who know that markets move on geopolitics. It combines traditional financial data with the intelligence layers that drive price action.
 
 **Key features:**
 
@@ -83,13 +83,13 @@ Penoptes Finance is for [traders and analysts](/blog/posts/real-time-market-inte
 
 **Who it's for:** Retail and institutional traders, macro investors, financial analysts, emerging market researchers, fintech builders.
 
-## 4. Penoptes Commodity: Raw Materials Intelligence
+## 4. Panoptes Commodity: Raw Materials Intelligence
 
-**URL:** commodity.penoptes.space
+**URL:** commodity.panoptes.space
 **Panel set:** Commodity catalog
 **Focus:** Mining, metals, energy, supply chain disruption
 
-Penoptes Commodity tracks the physical resources that power the global economy: where they're extracted, how they're priced, and [what threatens their supply](/blog/posts/monitor-global-supply-chains-and-commodity-disruptions/).
+Panoptes Commodity tracks the physical resources that power the global economy: where they're extracted, how they're priced, and [what threatens their supply](/blog/posts/monitor-global-supply-chains-and-commodity-disruptions/).
 
 **Key features:**
 
@@ -100,17 +100,17 @@ Penoptes Commodity tracks the physical resources that power the global economy: 
 - Pipeline infrastructure mapping
 - Energy production and refinery locations
 - Commodity-focused RSS feeds from specialist sources
-- Integration with Penoptes's conflict and disaster layers
+- Integration with Panoptes's conflict and disaster layers
 
 **Who it's for:** Commodity traders, supply chain managers, mining analysts, energy sector professionals, procurement teams, logistics planners.
 
-## 5. Penoptes Good News: The Antidote to Doom Scrolling
+## 5. Panoptes Good News: The Antidote to Doom Scrolling
 
-**URL:** happy.penoptes.space
+**URL:** happy.panoptes.space
 **Panel set:** Positive-news catalog
 **Focus:** Good news, human progress, conservation, renewable energy
 
-In a world of conflict feeds and crisis dashboards, Penoptes Good News exists to track what's going right. It curates positive developments: scientific breakthroughs, conservation wins, renewable energy milestones, and human progress stories.
+In a world of conflict feeds and crisis dashboards, Panoptes Good News exists to track what's going right. It curates positive developments: scientific breakthroughs, conservation wins, renewable energy milestones, and human progress stories.
 
 **Key features:**
 
@@ -125,13 +125,13 @@ In a world of conflict feeds and crisis dashboards, Penoptes Good News exists to
 
 **Who it's for:** Educators, content creators, mental health-conscious users, impact investors, anyone who wants evidence that progress is real.
 
-## 6. Penoptes Energy: The Global Power Infrastructure
+## 6. Panoptes Energy: The Global Power Infrastructure
 
-**URL:** energy.penoptes.space
+**URL:** energy.panoptes.space
 **Panel set:** Energy-security catalog
 **Focus:** Chokepoints, pipelines, storage, and energy risks
 
-Penoptes Energy tracks the critical infrastructure that keeps the world powered, providing real-time data on supply chain vulnerabilities and fuel logistics. For the full tour — including the escalation-chain layout and the data sources behind each panel — see the [energy security dashboard deep-dive](/blog/posts/energy-security-dashboard-worldmonitor/).
+Panoptes Energy tracks the critical infrastructure that keeps the world powered, providing real-time data on supply chain vulnerabilities and fuel logistics. For the full tour — including the escalation-chain layout and the data sources behind each panel — see the [energy security dashboard deep-dive](/blog/posts/energy-security-dashboard-worldmonitor/).
 
 **Key features:**
 
@@ -187,7 +187,7 @@ Install on any device from the browser. Includes offline map caching (500 tiles)
 
 In the web app, switch variants via the header navigation. Your preferences, language settings, and AI configuration carry across variants.
 
-The variants share a single codebase. Every improvement to the core engine benefits every published dashboard simultaneously. A map performance optimization for Penoptes automatically makes Penoptes Commodity faster too.
+The variants share a single codebase. Every improvement to the core engine benefits every published dashboard simultaneously. A map performance optimization for Panoptes automatically makes Panoptes Commodity faster too.
 
 ## Why Specialized Variants Instead of One?
 
@@ -197,7 +197,7 @@ An OSINT analyst tracking the Taiwan Strait doesn't need stablecoin peg data clu
 
 Each variant curates the information that matters for its audience. The panels are pre-selected. The layers are prioritized. The news feeds are filtered. You get a dashboard that feels purpose-built for your work, without the cognitive load of configuring a general-purpose tool.
 
-But when you need to cross domains (the commodity trader wants to check if a conflict is affecting mining operations), switching to Penoptes is one click away.
+But when you need to cross domains (the commodity trader wants to check if a conflict is affecting mining operations), switching to Panoptes is one click away.
 
 ## One Platform, Zero Cost
 
@@ -220,9 +220,9 @@ No. All published variants are completely free with no time limits, feature gate
 
 **Pick your variant and start exploring:**
 
-- [penoptes.space](https://app.penoptes.space) for geopolitics
-- [tech.penoptes.space](https://tech.penoptes.space/dashboard) for technology
-- [finance.penoptes.space](https://finance.penoptes.space/dashboard) for markets
-- [commodity.penoptes.space](https://commodity.penoptes.space/dashboard) for commodities
-- [happy.penoptes.space](https://happy.penoptes.space/dashboard) for good news
-- [energy.penoptes.space](https://energy.penoptes.space/dashboard) for energy
+- [panoptes.space](https://app.panoptes.space) for geopolitics
+- [tech.panoptes.space](https://tech.panoptes.space/dashboard) for technology
+- [finance.panoptes.space](https://finance.panoptes.space/dashboard) for markets
+- [commodity.panoptes.space](https://commodity.panoptes.space/dashboard) for commodities
+- [happy.panoptes.space](https://happy.panoptes.space/dashboard) for good news
+- [energy.panoptes.space](https://energy.panoptes.space/dashboard) for energy

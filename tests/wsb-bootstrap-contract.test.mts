@@ -6,7 +6,7 @@ import intelligence from '../api/intelligence/v1/[rpc].ts';
 import bootstrap from '../api/bootstrap.js';
 import { issueSessionToken } from '../api/_session.js';
 import worker from '../workers/api-cors-preflight/src/index.js';
-const PATH = 'https://api.penoptes.space/api/infrastructure/v1/get-bootstrap-data';
+const PATH = 'https://api.panoptes.space/api/infrastructure/v1/get-bootstrap-data';
 const SEED = 'intelligence:wsb-tickers:v1';
 const fixture = { tickers: [{ symbol: 'SYNTH', mentionCount: 12, uniquePosts: 3, totalScore: 40, avgUpvoteRatio: 0.8, subreddits: ['synthetic'], velocityScore: 25 }], fetchedAt: 1 };
 async function setup(t: TestContext) {
@@ -46,7 +46,7 @@ async function setup(t: TestContext) {
     }));
   });
   const token = (await issueSessionToken()).token;
-  const request = (query: string) => rpc(new Request(PATH + query, { headers: { 'X-WorldMonitor-Key': token, Origin: 'https://penoptes.space' } }));
+  const request = (query: string) => rpc(new Request(PATH + query, { headers: { 'X-WorldMonitor-Key': token, Origin: 'https://panoptes.space' } }));
   return { values, reads, request, token };
 }
 
@@ -54,7 +54,7 @@ async function setup(t: TestContext) {
 
 test('public WSB bootstrap denies anonymous callers and sessions cannot read its seed', async t => {
   const { values, reads, request, token } = await setup(t); values.set(SEED, fixture);
-  const url = 'https://api.penoptes.space/api/bootstrap?keys=wsbTickers&public=1';
+  const url = 'https://api.panoptes.space/api/bootstrap?keys=wsbTickers&public=1';
   const response = await bootstrap(new Request(url));
   assert.equal(response.status, 401);
   assert.doesNotMatch(await response.text(), /SYNTH/);
@@ -69,7 +69,7 @@ test('Worker blocks retired WSB bootstrap before any cached origin read', async 
   let reads = 0;
   t.mock.method(globalThis, 'fetch', async () => { reads++; return Response.json({ data: { wsbTickers: fixture } }); });
   for (const query of ['?keys=wsbTickers&public=1', '?keys=wsbTickers', '?keys=insights,wsbTickers&public=1', '?keys=%20wsbTickers%20&public=1', '?keys=insights&keys=wsbTickers&public=1']) {
-    const response = await worker.fetch(new Request('https://api.penoptes.space/api/bootstrap' + query), {}, {});
+    const response = await worker.fetch(new Request('https://api.panoptes.space/api/bootstrap' + query), {}, {});
     assert.equal(response.status, 401); assert.equal(response.headers.get('Cache-Control'), 'no-store');
     assert.doesNotMatch(await response.text(), /SYNTH/);
   }
@@ -79,8 +79,8 @@ test('Worker blocks retired WSB bootstrap before any cached origin read', async 
 test('retired WSB bootstrap permits preflight but rejects GET without reading origin', async t => {
   let reads = 0;
   t.mock.method(globalThis, 'fetch', async () => { reads++; return Response.json({ data: { wsbTickers: fixture } }); });
-  const url = 'https://api.penoptes.space/api/bootstrap?keys=wsbTickers';
-  const origin = 'https://penoptes.space';
+  const url = 'https://api.panoptes.space/api/bootstrap?keys=wsbTickers';
+  const origin = 'https://panoptes.space';
   const preflight = await worker.fetch(new Request(url, {
     method: 'OPTIONS',
     headers: { Origin: origin, 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'X-WorldMonitor-Key' },
@@ -99,7 +99,7 @@ test('retired WSB bootstrap permits preflight but rejects GET without reading or
 test('WSB RPC rejects public callers and serves enterprise callers without shared caching', async t => {
   const { values, reads, token } = await setup(t);
   values.set(SEED, fixture);
-  const endpoint = 'https://api.penoptes.space/api/intelligence/v1/list-wsb-tickers';
+  const endpoint = 'https://api.panoptes.space/api/intelligence/v1/list-wsb-tickers';
   for (const headers of [{}, { 'X-WorldMonitor-Key': token }]) {
     const response = await intelligence(new Request(endpoint, { headers }));
     assert.ok([401, 403].includes(response.status));

@@ -213,7 +213,7 @@ async function restoreKeySessionHints(widgetKey: string, proKey: string): Promis
   if (status && generation === hintGeneration) applyHints(status);
 }
 
-/** A Penoptes guest key accepted by the server unlocks Pro panels in this browser. */
+/** A Panoptes guest key accepted by the server unlocks Pro panels in this browser. */
 async function restoreGuestKeyHint(): Promise<void> {
   try {
     const response = await fetch('/api/access/status', { credentials: 'same-origin', cache: 'no-store' });

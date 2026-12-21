@@ -26,7 +26,7 @@ describe("independent 16:00 UTC digest watchdog & api/health integration", () =>
       period: "2026-12-08",
       kind: "digest",
       now: now - 3600_000,
-      payload: { to: "elie@penoptes.space", subject: "s", html: "<p>h</p>", text: "t" },
+      payload: { to: "elie@panoptes.space", subject: "s", html: "<p>h</p>", text: "t" },
     });
     await t.mutation(internal.readouts.ledger.markSendDelivered, {
       experimentId: DIGEST_EXPERIMENT_ID,
@@ -130,7 +130,7 @@ describe("independent 16:00 UTC digest watchdog & api/health integration", () =>
         period: "2026-12-09",
         kind: "digest",
         now: now + 86_400_000 - 3600_000,
-        payload: { to: "elie@penoptes.space", subject: "s", html: "<p>h</p>", text: "t" },
+        payload: { to: "elie@panoptes.space", subject: "s", html: "<p>h</p>", text: "t" },
       });
       let fallbackKey: string | undefined;
       const pendingRes = await runDigestWatchdogCheck(
@@ -268,7 +268,7 @@ describe("independent 16:00 UTC digest watchdog & api/health integration", () =>
       period: "2026-12-07",
       kind: "digest",
       now: Date.parse("2026-12-07T14:35:00Z"),
-      payload: { to: "elie@penoptes.space", subject: "s", html: "<p>h</p>", text: "t" },
+      payload: { to: "elie@panoptes.space", subject: "s", html: "<p>h</p>", text: "t" },
     });
     await t.mutation(internal.readouts.ledger.markSendDelivered, {
       experimentId: DIGEST_EXPERIMENT_ID,

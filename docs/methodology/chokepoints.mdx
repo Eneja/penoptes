@@ -1,6 +1,6 @@
 ---
 title: "Chokepoint Methodology"
-description: "How Penoptes scores 13 monitored maritime chokepoints, including the seven-item live-flow subset backed by EIA energy baseline volumes."
+description: "How Panoptes scores 13 monitored maritime chokepoints, including the seven-item live-flow subset backed by EIA energy baseline volumes."
 ---
 
 _Methodology based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Published revisions are recorded in the [corrections log](/corrections)._
@@ -12,12 +12,12 @@ trade. The Strait of Hormuz alone runs at a baseline of about 21 million barrels
 a day — comparable to a fifth of global petroleum liquids consumption. Close one
 of these, and the effects reach every continent within weeks.
 
-Penoptes watches 13 of them and answers, continuously: **is anything wrong
+Panoptes watches 13 of them and answers, continuously: **is anything wrong
 here, and who would feel it?**
 
 ### What a chokepoint row tells you
 
-Open the [Strait of Hormuz tracker](https://app.penoptes.space/chokepoints/strait-of-hormuz/) for a worked example. Read its published disruption score, available inputs, and observation dates alongside the method below.
+Open the [Strait of Hormuz tracker](https://app.panoptes.space/chokepoints/strait-of-hormuz/) for a worked example. Read its published disruption score, available inputs, and observation dates alongside the method below.
 
 Each waterway carries four separate readings, and it is worth keeping them
 apart:
@@ -54,7 +54,7 @@ carries.
 
 ## What we track
 
-Penoptes has **13 monitored waterways** in the canonical chokepoint registry and the
+Panoptes has **13 monitored waterways** in the canonical chokepoint registry and the
 `GetChokepointStatus` RPC. The status RPC returns one row for each canonical id:
 `suez`, `malacca_strait`, `hormuz_strait`, `bab_el_mandeb`, `panama`,
 `taiwan_strait`, `cape_of_good_hope`, `gibraltar`, `bosphorus`,
@@ -315,11 +315,11 @@ The daily status of every tracked chokepoint is published as an open dataset und
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It needs no key or
 signup.
 
-- [Latest snapshot, JSON](https://app.penoptes.space/data/v1/chokepoints/latest.json)
-- [Latest snapshot, CSV](https://app.penoptes.space/data/v1/chokepoints/latest.csv)
-- [Available dates](https://app.penoptes.space/data/v1/chokepoints/index.json)
-- [Datasheet](https://app.penoptes.space/data/v1/chokepoints/README.md): columns, withheld fields, licence and limits
-- [JSON Schema](https://app.penoptes.space/data/v1/chokepoints/schema.json)
+- [Latest snapshot, JSON](https://app.panoptes.space/data/v1/chokepoints/latest.json)
+- [Latest snapshot, CSV](https://app.panoptes.space/data/v1/chokepoints/latest.csv)
+- [Available dates](https://app.panoptes.space/data/v1/chokepoints/index.json)
+- [Datasheet](https://app.panoptes.space/data/v1/chokepoints/README.md): columns, withheld fields, licence and limits
+- [JSON Schema](https://app.panoptes.space/data/v1/chokepoints/schema.json)
 
 One snapshot is published a day, at about 06:23 UTC, from the public
 `GetChokepointStatus` response this page describes. Each day also keeps a dated
@@ -331,9 +331,9 @@ in the dataset. The datasheet lists every withheld field and the reason.
 
 - The seven live-flow rows are energy-baseline-backed; the other six monitored
   waterways do not yet publish mb/d estimates.
-- The [Dover Strait](https://app.penoptes.space/chokepoints/dover-strait/) live-flow row currently maps to the EIA `danish` baseline id.
+- The [Dover Strait](https://app.panoptes.space/chokepoints/dover-strait/) live-flow row currently maps to the EIA `danish` baseline id.
   Treat `baselineMbd` as the source reference and `id` as the canonical
-  Penoptes row id.
+  Panoptes row id.
 - AIS and PortWatch coverage can degrade near heavily jammed or conflict-heavy
   regions. Missing upstream coverage is surfaced as unavailable data, not
   synthesized as zero traffic.
@@ -346,4 +346,4 @@ in the dataset. The datasheet lists every withheld field and the reason.
 
 See [`/corrections`](/corrections) for the planned revision-log shape. If you
 spot a wrong number today, open a GitHub issue at the
-[public repository](https://github.com/Eneja/penoptes/issues).
+[public repository](https://github.com/Eneja/panoptes/issues).

@@ -74,7 +74,7 @@ export const CHOKEPOINT_CONTENT = {
       'The Suez Canal is the artificial waterway linking the Mediterranean and the Red Sea, giving shipping the shortest route between Europe and Asia without rounding Africa. Its southern approach runs through Bab el-Mandeb, so a blockage or a Red Sea security threat that reroutes traffic around the Cape of Good Hope adds days of transit and materially raises freight costs.',
     whyHeading: 'What happens to Europe–Asia shipping if the Suez Canal is blocked?',
     analysis: [
-      'Opened as a sea-level canal across the Isthmus of Suez, this cut is not a natural strait: it is an engineered slot whose banks, locks-free channel, and convoy system set a hard daily capacity. A grounded boxship in a single-lane reach can halt both directions, which is why Ever Given in March 2021 remains the canonical illustration. Penoptes treats Suez as one of four energy-shock-model waterways because oil and LNG that already cleared Hormuz and Bab el-Mandeb still have to pass here to reach the Mediterranean and Northwest Europe.',
+      'Opened as a sea-level canal across the Isthmus of Suez, this cut is not a natural strait: it is an engineered slot whose banks, locks-free channel, and convoy system set a hard daily capacity. A grounded boxship in a single-lane reach can halt both directions, which is why Ever Given in March 2021 remains the canonical illustration. Panoptes treats Suez as one of four energy-shock-model waterways because oil and LNG that already cleared Hormuz and Bab el-Mandeb still have to pass here to reach the Mediterranean and Northwest Europe.',
       'The modelled corridor set is container-heavy: China → Europe (Suez), China → US East Coast (Suez), Singapore → Mediterranean, and India → Europe, plus the energy legs Persian Gulf → Europe (Oil) and Qatar LNG → Europe. Those are the routes that become Cape sailings when the canal or its Red Sea approach is unsafe. The Cape alternative is modelled on the Cape of Good Hope page as Asia → Europe (Cape Route); it is longer, not theoretical, and it is not a row in this canal’s waypoint table.',
     ],
     alternative:
@@ -85,7 +85,7 @@ export const CHOKEPOINT_CONTENT = {
         answer: 'No. It is an excavated sea-level canal between Port Said and Suez. Capacity is an operational limit (convoys, beam, and draft), not a coastline width.',
       },
       {
-        question: 'Does Penoptes model an energy shock for Suez?',
+        question: 'Does Panoptes model an energy shock for Suez?',
         answer: 'Yes. Suez is one of the four shock-model chokepoints. The EIA 2023 World Oil Transit Chokepoints series records 7.6 million barrels a day on the combined Suez Canal / SUMED row.',
       },
     ],
@@ -100,7 +100,7 @@ export const CHOKEPOINT_CONTENT = {
       'The Strait of Malacca runs between the Malay Peninsula and Sumatra, linking the Indian Ocean to the South China Sea and the Pacific. It is one of the busiest shipping lanes in the world and the main artery for energy and container flows into East Asia, where the alternatives are longer and lower-capacity.',
     analysis: [
       'Malacca is the shallow, crowded funnel between the Indian Ocean and the South China Sea. Very large crude carriers that exceed the strait’s draft often continue via Lombok or Makassar instead, which is why Lombok exists in this same 13-waterway set as a deep-water relief valve rather than as a modelled corridor duplicate. For the ships that do fit, there is no cheaper East Asia approach from the west.',
-      'Penoptes maps seven modelled routes onto this waypoint: the two Suez-bound China–Europe and China–US East Coast container loops, Persian Gulf → Asia (Oil) at 15M+ bpd, Qatar LNG → Asia, India → SE Asia, China → Africa, and the CPEC Route. Energy shock modelling is enabled here because an interruption does not merely slow boxes; it reroutes Gulf barrels that already committed to the Malacca–Singapore lane.',
+      'Panoptes maps seven modelled routes onto this waypoint: the two Suez-bound China–Europe and China–US East Coast container loops, Persian Gulf → Asia (Oil) at 15M+ bpd, Qatar LNG → Asia, India → SE Asia, China → Africa, and the CPEC Route. Energy shock modelling is enabled here because an interruption does not merely slow boxes; it reroutes Gulf barrels that already committed to the Malacca–Singapore lane.',
     ],
     alternative:
       'The deep-water detour is Lombok Strait (and, for some bulk, Makassar). Those passages add distance and still rejoin the same East Asian port ranges. They do not create a second 17-million-barrel-a-day oil lane. The EIA 2023 Malacca baseline of 17.2 million barrels a day is the committed energy scale for this waterway, second only to Hormuz in that series.',
@@ -110,7 +110,7 @@ export const CHOKEPOINT_CONTENT = {
         answer: 'Not always. Draft limits push the largest crude carriers toward Lombok or Makassar. Malacca remains the default for most container and many energy movements into East Asia.',
       },
       {
-        question: 'Does Penoptes model an energy shock for Malacca?',
+        question: 'Does Panoptes model an energy shock for Malacca?',
         answer: 'Yes. Malacca is shock-model supported. The EIA 2023 World Oil Transit Chokepoints row for the Strait of Malacca is 17.2 million barrels a day.',
       },
     ],
@@ -140,7 +140,7 @@ export const CHOKEPOINT_CONTENT = {
     // below stands in when the reading has no year-earlier share. "Normal" is
     // the year-earlier level, which only Hormuz can call normal.
     answerHead: true,
-    metaTitle: 'Strait of Hormuz Ships per Day vs Normal | Penoptes',
+    metaTitle: 'Strait of Hormuz Ships per Day vs Normal | Panoptes',
     metaDescription:
       'How many ships cross the Strait of Hormuz today? IMF PortWatch daily transits against the year-earlier normal, a live disruption score and navigation warnings.',
     heading: 'Is the Strait of Hormuz open?',
@@ -152,7 +152,7 @@ export const CHOKEPOINT_CONTENT = {
       'The modelled book is entirely energy: Persian Gulf → Asia (Oil) at 15M+ bpd, Persian Gulf → Europe (Oil) at 6.5M+ bpd, Qatar LNG → Europe, Qatar LNG → Asia, and Persian Gulf → Americas (Cape Route). Asia is the largest oil leg; Europe’s oil and LNG still have to clear Bab el-Mandeb and Suez after Hormuz. The Cape energy leg is the Americas alternative that never uses Suez.',
     ],
     alternative:
-      'There is no second strait out of the Gulf. Overland bypass pipelines can move a fraction of crude to the Red Sea or Gulf of Oman, but they do not carry the LNG that Ras Laffan loads, and they do not recreate the 21.0 million barrels a day in the EIA 2023 World Oil Transit Chokepoints Hormuz row. Penoptes therefore enables the energy shock model on this waterway and keeps a dedicated transit research report in /research/.',
+      'There is no second strait out of the Gulf. Overland bypass pipelines can move a fraction of crude to the Red Sea or Gulf of Oman, but they do not carry the LNG that Ras Laffan loads, and they do not recreate the 21.0 million barrels a day in the EIA 2023 World Oil Transit Chokepoints Hormuz row. Panoptes therefore enables the energy shock model on this waterway and keeps a dedicated transit research report in /research/.',
     faqs: [
       {
         question: 'Is the Strait of Hormuz open right now?',
@@ -172,14 +172,14 @@ export const CHOKEPOINT_CONTENT = {
     // "bab el mandeb transit" is this page's largest search query, so the
     // title keeps the word. The comparison is called a year ago, never normal:
     // the year-earlier baseline here was already depressed by Red Sea attacks.
-    metaTitle: 'Bab el-Mandeb Ship Transits vs a Year Ago | Penoptes',
+    metaTitle: 'Bab el-Mandeb Ship Transits vs a Year Ago | Panoptes',
     metaDescription:
       'How many ships cross Bab el-Mandeb today? IMF PortWatch daily transits against the year-earlier average, plus live disruption risk and Red Sea security signals.',
     whyHeading: 'Why do Suez sailings also have to clear Bab el-Mandeb?',
     blurb:
       'Bab el-Mandeb is the strait between the Horn of Africa and the Arabian Peninsula that connects the Red Sea to the Gulf of Aden and the Indian Ocean. Every ship using the Suez Canal route also transits Bab el-Mandeb, so attacks or instability here push traffic onto the far longer Cape of Good Hope route.',
     analysis: [
-      'Bab el-Mandeb is the southern gate of the Red Sea. A Suez booking is a two-strait product: Mediterranean–Red Sea at Suez, Red Sea–Gulf of Aden here. Security incidents off Yemen therefore show up as Cape rerouting even when the canal itself is physically open. Penoptes keeps a bounded Red Sea security crisis tracker for that reason; this page is the waterway reference, not that tracker.',
+      'Bab el-Mandeb is the southern gate of the Red Sea. A Suez booking is a two-strait product: Mediterranean–Red Sea at Suez, Red Sea–Gulf of Aden here. Security incidents off Yemen therefore show up as Cape rerouting even when the canal itself is physically open. Panoptes keeps a bounded Red Sea security crisis tracker for that reason; this page is the waterway reference, not that tracker.',
       'The modelled routes are the same Suez-dependent set: China → Europe, China → US East Coast (Suez), Persian Gulf → Europe (Oil), Qatar LNG → Europe, Singapore → Mediterranean, and India → Europe. Gulf–Asia oil and LNG that turn east after Hormuz do not need Bab el-Mandeb; the Europe-bound energy and the Asia–Europe container loops do.',
     ],
     alternative:
@@ -199,14 +199,14 @@ export const CHOKEPOINT_CONTENT = {
     editorialLinks: [MARITIME_EXPLAINER, SUPPLY_CHAIN_DASHBOARD, SCENARIO_GUIDE],
     countryCodes: CHOKEPOINT_COUNTRY_CODES.panama,
     region: 'Atlantic ↔ Pacific',
-    metaTitle: 'Panama Canal Status: Drought & Transits | Penoptes',
+    metaTitle: 'Panama Canal Status: Drought & Transits | Panoptes',
     metaDescription:
       'Panama Canal status: live disruption risk and AIS warnings for the Atlantic-Pacific lock canal, where Gatún Lake drought can cut daily transits and ship draft.',
     whyHeading: 'Why can drought close the Panama Canal when both oceans are open?',
     blurb:
       'The Panama Canal cuts across the Isthmus of Panama to link the Atlantic and Pacific oceans, saving vessels the long voyage around South America. Its lock system depends on freshwater from Gatún Lake, so drought can throttle daily transits and reshape Asia–US East Coast routing.',
     analysis: [
-      'Panama is a lock canal, not a sea-level cut. Each lockage spends Gatún Lake freshwater. In a dry season the authority rationing is daily slots and draft, not a wartime closure. That is a different failure mode from Hormuz or Bab el-Mandeb: the oceans stay open while the engineered shortcut shrinks. Penoptes does not attach the energy shock model here; the committed EIA 2023 Panama baseline is 0.9 million barrels a day, an order of magnitude below Hormuz.',
+      'Panama is a lock canal, not a sea-level cut. Each lockage spends Gatún Lake freshwater. In a dry season the authority rationing is daily slots and draft, not a wartime closure. That is a different failure mode from Hormuz or Bab el-Mandeb: the oceans stay open while the engineered shortcut shrinks. Panoptes does not attach the energy shock model here; the committed EIA 2023 Panama baseline is 0.9 million barrels a day, an order of magnitude below Hormuz.',
       'Only two modelled corridors use this waypoint: China → US East Coast (Panama) at 8M+ TEU/year, and Panama Transit at 14K+ transits/year between Colon and Balboa. The competing Asia–US East Coast product is China → US East Coast (Suez), waypointed on the Suez page rather than in this canal’s table. When Panama slots tighten, that Suez (or Cape) option is the documented substitute, not a second Central American canal.',
     ],
     alternative:
@@ -214,7 +214,7 @@ export const CHOKEPOINT_CONTENT = {
     faqs: [
       {
         question: 'Is Panama an energy chokepoint like Hormuz?',
-        answer: 'No. Penoptes does not enable the energy shock model on Panama. The EIA 2023 oil-transit baseline is 0.9 million barrels a day, versus 21.0 at Hormuz. Panama’s distinctive risk is lock freshwater, not a missing sea exit.',
+        answer: 'No. Panoptes does not enable the energy shock model on Panama. The EIA 2023 oil-transit baseline is 0.9 million barrels a day, versus 21.0 at Hormuz. Panama’s distinctive risk is lock freshwater, not a missing sea exit.',
       },
       {
         question: 'Which modelled routes use the Panama Canal?',
@@ -231,13 +231,13 @@ export const CHOKEPOINT_CONTENT = {
       'The Taiwan Strait separates Taiwan from mainland China and carries a large share of the container traffic moving between North Asia and the rest of the world. Its strategic sensitivity makes any military tension here a first-order risk to global shipping and the semiconductor supply chain.',
     analysis: [
       'This is a wide, busy shelf sea, not a lock canal. The monitoring case is political-military, not draft. North Asia–world container schedules that hug the Chinese coast use this corridor; a firing-line or exclusion zone would shove them east of Taiwan into the Philippine Sea at the cost of time and weather exposure, not a missing ocean.',
-      'Penoptes maps two modelled container routes here: China → US West Coast at 24M+ TEU/year, and Intra-Asia Container at 30M+ TEU/year. There is no EIA oil-transit baseline and no energy shock model. The semiconductor story is about the island’s industry and the ships that serve it, not about a 21-million-barrel oil lane.',
+      'Panoptes maps two modelled container routes here: China → US West Coast at 24M+ TEU/year, and Intra-Asia Container at 30M+ TEU/year. There is no EIA oil-transit baseline and no energy shock model. The semiconductor story is about the island’s industry and the ships that serve it, not about a 21-million-barrel oil lane.',
     ],
     alternative:
       'The geographic substitute is to steam east of Taiwan rather than through the strait. That is extra miles on already long trans-Pacific and intra-Asia loops, and it does not move fabrication plants. Unlike Cape rerouting for Suez, this detour stays in the same ocean and still depends on the same origin and destination ports.',
     faqs: [
       {
-        question: 'Does Penoptes treat the Taiwan Strait as an oil chokepoint?',
+        question: 'Does Panoptes treat the Taiwan Strait as an oil chokepoint?',
         answer: 'No. There is no EIA oil-transit baseline and no energy shock model on this waterway. The modelled exposure is container: China → US West Coast and Intra-Asia Container.',
       },
       {
@@ -254,7 +254,7 @@ export const CHOKEPOINT_CONTENT = {
     blurb:
       'The Cape of Good Hope is the deep-water route around the southern tip of Africa. It has no canal tolls and no width limits, which makes it the default fallback when the Suez–Bab el-Mandeb corridor is disrupted — at the cost of thousands of extra nautical miles and days of transit.',
     analysis: [
-      'The Cape is open ocean with no lock and no strait cork. Penoptes still lists it among the 13 because it is the overflow valve that prices Suez risk. When Red Sea security collapses, this is where the AIS density moves. Treating it as a monitored waterway lets the live pulse and the modelled table name the same fallback instead of leaving “ships went the long way” as a footnote.',
+      'The Cape is open ocean with no lock and no strait cork. Panoptes still lists it among the 13 because it is the overflow valve that prices Suez risk. When Red Sea security collapses, this is where the AIS density moves. Treating it as a monitored waterway lets the live pulse and the modelled table name the same fallback instead of leaving “ships went the long way” as a footnote.',
       'Three modelled corridors use this waypoint: Brazil → China (Bulk) at 350M+ tonnes/year, Persian Gulf → Americas (Cape Route) at 2M+ bpd, and Asia → Europe (Cape Route) at 5M+ TEU/year. The bulk Brazil–China leg is a structural Cape user, not a Suez refugee. The other two are explicit Suez alternatives already cross-linked from Hormuz, Bab el-Mandeb, and Suez pages.',
     ],
     alternative:
@@ -266,7 +266,7 @@ export const CHOKEPOINT_CONTENT = {
       },
       {
         question: 'Does the Cape have an EIA oil baseline?',
-        answer: 'No. Penoptes does not attach an EIA World Oil Transit Chokepoints row or an energy shock model to the Cape of Good Hope.',
+        answer: 'No. Panoptes does not attach an EIA World Oil Transit Chokepoints row or an energy shock model to the Cape of Good Hope.',
       },
     ],
   },
@@ -290,7 +290,7 @@ export const CHOKEPOINT_CONTENT = {
       },
       {
         question: 'Is Gibraltar shock-modelled?',
-        answer: 'No. Penoptes does not enable the energy shock model here and does not assign an EIA 2023 oil-transit baseline to Gibraltar.',
+        answer: 'No. Panoptes does not enable the energy shock model here and does not assign an EIA 2023 oil-transit baseline to Gibraltar.',
       },
     ],
   },
@@ -303,7 +303,7 @@ export const CHOKEPOINT_CONTENT = {
     blurb:
       'The Bosporus Strait runs through Istanbul to connect the Black Sea to the Sea of Marmara and, via the Dardanelles, the Mediterranean. It is the sole maritime outlet for Black Sea grain and Russian oil exports, and passage through it is governed by the Montreux Convention.',
     analysis: [
-      'The Bosporus is a city strait: a winding, current-scoured channel through Istanbul with no practical second mouth. Together with the Dardanelles it is the Turkish Straits. Penoptes’s registry id is bosphorus; the EIA 2023 series labels the same baseline Turkish Straits at 2.9 million barrels a day. Legal control is the Montreux Convention, which is a peacetime and wartime passage regime, not a lock schedule.',
+      'The Bosporus is a city strait: a winding, current-scoured channel through Istanbul with no practical second mouth. Together with the Dardanelles it is the Turkish Straits. Panoptes’s registry id is bosphorus; the EIA 2023 series labels the same baseline Turkish Straits at 2.9 million barrels a day. Legal control is the Montreux Convention, which is a peacetime and wartime passage regime, not a lock schedule.',
       'Only one modelled corridor uses this waypoint: Russia → Mediterranean (Oil) at 140M+ tonnes/year from Novorossiysk to Piraeus. Grain and other Black Sea bulk are operationally in the same geographic cork even when they are not a separate row in TRADE_ROUTES. There is no energy shock model on this waterway; the oil baseline exists, but the four-waterway shock set is Hormuz, Malacca, Suez, and Bab el-Mandeb.',
     ],
     alternative:
@@ -311,10 +311,10 @@ export const CHOKEPOINT_CONTENT = {
     faqs: [
       {
         question: 'Is the Bosporus the same as the EIA “Turkish Straits” row?',
-        answer: 'Penoptes maps its bosphorus registry id to the EIA Turkish Straits baseline of 2.9 million barrels a day (2023). That EIA label covers the Bosporus–Dardanelles pair, not Istanbul alone.',
+        answer: 'Panoptes maps its bosphorus registry id to the EIA Turkish Straits baseline of 2.9 million barrels a day (2023). That EIA label covers the Bosporus–Dardanelles pair, not Istanbul alone.',
       },
       {
-        question: 'Does Penoptes model an energy shock for the Bosporus?',
+        question: 'Does Panoptes model an energy shock for the Bosporus?',
         answer: 'No. Shock modelling is limited to four waterways. The Bosporus still has a committed EIA oil baseline and a modelled Russia → Mediterranean oil corridor.',
       },
     ],
@@ -323,14 +323,14 @@ export const CHOKEPOINT_CONTENT = {
     editorialLinks: [MARITIME_EXPLAINER],
     countryCodes: CHOKEPOINT_COUNTRY_CODES.korea_strait,
     region: 'East China Sea ↔ Sea of Japan',
-    metaTitle: 'Korea Strait (Tsushima Strait) Status | Penoptes',
+    metaTitle: 'Korea Strait (Tsushima Strait) Status | Panoptes',
     metaDescription:
       'Korea Strait status: live disruption risk and AIS warnings for the Tsushima passage between South Korea and Japan, linking the East China Sea and Sea of Japan.',
     whyHeading: 'Why watch the Korea Strait if no modelled trade corridor is mapped?',
     blurb:
       'The Korea Strait lies between the Korean Peninsula and the Japanese islands, linking the East China Sea to the Sea of Japan. It is a key passage for North Asian container and energy traffic and a closely watched naval corridor.',
     analysis: [
-      'The Korea Strait (with the Western Channel / Tsushima) is the door between the East China Sea and the Sea of Japan / East Sea. Busan, Kitakyushu, and the Russian Far East lanes all feel this geography. Penoptes has not yet attached a TRADE_ROUTES waypoint here, so this page is a strategic-waterway reference whose corridor table has no mapped rows. That is a registry gap, not a claim that nothing sails.',
+      'The Korea Strait (with the Western Channel / Tsushima) is the door between the East China Sea and the Sea of Japan / East Sea. Busan, Kitakyushu, and the Russian Far East lanes all feel this geography. Panoptes has not yet attached a TRADE_ROUTES waypoint here, so this page is a strategic-waterway reference whose corridor table has no mapped rows. That is a registry gap, not a claim that nothing sails.',
       'There is no EIA oil-transit baseline and no energy shock model. Intra-Asia Container in the trade-route table uses Taiwan Strait, not this id. Readers should not infer zero traffic from an empty modelled table; they should infer that this waterway is monitored for disruption and AIS while its corridor book is still unmapped.',
     ],
     alternative:
@@ -350,18 +350,18 @@ export const CHOKEPOINT_CONTENT = {
     editorialLinks: [MARITIME_EXPLAINER, TRADE_ROUTE_GUIDE],
     countryCodes: CHOKEPOINT_COUNTRY_CODES.dover_strait,
     region: 'English Channel ↔ North Sea',
-    whyHeading: 'Why is Dover among the busiest lanes if Penoptes maps no corridor row?',
+    whyHeading: 'Why is Dover among the busiest lanes if Panoptes maps no corridor row?',
     blurb:
       'The Strait of Dover is the narrowest point of the English Channel, connecting it to the North Sea. It is one of the busiest shipping lanes in the world, funnelling North Sea and Baltic traffic past the coasts of England and France.',
     analysis: [
-      'Dover is a TSS-controlled bottleneck between the North Sea and the Atlantic approaches, not a canal. Ferry, short-sea, and deep-sea north–south European traffic share a narrow, tidal lane. Penoptes tracks it as a strategic waterway reference: it is not currently mapped to one of the modelled trade-route corridors, but vessel traffic and disruption signals are still monitored on the live map.',
-      'The EIA 2023 series does not publish a “Dover” row. Penoptes’s energy-flow seeder maps this registry id to the Danish Straits baseline of 3.0 million barrels a day — the broader Baltic–North Sea passage set, not a Dover-only meter. Shock modelling is off. Readers should not treat 3.0 million barrels a day as a Dover throughput claim.',
+      'Dover is a TSS-controlled bottleneck between the North Sea and the Atlantic approaches, not a canal. Ferry, short-sea, and deep-sea north–south European traffic share a narrow, tidal lane. Panoptes tracks it as a strategic waterway reference: it is not currently mapped to one of the modelled trade-route corridors, but vessel traffic and disruption signals are still monitored on the live map.',
+      'The EIA 2023 series does not publish a “Dover” row. Panoptes’s energy-flow seeder maps this registry id to the Danish Straits baseline of 3.0 million barrels a day — the broader Baltic–North Sea passage set, not a Dover-only meter. Shock modelling is off. Readers should not treat 3.0 million barrels a day as a Dover throughput claim.',
     ],
     alternative:
       'Deep-sea ships can in principle use the longer Scotland–Norway gap, but that is not how the North Sea–Atlantic container and energy pattern is scheduled. The Channel is the short road; Dover is where it pinches.',
     faqs: [
       {
-        question: 'Does Penoptes publish modelled TEU or bpd through Dover?',
+        question: 'Does Panoptes publish modelled TEU or bpd through Dover?',
         answer: 'No modelled TRADE_ROUTES waypoint uses dover_strait, so the corridor table on this page has no mapped rows. That is not a zero-traffic claim.',
       },
       {
@@ -375,7 +375,7 @@ export const CHOKEPOINT_CONTENT = {
     countryCodes: CHOKEPOINT_COUNTRY_CODES.kerch_strait,
     crisisSlugs: ['ukraine-war'],
     region: 'Black Sea ↔ Sea of Azov',
-    metaTitle: 'Kerch Strait Status: Bridge & Sea of Azov | Penoptes',
+    metaTitle: 'Kerch Strait Status: Bridge & Sea of Azov | Panoptes',
     metaDescription:
       'Kerch Strait status: live disruption risk, navigational warnings and AIS congestion on the only sea route from the Black Sea to the Sea of Azov, by its bridge.',
     whyHeading: 'Why does control of the Kerch Strait gate Azov-basin trade?',
@@ -383,7 +383,7 @@ export const CHOKEPOINT_CONTENT = {
       'The Kerch Strait connects the Black Sea to the Sea of Azov and is the only sea route to the Azov ports of Ukraine and Russia. It has been a repeated flashpoint in the Russia–Ukraine conflict, where control of the strait directly gates Azov-basin trade.',
     analysis: [
       'Kerch is a shallow, bridged strait. Since the Kerch Bridge opened, air draft and security screening sit on top of the geographic cork. Mariupol, Berdyansk, and the Russian Azov ports are Azov-basin ports; they do not have a second sea mouth. A blocked or heavily inspected Kerch Strait is therefore a port shutdown for that basin, not a Cape-style detour.',
-      'Penoptes maps no TRADE_ROUTES waypoint here. The modelled Russia → Mediterranean oil corridor uses the Bosporus from Novorossiysk, a Black Sea port west of Kerch, so that row does not speak for Azov. There is no EIA oil-transit baseline and no energy shock model. This page exists because the registry treats Kerch as a conflict-sensitive waterway, not because a TEU corridor has been encoded.',
+      'Panoptes maps no TRADE_ROUTES waypoint here. The modelled Russia → Mediterranean oil corridor uses the Bosporus from Novorossiysk, a Black Sea port west of Kerch, so that row does not speak for Azov. There is no EIA oil-transit baseline and no energy shock model. This page exists because the registry treats Kerch as a conflict-sensitive waterway, not because a TEU corridor has been encoded.',
     ],
     alternative:
       'There is no maritime alternative into the Sea of Azov. Overland and river options (Don, rail) move some bulk but do not recreate an Azov seaport call. That is closer to Bosporus-style isolation than to Suez-style extra days.',
@@ -402,14 +402,14 @@ export const CHOKEPOINT_CONTENT = {
     editorialLinks: [MARITIME_EXPLAINER],
     countryCodes: CHOKEPOINT_COUNTRY_CODES.lombok_strait,
     region: 'Indian Ocean ↔ Java Sea',
-    metaTitle: 'Lombok Strait Status: Malacca Bypass | Penoptes',
+    metaTitle: 'Lombok Strait Status: Malacca Bypass | Panoptes',
     metaDescription:
       'Lombok Strait status: live disruption risk and AIS warnings for the deep-water route between Bali and Lombok that large bulk carriers use instead of Malacca.',
     whyHeading: 'When do ships choose Lombok instead of Malacca?',
     blurb:
       'The Lombok Strait, between Bali and Lombok, is a deep-water alternative to the Malacca–Singapore route. It is favoured by the largest, deepest-draft bulk carriers and serves as a relief valve when Malacca is congested or disrupted.',
     analysis: [
-      'Lombok is deep and relatively uncluttered compared with Malacca–Singapore. Very large crude and ore carriers that cannot take Malacca’s draft come this way (often with Makassar) between the Indian Ocean and East Asian discharge ranges. Penoptes therefore lists it next to Malacca even though no TRADE_ROUTES waypoint currently points here: it is the documented overflow, not a second copy of the 17.2 million-barrel Malacca baseline.',
+      'Lombok is deep and relatively uncluttered compared with Malacca–Singapore. Very large crude and ore carriers that cannot take Malacca’s draft come this way (often with Makassar) between the Indian Ocean and East Asian discharge ranges. Panoptes therefore lists it next to Malacca even though no TRADE_ROUTES waypoint currently points here: it is the documented overflow, not a second copy of the 17.2 million-barrel Malacca baseline.',
       'There is no EIA oil-transit baseline on Lombok itself and no energy shock model. The energy shock stays on Malacca. An empty modelled table means the corridor book has not yet encoded Lombok legs; it does not mean VLCC captains stopped using the strait.',
     ],
     alternative:

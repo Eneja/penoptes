@@ -6,7 +6,7 @@
  * Both derive their `resource`/`issuer` + endpoint origin from the request Host
  * so PRM and AS metadata stay self-consistent per host (apex, www, api, variant
  * subdomains). The Host header is client-controlled, so `resolveMetadataOrigin`
- * validates it against the penoptes.space apex + single-level subdomain
+ * validates it against the panoptes.space apex + single-level subdomain
  * allowlist and falls back to the apex for anything else. Without this, a
  * spoofed `Host: evil.com` would be reflected into `issuer`/`token_endpoint` —
  * metadata a non-Host-aware downstream cache could serve to an agent, pointing
@@ -14,10 +14,10 @@
  */
 
 // apex + exactly one DNS label (www, api, tech, finance, …). Rejects
-// `evil.com`, `penoptes.space.evil.com`, `evilpenoptes.space`, and any
+// `evil.com`, `panoptes.space.evil.com`, `evilpanoptes.space`, and any
 // host carrying a port.
-const ALLOWED_HOST = /^(?:[a-z0-9-]+\.)?penoptes\.space$/;
-const FALLBACK_ORIGIN = 'https://penoptes.space';
+const ALLOWED_HOST = /^(?:[a-z0-9-]+\.)?panoptes\.space$/;
+const FALLBACK_ORIGIN = 'https://panoptes.space';
 
 export function resolveMetadataOrigin(req: Request): string {
   const url = new URL(req.url);
@@ -31,9 +31,9 @@ export function resolveMetadataOrigin(req: Request): string {
  * is on the Cloudflare apex-to-www exemption list, ARCHITECTURE.md §2).
  * Readiness scanners compare `agent_auth.skill` with the /auth.md published on
  * the scanned domain, so an issuer-relative URL fails whenever the metadata is
- * discovered on another host such as api.penoptes.space.
+ * discovered on another host such as api.panoptes.space.
  */
-export const AUTH_SKILL_URL = 'https://penoptes.space/auth.md';
+export const AUTH_SKILL_URL = 'https://panoptes.space/auth.md';
 
 /**
  * These documents are read-only. Answer CORS preflights, allow GET/HEAD, and

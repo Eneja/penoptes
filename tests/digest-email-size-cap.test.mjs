@@ -19,7 +19,7 @@ const NOW = Date.parse('2026-10-17T03:00:00Z');
 const DESCRIPTION = 'Officials said on Friday that the situation along the border had deteriorated '
   + 'sharply overnight, with reports of artillery exchanges near several towns and thousands of '
   + 'residents moving toward shelters in the region now.';
-const MAGAZINE_URL = `https://app.penoptes.space/brief/user_abc/2026-10-17-0700?t=${'x'.repeat(200)}`;
+const MAGAZINE_URL = `https://app.panoptes.space/brief/user_abc/2026-10-17-0700?t=${'x'.repeat(200)}`;
 const SYNTHESIS = {
   lead: `${'Lead paragraph. '.repeat(60)}\n\n${'Second paragraph. '.repeat(35)}`,
   threads: Array.from({ length: 5 }, (_, i) => ({ tag: `Thread ${i}`, teaser: 'Teaser text. '.repeat(17) })),
@@ -54,7 +54,7 @@ function assertWellFormed(html) {
   assert.equal(opens, closes, 'every <div> is closed');
   assert.equal((html.match(/<a\b/g) ?? []).length, (html.match(/<\/a>/g) ?? []).length, 'every <a> is closed');
   assert.ok(html.trimEnd().endsWith('</div>'), 'ends on the wrapper close');
-  assert.ok(html.includes('github.com/Eneja/penoptes'), 'footer survives');
+  assert.ok(html.includes('github.com/Eneja/panoptes'), 'footer survives');
 }
 
 describe('digest email size cap', () => {
@@ -69,7 +69,7 @@ describe('digest email size cap', () => {
     const legacy = injectBriefCta(injectEmailSummary(formatDigestHtml(stories, nowMs), SYNTHESIS), MAGAZINE_URL);
     assert.equal(result.truncated, false);
     // Captured from the pre-extraction renderer at 2ffd43fd3da1e66e0f37357e9645da773d2436c7,
-    // re-pinned when the Penoptes footer dropped the upstream X and YouTube links.
+    // re-pinned when the Panoptes footer dropped the upstream X and YouTube links.
     assert.equal(createHash('sha256').update(result.html).digest('hex'), '77b4fa5cd12f9a1fb9c354db52ee8726d67377be9f5c3682ff1d12b74ca3c165');
     assert.equal(result.html, legacy);
     assert.equal(result.bytes, bytes(legacy));
@@ -130,7 +130,7 @@ describe('digest email size cap', () => {
     const result = renderDigestEmailHtml({ stories, nowMs: NOW, synthesis: null, magazineUrl: null });
     assert.equal(result.truncated, true);
     assert.ok(result.bytes <= DIGEST_EMAIL_MAX_HTML_BYTES);
-    assert.ok(result.html.includes('href="https://penoptes.space/dashboard"'));
+    assert.ok(result.html.includes('href="https://panoptes.space/dashboard"'));
     assert.ok(result.html.includes('See all 120 stories on the dashboard &rarr;'));
     assertWellFormed(result.html);
   });

@@ -8,7 +8,7 @@
  *
  * Usage:
  *   curl -H "x-probe-secret: $RELAY_SHARED_SECRET" \
- *        https://api.penoptes.space/api/seed-contract-probe
+ *        https://api.panoptes.space/api/seed-contract-probe
  *
  * On failure returns 503 + the failing `checks`/`boundary` entries so CI or
  * operators can pinpoint the regression. Replaces the curl/jq shell ritual.
@@ -224,7 +224,7 @@ export async function checkPublicBoundary(
   }
   // The apex redirects to www in production. Select that known destination
   // before attaching credentials; arbitrary redirects remain forbidden.
-  if (origin === 'https://penoptes.space') origin = 'https://app.penoptes.space';
+  if (origin === 'https://panoptes.space') origin = 'https://app.panoptes.space';
   // Endpoints behind validateApiKey() (e.g. /api/bootstrap) used to accept the
   // trusted-browser-origin path without a key. PR #3557 closed that bypass: the
   // ONLY no-Pro path now is a wms_-prefixed HMAC-signed session token. Mint one
@@ -240,7 +240,7 @@ export async function checkPublicBoundary(
   try { sessionToken = (await issueSessionToken()).token; } catch { /* no-op */ }
 
   const headers: Record<string, string> = {
-    Origin: 'https://penoptes.space',
+    Origin: 'https://panoptes.space',
     'User-Agent': 'WorldMonitor-SeedContractProbe/1.0',
   };
   if (sessionToken) headers['X-WorldMonitor-Key'] = sessionToken;
@@ -319,7 +319,7 @@ export default async function handler(req: Request): Promise<Response> {
     // timeout, cold-start, mid-rewrite key) doesn't flap the probe to 503.
     const [checks, boundary] = await Promise.all([
       Promise.all(DEFAULT_PROBES.map((spec) => withRetry(() => checkProbe(spec)))),
-      checkPublicBoundary((process.env.WORLDMONITOR_PUBLIC_BASE_URL ?? 'https://app.penoptes.space').replace(/\/+$/, '')),
+      checkPublicBoundary((process.env.WORLDMONITOR_PUBLIC_BASE_URL ?? 'https://app.panoptes.space').replace(/\/+$/, '')),
     ]);
 
     const passedKeys = checks.filter(c => c.pass).length;

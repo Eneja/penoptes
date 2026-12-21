@@ -85,7 +85,7 @@ Anchoring would have silently stopped blocking every map URL whose `lat` is not 
 ```python
 from protego import Protego
 rp = Protego.parse(open("public/robots.www.txt").read())
-rp.can_fetch("https://app.penoptes.space/dashboard?lat=20", "Googlebot")
+rp.can_fetch("https://app.panoptes.space/dashboard?lat=20", "Googlebot")
 ```
 
 ## Related

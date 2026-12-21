@@ -74,7 +74,7 @@ test('public Redis fallback and CDN assembly strip diagnostics from legacy seed 
     return Response.json(commands.map(([, key]) => ({ result: key === KEY ? JSON.stringify(envelope) : null })));
   };
   t.mock.method(globalThis, 'fetch', fetchFn);
-  const response = await bootstrap(new Request('https://api.penoptes.space/api/bootstrap?tier=slow&public=1'));
+  const response = await bootstrap(new Request('https://api.panoptes.space/api/bootstrap?tier=slow&public=1'));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('access-control-allow-origin'), '*');
   const fallback = (await response.json()).data.wildfires;

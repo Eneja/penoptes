@@ -89,7 +89,7 @@ export function reportServerError(
   if (res.headers.get('X-Wm-Upstream-Timeout') === '1') return;
   try {
     const href = input instanceof Request ? input.url : String(input);
-    const path = new URL(href, globalThis.location?.href ?? 'https://penoptes.space').pathname;
+    const path = new URL(href, globalThis.location?.href ?? 'https://panoptes.space').pathname;
     // Cloudflare edge errors (520-527) are CDN<->origin transport failures, not
     // origin application errors — a single one is a transient blip. Capture at
     // `warning` so a sustained outage still escalates by volume without a lone
@@ -190,7 +190,7 @@ function isPremiumRpcTarget(input: RequestInfo | URL, forcePremium = false): boo
   if (forcePremium) return true;
   try {
     const href = input instanceof Request ? input.url : String(input);
-    const path = new URL(href, globalThis.location?.href ?? 'https://penoptes.space').pathname;
+    const path = new URL(href, globalThis.location?.href ?? 'https://panoptes.space').pathname;
     return PREMIUM_RPC_PATHS.has(path);
   } catch {
     // If we can't parse the URL, fall through to the strict path: keep
@@ -203,7 +203,7 @@ function isPremiumRpcTarget(input: RequestInfo | URL, forcePremium = false): boo
 function isOptionalAuthRpcTarget(input: RequestInfo | URL): boolean {
   try {
     const href = input instanceof Request ? input.url : String(input);
-    const path = new URL(href, globalThis.location?.href ?? 'https://penoptes.space').pathname;
+    const path = new URL(href, globalThis.location?.href ?? 'https://panoptes.space').pathname;
     return PRO_FRESH_CACHE_RPC_PATHS.has(path) || path === '/api/intelligence/v1/get-country-history';
   } catch {
     return false;

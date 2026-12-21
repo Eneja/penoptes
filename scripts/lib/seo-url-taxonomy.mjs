@@ -1,5 +1,5 @@
 /**
- * Classify a Penoptes URL into the reviewed page family, a response kind,
+ * Classify a Panoptes URL into the reviewed page family, a response kind,
  * and a host class.
  *
  * Three dimensions, deliberately kept apart:
@@ -30,7 +30,7 @@
 
 import { PAGE_FAMILIES } from '../seo-ai-visibility-scorecard.mjs';
 
-const PROPERTY_APEX = 'penoptes.space';
+const PROPERTY_APEX = 'panoptes.space';
 
 /**
  * Subdomains that serve a first-party surface inside the same Domain property.
@@ -242,9 +242,9 @@ const FAMILY_RULES = Object.freeze([
 ]);
 
 // Recorded SEO research and its fixtures observed the upstream World Monitor
-// site. Its hosts classify like the matching Penoptes hosts, and the upstream
-// `www.` host corresponds to `app.penoptes.space`.
-function penoptesHostFor(host) {
+// site. Its hosts classify like the matching Panoptes hosts, and the upstream
+// `www.` host corresponds to `app.panoptes.space`.
+function panoptesHostFor(host) {
   if (host === 'www.worldmonitor.app') return `app.${PROPERTY_APEX}`;
   if (host === 'worldmonitor.app') return PROPERTY_APEX;
   if (host.endsWith('.worldmonitor.app')) return `${host.slice(0, -'.worldmonitor.app'.length)}.${PROPERTY_APEX}`;
@@ -253,8 +253,8 @@ function penoptesHostFor(host) {
 
 export function classifyHost(hostname) {
   const recorded = String(hostname ?? '').toLowerCase().replace(/\.$/, '');
-  const host = penoptesHostFor(recorded);
-  // Upstream `www.` maps to `app.` on Penoptes, so the app host is the www class.
+  const host = panoptesHostFor(recorded);
+  // Upstream `www.` maps to `app.` on Panoptes, so the app host is the www class.
   if (host === `www.${PROPERTY_APEX}` || host === `app.${PROPERTY_APEX}`) return { host: recorded, hostClass: 'www' };
   if (host === PROPERTY_APEX) return { host: recorded, hostClass: 'apex' };
   const variant = VARIANT_HOSTS.find((name) => host === `${name}.${PROPERTY_APEX}`);

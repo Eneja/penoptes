@@ -85,7 +85,7 @@ function countNetworkFetches(): { count: number } {
   return counter;
 }
 
-const keylessBrowser = { 'User-Agent': BROWSER_UA, Origin: 'https://app.penoptes.space' };
+const keylessBrowser = { 'User-Agent': BROWSER_UA, Origin: 'https://app.panoptes.space' };
 
 describe('dynamic API gateway markdown twins', () => {
   it('serves a public route twin from its sibling, dispatched in-process', async () => {
@@ -95,7 +95,7 @@ describe('dynamic API gateway markdown twins', () => {
     });
     const network = countNetworkFetches();
 
-    const res = await gateway(new Request(`https://penoptes.space${PUBLIC_ROUTE}.md?q=x`, { headers: keylessBrowser }));
+    const res = await gateway(new Request(`https://panoptes.space${PUBLIC_ROUTE}.md?q=x`, { headers: keylessBrowser }));
 
     assert.equal(res.status, 200);
     assert.match(res.headers.get('content-type') ?? '', /text\/markdown/);
@@ -117,8 +117,8 @@ describe('dynamic API gateway markdown twins', () => {
       });
       const network = countNetworkFetches();
 
-      const direct = await gateway(new Request(`https://penoptes.space${markdownPath.slice(0, -3)}`, { headers: keylessBrowser }));
-      const res = await gateway(new Request(`https://penoptes.space${markdownPath}`, { headers: keylessBrowser }));
+      const direct = await gateway(new Request(`https://panoptes.space${markdownPath.slice(0, -3)}`, { headers: keylessBrowser }));
+      const res = await gateway(new Request(`https://panoptes.space${markdownPath}`, { headers: keylessBrowser }));
 
       assert.equal(direct.status, 401, 'a keyless direct call needs a credential');
       assert.equal(res.status, 401, 'so does its twin');
@@ -137,7 +137,7 @@ describe('dynamic API gateway markdown twins', () => {
     const network = countNetworkFetches();
 
     for (const path of ['/api/news/v1/no-such-rpc.md', '/api/news/v1/search-fact-checks.md?query=x']) {
-      const res = await gateway(new Request(`https://penoptes.space${path}`, { headers: keylessBrowser }));
+      const res = await gateway(new Request(`https://panoptes.space${path}`, { headers: keylessBrowser }));
       assert.equal(res.status, 404, path);
       assert.equal(res.headers.get('cache-control'), 'no-store');
     }
@@ -153,7 +153,7 @@ describe('dynamic API gateway markdown twins', () => {
 
     process.env.WORLDMONITOR_VALID_KEYS = TWIN_TEST_KEY;
     const res = await gateway(new Request(
-      'https://penoptes.space/api/seismology/v1/list-earthquakes',
+      'https://panoptes.space/api/seismology/v1/list-earthquakes',
       { headers: { 'X-WorldMonitor-Key': TWIN_TEST_KEY } },
     ));
 
@@ -228,7 +228,7 @@ describe('gateway markdown twins run every gate the direct route runs', () => {
         }
         return redis.fetchImpl(input, init);
       }
-      if (url.hostname === 'app.penoptes.space') {
+      if (url.hostname === 'app.panoptes.space') {
         // The pre-fix sibling hop: a platform egress peer, no caller headers.
         egressFetches += 1;
         const headers = new Headers(init?.headers);
@@ -245,7 +245,7 @@ describe('gateway markdown twins run every gate the direct route runs', () => {
   });
 
   const call = (path: string, extra: Record<string, string> = {}) =>
-    gateway(new Request(`https://app.penoptes.space${path}`, {
+    gateway(new Request(`https://app.panoptes.space${path}`, {
       headers: { 'User-Agent': BROWSER_UA, 'x-real-ip': CALLER_IP, ...extra },
     }));
 
@@ -273,7 +273,7 @@ describe('gateway markdown twins run every gate the direct route runs', () => {
 
   it('keeps an independent caller unaffected by another caller exhausting the twin', async () => {
     for (let i = 0; i < 21; i += 1) await call(`${FACT}.md?query=burst-${i}`);
-    const other = await gateway(new Request(`https://app.penoptes.space${FACT}.md?query=mine`, {
+    const other = await gateway(new Request(`https://app.panoptes.space${FACT}.md?query=mine`, {
       headers: { 'User-Agent': BROWSER_UA, 'x-real-ip': '192.0.2.44' },
     }));
     assert.equal(other.status, 200, 'twin buckets are per caller, not one shared egress bucket');
@@ -291,10 +291,10 @@ describe('gateway markdown twins run every gate the direct route runs', () => {
   });
 
   it('echoes an allowed Origin like the direct route instead of ACAO: *', async () => {
-    const origin = { Origin: 'https://app.penoptes.space' };
+    const origin = { Origin: 'https://app.panoptes.space' };
     const md = await call(`${FACT}.md?query=x`, origin);
     assert.equal(md.status, 200);
-    assert.equal(md.headers.get('access-control-allow-origin'), 'https://app.penoptes.space');
+    assert.equal(md.headers.get('access-control-allow-origin'), 'https://app.panoptes.space');
     assert.match(md.headers.get('vary') ?? '', /origin/i);
   });
 
@@ -342,7 +342,7 @@ describe('gateway markdown twins run every gate the direct route runs', () => {
 
 describe('middleware bot gate on /api/**/*.md twins', () => {
   const call = (path: string, ua: string, method = 'GET') =>
-    middleware(new Request(`https://app.penoptes.space${path}`, { method, headers: ua ? { 'user-agent': ua } : {} }));
+    middleware(new Request(`https://app.panoptes.space${path}`, { method, headers: ua ? { 'user-agent': ua } : {} }));
 
   for (const ua of ['curl/8.7.1', 'python-requests/2.31', '']) {
     it(`403s ${ua || 'an empty UA'} on a gateway twin exactly as on the direct route`, () => {
@@ -423,7 +423,7 @@ describe('legacy /api/*.md twins (api/not-found.ts)', () => {
   });
 
   const call = (path: string, extra: Record<string, string> = {}) =>
-    notFoundHandler(new Request(`https://app.penoptes.space${path}`, {
+    notFoundHandler(new Request(`https://app.panoptes.space${path}`, {
       headers: { 'User-Agent': BROWSER_UA, 'x-real-ip': CALLER_IP, ...extra },
     }));
 
@@ -489,7 +489,7 @@ describe('page twins (api/md-twin.ts) never hop into an API function', () => {
   ]) {
     it(`404s /api/md-twin?path=${query} without a sibling fetch`, async () => {
       const res = await mdTwinHandler(new Request(
-        `https://app.penoptes.space/api/md-twin?path=${encodeURIComponent(query)}&query=x`,
+        `https://app.panoptes.space/api/md-twin?path=${encodeURIComponent(query)}&query=x`,
       ));
       assert.equal(res.status, 404);
       assert.deepEqual(siblingFetches, []);
@@ -502,7 +502,7 @@ describe('page twins (api/md-twin.ts) never hop into an API function', () => {
       siblingFetches.push(path);
       return new Response(null, { status: 308, headers: { location: '/api/news/v1/search-fact-checks?query=x' } });
     }) as typeof fetch;
-    const res = await mdTwinHandler(new Request('https://app.penoptes.space/api/md-twin?path=some-page.md'));
+    const res = await mdTwinHandler(new Request('https://app.panoptes.space/api/md-twin?path=some-page.md'));
     assert.equal(res.status, 404);
     assert.deepEqual(siblingFetches, ['/some-page']);
   });
@@ -514,13 +514,13 @@ describe('page twins (api/md-twin.ts) never hop into an API function', () => {
         headers: { 'content-type': 'text/html', 'cache-control': 'private, no-cache, must-revalidate' },
       });
     }) as typeof fetch;
-    const res = await mdTwinHandler(new Request('https://app.penoptes.space/api/md-twin?path=dashboard.md'));
+    const res = await mdTwinHandler(new Request('https://app.panoptes.space/api/md-twin?path=dashboard.md'));
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('cache-control'), 'public, max-age=3600');
   });
 
   it('still serves an ordinary page twin', async () => {
-    const res = await mdTwinHandler(new Request('https://app.penoptes.space/api/md-twin?path=pricing.md'));
+    const res = await mdTwinHandler(new Request('https://app.panoptes.space/api/md-twin?path=pricing.md'));
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('cache-control'), 'public, max-age=3600');
     assert.equal(siblingFetches[0], '/pricing');

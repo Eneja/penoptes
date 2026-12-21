@@ -405,7 +405,7 @@ export const DOCS_PAGE_DATES: Record<string, { datePublished: string; dateModifi
   "military-tracking": {"datePublished":"2026-03-12","dateModified":"2026-12-20"},
   "morning-world-risk-brief": {"datePublished":"2026-10-17","dateModified":"2026-12-20"},
   "natural-disasters": {"datePublished":"2026-03-12","dateModified":"2026-12-20"},
-  "orbital-surveillance": {"datePublished":"2026-03-11","dateModified":"2026-12-06"},
+  "orbital-surveillance": {"datePublished":"2026-03-11","dateModified":"2026-12-20"},
   "orbital-watch": {"datePublished":"2026-11-13","dateModified":"2026-12-20"},
   "overview": {"datePublished":"2026-03-12","dateModified":"2026-12-20"},
   "panels/airline-intel": {"datePublished":"2026-04-19","dateModified":"2026-12-20"},

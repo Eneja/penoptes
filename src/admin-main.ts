@@ -1,4 +1,4 @@
-/** Penoptes superadmin page: invitations, access codes, and guest keys. */
+/** Panoptes superadmin page: invitations, access codes, and guest keys. */
 
 import './bootstrap/abort-signal-fallbacks';
 import './bootstrap/dom-fallbacks';

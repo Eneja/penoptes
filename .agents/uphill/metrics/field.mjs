@@ -11,7 +11,7 @@
 import { appendFileSync } from 'node:fs';
 import { loadEnvFile } from '../../../scripts/_env-file.mjs';
 
-const ORIGIN = 'https://app.penoptes.space';
+const ORIGIN = 'https://app.panoptes.space';
 // The pages users land on: the product, the marketing home, and the paid funnel.
 const PAGES = ['/dashboard', '/', '/pro'];
 const FORM_FACTORS = { phone: 'PHONE', desktop: 'DESKTOP' };

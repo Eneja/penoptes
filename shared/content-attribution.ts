@@ -239,7 +239,7 @@ export function appendContentAttributionToUrl(
   input: ContentAttributionInput,
 ): string {
   try {
-    const parsed = new URL(url, 'https://app.penoptes.space');
+    const parsed = new URL(url, 'https://app.panoptes.space');
     const attribution = normalizeContentAttribution(input);
     parsed.searchParams.set(CONTENT_ATTRIBUTION_PARAMS.source, attribution.source);
     parsed.searchParams.set(CONTENT_ATTRIBUTION_PARAMS.medium, attribution.medium);
@@ -259,7 +259,7 @@ export function appendContentAttributionToUrl(
  */
 export function appendInboundUtmParams(url: string, incomingSearch: string): string {
   try {
-    const parsed = new URL(url, 'https://app.penoptes.space');
+    const parsed = new URL(url, 'https://app.panoptes.space');
     const incoming = new URLSearchParams(incomingSearch);
     for (const name of INBOUND_UTM_PARAMS) {
       if (parsed.searchParams.has(name)) continue;

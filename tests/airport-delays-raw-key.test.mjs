@@ -43,7 +43,7 @@ globalThis.fetch = async (input, init) => {
   return Response.json({ result: 'OK' });
 };
 const response = await listAirportDelays({
-  request: new Request('https://penoptes.space/api/aviation/v1/list-airport-delays'),
+  request: new Request('https://panoptes.space/api/aviation/v1/list-airport-delays'),
 }, {});
 assert.ok(reads.includes(intlKey), 'must read the bare key written by the seeder; saw ' + reads.join(', '));
 assert.ok(reads.includes('aviation:delays:faa:v1'));

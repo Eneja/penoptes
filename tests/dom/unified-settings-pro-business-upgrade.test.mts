@@ -221,7 +221,7 @@ describe('UnifiedSettings Pro -> Pro Business upgrade', () => {
   afterEach(() => { startProBusinessUpgrade.mockClear(); showToast.mockClear(); });
 
   it.each(['pro_monthly', 'pro_monthly_mcp', 'pro_annual', 'pro_business_monthly', 'api_starter', 'enterprise'])(
-    'offers no Pro Business upgrade to %s because Penoptes has no payments',
+    'offers no Pro Business upgrade to %s because Panoptes has no payments',
     async (planKey) => {
       subscriptionLoaded = true;
       mockSubscription = proSubscription(planKey);

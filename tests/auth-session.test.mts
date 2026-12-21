@@ -655,7 +655,7 @@ describe('validateBearerToken (with JWKS)', () => {
     const token = await new SignJWT({
       sub: 'user_prefill',
       plan: 'pro',
-      email: 'elie@penoptes.space',
+      email: 'elie@panoptes.space',
       given_name: 'Elie',
       family_name: 'Habib',
     })
@@ -669,7 +669,7 @@ describe('validateBearerToken (with JWKS)', () => {
 
     const result = await validateBearerToken(token);
     assert.equal(result.valid, true);
-    assert.equal(result.email, 'elie@penoptes.space');
+    assert.equal(result.email, 'elie@panoptes.space');
     assert.equal(result.name, 'Elie Habib');
   });
 
@@ -851,8 +851,8 @@ describe('validateBearerToken (with JWKS)', () => {
   it('rejects a foreign or vendor-owned azp', async () => {
     for (const azp of [
       'https://evil.example',
-      'https://clerk.penoptes.space',
-      'https://abacus.penoptes.space',
+      'https://clerk.panoptes.space',
+      'https://abacus.panoptes.space',
       'https://worldmonitor-feat-x-attacker.vercel.app',
       'https://worldmonitor-attacker-eliewm.vercel.app',
       'https://some-other-app-eliewm.vercel.app',
@@ -881,7 +881,7 @@ describe('validateBearerToken (with JWKS)', () => {
   });
 
   it('rejects a non-string azp claim', async () => {
-    for (const azp of [1, ['https://penoptes.space'], { origin: 'https://penoptes.space' }]) {
+    for (const azp of [1, ['https://panoptes.space'], { origin: 'https://panoptes.space' }]) {
       const token = await signToken({ sub: 'user_bad_azp_type', plan: 'pro', azp });
       assert.deepEqual(
         await validateBearerToken(token),
@@ -928,7 +928,7 @@ describe('userPrefsOptionsHttpHandler CORS', () => {
 
   it('emits CORS headers for each trusted origin shape', async () => {
     for (const origin of [
-      'https://penoptes.space',
+      'https://panoptes.space',
       'https://worldmonitor-git-preview-xyz-eliewm.vercel.app',
     ]) {
       const response = await invokePreflight(origin);
@@ -958,10 +958,10 @@ describe('userPrefsOptionsHttpHandler CORS', () => {
   it('omits CORS headers for untrusted and absent origins', async () => {
     for (const origin of [
       'https://evil.com',
-      'https://attackerpenoptes.space',
-      'https://preview-xyz.penoptes.space',
-      'https://clerk.penoptes.space',
-      'https://abacus.penoptes.space',
+      'https://attackerpanoptes.space',
+      'https://preview-xyz.panoptes.space',
+      'https://clerk.panoptes.space',
+      'https://abacus.panoptes.space',
       undefined,
     ]) {
       const response = await invokePreflight(origin);

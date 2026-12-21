@@ -26,7 +26,7 @@ const result = (value, reshaped = false) => ({
   structuredContent: buildStructuredContent(value, { reshaped, rider: null }),
 });
 async function mount(wire, callback) {
-  const win = new Window({ url: 'https://penoptes.space/' });
+  const win = new Window({ url: 'https://panoptes.space/' });
   const posted = [];
   let reads = 0;
   try {
@@ -409,7 +409,7 @@ describe('News Intelligence current and private legacy static resource', () => {
     try {
       globalThis.fetch = async () => { reads++; throw new Error('Static UI must not read data'); };
       for (const uri of [currentUri, previousUri, legacyUri]) {
-        const response = await mcpHandler(new Request('https://penoptes.space/mcp', {
+        const response = await mcpHandler(new Request('https://panoptes.space/mcp', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'resources/read', params: { uri } }),
         }), deps);

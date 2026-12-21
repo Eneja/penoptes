@@ -201,10 +201,10 @@ test.describe('pre-hydration dashboard shell', () => {
       expect(preHydration.ariaBusy).toBe('true');
       expect(preHydration.appHeadingTag).toBe('H1');
       expect(preHydration.appHeadingAriaHidden).toBeNull();
-      expect(preHydration.appHeadingText).toContain('Penoptes');
+      expect(preHydration.appHeadingText).toContain('Panoptes');
       expect(preHydration.badgeAriaLabel).toBeNull();
       expect(preHydration.focusableCount).toBe(0);
-      expect(preHydration.shellText).toContain('Penoptes');
+      expect(preHydration.shellText).toContain('Panoptes');
       expect(preHydration.shellText).toContain(SHELL_LCP_TEXT);
       expect(preHydration.shellText).toContain('Primary View');
       expect(preHydration.candidateText).toBe(SHELL_LCP_TEXT);
@@ -226,7 +226,7 @@ test.describe('pre-hydration dashboard shell', () => {
 
       await expect(page.locator('.header')).toBeVisible({ timeout: 30000 });
       await expect(page.locator('.skeleton-shell')).toHaveCount(0);
-      await expect(page.locator('body > h1.app-heading')).toContainText('Penoptes');
+      await expect(page.locator('body > h1.app-heading')).toContainText('Panoptes');
       // #10461: site destinations left the compact footer; More + Settings host them.
       for (const href of [
         '/countries/',
@@ -234,9 +234,9 @@ test.describe('pre-hydration dashboard shell', () => {
         '/crises/',
         '/tools/',
         '/pro#pricing',
-        'https://app.penoptes.space/blog/',
-        'https://app.penoptes.space/docs/documentation',
-        'https://github.com/Eneja/penoptes',
+        'https://app.panoptes.space/blog/',
+        'https://app.panoptes.space/docs/documentation',
+        'https://github.com/Eneja/panoptes',
       ]) {
         await expect(page.locator(`.mobile-menu-footer-links a[href="${href}"]`)).toHaveCount(1);
       }
@@ -380,7 +380,7 @@ test.describe('server-rendered welcome page', () => {
     await expect(page.locator('#root h1')).toBeVisible();
     await expect(page.locator('#root a[href="/dashboard"][data-umami-event-target="welcome-hero"]')).toBeVisible();
     await expect(page.locator('#root footer a[href="/countries/"]')).toBeVisible();
-    await expect(page.locator('#root footer a[href="https://github.com/Eneja/penoptes"]')).toBeVisible();
+    await expect(page.locator('#root footer a[href="https://github.com/Eneja/panoptes"]')).toBeVisible();
   });
 
   test('keeps the English prerender visible while its module is blocked', async ({ page }) => {
@@ -480,14 +480,14 @@ test.describe('dashboard shell without JavaScript', () => {
     await expect(page.locator('#root h1')).toContainText('intelligence dashboard');
     await expect(page.locator('#root a[href="/dashboard"][data-umami-event-target="welcome-hero"]')).toBeVisible();
     await expect(page.locator('#root footer a[href="/countries/"]')).toBeVisible();
-    await expect(page.locator('#root footer a[href="https://github.com/Eneja/penoptes"]')).toBeVisible();
+    await expect(page.locator('#root footer a[href="https://github.com/Eneja/panoptes"]')).toBeVisible();
   });
 
   test('hides the JS-only shell and keeps the no-JS content scrollable', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     await expect(page.locator('.skeleton-shell')).toBeHidden();
-    await expect(page.locator('body > h1.app-heading')).toContainText('Penoptes');
+    await expect(page.locator('body > h1.app-heading')).toContainText('Panoptes');
     await expect(page.locator('body > h1.app-heading')).not.toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('#seo-prerender')).toHaveCount(0);
     await expect(page.locator('#dashboard-noscript')).toBeVisible();
@@ -500,7 +500,7 @@ test.describe('dashboard shell without JavaScript', () => {
       '/blog/',
       '/docs/documentation',
       '/pro#pricing',
-      'https://github.com/Eneja/penoptes',
+      'https://github.com/Eneja/panoptes',
     ]) {
       await expect(page.locator(`#dashboard-noscript a[href="${href}"]`)).toHaveCount(1);
     }

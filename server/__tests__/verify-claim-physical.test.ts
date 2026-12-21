@@ -116,7 +116,7 @@ describe('VerifyClaimPhysical input validation', () => {
 
     // Handler throws ValidationError on invalid requests.
     const ctx = {
-      request: new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' }),
+      request: new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' }),
       pathParams: {},
       headers: {},
     } as ServerContext;
@@ -173,7 +173,7 @@ describe('Spacetime resolution and category classification', () => {
       { claim: 'Refinery fire in Zaporizhzhia', claimedAtMs: T0 },
       {
         nowMs: T0,
-        request: new Request('https://penoptes.space/api/news/v1/verify-claim-physical'),
+        request: new Request('https://panoptes.space/api/news/v1/verify-claim-physical'),
         readCache: makeCacheReader({}),
         cachedFetch: async (_k, _t, fetcher) => ({ data: await fetcher() as never, source: 'fresh', leader: true }),
         checkRateLimit: async () => ({ allowed: false, degraded: false, remaining: 0, limit: 1, resetAt: T0 + 1000 }),
@@ -186,7 +186,7 @@ describe('Spacetime resolution and category classification', () => {
 
 describe('Parallel sensor fan-out and Read Outcome semantics', () => {
   it('isolates sensor rejection and timeout via Promise.allSettled and sets X-No-Cache via verifyClaimPhysical', async () => {
-    const req = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const req = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const ctx = { request: req, pathParams: {}, headers: {} } as ServerContext;
 
     const readCache = makeCacheReader({
@@ -254,7 +254,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(drainResponseHeaders(req)?.['X-No-Cache']).toBe('1');
 
     // Verify clean (non-degraded) handler evaluation does not mark X-No-Cache
-    const cleanReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const cleanReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const cleanCtx = { request: cleanReq, pathParams: {}, headers: {} } as ServerContext;
     const cleanRes = await verifyClaimPhysicalWithDeps(
       cleanCtx,
@@ -750,7 +750,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
       {
         nowMs: T0,
         deadlineMs: Date.now() + 3_000,
-        request: new Request('https://penoptes.space/api/news/v1/verify-claim-physical'),
+        request: new Request('https://panoptes.space/api/news/v1/verify-claim-physical'),
         readCache: makeCacheReader({}),
         cachedFetch: async (_k, _t, fetcher) => ({ data: await fetcher() as never, source: 'fresh', leader: true }),
         checkRateLimit: async () => ({ allowed: false, degraded: true, remaining: 0, limit: 1, resetAt: T0 + 1000 }),
@@ -774,7 +774,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
         {
           nowMs: T0,
           deadlineMs: T0 + 1_000,
-          request: new Request('https://penoptes.space/api/news/v1/verify-claim-physical'),
+          request: new Request('https://panoptes.space/api/news/v1/verify-claim-physical'),
           readCache: makeCacheReader({}),
           cachedFetch: async (_k, _t, fetcher, _negTtl, opts) => {
             capturedCallerLocalCheck = opts?.isCallerLocalError;
@@ -849,7 +849,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
         {
           nowMs: T0,
           deadlineMs: T0 + 420,
-          request: new Request('https://penoptes.space/api/news/v1/verify-claim-physical'),
+          request: new Request('https://panoptes.space/api/news/v1/verify-claim-physical'),
           readCache: makeCacheReader({}),
           cachedFetch: async (_k, _t, fetcher) => ({ data: await fetcher() as never, source: 'fresh', leader: true }),
           fetchFn: slowNominatimFetch,
@@ -879,7 +879,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
 
     // Geocoder service failure preventing sensor checks sets degraded=true + X-No-Cache=1;
     // a clean empty lookup remains non-degraded.
-    const geoFailReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const geoFailReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const geoFailRes = await verifyClaimPhysicalWithDeps(
       { request: geoFailReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Factory fire in Évreux', claimedAtMs: T0, mediaUrls: [] },
@@ -897,7 +897,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(geoFailRes.verdictTrace?.rulesEvaluated).toContain('rule:geocoder_unavailable');
     expect(drainResponseHeaders(geoFailReq)?.['X-No-Cache']).toBe('1');
 
-    const geoEmptyReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const geoEmptyReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const geoEmptyRes = await verifyClaimPhysicalWithDeps(
       { request: geoEmptyReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Factory fire in Évreux', claimedAtMs: T0, mediaUrls: [] },
@@ -916,7 +916,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(drainResponseHeaders(geoEmptyReq)?.['X-No-Cache']).toBeUndefined();
 
     // Already-expired handler deadline or slow pre-sensor lookup aborts before sensors without unhandled rejections
-    const expiredReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const expiredReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const neverSensor = vi.fn(async () => ({
       modality: 'thermal' as const,
       state: 'quiet' as const,
@@ -947,7 +947,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     };
     process.on('unhandledRejection', onUnhandled);
     try {
-      const slowPreSensorReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+      const slowPreSensorReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
       const slowPreSensorRes = await verifyClaimPhysicalWithDeps(
         { request: slowPreSensorReq, pathParams: {}, headers: {} } as ServerContext,
         {
@@ -1059,7 +1059,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(partialObs.find((o) => o.modality === 'thermal')?.reasonCode).toBe('thermal_partial_firms_coverage');
 
     // Partial FIRMS read alongside uninspected orbital imagery sets degraded=true and X-No-Cache=1
-    const partialReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const partialReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const partialRes = await verifyClaimPhysicalWithDeps(
       { request: partialReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire in Tehran', lat: 35.69, lon: 51.39, claimedAtMs: T0, mediaUrls: [] },
@@ -1145,7 +1145,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
         'seed-meta:wildfire:fires': hit({ fetchedAt: T0 - 60_000 }),
         'thermal:escalation:v1': hit({ fetchedAt: T0 - 60_000, clusters: [], dataAvailable: true }),
       });
-    const partialPosReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const partialPosReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const partialPosRes = await verifyClaimPhysicalWithDeps(
       { request: partialPosReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire in Tehran', lat: 35.69, lon: 51.39, claimedAtMs: T0, mediaUrls: [] },
@@ -1170,7 +1170,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(partialPosRes.degraded).toBe(true);
     expect(drainResponseHeaders(partialPosReq)?.['X-No-Cache']).toBe('1');
 
-    const cleanPosReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const cleanPosReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const cleanPosRes = await verifyClaimPhysicalWithDeps(
       { request: cleanPosReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire in Tehran', lat: 35.69, lon: 51.39, claimedAtMs: T0, mediaUrls: [] },
@@ -1197,7 +1197,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
 
     // Complete empty FIRMS snapshot with failed escalation read -> unavailable (never quiet), with degraded=true + X-No-Cache=1;
     // positive FIRMS match with failed escalation read stays corroborated + sourceDegraded=true.
-    const escalationFailEmptyReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const escalationFailEmptyReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const escalationFailEmptyRes = await verifyClaimPhysicalWithDeps(
       { request: escalationFailEmptyReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire in Tehran', lat: 35.69, lon: 51.39, claimedAtMs: T0, mediaUrls: [] },
@@ -1228,7 +1228,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(escalationFailEmptyRes.degraded).toBe(true);
     expect(drainResponseHeaders(escalationFailEmptyReq)?.['X-No-Cache']).toBe('1');
 
-    const escalationFailPosReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const escalationFailPosReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const escalationFailPosRes = await verifyClaimPhysicalWithDeps(
       { request: escalationFailPosReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire in Tehran', lat: 35.69, lon: 51.39, claimedAtMs: T0, mediaUrls: [] },
@@ -1264,7 +1264,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
 
     // Missing thermal:escalation:v1 or dataAvailable=false -> thermal_escalation_feed_missing on empty FIRMS;
     // positive FIRMS match with missing escalation stays corroborated while setting degraded=true + X-No-Cache=1.
-    const escalationMissEmptyReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const escalationMissEmptyReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const escalationMissEmptyRes = await verifyClaimPhysicalWithDeps(
       { request: escalationMissEmptyReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire in Tehran', lat: 35.69, lon: 51.39, claimedAtMs: T0, mediaUrls: [] },
@@ -1305,7 +1305,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(escalationFlaggedEmptyObs.find((o) => o.modality === 'thermal')?.state).toBe('unavailable');
     expect(escalationFlaggedEmptyObs.find((o) => o.modality === 'thermal')?.reasonCode).toBe('thermal_escalation_feed_missing');
 
-    const escalationMissPosReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const escalationMissPosReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const escalationMissPosRes = await verifyClaimPhysicalWithDeps(
       { request: escalationMissPosReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire in Tehran', lat: 35.69, lon: 51.39, claimedAtMs: T0, mediaUrls: [] },
@@ -1668,7 +1668,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(positiveFaaWhileNotamDown.find((o) => o.modality === 'aviation')?.evidenceIds).toContain('airport:JFK');
 
     // Handler test: positive FAA alert with unavailable NOTAM keeps corroborated AND marks response degraded + X-No-Cache
-    const avHandlerReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const avHandlerReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const avHandlerRes = await verifyClaimPhysicalWithDeps(
       { request: avHandlerReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'NOTAM closes JFK runway today', lat: 40.6413, lon: -73.7781, claimedAtMs: T0, mediaUrls: [] },
@@ -1891,7 +1891,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
 
     // Applicable delay feed requirement: live JFK with FAA cache error and valid empty Intl payload -> unavailable + degraded + X-No-Cache;
     // positive KJFK NOTAM with FAA cache error -> corroborated + degraded + X-No-Cache.
-    const jfkFaaErrReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const jfkFaaErrReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const jfkFaaErrRes = await verifyClaimPhysicalWithDeps(
       { request: jfkFaaErrReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'NOTAM closes JFK runway today', lat: 40.6413, lon: -73.7781, claimedAtMs: T0, mediaUrls: [] },
@@ -1916,7 +1916,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     expect(jfkFaaErrRes.degraded).toBe(true);
     expect(drainResponseHeaders(jfkFaaErrReq)?.['X-No-Cache']).toBe('1');
 
-    const jfkNotamPosFaaErrReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const jfkNotamPosFaaErrReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const jfkNotamPosFaaErrRes = await verifyClaimPhysicalWithDeps(
       { request: jfkNotamPosFaaErrReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'NOTAM closes JFK runway today', lat: 40.6413, lon: -73.7781, claimedAtMs: T0, mediaUrls: [] },
@@ -2457,7 +2457,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
       reasonCode: 'orbital_imagery_uninspected',
     });
 
-    const req = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const req = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const ctx = { request: req, pathParams: {}, headers: {} } as ServerContext;
     const writes: Array<{ key: string; value: unknown; ttl: number; raw?: boolean }> = [];
     const writeCache = vi.fn(async (key: string, value: unknown, ttl: number, raw?: boolean) => {
@@ -2517,7 +2517,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
       source: 'fresh' as const,
       leader: true,
     }));
-    const geocodeMissReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const geocodeMissReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const geocodeMissRes = await verifyClaimPhysicalWithDeps(
       { request: geocodeMissReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: geocodeClaim, claimedAtMs: T0, mediaUrls: [] },
@@ -2544,7 +2544,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     const hitOrbitalSpy = vi.fn(orbitalCleanAdapter);
     const hitSpacetimeRead = vi.fn(async () => ({ status: 'miss' as const }));
     const hitCachedFetch = vi.fn(async () => ({ data: [] as never, source: 'fresh' as const, leader: true }));
-    const hitReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const hitReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const hitRes = await verifyClaimPhysicalWithDeps(
       { request: hitReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: geocodeClaim, claimedAtMs: T0, mediaUrls: [] },
@@ -2576,7 +2576,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
       ...cleanRes,
       verdictTrace: { ...cleanRes.verdictTrace, claim: 'refinery fire at storage depot' },
     };
-    const mismatchReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const mismatchReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const recomputed = await verifyClaimPhysicalWithDeps(
       { request: mismatchReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire at storage depot', lat: 26.56, lon: 56.25, claimedAtMs: T0, mediaUrls: [] },
@@ -2598,7 +2598,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
 
     // A stalled Redis cache write is capped well below the full handler deadline
     const startMs = Date.now();
-    const stalledReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const stalledReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const stalledRes = await verifyClaimPhysicalWithDeps(
       { request: stalledReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire at storage depot', lat: 26.56, lon: 56.25, claimedAtMs: T0, mediaUrls: [] },
@@ -2621,7 +2621,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
       if (key === 'wildfire:fires:v1') return errRead('redis timeout');
       return cleanReadCache(key, raw);
     };
-    const degradedReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const degradedReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const degradedWrite = vi.fn(async () => true);
     const degradedRes = await verifyClaimPhysicalWithDeps(
       { request: degradedReq, pathParams: {}, headers: {} } as ServerContext,
@@ -2643,7 +2643,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
     // Expired deadline skips both verdict cache read and write
     const expiredRead = vi.fn(async () => hit(cleanRes));
     const expiredWrite = vi.fn(async () => true);
-    const expiredReq = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+    const expiredReq = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
     const expiredRes = await verifyClaimPhysicalWithDeps(
       { request: expiredReq, pathParams: {}, headers: {} } as ServerContext,
       { claim: 'Refinery fire at storage depot', claimedAtMs: T0, mediaUrls: [] },
@@ -3162,7 +3162,7 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
       {
         nowMs: T0,
         readCache: makeCacheReader({}),
-        request: new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' }),
+        request: new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' }),
         spacetimeDeps: { cachedFetch: geocodeSpy as never },
       },
     );
@@ -3206,8 +3206,8 @@ describe('Parallel sensor fan-out and Read Outcome semantics', () => {
       return new Response(JSON.stringify({ result: null }), { status: 200 });
     }) as typeof fetch;
     try {
-      const req1 = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
-      const req2 = new Request('https://penoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+      const req1 = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
+      const req2 = new Request('https://panoptes.space/api/news/v1/verify-claim-physical', { method: 'POST' });
       const [res1, res2] = await Promise.all([
         verifyClaimPhysical({ request: req1, pathParams: {}, headers: {} } as ServerContext, {
           claim: 'Dockworkers go on strike in Rotterdam',

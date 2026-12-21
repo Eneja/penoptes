@@ -1,6 +1,6 @@
 # Curated country coverage: 2026-09-13
 
-Related: [issue #7748](https://github.com/Eneja/penoptes/issues/7748).
+Related: [issue #7748](https://github.com/Eneja/panoptes/issues/7748).
 
 ## Baseline
 

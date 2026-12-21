@@ -58,11 +58,11 @@ export const PROMPT_REGISTRY: McpPromptDef[] = [
       purpose: 'Open the embedded country interface. Its sections load through the authenticated host and keep their observation dates and source states.',
     }],
     intro:
-      'Open the Penoptes country brief for ${iso2} with the linked interactive view. Use its topic tabs and evidence rather than replacing the interface with paragraphs. If the user explicitly requests text only or the host cannot render apps, use get_country_risk, get_country_brief and get_country_macro for a labeled text assessment.',
+      'Open the Panoptes country brief for ${iso2} with the linked interactive view. Use its topic tabs and evidence rather than replacing the interface with paragraphs. If the user explicitly requests text only or the host cannot render apps, use get_country_risk, get_country_brief and get_country_macro for a labeled text assessment.',
     without_summary_tools: {
       description: 'Interactive country view with resilience, energy, trade, security and source evidence. Text-only clients can use the existing data tools.',
       intro:
-        'Open the Penoptes country view for ${iso2} with the linked interactive view. Use its topic tabs and evidence rather than replacing the interface with paragraphs. If the user explicitly requests text only or the host cannot render apps, use get_country_risk and get_country_macro for a labeled text assessment.',
+        'Open the Panoptes country view for ${iso2} with the linked interactive view. Use its topic tabs and evidence rather than replacing the interface with paragraphs. If the user explicitly requests text only or the host cannot render apps, use get_country_risk and get_country_macro for a labeled text assessment.',
     },
   },
   {

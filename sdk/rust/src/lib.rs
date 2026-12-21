@@ -9,11 +9,11 @@ use std::{env, error, fmt, time::Duration};
 
 /// The crate version, also used in the User-Agent.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-/// Identifies the SDK to the Penoptes API edge.
+/// Identifies the SDK to the Panoptes API edge.
 pub const USER_AGENT: &str = concat!(
     "worldmonitor-rust/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://penoptes.space)"
+    " (+https://panoptes.space)"
 );
 
 /// Connection settings. `Default` is anonymous and does not read the environment.
@@ -32,8 +32,8 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             api_key: None,
-            base_url: "https://api.penoptes.space".into(),
-            mcp_url: "https://penoptes.space/mcp".into(),
+            base_url: "https://api.panoptes.space".into(),
+            mcp_url: "https://panoptes.space/mcp".into(),
             timeout: Duration::from_secs(30),
         }
     }
@@ -96,7 +96,7 @@ impl fmt::Display for Error {
                 if *code == -32001 {
                     write!(
                         f,
-                        " (set WORLDMONITOR_API_KEY; get a key at https://app.penoptes.space/access)"
+                        " (set WORLDMONITOR_API_KEY; get a key at https://app.panoptes.space/access)"
                     )?;
                 }
                 Ok(())

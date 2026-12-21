@@ -341,9 +341,9 @@ describe('pro built HTML critical CSS contract', { skip: shouldSkipProBuiltOutpu
     const root = crawlerDocumentSnapshot(html).visibleRootMarkup;
     assert.equal([...root.matchAll(/<h1\b/g)].length, 1);
     assert.equal([...stripNoscript(html).matchAll(/<h1\b/g)].length, 1);
-    assert.match(root, /How much does Penoptes Pro cost\?/);
+    assert.match(root, /How much does Panoptes Pro cost\?/);
     assert.match(root, /\$39\.99/);
-    assert.match(html, /Penoptes Pro/);
+    assert.match(html, /Panoptes Pro/);
     assert.doesNotMatch(html, /id="seo-prerender"/);
     assert.doesNotMatch(html, /html\.js #seo-prerender/);
   });
@@ -360,7 +360,7 @@ describe('pro built HTML critical CSS contract', { skip: shouldSkipProBuiltOutpu
     assert.equal(headings.length, 1, 'exactly one <h1>');
     assert.match(
       headings[0][1],
-      /^<span class="sr-only">Penoptes Pro — The Geopolitical AI Layer <\/span>.*Noise.*Signal/,
+      /^<span class="sr-only">Panoptes Pro — The Geopolitical AI Layer <\/span>.*Noise.*Signal/,
       'the hero <h1> must lead with the curated title, visually hidden, before the visible hero words',
     );
     assert.equal([...root.matchAll(/<main\b/g)].length, 1, 'exactly one <main>');

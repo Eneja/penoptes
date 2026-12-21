@@ -547,7 +547,7 @@ describe('/api/seed-health intelligence:risk-scores', () => {
       }));
     }) as typeof fetch;
     const { default: seedHealth } = await import('../api/seed-health.js');
-    const res = await seedHealth(new Request('https://api.penoptes.space/api/seed-health', {
+    const res = await seedHealth(new Request('https://api.panoptes.space/api/seed-health', {
       headers: { 'X-WorldMonitor-Key': 'test-key' },
     }));
     return (await res.json()).seeds['intelligence:risk-scores'];

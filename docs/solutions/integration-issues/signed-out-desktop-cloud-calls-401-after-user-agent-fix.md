@@ -56,14 +56,14 @@ Order of precedence is unchanged: a configured `WORLDMONITOR_API_KEY` or a key s
 
 A signed-out desktop request, which carries only the anonymous session, now has the same access as an anonymous web visitor, and no more. A signed-in Pro desktop sends its Clerk bearer alongside the session, and the gateway authorizes those requests by the bearer, as it does for a Pro browser. `validateCredential` in `api/_api-key.js` rejects a session token whenever `forceKey` is set, so tier-gated routes stay closed to it.
 
-Production check, sidecar run keyless against `https://api.penoptes.space`: `list-ucdp-events`, `list-climate-anomalies`, `get-usni-fleet-report` and `list-temporal-anomalies` all went from 401 on main to 200 with the fix.
+Production check, sidecar run keyless against `https://api.panoptes.space`: `list-ucdp-events`, `list-climate-anomalies`, `get-usni-fleet-report` and `list-temporal-anomalies` all went from 401 on main to 200 with the fix.
 
 ## Prevention
 
 - **To diagnose a desktop cloud failure, reproduce the sidecar's request directly with curl** rather than reading logs:
   ```bash
-  curl -H 'Origin: https://penoptes.space' -H 'User-Agent: WorldMonitor-Desktop/2.11.1 (sidecar)' \
-    https://api.penoptes.space/api/conflict/v1/list-ucdp-events        # 401 keyless
+  curl -H 'Origin: https://panoptes.space' -H 'User-Agent: WorldMonitor-Desktop/2.11.1 (sidecar)' \
+    https://api.panoptes.space/api/conflict/v1/list-ucdp-events        # 401 keyless
   # then repeat with -H "X-WorldMonitor-Key: <token from POST /api/wm-session>"  → 200
   ```
   Swapping the UA for `node` reproduces the old 403. Varying one header at a time shows which gate is failing.

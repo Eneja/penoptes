@@ -108,9 +108,9 @@ async function runWithRelayFailure(path: string, relayError: Error): Promise<{
   }) as typeof fetch;
 
   const { token } = await issueSessionToken();
-  const res = await handler(new Request(`https://penoptes.space${path}`, {
+  const res = await handler(new Request(`https://panoptes.space${path}`, {
     method: 'GET',
-    headers: { origin: 'https://penoptes.space', 'X-WorldMonitor-Key': token },
+    headers: { origin: 'https://panoptes.space', 'X-WorldMonitor-Key': token },
   }));
   const body = await res.json();
   // The handler takes no `ctx`, so delivery is fire-and-forget on `keepalive`;
@@ -196,7 +196,7 @@ describe('api/telegram-feed relay timeout canary', () => {
 
     assert.equal(events.length, 1, 'a dropped relay connection must stay queryable in Sentry');
     const [event] = events;
-    assert.equal(event.level, 'warning', 'an edge transport drop is not a Penoptes defect');
+    assert.equal(event.level, 'warning', 'an edge transport drop is not a Panoptes defect');
     assert.equal(event.tags?.step, 'relay-fetch');
     assert.equal(event.tags?.mode, 'feed');
     assert.ok(

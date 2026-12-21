@@ -1,35 +1,35 @@
 ---
-title: "About Penoptes"
-description: "Penoptes is a private, invite-only, open-source real-time global intelligence map for geopolitics, markets, shipping, and cyber, based on World Monitor."
+title: "About Panoptes"
+description: "Panoptes is a private, invite-only, open-source real-time global intelligence map for geopolitics, markets, shipping, and cyber, based on World Monitor."
 ---
 
 {/* Canonical About. The lead paragraph is the "Full About" version of the canonical description; the one-liner lives in `description:` above. Inventory counters (feeds, providers, layer types, Tier-1 countries, hotspots, chokepoints, cables) and the Pro price are rewritten by `npm run product:facts` (`restateAboutFacts`), and its `--check` fails when they drift or their wording changes. The two resilience-coverage statements are rewritten by `npm run resilience:coverage`, and the 190+ reach sentence is pinned by `scripts/docs-stats.mjs`. */}
 
-Penoptes is a private, invite-only, open-source (AGPL-3.0) real-time global intelligence dashboard. It fuses the world's raw signals — ships, aircraft, satellites, sirens, cables, markets and 990 news and OSINT feed hosts from 1396 attributed providers — onto one live map with 63 layer types, and flags when they converge into something that matters. It is based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Access requires an invitation and an access code or a guest key.
+Panoptes is a private, invite-only, open-source (AGPL-3.0) real-time global intelligence dashboard. It fuses the world's raw signals — ships, aircraft, satellites, sirens, cables, markets and 990 news and OSINT feed hosts from 1396 attributed providers — onto one live map with 63 layer types, and flags when they converge into something that matters. It is based on [World Monitor](https://github.com/koala73/worldmonitor) by Elie Habib. Access requires an invitation and an access code or a guest key.
 
 Every figure is sourced and every method documented. By the time it's news, you already knew.
 
 ## What it covers
 
-Most intelligence tools show one slice of reality: a conflict map, a market terminal, a ship tracker, a weather feed. Penoptes puts the slices on one surface so they can explain each other.
+Most intelligence tools show one slice of reality: a conflict map, a market terminal, a ship tracker, a weather feed. Panoptes puts the slices on one surface so they can explain each other.
 
 <CardGroup cols={2}>
-  <Card title="Geopolitics and conflict" icon="globe" href="https://app.penoptes.space/countries/">
+  <Card title="Geopolitics and conflict" icon="globe" href="https://app.panoptes.space/countries/">
     Country Instability Index for 31 Tier-1 countries, 29 scored hotspots, force-posture and escalation monitors, UCDP and GDELT events, Telegram and X OSINT, security advisories and population exposure.
   </Card>
-  <Card title="Markets and finance" icon="chart-line" href="https://finance.penoptes.space/dashboard">
+  <Card title="Markets and finance" icon="chart-line" href="https://finance.panoptes.space/dashboard">
     Equities, crypto, FX stress for 45 currencies, the yield curve, breadth, positioning, ETF flows, stablecoin pegs, earnings and economic calendars, SEC filings, prediction markets and news-to-market correlation.
   </Card>
-  <Card title="Commodities and supply chains" icon="ship" href="https://app.penoptes.space/chokepoints/">
+  <Card title="Commodities and supply chains" icon="ship" href="https://app.panoptes.space/chokepoints/">
     13 live-AIS maritime chokepoints with disruption scoring, trade routes, freight indices, critical-mineral concentration, gold intelligence, food prices and trade flows.
   </Card>
-  <Card title="Energy" icon="bolt" href="https://energy.penoptes.space/dashboard">
+  <Card title="Energy" icon="bolt" href="https://energy.panoptes.space/dashboard">
     A Hormuz trade tracker, pipeline and storage status, EIA and IEA inventories, EU gas storage, fuel prices in 30+ countries and a fuel-shortage registry.
   </Card>
-  <Card title="Infrastructure and cyber" icon="network-wired" href="https://app.penoptes.space/dashboard">
+  <Card title="Infrastructure and cyber" icon="network-wired" href="https://app.panoptes.space/dashboard">
     98 subsea cables, cascade simulation of what fails downstream, internet outages, DDoS, cloud status and threat indicators.
   </Card>
-  <Card title="Hazards, climate and health" icon="cloud-bolt" href="https://app.penoptes.space/dashboard">
+  <Card title="Hazards, climate and health" icon="cloud-bolt" href="https://app.panoptes.space/dashboard">
     Earthquakes, satellite fire detections, severe weather, climate anomalies, disease outbreaks, air quality, radiation and displacement.
   </Card>
 </CardGroup>
@@ -38,12 +38,12 @@ On the map itself: conflicts, military activity, live ships and aircraft, satell
 
 ## How it works
 
-Penoptes has no newsroom and no human editors. It leans on method.
+Panoptes has no newsroom and no human editors. It leans on method.
 
 - **Convergence over noise.** Signals are cross-checked across independent sources before anything surfaces as an alert. A breaking banner has to clear fixed gates on severity, age and corroboration, so a single unverified report doesn't become a headline.
 - **A tiered source hierarchy.** Wire services and official channels rank above major broadcasters, which rank above specialist open-source outlets, with provenance kept visible. Every panel cites its sources and timestamps inline.
 - **Country dossiers.** Click any country for its instability score and components, a cited AI brief, the active signals on the map and a 7-day timeline, with structural resilience ranked for 170 of 196 countries over 72 indicators.
-- **Forecasts with a record.** Published AI forecasts carry a probability, confidence and horizon, and a [public scorecard](https://app.penoptes.space/accuracy/) records how they resolved.
+- **Forecasts with a record.** Published AI forecasts carry a probability, confidence and horizon, and a [public scorecard](https://app.panoptes.space/accuracy/) records how they resolved.
 - **AI on top, not instead.** Briefs, risk scores and forecasts are generated from the underlying signals, not from a chatbot's imagination.
 
 ## Six monitors, one engine
@@ -52,17 +52,17 @@ The same platform, tuned to a theme. Switch between them from the header bar.
 
 | Monitor | What it tracks |
 | --- | --- |
-| [Penoptes](https://app.penoptes.space/dashboard) | Geopolitics, military, conflicts, infrastructure |
-| [Penoptes Finance](https://finance.penoptes.space/dashboard) | Global markets, trading, central banks, Gulf FDI |
-| [Penoptes Commodity](https://commodity.penoptes.space/dashboard) | Mining, metals, energy, supply chains |
-| [Energy Monitor](https://energy.penoptes.space/dashboard) | Energy security, oil and gas, chokepoints, disruptions |
-| [Penoptes Tech](https://tech.penoptes.space/dashboard) | Startups, AI/ML, cloud, cybersecurity |
-| [Penoptes Good News](https://happy.penoptes.space/dashboard) | Positive news, breakthroughs, conservation, renewables |
+| [Panoptes](https://app.panoptes.space/dashboard) | Geopolitics, military, conflicts, infrastructure |
+| [Panoptes Finance](https://finance.panoptes.space/dashboard) | Global markets, trading, central banks, Gulf FDI |
+| [Panoptes Commodity](https://commodity.panoptes.space/dashboard) | Mining, metals, energy, supply chains |
+| [Energy Monitor](https://energy.panoptes.space/dashboard) | Energy security, oil and gas, chokepoints, disruptions |
+| [Panoptes Tech](https://tech.panoptes.space/dashboard) | Startups, AI/ML, cloud, cybersecurity |
+| [Panoptes Good News](https://happy.panoptes.space/dashboard) | Positive news, breakthroughs, conservation, renewables |
 
 It runs wherever you work:
 
-- **Web** at [penoptes.space](https://app.penoptes.space/dashboard), and as an installable PWA with offline map tiles
-- **Desktop** as a [native app](https://github.com/Eneja/penoptes/releases/latest) for Windows, macOS (Apple Silicon and Intel) and Linux, with OS-keychain key storage and a local API sidecar
+- **Web** at [panoptes.space](https://app.panoptes.space/dashboard), and as an installable PWA with offline map tiles
+- **Desktop** as a [native app](https://github.com/Eneja/panoptes/releases/latest) for Windows, macOS (Apple Silicon and Intel) and Linux, with OS-keychain key storage and a local API sidecar
 - **Terminal** as a full-screen [terminal dashboard (TUI)](/cli-dashboard) with the same live map, news, markets, conflict, shipping and cyber feeds, mouse support and colour themes, no API key required
 - **Android TV** for wall displays
 - **Self-hosted** via [Docker or Vercel](/getting-started), with local AI through Ollama
@@ -73,20 +73,20 @@ All of it is localized, with right-to-left layouts for Arabic and Persian.
 
 Everything on the map is also an API. Your code researches with live data instead of training-data memories.
 
-- **[MCP server](https://penoptes.space/mcp)** with the full live tool catalog, Streamable HTTP, OAuth or API key, JMESPath projection on every call
+- **[MCP server](https://panoptes.space/mcp)** with the full live tool catalog, Streamable HTTP, OAuth or API key, JMESPath projection on every call
 - **[REST API](/api-reference)** on one OpenAPI 3.1 spec, one key
 - **[Official SDKs](/sdks)** for Python, JavaScript, Ruby and Go, zero-dependency
 - **[CLI](/cli)** that scripts any tool from a shell or pipeline
 - **Signed webhooks** for chokepoint disruptions, country risk surges, breaking news, market moves and natural hazards
-- **[Agent skills](https://app.penoptes.space/agent/)** for Claude, ChatGPT, Cursor and any MCP client
+- **[Agent skills](https://app.panoptes.space/agent/)** for Claude, ChatGPT, Cursor and any MCP client
 
 ## Features available with an access code
 
-Penoptes is private and invite-only. An invited account with an access code can use every map layer, all six monitors, country briefs, chokepoints, cascade analysis, the breaking-alert pipeline and watchlists.
+Panoptes is private and invite-only. An invited account with an access code can use every map layer, all six monitors, country briefs, chokepoints, cascade analysis, the breaking-alert pipeline and watchlists.
 
-An [access code](https://app.penoptes.space/access) also unlocks the decision layer:
+An [access code](https://app.panoptes.space/access) also unlocks the decision layer:
 
-- **Penoptes Analyst**, a cited AI analyst across live services
+- **Panoptes Analyst**, a cited AI analyst across live services
 - **Scenario Engine** that runs hourly, and **Route Explorer**
 - **Cost-shock and supply-chain stress tests** across chokepoints, cascades and vulnerability rankings
 - **Alert rules** by country, event type, severity and chokepoint, delivered to Slack, Microsoft Teams, Discord, Telegram, email, push or signed webhook
@@ -95,25 +95,25 @@ An [access code](https://app.penoptes.space/access) also unlocks the decision la
 - **Custom widget builder** and the **Resilience** map layer
 - **MCP access** for Claude, ChatGPT and other AI clients over OAuth
 
-An account access code includes data export, alerts, digests, and saved dashboards. See [access](https://app.penoptes.space/access) and the [licence scope](/eula).
+An account access code includes data export, alerts, digests, and saved dashboards. See [access](https://app.panoptes.space/access) and the [licence scope](/eula).
 
 ## Origin
 
-Penoptes is based on World Monitor, which began in January 2026 as a weekend project. Elie Habib, co-founder and CEO of the music-streaming platform Anghami, built the first version in a matter of days to see whether a day's worth of chaotic geopolitical news could be made legible on one map. He posted it once and moved on.
+Panoptes is based on World Monitor, which began in January 2026 as a weekend project. Elie Habib, co-founder and CEO of the music-streaming platform Anghami, built the first version in a matter of days to see whether a day's worth of chaotic geopolitical news could be made legible on one map. He posted it once and moved on.
 
 It didn't stay quiet. As global events escalated through 2026, the dashboard reached hundreds of thousands of users in its first week and has since grown past two million people who live in 190+ countries, with structural resilience ranked for 170 of 196 countries. Most of those users sit well outside the usual intelligence-tooling audience. It is now one of the most-starred open-source OSINT projects on GitHub ([![GitHub Repo stars](https://img.shields.io/github/stars/koala73/worldmonitor)](https://github.com/koala73/worldmonitor/stargazers)).
 
 ## Mission
 
-Situational awareness of the world shouldn't require a five-figure terminal. Penoptes's goal is to make credible, real-time global intelligence, the kind normally reserved for governments, funds and newsrooms, accessible to anyone with a browser, and to any AI agent with a key.
+Situational awareness of the world shouldn't require a five-figure terminal. Panoptes's goal is to make credible, real-time global intelligence, the kind normally reserved for governments, funds and newsrooms, accessible to anyone with a browser, and to any AI agent with a key.
 
 ## Who builds it
 
-Penoptes is operated by Parker Alliance. It is based on [World Monitor](https://github.com/koala73/worldmonitor), which is built by Elie Habib, co-founder and CEO of Anghami, the first Arab technology company to list on Nasdaq. The platform is open source under AGPL-3.0-only; see the [License](/license) and [Trademark Policy](/trademark-policy). The maintained repository is [github.com/Eneja/penoptes](https://github.com/Eneja/penoptes); other copies and similarly named products are [not affiliated](https://app.penoptes.space/world-monitor.md).
+Panoptes is operated by Parker Alliance. It is based on [World Monitor](https://github.com/koala73/worldmonitor), which is built by Elie Habib, co-founder and CEO of Anghami, the first Arab technology company to list on Nasdaq. The platform is open source under AGPL-3.0-only; see the [License](/license) and [Trademark Policy](/trademark-policy). The maintained repository is [github.com/Eneja/panoptes](https://github.com/Eneja/panoptes); other copies and similarly named products are [not affiliated](https://app.panoptes.space/world-monitor.md).
 
 ## In the press
 
-These articles cover World Monitor, the open-source project that Penoptes is based on.
+These articles cover World Monitor, the open-source project that Panoptes is based on.
 
 - [WIRED — How a music-streaming CEO built an open-source global threat map in his spare time](https://www.wired.com/story/world-monitor-elie-habib/)
 - [The Atlantic — Doomscrolling Is Over: how World Monitor turns a browser into a situation room](https://www.theatlantic.com/technology/2026/03/world-monitor-situation-meme/686389/)
@@ -126,18 +126,18 @@ These articles cover World Monitor, the open-source project that Penoptes is bas
 
 ## Explore
 
-- [Dashboard](https://app.penoptes.space/dashboard) — the live map
-- [Pro](https://app.penoptes.space/access) — the decision layer
+- [Dashboard](https://app.panoptes.space/dashboard) — the live map
+- [Pro](https://app.panoptes.space/access) — the decision layer
 - [Documentation](/documentation) — API, MCP and platform guides
-- [Coverage catalog](https://app.penoptes.space/reference/coverage/) — every panel, layer and tool by name
-- [Sources](https://app.penoptes.space/sources/) — all 1396 attributed providers
-- [GitHub](https://github.com/Eneja/penoptes) — source and issues
-- [Blog](https://app.penoptes.space/blog/) — analysis and product updates
+- [Coverage catalog](https://app.panoptes.space/reference/coverage/) — every panel, layer and tool by name
+- [Sources](https://app.panoptes.space/sources/) — all 1396 attributed providers
+- [GitHub](https://github.com/Eneja/panoptes) — source and issues
+- [Blog](https://app.panoptes.space/blog/) — analysis and product updates
 
 ## Official Distribution & Mobile Apps
 
-Penoptes is distributed exclusively through [https://app.penoptes.space](https://app.penoptes.space) and official desktop releases on [GitHub](https://github.com/Eneja/penoptes). **There is no official Penoptes iOS or Android app** on the Apple App Store or Google Play. Third-party mobile apps using the "Penoptes" name are unaffiliated. See [TRADEMARK.md](https://github.com/Eneja/penoptes/blob/main/TRADEMARK.md) for brand usage rules.
+Panoptes is distributed exclusively through [https://app.panoptes.space](https://app.panoptes.space) and official desktop releases on [GitHub](https://github.com/Eneja/panoptes). **There is no official Panoptes iOS or Android app** on the Apple App Store or Google Play. Third-party mobile apps using the "Panoptes" name are unaffiliated. See [TRADEMARK.md](https://github.com/Eneja/panoptes/blob/main/TRADEMARK.md) for brand usage rules.
 
 ## Contact
 
-General questions and support: [support@penoptes.space](mailto:support@penoptes.space). Legal matters: [legal@penoptes.space](mailto:legal@penoptes.space). See [Support & Contact](/support) for all channels.
+General questions and support: [support@panoptes.space](mailto:support@panoptes.space). Legal matters: [legal@panoptes.space](mailto:legal@panoptes.space). See [Support & Contact](/support) for all channels.

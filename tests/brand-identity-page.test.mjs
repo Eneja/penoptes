@@ -12,7 +12,7 @@ const BRAND_PAGE = 'public/world-monitor.md';
 // One host, not two: /world-monitor.md is not on the Cloudflare apex-exemption
 // list, so the api-catalog and the sitemap must both name www or a crawler
 // following the catalog pays for a 301 the sitemap does not (#7660).
-const BRAND_URL = 'https://app.penoptes.space/world-monitor.md';
+const BRAND_URL = 'https://app.panoptes.space/world-monitor.md';
 
 function organizationBlocks(html) {
   return [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
@@ -20,18 +20,18 @@ function organizationBlocks(html) {
     .filter((block) => block['@type'] === 'Organization');
 }
 
-describe('Penoptes brand-identity page', () => {
+describe('Panoptes brand-identity page', () => {
   it('opens with the brand-named H1 and a NAP table crawlers can quote', () => {
     const body = read(BRAND_PAGE);
-    assert.match(body, /^---\n[\s\S]*?\n---\n+# Penoptes\n/, 'world-monitor.md must retain its brand H1 after metadata');
+    assert.match(body, /^---\n[\s\S]*?\n---\n+# Panoptes\n/, 'world-monitor.md must retain its brand H1 after metadata');
     assert.match(body, /## Official identity \(NAP\)/);
-    assert.match(body, /\|\s*Name\s*\|\s*Penoptes\s*\|/);
-    assert.match(body, /https:\/\/app\.penoptes\.space/);
-    assert.match(body, /\|\s*Apex domain\s*\|\s*https:\/\/penoptes\.space\s*\|/);
+    assert.match(body, /\|\s*Name\s*\|\s*Panoptes\s*\|/);
+    assert.match(body, /https:\/\/app\.panoptes\.space/);
+    assert.match(body, /\|\s*Apex domain\s*\|\s*https:\/\/panoptes\.space\s*\|/);
     assert.match(body, /\|\s*Operator\s*\|\s*Parker Alliance\s*\|/);
     assert.match(body, /\|\s*Based on\s*\|\s*\[World Monitor\]\(https:\/\/github\.com\/koala73\/worldmonitor\)/);
-    assert.match(body, /support@penoptes\.space/);
-    assert.match(body, /legal@penoptes\.space/);
+    assert.match(body, /support@panoptes\.space/);
+    assert.match(body, /legal@panoptes\.space/);
     assert.match(body, /\|\s*Country\s*\|\s*NG \(Nigeria\)\s*\|/);
     assert.doesNotMatch(body, /wikidata\.org|Dubai|x\.com\/eliehabib|x\.com\/worldmonitor/i);
     assert.match(body, /does not publish a street address or telephone number/i);
@@ -50,7 +50,7 @@ describe('Penoptes brand-identity page', () => {
     const body = read(BRAND_PAGE);
     assert.match(body, /https:\/\/github\.com\/koala73\/worldmonitor/);
     assert.doesNotMatch(body, /wired\.com|entrepreneur\.com|siliconcanals\.com|lorientlejour\.com|founder/i);
-    assert.match(read('public/llms.txt'), /^The canonical site is https:\/\/app\.penoptes\.space; the MCP server and OAuth run on the apex, penoptes\.space\. The maintained source is https:\/\/github\.com\/Eneja\/penoptes\.$/m);
+    assert.match(read('public/llms.txt'), /^The canonical site is https:\/\/app\.panoptes\.space; the MCP server and OAuth run on the apex, panoptes\.space\. The maintained source is https:\/\/github\.com\/Eneja\/panoptes\.$/m);
   });
 
   it('is advertised on catalog, llms, agents, and IndexNow discovery surfaces', () => {
@@ -77,7 +77,7 @@ describe('Organization JSON-LD NAP alignment', () => {
     const orgs = organizationBlocks(read('index.html'));
     assert.equal(orgs.length, 0, 'the dashboard must not redeclare Organization');
     const html = read('index.html');
-    assert.match(html, /"publisher": \{\s*"@id": "https:\/\/app\.penoptes\.space\/#organization"\s*\}/);
+    assert.match(html, /"publisher": \{\s*"@id": "https:\/\/app\.panoptes\.space\/#organization"\s*\}/);
   });
 
   it('keeps the canonical welcome Organization NAP aligned', () => {
@@ -90,7 +90,7 @@ describe('Organization JSON-LD NAP alignment', () => {
       assert.equal(org.telephone, undefined);
       assert.equal(org.founder, undefined);
       assert.equal(org.legalName, 'Parker Alliance');
-      assert.ok(org.sameAs.includes('https://github.com/Eneja/penoptes'));
+      assert.ok(org.sameAs.includes('https://github.com/Eneja/panoptes'));
       assert.ok(!org.sameAs.some((url) => /worldmonitor|world-monitor|eliehabib|wikidata/i.test(url)));
     }
     assert.match(
@@ -100,10 +100,10 @@ describe('Organization JSON-LD NAP alignment', () => {
     assert.doesNotMatch(read('pro-test/prerender.mjs'), /Organization JSON-LD|ORGANIZATION_JSONLD/);
   });
 
-  it('links the Penoptes repository and never upstream identities', () => {
+  it('links the Panoptes repository and never upstream identities', () => {
     const [org] = organizationBlocks(read('pro-test/welcome.html'));
-    assert.ok(org.sameAs.includes('https://github.com/Eneja/penoptes'));
-    assert.ok(org.sameAs.includes('https://pkg.go.dev/github.com/Eneja/penoptes/sdk/go'));
+    assert.ok(org.sameAs.includes('https://github.com/Eneja/panoptes'));
+    assert.ok(org.sameAs.includes('https://pkg.go.dev/github.com/Eneja/panoptes/sdk/go'));
     const upstream = /worldmonitor|world-monitor|wikidata\.org|trustpilot|eliehabib|x\.com\//i;
     assert.ok(!org.sameAs.some((url) => upstream.test(url)));
     for (const file of ['pro-test/welcome.html', 'public/world-monitor.md', 'public/llms.txt']) {
@@ -114,7 +114,7 @@ describe('Organization JSON-LD NAP alignment', () => {
         .map((match) => JSON.parse(match[1]))
         .filter((block) => block['@type'] === 'SoftwareApplication');
       assert.equal(apps.length, 1, `${file} must declare one SoftwareApplication node`);
-      assert.ok(apps[0].sameAs.includes('https://github.com/Eneja/penoptes'), `${file} must list the Penoptes repository`);
+      assert.ok(apps[0].sameAs.includes('https://github.com/Eneja/panoptes'), `${file} must list the Panoptes repository`);
       assert.ok(!apps[0].sameAs.some((url) => upstream.test(url)), `${file} must not list upstream identities`);
     }
     for (const path of ['docs/mcp-quickstart.mdx', 'docs/zh/mcp-quickstart.mdx', 'docs/mcp-overview.mdx', 'docs/zh/mcp-overview.mdx']) {

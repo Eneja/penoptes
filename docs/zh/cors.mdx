@@ -1,6 +1,6 @@
 ---
 title: "CORS 跨域保护"
-description: "Penoptes 跨域请求保护机制的完整技术说明，以及在添加新 API 端点时需要注意的处理方式：涵盖域名允许列表配置、预检 OPTIONS 请求处理、Cloudflare Worker 门控层、凭据传递策略、公开与私有端点区分以及常见 CORS 错误排查。"
+description: "Panoptes 跨域请求保护机制的完整技术说明，以及在添加新 API 端点时需要注意的处理方式：涵盖域名允许列表配置、预检 OPTIONS 请求处理、Cloudflare Worker 门控层、凭据传递策略、公开与私有端点区分以及常见 CORS 错误排查。"
 ---
 
 ---
@@ -20,7 +20,7 @@ description: "Penoptes 跨域请求保护机制的完整技术说明，以及在
 
 | 模式 | 匹配 |
 | --- | --- |
-| `(*.)?penoptes.space` | 生产环境 + 子域名（`tech.`、`finance.` 等） |
+| `(*.)?panoptes.space` | 生产环境 + 子域名（`tech.`、`finance.` 等） |
 | 预览部署自身主机名 | 仅在 Vercel 预览部署上，精确匹配其 `VERCEL_URL` 与 `VERCEL_BRANCH_URL`。不信任任何 `*.vercel.app` 名称模式：任何 Vercel 账户都可注册匹配的项目名。 |
 | `localhost:*` / `127.0.0.1:*` | 仅在 `NODE_ENV !== "production"` 时用于本地开发 |
 | `tauri.localhost:*` / `*.tauri.localhost:*` | 桌面应用（Tauri v2） |

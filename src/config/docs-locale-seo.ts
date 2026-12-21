@@ -16,12 +16,12 @@
 import { CANONICAL_ORIGIN, ORGANIZATION_ID, PERSON_ID, WEBSITE_ID } from './schema-graph-ids.js';
 import { DOCS_PAGE_DATES } from './docs-page-dates.generated.js';
 
-export const DOCS_PUBLIC_ORIGIN = 'https://app.penoptes.space';
+export const DOCS_PUBLIC_ORIGIN = 'https://app.panoptes.space';
 export const DOCS_ZH_HREFLANG = 'zh-Hans';
 export const DOCS_EN_HREFLANG = 'en';
 /**
  * Legacy constant kept for callers that describe the documentation origin.
- * The proxy reads PENOPTES_DOCS_ORIGIN and never contacts the upstream
+ * The proxy reads PANOPTES_DOCS_ORIGIN and never contacts the upstream
  * World Monitor documentation.
  */
 export const DOCS_UPSTREAM_ORIGIN = '';
@@ -400,7 +400,7 @@ const DOCS_PERSON_AUTHOR = Object.freeze({
 const DOCS_ORGANIZATION_AUTHOR = Object.freeze({
   '@id': ORGANIZATION_ID,
   '@type': 'Organization',
-  name: 'Penoptes',
+  name: 'Panoptes',
   url: CANONICAL_ORIGIN,
 });
 

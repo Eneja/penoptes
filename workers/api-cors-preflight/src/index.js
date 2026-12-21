@@ -1,7 +1,7 @@
 // Cloudflare Worker: api-cors-preflight
 //
-// Bound to: api.penoptes.space/*
-// Source of truth for CORS on api.penoptes.space. Short-circuits OPTIONS
+// Bound to: api.panoptes.space/*
+// Source of truth for CORS on api.panoptes.space. Short-circuits OPTIONS
 // preflights at the edge (skip Vercel) and stamps the same CORS headers onto
 // non-OPTIONS responses on the way back to the browser.
 //
@@ -32,17 +32,17 @@ import { maybeServeBootstrapFromKv } from './kv-serve.js';
 // echoed back and fail CORS at the browser.
 // The one exception is a Vercel preview deployment's own hostname, which the
 // function admits only on that preview (VERCEL_ENV=preview) and which never
-// reaches api.penoptes.space.
+// reaches api.panoptes.space.
 // App-serving hosts only; sibling vendor hosts do not inherit browser trust.
 // Keep aligned with convex/payments/returnUrlOrigin.ts and CORS parity tests.
-const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?penoptes\.space$/;
+const APP_ORIGIN_PATTERN = /^https:\/\/(?:(?:app|api|tech|finance|commodity|happy|energy)\.)?panoptes\.space$/;
 const MAX_ORIGIN_BYTES = 300;
 const ORIGIN_ENCODER = new TextEncoder();
 
 const ALLOWED_ORIGIN_PATTERNS = [
   APP_ORIGIN_PATTERN,
   // No *.vercel.app entry: preview pages call their own deployment's /api
-  // (src/services/runtime.ts routes only *.penoptes.space hosts here), and a
+  // (src/services/runtime.ts routes only *.panoptes.space hosts here), and a
   // `<project>.vercel.app` name pattern is claimable by any Vercel account.
   /^https?:\/\/tauri\.localhost(:\d+)?$/,
   /^https?:\/\/[a-z0-9-]+\.tauri\.localhost(:\d+)?$/i,
@@ -54,7 +54,7 @@ const ALLOWED_ORIGIN_PATTERNS = [
 const ALLOW_HEADERS = 'Content-Type, Authorization, X-WorldMonitor-Key, X-WorldMonitor-Voter-Kind, X-Api-Key, X-Widget-Key, X-Pro-Key, Idempotency-Key, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Last-Event-ID';
 
 // Keep in sync with api/_cors.js#getCorsHeaders Access-Control-Expose-Headers.
-// This list REPLACES the function's own on every api.penoptes.space
+// This list REPLACES the function's own on every api.panoptes.space
 // response, so a header missing here is unreadable cross-origin no matter what
 // api/_cors.js says. tests/cors-fail-closed.test.mts pins set equality.
 const EXPOSE_HEADERS = 'Allow, Mcp-Session-Id, WWW-Authenticate, Retry-After, Idempotency-Key, Idempotent-Replayed, Location, X-Billing-Verification, RateLimit, RateLimit-Policy, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-RateLimit-Mode, X-Wm-Upstream-Timeout, X-WorldMonitor-Bbox, X-WorldMonitor-Bbox-Missing, X-WorldMonitor-Bbox-Invalid, X-Military-Bbox, X-Digest-Fallback-Lang, CF-Ray, Link, Deprecation, Sunset';
@@ -70,11 +70,11 @@ const EXPOSE_HEADERS = 'Allow, Mcp-Session-Id, WWW-Authenticate, Retry-After, Id
 //     preflight from a stricter future client.
 const ALLOW_METHODS = 'GET, POST, DELETE, HEAD, OPTIONS';
 
-// Absolute URL: this Worker serves api.penoptes.space, where a
+// Absolute URL: this Worker serves api.panoptes.space, where a
 // root-relative /api-versioning.md would 404. Keep in sync with
 // server/_shared/deprecation-policy.ts.
 const DEPRECATION_POLICY_LINK =
-  '<https://app.penoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"';
+  '<https://app.panoptes.space/api-versioning.md>; rel="deprecation"; type="text/markdown"';
 const DEPRECATION_REL = /(?:^|,)\s*<[^>]+>\s*;[^,]*\brel="deprecation"/;
 
 function appendDeprecationPolicyLink(headers) {
@@ -95,7 +95,7 @@ function appendDeprecationPolicyLink(headers) {
 // origin validation). The Worker MUST NOT intercept these:
 //   - OPTIONS preflights must reach Vercel so the function's own policy
 //     applies (otherwise external clients like claude.ai see the canonical
-//     penoptes.space fallback echo and get blocked by the browser).
+//     panoptes.space fallback echo and get blocked by the browser).
 //   - Non-OPTIONS responses must pass through unmodified — the Worker's
 //     header.set() loop would otherwise overwrite the function's ACAO with
 //     the Worker's origin echo (or canonical fallback) and break CORS.
@@ -205,7 +205,7 @@ function corsHeaderBag(allowOrigin) {
 }
 
 export function buildCorsHeaders(origin) {
-  const allowOrigin = isAllowedOrigin(origin) ? origin : 'https://penoptes.space';
+  const allowOrigin = isAllowedOrigin(origin) ? origin : 'https://panoptes.space';
   return corsHeaderBag(allowOrigin);
 }
 
@@ -232,7 +232,7 @@ export function buildCorsHeaders(origin) {
  * that module was kept dependency-free precisely so both sides could share it,
  * while `api/_cors.js` reads `process.env.NODE_ENV` at module scope, and this
  * Worker declares no `nodejs_compat` flag — importing it would throw at cold
- * start for every request on api.penoptes.space.
+ * start for every request on api.panoptes.space.
  */
 function buildPublicBootstrapCorsHeaders() {
   return {
@@ -283,7 +283,7 @@ function preflightsPublicBootstrapShape(request, url, origin) {
  * buildCorsHeaders / buildResponseCorsHeaders.
  */
 export function buildPreflightCorsHeaders(origin) {
-  return corsHeaderBag(origin || 'https://penoptes.space');
+  return corsHeaderBag(origin || 'https://panoptes.space');
 }
 
 /**
@@ -414,7 +414,7 @@ export default {
     // discovery, security reports, public utilities) must reach Vercel
     // untouched. If the Worker short-circuited the OPTIONS preflight here,
     // external clients like https://claude.ai would see the canonical
-    // penoptes.space fallback origin echo and the browser would block.
+    // panoptes.space fallback origin echo and the browser would block.
     if (hasPublicCorsPolicy(url.pathname)) {
       return fetch(request, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(300_000)]) });
     }

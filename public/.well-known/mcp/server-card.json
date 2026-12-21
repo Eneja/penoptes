@@ -1,31 +1,31 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
-  "name": "space.penoptes/mcp",
-  "title": "Penoptes",
+  "name": "space.panoptes/mcp",
+  "title": "Panoptes",
   "description": "Real-time global intelligence on conflict, markets, energy, trade, shipping and cyber.",
   "kind": "product",
-  "icon": "https://penoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
+  "icon": "https://panoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
   "version": "1.65.0",
-  "url": "https://penoptes.space/mcp",
-  "serverUrl": "https://penoptes.space/mcp",
+  "url": "https://panoptes.space/mcp",
+  "serverUrl": "https://panoptes.space/mcp",
   "serverInfo": {
     "name": "worldmonitor",
-    "title": "Penoptes",
+    "title": "Panoptes",
     "version": "1.65.0",
-    "description": "Penoptes's live global-intelligence stack as an MCP server, with per-outlet source ratings and a publicly scored forecast record, serving real-time data and AI-generated briefs in these domains: markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy.",
-    "vendor": "Penoptes",
-    "homepage": "https://app.penoptes.space",
-    "websiteUrl": "https://app.penoptes.space",
+    "description": "Panoptes's live global-intelligence stack as an MCP server, with per-outlet source ratings and a publicly scored forecast record, serving real-time data and AI-generated briefs in these domains: markets, commodities and macro; energy; conflicts, country risk, sanctions, cyber threats and chokepoints; maritime, aviation and supply chains; climate and natural disasters; health signals; displacement and humanitarian crises; AI briefs, forecasts and intel history; tariffs and trade policy.",
+    "vendor": "Panoptes",
+    "homepage": "https://app.panoptes.space",
+    "websiteUrl": "https://app.panoptes.space",
     "icons": [
       {
-        "src": "https://penoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
+        "src": "https://panoptes.space/.well-known/mcp/hotlink-ok/icon-512.png",
         "mimeType": "image/png",
         "sizes": [
           "512x512"
         ]
       },
       {
-        "src": "https://penoptes.space/.well-known/mcp/hotlink-ok/icon-1024.png",
+        "src": "https://panoptes.space/.well-known/mcp/hotlink-ok/icon-1024.png",
         "mimeType": "image/png",
         "sizes": [
           "1024x1024"
@@ -36,12 +36,12 @@
   "protocolVersion": "2025-11-25",
   "transport": {
     "type": "streamableHttp",
-    "endpoint": "https://penoptes.space/mcp"
+    "endpoint": "https://panoptes.space/mcp"
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://penoptes.space/mcp"
+      "url": "https://panoptes.space/mcp"
     }
   ],
   "capabilities": {
@@ -660,7 +660,7 @@
     },
     {
       "name": "classify_event",
-      "description": "Classify one supplied headline or excerpt into category, level, severity and confidence without fetching news. Classification is null if the result fails enum validation. The Penoptes classifier uses temperature 0 and caches each title for 24 hours.",
+      "description": "Classify one supplied headline or excerpt into category, level, severity and confidence without fetching news. Classification is null if the result fails enum validation. The Panoptes classifier uses temperature 0 and caches each title for 24 hours.",
       "_meta": {
         "worldmonitor/access": "subscription",
         "worldmonitor/category": "meta"
@@ -826,7 +826,7 @@
     },
     {
       "name": "report_issue",
-      "description": "Store a quota-free private report for Penoptes maintainers and return reportId and status. No reply is sent. Reports must exclude secrets and personal data. Vulnerability details belong only at https://github.com/Eneja/penoptes/security/advisories/new",
+      "description": "Store a quota-free private report for Panoptes maintainers and return reportId and status. No reply is sent. Reports must exclude secrets and personal data. Vulnerability details belong only at https://github.com/Eneja/panoptes/security/advisories/new",
       "_meta": {
         "worldmonitor/access": "free",
         "worldmonitor/category": "meta"
@@ -904,9 +904,9 @@
   "authentication": {
     "type": "oauth2",
     "authorization_servers": [
-      "https://penoptes.space"
+      "https://panoptes.space"
     ],
-    "resource": "https://penoptes.space/mcp",
+    "resource": "https://panoptes.space/mcp",
     "scopes": [
       "mcp",
       "mcp:write"
@@ -924,12 +924,12 @@
     ]
   },
   "documentation": {
-    "guide": "https://app.penoptes.space/docs/mcp-overview",
-    "toolReference": "https://app.penoptes.space/docs/mcp-tools-reference",
-    "apiReference": "https://app.penoptes.space/docs/api-reference",
-    "support": "https://app.penoptes.space/docs/support",
-    "pricing": "https://app.penoptes.space/pricing.md",
-    "productCatalog": "https://app.penoptes.space/api/product-catalog"
+    "guide": "https://app.panoptes.space/docs/mcp-overview",
+    "toolReference": "https://app.panoptes.space/docs/mcp-tools-reference",
+    "apiReference": "https://app.panoptes.space/docs/api-reference",
+    "support": "https://app.panoptes.space/docs/support",
+    "pricing": "https://app.panoptes.space/pricing.md",
+    "productCatalog": "https://app.panoptes.space/api/product-catalog"
   },
   "rateLimits": {
     "perMinute": 60,

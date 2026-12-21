@@ -19,8 +19,8 @@ import { clusterNewsCore } from './shared/news-clustering-core.js';
 import { publisherFamilyFor } from './shared/publisher-families.js';
 import { detectSyndication } from './shared/syndication.js';
 
-const DIGEST_URL = 'https://app.penoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&public=1';
-const USER_AGENT = 'WorldMonitor-SyndicationCandidates/1.0 (+https://app.penoptes.space)';
+const DIGEST_URL = 'https://app.panoptes.space/api/news/v1/list-feed-digest?variant=full&lang=en&public=1';
+const USER_AGENT = 'WorldMonitor-SyndicationCandidates/1.0 (+https://app.panoptes.space)';
 
 function hostOf(link) {
   try {

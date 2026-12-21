@@ -176,8 +176,8 @@ export const CHINA_ACTIVITY_PROXY_REGISTRY: readonly Readonly<ChinaActivityProxy
       freshnessBudgetMinutes: 210 * 24 * 60,
       source: {
         publisherId: 'publisher:worldmonitor-energy-spine',
-        publisherName: 'Penoptes energy spine',
-        url: 'https://app.penoptes.space/docs/data-sources',
+        publisherName: 'Panoptes energy spine',
+        url: 'https://app.panoptes.space/docs/data-sources',
         provenance: 'Consumed only when the reviewed #5578 energy condition exposes a directional observed metric. The value sums TOTDEMO for the available GASOLINE, GASDIES, JETKERO, RESFUEL, and LPG products; at least three matching products are required and absolute changes above 50% are refused.',
       },
     }),
@@ -207,7 +207,7 @@ export const CHINA_ACTIVITY_PROXY_REGISTRY: readonly Readonly<ChinaActivityProxy
       source: {
         publisherId: 'publisher:alphavantage-yahoo',
         publisherName: 'Alpha Vantage and Yahoo Finance',
-        url: 'https://app.penoptes.space/docs/data-sources',
+        url: 'https://app.panoptes.space/docs/data-sources',
         provenance: 'Consumed from the canonical market commodity seed with its independent seed-health record.',
       },
     }),
@@ -236,8 +236,8 @@ export const CHINA_ACTIVITY_PROXY_REGISTRY: readonly Readonly<ChinaActivityProxy
       freshnessBudgetMinutes: 72 * 60,
       source: {
         publisherId: 'publisher:worldmonitor-china-corridors',
-        publisherName: 'Penoptes China corridor control towers',
-        url: 'https://app.penoptes.space/docs/data-sources',
+        publisherName: 'Panoptes China corridor control towers',
+        url: 'https://app.panoptes.space/docs/data-sources',
         provenance: 'Derived only from reproducible #5578 corridor snapshots whose conditions retain source provenance.',
       },
     }),

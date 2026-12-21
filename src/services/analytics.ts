@@ -81,24 +81,24 @@ export type {
   CheckoutSurface,
 } from '../../shared/checkout-attribution';
 
-const UMAMI_SCRIPT_SRC = 'https://abacus.penoptes.space/script.js';
+const UMAMI_SCRIPT_SRC = 'https://abacus.panoptes.space/script.js';
 const UMAMI_COLLECTOR_ENDPOINT = new URL('/api/send', UMAMI_SCRIPT_SRC).href;
 const UMAMI_WEBSITE_ID = 'e8800335-c853-46a8-8497-c993ed2f58bc';
 // data-domains allowlist for the self-hosted Umami tracker.
 //
-// app.penoptes.space MUST be listed alongside the apex (#4931): the apex 301s
+// app.panoptes.space MUST be listed alongside the apex (#4931): the apex 301s
 // to www in production, and the tracker's data-domains check is an EXACT
 // hostname match (`!domains.includes(hostname)` → disabled) — with only the
 // apex listed, every event from the canonical host was silently dropped.
 //
 // tech, finance, and commodity were temporarily removed in #3841 while upstream
 // Umami issue #4183 (https://github.com/umami-software/umami/issues/4183) was
-// open. Upstream closed #4183 (7c030e4c5d) and Penoptes's managed Umami
+// open. Upstream closed #4183 (7c030e4c5d) and Panoptes's managed Umami
 // image (Dockerfile.umami, #6034/#6051/#6057) ships the fix with the scheduled
 // write canary green, so all six hosted dashboard variants are enabled. Preview
 // and self-hosted origins stay excluded because the tracker self-disables when
 // location.hostname isn't listed.
-const UMAMI_DOMAINS = 'penoptes.space,app.penoptes.space,tech.penoptes.space,finance.penoptes.space,commodity.penoptes.space,happy.penoptes.space,energy.penoptes.space';
+const UMAMI_DOMAINS = 'panoptes.space,app.panoptes.space,tech.panoptes.space,finance.panoptes.space,commodity.panoptes.space,happy.panoptes.space,energy.panoptes.space';
 const UMAMI_QUEUE_LIMIT = 50;
 
 /**
@@ -312,7 +312,7 @@ const EVENTS = {
   'widget-ai-open': true,
   'widget-ai-generate': true,
   'widget-ai-success': true,
-  // Penoptes Analyst dashboard control & usage (#11508)
+  // Panoptes Analyst dashboard control & usage (#11508)
   'analyst-control-action': true,
   'analyst-question-sent': true,
   'analyst-question-result': true,
@@ -1273,7 +1273,7 @@ const ANALYST_ENTRY_ANGLE_SET: ReadonlySet<string> = new Set(ANALYST_ENTRY_ANGLE
 
 /**
  * Map the current account's plan/grant into a closed-vocabulary tier bucket
- * for Penoptes Analyst telemetry (#11508). Never accepts or derives from prompt text
+ * for Panoptes Analyst telemetry (#11508). Never accepts or derives from prompt text
  * (#5741).
  */
 export function bucketAnalystTier(input: {
@@ -1381,7 +1381,7 @@ export function trackAnalystEntryClick(props: {
 }
 
 /**
- * Record Penoptes Analyst dashboard-control lifecycle outcomes.
+ * Record Panoptes Analyst dashboard-control lifecycle outcomes.
  * Closed-vocabulary status values support post-release quality metrics:
  *   - Undo rate: `undone` / (`applied` where tier === 'auto_undo')
  *   - Confirm/handoff CTR: (`confirmed` + `applied` where tier !== 'auto_undo') / `proposed`

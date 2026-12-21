@@ -200,14 +200,14 @@ describe('resilience indicator RPC contract', () => {
             },
       }, gatewayModule.serverOptions);
       const gateway = gatewayModule.createDomainGateway(routes);
-      const url = 'https://penoptes.space/api/resilience/v1/get-resilience-indicators?countryCode=DE';
+      const url = 'https://panoptes.space/api/resilience/v1/get-resilience-indicators?countryCode=DE';
 
-      const anonymous = await gateway(new Request(url, { headers: { Origin: 'https://penoptes.space' } }));
+      const anonymous = await gateway(new Request(url, { headers: { Origin: 'https://panoptes.space' } }));
       assert.equal(anonymous.status, 401);
 
       const free = await gateway(new Request(url, {
         headers: {
-          Origin: 'https://penoptes.space',
+          Origin: 'https://panoptes.space',
           'X-WorldMonitor-Key': `wm_${'a'.repeat(40)}`,
         },
       }));
@@ -219,7 +219,7 @@ describe('resilience indicator RPC contract', () => {
         planKey: 'free',
       });
 
-      const headers = { Origin: 'https://penoptes.space', 'X-WorldMonitor-Key': 'issue-6507-test-key' };
+      const headers = { Origin: 'https://panoptes.space', 'X-WorldMonitor-Key': 'issue-6507-test-key' };
       const invalid = await gateway(new Request(url.replace('DE', 'DEU'), { headers }));
       assert.equal(invalid.status, 400);
 

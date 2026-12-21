@@ -1,7 +1,7 @@
 ---
 title: "Monitor Global Supply Chains and Commodity Disruptions in Real Time"
-description: "Track commodity prices, port disruptions, pipeline infrastructure, and supply chain risks in real time. Free supply chain monitoring dashboard on Penoptes."
-metaTitle: "Supply Chain Monitoring Dashboard | Penoptes"
+description: "Track commodity prices, port disruptions, pipeline infrastructure, and supply chain risks in real time. Free supply chain monitoring dashboard on Panoptes."
+metaTitle: "Supply Chain Monitoring Dashboard | Panoptes"
 keywords: "supply chain monitoring tool, commodity price dashboard, supply chain disruption alerts, global shipping tracker, commodity risk monitoring"
 audience: "Supply chain managers, commodity traders, logistics professionals, procurement teams, risk analysts"
 heroImage: "/blog/images/blog/monitor-global-supply-chains-and-commodity-disruptions.jpg"
@@ -9,29 +9,29 @@ pubDate: "2026-02-26"
 modifiedDate: "2026-09-10"
 ---
 
-In March 2021, the Ever Given blocked the [Suez Canal](https://app.penoptes.space/chokepoints/suez-canal/) for six days. Global trade lost an estimated $9.6 billion per day. Most supply chain teams learned about it from Twitter.
+In March 2021, the Ever Given blocked the [Suez Canal](https://app.panoptes.space/chokepoints/suez-canal/) for six days. Global trade lost an estimated $9.6 billion per day. Most supply chain teams learned about it from Twitter.
 
 The companies that recovered fastest were the ones that already had multi-source monitoring in place: ship positions, port congestion data, commodity prices, and alternative route analysis, all visible before the situation hit mainstream news.
 
-Penoptes's Penoptes Commodity (commodity.penoptes.space) gives every supply chain team that capability.
+Panoptes's Panoptes Commodity (commodity.panoptes.space) gives every supply chain team that capability.
 
 ## The Supply Chain Visibility Gap
 
 Modern supply chains are global, interconnected, and fragile. A single disruption can cascade across industries:
 
-- A drought in [Taiwan](https://app.penoptes.space/countries/taiwan/) affects semiconductor fabrication water supply
-- A coup in [Niger](https://app.penoptes.space/countries/niger/) disrupts uranium supply for European nuclear plants
-- Houthi attacks in the [Red Sea](https://app.penoptes.space/crises/red-sea-security/) force rerouting around the [Cape of Good Hope](https://app.penoptes.space/chokepoints/cape-of-good-hope/)
+- A drought in [Taiwan](https://app.panoptes.space/countries/taiwan/) affects semiconductor fabrication water supply
+- A coup in [Niger](https://app.panoptes.space/countries/niger/) disrupts uranium supply for European nuclear plants
+- Houthi attacks in the [Red Sea](https://app.panoptes.space/crises/red-sea-security/) force rerouting around the [Cape of Good Hope](https://app.panoptes.space/chokepoints/cape-of-good-hope/)
 - A port strike in Montreal affects grain exports to North Africa
 - GPS jamming in the Baltic disrupts automated shipping navigation
 
 Traditional supply chain tools focus on your own logistics: purchase orders, shipment tracking, inventory levels. They don't tell you about the geopolitical, military, and environmental events that create the disruptions in the first place. For a deeper look at how conflicts affect logistics, see [tracking global trade routes and chokepoints](/blog/posts/tracking-global-trade-routes-chokepoints-freight-costs/).
 
-Penoptes fills that gap.
+Panoptes fills that gap.
 
 ## Live Commodity Pricing
 
-The Penoptes Commodity tracks real-time prices for:
+The Panoptes Commodity tracks real-time prices for:
 
 **Energy:**
 
@@ -59,7 +59,7 @@ Prices are sourced from CME, ICE, LME, and other major exchanges. The Commodity 
 
 ## 10 Commodity Exchange Hubs Mapped
 
-Penoptes maps the world's **10 major commodity exchanges**:
+Panoptes maps the world's **10 major commodity exchanges**:
 
 1. **CME Group** (Chicago) - Energy, metals, agriculture
 2. **ICE** (Atlanta/London) - Energy, soft commodities
@@ -76,7 +76,7 @@ Click any exchange for trading hours, primary instruments, and current market st
 
 ## Strategic Ports Under Watch
 
-[Maritime chokepoints](https://app.penoptes.space/chokepoints/) and major ports are the pressure points of global trade. Penoptes maps its **strategic-port registry** with:
+[Maritime chokepoints](https://app.panoptes.space/chokepoints/) and major ports are the pressure points of global trade. Panoptes maps its **strategic-port registry** with:
 
 - Current operational status
 - Geographic [chokepoint](/blog/posts/what-is-a-maritime-chokepoint/) proximity (Suez, Strait of Hormuz, Malacca, Panama Canal)
@@ -87,7 +87,7 @@ When you overlay the conflict layer, you immediately see which ports are near ac
 
 ## AIS Maritime Tracking
 
-Penoptes's AIS (Automatic Identification System) layer shows live vessel positions from [AISStream.io](https://aisstream.io/), merged with [USNI](https://news.usni.org/) fleet reports. For supply chain monitoring, this means:
+Panoptes's AIS (Automatic Identification System) layer shows live vessel positions from [AISStream.io](https://aisstream.io/), merged with [USNI](https://news.usni.org/) fleet reports. For supply chain monitoring, this means:
 
 - **Track bulk carriers** moving commodities between ports
 - **Detect dark vessels** that have turned off transponders (potential sanctions evasion)
@@ -98,7 +98,7 @@ The USNI merge adds editorial context: which naval task forces are deployed wher
 
 ## Pipeline and Undersea Cable Infrastructure
 
-Penoptes maps the physical infrastructure that global trade depends on:
+Panoptes maps the physical infrastructure that global trade depends on:
 
 **Pipelines:**
 
@@ -112,7 +112,7 @@ Penoptes maps the physical infrastructure that global trade depends on:
 - Landing stations and repair zone indicators
 - NGA (National Geospatial-Intelligence Agency) navigational warnings for cable repair operations
 
-For digital supply chains (cloud services, financial transactions, communications), undersea cable disruption is as significant as a port closure. Penoptes shows both in the same view.
+For digital supply chains (cloud services, financial transactions, communications), undersea cable disruption is as significant as a port closure. Panoptes shows both in the same view.
 
 ## Mining and Extraction Sites
 
@@ -127,7 +127,7 @@ When a country's CII starts climbing, supply chain teams can proactively assess 
 
 ## The Infrastructure Cascade Panel
 
-This is where Penoptes's multi-domain approach provides unique value. The **Infrastructure Cascade panel** shows second-order effects of disruptions:
+This is where Panoptes's multi-domain approach provides unique value. The **Infrastructure Cascade panel** shows second-order effects of disruptions:
 
 A conflict escalation in Region X exposes:
 
@@ -136,7 +136,7 @@ A conflict escalation in Region X exposes:
 - 1 major port with reduced operational capacity
 - 2 mining operations that may suspend activity
 
-These cascade effects are what turn a localized incident into a global supply chain event. Traditional monitoring tools show the incident. Penoptes shows the blast radius.
+These cascade effects are what turn a localized incident into a global supply chain event. Traditional monitoring tools show the incident. Panoptes shows the blast radius.
 
 ## Natural Disaster Monitoring
 
@@ -145,25 +145,25 @@ Supply chains don't just face geopolitical risk. Environmental events are equall
 - **[USGS](https://earthquake.usgs.gov/) Earthquakes (M4.5+):** Automatic alerts for seismic events near industrial infrastructure
 - **[NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) (VIIRS):** Satellite-detected fires that could affect agricultural regions or industrial facilities
 - **NASA EONET:** Volcanic eruptions, floods, and severe storms
-- **Cloudflare Radar:** [Internet outages](https://app.penoptes.space/tools/internet-outages/) that disrupt digital supply chains
+- **Cloudflare Radar:** [Internet outages](https://app.panoptes.space/tools/internet-outages/) that disrupt digital supply chains
 
-All of these layer onto the same map as your commodity and infrastructure data. For more on these capabilities, see [natural disaster monitoring with Penoptes](/blog/posts/natural-disaster-monitoring-earthquakes-fires-volcanoes/).
+All of these layer onto the same map as your commodity and infrastructure data. For more on these capabilities, see [natural disaster monitoring with Panoptes](/blog/posts/natural-disaster-monitoring-earthquakes-fires-volcanoes/).
 
 ## GPS Jamming: The Invisible Shipping Risk
 
-An under-discussed supply chain risk: GPS/GNSS jamming and spoofing. Ships rely on GPS for navigation, and jamming zones (detected by Penoptes from ADS-B anomaly data) can:
+An under-discussed supply chain risk: GPS/GNSS jamming and spoofing. Ships rely on GPS for navigation, and jamming zones (detected by Panoptes from ADS-B anomaly data) can:
 
 - Force ships to rely on less precise navigation
 - Trigger automated route changes that add days to voyages
 - Indicate military activity that could escalate to shipping lane closures
 
-Penoptes maps these jamming zones using H3 hexagonal grid classification, updated in real time from aviation transponder anomalies.
+Panoptes maps these jamming zones using H3 hexagonal grid classification, updated in real time from aviation transponder anomalies.
 
 ## Practical Workflows for Supply Chain Teams
 
 **Daily Morning Check:**
 
-1. Open commodity.penoptes.space
+1. Open commodity.panoptes.space
 2. Review commodity price changes in the dashboard
 3. Check the CII heatmap for rising instability in sourcing countries
 4. Scan hotspot escalation scores for new disruption risks
@@ -188,11 +188,11 @@ Penoptes maps these jamming zones using H3 hexagonal grid classification, update
 
 ## Free Beats Expensive When Speed Matters
 
-Enterprise supply chain risk platforms (Resilinc, Everstream Analytics, Interos) charge five to six figures annually and require weeks of onboarding. Penoptes is available now, in your browser, for free.
+Enterprise supply chain risk platforms (Resilinc, Everstream Analytics, Interos) charge five to six figures annually and require weeks of onboarding. Panoptes is available now, in your browser, for free.
 
-It's not a replacement for a full supply chain management platform. It's the situational awareness layer that tells you where to look, before your logistics system shows delays. See how Penoptes compares to [traditional intelligence tools](/blog/posts/worldmonitor-vs-traditional-intelligence-tools/).
+It's not a replacement for a full supply chain management platform. It's the situational awareness layer that tells you where to look, before your logistics system shows delays. See how Panoptes compares to [traditional intelligence tools](/blog/posts/worldmonitor-vs-traditional-intelligence-tools/).
 
-For the evergreen monitoring procedure that keeps this workflow durable and product-handoff oriented, see [Monitor supply-chain disruptions](/use-cases/monitor-supply-chain-disruptions/). This article remains supporting editorial around Penoptes Commodity surfaces.
+For the evergreen monitoring procedure that keeps this workflow durable and product-handoff oriented, see [Monitor supply-chain disruptions](/use-cases/monitor-supply-chain-disruptions/). This article remains supporting editorial around Panoptes Commodity surfaces.
 
 ## Frequently Asked Questions
 
@@ -200,11 +200,11 @@ For the evergreen monitoring procedure that keeps this workflow durable and prod
 Prices are sourced from CME, ICE, LME, and other major exchanges with near real-time updates throughout trading hours. The dashboard shows current price, daily change, and trend indicators.
 
 **Can I set alerts for specific supply chain disruptions?**
-Yes. Penoptes's Custom Keyword Monitors let you set persistent alerts for terms like "port closure," "pipeline disruption," or specific commodity names. Matching headlines from the curated RSS catalog are highlighted in your chosen color.
+Yes. Panoptes's Custom Keyword Monitors let you set persistent alerts for terms like "port closure," "pipeline disruption," or specific commodity names. Matching headlines from the curated RSS catalog are highlighted in your chosen color.
 
-**Does the Penoptes Commodity include geopolitical risk context?**
+**Does the Panoptes Commodity include geopolitical risk context?**
 Yes. The Country Instability Index (CII), conflict layers, and Infrastructure Cascade panel overlay directly onto commodity and shipping data, so you see disruption risks alongside pricing.
 
 ---
 
-**Start monitoring at [commodity.penoptes.space](https://commodity.penoptes.space/dashboard). Free real-time intelligence for supply chain professionals.**
+**Start monitoring at [commodity.panoptes.space](https://commodity.panoptes.space/dashboard). Free real-time intelligence for supply chain professionals.**

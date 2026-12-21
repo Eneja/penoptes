@@ -2,15 +2,15 @@ import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import middleware from '../middleware.ts';
-import { decideAccess, validateGuestKey } from '../server/_shared/penoptes-access.ts';
-import { penoptesDocsOrigin } from '../server/_shared/penoptes-docs.ts';
+import { decideAccess, validateGuestKey } from '../server/_shared/panoptes-access.ts';
+import { panoptesDocsOrigin } from '../server/_shared/panoptes-docs.ts';
 
 const ENV_KEYS = [
   'VERCEL',
   'CONVEX_SITE_URL',
   'CONVEX_SERVER_SHARED_SECRET',
-  'PENOPTES_ACCESS_GATE',
-  'PENOPTES_DOCS_ORIGIN',
+  'PANOPTES_ACCESS_GATE',
+  'PANOPTES_DOCS_ORIGIN',
   'WORLDMONITOR_VALID_KEYS',
   'UPSTASH_REDIS_REST_URL',
   'UPSTASH_REDIS_REST_TOKEN',
@@ -22,7 +22,7 @@ function enableGate(): void {
   process.env.VERCEL = '1';
   process.env.CONVEX_SITE_URL = 'https://convex.example.test';
   process.env.CONVEX_SERVER_SHARED_SECRET = 'shared-secret-for-tests-123456';
-  delete process.env.PENOPTES_ACCESS_GATE;
+  delete process.env.PANOPTES_ACCESS_GATE;
   delete process.env.UPSTASH_REDIS_REST_URL;
   delete process.env.UPSTASH_REDIS_REST_TOKEN;
 }
@@ -36,12 +36,12 @@ afterEach(() => {
 });
 
 function html(path: string, headers: Record<string, string> = {}): Request {
-  return new Request(`https://app.penoptes.space${path}`, {
+  return new Request(`https://app.panoptes.space${path}`, {
     headers: { accept: 'text/html', 'user-agent': 'Mozilla/5.0', ...headers },
   });
 }
 
-describe('Penoptes private gate', () => {
+describe('Panoptes private gate', () => {
   it('redirects a visitor without access to the access page', async () => {
     enableGate();
     globalThis.fetch = (async () => Response.json({ valid: false })) as typeof fetch;
@@ -55,7 +55,7 @@ describe('Penoptes private gate', () => {
   it('refuses API requests without access', async () => {
     enableGate();
     globalThis.fetch = (async () => Response.json({ valid: false })) as typeof fetch;
-    const response = await middleware(new Request('https://app.penoptes.space/api/bootstrap'));
+    const response = await middleware(new Request('https://app.panoptes.space/api/bootstrap'));
     assert.equal(response?.status, 401);
     assert.equal((await response!.json()).code, 'access_required');
   });
@@ -63,7 +63,7 @@ describe('Penoptes private gate', () => {
   it('refuses static data files without access', async () => {
     enableGate();
     globalThis.fetch = (async () => Response.json({ valid: false })) as typeof fetch;
-    const response = await middleware(new Request('https://app.penoptes.space/data/countries.json'));
+    const response = await middleware(new Request('https://app.panoptes.space/data/countries.json'));
     assert.equal(response?.status, 401);
   });
 
@@ -84,7 +84,7 @@ describe('Penoptes private gate', () => {
   it('lets an operator key through', async () => {
     enableGate();
     process.env.WORLDMONITOR_VALID_KEYS = 'operator-key-1';
-    const decision = await decideAccess(new Request('https://app.penoptes.space/api/bootstrap', {
+    const decision = await decideAccess(new Request('https://app.panoptes.space/api/bootstrap', {
       headers: { 'x-worldmonitor-key': 'operator-key-1' },
     }));
     assert.deepEqual(decision, { allowed: true, kind: 'operator' });
@@ -98,7 +98,7 @@ describe('Penoptes private gate', () => {
       return Response.json({ valid: true, id: 'key1', planKey: 'pro_monthly', tier: 1, features: { tier: 1 }, expiresAt: null });
     }) as typeof fetch;
     const key = `pnx_${'a'.repeat(40)}`;
-    const decision = await decideAccess(new Request('https://app.penoptes.space/dashboard', {
+    const decision = await decideAccess(new Request('https://app.panoptes.space/dashboard', {
       headers: { cookie: `pnx-guest-key=${key}` },
     }));
     assert.equal(decision.allowed, true);
@@ -111,35 +111,35 @@ describe('Penoptes private gate', () => {
 
   it('can be switched off explicitly', async () => {
     enableGate();
-    process.env.PENOPTES_ACCESS_GATE = 'off';
+    process.env.PANOPTES_ACCESS_GATE = 'off';
     const response = await middleware(html('/dashboard'));
     assert.notEqual(response?.status, 401);
   });
 });
 
-describe('Penoptes documentation', () => {
+describe('Panoptes documentation', () => {
   it('does not use the upstream World Monitor documentation', async () => {
-    delete process.env.PENOPTES_DOCS_ORIGIN;
+    delete process.env.PANOPTES_DOCS_ORIGIN;
     const requested: string[] = [];
     globalThis.fetch = (async (input: RequestInfo | URL) => {
       requested.push(String(input instanceof Request ? input.url : input));
       return new Response('upstream');
     }) as typeof fetch;
-    process.env.PENOPTES_ACCESS_GATE = 'off';
+    process.env.PANOPTES_ACCESS_GATE = 'off';
     const legal = await middleware(html('/docs/privacy'));
     assert.equal(legal?.status, 302);
     assert.equal(new URL(legal!.headers.get('location')!).pathname, '/legal/privacy.pdf');
 
     const page = await middleware(html('/docs/documentation'));
     assert.equal(page?.status, 200);
-    assert.match(await page!.text(), /Penoptes documentation/);
+    assert.match(await page!.text(), /Panoptes documentation/);
     assert.equal(requested.some((url) => url.includes('worldmonitor.mintlify.dev')), false);
   });
 
   it('ignores a documentation origin that points at upstream', () => {
-    process.env.PENOPTES_DOCS_ORIGIN = 'https://worldmonitor.mintlify.dev';
-    assert.equal(penoptesDocsOrigin(), null);
-    process.env.PENOPTES_DOCS_ORIGIN = 'https://penoptes.mintlify.app/';
-    assert.equal(penoptesDocsOrigin(), 'https://penoptes.mintlify.app');
+    process.env.PANOPTES_DOCS_ORIGIN = 'https://worldmonitor.mintlify.dev';
+    assert.equal(panoptesDocsOrigin(), null);
+    process.env.PANOPTES_DOCS_ORIGIN = 'https://panoptes.mintlify.app/';
+    assert.equal(panoptesDocsOrigin(), 'https://panoptes.mintlify.app');
   });
 });

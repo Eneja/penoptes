@@ -260,7 +260,7 @@ export function headDigest(rows) {
   return createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0, 12);
 }
 
-export const pageFamily = (path) => classifyUrl(`https://app.penoptes.space${path}`).family;
+export const pageFamily = (path) => classifyUrl(`https://app.panoptes.space${path}`).family;
 
 /** The pages an experiment freezes: its own, then its control family. */
 export function experimentPaths(experiment, heads) {

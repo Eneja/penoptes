@@ -1,6 +1,6 @@
 ---
 title: "健康检查端点"
-description: "Penoptes 提供两个健康检查端点用于持续监控数据管道完整性与实时性，服务在 Vercel Edge Runtime 上以低延迟运行并查询 Redis (Upstash) 评估各数据源状态，帮助 SRE 与运维团队快速定位新闻、市场、海事等采集任务的中断与滞后。"
+description: "Panoptes 提供两个健康检查端点用于持续监控数据管道完整性与实时性，服务在 Vercel Edge Runtime 上以低延迟运行并查询 Redis (Upstash) 评估各数据源状态，帮助 SRE 与运维团队快速定位新闻、市场、海事等采集任务的中断与滞后。"
 ---
 
 ## `/api/health`
@@ -202,7 +202,7 @@ seeder 仅在按索引计数证明该国所有参考港口在 PortWatch 的 `Dai
 缺失的 PortWatch 内容块一律报告为 `COVERAGE_DEGRADED`。该窗口保留在源码中，仅作为
 "授予了什么、到何时为止"的审计记录，并且刻意**不**重新开启：生产者此后已经发布了该块，
 重新授予放宽只会撤销
-[#6111](https://github.com/Eneja/penoptes/issues/6111) 所要求的那道界限。
+[#6111](https://github.com/Eneja/panoptes/issues/6111) 所要求的那道界限。
 
 因此在稳定状态下，**`contentFreshnessPendingUntil` 根本不会被发布。** 它只在某个键的窗口
 处于开启状态时出现；就今天而言，这意味着只有在 `api/_content-freshness.js` 的
@@ -224,7 +224,7 @@ seeder 仅在按索引计数证明该国所有参考港口在 PortWatch 的 `Dai
 表示可选或由运维触发的生产者；对它们而言“生产者从未运行，因此没有元数据”是预期状态，不能
 从一个统一的生产者周期推导安全的截止时间。该路径不会放宽已经存在元数据的内容新鲜度故障。
 有计划的内容 schema 必须使用 `contentFreshnessActivation` 及其经过审查的窗口。以上关闭了
-[#6111](https://github.com/Eneja/penoptes/issues/6111) 所指出的干净缺失激活漏洞。
+[#6111](https://github.com/Eneja/panoptes/issues/6111) 所指出的干净缺失激活漏洞。
 
 任何判定依据来自"无法读取的标记"的检查项都会携带 `activationUnknown: true`，两个端点、
 所有状态下皆然。否则无论是标记读取失败还是生产者确实从未发布过，载荷完全相同 —— 而这
@@ -308,14 +308,14 @@ MCP 调用方看到的仍是单一布尔值：`stale` 不会说明是*哪个*维
 
 ```bash
 # Full health check (requires an operator API key)
-curl -s https://api.penoptes.space/api/health \
+curl -s https://api.panoptes.space/api/health \
   -H "X-WorldMonitor-Key: $WORLDMONITOR_API_KEY" | jq .
 
 # Compact (problems only)
-curl -s "https://api.penoptes.space/api/health?compact=1" | jq .
+curl -s "https://api.panoptes.space/api/health?compact=1" | jq .
 
 # UptimeRobot / monitoring: check HTTP status code
-curl -o /dev/null -s -w "%{http_code}" "https://api.penoptes.space/api/health?compact=1"
+curl -o /dev/null -s -w "%{http_code}" "https://api.panoptes.space/api/health?compact=1"
 # Returns 503 for REDIS_DOWN or REFRESH_PENDING; 200 for evaluated health
 # state — the verdict (HEALTHY/WARNING/DEGRADED/UNHEALTHY) is in the body's `status`.
 ```
@@ -436,8 +436,8 @@ curl -o /dev/null -s -w "%{http_code}" "https://api.penoptes.space/api/health?co
 ### 示例请求
 
 ```bash
-curl -s https://api.penoptes.space/api/seed-health \
-  -H "Origin: https://penoptes.space" | jq .
+curl -s https://api.panoptes.space/api/seed-health \
+  -H "Origin: https://panoptes.space" | jq .
 ```
 
 ## 与监控工具的集成
@@ -452,7 +452,7 @@ curl -s https://api.penoptes.space/api/seed-health \
 
 因此，仅基于 HTTP 状态的监控器会报告结果不可用，包括短暂的刷新等待，但**不能**捕获降级/不健康的可用性。对于这些情况，请添加关键字监控器。
 
-将关键字监控器指向 `https://api.penoptes.space/api/health?compact=1`，并在紧凑令牌 `"status":"HEALTHY"`（冒号后无空格）从响应体中**缺失**时告警。紧凑模式序列化时不带缩进，因此无论格式如何，此确切令牌都是稳定的。
+将关键字监控器指向 `https://api.panoptes.space/api/health?compact=1`，并在紧凑令牌 `"status":"HEALTHY"`（冒号后无空格）从响应体中**缺失**时告警。紧凑模式序列化时不带缩进，因此无论格式如何，此确切令牌都是稳定的。
 
 此关键字监控器测量可用性。`HEALTHY` 响应仍可能包含受控警告。严格的数据质量监控还必须在 `summary.warn` 大于零时告警，并检查 `problems` 以确定受影响的数据源。
 
@@ -464,7 +464,7 @@ curl -s https://api.penoptes.space/api/seed-health \
 
 ```bash
 # 对任何关键键告警
-STATUS=$(curl -s "https://api.penoptes.space/api/health?compact=1")
+STATUS=$(curl -s "https://api.panoptes.space/api/health?compact=1")
 CRIT=$(echo "$STATUS" | jq '.summary.crit')
 if [ "$CRIT" -gt 0 ]; then
   echo "CRITICAL: $CRIT data keys empty"

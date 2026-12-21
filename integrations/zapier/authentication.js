@@ -19,7 +19,7 @@ module.exports = {
       type: 'string',
       required: true,
       helpText:
-        'Create a wm_ key from Dashboard → Settings → API Keys on an API Starter or API Business plan. Send it as X-WorldMonitor-Key. See https://app.penoptes.space/docs/api-keys',
+        'Create a wm_ key from Dashboard → Settings → API Keys on an API Starter or API Business plan. Send it as X-WorldMonitor-Key. See https://app.panoptes.space/docs/api-keys',
     },
   ],
   test: testAuth,

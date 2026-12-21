@@ -1,8 +1,8 @@
 [package]
-name = "penoptes"
+name = "panoptes"
 version = "2.11.11"
-description = "Penoptes desktop application"
-authors = ["Penoptes"]
+description = "Panoptes desktop application"
+authors = ["Panoptes"]
 edition = "2021"
 
 [build-dependencies]

@@ -318,7 +318,7 @@ export class ResilienceWidget {
         const crisisDesk = this.isCrisisDeskMissionActive();
         if (crisisDesk) trackProPreviewCta('crisis-desk', 'cii');
         void this.openUpgradeFlow(crisisDesk).catch(() => {
-          window.open('https://app.penoptes.space/access', '_blank', 'noopener,noreferrer');
+          window.open('https://app.panoptes.space/access', '_blank', 'noopener,noreferrer');
         });
       },
     }, cta) as HTMLButtonElement;

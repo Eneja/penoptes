@@ -225,13 +225,13 @@ the roster only with evidence for an intentional Railway inventory change; do
 not use it to acknowledge drift.
 
 The always-on `verification-desk` service (`1f732679-760d-467b-bc36-4be3f45bc586`,
-desk.penoptes.space) was created from a PR branch on 2026-10-10 and was never
+desk.panoptes.space) was created from a PR branch on 2026-10-10 and was never
 enrolled, so every health run from then on failed with
 `unexpected repository service(s): verification-desk`. PR #9083 enrolled it in
 the roster and registered it as a Dockerfile service
 (`demos/verification-desk/Dockerfile`, built from the repository root). Its
 watch paths are `demos/verification-desk/**`, the image's file inputs, and the
-exact Penoptes modules the desk imports. The closure audit in
+exact Panoptes modules the desk imports. The closure audit in
 `tests/railway-watch-path-audit.test.mjs` fails when a new desk import is not
 watched.
 
@@ -1996,7 +1996,7 @@ IMPORT_HHI_VERBOSE=1 FORCE_RESEED=true node scripts/seed-recovery-import-hhi.mjs
 Then warm live scores so `importConcentration` reads the refreshed canonical key:
 
 ```bash
-API_BASE_URL=https://api.penoptes.space \
+API_BASE_URL=https://api.panoptes.space \
 WORLDMONITOR_SEED_REFRESH_KEY=<seed-refresh-key> \
 WORLDMONITOR_API_KEY=<read-key> \
 node scripts/seed-resilience-scores.mjs
@@ -2021,9 +2021,9 @@ counts `intervalMissingScorePayloadCount`, `intervalStaleScorePayloadCount`,
 Verify the public audit surfaces after the run:
 
 ```bash
-curl -fsS https://api.penoptes.space/api/resilience/v1/get-runtime-manifest \
+curl -fsS https://api.panoptes.space/api/resilience/v1/get-runtime-manifest \
   | jq '{formulaTag, rankingCache, constructVersions, intervals}'
-curl -fsS https://api.penoptes.space/api/health \
+curl -fsS https://api.panoptes.space/api/health \
   | jq '.checks.resilienceIntervals'
 ```
 
@@ -2099,7 +2099,7 @@ The collector polls the documented CC BY 4.0 JSON endpoints on
 30 minutes: Strait of Hormuz crossings, oil/gas/dry-cargo estimates, Fujairah
 bypass loadings, Gulf of Oman STS transfers, and Bab el-Mandeb transits. It
 intentionally omits `/api/sanctioned_vessels` (OpenSanctions CC BY-NC 4.0) and
-screens vessel names/IMOs against Penoptes's own `sanctions:entities:v1`
+screens vessel names/IMOs against Panoptes's own `sanctions:entities:v1`
 index instead.
 
 On success it publishes `supply_chain:hormuz_monitor:v1` (24h TTL) and

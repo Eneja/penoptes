@@ -1,6 +1,6 @@
 'use strict';
 
-const BASE_URL = 'https://app.penoptes.space';
+const BASE_URL = 'https://app.panoptes.space';
 const AUTH_HEADER = 'X-WorldMonitor-Key';
 const USER_AGENT = 'worldmonitor-zapier/1.2';
 

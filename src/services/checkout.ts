@@ -1,7 +1,7 @@
 /**
  * Checkout entry points for the dashboard.
  *
- * Penoptes has no payments. Checkout and plan-change requests open the
+ * Panoptes has no payments. Checkout and plan-change requests open the
  * access page, where a user enters an access code or a guest key.
  */
 
@@ -92,7 +92,7 @@ export const DESKTOP_CHECKOUT_HANDOFF_MESSAGE =
 export async function resumePendingCheckout(_options?: {
   openAuth?: () => void;
 }): Promise<boolean> {
-  // Penoptes has no payments, so a stored checkout intent is discarded.
+  // Panoptes has no payments, so a stored checkout intent is discarded.
   if (loadPendingCheckoutIntent()) clearPendingCheckoutIntent();
   return false;
 }
@@ -110,7 +110,7 @@ export async function startProAnnualSwitch(
   /** Settings returns focus to its switch button; the checkout 409 path passes nothing. */
   onDismiss?: () => void,
 ): Promise<void> {
-  // Penoptes has no payments. Plan-change requests open the access page.
+  // Panoptes has no payments. Plan-change requests open the access page.
   void planKey;
   void fallback;
   void onDismiss;
@@ -130,7 +130,7 @@ export async function startProBusinessUpgrade(
   /** Settings returns focus to its upgrade button; the checkout 409 path passes nothing. */
   onDismiss?: () => void,
 ): Promise<void> {
-  // Penoptes has no payments. Plan-change requests open the access page.
+  // Panoptes has no payments. Plan-change requests open the access page.
   void planKey;
   void fallback;
   void onDismiss;
@@ -150,7 +150,7 @@ export async function startApiStarterSwitch(
   /** Settings returns focus to its switch button; the checkout path passes nothing. */
   onDismiss?: () => void,
 ): Promise<'shown' | 'not-switchable'> {
-  // Penoptes has no payments. Plan-change requests open the access page.
+  // Panoptes has no payments. Plan-change requests open the access page.
   void onDismiss;
   const { openUpgradePlans } = await import('./upgrade-flow');
   await openUpgradePlans();
@@ -179,7 +179,7 @@ export async function startCheckout(
     checkoutContext?: CheckoutContext;
   },
 ): Promise<boolean> {
-  // Penoptes has no payments. Checkout requests open the access-code page.
+  // Panoptes has no payments. Checkout requests open the access-code page.
   void productId;
   void options;
   void behavior;

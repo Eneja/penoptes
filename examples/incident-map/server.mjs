@@ -41,7 +41,7 @@ function buildQueryParams(query) {
   return params;
 }
 
-export function createRemoteIncidentClient({ apiBaseUrl = 'https://api.penoptes.space', apiKey }) {
+export function createRemoteIncidentClient({ apiBaseUrl = 'https://api.panoptes.space', apiKey }) {
   async function getJson(path, query) {
     const url = new URL(path, apiBaseUrl);
     url.search = buildQueryParams(toRestQuery(query)).toString();
@@ -219,7 +219,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exit(1);
   }
   const app = createIncidentMapServer({
-    apiBaseUrl: process.env.WORLDMONITOR_API_BASE_URL ?? 'https://api.penoptes.space',
+    apiBaseUrl: process.env.WORLDMONITOR_API_BASE_URL ?? 'https://api.panoptes.space',
     apiKey,
     webhookSecret,
   });

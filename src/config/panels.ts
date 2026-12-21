@@ -75,7 +75,7 @@ const FULL_PANELS: Record<string, PanelConfig> = {
   'oil-inventories': { name: 'Oil Inventories', enabled: false, priority: 60 },
   'stock-backtest': { name: 'Backtesting', enabled: false, priority: 1, premium: 'locked' as const },
   'daily-market-brief': { name: 'Daily Market Brief', enabled: false, priority: 1, premium: 'locked' as const },
-  'chat-analyst': { name: 'Penoptes Analyst', enabled: false, priority: 1, premium: 'locked' as const },
+  'chat-analyst': { name: 'Panoptes Analyst', enabled: false, priority: 1, premium: 'locked' as const },
   economic: { name: 'Macro Stress', enabled: false, priority: 1 },
   'global-procurement': { name: 'Global Procurement', enabled: false, priority: 1, premium: 'locked' as const },
   'trade-policy': { name: 'Trade Policy', enabled: false, priority: 1, premium: 'locked' as const },
@@ -1029,12 +1029,12 @@ const COMMODITY_MOBILE_MAP_LAYERS: MapLayers = {
 };
 
 // ============================================
-// ENERGY variant — energy.penoptes.space
+// ENERGY variant — energy.panoptes.space
 // Pipelines, storage, chokepoints, fuel shortages, disruption timeline.
 // See docs/internal/global-energy-flow-parity-and-surpass.md (not committed).
 // ============================================
 const ENERGY_PANELS: Record<string, PanelConfig> = {
-  map: { name: 'Penoptes Energy Map', enabled: true, priority: 1 },
+  map: { name: 'Panoptes Energy Map', enabled: true, priority: 1 },
   'energy-risk-overview': { name: 'Global Energy Risk Overview', enabled: true, priority: 1 },
   'grid-disruption-clock': { name: 'US States Grid Disruption Clock', enabled: false, priority: 2 },
   'chokepoint-strip': { name: 'Chokepoint Status', enabled: true, priority: 1 },
@@ -1275,7 +1275,7 @@ export const VARIANT_PANEL_OVERRIDES: Partial<Record<string, Partial<Record<stri
     insights:    { name: 'AI Commodity Insights' },
   },
   energy: {
-    map:         { name: 'Penoptes Energy Map' },
+    map:         { name: 'Panoptes Energy Map' },
     'live-news': { name: 'Energy Headlines' },
     insights:    { name: 'AI Energy Insights' },
   },

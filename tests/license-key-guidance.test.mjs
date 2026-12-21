@@ -47,7 +47,7 @@ test('desktop settings give blocked users an exact help path', () => {
   assert.match(fullCopy.apiKey.description, /Settings → API Keys/);
   assert.match(fullCopy.apiKey.description, /API-plan keys also work/);
   assert.match(fullCopy.apiKey.description, /shared or public deployments need an API plan/);
-  assert.match(fullCopy.apiKey.description, /penoptes\.space\/docs\/api-keys/);
+  assert.match(fullCopy.apiKey.description, /panoptes\.space\/docs\/api-keys/);
   assert.equal(fullCopy.register.submitBtn, 'View plans');
   assert.deepEqual(shellCopy, fullCopy);
 });
@@ -61,7 +61,7 @@ test('every locale describes the launched key flow instead of a waitlist', () =>
     const copy = locale.modals.settingsWindow.worldMonitor;
 
     assert.match(copy.apiKey.description, /Settings → API Keys/, `${file}: key description must give the exact dashboard path`);
-    assert.match(JSON.stringify(copy), /penoptes\.space\/docs\/api-keys/, `${file}: help copy must link the guide`);
+    assert.match(JSON.stringify(copy), /panoptes\.space\/docs\/api-keys/, `${file}: help copy must link the guide`);
     assert.doesNotMatch(JSON.stringify(copy), /waitlist/i, `${file}: no waitlist copy`);
   }
 });

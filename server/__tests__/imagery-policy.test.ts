@@ -66,7 +66,7 @@ afterEach(() => {
 async function request(index = 1, session = true, path = PATH) {
   const cookie = session ? { Cookie: `wm-session=${(await issueSessionToken()).token}` } : {};
   const query = new URLSearchParams({ bbox: `${index / 1000},0,1,1`, datetime: '2026-08-01T00:00:00Z' });
-  return gateway(new Request(`https://penoptes.space${path}?${query}`, {
+  return gateway(new Request(`https://panoptes.space${path}?${query}`, {
     headers: { 'x-real-ip': '192.0.2.54', ...cookie },
   }), { waitUntil: () => {} });
 }
@@ -117,7 +117,7 @@ test('sidecar imagery works without Redis while unrelated paths remain fail clos
 
 test('invalid datetime returns a field violation before STAC', async () => {
   const routes = createImageryServiceRoutes({ searchImagery });
-  const response = await routes[0]!.handler(new Request(`https://penoptes.space${PATH}?bbox=0,0,1,1&datetime=invalid`), {});
+  const response = await routes[0]!.handler(new Request(`https://panoptes.space${PATH}?bbox=0,0,1,1&datetime=invalid`), {});
   expect(response.status).toBe(400);
   expect(await response.json()).toEqual({ violations: [{ field: 'datetime', description: 'Invalid imagery datetime' }] });
   expect(providerCalls).toBe(0);

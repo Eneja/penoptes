@@ -820,7 +820,7 @@ export function forecastScorecardDescription(configured?: ForecastAccuracyAudit 
   const override = accuracyAuditOverride(configured);
   const lead = override
     ? `Forecast resolution scorecard, under audit since ${override.since} (issue ${override.issue}): its scores are unverified.`
-    : 'Forecast resolution scorecard: the accuracy record of Penoptes forecasts; underAudit marks scores still under audit.';
+    : 'Forecast resolution scorecard: the accuracy record of Panoptes forecasts; underAudit marks scores still under audit.';
   return `${lead} ${FORECAST_SCORECARD_DESCRIPTION}`;
 }
 
@@ -2017,7 +2017,7 @@ export const CACHE_TOOLS: ToolDef[] = [
             location: { type: 'object', description: 'Geolocated coordinates; absent when not resolved.', properties: { latitude: T_NUM, longitude: T_NUM } },
             malwareFamily: { type: 'string', description: 'Associated malware family; empty when unknown.' },
             tags: T_STR_ARR,
-            firstSeenAt: { type: 'number', description: 'First seen, epoch milliseconds (upstream date, else when Penoptes first observed it).' },
+            firstSeenAt: { type: 'number', description: 'First seen, epoch milliseconds (upstream date, else when Panoptes first observed it).' },
             lastSeenAt: { type: 'number', description: 'Last seen, epoch milliseconds; 0 when the feed gives no date.' },
           } } },
         },
@@ -2716,7 +2716,7 @@ export const CACHE_TOOLS: ToolDef[] = [
         license: 'CC BY 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
         termsUrl: 'https://data.unhcr.org/en/disclaimer/',
-        changes: 'Penoptes normalizes portal aggregate reports and derives change figures; per-situation source URLs and dates are retained.',
+        changes: 'Panoptes normalizes portal aggregate reports and derives change figures; per-situation source URLs and dates are retained.',
         notice: 'ODP dataset license applies except where otherwise indicated. No UNHCR endorsement. Situations overlap; do not sum totals.',
       } } };
     },

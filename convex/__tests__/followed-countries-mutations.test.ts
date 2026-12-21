@@ -1637,7 +1637,7 @@ describe("weekly country updates from the signup follow", () => {
     expect(emails).toHaveLength(1);
     expect(emails[0]).toMatchObject({ to: [email], subject: "Weekly update for Portugal" });
     expect(emails[0]!.html).toContain("Port disruption: Lisbon disruption &lt;test&gt;");
-    expect(emails[0]!.text).toContain("https://app.penoptes.space/dashboard?country=PT");
+    expect(emails[0]!.text).toContain("https://app.panoptes.space/dashboard?country=PT");
     expect(emails[0]!.text).not.toMatch(/Unrelated update|Earlier update/);
     await advance(t, WEEK);
     expect(emails).toHaveLength(2);

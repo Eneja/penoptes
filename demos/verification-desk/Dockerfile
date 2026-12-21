@@ -1,12 +1,12 @@
 # Hosted Verification Desk: open its URL on any computer and log in.
-# Build from the repository root (the desk imports Penoptes's own modules):
+# Build from the repository root (the desk imports Panoptes's own modules):
 #   docker build -f demos/verification-desk/Dockerfile -t verification-desk .
 # On Railway, set RAILWAY_DOCKERFILE_PATH=demos/verification-desk/Dockerfile.
 # Keys and DESK_PASSWORD come from the host's environment, never the image.
 FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
 
 WORKDIR /app
-# Only what the desk imports: Penoptes's grading modules and the desk itself.
+# Only what the desk imports: Panoptes's grading modules and the desk itself.
 COPY package.json ./
 COPY shared/ ./shared/
 COPY server/_shared/ ./server/_shared/

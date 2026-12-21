@@ -1,6 +1,6 @@
 name: Publish Docker image
 
-# Publishes ghcr.io/eneja/penoptes.
+# Publishes ghcr.io/eneja/panoptes.
 #
 # Two kinds of run. A release tag (a release a person publishes, or the dispatch
 # build-desktop.yml sends for the one it publishes itself) cuts the version tags
@@ -162,7 +162,7 @@ jobs:
           # created/revision pair has to be readable there too.
           DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
         with:
-          images: ghcr.io/eneja/penoptes
+          images: ghcr.io/eneja/panoptes
           # `latest=auto` is the default, and it appends `latest` on its own
           # whenever a semver tag resolves. That would put `latest` on any tag
           # ref, a pre-release included. Turning it off makes the `type=raw`
@@ -194,7 +194,7 @@ jobs:
           provenance: false
           sbom: false
           platforms: linux/amd64
-          tags: penoptes-smoke:candidate
+          tags: panoptes-smoke:candidate
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -207,7 +207,7 @@ jobs:
       - name: Smoke the image before publishing it
         run: |
           set -euo pipefail
-          docker run -d --name wm-smoke -p 8080:80 penoptes-smoke:candidate
+          docker run -d --name wm-smoke -p 8080:80 panoptes-smoke:candidate
 
           cleanup() {
             echo "--- container logs ---"
@@ -317,7 +317,7 @@ jobs:
           TITLE: 'Docker rebuild of main failed'
         run: |
           set -euo pipefail
-          body="The ${GITHUB_EVENT_NAME}-triggered rebuild of ghcr.io/eneja/penoptes failed, so no \`sha-*\` image was published for this commit and the Dockerfile on \`main\` is unverified until it passes again.
+          body="The ${GITHUB_EVENT_NAME}-triggered rebuild of ghcr.io/eneja/panoptes failed, so no \`sha-*\` image was published for this commit and the Dockerfile on \`main\` is unverified until it passes again.
 
           Run: ${RUN_URL}
           Commit: ${GITHUB_SHA}

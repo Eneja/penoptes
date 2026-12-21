@@ -20,7 +20,7 @@ const tool = () => {
   assert.ok(found, 'get_stock_research must be callable');
   return found;
 };
-const call = args => tool()._execute(args, 'https://penoptes.space', { kind: 'env_key', apiKey: 'wm_stock_fixture' });
+const call = args => tool()._execute(args, 'https://panoptes.space', { kind: 'env_key', apiKey: 'wm_stock_fixture' });
 const analysis = { available: true, symbol: 'AAPL', signal: 'Hold', signalScore: 0,
   generatedAt: '2026-09-30T12:00:00Z', fallback: true, provider: 'technical', model: '',
   ratingSignal: 'Watch', engineVersion: 'v8', riskFactors: ['fixture risk'], headlines: [],
@@ -199,7 +199,7 @@ describe('stock research MCP workflow', () => {
       assert.equal(init.headers['X-WorldMonitor-Key'], undefined);
       return Response.json({ items: [] });
     };
-    await tool()._execute({ operation: 'history', symbols: ['AAPL'] }, 'https://penoptes.space', { kind: 'user_key', userId: 'stock-test-user', apiKey: 'must-not-be-forwarded' });
+    await tool()._execute({ operation: 'history', symbols: ['AAPL'] }, 'https://panoptes.space', { kind: 'user_key', userId: 'stock-test-user', apiKey: 'must-not-be-forwarded' });
   });
 
   it('dispatches a real MCP call and denies uncredentialed stock research', async () => {
@@ -208,7 +208,7 @@ describe('stock research MCP workflow', () => {
       assert.equal(new URL(String(input)).pathname, '/api/market/v1/analyze-stock');
       return Response.json(analysis);
     };
-    const request = key => new Request('https://penoptes.space/mcp', { method: 'POST', headers: {
+    const request = key => new Request('https://panoptes.space/mcp', { method: 'POST', headers: {
       'Content-Type': 'application/json', ...(key ? { 'X-WorldMonitor-Key': key } : {}),
     }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_stock_research', arguments: { operation: 'analysis', symbols: ['AAPL'] } } }) });
     const response = await handler(request('wm_stock_fixture'));
@@ -234,7 +234,7 @@ describe('stock research MCP workflow', () => {
       const data = operation === 'analysis' ? snapshot : { items: [{ symbol: 'AAPL', snapshots: [snapshot, older] }] };
       globalThis.fetch = async () => Response.json(data);
       const invoke = async (ua, jmespath) => {
-        const response = await handler(new Request('https://penoptes.space/mcp', {
+        const response = await handler(new Request('https://panoptes.space/mcp', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WorldMonitor-Key': 'wm_stock_fixture', 'User-Agent': ua },
           body: JSON.stringify(callBody('get_stock_research', { operation, symbols: ['AAPL'], include_news: true, jmespath })),
         }));
@@ -256,7 +256,7 @@ describe('stock research MCP workflow', () => {
   it('returns a budget envelope for oversized saved history rather than claiming complete results', async () => {
     process.env.WORLDMONITOR_VALID_KEYS = 'wm_stock_fixture';
     globalThis.fetch = async () => Response.json({ items: [{ symbol: 'AAPL', snapshots: [{ ...analysis, summary: 'x'.repeat(600000) }] }] });
-    const request = new Request('https://penoptes.space/mcp', { method: 'POST', headers: {
+    const request = new Request('https://panoptes.space/mcp', { method: 'POST', headers: {
       'Content-Type': 'application/json', 'X-WorldMonitor-Key': 'wm_stock_fixture',
     }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_stock_research', arguments: { operation: 'history', symbols: ['AAPL'] } } }) });
     const response = await handler(request);

@@ -170,9 +170,9 @@ export class SystemView extends PaneView {
     const inner = panel(ctx, r, { title: 'About' });
     const lines = [
       [{ text: `worldmonitor cli v${VERSION}`, fg: t.text, attr: ATTR.BOLD }],
-      [{ text: 'Terminal client for penoptes.space · public bootstrap tiers, no key required.', fg: t.dim }],
+      [{ text: 'Terminal client for panoptes.space · public bootstrap tiers, no key required.', fg: t.dim }],
       [{ text: `worldmonitor web`, fg: t.accent }, { text: ' opens the original web dashboard.', fg: t.dim }],
-      [{ text: 'Source: github.com/Eneja/penoptes (cli/)', fg: t.dim }],
+      [{ text: 'Source: github.com/Eneja/panoptes (cli/)', fg: t.dim }],
     ];
     lines.slice(0, inner.h).forEach((segs, i) => segments(ctx, inner.x, inner.y + i, segs, inner.w, { bg: t.panel }));
     void rect;

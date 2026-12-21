@@ -61,7 +61,7 @@ export function renderHormuzBypassPopup(marker: HormuzBypassPopupData): string {
 
   const subtitleText = [kindLabel, marker.subtitle].filter(Boolean).join(' · ');
   const sanctionNote = marker.sanctioned
-    ? '<p class="popup-description"><strong>Sanctions match:</strong> Screened against Penoptes OFAC / US-CSL / SEMA entity index.</p>'
+    ? '<p class="popup-description"><strong>Sanctions match:</strong> Screened against Panoptes OFAC / US-CSL / SEMA entity index.</p>'
     : '';
 
   return `

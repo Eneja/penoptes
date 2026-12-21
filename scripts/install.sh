@@ -1,14 +1,14 @@
 #!/bin/sh
-# Penoptes one-line installer (self-host with Docker).
+# Panoptes one-line installer (self-host with Docker).
 #
-#   curl -fsSL https://app.penoptes.space/install.sh | bash
+#   curl -fsSL https://app.panoptes.space/install.sh | bash
 #
-# app.penoptes.space/install.sh is a vercel.json rewrite of this file on main.
+# app.panoptes.space/install.sh is a vercel.json rewrite of this file on main.
 # Options and behaviour: see usage() below, or run with --help.
 # See SELF_HOSTING.md for API keys, production notes, and uninstall.
 set -eu
 
-REPO="${WM_REPO:-https://github.com/Eneja/penoptes.git}"
+REPO="${WM_REPO:-https://github.com/Eneja/panoptes.git}"
 BRANCH="${WM_BRANCH:-main}"
 TARGET_DIR="${WM_DIR:-worldmonitor}"
 PORT="${WM_PORT:-}"
@@ -21,15 +21,15 @@ BUILD=pull
 # `curl ... | bash -s -- --help` there is no script file to read.
 usage() {
   cat <<'EOF'
-Penoptes one-line installer (self-host with Docker).
+Panoptes one-line installer (self-host with Docker).
 
 Usage:
-  curl -fsSL https://app.penoptes.space/install.sh | bash
-  curl -fsSL https://app.penoptes.space/install.sh | bash -s -- [options]
+  curl -fsSL https://app.panoptes.space/install.sh | bash
+  curl -fsSL https://app.panoptes.space/install.sh | bash -s -- [options]
   ./scripts/install.sh [options]          (inside a checkout)
 
 What it does (idempotent, safe to re-run):
-  1. Uses the current directory when it is a Penoptes checkout,
+  1. Uses the current directory when it is a Panoptes checkout,
      otherwise clones (or fast-forwards) ./worldmonitor.
   2. Adds the four REQUIRED secrets to .env when they are missing
      (RELAY_SHARED_SECRET, REDIS_PASSWORD, REDIS_TOKEN, WM_SESSION_SECRET).
@@ -120,7 +120,7 @@ pick_compose() {
 COMPOSE="$(pick_compose || true)"
 [ -n "${COMPOSE:-}" ] || die "no compose implementation found (need 'docker compose', docker-compose, or podman-compose)"
 
-# A Penoptes checkout, not just any Compose project: the stack file
+# A Panoptes checkout, not just any Compose project: the stack file
 # must define our containers and package.json must name this project.
 is_wm_checkout() {
   [ -f "$1/docker-compose.yml" ] &&
@@ -129,7 +129,7 @@ is_wm_checkout() {
     grep -q '"name": "world-monitor"' "$1/package.json" 2>/dev/null
 }
 
-# Resolve the checkout: in-place when cwd is a Penoptes checkout,
+# Resolve the checkout: in-place when cwd is a Panoptes checkout,
 # otherwise clone or reuse TARGET_DIR.
 if is_wm_checkout .; then
   PROJECT_DIR="$(pwd)"
@@ -149,7 +149,7 @@ else
       git -C "$PROJECT_DIR" pull --ff-only 2>/dev/null || warn "git pull failed, continuing with local files"
     fi
   elif [ -e "$PROJECT_DIR" ] && [ -n "$(ls -A "$PROJECT_DIR" 2>/dev/null)" ]; then
-    die "$PROJECT_DIR exists and is not a Penoptes checkout (pick another --dir)"
+    die "$PROJECT_DIR exists and is not a Panoptes checkout (pick another --dir)"
   else
     log "Cloning $REPO ($BRANCH) into $PROJECT_DIR..."
     git clone --depth 1 --branch "$BRANCH" "$REPO" "$PROJECT_DIR" || die "git clone failed"
@@ -242,7 +242,7 @@ else
 fi
 export WM_PORT="$PORT"
 
-log "Starting Penoptes (compose: $COMPOSE)..."
+log "Starting Panoptes (compose: $COMPOSE)..."
 if [ "$BUILD" = "pull" ]; then
   # shellcheck disable=SC2086
   if ! $COMPOSE pull; then

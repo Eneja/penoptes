@@ -125,7 +125,7 @@ export function briefFontFixtures() {
     { name: 'english', html: renderBriefMagazine(english) },
     { name: 'international', html: renderBriefMagazine(international) },
     { name: 'public', html: renderBriefMagazine(english, { publicMode: true, refCode: 'ABC123' }) },
-    { name: 'share', html: renderBriefMagazine(english, { shareUrl: 'https://app.penoptes.space/api/brief/public/abc', followedCountries: ['IR', 'US'] }) },
+    { name: 'share', html: renderBriefMagazine(english, { shareUrl: 'https://app.panoptes.space/api/brief/public/abc', followedCountries: ['IR', 'US'] }) },
     ...localized,
   ];
 }

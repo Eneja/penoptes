@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: Military & escalation"
 sidebarTitle: "Military & escalation"
-description: "Penoptes MCP tools for military air posture, escalation, convergence, exposure, infrastructure cascades, and alerts: parameters, freshness, examples."
+description: "Panoptes MCP tools for military air posture, escalation, convergence, exposure, infrastructure cascades, and alerts: parameters, freshness, examples."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -42,7 +42,7 @@ Military surge watch: per-theater aircraft postures (fighters, tankers, AWACS, r
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -74,7 +74,7 @@ Return the seeded theater posture assessment: for each global theater (Iran, Tai
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -105,7 +105,7 @@ Hotspot escalation scores: the 29 curated intelligence hotspots ranked on the do
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -144,7 +144,7 @@ In events mode, conflict rows are one per location, folded using coordinates rou
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -180,7 +180,7 @@ Pass `countries` to compare subsea cable exposure. Each `data.exposure` entry li
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -215,7 +215,7 @@ does not expose detailed bilateral trade rows or operator-only source health.
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -248,7 +248,7 @@ The weekly view adds `weekly.cii_movers` with up to five risers and five fallers
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -281,7 +281,7 @@ Geographic signal convergence: one-degree grid cells where protests, military fl
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -312,7 +312,7 @@ Focal-point detection: entities where news coverage and live map signals converg
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

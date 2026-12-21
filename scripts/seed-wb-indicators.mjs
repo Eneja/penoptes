@@ -91,7 +91,7 @@ async function fetchWithRetry(url, attempt = 1) {
   try {
     const resp = await fetch(url, {
       headers: {
-        'User-Agent': 'WorldMonitor-Seed/1.0 (https://penoptes.space)',
+        'User-Agent': 'WorldMonitor-Seed/1.0 (https://panoptes.space)',
         'Accept': 'application/json',
       },
       signal: AbortSignal.timeout(30_000),

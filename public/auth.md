@@ -1,13 +1,13 @@
-# Penoptes — Agent Authentication (auth.md)
+# Panoptes — Agent Authentication (auth.md)
 
-Use API keys or OAuth 2.1 to authenticate with the Penoptes API and MCP server.
+Use API keys or OAuth 2.1 to authenticate with the Panoptes API and MCP server.
 This walkthrough follows the WorkOS **auth.md** spec: <https://workos.com/auth-md>,
 in its pre-v0.2 `register_uri`/`claim_uri` form.
 
 Catalog reads are open; unauthenticated `initialize` on `/mcp` gets `401`.
 `get_sources` alone is credential- and daily-quota-free
 (10 anonymous calls/minute/IP, fail closed). Other MCP data tools need a
-signed-in account with an access code, or a guest key; Penoptes has no paid plans.
+signed-in account with an access code, or a guest key; Panoptes has no paid plans.
 
 Send a descriptive `User-Agent`, such as `mytool/1.0`. Default library values can receive a firewall 403.
 
@@ -20,7 +20,7 @@ Discover the authentication requirements:
 
    ```
    401 Unauthorized
-   WWW-Authenticate: Bearer resource_metadata="https://penoptes.space/.well-known/oauth-protected-resource/mcp"
+   WWW-Authenticate: Bearer resource_metadata="https://panoptes.space/.well-known/oauth-protected-resource/mcp"
    ```
 
 2. `GET` the document that header names (RFC 9728) → the `resource` id and
@@ -29,18 +29,18 @@ Discover the authentication requirements:
    plus the `agent_auth` block that points back here:
 
    ```json
-   { "issuer": "https://penoptes.space",
+   { "issuer": "https://panoptes.space",
      "agent_auth": {
-       "skill": "https://penoptes.space/auth.md",
-       "register_uri": "https://penoptes.space/oauth/register",
-       "claim_uri": "https://penoptes.space/oauth/authorize",
+       "skill": "https://panoptes.space/auth.md",
+       "register_uri": "https://panoptes.space/oauth/register",
+       "claim_uri": "https://panoptes.space/oauth/authorize",
        "identity_types_supported": ["anonymous"],
        "anonymous": { "credential_types_supported": ["access_token"],
-                      "claim_uri": "https://penoptes.space/oauth/authorize" } } }
+                      "claim_uri": "https://panoptes.space/oauth/authorize" } } }
    ```
 
    Metadata is per-host: `issuer` and endpoints match the origin you fetched
-   (`penoptes.space` or `api.penoptes.space`).
+   (`panoptes.space` or `api.panoptes.space`).
 
 ## Pick a method
 
@@ -68,10 +68,10 @@ POST /oauth/register  {"client_name":"My Agent","redirect_uris":["https://claude
 ```
 
 `redirect_uris` are allowlisted (hosted callbacks, loopback on any port). Or use
-a [listed](https://app.penoptes.space/docs/mcp-overview#client-id-metadata-documents)
+a [listed](https://app.panoptes.space/docs/mcp-overview#client-id-metadata-documents)
 metadata document URL as `client_id`. No secret; PKCE `S256`.
 **API keys:** self-issue or revoke them in the dashboard's API Keys settings at
-<https://app.penoptes.space/access>.
+<https://app.panoptes.space/access>.
 
 ## Claim
 
@@ -99,7 +99,7 @@ POST /mcp   Authorization: Bearer <access_token>   (or)   X-WorldMonitor-Key: <a
 ```
 
 The same credentials authorize the REST API. Catalog:
-<https://penoptes.space/.well-known/api-catalog>.
+<https://panoptes.space/.well-known/api-catalog>.
 
 ## Errors
 
@@ -116,7 +116,7 @@ The same credentials authorize the REST API. Catalog:
 - **Expiry** — access tokens last 1 hour, refresh tokens 30 days after their
   last refresh; let them lapse to de-authorize an agent.
 - **User revoke** — a signed-in user revokes an agent from the dashboard's API
-  Keys or Connected MCP Clients settings; start at <https://app.penoptes.space/access>.
+  Keys or Connected MCP Clients settings; start at <https://app.panoptes.space/access>.
   The token is then rejected with `401`
   / `invalid_grant`.
 - **Refresh rotation** — refresh tokens rotate on every use with token-family

@@ -8,7 +8,7 @@ import { exportJWK, generateKeyPair, SignJWT } from 'jose';
 
 const ISSUER = 'https://clerk.test';
 const REDIS = 'https://redis.test';
-const ORIGIN = 'https://penoptes.space';
+const ORIGIN = 'https://panoptes.space';
 const ENV = {
   CLERK_JWT_ISSUER_DOMAIN: ISSUER,
   UPSTASH_REDIS_REST_URL: REDIS,

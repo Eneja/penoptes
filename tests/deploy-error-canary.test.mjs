@@ -144,7 +144,7 @@ describe('Axiom response boundary', () => {
     assert.equal(calls.length, 2);
     assert.equal(calls[0].url, 'https://us-east-1.aws.edge.axiom.co/v1/query/_apl?format=legacy');
     assert.equal(calls[1].url, 'https://us-east-1.aws.edge.axiom.co/v1/query/_apl?format=legacy');
-    assert.match(calls[0].init.headers['User-Agent'], /Penoptes/);
+    assert.match(calls[0].init.headers['User-Agent'], /Panoptes/);
     assert.equal(result.ok, false);
     assert.equal(result.report.alerts[0].route, ROUTE);
     assert.equal(result.report.alerts[0].currentErrors, 2_900);

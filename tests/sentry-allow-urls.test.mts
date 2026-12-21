@@ -71,7 +71,7 @@ const ALLOWLISTS: ReadonlyArray<readonly [string, RegExp[]]> = [
  *
  * The source of truth is TRUSTED_RETURN_URL_ORIGINS, not SITE_VARIANTS: Vercel
  * serves the deployment on every attached domain, so non-variant hosts like
- * `api.penoptes.space` render the real dashboard too. That list already exists
+ * `api.panoptes.space` render the real dashboard too. That list already exists
  * because the identical drift broke checkout for 12 signed-in users on the API host
  * (WORLDMONITOR-K7 / -Q4) and is pinned in both directions by
  * tests/checkout-return-url-origin.test.mts.
@@ -84,7 +84,7 @@ const SERVED_HOSTS = TRUSTED_RETURN_URL_ORIGINS.map((origin) => new URL(origin).
  * the web-served registry — it excludes desktop-only variants and is itself pinned
  * to vercel.json's /dashboard host rewrites by tests/deploy-config.test.mjs.
  */
-const VARIANT_HOSTS = WEB_DASHBOARD_VARIANTS.map((variant) => `${variant}.penoptes.space`);
+const VARIANT_HOSTS = WEB_DASHBOARD_VARIANTS.map((variant) => `${variant}.panoptes.space`);
 
 describe('Sentry allowUrls ingest allowlist (#6545)', () => {
   guardProBuiltOutput();
@@ -135,9 +135,9 @@ describe('Sentry allowUrls ingest allowlist (#6545)', () => {
       for (const url of [
         'https://worldmonitor-git-codex-preview-eliewm.vercel.app/assets/main-abc.js',
         'https://worldmonitor.vercel.app/assets/main-abc.js',
-        'http://penoptes.space/assets/main-abc.js',
-        'https://penoptes.space:8443/assets/main-abc.js',
-        'https://energy.penoptes.space',
+        'http://panoptes.space/assets/main-abc.js',
+        'https://panoptes.space:8443/assets/main-abc.js',
+        'https://energy.panoptes.space',
       ]) {
         assert.equal(admitsUrl(allowUrls, url), true, `${label}: ${url} must be admitted`);
       }
@@ -147,31 +147,31 @@ describe('Sentry allowUrls ingest allowlist (#6545)', () => {
   it('rejects lookalike hosts on both sides of the literal', () => {
     for (const [label, allowUrls] of ALLOWLISTS) {
       // Foreign prefix — the mandatory `https?://` keeps these out.
-      for (const host of ['evilpenoptes.space', 'notpenoptes.space', 'example.com']) {
+      for (const host of ['evilpanoptes.space', 'notpanoptes.space', 'example.com']) {
         assert.equal(admits(allowUrls, host), false, `${label}: ${host} must not be admitted`);
       }
       // Registrable-domain suffix — rejected only because the pattern is bounded
-      // after `penoptes.space`. Without that boundary every one of these was
+      // after `panoptes.space`. Without that boundary every one of these was
       // admitted, which is why the boundary is load-bearing and not cosmetic.
       for (const host of [
-        'penoptes.space.evil.com',
-        'app.penoptes.space.evil.com',
-        'energy.penoptes.space.evil.com',
-        'penoptes.spacex.io',
-        'penoptes.spacele.com',
+        'panoptes.space.evil.com',
+        'app.panoptes.space.evil.com',
+        'energy.panoptes.space.evil.com',
+        'panoptes.spacex.io',
+        'panoptes.spacele.com',
       ]) {
         assert.equal(admits(allowUrls, host), false, `${label}: suffix lookalike ${host} must not be admitted`);
       }
       // Vendor CNAMEs serve third-party scripts, not our bundle. Clerk is the
       // exception, asserted in its own case below.
-      for (const host of ['abacus.penoptes.space', 'clerk.penoptes.space.evil.com', 'evilclerk.penoptes.space']) {
+      for (const host of ['abacus.panoptes.space', 'clerk.panoptes.space.evil.com', 'evilclerk.panoptes.space']) {
         assert.equal(admits(allowUrls, host), false, `${label}: vendor host ${host} must not be admitted`);
       }
       // Nested URLs — unreachable through scriptUrl(), so asserted directly.
       // The leading `^` is what rejects these.
       for (const url of [
-        'https://evil.example/?next=https://penoptes.space/x.js',
-        'https://evil.example/#https://penoptes.space/x.js',
+        'https://evil.example/?next=https://panoptes.space/x.js',
+        'https://evil.example/#https://panoptes.space/x.js',
         'https://evil.example/?u=https://worldmonitor-git-x.vercel.app/a.js',
       ]) {
         assert.equal(admitsUrl(allowUrls, url), false, `${label}: nested URL ${url} must not be admitted`);
@@ -187,8 +187,8 @@ describe('Sentry allowUrls ingest allowlist (#6545)', () => {
     // ignoreErrors and beforeSend instead.
     for (const [label, allowUrls] of ALLOWLISTS) {
       for (const url of [
-        'https://clerk.penoptes.space/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js',
-        'https://clerk.penoptes.space/npm/@clerk/ui@1.42.4/dist/ui.browser.js',
+        'https://clerk.panoptes.space/npm/@clerk/clerk-js@6.13.0/dist/clerk.browser.js',
+        'https://clerk.panoptes.space/npm/@clerk/ui@1.42.4/dist/ui.browser.js',
       ]) {
         assert.equal(admitsUrl(allowUrls, url), true, `${label}: ${url} must be admitted`);
       }

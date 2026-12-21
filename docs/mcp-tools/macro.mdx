@@ -1,7 +1,7 @@
 ---
 title: "MCP tools: Macro & economic data"
 sidebarTitle: "Macro & economic data"
-description: "Penoptes MCP tool reference for macro indicators, FRED, Eurostat, debt and capital flows: parameters, freshness, backing API endpoints and example calls."
+description: "Panoptes MCP tool reference for macro indicators, FRED, Eurostat, debt and capital flows: parameters, freshness, backing API endpoints and example calls."
 ---
 
 Part of the [MCP Tools Reference](/mcp-tools-reference), which indexes every tool. Connection, auth, plans and errors are in the [MCP Server overview](/mcp-overview).
@@ -29,7 +29,7 @@ The default bundle covers rates, economic calendars, official China macro indica
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -94,7 +94,7 @@ The IMF maps are keyed by ISO-2 and the Eurostat maps by Eurostat geo code, so o
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -142,7 +142,7 @@ Formerly `get_tariff_trends`. A call to that old name with only the tariffs data
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
@@ -179,7 +179,7 @@ Works for any economy and any pair: pass several `country` values to compare, ad
 <CodeGroup>
 
 ```bash curl
-curl -s https://penoptes.space/mcp \
+curl -s https://panoptes.space/mcp \
   -H "X-WorldMonitor-Key: $WM_KEY" \
   -H 'Content-Type: application/json' \
   -d '{

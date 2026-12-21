@@ -44,10 +44,10 @@ export const CRISIS_REGION_IDS = Object.freeze(CRISIS_REGIONS.map((region) => re
 
 // The publisher is in the heading, the title and the description because an
 // answer engine that read only those credited a product called "Monitor the
-// Situation" and never said Penoptes.
-const H1 = 'Monitor the situation with Penoptes';
-export const TITLE = 'Monitor the Situation: Live Conflict Board | Penoptes';
-export const DESCRIPTION = `Monitoring the situation? Penoptes's free live conflict board for ${listPhrase(CRISIS_REGIONS.map((region) => regionName(region)))}, plus chokepoints and outages.`;
+// Situation" and never said Panoptes.
+const H1 = 'Monitor the situation with Panoptes';
+export const TITLE = 'Monitor the Situation: Live Conflict Board | Panoptes';
+export const DESCRIPTION = `Monitoring the situation? Panoptes's free live conflict board for ${listPhrase(CRISIS_REGIONS.map((region) => regionName(region)))}, plus chokepoints and outages.`;
 
 function regionName(region) {
   return region.id === 'europe' || region.id === 'asia' || region.id === 'africa' ? region.label : `the ${region.label}`;
@@ -72,7 +72,7 @@ function crisesByRegion(crises) {
 function coverageSentence(crises, renderName) {
   const groups = crisesByRegion(crises)
     .map(({ region, crises: members }) => `${regionName(region)} (${members.map(renderName).join(', ')})`);
-  return `Penoptes tracks ${crises.length} conflicts and crises on one live map: ${groups.join('; ')}.`;
+  return `Panoptes tracks ${crises.length} conflicts and crises on one live map: ${groups.join('; ')}.`;
 }
 
 const OBSERVATION_PERIOD_RE = /^\d{4}-\d{2}(-\d{2})?$/;
@@ -121,10 +121,10 @@ ${members.map((crisis) => renderCrisisCard(crisis, livePulse?.crises?.[crisis.sl
 const faqEntries = (crises) => Object.freeze([
   {
     question: 'Is there a website to monitor the situation?',
-    answer: 'Yes. Penoptes is a free live board of what is happening in the world now. The map and its panels need no account, and this page lists the current situations with the time each reading was taken: headlines, ' + crises.length + ' crisis trackers by region, shipping chokepoint status and internet outages.',
+    answer: 'Yes. Panoptes is a free live board of what is happening in the world now. The map and its panels need no account, and this page lists the current situations with the time each reading was taken: headlines, ' + crises.length + ' crisis trackers by region, shipping chokepoint status and internet outages.',
   },
   {
-    question: 'Which conflicts does Penoptes track?',
+    question: 'Which conflicts does Panoptes track?',
     answer: coverageSentence(crises, (crisis) => crisis.shortTitle) + ' Each tracker has a fixed country scope, a dated monthly conflict summary and a link to the same view on the live map.',
   },
   {
@@ -136,7 +136,7 @@ const faqEntries = (crises) => Object.freeze([
     answer: 'To monitor the situation is to keep watching a developing event, usually a conflict, a disaster or a market shock, as new reports arrive. The phrase spread online as a joke about people who refresh the news constantly without being able to change anything. On this page it means the readings above: each one states its source and the time it was taken.',
   },
   {
-    question: 'Is Penoptes free?',
+    question: 'Is Panoptes free?',
     answer: 'The live map and its panels are free and need no account. Alert rules and scheduled digests, which deliver to Slack, Microsoft Teams, Discord, Telegram, email, browser push or a signed webhook, need a paid plan.',
   },
 ]);
@@ -191,7 +191,7 @@ export function renderSituationPage({ baseUrl, lastmod, tpl, crises, livePulse, 
   });
   const body = `      <p class="eyebrow">Live board</p>
       <h1>${escapeHtml(H1)}</h1>
-      <p class="lede">Monitoring the situation, the joke about refreshing the news you cannot change, works better with sources. Penoptes is a free live board of what is happening in the world now: conflicts, shipping chokepoints, internet outages and breaking headlines, with the time each reading was taken. The <a ${corpusHandoffAttributes({ source: 'worldmonitor-crises', campaign: 'monitor-the-situation', destination: 'dashboard', placement: 'hub-cta-dashboard' }, escapeHtml)} href="${escapeHtml(dashboardHref)}">live map</a> shows the same data with event-level detail and needs no account.</p>
+      <p class="lede">Monitoring the situation, the joke about refreshing the news you cannot change, works better with sources. Panoptes is a free live board of what is happening in the world now: conflicts, shipping chokepoints, internet outages and breaking headlines, with the time each reading was taken. The <a ${corpusHandoffAttributes({ source: 'worldmonitor-crises', campaign: 'monitor-the-situation', destination: 'dashboard', placement: 'hub-cta-dashboard' }, escapeHtml)} href="${escapeHtml(dashboardHref)}">live map</a> shows the same data with event-level detail and needs no account.</p>
 ${renderCorpusProductHandoff({
   baseUrl,
   source: 'worldmonitor-crises',
@@ -220,7 +220,7 @@ ${sections.outages}
       <p>To monitor the situation is to keep watching a developing event, usually a conflict, a disaster or a market shock, as new reports arrive. The phrase spread online as a joke about people who refresh the news constantly without being able to change anything. This page is the version with sources: every reading above names where it came from and when it was taken, and nothing on it is a forecast.</p>
       <h2 id="faq">Questions</h2>
 ${renderFaq(faqs, escapeHtml)}
-      <p class="source">Published readings: ${escapeHtml(snapshotPath)}. Live readings replace them at request time from the Penoptes public API; a section whose source is unavailable keeps its published reading. Chokepoint scoring: <a href="/docs/methodology/chokepoints">methodology</a>. Crisis scope: <a href="https://github.com/Eneja/penoptes/blob/main/scripts/shared/crawlable-crises.json">crisis registry</a>.</p>`;
+      <p class="source">Published readings: ${escapeHtml(snapshotPath)}. Live readings replace them at request time from the Panoptes public API; a section whose source is unavailable keeps its published reading. Chokepoint scoring: <a href="/docs/methodology/chokepoints">methodology</a>. Crisis scope: <a href="https://github.com/Eneja/panoptes/blob/main/scripts/shared/crawlable-crises.json">crisis registry</a>.</p>`;
   return pageDocument({
     baseUrl,
     path: SITUATION_PAGE_PATH,

@@ -68,10 +68,10 @@ export function isClaudeCodeClient(req: Request): boolean {
  */
 export function connectInstruction(req: Request): string | null {
   if (isCodexClient(req)) {
-    return 'Run `codex mcp login worldmonitor` in a terminal, then restart Codex. A free Penoptes account works.';
+    return 'Run `codex mcp login worldmonitor` in a terminal, then restart Codex. A free Panoptes account works.';
   }
   if (isClaudeCodeClient(req)) {
-    return 'In Claude Code run /mcp, select worldmonitor and choose Authenticate. A free Penoptes account works.';
+    return 'In Claude Code run /mcp, select worldmonitor and choose Authenticate. A free Panoptes account works.';
   }
   return null;
 }
