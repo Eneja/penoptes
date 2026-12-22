@@ -153,6 +153,25 @@ export function gdeltTimestampToMs(value) {
   return gdeltSeenDateToMs(value);
 }
 
+// ActionGeo columns of the GDELT 2.0 event export. The conflict map and the
+// list-acled-events RPC drop rows without a location, so a row that carries
+// GDELT's action coordinates keeps them.
+function gdeltActionLocation(fields) {
+  const latitudeText = String(fields[56] ?? '').trim();
+  const longitudeText = String(fields[57] ?? '').trim();
+  if (!latitudeText || !longitudeText || fields[51] === '0') return {};
+  const latitude = Number(latitudeText);
+  const longitude = Number(longitudeText);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return {};
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return {};
+  if (latitude === 0 && longitude === 0) return {};
+  const locationName = String(fields[52] ?? '').trim().slice(0, 200);
+  return {
+    location: { latitude, longitude },
+    ...(locationName ? { locationName } : {}),
+  };
+}
+
 export function mapGdeltExportToConflictEvents(csv) {
   const events = [];
   const seen = new Set();
@@ -180,6 +199,7 @@ export function mapGdeltExportToConflictEvents(csv) {
       gdeltAddedAt,
       source: sourceDomain(url),
       url,
+      ...gdeltActionLocation(fields),
     });
   }
   return events;

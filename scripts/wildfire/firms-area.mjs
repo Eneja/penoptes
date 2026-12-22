@@ -49,9 +49,12 @@ const OBSERVATION_WINDOW_MS = 24 * 60 * 60 * 1_000;
 
 function mapConfidence(value) {
   switch ((value || '').toLowerCase()) {
-    case 'h': return 'FIRE_CONFIDENCE_HIGH';
-    case 'n': return 'FIRE_CONFIDENCE_NOMINAL';
-    case 'l': return 'FIRE_CONFIDENCE_LOW';
+    case 'h':
+    case 'high': return 'FIRE_CONFIDENCE_HIGH';
+    case 'n':
+    case 'nominal': return 'FIRE_CONFIDENCE_NOMINAL';
+    case 'l':
+    case 'low': return 'FIRE_CONFIDENCE_LOW';
     default: return 'FIRE_CONFIDENCE_UNSPECIFIED';
   }
 }
@@ -182,6 +185,86 @@ export async function fetchFirmsRegionSource(apiKey, regionName, bbox, source, {
     }
   }
   throw new Error(`FIRMS ${source}/${regionName} failed (${failures.join(', ')})`);
+}
+
+// NASA publishes the same near-real-time detections as global 24-hour CSV
+// files that need no MAP_KEY. They cover the whole world, so they stand in
+// for the keyed area API when no key is configured.
+export const FIRMS_PUBLIC_GLOBAL_FILES = Object.freeze([
+  { source: 'VIIRS_NOAA20_NRT', url: `${FIRMS_API_BASE_URL}/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv` },
+  { source: 'VIIRS_NOAA21_NRT', url: `${FIRMS_API_BASE_URL}/data/active_fire/noaa-21-viirs-c2/csv/J2_VIIRS_C2_Global_24h.csv` },
+  { source: 'VIIRS_SNPP_NRT', url: `${FIRMS_API_BASE_URL}/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_24h.csv` },
+  { source: 'MODIS_NRT', url: `${FIRMS_API_BASE_URL}/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv` },
+]);
+
+export async function fetchPublicFirmsGlobal({
+  fetchFn = firmsFetch,
+  logger = console,
+  now = Date.now,
+  files = FIRMS_PUBLIC_GLOBAL_FILES,
+} = {}) {
+  const seen = new Set();
+  const fireDetections = [];
+  let fulfilled = 0;
+  let failed = 0;
+  const results = await Promise.allSettled(files.map(async (file) => {
+    const response = await fetchFn(file.url, {
+      headers: { Accept: 'text/csv', 'User-Agent': CHROME_UA },
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const text = await response.text();
+    if (!/^latitude,longitude,/i.test(text.trimStart())) throw new Error('response is not a FIRMS CSV');
+    return { file, rows: parseCsv(text) };
+  }));
+  const current = now();
+  for (const [index, result] of results.entries()) {
+    if (result.status !== 'fulfilled') {
+      failed++;
+      logger.error(`  [FIRMS] public ${files[index].source}: ${result.reason?.message || result.reason}`);
+      continue;
+    }
+    fulfilled++;
+    for (const row of result.value.rows) {
+      const detectedAt = parseDetectedAt(row.acq_date || '', row.acq_time || '');
+      if (!Number.isFinite(detectedAt) || detectedAt < current - OBSERVATION_WINDOW_MS || detectedAt > current) continue;
+      const id = `${row.latitude ?? ''}-${row.longitude ?? ''}-${row.acq_date ?? ''}-${row.acq_time ?? ''}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const brightness = parseFloat(row.bright_ti4 ?? row.brightness ?? '0') || 0;
+      const frp = parseFloat(row.frp ?? '0') || 0;
+      const latitude = parseFloat(row.latitude ?? '');
+      const longitude = parseFloat(row.longitude ?? '');
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
+      const confidence = String(row.confidence || '').toLowerCase();
+      fireDetections.push({
+        id,
+        location: { latitude, longitude },
+        brightness,
+        frp,
+        confidence: mapConfidence(/^\d+$/.test(confidence)
+          ? (Number(confidence) >= 80 ? 'h' : Number(confidence) >= 30 ? 'n' : 'l')
+          : confidence),
+        satellite: row.satellite || '',
+        detectedAt,
+        region: fireRegionAt(latitude, longitude),
+        dayNight: row.daynight || '',
+        possibleExplosion: frp > 80 && brightness > 380,
+        source: 'firms',
+        kind: 'active',
+        emergency: true,
+      });
+    }
+    logger.log(`  public ${result.value.file.source}: ${result.value.rows.length} rows`);
+  }
+  return {
+    fireDetections,
+    pagination: undefined,
+    _firmsFulfilledCalls: fulfilled,
+    // The global files overlap, so one missing satellite file still leaves
+    // worldwide coverage from the others.
+    _firmsFailedCalls: fulfilled > 0 ? 0 : failed,
+  };
 }
 
 export async function fetchAllFirmsRegions(apiKey, {

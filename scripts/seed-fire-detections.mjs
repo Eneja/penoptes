@@ -32,6 +32,7 @@ import {
 } from './wildfire/bc-fire-points.mjs';
 import {
   fetchAllFirmsRegions,
+  fetchPublicFirmsGlobal,
   FIRMS_SOURCES,
 } from './wildfire/firms-area.mjs';
 import { observeWildfireSource, wildfireDiagnosticContext } from './wildfire/source-outcome.mjs';
@@ -86,18 +87,16 @@ function capCanonicalPayload(data) {
 async function fetchMergedWildfires({ runId }) {
   const apiKey = process.env.NASA_FIRMS_API_KEY || process.env.FIRMS_API_KEY || '';
   const cache = new Map();
-  // Missing config is NOT runtime degradation. Without this refusal an absent key
-  // reaches mergeWildfireSourcesWithBc, is swallowed by allSettled, and silently
-  // republishes the canonical worldwide key as Canada-only on every tick.
-  // Let a live FIRMS outage degrade; never let a misconfigured deploy do it.
-  if (!apiKey) {
-    console.error('[seed-fire-detections] NASA_FIRMS_API_KEY (or FIRMS_API_KEY) is required but not set. Refusing to run.');
-    process.exit(1);
-  }
-  console.log('  FIRMS key configured');
+  // Without a key, read NASA's public global 24-hour files, which carry the
+  // same worldwide detections. A missing key must never leave the worldwide
+  // key to the Canadian sources alone.
+  if (apiKey) console.log('  FIRMS key configured');
+  else console.log('  NASA_FIRMS_API_KEY not set; reading NASA FIRMS public global 24-hour files');
   const diagnosticContext = wildfireDiagnosticContext(runId, process.env);
   const data = await mergeWildfireSourcesWithBc({
-    fetchFirms: () => observeWildfireSource('firms', () => fetchAllFirmsRegions(apiKey, { diagnosticContext }), diagnosticContext),
+    fetchFirms: () => observeWildfireSource('firms', () => (apiKey
+      ? fetchAllFirmsRegions(apiKey, { diagnosticContext })
+      : fetchPublicFirmsGlobal()), diagnosticContext),
     fetchCwfis: () => observeWildfireSource('cwfis', async () => fetchCwfisFires({
       fetchFn: globalThis.fetch, cache,
       previousSnapshot: await readSeedSnapshot(CWFIS_SNAPSHOT_KEY),

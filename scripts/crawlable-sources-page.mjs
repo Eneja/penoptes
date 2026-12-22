@@ -431,6 +431,7 @@ const SOURCE_NAME_OVERRIDES = new Map([
   ['stats.bis.org', 'Bank for International Settlements (BIS)'],
   ['tools.cdc.gov', 'U.S. Centers for Disease Control and Prevention'],
   ['travel.state.gov', 'U.S. Department of State'],
+  ['ucdp.uu.se', 'Uppsala Conflict Data Program (UCDP)'],
   ['ucdpapi.pcr.uu.se', 'Uppsala Conflict Data Program (UCDP)'],
   ['urlhaus-api.abuse.ch', 'URLhaus'],
   ['wabi-europe-north-b-api.analysis.windows.net', 'Microsoft Power BI'],

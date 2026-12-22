@@ -15945,6 +15945,20 @@
       ]
     },
     {
+      "host": "ucdp.uu.se",
+      "provider": "ucdp.uu.se",
+      "kind": "structured",
+      "observed": true,
+      "license": "UCDP datasets are free to use with citation of the Uppsala Conflict Data Program; verify before redistribution",
+      "attribution": "Uppsala Conflict Data Program (UCDP), Georeferenced Event Dataset and GED Candidate Events Dataset — https://ucdp.uu.se/downloads/",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/ucdp-downloads.cjs"
+        }
+      ]
+    },
+    {
       "host": "ucdpapi.pcr.uu.se",
       "provider": "ucdpapi.pcr.uu.se",
       "kind": "structured",

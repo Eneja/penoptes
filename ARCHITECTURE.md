@@ -46,7 +46,7 @@ Panoptes is a real-time global intelligence dashboard built as a TypeScript sing
         │ CoinGeck│ │  FRED   │ │ FIRMS   │
         │   ...   │ │   ...   │ │   ...   │
         └─────────┘ └─────────┘ └─────────┘
-           1443 observed source hosts
+           1444 observed source hosts
 ```
 
 **Source files**: `package.json`, `vercel.json`

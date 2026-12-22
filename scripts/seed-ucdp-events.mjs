@@ -19,6 +19,7 @@ import { ucdpHistoryAfterPublish } from './_intel-history-collectors.mjs';
 // probe timeout). CJS module imported from ESM, as seed-market-quotes.mjs does
 // with scripts/shared/notification-dedup.cjs.
 import ucdpCandidate from './shared/ucdp-candidate.cjs';
+import ucdpDownloads from './shared/ucdp-downloads.cjs';
 
 const {
   withUcdpFetchDeadline,
@@ -203,7 +204,8 @@ async function main() {
   console.log(`  UCDP Token: ${ucdpToken ? maskToken(ucdpToken) : '(none — unauthenticated)'}`);
   console.log();
 
-  const fetchWindowPage = withUcdpFetchDeadline(candidateFetcher(ucdpToken));
+  // The API needs UCDP_ACCESS_TOKEN; without it the public downloads supply the same releases.
+  const fetchWindowPage = withUcdpFetchDeadline(ucdpDownloads.withUcdpDownloadFallback(candidateFetcher(ucdpToken)));
   const { version } = await discoverVersion(ucdpToken, (v, page) => fetchWindowPage(v, page));
   const nowMs = Date.now();
   console.log(`  Version: ${version}`);

@@ -3520,6 +3520,7 @@ const {
   ucdpLocatedCountry,
   hasPreciseUcdpLocation,
 } = require('./shared/ucdp-candidate.cjs');
+const { withUcdpDownloadFallback } = require('./shared/ucdp-downloads.cjs');
 // The capped `events` slice for the map, the RPC and MCP. The CII reads the
 // whole window from `countryDays` instead.
 const UCDP_MAX_EVENTS = 2000; // Default capacity. The newest candidate release plus the annual floor take precedence.
@@ -3530,7 +3531,12 @@ const UCDP_POLL_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
 const UCDP_TTL_SECONDS = 86400; // 24h safety net
 const UCDP_VIOLENCE_TYPE_MAP = { 1: 'UCDP_VIOLENCE_TYPE_STATE_BASED', 2: 'UCDP_VIOLENCE_TYPE_NON_STATE', 3: 'UCDP_VIOLENCE_TYPE_ONE_SIDED' };
 
-function ucdpFetchPage(version, page, timeoutMs = 30000, query = {}) {
+// The API needs UCDP_ACCESS_TOKEN; without it the public downloads supply the same releases.
+const ucdpFetchPage = withUcdpDownloadFallback(ucdpApiFetchPage, {
+  logger: { warn: (message) => console.warn(`[UCDP]${message.replace(/^ {2}/, ' ')}`) },
+});
+
+function ucdpApiFetchPage(version, page, timeoutMs = 30000, query = {}) {
   return new Promise((resolve, reject) => {
     const pageUrl = new URL(`https://ucdpapi.pcr.uu.se/api/gedevents/${version}?pagesize=${UCDP_PAGE_SIZE}&page=${page}`);
     for (const [name, value] of Object.entries(query || {})) pageUrl.searchParams.set(name, String(value));

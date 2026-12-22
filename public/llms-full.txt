@@ -298,7 +298,7 @@ Unique layers: stock exchanges, financial centers, and central-bank and supranat
 <a id="corpus-data-sources"></a>
 ## Data Sources
 
-The live inventory currently covers 1407 attributed providers across 1443 observed source hosts. The [data-source catalog](https://app.panoptes.space/docs/data-sources) maps coverage by domain, and the [source attribution page](https://app.panoptes.space/docs/source-attribution) lists hosts and observed surfaces. The [committed attribution manifest](https://github.com/Eneja/panoptes/blob/main/shared/source-attribution-manifest.json) records license posture, required attribution, and review status, including terms-review entries.
+The live inventory currently covers 1408 attributed providers across 1444 observed source hosts. The [data-source catalog](https://app.panoptes.space/docs/data-sources) maps coverage by domain, and the [source attribution page](https://app.panoptes.space/docs/source-attribution) lists hosts and observed surfaces. The [committed attribution manifest](https://github.com/Eneja/panoptes/blob/main/shared/source-attribution-manifest.json) records license posture, required attribution, and review status, including terms-review entries.
 
 - ACLED (Armed Conflict Location & Event Data), self-hosted deployments with ACLED credentials only: Protests, riots, conflicts — 30-day window, tokenized API
 - GDELT (Global Database of Events, Language, and Tone): Geo-events, protest keywords, topic feeds
@@ -429,9 +429,9 @@ The sections below are produced by `npm run build:llms-full` from the source cat
 <a id="corpus-source-provider-directory"></a>
 ## Source provider directory
 
-Panoptes publishes 1407 named providers across 27 source catalog pages. Each linked page contains provider names, source hosts, origins and coverage in static HTML; no search or JavaScript is required.
+Panoptes publishes 1408 named providers across 27 source catalog pages. Each linked page contains provider names, source hosts, origins and coverage in static HTML; no search or JavaScript is required.
 
-- [Geopolitics & Conflict](https://app.panoptes.space/sources/geopolitics/): 49 providers.
+- [Geopolitics & Conflict](https://app.panoptes.space/sources/geopolitics/): 50 providers.
 - [Military & Strategic](https://app.panoptes.space/sources/military/): 23 providers.
 - [News & OSINT](https://app.panoptes.space/sources/news/): 60 providers.
 - [News & OSINT — page 2](https://app.panoptes.space/sources/news/page/2/): 60 providers.
