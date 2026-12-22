@@ -154,6 +154,7 @@ import type * as readouts_types from "../readouts/types.js";
 import type * as readouts_watchdog from "../readouts/watchdog.js";
 import type * as registerInterest from "../registerInterest.js";
 import type * as resendWebhookHandler from "../resendWebhookHandler.js";
+import type * as signedInAccess from "../signedInAccess.js";
 import type * as signupHealth from "../signupHealth.js";
 import type * as teamDashboards from "../teamDashboards.js";
 import type * as telegramPairingTokens from "../telegramPairingTokens.js";
@@ -313,6 +314,7 @@ declare const fullApi: ApiFromModules<{
   "readouts/watchdog": typeof readouts_watchdog;
   registerInterest: typeof registerInterest;
   resendWebhookHandler: typeof resendWebhookHandler;
+  signedInAccess: typeof signedInAccess;
   signupHealth: typeof signupHealth;
   teamDashboards: typeof teamDashboards;
   telegramPairingTokens: typeof telegramPairingTokens;
