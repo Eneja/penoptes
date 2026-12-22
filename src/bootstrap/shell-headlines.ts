@@ -48,6 +48,7 @@ const FIRST_VISIT_SOURCES: readonly string[] = ['BBC World', 'Guardian World'];
 /** Languages whose own boosted sources push a default World News source under the cap. */
 const FIRST_VISIT_SOURCES_BY_LANGUAGE: Readonly<Record<string, readonly string[]>> = {
   fr: ['BBC World'],
+  es: ['BBC World'],
 };
 
 /**

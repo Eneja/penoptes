@@ -100,7 +100,7 @@ describe('MCP upgrade attribution constants', () => {
     assert.match(nextStep, /OAuth/);
     assert.match(nextStep, /invited Panoptes account/);
     assert.match(nextStep, /get_sources/);
-    assert.ok(nextStep.indexOf('get_sources') < nextStep.indexOf('access code'), 'free paths come first');
+    assert.ok(nextStep.indexOf('get_sources') < nextStep.toLowerCase().lastIndexOf('sign in'), 'free paths come first');
   });
 
   it('the four constant-copy reasons emit exactly the three original fields', () => {

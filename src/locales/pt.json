@@ -425,8 +425,8 @@
       "shellSearchPlaceholder": "Pesquisar configurações...",
       "shellCancel": "Cancelar",
       "shellSaveClose": "Salvar e Fechar",
-      "freePanelLimit": "Plano gratuito: máx {{max}} painéis. Insira o código de acesso para ilimitado.",
-      "freeSourceLimit": "Plano gratuito: máx {{max}} fontes. Insira o código de acesso para ilimitado."
+      "freePanelLimit": "Plano gratuito: máx {{max}} painéis. Inicie sessão para ilimitado.",
+      "freeSourceLimit": "Plano gratuito: máx {{max}} fontes. Inicie sessão para ilimitado."
     }
   },
   "components": {
@@ -1780,7 +1780,7 @@
       "stageUnavailable": "Nenhum dado publicado para esta etapa",
       "withheldNote": "W sigiloso",
       "productionCaption": "Participação dos países na produção real. A camada de jazidas do mapa mostra onde estão os recursos; esta tabela mostra quem os extrai ou refina.",
-      "productionProLocked": "Insira o código de acesso para participações por país de minas e refinarias com concentração (índice de concentração de produtor) por estágio.",
+      "productionProLocked": "Inicie sessão para participações por país de minas e refinarias com concentração (índice de concentração de produtor) por estágio.",
       "navigationWarningsUnavailable": "Avisos de navegação indisponíveis. Dados de AIS e trânsito para {{total}}/{{total}}, cobertura completa para 0. A falta de avisos pode reduzir as pontuações.",
       "partialTransitCoverage": "Dados de trânsito indisponíveis para {{names}}",
       "oilPipelinesUnavailable": "Dados de oleoduto indisponíveis",
@@ -2074,7 +2074,7 @@
       "stateOk": "Atual",
       "stateStale": "Entrada desatualizada",
       "stateInsufficient": "Dados insuficientes",
-      "proLocked": "Insira o código de acesso para pontuação de vulnerabilidade de commodities"
+      "proLocked": "Inicie sessão para pontuação de vulnerabilidade de commodities"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Rastreador de Comércio do Hormuz</strong> Índices diários de remessas do WTO DataLab para o Estreito de Hormuz: petróleo bruto, GNL e fertilizante saindo do Golfo, produtos agrícolas chegando. Por volume, média de janeiro–março de 2025 = 100, apenas navios visíveis por AIS. Gráficos são diários; o status é dos comentários do WTO.",
@@ -2346,25 +2346,25 @@
       "badge": "PRO",
       "headline": "Briefings IA diários por email ou Slack",
       "tagline": "mais Panoptes Analyst, regras de alerta e MCP para Claude",
-      "cta": "Inserir código de acesso →",
+      "cta": "Entrar →",
       "dismiss": "Descartar",
       "promoBadge": "ACESSO",
-      "promoHeadline": "Acesso completo com um código de acesso",
-      "promoTagline": "Insira um código de acesso emitido por um superadministrador.",
-      "promoHeadlineYearlyOnly": "Acesso completo com um código de acesso",
-      "promoTaglineYearlyOnly": "Insira um código de acesso emitido por um superadministrador.",
-      "promoCta": "Inserir código de acesso"
+      "promoHeadline": "Acesso completo ao entrar",
+      "promoTagline": "Entrar dá acesso a todos os recursos.",
+      "promoHeadlineYearlyOnly": "Acesso completo ao entrar",
+      "promoTaglineYearlyOnly": "Entrar dá acesso a todos os recursos.",
+      "promoCta": "Entrar"
     },
     "billingState": {
-      "onHoldDesc": "Seu acesso está pausado. Insira um código de acesso para restaurá-lo.",
-      "onHoldBannerMessage": "Seu acesso está pausado. Insira um código de acesso para restaurá-lo.",
-      "updatePayment": "Inserir código de acesso",
+      "onHoldDesc": "Seu acesso está pausado. Entre para restaurar o acesso.",
+      "onHoldBannerMessage": "Seu acesso está pausado. Entre para restaurar o acesso.",
+      "updatePayment": "Entrar",
       "renewalPendingDesc": "Estamos verificando seu acesso. O acesso será restaurado automaticamente após a confirmação.",
       "refreshStatus": "Atualizar status",
-      "renewalFailedDesc": "Não foi possível verificar seu acesso. Insira um código de acesso ou entre em contato com o suporte se o problema continuar.",
-      "manageBilling": "Inserir código de acesso",
-      "lapsedDesc": "Seu acesso ao Panoptes terminou. Insira um código de acesso para recuperar o acesso.",
-      "resubscribe": "Inserir código de acesso",
+      "renewalFailedDesc": "Não foi possível verificar seu acesso. Entre ou contate o suporte se o problema persistir.",
+      "manageBilling": "Entrar",
+      "lapsedDesc": "Seu acesso ao Panoptes terminou. Entre para recuperar o acesso.",
+      "resubscribe": "Entrar",
       "billingEmailBouncedMessage": "Os e-mails de cobrança enviados para {{email}} estão sendo devolvidos. Atualize seu e-mail de cobrança para receber recibos e alertas de pagamento.",
       "fixBillingEmail": "Corrigir e-mail de cobrança",
       "billingEmailLabel": "Novo e-mail de cobrança",
@@ -2719,8 +2719,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Inicie sessão para exportar dados do painel em CSV, JSON ou PDF.",
-      "upgradeDesc": "A exportação de dados (CSV, JSON, PDF) requer um código de acesso.",
-      "upgradeCta": "Inserir código de acesso",
+      "upgradeDesc": "A exportação de dados (CSV, JSON, PDF) exige que você entre.",
+      "upgradeCta": "Entrar",
       "lockedAriaLabel": "Exportar dados — bloqueado. {{reason}}",
       "unlockedAnnouncement": "Exportação de dados desbloqueada.",
       "preparingPdf": "A preparar PDF…",
@@ -2729,7 +2729,7 @@
     "tabCap": {
       "signedOutDesc": "Os espaços de trabalho sem sessão estão limitados a {{cap}} separadores. Inicie sessão para adicionar mais.",
       "upgradeDesc": "Atingiu o limite de {{cap}} separadores do painel.",
-      "upgradeCta": "Inserir código de acesso",
+      "upgradeCta": "Entrar",
       "lockedAriaLabel": "Adicionar separador — bloqueado. {{reason}}",
       "unlockedAnnouncement": "Limite de separadores do painel removido."
     },
@@ -3117,7 +3117,7 @@
       "countryMethodLabels": "Rótulos de enquadramento: {{method}}.",
       "countryMethodNoLabels": "Rótulos de enquadramento: nenhum ainda.",
       "howBuilt": "Como esta visão é construída",
-      "upgrade": "Inserir código de acesso",
+      "upgrade": "Entrar",
       "gateDescription": "A cobertura por país faz parte do Pro. Veja como os veículos de cada país cobriram qualquer país e de onde não houve cobertura.",
       "noOutletFromRegion": "Nenhum veículo de {{region}} cobriu {{country}} neste período.",
       "intlOrganisations": "Organizações internacionais",
@@ -4668,7 +4668,7 @@
     "foodStocksHelp": "Produção USDA, oferta e distribuição de estoques de commodities em relação ao uso por ano de comercialização, com a razão mundial ao lado para contexto. As balanças alimentares do FAOSTAT fornecem produção e oferta doméstica quando Produção, Oferta e Distribuição não têm um balanço de país completo.",
     "loadingFoodStocks": "Carregando estoques de alimentos…",
     "foodStocksUnavailable": "Estoques de alimentos indisponíveis.",
-    "foodStocksProLocked": "Insira o código de acesso para a relação estoque/uso de commodities",
+    "foodStocksProLocked": "Inicie sessão para a relação estoque/uso de commodities",
     "foodStocksCommodity": "Commodity",
     "foodStocksMarketingYear": "Ano comercial",
     "foodStocksRatio": "Estoque/uso",
@@ -4686,7 +4686,7 @@
       "help": "Estrutura etária, pipeline educacional e capacidade da força de trabalho industrial de Perspectivas da População Mundial da ONU, Instituto de Estatísticas da UNESCO e Indicadores de Desenvolvimento Mundial do Banco Mundial, e ILOSTAT.",
       "loading": "Carregando dados demográficos e de força de trabalho…",
       "unavailable": "Dados demográficos e de força de trabalho indisponíveis.",
-      "proLocked": "Insira o código de acesso para dados demográficos e de força de trabalho",
+      "proLocked": "Inicie sessão para dados demográficos e de força de trabalho",
       "notAvailable": "Não disponível",
       "ageStructure": "Estrutura etária",
       "education": "Formação educacional",
@@ -4769,13 +4769,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Insira o código de acesso para dependência de fornecedores de armas e capacidade militar"
+      "proLocked": "Inicie sessão para dependência de fornecedores de armas e capacidade militar"
     },
     "intelMemory": {
       "title": "Memória de Inteligência Histórica",
       "help": "Arquivo de 180 dias de eventos notáveis de conflito, militares, energia, distúrbios, cibernéticos, marítimos, riscos naturais e aviação, com busca semântica de precedentes sob demanda.",
       "loading": "Carregando memória de inteligência histórica…",
-      "proLocked": "Insira o código de acesso para memória de inteligência histórica de 180 dias e busca de precedentes",
+      "proLocked": "Inicie sessão para memória de inteligência histórica de 180 dias e busca de precedentes",
       "unavailable": "A memória de inteligência histórica está temporariamente indisponível.",
       "retry": "Tentar novamente",
       "empty": "Nenhum evento de inteligência arquivado corresponde a este país e domínio na janela de 180 dias.",
@@ -4934,8 +4934,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Agente de widget PRO indisponível. Verifique PRO_WIDGET_KEY no servidor.",
     "preflightInvalidProKey": "Chave PRO rejeitada. Atualize wm-pro-key e recarregue.",
-    "preflightProSubscriptionRequired": "É necessário acesso. Se você acabou de inserir um código de acesso, atualize a página; caso contrário, entre em contato com o suporte.",
-    "preflightProRequired": "O Widget Builder requer acesso. Insira um código de acesso para desbloqueá-lo.",
+    "preflightProSubscriptionRequired": "O acesso é necessário. Entre para desbloqueá-lo; se você já entrou, atualize a página ou contate o suporte.",
+    "preflightProRequired": "O criador de widgets precisa de acesso. Entre para desbloqueá-lo.",
     "examples": {
       "oilGold": "Mostrar o preço do petróleo bruto versus ouro de hoje",
       "cryptoMovers": "Criar um widget para os principais movimentadores de criptomoedas nas últimas 24 horas",
@@ -4959,8 +4959,8 @@
     "lockedDesc": "Requer uma chave de licença Panoptes",
     "signInToUnlock": "Entre para desbloquear recursos premium",
     "signIn": "Entre para Desbloquear",
-    "upgradeDesc": "Insira o código de acesso para ter acesso completo à análise premium",
-    "upgradeToPro": "Inserir código de acesso",
+    "upgradeDesc": "Inicie sessão para ter acesso completo à análise premium",
+    "upgradeToPro": "Entrar",
     "features": {
       "orefSirens1": "Alertas em tempo real de mísseis e foguetes de Israel",
       "orefSirens2": "Mapeamento de zona de sirene com classificação de ameaça",
@@ -5489,8 +5489,8 @@
     "notFilteredGlobal": "Dados globais: não filtrados por país",
     "notFilteredYet": "Ainda não filtrado por país",
     "gateSignedOutDesc": "Inicie sessão para focar um separador do dashboard nos países que acompanha.",
-    "gateUpgradeDesc": "Focar uma aba em países selecionados requer um código de acesso.",
-    "gateUpgradeCta": "Inserir código de acesso",
+    "gateUpgradeDesc": "Focar uma aba em países escolhidos exige que você entre.",
+    "gateUpgradeCta": "Entrar",
     "tabButton": "Foco",
     "tabButtonTitle": "Focar este separador nos países escolhidos",
     "tabButtonTitleActive": "Editar o foco deste separador",
@@ -5611,7 +5611,7 @@
     "errOutsideWindow": "{{name}}: as datas devem estar dentro da janela de viagem.",
     "errInvalid": "O rascunho não pôde ser construído a partir desta viagem:",
     "errAuth": "Conecte-se novamente para construir o rascunho.",
-    "errUpgrade": "A avaliação da viagem requer um código de acesso.",
+    "errUpgrade": "A avaliação da viagem exige que você entre.",
     "errBusy": "Muitas solicitações. Tente novamente em um minuto.",
     "errUnavailable": "Os dados por trás do rascunho não estão disponíveis agora. Tente novamente em um minuto.",
     "errGeneric": "O rascunho não pôde ser construído. Tente novamente.",
@@ -6054,12 +6054,12 @@
       "empty": "Nenhuma configuração corresponde"
     },
     "account": {
-      "intro": "Veja seu acesso atual e insira um código de acesso.",
+      "intro": "Veja seu acesso atual e entre.",
       "planFree": "Gratuito",
       "planPremium": "Premium",
       "external": {
         "heading": "Acesso Premium",
-        "desc": "Este acesso vem de um código de acesso ou de uma chave de convidado."
+        "desc": "Este acesso vem da sua conta conectada ou de uma chave de convidado."
       },
       "checking": {
         "heading": "Verificando seu acesso…",
@@ -6068,20 +6068,20 @@
       "status": {
         "cancelScheduled": "Cancelamento agendado -- acesso até {{date}}",
         "renews": "Renovação: {{date}}",
-        "onHold": "Seu acesso está pausado. Insira um código de acesso para restaurá-lo",
+        "onHold": "Em espera -- entre para restaurar o acesso",
         "cancelled": "Cancelado -- acesso até {{date}}",
         "expired": "Expirado",
         "unknown": "Consulte Acesso para ver os detalhes do seu acesso atual.",
         "ownerManaged": "O acesso é gerenciado pelo proprietário da sua conta."
       },
-      "upgradeToBusiness": "Inserir código de acesso",
+      "upgradeToBusiness": "Entrar",
       "unavailable": {
         "heading": "Status do plano indisponível",
         "desc": "Não foi possível verificar seu plano atual. Tente novamente ou visualize os planos em uma nova aba."
       },
       "free": {
         "heading": "Panoptes Gratuito",
-        "desc": "Seu plano atual é Gratuito. Insira um código de acesso para acessar todos os painéis, análise com IA e atualização de dados prioritária."
+        "desc": "Seu plano atual é Free. Entre para ter todos os painéis, análise por IA e atualização prioritária de dados."
       },
       "portal": {
         "openFailed": "Não foi possível abrir o portal de faturamento. Permita pop-ups e tente novamente.",

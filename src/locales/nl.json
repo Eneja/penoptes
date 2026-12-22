@@ -424,8 +424,8 @@
       "shellSearchPlaceholder": "Instellingen doorzoeken...",
       "shellCancel": "Annuleren",
       "shellSaveClose": "Opslaan & Sluiten",
-      "freePanelLimit": "Gratis plan: max {{max}} panelen. Voer de toegangscode in voor onbeperkt.",
-      "freeSourceLimit": "Gratis plan: max {{max}} bronnen. Voer de toegangscode in voor onbeperkt."
+      "freePanelLimit": "Gratis plan: max {{max}} panelen. Meld u aan voor onbeperkt.",
+      "freeSourceLimit": "Gratis plan: max {{max}} bronnen. Meld u aan voor onbeperkt."
     }
   },
   "components": {
@@ -1769,7 +1769,7 @@
       "stageUnavailable": "Geen gepubliceerde cijfers voor deze fase",
       "withheldNote": "W achtergehouden",
       "productionCaption": "Landaandelen in de werkelijke productie. De kaartlaag met afzettingen toont waar grondstoffen liggen; deze tabel toont wie ze delft of raffineert.",
-      "productionProLocked": "Voer de toegangscode in voor aandelen van mijnen en raffinaderijen per land met concentratie (producentenconcentratie-index) per fase.",
+      "productionProLocked": "Meld u aan voor aandelen van mijnen en raffinaderijen per land met concentratie (producentenconcentratie-index) per fase.",
       "navigationWarningsUnavailable": "Navigatiewaarschuwingen niet beschikbaar. AIS- en doorvaartgegevens voor {{total}}/{{total}}, volledige dekking voor 0. Ontbrekende waarschuwingen kunnen de scores verlagen.",
       "partialTransitCoverage": "{{names}} transitgegevens niet beschikbaar",
       "oilPipelinesUnavailable": "Oliepijplijngegevens niet beschikbaar",
@@ -2058,7 +2058,7 @@
       "stateOk": "Actueel",
       "stateStale": "Verouderde invoer",
       "stateInsufficient": "Onvoldoende gegevens",
-      "proLocked": "Voer de toegangscode in voor scorebepaling van grondstofkwetsbaarheid"
+      "proLocked": "Meld u aan voor scorebepaling van grondstofkwetsbaarheid"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz-handelstracker</strong> WTO DataLab dagelijkse verzendingsindexen voor de Straat van Hormuz: ruwe olie, LNG en kunstmest die de Golf verlaten, landbouwproducten die aankomen. Op volume, gemiddelde januari–maart 2025 = 100, alleen AIS-zichtbare vaartuigen. Grafieken zijn dagelijks; status komt uit WTO-commentaar.",
@@ -2329,25 +2329,25 @@
       "badge": "PRO",
       "headline": "Dagelijkse AI-briefings per e-mail of Slack",
       "tagline": "plus Panoptes Analyst, waarschuwingsregels en MCP voor Claude",
-      "cta": "Toegangscode invoeren →",
+      "cta": "Aanmelden →",
       "dismiss": "Verwijderen",
       "promoBadge": "TOEGANG",
-      "promoHeadline": "Volledige toegang met een toegangscode",
-      "promoTagline": "Voer een toegangscode in die door een superbeheerder is uitgegeven.",
-      "promoHeadlineYearlyOnly": "Volledige toegang met een toegangscode",
-      "promoTaglineYearlyOnly": "Voer een toegangscode in die door een superbeheerder is uitgegeven.",
-      "promoCta": "Toegangscode invoeren"
+      "promoHeadline": "Volledige toegang na aanmelden",
+      "promoTagline": "Aanmelden geeft je toegang tot alle functies.",
+      "promoHeadlineYearlyOnly": "Volledige toegang na aanmelden",
+      "promoTaglineYearlyOnly": "Aanmelden geeft je toegang tot alle functies.",
+      "promoCta": "Aanmelden"
     },
     "billingState": {
-      "onHoldDesc": "Je toegang is gepauzeerd. Voer een toegangscode in om de toegang te herstellen.",
-      "onHoldBannerMessage": "Je toegang is gepauzeerd. Voer een toegangscode in om de toegang te herstellen.",
-      "updatePayment": "Toegangscode invoeren",
+      "onHoldDesc": "Je toegang is gepauzeerd. Meld je aan om de toegang te herstellen.",
+      "onHoldBannerMessage": "Je toegang is gepauzeerd. Meld je aan om de toegang te herstellen.",
+      "updatePayment": "Aanmelden",
       "renewalPendingDesc": "We controleren je toegang. Na bevestiging wordt de toegang automatisch hersteld.",
       "refreshStatus": "Status vernieuwen",
-      "renewalFailedDesc": "We konden je toegang niet verifiëren. Voer een toegangscode in of neem contact op met support als het probleem aanhoudt.",
-      "manageBilling": "Toegangscode invoeren",
-      "lapsedDesc": "Je Panoptes-toegang is beëindigd. Voer een toegangscode in om weer toegang te krijgen.",
-      "resubscribe": "Toegangscode invoeren",
+      "renewalFailedDesc": "We konden je toegang niet verifiëren. Meld je aan of neem contact op met support als dit probleem blijft bestaan.",
+      "manageBilling": "Aanmelden",
+      "lapsedDesc": "Je Panoptes-toegang is beëindigd. Meld je aan om weer toegang te krijgen.",
+      "resubscribe": "Aanmelden",
       "billingEmailBouncedMessage": "Factuur-e-mails naar {{email}} komen terug als onbestelbaar. Werk je factuur-e-mailadres bij zodat je bonnetjes en betaalmeldingen ontvangt.",
       "fixBillingEmail": "Factuur-e-mail corrigeren",
       "billingEmailLabel": "Nieuw factuur-e-mailadres",
@@ -2693,8 +2693,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Meld u aan om dashboardgegevens te exporteren als CSV, JSON of PDF.",
-      "upgradeDesc": "Gegevensexport (CSV, JSON, PDF) vereist een toegangscode.",
-      "upgradeCta": "Toegangscode invoeren",
+      "upgradeDesc": "Gegevensexport (CSV, JSON, PDF) vereist aanmelden.",
+      "upgradeCta": "Aanmelden",
       "lockedAriaLabel": "Gegevens exporteren — vergrendeld. {{reason}}",
       "unlockedAnnouncement": "Gegevensexport ontgrendeld.",
       "preparingPdf": "PDF voorbereiden…",
@@ -2703,7 +2703,7 @@
     "tabCap": {
       "signedOutDesc": "Werkruimten zonder aanmelding zijn beperkt tot {{cap}} dashboardtabbladen. Meld u aan om meer toe te voegen.",
       "upgradeDesc": "U heeft uw limiet van {{cap}} dashboardtabbladen bereikt.",
-      "upgradeCta": "Toegangscode invoeren",
+      "upgradeCta": "Aanmelden",
       "lockedAriaLabel": "Tabblad toevoegen — vergrendeld. {{reason}}",
       "unlockedAnnouncement": "Limiet voor dashboardtabbladen opgeheven."
     },
@@ -3090,7 +3090,7 @@
       "countryMethodLabels": "Framinglabels: {{method}}.",
       "countryMethodNoLabels": "Framinglabels: nog geen.",
       "howBuilt": "Zo is deze weergave opgebouwd",
-      "upgrade": "Toegangscode invoeren",
+      "upgrade": "Aanmelden",
       "gateDescription": "Landenberichtgeving is onderdeel van Pro. Zie hoe media uit elk land over elk land berichtten, en waar geen berichtgeving vandaan kwam.",
       "noOutletFromRegion": "Geen enkel medium uit {{region}} berichtte in deze periode over {{country}}.",
       "intlOrganisations": "Internationale organisaties",
@@ -4638,7 +4638,7 @@
     "foodStocksHelp": "USDA-productie, -aanbod en -distributie voorraden-naar-gebruik per marketingjaar, met wereldratio ter referentie. FAOSTAT Food Balances levert productie en binnenlands aanbod wanneer Productie, Aanbod en Distributie geen volledige landensaldo heeft.",
     "loadingFoodStocks": "Voedselvoorraden laden…",
     "foodStocksUnavailable": "Voedselvoorraden niet beschikbaar.",
-    "foodStocksProLocked": "Voer de toegangscode in voor de voorraad-verbruikverhouding van grondstoffen",
+    "foodStocksProLocked": "Meld u aan voor de voorraad-verbruikverhouding van grondstoffen",
     "foodStocksCommodity": "Grondstof",
     "foodStocksMarketingYear": "Handelsjaar",
     "foodStocksRatio": "Voorraad/verbruik",
@@ -4656,7 +4656,7 @@
       "help": "Leeftijdsstructuur, onderwijspijplijn en capaciteit van industrieel arbeidskrachten uit UN World Population Prospects, UNESCO Institute for Statistics en World Bank World Development Indicators, en ILOSTAT.",
       "loading": "Demografische en arbeidsgegevens laden…",
       "unavailable": "Demografische en arbeidsgegevens niet beschikbaar.",
-      "proLocked": "Voer de toegangscode in voor demografische en arbeidsgegevens",
+      "proLocked": "Meld u aan voor demografische en arbeidsgegevens",
       "notAvailable": "Niet beschikbaar",
       "ageStructure": "Leeftijdsopbouw",
       "education": "Onderwijspijplijn",
@@ -4739,13 +4739,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Voer de toegangscode in voor afhankelijkheid van wapenleveranciers en militaire capaciteit"
+      "proLocked": "Meld u aan voor afhankelijkheid van wapenleveranciers en militaire capaciteit"
     },
     "intelMemory": {
       "title": "Historisch inlichtingengeheugen",
       "help": "180-daags archief van opvallende conflicten, militaire acties, energie-, onrust-, cyber-, maritieme- en natuurrampengebeurtenissen en vliegtuigincidenten, met on-demand semantische precedentmatching.",
       "loading": "Historisch inlichtingengeheugen laden…",
-      "proLocked": "Voer de toegangscode in voor 180 dagen historisch inlichtingengeheugen en precedentzoeken",
+      "proLocked": "Meld u aan voor 180 dagen historisch inlichtingengeheugen en precedentzoeken",
       "unavailable": "Historisch inlichtingengeheugen is tijdelijk niet beschikbaar.",
       "retry": "Opnieuw proberen",
       "empty": "Geen gearchiveerde inlichtingengebeurtenissen komen overeen met dit land en domein in het 180-daagse venster.",
@@ -4904,8 +4904,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO widget-agent niet beschikbaar. Controleer PRO_WIDGET_KEY op de server.",
     "preflightInvalidProKey": "PRO-sleutel afgewezen. Werk wm-pro-key bij en herlaad.",
-    "preflightProSubscriptionRequired": "Toegang is vereist. Als je zojuist een toegangscode hebt ingevoerd, vernieuw de pagina; neem anders contact op met support.",
-    "preflightProRequired": "Widget Builder vereist toegang. Voer een toegangscode in om deze te ontgrendelen.",
+    "preflightProSubscriptionRequired": "Toegang is vereist. Meld je aan om deze te ontgrendelen; als je al bent aangemeld, vernieuw dan de pagina of neem contact op met support.",
+    "preflightProRequired": "De Widget Builder heeft toegang nodig. Meld je aan om deze te ontgrendelen.",
     "examples": {
       "oilGold": "Toon mij de prijs van ruwe olie versus goud vandaag",
       "cryptoMovers": "Maak een widget voor de belangrijkste crypto-bewegingen in de laatste 24 uur",
@@ -4929,8 +4929,8 @@
     "lockedDesc": "Vereist een Panoptes-licentiesleutel",
     "signInToUnlock": "Meld u aan om premium-functies te ontgrendelen",
     "signIn": "Aanmelden om te ontgrendelen",
-    "upgradeDesc": "Voer de toegangscode in voor volledige toegang tot premium-analyses",
-    "upgradeToPro": "Toegangscode invoeren",
+    "upgradeDesc": "Meld u aan voor volledige toegang tot premium-analyses",
+    "upgradeToPro": "Aanmelden",
     "features": {
       "orefSirens1": "Waarschuwingen voor Israëlische raketaanvallen in realtime",
       "orefSirens2": "Sirènezone-mapping met dreiging classificatie",
@@ -5459,8 +5459,8 @@
     "notFilteredGlobal": "Wereldgegevens: niet gefilterd op land",
     "notFilteredYet": "Nog niet gefilterd op land",
     "gateSignedOutDesc": "Meld u aan om een dashboardtabblad te richten op de landen waar u verslag van doet.",
-    "gateUpgradeDesc": "Een tabblad op gekozen landen richten vereist een toegangscode.",
-    "gateUpgradeCta": "Toegangscode invoeren",
+    "gateUpgradeDesc": "Een tabblad richten op gekozen landen vereist aanmelden.",
+    "gateUpgradeCta": "Aanmelden",
     "tabButton": "Focus",
     "tabButtonTitle": "Richt dit tabblad op geselecteerde landen",
     "tabButtonTitleActive": "Bewerk de focus van dit tabblad",
@@ -5575,7 +5575,7 @@
     "errOutsideWindow": "{{name}}: data moeten binnen het reisroutevenster vallen.",
     "errInvalid": "De versie kon niet uit deze reisroute worden samengesteld:",
     "errAuth": "Meld u opnieuw aan om de versie op te stellen.",
-    "errUpgrade": "De reisbeoordeling vereist een toegangscode.",
+    "errUpgrade": "De reisbeoordeling vereist aanmelden.",
     "errBusy": "Te veel verzoeken. Probeer het over een minuut opnieuw.",
     "errUnavailable": "De data achter de versie zijn momenteel niet beschikbaar. Probeer het over een minuut opnieuw.",
     "errGeneric": "De versie kon niet worden samengesteld. Probeer het opnieuw.",
@@ -6010,12 +6010,12 @@
       "empty": "Geen instellingen gevonden"
     },
     "account": {
-      "intro": "Bekijk je huidige toegang en voer een toegangscode in.",
+      "intro": "Bekijk je huidige toegang en meld je aan.",
       "planFree": "Gratis",
       "planPremium": "Premium",
       "external": {
         "heading": "Premium-toegang",
-        "desc": "Deze toegang komt van een toegangscode of een gastsleutel."
+        "desc": "Deze toegang komt van je aangemelde account of een gastsleutel."
       },
       "checking": {
         "heading": "Je toegang wordt gecontroleerd…",
@@ -6024,20 +6024,20 @@
       "status": {
         "cancelScheduled": "Annulering gepland -- toegang tot {{date}}",
         "renews": "Verlenging: {{date}}",
-        "onHold": "Je toegang is gepauzeerd. Voer een toegangscode in om de toegang te herstellen",
+        "onHold": "Gepauzeerd -- meld je aan om de toegang te herstellen",
         "cancelled": "Geannuleerd -- toegang tot {{date}}",
         "expired": "Verlopen",
         "unknown": "Bekijk Toegang voor details over je huidige toegang.",
         "ownerManaged": "De toegang wordt beheerd door de eigenaar van je account."
       },
-      "upgradeToBusiness": "Toegangscode invoeren",
+      "upgradeToBusiness": "Aanmelden",
       "unavailable": {
         "heading": "Planstatus niet beschikbaar",
         "desc": "We konden uw huidige plan niet verifiëren. Probeer opnieuw of bekijk plannen in een nieuw tabblad."
       },
       "free": {
         "heading": "Panoptes Gratis",
-        "desc": "Uw huidige plan is Gratis. Voer een toegangscode in voor alle panelen, AI-analyse en prioritaire gegevensverversing."
+        "desc": "Je huidige abonnement is Free. Meld je aan voor alle panelen, AI-analyse en prioritaire gegevensvernieuwing."
       },
       "portal": {
         "openFailed": "Kon de factureringsportal niet openen. Sta pop-ups toe en probeer opnieuw.",

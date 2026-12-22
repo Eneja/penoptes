@@ -4,6 +4,78 @@ import type { ClaimSearchFeed } from './news-catalog';
 
 export const CLAIM_SEARCH_FEEDS: ClaimSearchFeed[] = [
   {
+    "name": "Premium Times",
+    "url": "https://www.premiumtimesng.com/feed"
+  },
+  {
+    "name": "Vanguard Nigeria",
+    "url": "https://www.vanguardngr.com/feed/"
+  },
+  {
+    "name": "Channels TV",
+    "url": "https://www.channelstv.com/feed/"
+  },
+  {
+    "name": "Daily Trust",
+    "url": "https://dailytrust.com/feed/"
+  },
+  {
+    "name": "ThisDay",
+    "url": "https://www.thisdaylive.com/feed"
+  },
+  {
+    "name": "Punch Newspapers",
+    "url": "https://punchng.com/feed/"
+  },
+  {
+    "name": "Sahara Reporters",
+    "url": "https://saharareporters.com/rss.xml"
+  },
+  {
+    "name": "Nairametrics",
+    "url": "https://nairametrics.com/feed/"
+  },
+  {
+    "name": "BusinessDay Nigeria",
+    "url": "https://businessday.ng/feed/"
+  },
+  {
+    "name": "Nigerian Tribune",
+    "url": "https://tribuneonlineng.com/feed/"
+  },
+  {
+    "name": "Leadership Nigeria",
+    "url": "https://leadership.ng/feed/"
+  },
+  {
+    "name": "Legit.ng",
+    "url": "https://www.legit.ng/rss/all.rss"
+  },
+  {
+    "name": "Ripples Nigeria",
+    "url": "https://www.ripplesnigeria.com/feed/"
+  },
+  {
+    "name": "ICIR Nigeria",
+    "url": "https://www.icirnigeria.org/feed/"
+  },
+  {
+    "name": "Google News Nigeria",
+    "url": "https://news.google.com/rss/search?q=Nigeria+when:1d&hl=en-NG&gl=NG&ceid=NG:en"
+  },
+  {
+    "name": "Channels Television (YouTube)",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEXGDNclvmg6RW0vipJYsTQ"
+  },
+  {
+    "name": "Bluesky Nigeria",
+    "url": "https://app.panoptes.space/api/nigeria-social-feed?source=bluesky"
+  },
+  {
+    "name": "Mastodon #nigeria",
+    "url": "https://app.panoptes.space/api/nigeria-social-feed?source=mastodon"
+  },
+  {
     "name": "BBC World",
     "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
   },
@@ -1548,26 +1620,6 @@ export const CLAIM_SEARCH_FEEDS: ClaimSearchFeed[] = [
   {
     "name": "Jeune Afrique",
     "url": "https://www.jeuneafrique.com/feed/"
-  },
-  {
-    "name": "Premium Times",
-    "url": "https://www.premiumtimesng.com/feed"
-  },
-  {
-    "name": "Vanguard Nigeria",
-    "url": "https://www.vanguardngr.com/feed/"
-  },
-  {
-    "name": "Channels TV",
-    "url": "https://www.channelstv.com/feed/"
-  },
-  {
-    "name": "Daily Trust",
-    "url": "https://dailytrust.com/feed/"
-  },
-  {
-    "name": "ThisDay",
-    "url": "https://www.thisdaylive.com/feed"
   },
   {
     "name": "Radio Tamazuj",

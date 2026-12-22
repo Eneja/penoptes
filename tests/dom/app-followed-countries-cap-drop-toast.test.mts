@@ -125,7 +125,7 @@ describe('App followed-countries cap-drop toast', () => {
     expect(toast.getAttribute('aria-live')).toBe('polite');
     expect(toast.querySelector('.update-toast-title')?.textContent).toBe('Follow limit reached');
     expect(toast.querySelector('.update-toast-detail')?.textContent)
-      .toMatch(/^1 kept\. 2 countries were not added because accounts without an access code can follow \d+ countries\.$/);
+      .toMatch(/^1 kept\. 2 countries were not added because visitors who are not signed in can follow \d+ countries\.$/);
   });
 
   it('auto-dismisses after its timer and clears the handle', () => {

@@ -9,7 +9,7 @@ export const PUBLIC_PRODUCT_FACTS = {
     "lifecycle": "launched",
     "canonicalUrl": "https://app.panoptes.space/",
     "pricingUrl": "https://app.panoptes.space/access",
-    "primaryCtaLabel": "Enter access code"
+    "primaryCtaLabel": "Sign in"
   },
   "currency": "USD",
   "plans": [
@@ -176,14 +176,14 @@ export const PUBLIC_PRODUCT_FACTS = {
   ],
   "heroProofStats": {
     "mapLayers": 63,
-    "feeds": 990,
-    "providers": 1396,
+    "feeds": 999,
+    "providers": 1407,
     "alertOrigins": 5
   },
   "depthProofStats": {
     "mapLayers": 63,
-    "feeds": 990,
-    "providers": 1396,
+    "feeds": 999,
+    "providers": 1407,
     "alertOrigins": 5,
     "chokepoints": 13,
     "instabilityCountries": 31,
@@ -194,7 +194,7 @@ export const PUBLIC_PRODUCT_FACTS = {
     "hotspots": 29,
     "stockExchanges": 29,
     "mcpTools": 100,
-    "commands": 630,
+    "commands": 632,
     "languages": 28
   },
   "resilienceCoverage": {

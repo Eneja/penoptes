@@ -376,7 +376,7 @@ function noticeCopy(notice: DigestTrialNotice): { title: string; body: string } 
     case 'ended':
       return {
         title: 'Your Pro digest trial has ended',
-        body: `It ended on ${formatExpiryDate(notice.endsAt)}. Each account gets one trial. Enter an access code to keep the daily brief.`,
+        body: `It ended on ${formatExpiryDate(notice.endsAt)}. Each account gets one trial. Sign in to keep the daily brief.`,
       };
     case 'used':
       return {
@@ -465,12 +465,12 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
     const benefit = doc.createElement('p');
     benefit.className = 'wm-lifecycle-subtitle';
     benefit.textContent = kind === 'beat'
-      ? `Keep following ${name}. An access code lets you follow all ${FLAGSHIP_BEATS.length} beats.`
-      : `Keep following ${name}. An access code lets you follow unlimited countries.`;
+      ? `Keep following ${name}. Signing in lets you follow all ${FLAGSHIP_BEATS.length} beats.`
+      : `Keep following ${name}. Signing in lets you follow unlimited countries.`;
     const link = doc.createElement('a');
     link.className = 'wm-lifecycle-primary';
     link.href = 'https://app.panoptes.space/access';
-    link.textContent = 'Enter access code';
+    link.textContent = 'Sign in';
     link.setAttribute('data-umami-event', 'lifecycle-d0-follow-pro-click');
     section.append(benefit, link);
     offerShown = true;
@@ -575,7 +575,7 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
     labelOf: getCountryLabel,
     follow: deps.followCountry,
     action: 'country_followed',
-    capMessage: 'Without an access code, you can follow up to 3 countries.',
+    capMessage: 'Without signing in, you can follow up to 3 countries.',
     onRender: () => {
       for (const [code, opt] of countryOptions) {
         const on = followedCountries.has(code);
@@ -594,7 +594,7 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
     labelOf: (id) => getBeat(id)?.label ?? id,
     follow: deps.followBeat,
     action: 'beat_followed',
-    capMessage: `Without an access code, you can follow ${FREE_TIER_BEAT_LIMIT} beat (an access code unlocks all ${FLAGSHIP_BEATS.length}).`,
+    capMessage: `Without signing in, you can follow ${FREE_TIER_BEAT_LIMIT} beat (signing in unlocks all ${FLAGSHIP_BEATS.length}).`,
     onRender: (id) => {
       beatTagline.textContent = (id && getBeat(id)?.tagline) ?? '';
     },
@@ -717,7 +717,7 @@ function createD0FollowSection(options: D0FollowOptions, shell: OverlayShell): H
     beatsPane.hidden = !onBeats;
     countriesPane.hidden = onBeats;
     label.textContent = onBeats
-      ? `Beats (without an access code: ${FREE_TIER_BEAT_LIMIT}, an access code unlocks all ${FLAGSHIP_BEATS.length})`
+      ? `Beats (without signing in: ${FREE_TIER_BEAT_LIMIT}, signing in unlocks all ${FLAGSHIP_BEATS.length})`
       : 'Countries (free: up to 3)';
     renderFollowButton();
   };
@@ -854,7 +854,7 @@ function createTrialConfirmSection(options: TrialConfirmOptions, shell: OverlayS
       });
       proLink.setAttribute('data-lifecycle-pro-plans', '');
       proLink.setAttribute('data-umami-event', `${umamiPrefix}-trial-ended-pro`);
-      proLink.textContent = 'Enter access code';
+      proLink.textContent = 'Sign in';
       trialSection.replaceWith(proLink);
     } else {
       trialSection.remove();
@@ -1026,7 +1026,7 @@ export function mountSignupLifecycleOverlay(
   dismissBtn.className = 'wm-lifecycle-dismiss';
   dismissBtn.setAttribute('data-lifecycle-dismiss', '');
   dismissBtn.setAttribute('data-umami-event', `${umamiPrefix}-dismiss`);
-  dismissBtn.textContent = isD0 ? 'Continue without an access code' : 'Go to dashboard';
+  dismissBtn.textContent = isD0 ? 'Continue without signing in' : 'Go to dashboard';
 
   footer.append(settingsBtn, dismissBtn);
 

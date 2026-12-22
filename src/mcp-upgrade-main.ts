@@ -306,7 +306,7 @@ function showSignInView(message: string | null): void {
     'signInSubtitle',
     isCheckoutReturn
       ? 'Sign in with the Panoptes account you used for checkout to verify your Pro activation.'
-      : 'Sign in with the invited Panoptes account connected to your MCP client, then enter an access code.',
+      : 'Sign in with the invited Panoptes account connected to your MCP client, then sign in.',
   );
   showOnly('signInView');
   const msgEl = $('signInMessage');
@@ -377,7 +377,7 @@ function renderEligibleView(payload: Extract<UpgradeContextPayload, { status: 'e
     );
   }
   const btn = $('checkoutBtn') as HTMLButtonElement;
-  btn.textContent = 'Enter access code';
+  btn.textContent = 'Sign in';
   btn.disabled = false;
   $('checkoutError').hidden = true;
   showOnly('eligibleView');
@@ -485,7 +485,7 @@ function applyContextVerdict(
         'Connect an MCP client first',
         'This upgrade route is only available for accounts connected through a supported MCP client (such as Claude, Codex, or Cursor). Connect your MCP client first, or view public plans on our pricing page.',
         { label: 'Connect an MCP client', href: 'https://app.panoptes.space/docs/mcp-quickstart' },
-        { label: 'Enter access code', href: 'https://app.panoptes.space/access' },
+        { label: 'Sign in', href: 'https://app.panoptes.space/access' },
       );
       return;
     case 'ineligible_billing_state':

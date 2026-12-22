@@ -75,8 +75,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO widget agent unavailable. Check PRO_WIDGET_KEY on the server.",
     "preflightInvalidProKey": "PRO key rejected. Update wm-pro-key and reload.",
-    "preflightProSubscriptionRequired": "Access is required. If you just entered an access code, refresh the page; otherwise contact support.",
-    "preflightProRequired": "The Widget Builder needs access. Enter an access code to unlock it.",
+    "preflightProSubscriptionRequired": "Access is required. Sign in to unlock it; if you are already signed in, refresh the page or contact support.",
+    "preflightProRequired": "The Widget Builder needs access. Sign in to unlock it.",
     "examples": {
       "oilGold": "Show me today's crude oil price versus gold",
       "cryptoMovers": "Create a widget for the top crypto movers in the last 24 hours",
@@ -104,19 +104,19 @@
     "foodStocksHelp": "USDA Production, Supply and Distribution commodity stocks-to-use by marketing year, with the world ratio alongside for context. FAOSTAT Food Balances supplies production and domestic supply when Production, Supply and Distribution has no complete country balance.",
     "loadingFoodStocks": "Loading food stocks…",
     "foodStocksUnavailable": "Food stocks unavailable.",
-    "foodStocksProLocked": "Enter access code for commodity stocks-to-use",
+    "foodStocksProLocked": "Sign in for commodity stocks-to-use",
     "foodStocksCommodity": "Commodity",
     "foodStocksMarketingYear": "Marketing year",
     "foodStocksRatio": "Stocks-to-use",
     "foodStocksWorld": "World",
     "defenseIndustrialBase": {
-      "proLocked": "Enter access code for arms-supplier dependency and military capacity"
+      "proLocked": "Sign in for arms-supplier dependency and military capacity"
     },
     "intelMemory": {
       "title": "Historical Intelligence Memory",
       "help": "180-day archive of notable conflict, military, energy, unrest, cyber, maritime, natural hazard and aviation events, with on-demand semantic precedent matching.",
       "loading": "Loading historical intelligence memory…",
-      "proLocked": "Enter access code for 180-day historical intelligence memory and precedent search",
+      "proLocked": "Sign in for 180-day historical intelligence memory and precedent search",
       "unavailable": "Historical intelligence memory is temporarily unavailable.",
       "retry": "Retry",
       "empty": "No archived intelligence events match this country and domain in the 180-day window.",
@@ -151,7 +151,7 @@
       "help": "Age structure, education pipeline, and industrial workforce capacity from UN World Population Prospects, UNESCO Institute for Statistics and World Bank World Development Indicators, and ILOSTAT.",
       "loading": "Loading demographics and workforce data…",
       "unavailable": "Demographics and workforce data unavailable.",
-      "proLocked": "Enter access code for demographics and workforce data",
+      "proLocked": "Sign in for demographics and workforce data",
       "notAvailable": "Not available",
       "statusNotSupplied": "Estimate and imputation status not supplied",
       "ageStructure": "Age structure",
@@ -914,8 +914,8 @@
       "shellSearchPlaceholder": "Search settings...",
       "shellCancel": "Cancel",
       "shellSaveClose": "Save & Close",
-      "freePanelLimit": "Free plan: max {{max}} panels. Enter access code for unlimited.",
-      "freeSourceLimit": "Free plan: max {{max}} sources. Enter access code for unlimited.",
+      "freePanelLimit": "Free plan: max {{max}} panels. Sign in for unlimited.",
+      "freeSourceLimit": "Free plan: max {{max}} sources. Sign in for unlimited.",
       "validating": "Validating API keys...",
       "saved": "Settings saved",
       "failed": "Save failed: {{error}}",
@@ -1206,7 +1206,7 @@
       "stageUnavailable": "No published figures for this stage",
       "withheldNote": "W withheld",
       "productionCaption": "Country shares of actual production. The map deposits layer shows where resources sit; this table shows who mines or refines them.",
-      "productionProLocked": "Enter access code for mine and refinery country shares with concentration (producer concentration index) by stage.",
+      "productionProLocked": "Sign in for mine and refinery country shares with concentration (producer concentration index) by stage.",
       "risk": "Risk",
       "infoTooltip": "<strong>Supply Chain Monitor</strong> Global logistics and resource tracking:<ul><li><strong>Chokepoints</strong>: Maritime transit status, disruption scores, and vessel counts</li><li><strong>Shipping</strong>: Baltic Dry Index and freight rate trends</li><li><strong>Minerals</strong>: Critical mineral concentration risk (producer concentration index) and top producers</li></ul>Click a chokepoint card to expand transit history chart."
     },
@@ -2907,7 +2907,7 @@
       "stateOk": "Current",
       "stateStale": "Stale input",
       "stateInsufficient": "Insufficient data",
-      "proLocked": "Enter access code for commodity vulnerability scoring"
+      "proLocked": "Sign in for commodity vulnerability scoring"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz Trade Tracker</strong> WTO DataLab daily shipment indexes for the Strait of Hormuz: crude oil, LNG and fertilizer leaving the Gulf, farm goods arriving. By volume, Jan–Mar 2025 average = 100, AIS-visible vessels only. Charts are daily; status is from WTO commentary.",
@@ -2959,25 +2959,25 @@
       "badge": "PRO",
       "headline": "Daily AI briefs by email or Slack",
       "tagline": "plus Panoptes Analyst, alert rules and MCP for Claude",
-      "cta": "Enter access code →",
+      "cta": "Sign in →",
       "dismiss": "Dismiss",
       "promoBadge": "ACCESS",
-      "promoHeadline": "Full access with an access code",
-      "promoTagline": "Enter an access code issued by a superadmin.",
-      "promoHeadlineYearlyOnly": "Full access with an access code",
-      "promoTaglineYearlyOnly": "Enter an access code issued by a superadmin.",
-      "promoCta": "Enter access code"
+      "promoHeadline": "Full access when you sign in",
+      "promoTagline": "Signing in gives you access to every feature.",
+      "promoHeadlineYearlyOnly": "Full access when you sign in",
+      "promoTaglineYearlyOnly": "Signing in gives you access to every feature.",
+      "promoCta": "Sign in"
     },
     "billingState": {
-      "onHoldDesc": "Your access is paused. Enter an access code to restore access.",
-      "onHoldBannerMessage": "Your access is paused. Enter an access code to restore access.",
-      "updatePayment": "Enter access code",
+      "onHoldDesc": "Your access is paused. Sign in to restore access.",
+      "onHoldBannerMessage": "Your access is paused. Sign in to restore access.",
+      "updatePayment": "Sign in",
       "renewalPendingDesc": "We're checking your access. Access will be restored automatically once confirmed.",
       "refreshStatus": "Refresh Status",
-      "renewalFailedDesc": "We couldn't verify your access. Enter an access code or contact support if this persists.",
-      "manageBilling": "Enter access code",
-      "lapsedDesc": "Your Panoptes access has ended. Enter an access code to regain access.",
-      "resubscribe": "Enter access code",
+      "renewalFailedDesc": "We couldn't verify your access. Sign in or contact support if this persists.",
+      "manageBilling": "Sign in",
+      "lapsedDesc": "Your Panoptes access has ended. Sign in to regain access.",
+      "resubscribe": "Sign in",
       "billingEmailBouncedMessage": "Billing emails to {{email}} are bouncing. Update your billing email so you get receipts and payment alerts.",
       "fixBillingEmail": "Fix billing email",
       "billingEmailLabel": "New billing email",
@@ -2989,8 +2989,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Sign in to export dashboard data as CSV, JSON or PDF.",
-      "upgradeDesc": "Data export (CSV, JSON, PDF) requires an access code.",
-      "upgradeCta": "Enter access code",
+      "upgradeDesc": "Data export (CSV, JSON, PDF) requires signing in.",
+      "upgradeCta": "Sign in",
       "lockedAriaLabel": "Export data — locked. {{reason}}",
       "unlockedAnnouncement": "Data export unlocked.",
       "preparingPdf": "Preparing PDF…",
@@ -2999,7 +2999,7 @@
     "tabCap": {
       "signedOutDesc": "Signed-out workspaces are limited to {{cap}} dashboard tabs. Sign in to add more.",
       "upgradeDesc": "You've reached your limit of {{cap}} dashboard tabs.",
-      "upgradeCta": "Enter access code",
+      "upgradeCta": "Sign in",
       "lockedAriaLabel": "Add tab — locked. {{reason}}",
       "unlockedAnnouncement": "Dashboard tab limit lifted."
     },
@@ -3641,7 +3641,7 @@
       "countryMethodLabels": "Framing labels: {{method}}.",
       "countryMethodNoLabels": "Framing labels: none yet.",
       "howBuilt": "How this is built",
-      "upgrade": "Enter access code",
+      "upgrade": "Sign in",
       "gateDescription": "Country coverage is part of Pro. See how outlets in each country covered any country, and where it had no coverage.",
       "noOutletFromRegion": "No outlet from {{region}} covered {{country}} in this window.",
       "intlOrganisations": "International organisations",
@@ -4995,8 +4995,8 @@
     "lockedDesc": "Requires a Panoptes license key",
     "signInToUnlock": "Sign in to unlock premium features",
     "signIn": "Sign In to Unlock",
-    "upgradeDesc": "Enter access code for full access to premium analytics",
-    "upgradeToPro": "Enter access code",
+    "upgradeDesc": "Sign in for full access to premium analytics",
+    "upgradeToPro": "Sign in",
     "features": {
       "orefSirens1": "Real-time Israel missile & rocket alerts",
       "orefSirens2": "Siren zone mapping with threat classification",
@@ -5480,8 +5480,8 @@
     "notFilteredGlobal": "Global data: not filtered by country",
     "notFilteredYet": "Not filtered by country yet",
     "gateSignedOutDesc": "Sign in to focus a dashboard tab on the countries you cover.",
-    "gateUpgradeDesc": "Focusing a tab on chosen countries requires an access code.",
-    "gateUpgradeCta": "Enter access code",
+    "gateUpgradeDesc": "Focusing a tab on chosen countries requires signing in.",
+    "gateUpgradeCta": "Sign in",
     "tabButton": "Focus",
     "tabButtonTitle": "Focus this tab on chosen countries",
     "tabButtonTitleActive": "Edit this tab's focus",
@@ -5589,7 +5589,7 @@
     "errOutsideWindow": "{{name}}: dates must fall inside the trip window.",
     "errInvalid": "The draft could not be built from this trip:",
     "errAuth": "Sign in again to build the draft.",
-    "errUpgrade": "The trip assessment requires an access code.",
+    "errUpgrade": "The trip assessment requires signing in.",
     "errBusy": "Too many requests. Try again in a minute.",
     "errUnavailable": "The data behind the draft is unavailable right now. Try again in a minute.",
     "errGeneric": "The draft could not be built. Try again.",
@@ -5989,12 +5989,12 @@
       "empty": "No settings match"
     },
     "account": {
-      "intro": "See your current access and enter an access code.",
+      "intro": "See your current access and sign in.",
       "planFree": "Free",
       "planPremium": "Premium",
       "external": {
         "heading": "Premium access",
-        "desc": "This access comes from an access code or a guest key."
+        "desc": "This access comes from your signed-in account or a guest key."
       },
       "checking": {
         "heading": "Checking your access…",
@@ -6003,13 +6003,13 @@
       "status": {
         "cancelScheduled": "Cancellation scheduled -- access until {{date}}",
         "renews": "Renews: {{date}}",
-        "onHold": "On hold -- enter an access code to restore access",
+        "onHold": "On hold -- sign in to restore access",
         "cancelled": "Cancelled -- access until {{date}}",
         "expired": "Expired",
         "unknown": "See Access for your current access details.",
         "ownerManaged": "Access is managed by your account owner."
       },
-      "upgradeToBusiness": "Enter access code",
+      "upgradeToBusiness": "Sign in",
       "switchYearly": {
         "entryLabel": "Switch to yearly",
         "offerLine": "Black Friday: {{perMonth}} a month instead of {{monthly}}, billed yearly. That is {{percent}}% less than paying monthly for your first year. Renews at {{renewal}} a year. Cancel anytime.",
@@ -6048,7 +6048,7 @@
       },
       "free": {
         "heading": "Panoptes Free",
-        "desc": "Your current plan is Free. Enter an access code for all panels, AI analysis, and priority data refresh."
+        "desc": "Your current plan is Free. Sign in for all panels, AI analysis, and priority data refresh."
       },
       "portal": {
         "openFailed": "Could not open the billing portal. Please allow pop-ups and try again.",

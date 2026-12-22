@@ -97,7 +97,7 @@ export function passExpiryReminderEmail(accessUntil: number): { subject: string;
       headline: `Your Pro ends on ${en} (UTC)`,
       bodyEn: `Your 30 days of Pro end on ${en}. They do not renew. To keep access, enter an access code on the Panoptes access page.`,
       bodyZh: `您的 Pro 将于 ${zh}（UTC）到期，不会自动续费。如需继续使用，请在 Panoptes 访问页面输入访问码。`,
-      ctaLabel: "Enter access code / 输入访问码",
+      ctaLabel: "Sign in / 登录",
       ctaHref: PRICING_URL,
     }),
   };

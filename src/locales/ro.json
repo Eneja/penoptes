@@ -200,7 +200,7 @@
     "foodStocksHelp": "Producție USDA, aprovizionare și distribuție — stocuri de mărfuri raportate la consum pe an de comercializare, cu raportul mondial alături pentru context. Balanțe alimentare FAOSTAT furnizează producție și aprovizionare internă atunci când Producție, Aprovizionare și Distribuție nu are bilanț complet pe țară.",
     "loadingFoodStocks": "Se încarcă stocurile alimentare…",
     "foodStocksUnavailable": "Nu există date despre stocurile alimentare",
-    "foodStocksProLocked": "Introduceți codul de acces pentru raporturile stoc/consum",
+    "foodStocksProLocked": "Conectați-vă pentru raporturile stoc/consum",
     "foodStocksCommodity": "Marfă",
     "foodStocksMarketingYear": "An comercial",
     "foodStocksRatio": "Stoc/consum",
@@ -218,7 +218,7 @@
       "help": "Structura pe vârste, progresie educațională și capacitate de forță de muncă industrială din UN World Population Prospects, UNESCO Institute for Statistics și World Bank World Development Indicators, și ILOSTAT.",
       "loading": "Se încarcă demografia și forța de muncă…",
       "unavailable": "Nu există date demografice disponibile",
-      "proLocked": "Introduceți codul de acces pentru demografie și forța de muncă",
+      "proLocked": "Conectați-vă pentru demografie și forța de muncă",
       "notAvailable": "Fără date",
       "ageStructure": "Structura pe vârste",
       "education": "Parcurs educațional",
@@ -301,13 +301,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Introduceți codul de acces pentru dependența de furnizorii de arme și capacitatea militară"
+      "proLocked": "Conectați-vă pentru dependența de furnizorii de arme și capacitatea militară"
     },
     "intelMemory": {
       "title": "Memorie istorică a informațiilor",
       "help": "Arhivă de 180 de zile a evenimentelor notabile de conflict, militare, energetice, tulburări civile, cibernetice, maritime, catastrofe naturale și aviatice, cu potrivire semantică a precedenților la cerere.",
       "loading": "Se încarcă memorie istorică a informațiilor…",
-      "proLocked": "Introduceți codul de acces pentru memoria istorică de 180 de zile și căutarea de precedente",
+      "proLocked": "Conectați-vă pentru memoria istorică de 180 de zile și căutarea de precedente",
       "unavailable": "Memorie istorică a informațiilor nu este disponibilă temporar.",
       "retry": "Reîncercați",
       "empty": "Niciun eveniment arhivat din informații nu se potrivește acestei țări și domeniu în perioada de 180 de zile.",
@@ -837,8 +837,8 @@
       "shellSearchPlaceholder": "Căutați setări...",
       "shellCancel": "Anulare",
       "shellSaveClose": "Salvare & Închidere",
-      "freePanelLimit": "Plan gratuit: max {{max}} panouri. Introduceți codul de acces pentru nelimitat.",
-      "freeSourceLimit": "Plan gratuit: max {{max}} surse. Introduceți codul de acces pentru nelimitat."
+      "freePanelLimit": "Plan gratuit: max {{max}} panouri. Conectați-vă pentru nelimitat.",
+      "freeSourceLimit": "Plan gratuit: max {{max}} surse. Conectați-vă pentru nelimitat."
     },
     "countryBrief": {
       "infra": {
@@ -991,7 +991,7 @@
       "stageUnavailable": "Nicio cifră publicată pentru această etapă",
       "withheldNote": "W nedivulgat",
       "productionCaption": "Ponderea fiecărei țări în producția reală. Stratul de zăcăminte de pe hartă arată unde se află resursa; acest tabel arată cine o extrage sau o rafinează.",
-      "productionProLocked": "Introduceți codul de acces pentru ponderile pe țară ale minelor și rafinăriilor cu concentrare (indice de concentrare a producătorilor) pe etapă.",
+      "productionProLocked": "Conectați-vă pentru ponderile pe țară ale minelor și rafinăriilor cu concentrare (indice de concentrare a producătorilor) pe etapă.",
       "navigationWarningsUnavailable": "Avertismentele de navigație nu sunt disponibile. Date AIS și de tranzit pentru {{total}}/{{total}}, acoperire completă pentru 0. Scorurile pot scădea din cauza avertismentelor lipsă.",
       "partialTransitCoverage": "Date de tranzit indisponibile pentru {{names}}",
       "oilPipelinesUnavailable": "Datele conductelor de petrol nu sunt disponibile",
@@ -2495,7 +2495,7 @@
       "stateOk": "Actual",
       "stateStale": "Date de intrare învechite",
       "stateInsufficient": "Date insuficiente",
-      "proLocked": "Introduceți codul de acces pentru scorurile de vulnerabilitate a mărfurilor"
+      "proLocked": "Conectați-vă pentru scorurile de vulnerabilitate a mărfurilor"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Urmăritor Comerț Hormuz</strong> indici zilnici ai expedierilor WTO DataLab pentru Strâmtoarea Hormuz: petrol brut, GNL și îngrășământ plecând din Golf, produse agricole care sosesc. După volum, media ianuarie–martie 2025 = 100, doar vase vizibile AIS. Graficele sunt zilnice; statusul provine din comentariile WTO.",
@@ -2767,25 +2767,25 @@
       "badge": "PRO",
       "headline": "Rapoarte zilnice AI prin email sau Slack",
       "tagline": "plus Panoptes Analyst, reguli de alertă și MCP pentru Claude",
-      "cta": "Introduceți codul de acces →",
+      "cta": "Conectare →",
       "dismiss": "Închide",
       "promoBadge": "ACCES",
-      "promoHeadline": "Acces complet cu un cod de acces",
-      "promoTagline": "Introduceți un cod de acces emis de un superadministrator.",
-      "promoHeadlineYearlyOnly": "Acces complet cu un cod de acces",
-      "promoTaglineYearlyOnly": "Introduceți un cod de acces emis de un superadministrator.",
-      "promoCta": "Introduceți codul de acces"
+      "promoHeadline": "Acces complet după conectare",
+      "promoTagline": "Conectarea vă oferă acces la toate funcțiile.",
+      "promoHeadlineYearlyOnly": "Acces complet după conectare",
+      "promoTaglineYearlyOnly": "Conectarea vă oferă acces la toate funcțiile.",
+      "promoCta": "Conectare"
     },
     "billingState": {
-      "onHoldDesc": "Accesul dvs. este suspendat. Introduceți un cod de acces pentru a-l restabili.",
-      "onHoldBannerMessage": "Accesul dvs. este suspendat. Introduceți un cod de acces pentru a-l restabili.",
-      "updatePayment": "Introduceți codul de acces",
+      "onHoldDesc": "Accesul dvs. este suspendat. Conectați-vă pentru a restabili accesul.",
+      "onHoldBannerMessage": "Accesul dvs. este suspendat. Conectați-vă pentru a restabili accesul.",
+      "updatePayment": "Conectare",
       "renewalPendingDesc": "Verificăm accesul dvs. Accesul va fi restabilit automat după confirmare.",
       "refreshStatus": "Actualizează starea",
-      "renewalFailedDesc": "Nu am putut verifica accesul dvs. Introduceți un cod de acces sau contactați asistența dacă problema persistă.",
-      "manageBilling": "Introduceți codul de acces",
-      "lapsedDesc": "Accesul dvs. la Panoptes s-a încheiat. Introduceți un cod de acces pentru a recăpăta accesul.",
-      "resubscribe": "Introduceți codul de acces",
+      "renewalFailedDesc": "Nu am putut verifica accesul dvs. Conectați-vă sau contactați asistența dacă problema persistă.",
+      "manageBilling": "Conectare",
+      "lapsedDesc": "Accesul dvs. la Panoptes s-a încheiat. Conectați-vă pentru a redobândi accesul.",
+      "resubscribe": "Conectare",
       "billingEmailBouncedMessage": "E-mailurile de facturare către {{email}} sunt respinse. Actualizează adresa de e-mail pentru facturare ca să primești chitanțe și alerte de plată.",
       "fixBillingEmail": "Corectează e-mailul de facturare",
       "billingEmailLabel": "E-mail de facturare nou",
@@ -3140,8 +3140,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Autentifică-te pentru a exporta datele tabloului de bord ca CSV, JSON sau PDF.",
-      "upgradeDesc": "Exportul datelor (CSV, JSON, PDF) necesită un cod de acces.",
-      "upgradeCta": "Introduceți codul de acces",
+      "upgradeDesc": "Exportul datelor (CSV, JSON, PDF) necesită conectare.",
+      "upgradeCta": "Conectare",
       "lockedAriaLabel": "Exportă date — blocat. {{reason}}",
       "unlockedAnnouncement": "Exportul de date a fost deblocat.",
       "preparingPdf": "Se pregătește PDF-ul…",
@@ -3150,7 +3150,7 @@
     "tabCap": {
       "signedOutDesc": "Spațiile de lucru fără autentificare sunt limitate la {{cap}} file. Autentifică-te pentru a adăuga mai multe.",
       "upgradeDesc": "Ai atins limita de {{cap}} file ale tabloului de bord.",
-      "upgradeCta": "Introduceți codul de acces",
+      "upgradeCta": "Conectare",
       "lockedAriaLabel": "Adaugă filă — blocat. {{reason}}",
       "unlockedAnnouncement": "Limita filelor tabloului de bord a fost ridicată."
     },
@@ -3538,7 +3538,7 @@
       "countryMethodLabels": "Etichete de încadrare: {{method}}.",
       "countryMethodNoLabels": "Etichete de încadrare: niciuna încă.",
       "howBuilt": "Cum este construită această vizualizare",
-      "upgrade": "Introduceți codul de acces",
+      "upgrade": "Conectare",
       "gateDescription": "Relatările pe țări fac parte din Pro. Vedeți cum au relatat publicațiile din fiecare țară despre orice țară și de unde au lipsit relatările.",
       "noOutletFromRegion": "Nicio publicație din {{region}} nu a relatat despre {{country}} în această perioadă.",
       "intlOrganisations": "Organizații internaționale",
@@ -4934,8 +4934,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Agentul widget PRO este indisponibil. Verifică PRO_WIDGET_KEY pe server.",
     "preflightInvalidProKey": "Cheia PRO respingă. Actualizează wm-pro-key și reîncarcă.",
-    "preflightProSubscriptionRequired": "Este necesar accesul. Dacă tocmai ai introdus un cod de acces, reîmprospătează pagina; altfel contactează suportul.",
-    "preflightProRequired": "Widget Builder necesită acces. Introduceți un cod de acces pentru a-l debloca.",
+    "preflightProSubscriptionRequired": "Este necesar acces. Conectați-vă pentru a-l debloca; dacă sunteți deja conectat, reîmprospătați pagina sau contactați asistența.",
+    "preflightProRequired": "Creatorul de widgeturi necesită acces. Conectați-vă pentru a-l debloca.",
     "examples": {
       "oilGold": "Arătați-mi prețul atual al petrolului brut în comparație cu aurul",
       "cryptoMovers": "Creați un widget pentru cei mai mari mișcători de criptomonede în ultimele 24 de ore",
@@ -4959,8 +4959,8 @@
     "lockedDesc": "Necesită o cheie de licență Panoptes",
     "signInToUnlock": "Conectați-vă pentru a debloca funcțiile premium",
     "signIn": "Conectați-vă pentru a debloca",
-    "upgradeDesc": "Introduceți codul de acces pentru acces deplin la analitica premium",
-    "upgradeToPro": "Introduceți codul de acces",
+    "upgradeDesc": "Conectați-vă pentru acces deplin la analitica premium",
+    "upgradeToPro": "Conectare",
     "features": {
       "orefSirens1": "Alerte în timp real pentru rachete și rachete Israel",
       "orefSirens2": "Hartă zonelor de sirenă cu clasificare amenințărilor",
@@ -5489,8 +5489,8 @@
     "notFilteredGlobal": "Date globale: nefiltrate după țară",
     "notFilteredYet": "Nefiltrate după țară încă",
     "gateSignedOutDesc": "Conectează-te pentru a focaliza o filă de dashboard pe țările pe care le urmărești.",
-    "gateUpgradeDesc": "Concentrarea unei file pe țările alese necesită un cod de acces.",
-    "gateUpgradeCta": "Introduceți codul de acces",
+    "gateUpgradeDesc": "Focalizarea unei file pe țările alese necesită conectare.",
+    "gateUpgradeCta": "Conectare",
     "tabButton": "Focus",
     "tabButtonTitle": "Focalizează această filă pe țările selectate",
     "tabButtonTitleActive": "Editează focusul acestei file",
@@ -5611,7 +5611,7 @@
     "errOutsideWindow": "{{name}}: datele trebuie să se încadreze în perioada călătoriei.",
     "errInvalid": "Varianta nu a putut fi construită din această călătorie:",
     "errAuth": "Conectați-vă din nou pentru a construi varianta.",
-    "errUpgrade": "Evaluarea călătoriei necesită un cod de acces.",
+    "errUpgrade": "Evaluarea călătoriei necesită conectare.",
     "errBusy": "Prea multe cereri. Încercați din nou peste un minut.",
     "errUnavailable": "Datele din spatele variantei nu sunt disponibile acum. Încercați din nou peste un minut.",
     "errGeneric": "Varianta nu a putut fi construită. Încercați din nou.",
@@ -6054,12 +6054,12 @@
       "empty": "Nicio setare nu corespunde"
     },
     "account": {
-      "intro": "Vedeți accesul dvs. actual și introduceți un cod de acces.",
+      "intro": "Vedeți accesul curent și conectați-vă.",
       "planFree": "Gratuit",
       "planPremium": "Premium",
       "external": {
         "heading": "Acces Premium",
-        "desc": "Acest acces provine dintr-un cod de acces sau dintr-o cheie de invitat."
+        "desc": "Acest acces provine din contul dvs. conectat sau dintr-o cheie de invitat."
       },
       "checking": {
         "heading": "Se verifică accesul…",
@@ -6068,20 +6068,20 @@
       "status": {
         "cancelScheduled": "Anulare programată -- acces până la {{date}}",
         "renews": "Se reînnoiește: {{date}}",
-        "onHold": "Accesul dvs. este suspendat. Introduceți un cod de acces pentru a-l restabili",
+        "onHold": "Suspendat -- conectați-vă pentru a restabili accesul",
         "cancelled": "Anulat -- acces până la {{date}}",
         "expired": "Expirat",
         "unknown": "Consultați secțiunea Acces pentru detaliile accesului actual.",
         "ownerManaged": "Accesul este gestionat de proprietarul contului dvs."
       },
-      "upgradeToBusiness": "Introduceți codul de acces",
+      "upgradeToBusiness": "Conectare",
       "unavailable": {
         "heading": "Starea planului indisponibilă",
         "desc": "Nu am putut verifica planul dvs. actual. Încercați din nou sau vizualizați planurile într-o filă nouă."
       },
       "free": {
         "heading": "Panoptes Gratuit",
-        "desc": "Planul dvs. actual este Gratuit. Introduceți un cod de acces pentru toate panourile, analiza AI și reîmprospătarea prioritară a datelor."
+        "desc": "Planul dvs. actual este Free. Conectați-vă pentru toate panourile, analiza AI și actualizarea prioritară a datelor."
       },
       "portal": {
         "openFailed": "Nu s-a putut deschide portalul de facturare. Vă rugăm să permiteți pop-up-uri și încercați din nou.",

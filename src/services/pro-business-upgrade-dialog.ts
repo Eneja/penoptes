@@ -109,7 +109,7 @@ export async function runProBusinessUpgradeFlow(options: ProBusinessUpgradeFlowO
 
   options.showDialog({
     id: DIALOG_ID,
-    title: 'Enter access code',
+    title: 'Sign in',
     body: buildUpgradePreviewBody(options.planDisplayName, preview),
     confirmLabel: 'Upgrade now',
     dismissLabel: 'Not now',

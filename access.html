@@ -46,22 +46,18 @@
 
       <div id="gate" hidden>
         <h1>Panoptes is private</h1>
-        <p>Access is by invitation. Sign in with an invited account and enter your access code, or use a guest key.</p>
+        <p>Sign in to use Panoptes. Every signed-in account has access to all features. You can also use a guest key.</p>
 
         <section id="signedOut">
           <h2>Account access</h2>
-          <p>Sign in with the email address that received your invitation.</p>
+          <p>Sign in to get access to all features.</p>
           <button type="button" id="signIn">Sign in</button>
         </section>
 
         <section id="signedIn" hidden>
-          <h2>Enter your access code</h2>
-          <p>Signed in as <span class="account" id="account"></span>.</p>
-          <form id="codeForm">
-            <label for="code">Access code</label>
-            <input id="code" name="code" autocomplete="one-time-code" spellcheck="false" placeholder="PNX-XXXX-XXXX-XXXX-XXXX" required />
-            <button type="submit" id="redeem">Activate access code</button>
-          </form>
+          <h2>Checking your access</h2>
+          <p>Signed in as <span class="account" id="account"></span>. Your signed-in account has access to all features.</p>
+          <button type="button" id="openDashboardSignedIn">Open the dashboard</button>
           <p class="msg" id="codeMsg" role="status"></p>
           <button type="button" class="link" id="signOut">Use a different account</button>
         </section>

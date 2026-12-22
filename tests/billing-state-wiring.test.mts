@@ -82,7 +82,7 @@ describe('payment-failure-banner billing-state wiring (#4771)', () => {
     // Issue #4771 AC: the on_hold payment-failure banner remains intact.
     assert.equal(
       billingState.onHoldBannerMessage,
-      'Your access is paused. Enter an access code to restore access.',
+      'Your access is paused. Sign in to restore access.',
     );
   });
 });

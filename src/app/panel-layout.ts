@@ -1824,7 +1824,6 @@ export class PanelLayoutManager implements AppModule {
       hostname: window.location.hostname,
     });
     const referenceLinksHtml = dashboardReferenceAnchorsHtml(referenceOrigin);
-    const pricingHref = `${referenceOrigin}/access`;
     const externalSiteLinksHtml = DASHBOARD_EXTERNAL_SITE_LINKS.map(({ label, href }) => (
       `<a href="${href}" target="_blank" rel="noopener">${label}</a>`
     )).join('');
@@ -1995,7 +1994,6 @@ export class PanelLayoutManager implements AppModule {
         <div class="mobile-menu-divider"></div>
         <div class="mobile-menu-footer-links">
           ${referenceLinksHtml}
-          <a href="${pricingHref}" target="_blank" rel="noopener">Enter access code</a>
           ${externalSiteLinksHtml}
         </div>
         <div class="mobile-menu-version">v${__APP_VERSION__}</div>
@@ -3659,7 +3657,7 @@ export class PanelLayoutManager implements AppModule {
       return this.ctx.unifiedSettings.open('account');
     }
     if (typeof window !== 'undefined') {
-      window.open('https://app.panoptes.space/access', '_blank', 'noopener,noreferrer');
+      window.location.assign('https://app.panoptes.space/access');
       return true;
     }
     return false;
@@ -5258,7 +5256,9 @@ export class PanelLayoutManager implements AppModule {
     this.ctx.map = new MapContainer(mapContainer, {
       zoom: this.ctx.isMobile ? 2.5 : 1.0,
       pan: { x: 0, y: 0 },
-      view: this.ctx.isMobile ? this.ctx.resolvedLocation : 'global',
+      // Nigeria focus: the full dashboard opens on Nigeria, so mobile does not
+      // start from the visitor's own region.
+      view: this.ctx.isMobile && SITE_VARIANT !== 'full' ? this.ctx.resolvedLocation : 'global',
       layers: this.ctx.mapLayers,
       timeRange: '7d',
     }, preferGlobe, {
@@ -5288,6 +5288,11 @@ export class PanelLayoutManager implements AppModule {
     });
 
     this.applyPanelSettings();
+    // Nigeria focus: open the map on Nigeria unless the URL asks for a view or position.
+    const urlState = this.ctx.initialUrlState;
+    if (SITE_VARIANT === 'full' && !urlState?.view && urlState?.lat === undefined && urlState?.lon === undefined) {
+      this.ctx.map.setCenter(9.08, 8.68, this.ctx.isMobile ? 4 : 4.5, { instant: true });
+    }
     this.applyInitialUrlState();
     // After the URL's view, so a focused tab's fit is the later command.
     this.focusMap().attachMap(this.ctx.map);

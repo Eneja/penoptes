@@ -349,6 +349,30 @@ export const SCIENCE_DEFAULT_SOURCES = [
   'ScienceDaily',
 ] as const;
 
+/** Nigerian news sources shown in the Nigeria panel. */
+export const NIGERIA_FOCUS_SOURCES = [
+  'Premium Times', 'Vanguard Nigeria', 'Channels TV', 'Daily Trust', 'ThisDay',
+  'Punch Newspapers', 'Sahara Reporters', 'Nairametrics', 'BusinessDay Nigeria',
+  'Nigerian Tribune', 'Leadership Nigeria', 'Legit.ng', 'Ripples Nigeria',
+  'ICIR Nigeria', 'Google News Nigeria',
+] as const;
+
+/** Nigerian social media sources shown in the Nigeria Social Media panel. */
+export const NIGERIA_SOCIAL_SOURCES = [
+  'Channels Television (YouTube)', 'Bluesky Nigeria', 'Mastodon #nigeria',
+] as const;
+
+/** Nigerian sources that the catalog added for the Nigeria focus. */
+const NIGERIA_FOCUS_INTRODUCED_SOURCES = [
+  'Punch Newspapers', 'Sahara Reporters', 'Nairametrics', 'BusinessDay Nigeria',
+  'Nigerian Tribune', 'Leadership Nigeria', 'Legit.ng', 'Ripples Nigeria',
+  'ICIR Nigeria', 'Google News Nigeria',
+  ...NIGERIA_SOCIAL_SOURCES,
+] as const;
+
+/** Nigerian sources that existed before the Nigeria focus but were opt-in then. */
+const NIGERIA_PREVIOUSLY_OPT_IN_SOURCES = ['Vanguard Nigeria', 'Daily Trust', 'ThisDay'] as const;
+
 /** Chronological feed introductions used to reconstruct untouched cap states. */
 export const REGIONAL_FEED_ROLLOUT_STAGES = [
   {
@@ -510,6 +534,19 @@ export const REGIONAL_FEED_ROLLOUT_STAGES = [
       ...CRISIS_FLOOR_STRATEGIC_DEFAULT_SOURCES,
     ],
   },
+  {
+    // Nigeria focus: Nigerian news and social media sources.
+    introducedNames: [...NIGERIA_FOCUS_INTRODUCED_SOURCES],
+    protectedNames: [
+      ...FRONTLINE_EUROPE_PROTECTED_SOURCES,
+      ...REGIONAL_FEED_ROLLOUT_DEFAULT_SOURCES,
+      ...CANADA_EN_DEFAULT_SOURCES,
+      ...CRISIS_FLOOR_EN_DEFAULT_SOURCES,
+      ...CRISIS_FLOOR_STRATEGIC_DEFAULT_SOURCES,
+      ...NIGERIA_FOCUS_SOURCES,
+      ...NIGERIA_SOCIAL_SOURCES,
+    ],
+  },
 ] as const;
 
 /**
@@ -616,6 +653,9 @@ export const DEFAULT_ENABLED_SOURCES: Record<string, string[]> = {
   crisis: ['CrisisWatch', 'IAEA', 'WHO', 'UNHCR'],
   energy: ['Oil & Gas', 'Nuclear Energy', 'Reuters Energy', 'Mining & Resources'],
   science: [...SCIENCE_DEFAULT_SOURCES],
+  // Nigeria focus: every Nigerian news and social media source is on by default.
+  nigeria: [...NIGERIA_FOCUS_SOURCES],
+  'nigeria-social': [...NIGERIA_SOCIAL_SOURCES],
 };
 
 export const DEFAULT_ENABLED_INTEL: string[] = [
@@ -701,6 +741,8 @@ export function computePreStrategicDefaultDisabledSources(locale?: string): stri
   const all = new Set<string>();
   for (const feeds of Object.values(FULL_FEEDS_META)) for (const feed of feeds) all.add(feed.name);
   for (const feed of INTEL_SOURCES_META) all.add(feed.name);
+  // These Nigerian sources were opt-in before the Nigeria focus enabled them.
+  for (const name of NIGERIA_PREVIOUSLY_OPT_IN_SOURCES) enabled.delete(name);
   return [...all].filter((name) => !enabled.has(name));
 }
 

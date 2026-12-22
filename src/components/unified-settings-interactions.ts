@@ -24,7 +24,7 @@ export function getPanelToggleA11yState(
     return {
       role: null,
       ariaChecked: null,
-      ariaLabel: `Enter an access code to use ${displayName}`,
+      ariaLabel: `Sign in to use ${displayName}`,
     };
   }
   return {

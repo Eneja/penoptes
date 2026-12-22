@@ -209,14 +209,14 @@ describe('free alert ladder UI (#4273)', () => {
     for (const value of ['daily', 'twice_daily', 'weekly']) {
       const opt = q<HTMLOptionElement>(container, `#usDigestMode option[value="${value}"]`);
       expect(opt.disabled, value).toBe(true);
-      expect(opt.textContent, value).toContain('(access code)');
+      expect(opt.textContent, value).toContain('(sign in)');
     }
     for (const value of ['all', 'high']) {
       const opt = q<HTMLOptionElement>(container, `#usNotifSensitivity option[value="${value}"]`);
       expect(opt.disabled, value).toBe(true);
-      expect(opt.textContent, value).toContain('(access code)');
+      expect(opt.textContent, value).toContain('(sign in)');
     }
-    expect(q(container, '#usSensitivityHint').textContent).toContain('access code');
+    expect(q(container, '#usSensitivityHint').textContent).toContain('Sign in');
   });
 
   it('presents a legacy digest-mode row as realtime instead of unlocking the cadence', async () => {
@@ -249,7 +249,7 @@ describe('free alert ladder UI (#4273)', () => {
     expect(container.querySelectorAll('#usNotifCountryPicker .us-notif-country-chip-on')).toHaveLength(3);
     const err = q(container, '#usNotifCountryPicker [data-country-error]');
     expect(err.hidden).toBe(false);
-    expect(err.textContent).toContain('access code');
+    expect(err.textContent).toContain('Sign in');
   });
 
   it('warns that alerts are paused while the free scope is empty', async () => {
@@ -640,7 +640,7 @@ describe('free alert ladder UI (#4273)', () => {
     await vi.waitFor(() => {
       expect(q<HTMLOptionElement>(container, '#usDigestMode option[value="daily"]').disabled).toBe(true);
     });
-    expect(container.querySelector('.us-notif-ladder-banner')?.textContent).toContain('Without an access code:');
+    expect(container.querySelector('.us-notif-ladder-banner')?.textContent).toContain('Without signing in:');
     expect(container.querySelector('[data-ladder-upgrade]')).not.toBeNull();
 
     gate.trialEndsAt = null;

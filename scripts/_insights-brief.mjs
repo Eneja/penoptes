@@ -160,7 +160,7 @@ export function briefUserPrompt(headline) {
 export function synthesisSystemPrompt(dateISO) {
   return `Current date: ${dateISO}.
 
-You are compiling the WORLD BRIEF from the numbered stories below. Respond with JSON ONLY (no markdown fences, no commentary):
+You are compiling the WORLD BRIEF from the numbered stories below. This brief focuses on Nigeria: lead with developments in Nigeria when the stories cover them, and cover events elsewhere after that. Stories from social media (Bluesky, Mastodon, YouTube) are unverified public posts: attribute any claim that rests only on them to the platform or account. Respond with JSON ONLY (no markdown fences, no commentary):
 {"lead": "...", "lines": [{"n": 1, "text": "..."}, ...]}
 
 Rules:

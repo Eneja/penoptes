@@ -94,7 +94,7 @@ describe('promo copy', () => {
     assert.match(promo.stripHeadline, /\{\{perMonth\}\} a month, billed yearly/);
     assert.match(promo.stripDetail, /\{\{monthlyTotal\}\} paying monthly/);
     assert.match(promo.monthlyNote, /with yearly/);
-    assert.equal(app.components.proBanner.promoHeadline, 'Full access with an access code');
+    assert.equal(app.components.proBanner.promoHeadline, 'Full access when you sign in');
     // The dashboard strip's monthly-comparison variant names the monthly price
     // its saving is measured against, in every locale and in the shell copy.
     const appLocales = readdirSync(new URL('../src/locales/', import.meta.url))
@@ -121,7 +121,7 @@ describe('promo copy', () => {
     assert.match(promo.cancelNote, /^Cancel anytime\./);
     // Cancelling stops the renewal; nothing promises money back.
     for (const value of Object.values(promo)) assert.doesNotMatch(value, /refund/i, value);
-    assert.equal(app.components.proBanner.promoTagline, 'Enter an access code issued by a superadmin.');
+    assert.equal(app.components.proBanner.promoTagline, 'Signing in gives you access to every feature.');
   });
 
   it('carries no hardcoded price or percentage', () => {

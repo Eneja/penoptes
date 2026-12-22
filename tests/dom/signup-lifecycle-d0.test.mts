@@ -134,7 +134,7 @@ describe('Signup Lifecycle D0 & ?action=start-digest-trial (#11549)', () => {
     expect(el.getAttribute('aria-modal')).toBe('true');
 
     const dismissBtn = el.querySelector<HTMLButtonElement>('[data-lifecycle-dismiss]')!;
-    expect(dismissBtn.textContent).toBe('Continue without an access code');
+    expect(dismissBtn.textContent).toBe('Continue without signing in');
     expect(dismissBtn.getAttribute('data-umami-event')).toBe('lifecycle-d0-dismiss');
 
     const uaChip = el.querySelector<HTMLButtonElement>('[data-lifecycle-country="UA"]')!;
@@ -191,12 +191,12 @@ describe('Signup Lifecycle D0 & ?action=start-digest-trial (#11549)', () => {
     expect(el.querySelector('a')).toBeNull();
     el.querySelector<HTMLButtonElement>(`[data-lifecycle-${kind}="${id}"]`)!.click();
     await flush();
-    expect(el.textContent).toContain(`Keep following ${name}. An access code lets you follow`);
+    expect(el.textContent).toContain(`Keep following ${name}. Signing in lets you follow`);
     expect(el.textContent).toContain(benefit);
     const link = el.querySelector('a')!;
     expect(link.href).toBe('https://app.panoptes.space/access');
     const monthly = productFacts.plans.find((p) => p.planKey === 'pro_monthly')!;
-    expect(link.textContent).toBe('Enter access code');
+    expect(link.textContent).toBe('Sign in');
     expect(link.textContent).not.toMatch(/\$\d/);
     expect(link.dataset.umamiEvent).toBe('lifecycle-d0-follow-pro-click');
     el.querySelector<HTMLButtonElement>('[data-lifecycle-country="US"]')!.click();

@@ -200,7 +200,7 @@
     "foodStocksHelp": "Existencias de productos USDA de Producción, Oferta y Distribución respecto al uso por año de comercialización, con la proporción mundial como referencia. Los Balances Alimentarios de FAOSTAT suministran datos de producción y oferta doméstica cuando Producción, Oferta y Distribución no tiene un balance completo por país.",
     "loadingFoodStocks": "Cargando reservas de alimentos…",
     "foodStocksUnavailable": "Reservas de alimentos no disponibles.",
-    "foodStocksProLocked": "Introduce el código de acceso para ver la relación existencias/consumo de materias primas",
+    "foodStocksProLocked": "Inicia sesión para ver la relación existencias/consumo de materias primas",
     "foodStocksCommodity": "Materia prima",
     "foodStocksMarketingYear": "Campaña comercial",
     "foodStocksRatio": "Existencias/consumo",
@@ -218,7 +218,7 @@
       "help": "Estructura de edad, línea de educación y capacidad de mano de obra industrial de Perspectivas de la Población Mundial de la ONU, Instituto de Estadística de la UNESCO e Indicadores de Desarrollo Mundial del Banco Mundial, e ILOSTAT.",
       "loading": "Cargando datos de demografía y fuerza laboral…",
       "unavailable": "Datos de demografía y fuerza laboral no disponibles.",
-      "proLocked": "Introduce el código de acceso para ver datos de demografía y fuerza laboral",
+      "proLocked": "Inicia sesión para ver datos de demografía y fuerza laboral",
       "notAvailable": "No disponible",
       "ageStructure": "Estructura por edades",
       "education": "Formación de talento",
@@ -301,13 +301,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Introduce el código de acceso para ver dependencias de proveedores de armamento y capacidad militar"
+      "proLocked": "Inicia sesión para ver dependencias de proveedores de armamento y capacidad militar"
     },
     "intelMemory": {
       "title": "Memoria de Inteligencia Histórica",
       "help": "Archivo de 180 días de eventos notables de conflicto, operaciones militares, energía, disturbios, cibernética, marítima, peligros naturales y aviación, con búsqueda de precedentes semánticos bajo demanda.",
       "loading": "Cargando memoria de inteligencia histórica…",
-      "proLocked": "Introduce el código de acceso para acceder a memoria de inteligencia histórica de 180 días y búsqueda de precedentes",
+      "proLocked": "Inicia sesión para acceder a memoria de inteligencia histórica de 180 días y búsqueda de precedentes",
       "unavailable": "La memoria de inteligencia histórica no está disponible temporalmente.",
       "retry": "Reintentar",
       "empty": "No hay eventos de inteligencia archivados que coincidan con este país y dominio en la ventana de 180 días.",
@@ -846,8 +846,8 @@
       "shellSearchPlaceholder": "Buscar configuración...",
       "shellCancel": "Cancelar",
       "shellSaveClose": "Guardar y cerrar",
-      "freePanelLimit": "Plan gratuito: máx {{max}} paneles. Introduce el código de acceso para acceso ilimitado.",
-      "freeSourceLimit": "Plan gratuito: máx {{max}} fuentes. Introduce el código de acceso para acceso ilimitado."
+      "freePanelLimit": "Plan gratuito: máx {{max}} paneles. Inicia sesión para acceso ilimitado.",
+      "freeSourceLimit": "Plan gratuito: máx {{max}} fuentes. Inicia sesión para acceso ilimitado."
     }
   },
   "components": {
@@ -979,7 +979,7 @@
       "stageUnavailable": "No hay cifras publicadas para esta etapa",
       "withheldNote": "W: dato reservado",
       "productionCaption": "Participación de cada país en la producción real. La capa de yacimientos del mapa muestra dónde están los recursos; esta tabla muestra quién los extrae o refina.",
-      "productionProLocked": "Introduce el código de acceso para obtener cuotas de minas y refinerías por país con concentración (índice de concentración de productores) por etapa.",
+      "productionProLocked": "Inicia sesión para obtener cuotas de minas y refinerías por país con concentración (índice de concentración de productores) por etapa.",
       "navigationWarningsUnavailable": "Avisos de navegación no disponibles. Datos AIS y de tránsito para {{total}}/{{total}}, cobertura completa para 0. La falta de avisos puede reducir las puntuaciones.",
       "partialTransitCoverage": "Datos de tránsito no disponibles para {{names}}",
       "oilPipelinesUnavailable": "Datos de oleoductos no disponibles",
@@ -2495,7 +2495,7 @@
       "stateOk": "Actual",
       "stateStale": "Entrada obsoleta",
       "stateInsufficient": "Datos insuficientes",
-      "proLocked": "Introduce el código de acceso para ver puntuaciones de vulnerabilidad de materias primas"
+      "proLocked": "Inicia sesión para ver puntuaciones de vulnerabilidad de materias primas"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Rastreador Comercial del Hormuz</strong> Índices de envíos diarios de WTO DataLab para el Estrecho de Ormuz: petróleo crudo, GNL y fertilizantes saliendo del Golfo, productos agrícolas llegando. Por volumen, promedio de enero–marzo de 2025 = 100, solo buques visibles por AIS. Los gráficos son diarios; el estado proviene del comentario de la OMC.",
@@ -2767,25 +2767,25 @@
       "badge": "PRO",
       "headline": "Resúmenes diarios de IA por email o Slack",
       "tagline": "más Panoptes Analyst, reglas de alertas y MCP para Claude",
-      "cta": "Introduce el código de acceso →",
+      "cta": "Iniciar sesión →",
       "dismiss": "Descartar",
       "promoBadge": "ACCESO",
-      "promoHeadline": "Acceso completo con un código de acceso",
-      "promoTagline": "Introduce un código de acceso emitido por un superadministrador.",
-      "promoHeadlineYearlyOnly": "Acceso completo con un código de acceso",
-      "promoTaglineYearlyOnly": "Introduce un código de acceso emitido por un superadministrador.",
-      "promoCta": "Introduce el código de acceso"
+      "promoHeadline": "Acceso completo al iniciar sesión",
+      "promoTagline": "Iniciar sesión te da acceso a todas las funciones.",
+      "promoHeadlineYearlyOnly": "Acceso completo al iniciar sesión",
+      "promoTaglineYearlyOnly": "Iniciar sesión te da acceso a todas las funciones.",
+      "promoCta": "Iniciar sesión"
     },
     "billingState": {
-      "onHoldDesc": "Tu acceso está en pausa. Introduce un código de acceso para restablecerlo.",
-      "onHoldBannerMessage": "Tu acceso está en pausa. Introduce un código de acceso para restablecerlo.",
-      "updatePayment": "Introduce el código de acceso",
+      "onHoldDesc": "Tu acceso está en pausa. Inicia sesión para restaurar el acceso.",
+      "onHoldBannerMessage": "Tu acceso está en pausa. Inicia sesión para restaurar el acceso.",
+      "updatePayment": "Iniciar sesión",
       "renewalPendingDesc": "Estamos comprobando tu acceso. El acceso se restablecerá automáticamente cuando se confirme.",
       "refreshStatus": "Actualizar estado",
-      "renewalFailedDesc": "No pudimos verificar tu acceso. Introduce un código de acceso o contacta con soporte si el problema continúa.",
-      "manageBilling": "Introduce el código de acceso",
-      "lapsedDesc": "Tu acceso a Panoptes ha finalizado. Introduce un código de acceso para recuperar el acceso.",
-      "resubscribe": "Introduce el código de acceso",
+      "renewalFailedDesc": "No pudimos verificar tu acceso. Inicia sesión o contacta con soporte si el problema continúa.",
+      "manageBilling": "Iniciar sesión",
+      "lapsedDesc": "Tu acceso a Panoptes ha terminado. Inicia sesión para recuperar el acceso.",
+      "resubscribe": "Iniciar sesión",
       "billingEmailBouncedMessage": "Los correos de facturación a {{email}} están rebotando. Actualiza tu correo de facturación para recibir recibos y avisos de pago.",
       "fixBillingEmail": "Corregir correo de facturación",
       "billingEmailLabel": "Nuevo correo de facturación",
@@ -3140,8 +3140,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Inicia sesión para exportar datos del panel en CSV, JSON o PDF.",
-      "upgradeDesc": "La exportación de datos (CSV, JSON, PDF) requiere un código de acceso.",
-      "upgradeCta": "Introduce el código de acceso",
+      "upgradeDesc": "La exportación de datos (CSV, JSON, PDF) requiere iniciar sesión.",
+      "upgradeCta": "Iniciar sesión",
       "lockedAriaLabel": "Exportar datos — bloqueado. {{reason}}",
       "unlockedAnnouncement": "Exportación de datos desbloqueada.",
       "preparingPdf": "Preparando PDF…",
@@ -3150,7 +3150,7 @@
     "tabCap": {
       "signedOutDesc": "Los espacios de trabajo sin sesión están limitados a {{cap}} pestañas. Inicia sesión para agregar más.",
       "upgradeDesc": "Has alcanzado tu límite de {{cap}} pestañas del panel.",
-      "upgradeCta": "Introduce el código de acceso",
+      "upgradeCta": "Iniciar sesión",
       "lockedAriaLabel": "Agregar pestaña — bloqueado. {{reason}}",
       "unlockedAnnouncement": "Límite de pestañas del panel eliminado."
     },
@@ -3538,7 +3538,7 @@
       "countryMethodLabels": "Etiquetas de enfoque: {{method}}.",
       "countryMethodNoLabels": "Etiquetas de enfoque: ninguna todavía.",
       "howBuilt": "Cómo se construye esta vista",
-      "upgrade": "Introduce el código de acceso",
+      "upgrade": "Iniciar sesión",
       "gateDescription": "La cobertura por país es parte de Pro. Mira cómo los medios de cada país cubrieron cualquier país y de dónde no hubo cobertura.",
       "noOutletFromRegion": "Ningún medio de {{region}} cubrió {{country}} en este periodo.",
       "intlOrganisations": "Organizaciones internacionales",
@@ -4934,8 +4934,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Agente de widget PRO no disponible. Verifica PRO_WIDGET_KEY en el servidor.",
     "preflightInvalidProKey": "Clave PRO rechazada. Actualiza wm-pro-key y recarga.",
-    "preflightProSubscriptionRequired": "Se requiere acceso. Si acabas de introducir un código de acceso, actualiza la página; de lo contrario, contacta con soporte.",
-    "preflightProRequired": "El Generador de Widgets requiere acceso. Introduce un código de acceso para desbloquearlo.",
+    "preflightProSubscriptionRequired": "Se requiere acceso. Inicia sesión para desbloquearlo; si ya has iniciado sesión, actualiza la página o contacta con soporte.",
+    "preflightProRequired": "El creador de widgets necesita acceso. Inicia sesión para desbloquearlo.",
     "examples": {
       "oilGold": "Muéstrame el precio del petróleo crudo de hoy versus el oro",
       "cryptoMovers": "Crear un widget para los principales movimientos de criptomonedas en las últimas 24 horas",
@@ -4959,8 +4959,8 @@
     "lockedDesc": "Requiere una clave de licencia de Panoptes",
     "signInToUnlock": "Inicia sesión para desbloquear funciones premium",
     "signIn": "Inicia Sesión para Desbloquear",
-    "upgradeDesc": "Introduce el código de acceso para acceso completo a análisis premium",
-    "upgradeToPro": "Introduce el código de acceso",
+    "upgradeDesc": "Inicia sesión para acceso completo a análisis premium",
+    "upgradeToPro": "Iniciar sesión",
     "features": {
       "orefSirens1": "Alertas en tiempo real de misiles y cohetes de Israel",
       "orefSirens2": "Mapeo de zona de sirena con clasificación de amenazas",
@@ -5489,8 +5489,8 @@
     "notFilteredGlobal": "Datos globales: sin filtro por país",
     "notFilteredYet": "Sin filtro por país aún",
     "gateSignedOutDesc": "Inicia sesión para enfocar una pestaña del dashboard en los países que cubres.",
-    "gateUpgradeDesc": "Enfocar una pestaña en países seleccionados requiere un código de acceso.",
-    "gateUpgradeCta": "Introduce el código de acceso",
+    "gateUpgradeDesc": "Enfocar una pestaña en países elegidos requiere iniciar sesión.",
+    "gateUpgradeCta": "Iniciar sesión",
     "tabButton": "Enfoque",
     "tabButtonTitle": "Enfoca esta pestaña en los países seleccionados",
     "tabButtonTitleActive": "Edita el enfoque de esta pestaña",
@@ -5611,7 +5611,7 @@
     "errOutsideWindow": "{{name}}: las fechas deben estar dentro de la ventana del viaje.",
     "errInvalid": "No se pudo generar el borrador a partir de este viaje:",
     "errAuth": "Inicia sesión nuevamente para generar el borrador.",
-    "errUpgrade": "La evaluación del viaje requiere un código de acceso.",
+    "errUpgrade": "La evaluación del viaje requiere iniciar sesión.",
     "errBusy": "Demasiadas solicitudes. Intenta de nuevo en un minuto.",
     "errUnavailable": "Los datos detrás del borrador no están disponibles en este momento. Intenta de nuevo en un minuto.",
     "errGeneric": "No se pudo generar el borrador. Intenta de nuevo.",
@@ -6054,12 +6054,12 @@
       "empty": "Ningún ajuste coincide"
     },
     "account": {
-      "intro": "Consulta tu acceso actual e introduce un código de acceso.",
+      "intro": "Consulta tu acceso actual e inicia sesión.",
       "planFree": "Gratuito",
       "planPremium": "Premium",
       "external": {
         "heading": "Acceso Premium",
-        "desc": "Este acceso proviene de un código de acceso o de una clave de invitado."
+        "desc": "Este acceso proviene de tu cuenta con sesión iniciada o de una clave de invitado."
       },
       "checking": {
         "heading": "Comprobando tu acceso…",
@@ -6068,20 +6068,20 @@
       "status": {
         "cancelScheduled": "Cancelación programada -- acceso hasta {{date}}",
         "renews": "Se renueva: {{date}}",
-        "onHold": "Tu acceso está en pausa. Introduce un código de acceso para restablecerlo",
+        "onHold": "En pausa -- inicia sesión para restaurar el acceso",
         "cancelled": "Cancelado -- acceso hasta {{date}}",
         "expired": "Expirado",
         "unknown": "Consulta Acceso para ver los detalles de tu acceso actual.",
         "ownerManaged": "El propietario de tu cuenta gestiona el acceso."
       },
-      "upgradeToBusiness": "Introduce el código de acceso",
+      "upgradeToBusiness": "Iniciar sesión",
       "unavailable": {
         "heading": "Estado del plan no disponible",
         "desc": "No pudimos verificar tu plan actual. Intenta de nuevo o consulta los planes en una pestaña nueva."
       },
       "free": {
         "heading": "Panoptes Gratuito",
-        "desc": "Tu plan actual es Gratuito. Introduce un código de acceso para acceder a todos los paneles, análisis de IA y actualización prioritaria de datos."
+        "desc": "Tu plan actual es Free. Inicia sesión para acceder a todos los paneles, al análisis con IA y a la actualización prioritaria de datos."
       },
       "portal": {
         "openFailed": "No se pudo abrir el portal de facturación. Por favor, permite las ventanas emergentes e intenta de nuevo.",

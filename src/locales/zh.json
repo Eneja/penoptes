@@ -196,7 +196,7 @@
     "foodStocksHelp": "USDA生产、供应和分配商品库存与用量比，按营销年度计算，并附带全球比率作为参考。FAOSTAT食物平衡表在生产、供应和分配数据不完整时提供生产和国内供应数据。",
     "loadingFoodStocks": "正在加载粮食库存…",
     "foodStocksUnavailable": "粮食库存不可用。",
-    "foodStocksProLocked": "输入访问码查看农产品库存消费比",
+    "foodStocksProLocked": "登录查看农产品库存消费比",
     "foodStocksCommodity": "农产品",
     "foodStocksMarketingYear": "销售年度",
     "foodStocksRatio": "库存消费比",
@@ -214,7 +214,7 @@
       "help": "来自联合国《世界人口前景》、联合国教科文组织统计研究所和世界银行《世界发展指标》及国际劳工组织数据库的年龄结构、教育储备和产业劳动力能力。",
       "loading": "正在加载人口与劳动力数据…",
       "unavailable": "人口与劳动力数据不可用。",
-      "proLocked": "输入访问码查看人口与劳动力数据",
+      "proLocked": "登录查看人口与劳动力数据",
       "notAvailable": "暂无数据",
       "ageStructure": "年龄结构",
       "education": "教育培养",
@@ -297,13 +297,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "输入访问码以查看武器供应商依赖关系和军事能力"
+      "proLocked": "登录以查看武器供应商依赖关系和军事能力"
     },
     "intelMemory": {
       "title": "历史情报库",
       "help": "180天重要事件档案库，涵盖冲突、军事、能源、动荡、网络、海事、自然灾害和航空，支持按需语义先例匹配。",
       "loading": "正在加载历史情报库…",
-      "proLocked": "输入访问码以获得180天历史情报库和先例搜索",
+      "proLocked": "登录以获得180天历史情报库和先例搜索",
       "unavailable": "历史情报库暂时不可用。",
       "retry": "重试",
       "empty": "在180天时间窗口内，没有与该国家和领域匹配的归档情报事件。",
@@ -831,8 +831,8 @@
       "shellSearchPlaceholder": "搜索设置...",
       "shellCancel": "取消",
       "shellSaveClose": "保存并关闭",
-      "freePanelLimit": "免费计划：最多 {{max}} 个面板。输入访问码获得无限面板。",
-      "freeSourceLimit": "免费计划：最多 {{max}} 个信息源。输入访问码获得无限信息源。"
+      "freePanelLimit": "免费计划：最多 {{max}} 个面板。登录获得无限面板。",
+      "freeSourceLimit": "免费计划：最多 {{max}} 个信息源。登录获得无限信息源。"
     },
     "countryBrief": {
       "infra": {
@@ -983,7 +983,7 @@
       "stageUnavailable": "该阶段暂无公开数据",
       "withheldNote": "W 表示数据隐去",
       "productionCaption": "各国在实际产量中的份额。地图矿藏图层显示资源分布，此表显示由谁开采或冶炼。",
-      "productionProLocked": "输入访问码以获取按阶段分类的采矿和炼油厂国家份额及集中度（生产商集中度指数）。",
+      "productionProLocked": "登录以获取按阶段分类的采矿和炼油厂国家份额及集中度（生产商集中度指数）。",
       "navigationWarningsUnavailable": "无法获取航行警告。{{total}}/{{total}} 处有 AIS 和通行数据，0 处数据完整。缺少警告可能导致评分降低。",
       "partialTransitCoverage": "过境数据不可用：{{names}}",
       "oilPipelinesUnavailable": "石油管道数据不可用",
@@ -2459,7 +2459,7 @@
       "stateOk": "当前",
       "stateStale": "输入已过期",
       "stateInsufficient": "数据不足",
-      "proLocked": "输入访问码以查看商品脆弱性评分"
+      "proLocked": "登录以查看商品脆弱性评分"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>霍尔木兹贸易追踪</strong> WTO DataLab 关于霍尔木兹海峡的日货运指数：离开波斯湾的原油、液化天然气和化肥，以及抵达的农产品。按体积计，2025年1–3月平均值 = 100，仅包括 AIS 可见船舶。图表为日度数据；状态来自WTO评论。",
@@ -2729,25 +2729,25 @@
       "badge": "PRO",
       "headline": "每日AI情报摘要，通过邮件或Slack接收",
       "tagline": "另含Panoptes Analyst、告警规则和适用于Claude的MCP",
-      "cta": "输入访问码 →",
+      "cta": "登录 →",
       "dismiss": "关闭",
       "promoBadge": "访问",
-      "promoHeadline": "使用访问码获得完整访问权限",
-      "promoTagline": "输入超级管理员签发的访问码。",
-      "promoHeadlineYearlyOnly": "使用访问码获得完整访问权限",
-      "promoTaglineYearlyOnly": "输入超级管理员签发的访问码。",
-      "promoCta": "输入访问码"
+      "promoHeadline": "登录即可完整访问",
+      "promoTagline": "登录后即可使用所有功能。",
+      "promoHeadlineYearlyOnly": "登录即可完整访问",
+      "promoTaglineYearlyOnly": "登录后即可使用所有功能。",
+      "promoCta": "登录"
     },
     "billingState": {
-      "onHoldDesc": "您的访问权限已暂停。输入访问码以恢复访问权限。",
-      "onHoldBannerMessage": "您的访问权限已暂停。输入访问码以恢复访问权限。",
-      "updatePayment": "输入访问码",
+      "onHoldDesc": "您的访问已暂停。请登录以恢复访问。",
+      "onHoldBannerMessage": "您的访问已暂停。请登录以恢复访问。",
+      "updatePayment": "登录",
       "renewalPendingDesc": "我们正在检查您的访问权限。确认后，访问权限将自动恢复。",
       "refreshStatus": "刷新状态",
-      "renewalFailedDesc": "我们无法验证您的访问权限。请输入访问码；如果问题仍然存在，请联系支持团队。",
-      "manageBilling": "输入访问码",
-      "lapsedDesc": "您的 Panoptes 访问权限已结束。输入访问码以重新获得访问权限。",
-      "resubscribe": "输入访问码",
+      "renewalFailedDesc": "我们无法验证您的访问权限。如果问题仍然存在，请登录或联系支持。",
+      "manageBilling": "登录",
+      "lapsedDesc": "您的 Panoptes 访问已结束。请登录以重新获得访问权限。",
+      "resubscribe": "登录",
       "billingEmailBouncedMessage": "发送至 {{email}} 的账单邮件被退回。请更新您的账单邮箱，以便收到收据和付款提醒。",
       "fixBillingEmail": "修正账单邮箱",
       "billingEmailLabel": "新的账单邮箱",
@@ -3084,8 +3084,8 @@
     },
     "exportGate": {
       "signedOutDesc": "登录以将仪表板数据导出为 CSV、JSON 或 PDF。",
-      "upgradeDesc": "数据导出（CSV、JSON、PDF）需要访问码。",
-      "upgradeCta": "输入访问码",
+      "upgradeDesc": "数据导出（CSV、JSON、PDF）需要登录。",
+      "upgradeCta": "登录",
       "lockedAriaLabel": "导出数据 — 已锁定。{{reason}}",
       "unlockedAnnouncement": "数据导出已解锁。",
       "preparingPdf": "正在准备 PDF…",
@@ -3094,7 +3094,7 @@
     "tabCap": {
       "signedOutDesc": "未登录的工作区限制为 {{cap}} 个仪表板标签页。登录以添加更多。",
       "upgradeDesc": "您已达到 {{cap}} 个仪表板标签页的上限。",
-      "upgradeCta": "输入访问码",
+      "upgradeCta": "登录",
       "lockedAriaLabel": "添加标签页 — 已锁定。{{reason}}",
       "unlockedAnnouncement": "仪表板标签页限制已解除。"
     },
@@ -3480,7 +3480,7 @@
       "countryMethodLabels": "报道框架标注：{{method}}。",
       "countryMethodNoLabels": "报道框架标注：暂无。",
       "howBuilt": "此视图的构建方式",
-      "upgrade": "输入访问码",
+      "upgrade": "登录",
       "gateDescription": "按国家查看报道是 Pro 功能。查看各国媒体如何报道任意国家，以及哪些地方没有报道。",
       "noOutletFromRegion": "此期间没有来自{{region}}的媒体报道{{country}}。",
       "intlOrganisations": "国际组织",
@@ -4874,8 +4874,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO 小组件代理不可用。请检查服务器上的 PRO_WIDGET_KEY。",
     "preflightInvalidProKey": "PRO 密钥被拒绝。请更新 wm-pro-key 并重新加载。",
-    "preflightProSubscriptionRequired": "需要访问权限。如果您刚输入了访问码，请刷新页面；否则请联系支持。",
-    "preflightProRequired": "使用小部件生成器需要访问权限。输入访问码以解锁。",
+    "preflightProSubscriptionRequired": "需要访问权限。请登录以解锁；如果您已登录，请刷新页面或联系支持。",
+    "preflightProRequired": "小组件构建器需要访问权限。请登录以解锁。",
     "examples": {
       "oilGold": "显示今天的原油价格与黄金价格对比",
       "cryptoMovers": "为过去 24 小时内涨跌幅最大的加密货币创建小部件",
@@ -4899,8 +4899,8 @@
     "lockedDesc": "需要 Panoptes 许可证密钥",
     "signInToUnlock": "登录以解锁高级功能",
     "signIn": "登录以解锁",
-    "upgradeDesc": "输入访问码以获得完整的高级分析访问权限",
-    "upgradeToPro": "输入访问码",
+    "upgradeDesc": "登录以获得完整的高级分析访问权限",
+    "upgradeToPro": "登录",
     "features": {
       "orefSirens1": "实时以色列导弹和火箭警报",
       "orefSirens2": "警报区域地图及威胁分类",
@@ -5429,8 +5429,8 @@
     "notFilteredGlobal": "全球数据：未按国家筛选",
     "notFilteredYet": "尚未按国家筛选",
     "gateSignedOutDesc": "登录以将仪表板标签页的聚焦设置在您覆盖的国家。",
-    "gateUpgradeDesc": "将标签页聚焦到所选国家/地区需要访问码。",
-    "gateUpgradeCta": "输入访问码",
+    "gateUpgradeDesc": "将标签页聚焦于所选国家需要登录。",
+    "gateUpgradeCta": "登录",
     "tabButton": "聚焦",
     "tabButtonTitle": "将此标签页聚焦在所选国家",
     "tabButtonTitleActive": "编辑此标签页的聚焦",
@@ -5539,7 +5539,7 @@
     "errOutsideWindow": "{{name}}：日期必须在行程窗口内。",
     "errInvalid": "无法从此行程生成初稿：",
     "errAuth": "重新登录以生成初稿。",
-    "errUpgrade": "行程评估需要访问码。",
+    "errUpgrade": "行程评估需要登录。",
     "errBusy": "请求过于频繁。请在一分钟后重试。",
     "errUnavailable": "初稿背后的数据暂时不可用。请在一分钟后重试。",
     "errGeneric": "初稿生成失败。请重试。",
@@ -5966,12 +5966,12 @@
       "empty": "没有匹配的设置"
     },
     "account": {
-      "intro": "查看您当前的访问权限并输入访问码。",
+      "intro": "查看您当前的访问权限并登录。",
       "planFree": "免费版",
       "planPremium": "高级版",
       "external": {
         "heading": "高级版访问权限",
-        "desc": "此访问权限来自访问码或访客密钥。"
+        "desc": "此访问权限来自您已登录的账户或访客密钥。"
       },
       "checking": {
         "heading": "正在检查您的访问权限…",
@@ -5980,20 +5980,20 @@
       "status": {
         "cancelScheduled": "已计划取消 -- 访问权限保留至 {{date}}",
         "renews": "续订时间：{{date}}",
-        "onHold": "您的访问权限已暂停。输入访问码以恢复访问权限",
+        "onHold": "暂停中 -- 请登录以恢复访问",
         "cancelled": "已取消 -- 访问权限保留至 {{date}}",
         "expired": "已过期",
         "unknown": "请在“访问”中查看当前访问权限的详情。",
         "ownerManaged": "访问权限由您的账户所有者管理。"
       },
-      "upgradeToBusiness": "输入访问码",
+      "upgradeToBusiness": "登录",
       "unavailable": {
         "heading": "套餐状态不可用",
         "desc": "我们无法验证您的当前套餐。请重试或在新标签页中查看套餐。"
       },
       "free": {
         "heading": "Panoptes 免费版",
-        "desc": "您当前的套餐是免费版。输入访问码以获取全部面板、AI 分析和优先级数据刷新。"
+        "desc": "您当前的方案是 Free。登录即可使用所有面板、AI 分析和优先数据更新。"
       },
       "portal": {
         "openFailed": "无法打开计费门户。请允许弹出窗口并重试。",

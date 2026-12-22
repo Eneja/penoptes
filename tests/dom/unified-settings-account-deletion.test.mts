@@ -261,7 +261,7 @@ describe('UnifiedSettings account card', () => {
     expect(page.hidden).toBe(false);
     expect(page.querySelector('.billing-settings-intro h3')?.textContent).toBe('Access');
     expect(page.querySelector('.billing-settings-intro p')?.textContent)
-      .toBe('See your current access and enter an access code.');
+      .toBe('See your current access and sign in.');
     expect(page.querySelector('[data-account-deletion]')).not.toBeNull();
   });
 });

@@ -53,8 +53,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO widget agent nije dostupan. Provjeri PRO_WIDGET_KEY na serveru.",
     "preflightInvalidProKey": "PRO ključ odbijen. Ažuriraj wm-pro-key i ponovno učitaj.",
-    "preflightProSubscriptionRequired": "Potreban je pristup. Ako si upravo unio pristupni kod, osvježi stranicu; inače kontaktiraj podršku.",
-    "preflightProRequired": "Widget Builder zahtijeva pristup. Unesi pristupni kod kako bi ga otključao.",
+    "preflightProSubscriptionRequired": "Potreban je pristup. Prijavite se kako biste ga otključali; ako ste već prijavljeni, osvježite stranicu ili se obratite podršci.",
+    "preflightProRequired": "Alat za izradu widgeta treba pristup. Prijavite se kako biste ga otključali.",
     "examples": {
       "oilGold": "Prikaži mi cijenu sirove nafte naspram zlata za danas",
       "cryptoMovers": "Kreiraj widget za najbolje kriptovalutne pokrete u zadnjih 24 sata",
@@ -269,7 +269,7 @@
     "foodStocksHelp": "USDA Production, Supply and Distribution rezerve roba prema omjeru zaliha i korištenja po godini tržišta, sa svjetskim omjerom kao referencom. FAOSTAT Food Balances daje proizvodnju i domaću ponudu kada Production, Supply and Distribution nema kompletan popis zemlje.",
     "loadingFoodStocks": "Učitavanje zaliha hrane…",
     "foodStocksUnavailable": "Nema dostupnih podataka o zalihama hrane",
-    "foodStocksProLocked": "Unesite pristupni kod za omjere zaliha i potrošnje",
+    "foodStocksProLocked": "Prijavite se za omjere zaliha i potrošnje",
     "foodStocksCommodity": "Roba",
     "foodStocksMarketingYear": "Tržišna godina",
     "foodStocksRatio": "Zalihe/potrošnja",
@@ -287,7 +287,7 @@
       "help": "Starosna struktura, obrazovna dinamika i kapacitet industrijskog radnog kontingenta prema UN World Population Prospects, UNESCO Institute for Statistics, World Bank World Development Indicators i ILOSTAT.",
       "loading": "Učitavanje demografije i radne snage…",
       "unavailable": "Nema dostupnih demografskih podataka",
-      "proLocked": "Unesite pristupni kod za demografiju i radnu snagu",
+      "proLocked": "Prijavite se za demografiju i radnu snagu",
       "notAvailable": "Nema podataka",
       "ageStructure": "Dobna struktura",
       "education": "Obrazovni put",
@@ -370,13 +370,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Unesite pristupni kod za ovisnost o dobavljačima oružja i vojnu sposobnost"
+      "proLocked": "Prijavite se za ovisnost o dobavljačima oružja i vojnu sposobnost"
     },
     "intelMemory": {
       "title": "Arhiva povijesne obavještajne analize",
       "help": "Arhiva od 180 dana značajnih događaja vezanih uz konflikt, vojsku, energiju, nemire, kibernetiku, pomorstvo, prirodne katastrofe i zrakoplovstvo, s odgovarajućom semantičkom pretraživanjem prethodnih slučajeva.",
       "loading": "Učitavanje arhive povijesne obavještajne analize…",
-      "proLocked": "Unesite pristupni kod za arhivu od 180 dana i pretragu prethodnih slučajeva",
+      "proLocked": "Prijavite se za arhivu od 180 dana i pretragu prethodnih slučajeva",
       "unavailable": "Arhiva povijesne obavještajne analize nije dostupna.",
       "retry": "Pokušaj ponovno",
       "empty": "Nema arhiviranih obavještajnih događaja koji se podudaraju s tom zemljom i domenom u prozoru od 180 dana.",
@@ -871,8 +871,8 @@
       "shellSearchPlaceholder": "Pretraži postavke...",
       "shellCancel": "Odustani",
       "shellSaveClose": "Spremi i zatvori",
-      "freePanelLimit": "Besplatni plan: maks {{max}} panela. Unesite pristupni kod za neograničeno.",
-      "freeSourceLimit": "Besplatni plan: maks {{max}} izvora. Unesite pristupni kod za neograničeno.",
+      "freePanelLimit": "Besplatni plan: maks {{max}} panela. Prijavite se za neograničeno.",
+      "freeSourceLimit": "Besplatni plan: maks {{max}} izvora. Prijavite se za neograničeno.",
       "validating": "Provjera API ključeva...",
       "saved": "Postavke spremljene",
       "failed": "Spremanje neuspješno: {{error}}",
@@ -1101,7 +1101,7 @@
       "stageUnavailable": "Za ovu fazu nema objavljenog podatka",
       "withheldNote": "W neobjavljeno",
       "productionCaption": "Udio svake zemlje u stvarnoj proizvodnji. Sloj nalazišta na karti pokazuje gdje je resurs; ova tablica pokazuje tko ga vadi ili rafinira.",
-      "productionProLocked": "Unesite pristupni kod za udio rudnika i rafinerija po zemlji s koncentracijom (indeks koncentracije proizvođača) po fazi.",
+      "productionProLocked": "Prijavite se za udio rudnika i rafinerija po zemlji s koncentracijom (indeks koncentracije proizvođača) po fazi.",
       "navigationWarningsUnavailable": "Navigacijska upozorenja nisu dostupna. Podaci o AIS-u i prolasku za {{total}}/{{total}}, potpuna pokrivenost za 0. Ocjene mogu pasti zbog nedostatka upozorenja.",
       "partialTransitCoverage": "Podaci o tranzitu nedostupni: {{names}}",
       "oilPipelinesUnavailable": "Podaci o naftovodima nisu dostupni",
@@ -2787,7 +2787,7 @@
       "stateOk": "Trenutačno",
       "stateStale": "Zastarjeli ulaz",
       "stateInsufficient": "Nedovoljno podataka",
-      "proLocked": "Unesite pristupni kod za bodovanje ranjivosti roba"
+      "proLocked": "Prijavite se za bodovanje ranjivosti roba"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Praćenje trgovine kroz Hormuz</strong> WTO DataLab dnevni indeksi pošiljki za Tjesnac Hormuz: sirova nafta, UPP i gnojivo koja napuštaju Perzijski zaljev, poljoprivredni proizvodi koji stižu. Po količini, prosječna vrijednost za siječanj–ožujak 2025. = 100, samo brodovi vidljivi na AIS-u. Grafikoni su dnevni; status je iz WTO komentara.",
@@ -2839,25 +2839,25 @@
       "badge": "PRO",
       "headline": "Dnevni AI-briefinzi putem e-maila ili Slacka",
       "tagline": "plus Panoptes Analyst, pravila upozorenja i MCP za Claude",
-      "cta": "Unesite pristupni kod →",
+      "cta": "Prijava →",
       "dismiss": "Odbaci",
       "promoBadge": "PRISTUP",
-      "promoHeadline": "Potpuni pristup uz pristupni kod",
-      "promoTagline": "Unesite pristupni kod koji je izdao superadministrator.",
-      "promoHeadlineYearlyOnly": "Potpuni pristup uz pristupni kod",
-      "promoTaglineYearlyOnly": "Unesite pristupni kod koji je izdao superadministrator.",
-      "promoCta": "Unesite pristupni kod"
+      "promoHeadline": "Potpuni pristup nakon prijave",
+      "promoTagline": "Prijava vam daje pristup svim značajkama.",
+      "promoHeadlineYearlyOnly": "Potpuni pristup nakon prijave",
+      "promoTaglineYearlyOnly": "Prijava vam daje pristup svim značajkama.",
+      "promoCta": "Prijava"
     },
     "billingState": {
-      "onHoldDesc": "Vaš pristup je pauziran. Unesite pristupni kod kako biste ga obnovili.",
-      "onHoldBannerMessage": "Vaš pristup je pauziran. Unesite pristupni kod kako biste ga obnovili.",
-      "updatePayment": "Unesite pristupni kod",
+      "onHoldDesc": "Vaš je pristup pauziran. Prijavite se kako biste obnovili pristup.",
+      "onHoldBannerMessage": "Vaš je pristup pauziran. Prijavite se kako biste obnovili pristup.",
+      "updatePayment": "Prijava",
       "renewalPendingDesc": "Provjeravamo vaš pristup. Pristup će se automatski obnoviti nakon potvrde.",
       "refreshStatus": "Osvježi status",
-      "renewalFailedDesc": "Nismo mogli potvrditi vaš pristup. Unesite pristupni kod ili se obratite podršci ako se problem nastavi.",
-      "manageBilling": "Unesite pristupni kod",
-      "lapsedDesc": "Vaš pristup Panoptesu je završio. Unesite pristupni kod kako biste ponovno dobili pristup.",
-      "resubscribe": "Unesite pristupni kod",
+      "renewalFailedDesc": "Nismo mogli potvrditi vaš pristup. Prijavite se ili se obratite podršci ako se problem nastavi.",
+      "manageBilling": "Prijava",
+      "lapsedDesc": "Vaš pristup Panoptesu je završio. Prijavite se kako biste ponovno dobili pristup.",
+      "resubscribe": "Prijava",
       "billingEmailBouncedMessage": "E-poruke za naplatu na {{email}} vraćaju se kao neisporučene. Ažurirajte e-adresu za naplatu kako biste primali račune i obavijesti o plaćanju.",
       "fixBillingEmail": "Ispravi e-adresu za naplatu",
       "billingEmailLabel": "Nova e-adresa za naplatu",
@@ -3212,8 +3212,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Prijavite se za izvoz podataka nadzorne ploče kao CSV, JSON ili PDF.",
-      "upgradeDesc": "Izvoz podataka (CSV, JSON, PDF) zahtijeva pristupni kod.",
-      "upgradeCta": "Unesite pristupni kod",
+      "upgradeDesc": "Izvoz podataka (CSV, JSON, PDF) zahtijeva prijavu.",
+      "upgradeCta": "Prijava",
       "lockedAriaLabel": "Izvezi podatke — zaključano. {{reason}}",
       "unlockedAnnouncement": "Izvoz podataka je otključan.",
       "preparingPdf": "Priprema PDF-a…",
@@ -3222,7 +3222,7 @@
     "tabCap": {
       "signedOutDesc": "Radni prostori bez prijave ograničeni su na {{cap}} kartica. Prijavite se za dodavanje više.",
       "upgradeDesc": "Dostigli ste ograničenje od {{cap}} kartica nadzorne ploče.",
-      "upgradeCta": "Unesite pristupni kod",
+      "upgradeCta": "Prijava",
       "lockedAriaLabel": "Dodaj karticu — zaključano. {{reason}}",
       "unlockedAnnouncement": "Ograničenje kartica nadzorne ploče ukinuto."
     },
@@ -3613,7 +3613,7 @@
       "countryMethodLabels": "Oznake okvira: {{method}}.",
       "countryMethodNoLabels": "Oznake okvira: još nema.",
       "howBuilt": "Kako je izrađen ovaj prikaz",
-      "upgrade": "Unesite pristupni kod",
+      "upgrade": "Prijava",
       "gateDescription": "Izvještavanje po zemljama dio je Pro paketa. Pogledajte kako su mediji iz svake zemlje izvještavali o bilo kojoj zemlji i odakle izvještaja nije bilo.",
       "noOutletFromRegion": "Nijedan medij iz regije {{region}} nije izvijestio o zemlji {{country}} u ovom razdoblju.",
       "intlOrganisations": "Međunarodne organizacije",
@@ -4963,8 +4963,8 @@
     "lockedDesc": "Zahtijeva ključ Panoptes licence",
     "signInToUnlock": "Prijavite se da biste otključali premium značajke",
     "signIn": "Prijavite se za Otključavanje",
-    "upgradeDesc": "Unesite pristupni kod za potpun pristup premium analitici",
-    "upgradeToPro": "Unesite pristupni kod",
+    "upgradeDesc": "Prijavite se za potpun pristup premium analitici",
+    "upgradeToPro": "Prijava",
     "features": {
       "orefSirens1": "Upozorenja o raketama i raketama u izraelskom realnom vremenu",
       "orefSirens2": "Mapiranje zone sirena s klasifikacijom prijetnje",
@@ -5499,8 +5499,8 @@
     "notFilteredGlobal": "Globalni podaci: nema filtriranja po zemlji",
     "notFilteredYet": "Još nije filtrirano po zemlji",
     "gateSignedOutDesc": "Prijavite se da fokusirate karticu kontrolne ploče na zemlje koje pratite.",
-    "gateUpgradeDesc": "Usmjeravanje kartice na odabrane države zahtijeva pristupni kod.",
-    "gateUpgradeCta": "Unesite pristupni kod",
+    "gateUpgradeDesc": "Usmjeravanje kartice na odabrane države zahtijeva prijavu.",
+    "gateUpgradeCta": "Prijava",
     "tabButton": "Fokus",
     "tabButtonTitle": "Fokusiraj ovu karticu na odabrane zemlje",
     "tabButtonTitleActive": "Uredi fokus ove kartice",
@@ -5621,7 +5621,7 @@
     "errOutsideWindow": "{{name}}: datumi moraju biti unutar vremenskog okvira putovanja.",
     "errInvalid": "Nacrt se ne može izraditi iz ovog putovanja:",
     "errAuth": "Prijavite se ponovno da izradite nacrt.",
-    "errUpgrade": "Procjena putovanja zahtijeva pristupni kod.",
+    "errUpgrade": "Procjena putovanja zahtijeva prijavu.",
     "errBusy": "Previše zahtjeva. Pokušajte ponovno za minutu.",
     "errUnavailable": "Podaci iza nacrta trenutno nisu dostupni. Pokušajte ponovno za minutu.",
     "errGeneric": "Nacrt se ne može izraditi. Pokušajte ponovno.",
@@ -6064,12 +6064,12 @@
       "empty": "Nema odgovarajućih postavki"
     },
     "account": {
-      "intro": "Pogledajte svoj trenutačni pristup i unesite pristupni kod.",
+      "intro": "Pogledajte svoj trenutačni pristup i prijavite se.",
       "planFree": "Besplatno",
       "planPremium": "Premium",
       "external": {
         "heading": "Pristup Premium",
-        "desc": "Ovaj pristup dolazi od pristupnog koda ili ključa za gosta."
+        "desc": "Ovaj pristup dolazi s vašeg prijavljenog računa ili ključa za goste."
       },
       "checking": {
         "heading": "Provjera pristupa…",
@@ -6078,20 +6078,20 @@
       "status": {
         "cancelScheduled": "Otkazivanje zakazano — pristup do {{date}}",
         "renews": "Obnavljanje: {{date}}",
-        "onHold": "Vaš pristup je pauziran. Unesite pristupni kod kako biste ga obnovili",
+        "onHold": "Na čekanju -- prijavite se kako biste obnovili pristup",
         "cancelled": "Otkazano — pristup do {{date}}",
         "expired": "Isteklo",
         "unknown": "Pogledajte odjeljak Pristup za pojedinosti o trenutačnom pristupu.",
         "ownerManaged": "Pristupom upravlja vlasnik vašeg računa."
       },
-      "upgradeToBusiness": "Unesite pristupni kod",
+      "upgradeToBusiness": "Prijava",
       "unavailable": {
         "heading": "Status plana nije dostupan",
         "desc": "Nismo mogli provjeriti vaš trenutni plan. Pokušajte ponovno ili pogledajte planove u novoj kartici."
       },
       "free": {
         "heading": "Panoptes Besplatno",
-        "desc": "Vaš trenutni plan je Besplatno. Unesite pristupni kod za sve panele, AI analizu i prioritetno osvježavanje podataka."
+        "desc": "Vaš trenutačni plan je Free. Prijavite se za sve ploče, AI analizu i prioritetno osvježavanje podataka."
       },
       "portal": {
         "openFailed": "Portal za naplatu nije moguće otvoriti. Omogućite skočne prozore i pokušajte ponovno.",

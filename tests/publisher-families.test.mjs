@@ -50,6 +50,8 @@ const NON_PUBLISHER_HOSTS = new Set([
   'rss.libsyn.com',
   'rss.app',
   'mshibanami.github.io',
+  // Panoptes converts public Bluesky and Mastodon posts into RSS here.
+  'app.panoptes.space',
 ]);
 
 /**
@@ -143,6 +145,7 @@ describe('publisher-families map data', () => {
       rferl: 'Language services of Radio Free Europe/Radio Liberty',
       'grupo-globo': 'g1.globo.com and oglobo.globo.com are Grupo Globo titles under one owner',
       'groupe-le-monde': 'Le Monde Libre controls Le Monde, Courrier international and Le Nouvel Obs: https://en.wikipedia.org/wiki/Groupe_Le_Monde',
+      'channels-tv': 'channelstv.com website feed and the Channels Television YouTube channel — one newsroom',
     };
 
     const offenders = [];

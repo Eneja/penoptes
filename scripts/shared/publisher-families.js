@@ -246,6 +246,8 @@ const PUBLISHER_FAMILY_DATA = {
   'yahoo-finance': { publisher: "Yahoo Finance", labels: ["Yahoo Finance", "Yahoo Finance Commodities"] },
   'zdf': { publisher: "ZDF", labels: ["ZDFheute"] },
   'kalkine': { publisher: "Kalkine Media", labels: [] },
+  // Channels Television publishes its website feed and its YouTube channel.
+  'channels-tv': { publisher: "Channels Television", labels: ["Channels TV", "Channels Television (YouTube)"] },
 };
 
 export const PUBLISHER_FAMILIES = Object.freeze(PUBLISHER_FAMILY_DATA);

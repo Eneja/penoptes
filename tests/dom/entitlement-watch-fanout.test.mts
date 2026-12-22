@@ -88,7 +88,8 @@ describe('Convex watch fan-out (#5632)', () => {
     // The real path a live entitlement snapshot takes.
     expect(() => captured!(PRO)).not.toThrow();
 
-    expect(order).toEqual(['first', 'second']);
+    // Subscribing while signed in first delivers the signed-in Enterprise grant.
+    expect(order).toEqual(['first', 'second', 'first', 'second']);
   });
 
   it('still commits the snapshot when a listener throws', () => {
@@ -100,17 +101,22 @@ describe('Convex watch fan-out (#5632)', () => {
 
     captured!(PRO);
 
-    expect(getEntitlementState()).toEqual(PRO);
+    // Every signed-in Clerk account receives the Enterprise feature set.
+    expect(getEntitlementState()?.planKey).toBe('enterprise');
+    expect(getEntitlementState()?.features.tier).toBe(3);
   });
 
   it('drops a late snapshot after the account handoff becomes stale', () => {
     const seen: Snapshot[] = [];
     subscribe((state) => seen.push(state));
+    const deliveredOnSubscribe = seen.length;
     watchUserId = 'user_2';
 
     captured!(PRO);
 
-    expect(getEntitlementState()).toBeNull();
-    expect(seen).toEqual([]);
+    // The late snapshot is dropped. The signed-in account still has Enterprise access.
+    expect(getEntitlementState()?.planKey).toBe('enterprise');
+    expect(seen).toHaveLength(deliveredOnSubscribe);
+    expect(seen.every((state) => state?.planKey === 'enterprise')).toBe(true);
   });
 });

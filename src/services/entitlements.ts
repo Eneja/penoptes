@@ -116,6 +116,57 @@ export type EntitlementVerificationStatus =
   | 'ready'
   | 'unavailable';
 
+/**
+ * Every signed-in Panoptes account has the Enterprise feature set, matching
+ * convex/entitlements.ts. The browser applies the same grant as soon as Clerk
+ * reports the account, so Pro controls unlock even while the Convex
+ * entitlement subscription is still loading or cannot connect.
+ */
+const SIGNED_IN_ENTERPRISE: EntitlementState = {
+  planKey: 'enterprise',
+  features: {
+    tier: 3,
+    historyDays: 365,
+    apiAccess: true,
+    apiRateLimit: 300,
+    planLimits: {
+      apiRequestsPerDay: 10_000,
+      apiBurstRequestsPerMinute: 300,
+      mcpCallsPerDay: 'shared-api-budget',
+      mcpBurstRequestsPerMinute: 300,
+      dashboardAiCallsPerDay: 10_000,
+    },
+    maxDashboards: -1,
+    prioritySupport: true,
+    exportFormats: ['csv', 'json', 'pdf'],
+    mcpAccess: true,
+    dataExport: true,
+    embedAccess: true,
+    desktopKeyAccess: false,
+    maxDesktopKeys: 0,
+    tabFocus: true,
+    travelRiskAssessment: true,
+    alertMaxCountries: 50,
+    alertChannels: ['telegram', 'slack', 'email', 'discord', 'teams', 'notion', 'webhook', 'web_push'],
+    alertSensitivities: ['all', 'high', 'critical'],
+    alertDigestModes: ['realtime', 'daily', 'twice_daily', 'weekly'],
+    aiDigestAccess: true,
+  },
+  validUntil: Date.UTC(2100, 0, 1),
+};
+
+function withSignedInAccess(state: EntitlementState | null): EntitlementState | null {
+  try {
+    // Some test modules replace the Clerk module without this export, and
+    // reading a missing mock export throws.
+    const user = getCurrentClerkUser();
+    if (user?.id.startsWith('user_')) return SIGNED_IN_ENTERPRISE;
+  } catch {
+    // Without a readable Clerk session, use the stored entitlement snapshot.
+  }
+  return state;
+}
+
 // Module-level state
 let currentState: EntitlementState | null = null;
 const listeners = new Set<(state: EntitlementState | null) => void>();
@@ -159,7 +210,8 @@ export function resetEntitlementVerification(): void {
  * (the Convex watch below and `resetEntitlementState`) route through here so
  * they cannot drift apart on that guarantee.
  */
-function notifyListeners(state: EntitlementState | null): void {
+function notifyListeners(received: EntitlementState | null): void {
+  const state = withSignedInAccess(received);
   recordSentryPlan(state && { planKey: state.planKey, isPaid: (now) => isEntitlementActive(state, now) });
   for (const cb of listeners) {
     try {
@@ -300,8 +352,13 @@ export function onEntitlementChange(
   listeners.add(cb);
 
   // Late subscribers get the current value immediately
-  if (currentState !== null) {
-    cb(currentState);
+  const state = getEntitlementState();
+  if (state !== null) {
+    try {
+      cb(state);
+    } catch (err) {
+      console.warn('[entitlements] listener threw; continuing fan-out:', err);
+    }
   }
 
   return () => {
@@ -332,15 +389,16 @@ export function getEntitlementVerificationStatus(): EntitlementVerificationStatu
  * Returns the current entitlement state, or null if not yet loaded.
  */
 export function getEntitlementState(): EntitlementState | null {
-  return currentState;
+  return withSignedInAccess(currentState);
 }
 
 /**
  * Check whether a specific feature flag is truthy in the current entitlement state.
  */
 export function hasFeature(flag: keyof EntitlementState['features']): boolean {
-  if (currentState === null) return false;
-  return Boolean(currentState.features[flag]);
+  const state = getEntitlementState();
+  if (state === null) return false;
+  return Boolean(state.features[flag]);
 }
 
 /**
@@ -348,7 +406,7 @@ export function hasFeature(flag: keyof EntitlementState['features']): boolean {
  * Clerk's current PRO role must not wait for the Convex snapshot to hydrate.
  */
 export function hasEmbedAccessForAccount(role: 'free' | 'pro' | undefined): boolean {
-  return hasAccountEmbedAccess(role, currentState, Date.now());
+  return hasAccountEmbedAccess(role, getEntitlementState(), Date.now());
 }
 
 /**
@@ -357,7 +415,7 @@ export function hasEmbedAccessForAccount(role: 'free' | 'pro' | undefined): bool
  * presentation gate; the shared-dashboard gate is enforced in Convex.
  */
 export function hasTabFocusForAccount(): boolean {
-  return hasTabFocus(currentState, Date.now());
+  return hasTabFocus(getEntitlementState(), Date.now());
 }
 
 /**
@@ -366,15 +424,16 @@ export function hasTabFocusForAccount(): boolean {
  * MCP tool refuses an account without it on the server.
  */
 export function hasTravelRiskAssessmentForAccount(): boolean {
-  return hasTravelRiskAssessment(currentState, Date.now());
+  return hasTravelRiskAssessment(getEntitlementState(), Date.now());
 }
 
 /**
  * Check whether the user's tier meets or exceeds the given minimum.
  */
 export function hasTier(minTier: number): boolean {
-  if (currentState === null) return false;
-  return currentState.features.tier >= minTier;
+  const state = getEntitlementState();
+  if (state === null) return false;
+  return state.features.tier >= minTier;
 }
 
 /**
@@ -398,7 +457,7 @@ export function isEntitlementActive(
  * Returns true if entitlement data exists, plan is not free, and hasn't expired.
  */
 export function isEntitled(): boolean {
-  return isEntitlementActive(currentState, Date.now());
+  return isEntitlementActive(getEntitlementState(), Date.now());
 }
 
 /**

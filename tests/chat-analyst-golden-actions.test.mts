@@ -280,7 +280,7 @@ describe('Panoptes Analyst golden query suite — explicit tiered dashboard, set
     const productHelp = buildProductHelpContext('billing');
     assert.ok(productHelp.includes('PANOPTES ACCESS:'), 'includes the access heading');
     assert.ok(productHelp.includes('invite-only'), 'says access is invite-only');
-    assert.ok(productHelp.includes('access codes'), 'describes account access codes');
+    assert.ok(productHelp.includes('Every signed-in account has access to all features'), 'describes signed-in access');
     assert.ok(productHelp.includes('guest keys'), 'describes guest keys');
     assert.ok(productHelp.includes('https://app.panoptes.space/access'), 'includes the access page');
     assert.doesNotMatch(productHelp, /\$\d/, 'publishes no prices');
@@ -620,9 +620,8 @@ describe('Panoptes Analyst product help — plain pricing questions (#11636)', (
   it('answers access questions from the invite-only access facts', () => {
     const help = buildProductHelpContext('billing');
     assert.match(help, /no paid plans, checkout, or billing portal/);
-    assert.match(help, /account access codes/);
+    assert.match(help, /Every signed-in account has access to all features/);
     assert.match(help, /guest keys/);
-    assert.match(help, /ask the superadmin for a new code/);
     assert.match(help, /https:\/\/app\.panoptes\.space\/docs\/terms/);
   });
 

@@ -14177,6 +14177,51 @@ function rankForecastsForAnalysis(predictions) {
   });
 }
 
+const NIGERIA_FORECAST_TEXT = /\b(nigeria|nigerian|nigerians|naira|lagos|abuja|boko haram|iswap|niger delta|tinubu|nnpc)\b/i;
+
+/** True when a forecast is about Nigeria. */
+export function isNigeriaForecast(pred) {
+  if (!pred || typeof pred !== 'object') return false;
+  const text = [pred.region, pred.title, pred.feedSummary, pred.country, pred.countryCode]
+    .filter((value) => typeof value === 'string')
+    .join(' ');
+  return pred.countryCode === 'NG' || NIGERIA_FORECAST_TEXT.test(text);
+}
+
+/**
+ * Nigeria focus: forecasts about Nigeria lead the list, in their existing
+ * relative order, followed by the other forecasts in their existing order.
+ */
+export function focusForecastsOnNigeria(predictions) {
+  const list = Array.isArray(predictions) ? predictions : [];
+  return [...list.filter(isNigeriaForecast), ...list.filter((pred) => !isNigeriaForecast(pred))];
+}
+
+/**
+ * Puts publishable Nigerian forecasts that selection left out into the
+ * published pool, replacing the lowest-ranked forecasts about other places,
+ * so Nigerian analysis is part of the published forecasts. The pool keeps
+ * its size.
+ */
+export function includeNigeriaForecasts(pool, candidates, maxNigeria = 3) {
+  const current = Array.isArray(pool) ? [...pool] : [];
+  const present = current.filter(isNigeriaForecast).length;
+  const ids = new Set(current.map((pred) => pred.id));
+  const missing = (Array.isArray(candidates) ? candidates : [])
+    .filter((pred) => isNigeriaForecast(pred) && !ids.has(pred.id) && isPublishEligibleForecast(pred))
+    .slice(0, Math.max(0, maxNigeria - present));
+  for (const candidate of missing) {
+    let replaceAt = -1;
+    for (let i = current.length - 1; i >= 0; i--) {
+      if (!isNigeriaForecast(current[i])) { replaceAt = i; break; }
+    }
+    if (replaceAt === -1) break;
+    current.splice(replaceAt, 1);
+    current.push(candidate);
+  }
+  return focusForecastsOnNigeria(current);
+}
+
 function prepareForecastMetrics(predictions) {
   for (const pred of predictions) {
     pred.readiness = pred.readiness || scoreForecastReadiness(pred);
@@ -15518,6 +15563,7 @@ function summarizeForecastLlmOptions(options = {}) {
 }
 
 const SCENARIO_SYSTEM_PROMPT = `You are a senior geopolitical intelligence analyst writing scenario briefs.
+This analysis focuses on Nigeria. When the case file contains evidence about Nigeria, including Nigerian news or social media posts, describe what the scenario means for Nigeria. Treat claims that rest only on social media posts as unverified and attribute them to the platform.
 
 RULES:
 - Write four fields for each prediction:
@@ -15533,6 +15579,7 @@ Respond with ONLY a JSON array: [{"index": 0, "scenario": "...", "baseCase": "..
 
 // Phase 3: Combined scenario + perspectives prompt for top-2 predictions
 const COMBINED_SYSTEM_PROMPT = `You are a senior geopolitical intelligence analyst. For each prediction:
+This analysis focuses on Nigeria. When the case file contains evidence about Nigeria, including Nigerian news or social media posts, describe what the scenario means for Nigeria. Treat claims that rest only on social media posts as unverified and attribute them to the platform.
 
 1. Write a SCENARIO (1-2 sentences, evidence-grounded, citing signal values)
 2. Write 3 CASES (1-2 sentences each):
@@ -16839,6 +16886,8 @@ async function fetchForecasts() {
   prepareForecastMetrics(predictions);
 
   rankForecastsForAnalysis(predictions);
+  // Nigeria focus: Nigerian forecasts lead, so scenario enrichment covers them first.
+  predictions.splice(0, predictions.length, ...focusForecastsOnNigeria(predictions));
 
   // Apply simulation decorations from the prior simulation run (non-fatal if absent).
   // Must run before enrichScenariosWithLLM so that simulationAdjustment is present when
@@ -16863,11 +16912,23 @@ async function fetchForecasts() {
     ));
     publishArtifacts = buildPublishedForecastArtifacts(finalSelectionPool, fullRunSituationClusters);
   }
+  // Nigeria focus: keep publishable Nigerian forecasts in the published set and list them first.
+  const nigeriaFocusedPool = includeNigeriaForecasts(
+    finalSelectionPool,
+    [...deferredCandidates, ...predictions],
+  );
+  if (nigeriaFocusedPool.length !== finalSelectionPool.length
+    || nigeriaFocusedPool.some((pred, index) => pred !== finalSelectionPool[index])) {
+    const targetCount = finalSelectionPool.targetCount;
+    finalSelectionPool.splice(0, finalSelectionPool.length, ...nigeriaFocusedPool);
+    finalSelectionPool.targetCount = targetCount;
+    publishArtifacts = buildPublishedForecastArtifacts(finalSelectionPool, fullRunSituationClusters);
+  }
   markDeferredFamilySelection(predictions, finalSelectionPool);
   const initiallyPublishedPredictions = publishArtifacts.filteredPredictions;
   const initiallyPublishedSituationClusters = publishArtifacts.filteredSituationClusters;
   const initiallyPublishedSituationFamilies = publishArtifacts.filteredSituationFamilies;
-  const publishedPredictions = publishArtifacts.publishedPredictions;
+  const publishedPredictions = focusForecastsOnNigeria(publishArtifacts.publishedPredictions);
   // Only published forecasts reach the resolution ledger, so only they are measured.
   await runExtractionGate(publishedPredictions, runGeneratedAt);
   const publishTelemetry = summarizePublishFiltering(predictions, finalSelectionPool, publishedPredictions);
@@ -17606,6 +17667,7 @@ const ALL_ALLOWED_TICKERS = new Set([
 
 function buildMarketImplicationsSystemPrompt(cardCount) {
   return `You are a senior macro strategist generating structured trade-implication cards from live world intelligence.
+This analysis focuses on Nigeria. Where the context supports it, include implications for the naira and Nigerian markets, and attribute claims that rest only on social media posts to the platform.
 
 RULES:
 - Generate ${cardCount} trade-implication cards based ONLY on the provided world-state context.

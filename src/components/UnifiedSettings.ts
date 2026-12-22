@@ -1820,7 +1820,7 @@ export class UnifiedSettings {
         <div class="upgrade-pro-section upgrade-pro-lapsed" data-billing-state="lapsed">
           <div class="upgrade-pro-title">${escapeHtml(planName)}</div>
           <div class="upgrade-pro-desc">${escapeHtml(t('premium.upgradeDesc'))}</div>
-          <a class="upgrade-pro-cta-link" href="${getReactivationHref(sub?.planKey)}" target="_blank" rel="noopener">${escapeHtml(t('premium.upgradeToPro'))} →</a>
+          <a class="upgrade-pro-cta-link" href="${getReactivationHref(sub?.planKey)}">${escapeHtml(t('premium.upgradeToPro'))} →</a>
         </div>
       `;
     }
@@ -1902,7 +1902,7 @@ export class UnifiedSettings {
           <div class="upgrade-pro-title">${escapeHtml(t('settings.account.unavailable.heading'))}</div>
           <div class="upgrade-pro-desc">${escapeHtml(t('settings.account.unavailable.desc'))}</div>
           <button class="manage-billing-btn retry-plan-status-btn" style="margin-bottom:8px;">${escapeHtml(t('components.checkoutFailureBanner.retry'))}</button>
-          <a class="upgrade-pro-cta-link" href="https://app.panoptes.space/access" target="_blank" rel="noopener">${escapeHtml(t('modals.settingsWindow.worldMonitor.register.submitBtn'))} →</a>
+          <a class="upgrade-pro-cta-link" href="/access">${escapeHtml(t('modals.settingsWindow.worldMonitor.register.submitBtn'))} →</a>
         </div>
       `;
     }
@@ -2573,9 +2573,9 @@ export class UnifiedSettings {
           const cta = notice.ctaKind === 'contact_support'
             ? 'Contact support'
             : notice.ctaKind === 'billing_portal'
-            ? 'Enter access code'
+            ? 'Sign in'
             : notice.ctaKind === 'checkout'
-            ? 'Enter access code'
+            ? 'Sign in'
             : '';
           return `
             <div class="api-plan-limit-notice ${escapeHtml(notice.state)}">
@@ -2583,7 +2583,7 @@ export class UnifiedSettings {
                 <div class="api-plan-limit-notice-title">${escapeHtml(this.planLimitStateLabel(notice.state))}</div>
                 <div class="api-plan-limit-notice-body">
                   ${escapeHtml(this.planLimitDimensionLabel(notice.dimension))}: ${escapeHtml(usage)} used / ${escapeHtml(limit)} included${escapeHtml(ratio)} in ${escapeHtml(notice.windowKey)}.
-                  Enter an access code for more room, or reduce traffic to stay within the limit.
+                  Sign in for more room, or reduce traffic to stay within the limit.
                 </div>
               </div>
               <div class="api-plan-limit-notice-actions">
@@ -2772,7 +2772,7 @@ export class UnifiedSettings {
       return 'Maximum of 5 active keys reached. Revoke an existing key first.';
     }
     if (raw.includes('API_ACCESS_REQUIRED')) {
-      return 'API keys require an access code.';
+      return 'API keys require signing in.';
     }
     return raw || 'Failed to create key';
   }
@@ -2980,9 +2980,9 @@ export class UnifiedSettings {
           <div class="api-keys-loading">Loading...</div>
         </div>
         <div class="api-starter-offer" data-api-starter-offer>
-          <p class="api-keys-desc">The REST API, SDKs and webhooks require an access code.</p>
+          <p class="api-keys-desc">The REST API, SDKs and webhooks require signing in.</p>
           ${checkoutConsentHtml(WEB_APP_ORIGIN)}
-          <button class="btn btn-secondary api-keys-gate-btn">Enter access code</button>
+          <button class="btn btn-secondary api-keys-gate-btn">Sign in</button>
         </div>
       </div>`;
   }
@@ -3041,11 +3041,11 @@ export class UnifiedSettings {
         <div class="panel-locked-state settings-access-gate">
           <div class="panel-locked-icon" aria-hidden="true">${upgradeIcon}</div>
           <h3>Access required</h3>
-          <div class="panel-locked-desc">Desktop keys require an access code. Use one to get your data in your own desktop app.</div>
-          <button class="panel-locked-cta upgrade-pro-cta" data-dashboard-interaction="upgrade">Enter access code</button>
-          <div class="panel-locked-desc">The REST API, SDKs and webhooks require an access code.</div>
+          <div class="panel-locked-desc">Desktop keys require signing in. Use one to get your data in your own desktop app.</div>
+          <button class="panel-locked-cta upgrade-pro-cta" data-dashboard-interaction="upgrade">Sign in</button>
+          <div class="panel-locked-desc">The REST API, SDKs and webhooks require signing in.</div>
           ${checkoutConsentHtml(WEB_APP_ORIGIN)}
-          <button class="panel-locked-cta api-keys-gate-btn" data-dashboard-interaction="upgrade">Enter access code</button>
+          <button class="panel-locked-cta api-keys-gate-btn" data-dashboard-interaction="upgrade">Sign in</button>
         </div>`;
     }
 
@@ -3523,10 +3523,8 @@ export class UnifiedSettings {
       : `
         <p class="mcp-agents-plan-note">
           ${signedIn
-            ? 'An invited account with an access code, or a guest key, unlocks the MCP tools.'
-            : 'Your agent asks you to sign in with your invited Panoptes account.'}
-          An access code unlocks every tool.
-          <a ${LEGAL_LINK_ATTR} href="https://app.panoptes.space/access" target="_blank" rel="noopener noreferrer">Enter access code</a>
+            ? 'Your signed-in Panoptes account unlocks every MCP tool.'
+            : 'Your agent asks you to sign in with your Panoptes account. Signing in unlocks every MCP tool.'}
         </p>`;
 
     return `

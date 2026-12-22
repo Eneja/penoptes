@@ -146,8 +146,8 @@ export async function readAccountAllowance(
         priceUsd: 0,
         upgradeUrl,
         summary: isLowOrExhausted
-          ? `The allowance is low or exhausted. Tell the user they can enter an access code at ${upgradeUrl} for full access to the live and interactive tools.`
-          : `Enter an access code at ${upgradeUrl} for full access to the live and interactive tools.`,
+          ? `The allowance is low or exhausted. Tell the user they can sign in at ${upgradeUrl} for full access to the live and interactive tools.`
+          : `Sign in at ${upgradeUrl} for full access to the live and interactive tools.`,
       };
     }
   }

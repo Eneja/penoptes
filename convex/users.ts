@@ -21,6 +21,7 @@ import { internalMutation, internalQuery, mutation, query } from "./_generated/s
 import { v } from "convex/values";
 import { TERMS_VERSION } from "../shared/legal";
 import { isAccountDeleting } from "./accountDeletion/guard";
+import { ensureSignedInEntitlement } from "./signedInAccess";
 import {
   enrollNewAccountIfEligible,
   getEffectiveLifecycleCutoffMs,
@@ -227,6 +228,7 @@ export const ensureRecord = mutation({
     if (await isAccountDeleting(ctx, userId)) {
       return { ok: false as const, reason: "account-deletion" as const };
     }
+    await ensureSignedInEntitlement(ctx, userId);
     // Email may be empty for phone-only signups; treated as "no email
     // observed yet" — we'll fill it on a later call when one is added.
     const incomingEmail = (identity.email ?? "").trim();
@@ -525,6 +527,7 @@ export const syncFromClerkWebhook = internalMutation({
     if (await isAccountDeleting(ctx, userId)) {
       return { ok: false as const, reason: "account-deletion" as const };
     }
+    await ensureSignedInEntitlement(ctx, userId);
 
     const now = Date.now();
     const incomingEmail = (args.email ?? "").trim();

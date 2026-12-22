@@ -24,7 +24,7 @@ export const PUBLIC_PRODUCT_METADATA = {
   lifecycle: "launched",
   canonicalUrl: "https://app.panoptes.space/",
   pricingUrl: "https://app.panoptes.space/access",
-  primaryCtaLabel: "Enter access code",
+  primaryCtaLabel: "Sign in",
   currency: "USD",
   availability: "https://schema.org/InStock",
 } as const;

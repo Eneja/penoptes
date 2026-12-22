@@ -407,7 +407,15 @@ const CATEGORY_ELIGIBILITY: Readonly<Record<string, CategoryGate>> = {
     eligible: (headline) => HARDWARE_TOPIC_RE.test(headline),
     appliesTo: (feedUrl) => feedPublisherHost(feedUrl) === 'tomshardware.com',
   },
+  // The Channels Television YouTube channel also posts stories about other
+  // countries. Keep only videos whose titles are about Nigeria.
+  'nigeria-social': {
+    eligible: (headline) => NIGERIA_SOCIAL_TITLE_RE.test(headline),
+    appliesTo: (feedUrl) => feedUrl.includes('youtube.com/feeds/videos.xml'),
+  },
 };
+
+const NIGERIA_SOCIAL_TITLE_RE = /\b(nigeria|nigerian|nigerians|naira|lagos|abuja|kano|ibadan|port harcourt|kaduna|benin city|enugu|maiduguri|jos|ilorin|onitsha|owerri|calabar|uyo|warri|sokoto|borno|zamfara|katsina|niger delta|tinubu|shettima|inec|nnpc|cbn|boko haram|iswap|efcc|asuu|apc|pdp|abia|adamawa|akwa ibom|anambra|bauchi|bayelsa|benue|cross river|ebonyi|edo|ekiti|gombe|imo|jigawa|kebbi|kogi|kwara|nasarawa|ogun|ondo|osun|oyo|plateau|rivers|taraba|yobe)\b/i;
 
 function isCategoryEligible(category: string, title: string, originPublisher = ''): boolean {
   return CATEGORY_ELIGIBILITY[category]?.eligible(headlineWithoutAttribution(title, originPublisher)) ?? true;
@@ -469,7 +477,9 @@ const POST_FETCH_HEADROOM_MS = 15_000;
 const RESPONSE_GUARD_BAND_MS = 3_000;
 const RESPONSE_DEADLINE_MS = VERCEL_INITIAL_RESPONSE_LIMIT_MS - RESPONSE_GUARD_BAND_MS;
 const OVERALL_DEADLINE_MS = VERCEL_INITIAL_RESPONSE_LIMIT_MS - POST_FETCH_HEADROOM_MS;
-const BATCH_CONCURRENCY = 20;
+// At least as large as the number of full-variant categories, including
+// nigeria and nigeria-social, so the first wave reaches every category.
+const BATCH_CONCURRENCY = 22;
 const MAX_REDIS_PIPELINE_COMMANDS = 1000;
 const STORY_BATCH_SIZE = 80; // bounds per-story work; command chunks enforce the hard cap
 // #4925 item 1: canonical adoption reads two commands per member hash

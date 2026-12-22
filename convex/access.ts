@@ -16,7 +16,7 @@ import {
 } from "./_generated/server";
 import { anyApi } from "convex/server";
 import type { Doc, Id } from "./_generated/dataModel";
-import { isSuperadmin } from "./lib/superadmin";
+import { isSignedInAccount, isSuperadmin } from "./lib/superadmin";
 import { assertAccountWritable } from "./accountDeletion/guard";
 import { PRODUCT_CATALOG } from "./config/productCatalog";
 import { getFeaturesForPlan } from "./lib/entitlements";
@@ -452,6 +452,8 @@ export const userHasAccess = internalQuery({
   args: { userId: v.string() },
   handler: async (ctx, args) => {
     if (isSuperadmin(args.userId)) return { allowed: true, superadmin: true, planKey: "enterprise" };
+    // Anyone who signs in has access to every feature.
+    if (isSignedInAccount(args.userId)) return { allowed: true, superadmin: false, planKey: "enterprise" };
     const entitlement = await ctx.runQuery(anyApi.entitlements!.getEntitlementsByUserId as any, { userId: args.userId });
     const tier = entitlement?.features?.tier ?? 0;
     const active = (entitlement?.validUntil ?? 0) > Date.now();

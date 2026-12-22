@@ -34,6 +34,8 @@ export const PANEL_SCOPE_BEHAVIOUR: Readonly<Record<string, PanelScopeBehaviour>
   europe: 'filters', // Europe
   middleeast: 'filters', // Middle East
   africa: 'filters', // Africa
+  nigeria: 'filters', // Nigeria
+  'nigeria-social': 'filters', // Nigeria Social Media
   latam: 'filters', // Latin America
   asia: 'filters', // Asia-Pacific
   'ucdp-events': 'filters', // UCDP Conflict Events

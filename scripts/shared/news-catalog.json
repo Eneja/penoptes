@@ -4,6 +4,8 @@
   "layout": {
     "browser": {
       "full": [
+        "nigeria",
+        "nigeria-social",
         "politics",
         "us",
         "europe",
@@ -91,6 +93,8 @@
     },
     "server": {
       "full": [
+        "nigeria",
+        "nigeria-social",
         "politics",
         "us",
         "europe",
@@ -3219,6 +3223,12 @@
           "category": "africa",
           "serverOrder": 8,
           "browserOrder": 9
+        },
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 1,
+          "browserOrder": 1
         }
       ]
     },
@@ -3231,6 +3241,12 @@
           "category": "africa",
           "serverOrder": 9,
           "browserOrder": 10
+        },
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 2,
+          "browserOrder": 2
         }
       ]
     },
@@ -3243,6 +3259,12 @@
           "category": "africa",
           "serverOrder": 10,
           "browserOrder": 11
+        },
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 3,
+          "browserOrder": 3
         }
       ]
     },
@@ -3255,6 +3277,12 @@
           "category": "africa",
           "serverOrder": 11,
           "browserOrder": 12
+        },
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 4,
+          "browserOrder": 4
         }
       ]
     },
@@ -3267,6 +3295,217 @@
           "category": "africa",
           "serverOrder": 12,
           "browserOrder": 13
+        },
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 5,
+          "browserOrder": 5
+        }
+      ]
+    },
+    {
+      "name": "Punch Newspapers",
+      "url": "https://punchng.com/feed/",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 6,
+          "browserOrder": 6
+        }
+      ]
+    },
+    {
+      "name": "Sahara Reporters",
+      "url": "https://saharareporters.com/rss.xml",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 7,
+          "browserOrder": 7
+        }
+      ]
+    },
+    {
+      "name": "Nairametrics",
+      "url": "https://nairametrics.com/feed/",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 8,
+          "browserOrder": 8
+        }
+      ]
+    },
+    {
+      "name": "BusinessDay Nigeria",
+      "url": "https://businessday.ng/feed/",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 9,
+          "browserOrder": 9
+        }
+      ]
+    },
+    {
+      "name": "Nigerian Tribune",
+      "url": "https://tribuneonlineng.com/feed/",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 10,
+          "browserOrder": 10
+        }
+      ]
+    },
+    {
+      "name": "Leadership Nigeria",
+      "url": "https://leadership.ng/feed/",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 11,
+          "browserOrder": 11
+        }
+      ]
+    },
+    {
+      "name": "Legit.ng",
+      "url": "https://www.legit.ng/rss/all.rss",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 12,
+          "browserOrder": 12
+        }
+      ]
+    },
+    {
+      "name": "Ripples Nigeria",
+      "url": "https://www.ripplesnigeria.com/feed/",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 13,
+          "browserOrder": 13
+        }
+      ]
+    },
+    {
+      "name": "ICIR Nigeria",
+      "url": "https://www.icirnigeria.org/feed/",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 14,
+          "browserOrder": 14
+        }
+      ]
+    },
+    {
+      "name": "Google News Nigeria",
+      "url": "https://news.google.com/rss/search?q=Nigeria+when:1d&hl=en-NG&gl=NG&ceid=NG:en",
+      "notes": [
+        "Nigeria focus"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria",
+          "serverOrder": 15,
+          "browserOrder": 15
+        }
+      ]
+    },
+    {
+      "name": "Channels Television (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEXGDNclvmg6RW0vipJYsTQ",
+      "notes": [
+        "Nigeria social media; public posts are unverified"
+      ],
+      "linkHosts": [
+        "www.youtube.com",
+        "youtube.com"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria-social",
+          "serverOrder": 1,
+          "browserOrder": 1
+        }
+      ]
+    },
+    {
+      "name": "Bluesky Nigeria",
+      "url": "https://app.panoptes.space/api/nigeria-social-feed?source=bluesky",
+      "notes": [
+        "Nigeria social media; public posts are unverified"
+      ],
+      "linkHosts": [
+        "bsky.app"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria-social",
+          "serverOrder": 2,
+          "browserOrder": 2
+        }
+      ]
+    },
+    {
+      "name": "Mastodon #nigeria",
+      "url": "https://app.panoptes.space/api/nigeria-social-feed?source=mastodon",
+      "notes": [
+        "Nigeria social media; public posts are unverified"
+      ],
+      "linkHosts": [
+        "mastodon.social"
+      ],
+      "placements": [
+        {
+          "edition": "full",
+          "category": "nigeria-social",
+          "serverOrder": 3,
+          "browserOrder": 3
         }
       ]
     },

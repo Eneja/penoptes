@@ -216,13 +216,13 @@ export function consentPage(params, nonce, errorMsg = '', { apiKeyMode = false }
   const proCtaHref = grantPageUrl(nonce, redirect_uri, params.prompt_create === true);
   const ctaNote = emaSetup
     ? 'Only an admin of your Panoptes Enterprise account can approve.'
-    : chatgpt ? 'Sign-up is by invitation.' : 'Sign-up is by invitation. An access code unlocks the full toolset.';
+    : chatgpt ? 'Sign-up is by invitation.' : 'Sign-up is by invitation. Signing in unlocks the full toolset.';
   const headline = emaSetup ? `${client_name} wants to set up Enterprise Managed Auth` : `${client_name} wants access`;
   const scopeItems = emaSetup
     ? `<li>Turn on Enterprise Managed Auth for your Enterprise account</li>
 <li>Let your Claude organization sign members in to Panoptes without a separate sign-in</li>
 <li>Replace any Claude issuers your account trusts today</li>`
-    : `<li>Intelligence data from 1396 attributed providers</li>
+    : `<li>Intelligence data from 1407 attributed providers</li>
 <li>Real-time news &amp; events</li>
 <li>Live flight tracking &amp; AIS vessel positions</li>
 <li>Weather alerts, earthquakes &amp; natural disasters</li>

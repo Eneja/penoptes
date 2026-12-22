@@ -247,7 +247,7 @@ describe('Settings -> Embeds page gating', () => {
     expect(panel('embeds')).not.toBeNull();
     expect(panel('embeds')?.textContent).toContain('Create Embed Key');
     openPage('api-keys');
-    expect(panel('api-keys')?.textContent).toContain('Enter access code');
+    expect(panel('api-keys')?.textContent).toContain('Sign in');
   });
 
   it('shows the page for a verified Clerk PRO role before Convex entitlement hydration', () => {

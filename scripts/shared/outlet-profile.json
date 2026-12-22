@@ -9229,5 +9229,87 @@
     "audience": "domestic",
     "language": "uk",
     "ownershipClass": "private"
+  },
+  "Punch Newspapers": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "Sahara Reporters": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "Nairametrics": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "BusinessDay Nigeria": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "Nigerian Tribune": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "Leadership Nigeria": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "Legit.ng": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "Ripples Nigeria": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private"
+  },
+  "ICIR Nigeria": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "nonprofit"
+  },
+  "Google News Nigeria": {
+    "country": "INTL",
+    "audience": "international",
+    "language": "en",
+    "ownershipClass": "unreviewed",
+    "note": "Google News keyword search for Nigeria aggregating many publishers; no single owner."
+  },
+  "Channels Television (YouTube)": {
+    "country": "NG",
+    "audience": "domestic",
+    "language": "en",
+    "ownershipClass": "private",
+    "note": "Videos published on the Channels Television YouTube channel."
+  },
+  "Bluesky Nigeria": {
+    "country": "INTL",
+    "audience": "international",
+    "language": "en",
+    "ownershipClass": "unreviewed",
+    "note": "Public Bluesky posts that mention Nigeria, from many accounts; unverified."
+  },
+  "Mastodon #nigeria": {
+    "country": "INTL",
+    "audience": "international",
+    "language": "en",
+    "ownershipClass": "unreviewed",
+    "note": "Public Mastodon posts tagged #nigeria, from many accounts; unverified."
   }
 }

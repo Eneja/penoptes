@@ -81,36 +81,8 @@ el('openDashboard').addEventListener('click', () => {
   location.assign(nextPath());
 });
 
-el('codeForm').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const button = el<HTMLButtonElement>('redeem');
-  const code = el<HTMLInputElement>('code').value.trim();
-  button.disabled = true;
-  setMessage('codeMsg', 'Checking the access code…');
-  try {
-    const response = await fetch('/api/access/redeem', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
-      body: JSON.stringify({ code }),
-    });
-    const result = await response.json().catch(() => ({})) as { ok?: boolean; reason?: string; error?: string };
-    if (response.ok && result.ok) {
-      setMessage('codeMsg', 'Access activated. Opening the dashboard…', 'ok');
-      setTimeout(() => location.assign(nextPath()), 600);
-      return;
-    }
-    const messages: Record<string, string> = {
-      invalid: 'That access code is not valid or has been revoked.',
-      expired: 'That access code has expired.',
-      exhausted: 'That access code has reached its usage limit.',
-    };
-    setMessage('codeMsg', messages[result.reason ?? ''] ?? result.error ?? 'The access code could not be activated.', 'error');
-  } catch {
-    setMessage('codeMsg', 'The access service could not be reached. Try again.', 'error');
-  } finally {
-    button.disabled = false;
-  }
+el('openDashboardSignedIn').addEventListener('click', () => {
+  location.assign(nextPath());
 });
 
 el('guestForm').addEventListener('submit', async (event) => {

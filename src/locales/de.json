@@ -198,7 +198,7 @@
     "foodStocksHelp": "USDA-Produktion, -Versorgung und -Verteilung von Rohstoffbeständen im Verhältnis zur Nutzung nach Vermarktungsjahr, mit dem Weltverhältnis zum Vergleich. FAOSTAT Food Balances ergänzt Produktion und inländisches Angebot, wenn Production, Supply and Distribution keine vollständige Länderbilanz aufweist.",
     "loadingFoodStocks": "Lebensmittelbestände werden geladen…",
     "foodStocksUnavailable": "Lebensmittelbestände nicht verfügbar.",
-    "foodStocksProLocked": "Zugangscode eingeben für das Rohstoff-Bestands-Verbrauchs-Verhältnis",
+    "foodStocksProLocked": "Melden Sie sich an für das Rohstoff-Bestands-Verbrauchs-Verhältnis",
     "foodStocksCommodity": "Rohstoff",
     "foodStocksMarketingYear": "Vermarktungsjahr",
     "foodStocksRatio": "Bestands-Verbrauchs-Verhältnis",
@@ -216,7 +216,7 @@
       "help": "Altersstruktur, Bildungs-Pipeline und industrielle Arbeitskraftkapazität aus den Quellen UN World Population Prospects, UNESCO Institute for Statistics und World Bank World Development Indicators sowie ILOSTAT.",
       "loading": "Lade Demografie- und Arbeitskraftdaten…",
       "unavailable": "Demografie- und Arbeitskraftdaten nicht verfügbar.",
-      "proLocked": "Zugangscode eingeben für Demografie- und Arbeitskraftdaten",
+      "proLocked": "Melden Sie sich an für Demografie- und Arbeitskraftdaten",
       "notAvailable": "Nicht verfügbar",
       "ageStructure": "Altersstruktur",
       "education": "Bildungspipeline",
@@ -299,13 +299,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Zugangscode eingeben für Waffenlieferanten-Abhängigkeiten und militärische Kapazität"
+      "proLocked": "Melden Sie sich an für Waffenlieferanten-Abhängigkeiten und militärische Kapazität"
     },
     "intelMemory": {
       "title": "Historisches Geheimdienst-Gedächtnis",
       "help": "180-Tage-Archiv mit bemerkenswerten Konflikt-, Militär-, Energie-, Unruhe-, Cyber-, See-, Naturkatastrophen- und Luftfahrtereignissen, mit bedarfsgesteuerten semantischen Treffer-Vergleichen.",
       "loading": "Historisches Geheimdienst-Gedächtnis wird geladen…",
-      "proLocked": "Zugangscode eingeben für 180-Tage-Geheimdienst-Gedächtnis und Präzedenzsuche",
+      "proLocked": "Melden Sie sich an für 180-Tage-Geheimdienst-Gedächtnis und Präzedenzsuche",
       "unavailable": "Historisches Geheimdienst-Gedächtnis ist vorübergehend nicht verfügbar.",
       "retry": "Erneut versuchen",
       "empty": "Keine archivierten Geheimdienst-Ereignisse entsprechen diesem Land und dieser Domäne im 180-Tage-Fenster.",
@@ -843,8 +843,8 @@
       "shellSearchPlaceholder": "Einstellungen durchsuchen…",
       "shellCancel": "Abbrechen",
       "shellSaveClose": "Speichern & Schließen",
-      "freePanelLimit": "Kostenlos: max. {{max}} Panels. Zugangscode eingeben für unbegrenzte Panels.",
-      "freeSourceLimit": "Kostenlos: max. {{max}} Quellen. Zugangscode eingeben für unbegrenzte Quellen."
+      "freePanelLimit": "Kostenlos: max. {{max}} Panels. Melden Sie sich an für unbegrenzte Panels.",
+      "freeSourceLimit": "Kostenlos: max. {{max}} Quellen. Melden Sie sich an für unbegrenzte Quellen."
     }
   },
   "components": {
@@ -975,7 +975,7 @@
       "stageUnavailable": "Keine veröffentlichten Zahlen für diese Stufe",
       "withheldNote": "W = einbehalten",
       "productionCaption": "Länderanteile der tatsächlichen Produktion. Die Karte zeigt in der Depositen-Ebene, wo sich Rohstoffe befinden; diese Tabelle zeigt, wer sie abbaut oder verarbeitet.",
-      "productionProLocked": "Zugangscode eingeben für Bergbau- und Raffinerie-Länderanteile mit Konzentration (Produzentenkonzentrationsindex) nach Stufe.",
+      "productionProLocked": "Melden Sie sich an für Bergbau- und Raffinerie-Länderanteile mit Konzentration (Produzentenkonzentrationsindex) nach Stufe.",
       "navigationWarningsUnavailable": "Navigationswarnungen nicht verfügbar. AIS- und Durchfahrtsdaten für {{total}}/{{total}}, vollständige Daten für 0. Fehlende Warnungen können die Werte senken.",
       "partialTransitCoverage": "Transitdaten nicht verfügbar: {{names}}",
       "oilPipelinesUnavailable": "Ölpipeline-Daten nicht verfügbar",
@@ -2477,7 +2477,7 @@
       "stateOk": "Aktuell",
       "stateStale": "Veraltete Eingabe",
       "stateInsufficient": "Unzureichende Daten",
-      "proLocked": "Zugangscode eingeben für Rohstoff-Anfälligkeitsbewertung"
+      "proLocked": "Melden Sie sich an für Rohstoff-Anfälligkeitsbewertung"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz-Handels-Tracker</strong> – tägliche Versandindizes der WTO DataLab für die Straße von Hormuz: Rohöl, LNG und Düngemittel, das den Golf verlässt, sowie landwirtschaftliche Waren, die ankommen. Nach Volumen, Durchschnitt Januar–März 2025 = 100, nur AIS-sichtbare Schiffe. Charts sind täglich; Status basiert auf WTO-Kommentaren.",
@@ -2748,25 +2748,25 @@
       "badge": "PRO",
       "headline": "Tägliche AI-Briefings per E-Mail oder Slack",
       "tagline": "plus Panoptes Analyst, Alert-Regeln und MCP für Claude",
-      "cta": "Zugangscode eingeben →",
+      "cta": "Anmelden →",
       "dismiss": "Ausblenden",
       "promoBadge": "ZUGANG",
-      "promoHeadline": "Voller Zugang mit einem Zugangscode",
-      "promoTagline": "Geben Sie einen Zugangscode ein, den ein Superadmin ausgestellt hat.",
-      "promoHeadlineYearlyOnly": "Voller Zugang mit einem Zugangscode",
-      "promoTaglineYearlyOnly": "Geben Sie einen Zugangscode ein, den ein Superadmin ausgestellt hat.",
-      "promoCta": "Zugangscode eingeben"
+      "promoHeadline": "Voller Zugriff nach der Anmeldung",
+      "promoTagline": "Mit der Anmeldung erhalten Sie Zugriff auf alle Funktionen.",
+      "promoHeadlineYearlyOnly": "Voller Zugriff nach der Anmeldung",
+      "promoTaglineYearlyOnly": "Mit der Anmeldung erhalten Sie Zugriff auf alle Funktionen.",
+      "promoCta": "Anmelden"
     },
     "billingState": {
-      "onHoldDesc": "Ihr Zugang ist pausiert. Geben Sie einen Zugangscode ein, um den Zugang wiederherzustellen.",
-      "onHoldBannerMessage": "Ihr Zugang ist pausiert. Geben Sie einen Zugangscode ein, um den Zugang wiederherzustellen.",
-      "updatePayment": "Zugangscode eingeben",
+      "onHoldDesc": "Ihr Zugang ist pausiert. Melden Sie sich an, um den Zugang wiederherzustellen.",
+      "onHoldBannerMessage": "Ihr Zugang ist pausiert. Melden Sie sich an, um den Zugang wiederherzustellen.",
+      "updatePayment": "Anmelden",
       "renewalPendingDesc": "Wir prüfen Ihren Zugang. Nach der Bestätigung wird der Zugang automatisch wiederhergestellt.",
       "refreshStatus": "Status aktualisieren",
-      "renewalFailedDesc": "Wir konnten Ihren Zugang nicht bestätigen. Geben Sie einen Zugangscode ein oder wenden Sie sich an den Support, falls das Problem bestehen bleibt.",
-      "manageBilling": "Zugangscode eingeben",
-      "lapsedDesc": "Ihr Panoptes-Zugang ist beendet. Geben Sie einen Zugangscode ein, um wieder Zugang zu erhalten.",
-      "resubscribe": "Zugangscode eingeben",
+      "renewalFailedDesc": "Wir konnten Ihren Zugang nicht bestätigen. Melden Sie sich an oder wenden Sie sich an den Support, falls das Problem bestehen bleibt.",
+      "manageBilling": "Anmelden",
+      "lapsedDesc": "Ihr Panoptes-Zugang ist beendet. Melden Sie sich an, um wieder Zugang zu erhalten.",
+      "resubscribe": "Anmelden",
       "billingEmailBouncedMessage": "Abrechnungs-E-Mails an {{email}} kommen als unzustellbar zurück. Aktualisieren Sie Ihre Rechnungs-E-Mail-Adresse, damit Sie Belege und Zahlungshinweise erhalten.",
       "fixBillingEmail": "Rechnungs-E-Mail korrigieren",
       "billingEmailLabel": "Neue Rechnungs-E-Mail-Adresse",
@@ -3112,8 +3112,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Melden Sie sich an, um Dashboard-Daten als CSV, JSON oder PDF zu exportieren.",
-      "upgradeDesc": "Der Datenexport (CSV, JSON, PDF) erfordert einen Zugangscode.",
-      "upgradeCta": "Zugangscode eingeben",
+      "upgradeDesc": "Der Datenexport (CSV, JSON, PDF) erfordert eine Anmeldung.",
+      "upgradeCta": "Anmelden",
       "lockedAriaLabel": "Daten exportieren — gesperrt. {{reason}}",
       "unlockedAnnouncement": "Datenexport entsperrt.",
       "preparingPdf": "PDF wird vorbereitet…",
@@ -3122,7 +3122,7 @@
     "tabCap": {
       "signedOutDesc": "Abgemeldete Arbeitsbereiche sind auf {{cap}} Dashboard-Tabs beschränkt. Melden Sie sich an, um weitere hinzuzufügen.",
       "upgradeDesc": "Sie haben Ihr Limit von {{cap}} Dashboard-Tabs erreicht.",
-      "upgradeCta": "Zugangscode eingeben",
+      "upgradeCta": "Anmelden",
       "lockedAriaLabel": "Tab hinzufügen — gesperrt. {{reason}}",
       "unlockedAnnouncement": "Dashboard-Tab-Limit aufgehoben."
     },
@@ -3509,7 +3509,7 @@
       "countryMethodLabels": "Darstellungseinstufung: {{method}}.",
       "countryMethodNoLabels": "Darstellungseinstufung: noch keine.",
       "howBuilt": "So entsteht diese Ansicht",
-      "upgrade": "Zugangscode eingeben",
+      "upgrade": "Anmelden",
       "gateDescription": "Die Länderberichterstattung ist Teil von Pro. Sehen Sie, wie Medien aus jedem Land über jedes Land berichtet haben und woher keine Berichterstattung kam.",
       "noOutletFromRegion": "Kein Medium aus {{region}} hat in diesem Zeitraum über {{country}} berichtet.",
       "intlOrganisations": "Internationale Organisationen",
@@ -4904,8 +4904,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO-Widget-Agent nicht verfügbar. Überprüfen Sie PRO_WIDGET_KEY auf dem Server.",
     "preflightInvalidProKey": "PRO-Schlüssel abgelehnt. Aktualisieren Sie wm-pro-key und laden Sie neu.",
-    "preflightProSubscriptionRequired": "Zugriff erforderlich. Falls Sie gerade einen Zugangscode eingegeben haben, aktualisieren Sie die Seite. Wenden Sie sich andernfalls an den Support.",
-    "preflightProRequired": "Der Widget Builder erfordert Zugriff. Geben Sie einen Zugangscode ein, um ihn freizuschalten.",
+    "preflightProSubscriptionRequired": "Zugriff erforderlich. Melden Sie sich an, um ihn freizuschalten. Wenn Sie bereits angemeldet sind, aktualisieren Sie die Seite oder wenden Sie sich an den Support.",
+    "preflightProRequired": "Der Widget Builder erfordert Zugriff. Melden Sie sich an, um ihn freizuschalten.",
     "examples": {
       "oilGold": "Zeige mir den heutigen Rohölpreis im Vergleich zu Gold",
       "cryptoMovers": "Erstelle ein Widget für die Top-Krypto-Beweger der letzten 24 Stunden",
@@ -4929,8 +4929,8 @@
     "lockedDesc": "Erfordert einen Panoptes Lizenzschlüssel",
     "signInToUnlock": "Melden Sie sich an, um Premium-Funktionen freizuschalten",
     "signIn": "Anmelden zum Freischalten",
-    "upgradeDesc": "Zugangscode eingeben für vollständigen Zugriff auf Premium-Analysen",
-    "upgradeToPro": "Zugangscode eingeben",
+    "upgradeDesc": "Melden Sie sich an für vollständigen Zugriff auf Premium-Analysen",
+    "upgradeToPro": "Anmelden",
     "features": {
       "orefSirens1": "Echtzeitwarnungen bei Raketen- und Lenkflugkörperangriffen auf Israel",
       "orefSirens2": "Sirenenzonenkartierung mit Bedrohungsklassifizierung",
@@ -5459,8 +5459,8 @@
     "notFilteredGlobal": "Globale Daten: nicht nach Land gefiltert",
     "notFilteredYet": "Nach Land noch nicht gefiltert",
     "gateSignedOutDesc": "Melden Sie sich an, um einen Dashboard-Tab auf die Länder zu fokussieren, die Sie überwachen.",
-    "gateUpgradeDesc": "Das Fokussieren eines Tabs auf ausgewählte Länder erfordert einen Zugangscode.",
-    "gateUpgradeCta": "Zugangscode eingeben",
+    "gateUpgradeDesc": "Das Fokussieren eines Tabs auf ausgewählte Länder erfordert eine Anmeldung.",
+    "gateUpgradeCta": "Anmelden",
     "tabButton": "Fokus",
     "tabButtonTitle": "Fokussieren Sie diesen Tab auf ausgewählte Länder",
     "tabButtonTitleActive": "Bearbeiten Sie den Fokus dieses Tabs",
@@ -5575,7 +5575,7 @@
     "errOutsideWindow": "{{name}}: Daten müssen im Reisezeitraum liegen.",
     "errInvalid": "Der Entwurf konnte nicht aus dieser Reise erstellt werden:",
     "errAuth": "Melden Sie sich erneut an, um den Entwurf zu erstellen.",
-    "errUpgrade": "Die Reisebewertung erfordert einen Zugangscode.",
+    "errUpgrade": "Die Reisebewertung erfordert eine Anmeldung.",
     "errBusy": "Zu viele Anfragen. Versuchen Sie es in einer Minute erneut.",
     "errUnavailable": "Die Daten hinter dem Entwurf sind gerade nicht verfügbar. Versuchen Sie es in einer Minute erneut.",
     "errGeneric": "Der Entwurf konnte nicht erstellt werden. Versuchen Sie es erneut.",
@@ -6010,12 +6010,12 @@
       "empty": "Keine passenden Einstellungen"
     },
     "account": {
-      "intro": "Sehen Sie Ihren aktuellen Zugang und geben Sie einen Zugangscode ein.",
+      "intro": "Sehen Sie Ihren aktuellen Zugang und melden Sie sich an.",
       "planFree": "Kostenlos",
       "planPremium": "Premium",
       "external": {
         "heading": "Premium-Zugriff",
-        "desc": "Dieser Zugang stammt von einem Zugangscode oder einem Gastschlüssel."
+        "desc": "Dieser Zugang stammt von Ihrem angemeldeten Konto oder einem Gastschlüssel."
       },
       "checking": {
         "heading": "Zugang wird geprüft…",
@@ -6024,20 +6024,20 @@
       "status": {
         "cancelScheduled": "Kündigung geplant – Zugriff bis {{date}}",
         "renews": "Verlängert sich am: {{date}}",
-        "onHold": "Ihr Zugang ist pausiert. Geben Sie einen Zugangscode ein, um den Zugang wiederherzustellen",
+        "onHold": "Pausiert -- melden Sie sich an, um den Zugang wiederherzustellen",
         "cancelled": "Gekündigt – Zugriff bis {{date}}",
         "expired": "Abgelaufen",
         "unknown": "Details zu Ihrem aktuellen Zugang finden Sie unter „Zugang“.",
         "ownerManaged": "Der Zugang wird vom Inhaber Ihres Kontos verwaltet."
       },
-      "upgradeToBusiness": "Zugangscode eingeben",
+      "upgradeToBusiness": "Anmelden",
       "unavailable": {
         "heading": "Planstatus nicht verfügbar",
         "desc": "Wir konnten Ihren aktuellen Plan nicht überprüfen. Versuchen Sie es erneut oder öffnen Sie Pläne in einem neuen Tab."
       },
       "free": {
         "heading": "Panoptes Free",
-        "desc": "Ihr aktueller Plan ist Free. Geben Sie einen Zugangscode ein für alle Panels, KI-Analyse und bevorzugte Datenaktualisierung."
+        "desc": "Ihr aktueller Plan ist Free. Melden Sie sich an für alle Panels, KI-Analyse und bevorzugte Datenaktualisierung."
       },
       "portal": {
         "openFailed": "Das Abrechnungsportal konnte nicht geöffnet werden. Bitte aktivieren Sie Pop-ups und versuchen Sie es erneut.",

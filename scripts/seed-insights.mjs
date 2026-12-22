@@ -25,6 +25,7 @@ import {
   ENTITY_BIGRAMS,
 } from './_clustering.mjs';
 import { MIN_CORROBORATING_PUBLISHERS } from './shared/publisher-families.js';
+import { focusStoriesOnNigeria, isNigeriaSocialStory } from './lib/nigeria-focus.mjs';
 import { isAcceptableDigest } from './shared/digest-acceptance.mjs';
 import { extractStoryCountries } from './shared/geo-extract.mjs';
 import { buildChinaNewsCoverage } from './_china-news-coverage.mjs';
@@ -1315,7 +1316,15 @@ async function fetchInsights() {
 
   // #4920 coverage ledger: capture what the selection gates dropped.
   const selectionStats = {};
-  const topStories = selectTopStories(clusters, 8, selectionStats);
+  const rankedStories = selectTopStories(clusters, 8, selectionStats);
+  // Nigeria focus: Nigerian news and social media stories lead the brief.
+  // Single-source social posts can fall outside the normal ranking, so the
+  // newest Nigerian social media stories are offered as extra candidates.
+  const socialStories = clusters
+    .filter(isNigeriaSocialStory)
+    .sort((a, b) => Date.parse(b.lastUpdated ?? '') - Date.parse(a.lastUpdated ?? ''))
+    .slice(0, 5);
+  const topStories = focusStoriesOnNigeria(rankedStories, [...selectTopStories(clusters, 60), ...socialStories], 8);
   console.log(`  Top stories: ${topStories.length}`);
   const observability = buildImportanceObservability(clusters, topStories);
   console.log(

@@ -16,7 +16,7 @@ import {
 } from '../src/services/mission-presets.ts';
 
 describe('first-visit full dashboard layout defaults (#11543)', () => {
-  it('trims default-enabled full panels to a curated core set of 12-16 grid panels', () => {
+  it('trims default-enabled full panels to a curated core set of 12-18 grid panels', () => {
     const initial = getInitialPanelSettingsForVariant('full');
     assert.equal(initial.map?.enabled, true, 'Global Map remains enabled');
 
@@ -25,15 +25,16 @@ describe('first-visit full dashboard layout defaults (#11543)', () => {
     );
 
     assert.ok(
-      enabledGridKeys.length >= 12 && enabledGridKeys.length <= 16,
-      `expected 12-16 default-enabled grid panels, got ${enabledGridKeys.length}: ${enabledGridKeys.join(', ')}`,
+      enabledGridKeys.length >= 12 && enabledGridKeys.length <= 18,
+      `expected 12-18 default-enabled grid panels, got ${enabledGridKeys.length}: ${enabledGridKeys.join(', ')}`,
     );
 
-    // Core above-the-fold intents must lead the grid in order.
+    // Nigeria focus: Nigerian news and social media lead the grid, followed
+    // by the core above-the-fold intents in order.
     assert.deepEqual(
-      enabledGridKeys.slice(0, 4),
-      ['politics', 'insights', 'cii', 'markets'],
-      'World News, AI Insights, Country Instability, and Markets must occupy slots #1-#4',
+      enabledGridKeys.slice(0, 6),
+      ['nigeria', 'nigeria-social', 'politics', 'insights', 'cii', 'markets'],
+      'Nigeria, Nigeria Social Media, World News, AI Insights, Country Instability, and Markets must occupy slots #1-#6',
     );
 
     // Live News is demoted below readable headlines and core market/energy panels.

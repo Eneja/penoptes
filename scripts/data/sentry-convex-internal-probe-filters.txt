@@ -509,6 +509,8 @@
 *Could not find public function for 'readouts/watchdog:checkDailyDigestDelivery'*
 *Could not find public function for 'registerInterest:register'*
 *Could not find public function for 'registerInterest:registerUserReferralCode'*
+*Could not find public function for 'signedInAccess:grantSignedInEnterprise'*
+*Could not find public function for 'signedInAccess:grantSignedInEnterpriseRows'*
 *Could not find public function for 'signupHealth:checkSignupCollapse'*
 *Could not find public function for 'signupHealth:claimSignupCheck'*
 *Could not find public function for 'signupHealth:confirmSignupNotice'*

@@ -89,6 +89,7 @@ const PRO_ORIGIN = 'https://app.panoptes.space';
 let container: HTMLElement;
 let manager: InstanceType<typeof EventHandlerManager>;
 let openSpy: MockInstance<typeof window.open>;
+let assignSpy: MockInstance<(url: string | URL) => void>;
 let authModalOpen: Mock<() => void>;
 
 // `.export-panel-container` is the class of BOTH the locked gate control and
@@ -119,6 +120,7 @@ beforeEach(() => {
   availableFormats.mockReset().mockReturnValue(['csv', 'json', 'pdf']);
   verdict.mockReset().mockReturnValue({ locked: false, pendingActivation: false });
   openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
+  assignSpy = vi.spyOn(window.location, 'assign').mockImplementation(() => {});
   authModalOpen = vi.fn<() => void>();
 
   container = document.createElement('div');
@@ -162,7 +164,8 @@ describe('setupExportPanel — CTA routing through resolveGateAction', () => {
     trigger().click();
     cta().click();
 
-    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith('http://localhost:3000/access', '_blank'));
+    await vi.waitFor(() => expect(assignSpy).toHaveBeenCalledWith('http://localhost:3000/access'));
+    expect(openSpy).not.toHaveBeenCalled();
     expect(authModalOpen).not.toHaveBeenCalled();
   });
 
@@ -180,10 +183,8 @@ describe('setupExportPanel — CTA routing through resolveGateAction', () => {
 
     cta().click();
 
-    expect(openSpy).toHaveBeenCalledWith(
-      'https://app.panoptes.space/access',
-      '_blank',
-    );
+    expect(assignSpy).toHaveBeenCalledWith('https://app.panoptes.space/access');
+    expect(openSpy).not.toHaveBeenCalled();
     expect(authModalOpen).not.toHaveBeenCalled();
   });
 

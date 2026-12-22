@@ -119,6 +119,8 @@ export const DASHBOARD_PANEL_NAMES: Readonly<Record<string, readonly string[]>> 
   "monitors": ["My Monitors"],
   "national-debt": ["National Debt Clock"],
   "news-market-correlation": ["News ↔ Markets"],
+  "nigeria": ["Nigeria"],
+  "nigeria-social": ["Nigeria Social Media"],
   "nq-catalysts": ["NQ Catalysts"],
   "nq-news": ["NQ News"],
   "nq-pulse": ["NQ Pulse"],

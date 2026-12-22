@@ -5,6 +5,8 @@ import type { NewsPoolLayout } from './news-catalog';
 export const NEWS_POOL_LAYOUT: NewsPoolLayout = {
   "editions": {
     "full": [
+      "nigeria",
+      "nigeria-social",
       "politics",
       "us",
       "europe",

@@ -478,7 +478,7 @@ export class LatestBriefPanel extends Panel {
         logo,
         h('div', { className: 'latest-brief-empty-title' }, 'Pro required.'),
         h('div', { className: 'latest-brief-empty-body' },
-          'The Panoptes Brief requires an access code. Enter an access code to unlock today\u2019s issue.',
+          'The Panoptes Brief requires signing in. Sign in to unlock today\u2019s issue.',
         ),
       ),
     );

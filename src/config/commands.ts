@@ -118,6 +118,8 @@ export const COMMANDS: Command[] = [
   { id: 'panel:europe', keywords: ['europe news', 'eu news', 'europe', 'european'], label: 'Panel: Europe', icon: '\u{1F1EA}\u{1F1FA}', category: 'panels' },
   { id: 'panel:middleeast', keywords: ['middle east news', 'mideast news', 'middle east', 'gulf', 'levant'], label: 'Panel: Middle East', icon: '\u{1F54C}', category: 'panels' },
   { id: 'panel:africa', keywords: ['africa news', 'africa', 'african', 'sahel'], label: 'Panel: Africa', icon: '\u{1F30D}', category: 'panels' },
+  { id: 'panel:nigeria', keywords: ['nigeria news', 'nigerian news', 'nigeria news panel'], label: 'Panel: Nigeria', icon: '\u{1F30D}', category: 'panels' },
+  { id: 'panel:nigeria-social', keywords: ['nigeria social media', 'nigerian social media', 'nigeria social'], label: 'Panel: Nigeria Social Media', icon: '\u{1F30D}', category: 'panels' },
   { id: 'panel:latam', keywords: ['latin america news', 'latam news', 'latin america', 'south america'], label: 'Panel: Latin America', icon: '\u{1F30E}', category: 'panels' },
   { id: 'panel:asia', keywords: ['asia news', 'asia-pacific news', 'asia', 'asia pacific', 'indo-pacific'], label: 'Panel: Asia-Pacific', icon: '\u{1F30F}', category: 'panels' },
   { id: 'panel:energy', keywords: ['energy', 'resources', 'oil news'], label: 'Panel: Energy & Resources', icon: '\u26A1', category: 'panels' },

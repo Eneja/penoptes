@@ -64,7 +64,7 @@ describe('science panel feeds', () => {
     const protectedNames = new Set(feeds.FREE_CAP_PROTECTED_SOURCES);
     const before = selectSourcesUnderCap(feeds.FEEDS, feeds.INTEL_SOURCES, new Set([...disabled, ...NAMES]), 80, protectedNames).keep;
     const now = selectSourcesUnderCap(feeds.FEEDS, feeds.INTEL_SOURCES, disabled, 80, protectedNames).keep;
-    assert.deepEqual([...before].filter((name) => !now.has(name)).sort(), ['Foreign Affairs', 'Layoffs News']);
+    assert.deepEqual([...before].filter((name) => !now.has(name)).sort(), ['Al Arabiya', 'Le Monde']);
     assert.deepEqual([...now].filter((name) => NAMES.includes(name)).sort(), ['Nature News', 'Reuters Science']);
     for (const name of feeds.FREE_CAP_PROTECTED_SOURCES) {
       if (before.has(name)) assert.ok(now.has(name), `protected ${name} stays`);

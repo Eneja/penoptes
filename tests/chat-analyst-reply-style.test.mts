@@ -709,7 +709,8 @@ describe('#12029 — answers state facts, they do not describe the prompt', () =
   // rule that explains a score from its score points and drivers.
   it('keeps the standing prompt small', () => {
     const { system, user } = turn('How is Japan doing right now? Give me the risk picture.');
-    assert.ok(system.length < 4080 + 500 + 420, `system prompt grew to ${system.length} characters`);
+    // +100 for the Nigeria focus and social media attribution instruction.
+    assert.ok(system.length < 4080 + 500 + 420 + 100, `system prompt grew to ${system.length} characters`);
     const between = notes(user).join('\n');
     // +200 for the #12103 gap rule, which describes the behaviour instead of handing over a sentence.
     assert.ok(between.length < 79 + 720, `notes beside the question grew to ${between.length} characters`);

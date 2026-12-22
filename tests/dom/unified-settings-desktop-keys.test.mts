@@ -274,9 +274,9 @@ describe('Settings -> API Keys: which section each plan sees', () => {
     await keysLoaded();
 
     const offer = panel().querySelector<HTMLElement>('[data-api-starter-offer]');
-    expect(offer?.textContent).toContain('The REST API, SDKs and webhooks require an access code.');
+    expect(offer?.textContent).toContain('The REST API, SDKs and webhooks require signing in.');
     const cta = offer?.querySelector<HTMLButtonElement>('.api-keys-gate-btn');
-    expect(cta?.textContent).toBe('Enter access code');
+    expect(cta?.textContent).toBe('Sign in');
     const consent = offer?.querySelector('.checkout-consent');
     expect(consent).not.toBeNull();
     expect(consent!.compareDocumentPosition(cta!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -304,13 +304,13 @@ describe('Settings -> API Keys: which section each plan sees', () => {
     openApiKeysPage();
 
     const text = panel().textContent ?? '';
-    expect(text).toContain('Desktop keys require an access code');
+    expect(text).toContain('Desktop keys require signing in');
     const pro = panel().querySelector('.upgrade-pro-cta');
-    expect(pro?.textContent).toContain('Enter access code');
+    expect(pro?.textContent).toContain('Sign in');
     // "Upgrade to Pro" opens the /pro plan picker; only API Starter checks out
     // here, so the one Terms line sits between the two, above API Starter.
     const starter = panel().querySelector('.api-keys-gate-btn');
-    expect(starter?.textContent).toBe('Enter access code');
+    expect(starter?.textContent).toBe('Sign in');
     const consents = panel().querySelectorAll('.checkout-consent');
     expect(consents).toHaveLength(1);
     expect(pro!.compareDocumentPosition(consents[0]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -440,7 +440,7 @@ describe('Settings -> API Keys: desktop key lifecycle', () => {
     ['Too many requests', 'Too many key creation attempts'],
     ['ACCOUNT_DELETION_IN_PROGRESS', 'account deletion is in progress'],
     ['KEY_LIMIT_REACHED', 'Maximum of 5 active keys reached'],
-    ['API_ACCESS_REQUIRED', 'API keys require an access code.'],
+    ['API_ACCESS_REQUIRED', 'API keys require signing in.'],
   ])('maps %s to a clear message in API key mode', async (code, message) => {
     entitlementState = apiStarterState();
     createApiKey.mockImplementationOnce(async () => {

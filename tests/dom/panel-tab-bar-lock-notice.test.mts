@@ -286,7 +286,7 @@ describe('tabCapGateCopy — per-reason copy', () => {
 
     expect(copy.desc).toBe(tt(desc));
     expect(copy.cta).toBe(tt(cta));
-    if (reason !== PanelGateReason.RENEWAL_PENDING) expect(copy.cta).toBe('Enter access code');
+    if (reason !== PanelGateReason.RENEWAL_PENDING) expect(copy.cta).toBe('Sign in');
   });
 
   it('interpolates the live cap into the signed-out and upgrade copy', () => {

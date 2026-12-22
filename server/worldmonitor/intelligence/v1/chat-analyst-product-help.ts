@@ -394,10 +394,9 @@ export function buildProductHelpContext(
     return [
       'PANOPTES ACCESS:',
       '- Panoptes is private and invite-only. It has no paid plans, checkout, or billing portal.',
-      '- A superadmin issues account access codes, which unlock the full features for an invited account, including alerts, digests, and saved dashboards.',
-      '- A superadmin also issues guest keys, which unlock Pro panels and AI in one browser.',
-      `- Enter an access code or guest key at ${facts.product.pricingUrl}`,
-      '- If access has ended or a code was revoked, ask the superadmin for a new code.',
+      '- Every signed-in account has access to all features, including alerts, digests, and saved dashboards.',
+      '- A superadmin also issues guest keys, which unlock Pro panels and AI in one browser without an account.',
+      `- Sign in, or use a guest key, at ${facts.product.pricingUrl}`,
       `- Terms: ${new URL(TERMS_PATH, facts.product.pricingUrl).href}`,
     ].join('\n');
   }

@@ -826,7 +826,7 @@ function renderBackCover({ tz, pageIndex, totalPages, publicMode, refCode, lang 
     ? 'Get your own<br/>daily brief.'
     : `${escapeHtml(briefT(lang, 'mag.backHeadline1'))}<br/>${escapeHtml(briefT(lang, 'mag.backHeadline2'))}`;
   const metaLeft = publicMode
-    ? `<a href="${escapeHtml(ctaHref)}" class="mono back-cta" target="_blank" rel="noopener">Enter access code \u2192</a>`
+    ? `<a href="${escapeHtml(ctaHref)}" class="mono back-cta">Sign in \u2192</a>`
     : '<span class="mono">panoptes.space</span>';
   const metaRight = publicMode
     ? '<span class="mono">panoptes.space</span>'
@@ -1608,7 +1608,7 @@ function redactForPublic(data) {
     },
     stories: data.stories.map((s) => ({
       ...s,
-      whyMatters: 'Enter a Panoptes access code to see the full editorial on this story.',
+      whyMatters: 'Sign in to Panoptes to see the full editorial on this story.',
     })),
   };
 }
@@ -1817,8 +1817,8 @@ export function renderBriefMagazine(envelope, options = {}) {
       // even though encodeURIComponent already handles HTML-special
       // chars inside refCode — consistency for anyone auditing XSS
       // hygiene, and a safety net if the route boundary loosens.
-      + `<a href="${escapeHtml(publicStripHref)}" target="_blank" rel="noopener">`
-      + 'Enter access code \u2192</a>'
+      + `<a href="${escapeHtml(publicStripHref)}">`
+      + 'Sign in \u2192</a>'
       + '</div>'
     : '';
 

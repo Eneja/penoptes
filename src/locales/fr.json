@@ -200,7 +200,7 @@
     "foodStocksHelp": "Stocks de produits de base de la USDA Production, Supply and Distribution rapportés à l'utilisation par année de commercialisation, avec le ratio mondial à titre informatif. Les Food Balances de la FAOSTAT fournissent les données de production et d'approvisionnement intérieur quand Production, Supply and Distribution ne propose pas de bilan national complet.",
     "loadingFoodStocks": "Chargement des stocks alimentaires…",
     "foodStocksUnavailable": "Stocks alimentaires indisponibles.",
-    "foodStocksProLocked": "Saisissez le code d'accès pour le ratio stocks/utilisation des matières premières",
+    "foodStocksProLocked": "Connectez-vous pour le ratio stocks/utilisation des matières premières",
     "foodStocksCommodity": "Matière première",
     "foodStocksMarketingYear": "Campagne de commercialisation",
     "foodStocksRatio": "Stocks/utilisation",
@@ -218,7 +218,7 @@
       "help": "Structure par âge, pipeline d'éducation et capacité de la main-d'œuvre industrielle provenant de World Population Prospects des Nations unies, de l'Institut de statistique de l'UNESCO et de World Development Indicators de la Banque mondiale, et d'ILOSTAT.",
       "loading": "Chargement des données démographiques et de main-d’œuvre…",
       "unavailable": "Données démographiques et de main-d’œuvre indisponibles.",
-      "proLocked": "Saisissez le code d'accès pour les données démographiques et de main-d’œuvre",
+      "proLocked": "Connectez-vous pour les données démographiques et de main-d’œuvre",
       "notAvailable": "Non disponible",
       "ageStructure": "Structure par âge",
       "education": "Filière éducative",
@@ -301,13 +301,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Saisissez le code d'accès pour les dépendances fournisseurs d'armements et la capacité militaire"
+      "proLocked": "Connectez-vous pour les dépendances fournisseurs d'armements et la capacité militaire"
     },
     "intelMemory": {
       "title": "Mémoire d'intelligence historique",
       "help": "Archive de 180 jours d'événements notables : conflits, opérations militaires, énergie, troubles civils, cyber, maritime, risques naturels et aviation, avec recherche sémantique de précédents à la demande.",
       "loading": "Chargement de la mémoire d'intelligence historique…",
-      "proLocked": "Saisissez le code d'accès pour la mémoire d'intelligence historique de 180 jours et la recherche de précédents",
+      "proLocked": "Connectez-vous pour la mémoire d'intelligence historique de 180 jours et la recherche de précédents",
       "unavailable": "La mémoire d'intelligence historique est temporairement indisponible.",
       "retry": "Réessayer",
       "empty": "Aucun événement d'intelligence archivé ne correspond à ce pays et ce domaine sur la période de 180 jours.",
@@ -837,8 +837,8 @@
       "shellSearchPlaceholder": "Rechercher des paramètres...",
       "shellCancel": "Annuler",
       "shellSaveClose": "Enregistrer et fermer",
-      "freePanelLimit": "Plan gratuit : max {{max}} panneaux. Saisissez le code d'accès pour un accès illimité.",
-      "freeSourceLimit": "Plan gratuit : max {{max}} sources. Saisissez le code d'accès pour un accès illimité."
+      "freePanelLimit": "Plan gratuit : max {{max}} panneaux. Connectez-vous pour un accès illimité.",
+      "freeSourceLimit": "Plan gratuit : max {{max}} sources. Connectez-vous pour un accès illimité."
     },
     "countryBrief": {
       "infra": {
@@ -2210,7 +2210,7 @@
       "stageUnavailable": "Aucun chiffre publié pour cette étape",
       "withheldNote": "W non divulgué",
       "productionCaption": "Parts nationales de la production réelle. La couche des gisements de la carte montre où se trouvent les ressources ; ce tableau montre qui les extrait ou les raffine.",
-      "productionProLocked": "Saisissez le code d'accès pour les parts de pays des mines et raffineries avec concentration (indice de concentration des producteurs) par étape.",
+      "productionProLocked": "Connectez-vous pour les parts de pays des mines et raffineries avec concentration (indice de concentration des producteurs) par étape.",
       "navigationWarningsUnavailable": "Avertissements de navigation indisponibles. Données AIS et de transit pour {{total}}/{{total}}, couverture complète pour 0. Les scores peuvent baisser faute d’avertissements.",
       "partialTransitCoverage": "Données de transit indisponibles : {{names}}",
       "oilPipelinesUnavailable": "Données des oléoducs indisponibles",
@@ -2495,7 +2495,7 @@
       "stateOk": "À jour",
       "stateStale": "Donnée d’entrée obsolète",
       "stateInsufficient": "Données insuffisantes",
-      "proLocked": "Saisissez le code d'accès pour l'évaluation de vulnérabilité des matières premières"
+      "proLocked": "Connectez-vous pour l'évaluation de vulnérabilité des matières premières"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Suivi du commerce du Détroit d'Ormuz</strong> Indices de chargements quotidiens du WTO DataLab pour le détroit d'Ormuz : pétrole brut, GNL et engrais quittant le Golfe, produits agricoles arrivant. Par volume, moyenne janvier–mars 2025 = 100, navires visibles en AIS uniquement. Les graphiques sont quotidiens ; le statut provient du commentaire du WTO.",
@@ -2767,25 +2767,25 @@
       "badge": "PRO",
       "headline": "Briefings IA quotidiens par email ou Slack",
       "tagline": "plus Panoptes Analyst, règles d'alerte et MCP pour Claude",
-      "cta": "Saisir le code d'accès →",
+      "cta": "Se connecter →",
       "dismiss": "Rejeter",
       "promoBadge": "ACCÈS",
-      "promoHeadline": "Accès complet avec un code d’accès",
-      "promoTagline": "Saisissez un code d’accès émis par un superadministrateur.",
-      "promoHeadlineYearlyOnly": "Accès complet avec un code d’accès",
-      "promoTaglineYearlyOnly": "Saisissez un code d’accès émis par un superadministrateur.",
-      "promoCta": "Saisir le code d'accès"
+      "promoHeadline": "Accès complet après connexion",
+      "promoTagline": "La connexion vous donne accès à toutes les fonctionnalités.",
+      "promoHeadlineYearlyOnly": "Accès complet après connexion",
+      "promoTaglineYearlyOnly": "La connexion vous donne accès à toutes les fonctionnalités.",
+      "promoCta": "Se connecter"
     },
     "billingState": {
-      "onHoldDesc": "Votre accès est suspendu. Saisissez un code d’accès pour le rétablir.",
-      "onHoldBannerMessage": "Votre accès est suspendu. Saisissez un code d’accès pour le rétablir.",
-      "updatePayment": "Saisir le code d'accès",
+      "onHoldDesc": "Votre accès est suspendu. Connectez-vous pour rétablir l’accès.",
+      "onHoldBannerMessage": "Votre accès est suspendu. Connectez-vous pour rétablir l’accès.",
+      "updatePayment": "Se connecter",
       "renewalPendingDesc": "Nous vérifions votre accès. L’accès sera rétabli automatiquement après confirmation.",
       "refreshStatus": "Actualiser le statut",
-      "renewalFailedDesc": "Nous n’avons pas pu vérifier votre accès. Saisissez un code d’accès ou contactez l’assistance si le problème persiste.",
-      "manageBilling": "Saisir le code d'accès",
-      "lapsedDesc": "Votre accès à Panoptes a pris fin. Saisissez un code d’accès pour retrouver l’accès.",
-      "resubscribe": "Saisir le code d'accès",
+      "renewalFailedDesc": "Nous n’avons pas pu vérifier votre accès. Connectez-vous ou contactez l’assistance si le problème persiste.",
+      "manageBilling": "Se connecter",
+      "lapsedDesc": "Votre accès à Panoptes a pris fin. Connectez-vous pour retrouver l’accès.",
+      "resubscribe": "Se connecter",
       "billingEmailBouncedMessage": "Les e-mails de facturation envoyés à {{email}} sont renvoyés. Mettez à jour votre e-mail de facturation pour recevoir vos reçus et alertes de paiement.",
       "fixBillingEmail": "Corriger l’e-mail de facturation",
       "billingEmailLabel": "Nouvel e-mail de facturation",
@@ -3140,8 +3140,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Connectez-vous pour exporter les données du tableau de bord en CSV, JSON ou PDF.",
-      "upgradeDesc": "L’exportation des données (CSV, JSON, PDF) nécessite un code d’accès.",
-      "upgradeCta": "Saisir le code d'accès",
+      "upgradeDesc": "L’exportation des données (CSV, JSON, PDF) nécessite une connexion.",
+      "upgradeCta": "Se connecter",
       "lockedAriaLabel": "Exporter les données — verrouillé. {{reason}}",
       "unlockedAnnouncement": "Exportation de données déverrouillée.",
       "preparingPdf": "Préparation du PDF…",
@@ -3150,7 +3150,7 @@
     "tabCap": {
       "signedOutDesc": "Les espaces de travail déconnectés sont limités à {{cap}} onglets. Connectez-vous pour en ajouter.",
       "upgradeDesc": "Vous avez atteint votre limite de {{cap}} onglets du tableau de bord.",
-      "upgradeCta": "Saisir le code d'accès",
+      "upgradeCta": "Se connecter",
       "lockedAriaLabel": "Ajouter un onglet — verrouillé. {{reason}}",
       "unlockedAnnouncement": "Limite d'onglets du tableau de bord levée."
     },
@@ -3538,7 +3538,7 @@
       "countryMethodLabels": "Étiquettes de cadrage : {{method}}.",
       "countryMethodNoLabels": "Étiquettes de cadrage : aucune pour l'instant.",
       "howBuilt": "Comment cette vue est construite",
-      "upgrade": "Saisir le code d'accès",
+      "upgrade": "Se connecter",
       "gateDescription": "La couverture par pays fait partie de Pro. Voyez comment les médias de chaque pays ont couvert n'importe quel pays, et d'où aucune couverture n'est venue.",
       "noOutletFromRegion": "Aucun média de {{region}} n'a couvert {{country}} sur cette période.",
       "intlOrganisations": "Organisations internationales",
@@ -4934,8 +4934,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "L'agent widget PRO est indisponible. Vérifiez PRO_WIDGET_KEY sur le serveur.",
     "preflightInvalidProKey": "Clé PRO rejetée. Mettez à jour wm-pro-key et rechargez.",
-    "preflightProSubscriptionRequired": "Un accès est requis. Si vous venez de saisir un code d'accès, actualisez la page ; sinon, contactez le support.",
-    "preflightProRequired": "Le Widget Builder nécessite un accès. Saisissez un code d'accès pour le déverrouiller.",
+    "preflightProSubscriptionRequired": "Un accès est requis. Connectez-vous pour le débloquer ; si vous êtes déjà connecté, actualisez la page ou contactez l’assistance.",
+    "preflightProRequired": "Le créateur de widgets nécessite un accès. Connectez-vous pour le débloquer.",
     "examples": {
       "oilGold": "Montrez-moi le prix du pétrole brut d'aujourd'hui par rapport à l'or",
       "cryptoMovers": "Créer un widget pour les meilleurs mouvements de crypto des dernières 24 heures",
@@ -4959,8 +4959,8 @@
     "lockedDesc": "Nécessite une clé de licence Panoptes",
     "signInToUnlock": "Se connecter pour déverrouiller les fonctionnalités premium",
     "signIn": "Se connecter pour déverrouiller",
-    "upgradeDesc": "Saisissez le code d'accès pour un accès complet à l'analytique premium",
-    "upgradeToPro": "Saisir le code d'accès",
+    "upgradeDesc": "Connectez-vous pour un accès complet à l'analytique premium",
+    "upgradeToPro": "Se connecter",
     "features": {
       "orefSirens1": "Alertes missiles et roquettes Israël en temps réel",
       "orefSirens2": "Cartographie des zones de sirène avec classification des menaces",
@@ -5489,8 +5489,8 @@
     "notFilteredGlobal": "Données mondiales : non filtrées par pays",
     "notFilteredYet": "Non filtré par pays pour l'instant",
     "gateSignedOutDesc": "Connectez-vous pour concentrer un onglet du dashboard sur les pays que vous couvrez.",
-    "gateUpgradeDesc": "Cibler un onglet sur des pays choisis nécessite un code d’accès.",
-    "gateUpgradeCta": "Saisir le code d'accès",
+    "gateUpgradeDesc": "Cibler un onglet sur des pays choisis nécessite une connexion.",
+    "gateUpgradeCta": "Se connecter",
     "tabButton": "Concentration",
     "tabButtonTitle": "Concentrez cet onglet sur les pays choisis",
     "tabButtonTitleActive": "Modifier la concentration de cet onglet",
@@ -5611,7 +5611,7 @@
     "errOutsideWindow": "{{name}} : les dates doivent se situer dans la fenêtre du voyage.",
     "errInvalid": "Le brouillon n'a pas pu être généré à partir de ce voyage :",
     "errAuth": "Connectez-vous à nouveau pour générer le brouillon.",
-    "errUpgrade": "L’évaluation du voyage nécessite un code d’accès.",
+    "errUpgrade": "L’évaluation du voyage nécessite une connexion.",
     "errBusy": "Trop de requêtes. Réessayez dans une minute.",
     "errUnavailable": "Les données du brouillon ne sont pas disponibles pour le moment. Réessayez dans une minute.",
     "errGeneric": "Le brouillon n'a pas pu être généré. Réessayez.",
@@ -6054,12 +6054,12 @@
       "empty": "Aucun paramètre ne correspond"
     },
     "account": {
-      "intro": "Consultez votre accès actuel et saisissez un code d’accès.",
+      "intro": "Consultez votre accès actuel et connectez-vous.",
       "planFree": "Gratuit",
       "planPremium": "Premium",
       "external": {
         "heading": "Accès Premium",
-        "desc": "Cet accès provient d’un code d’accès ou d’une clé invité."
+        "desc": "Cet accès provient de votre compte connecté ou d’une clé invité."
       },
       "checking": {
         "heading": "Vérification de votre accès…",
@@ -6068,20 +6068,20 @@
       "status": {
         "cancelScheduled": "Annulation programmée -- accès jusqu'au {{date}}",
         "renews": "Renouvellement : {{date}}",
-        "onHold": "Votre accès est suspendu. Saisissez un code d’accès pour le rétablir",
+        "onHold": "Suspendu -- connectez-vous pour rétablir l’accès",
         "cancelled": "Annulé -- accès jusqu'au {{date}}",
         "expired": "Expiré",
         "unknown": "Consultez la section Accès pour les détails de votre accès actuel.",
         "ownerManaged": "L’accès est géré par le propriétaire de votre compte."
       },
-      "upgradeToBusiness": "Saisir le code d'accès",
+      "upgradeToBusiness": "Se connecter",
       "unavailable": {
         "heading": "Statut du plan indisponible",
         "desc": "Nous n'avons pas pu vérifier votre plan actuel. Réessayez ou consultez les plans dans un nouvel onglet."
       },
       "free": {
         "heading": "Panoptes Gratuit",
-        "desc": "Votre plan actuel est Gratuit. Saisissez un code d'accès pour accéder à tous les panneaux, à l'analyse par IA et à l'actualisation prioritaire des données."
+        "desc": "Votre offre actuelle est Free. Connectez-vous pour accéder à tous les panneaux, à l’analyse par IA et à l’actualisation prioritaire des données."
       },
       "portal": {
         "openFailed": "Impossible d'ouvrir le portail de facturation. Veuillez autoriser les pop-ups et réessayer.",

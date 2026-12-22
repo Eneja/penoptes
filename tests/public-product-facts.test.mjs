@@ -224,7 +224,7 @@ describe('public product facts generation contract', () => {
     });
     assert.equal(stableFacts.product.lifecycle, 'launched');
     assert.equal(stableFacts.product.pricingUrl, 'https://app.panoptes.space/access');
-    assert.equal(stableFacts.product.primaryCtaLabel, 'Enter access code');
+    assert.equal(stableFacts.product.primaryCtaLabel, 'Sign in');
     assert.equal(stableFacts.currency, 'USD');
     const serverCardNames = readJson('public/.well-known/mcp/server-card.json')
       .tools

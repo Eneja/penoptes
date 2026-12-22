@@ -424,8 +424,8 @@
       "shellSearchPlaceholder": "Sök inställningar...",
       "shellCancel": "Avbryt",
       "shellSaveClose": "Spara & Stäng",
-      "freePanelLimit": "Gratisplan: max {{max}} paneler. Ange åtkomstkod för obegränsat.",
-      "freeSourceLimit": "Gratisplan: max {{max}} källor. Ange åtkomstkod för obegränsat."
+      "freePanelLimit": "Gratisplan: max {{max}} paneler. Logga in för obegränsat.",
+      "freeSourceLimit": "Gratisplan: max {{max}} källor. Logga in för obegränsat."
     }
   },
   "components": {
@@ -1769,7 +1769,7 @@
       "stageUnavailable": "Inga publicerade siffror för detta steg",
       "withheldNote": "W sekretessbelagt",
       "productionCaption": "Ländernas andelar av den faktiska produktionen. Kartans fyndighetslager visar var resurserna finns; tabellen visar vem som bryter eller förädlar dem.",
-      "productionProLocked": "Ange åtkomstkod för gruv- och raffinaderilandsandelar med koncentration (producentkoncentrationsindex) per steg.",
+      "productionProLocked": "Logga in för gruv- och raffinaderilandsandelar med koncentration (producentkoncentrationsindex) per steg.",
       "navigationWarningsUnavailable": "Navigationsvarningar är inte tillgängliga. AIS- och passagedata för {{total}}/{{total}}, full täckning för 0. Saknade varningar kan sänka poängen.",
       "partialTransitCoverage": "Transitdata otillgänglig: {{names}}",
       "oilPipelinesUnavailable": "Data om oljeledningar är inte tillgängliga",
@@ -2058,7 +2058,7 @@
       "stateOk": "Aktuellt",
       "stateStale": "Inaktuell indata",
       "stateInsufficient": "Otillräckliga data",
-      "proLocked": "Ange åtkomstkod för råvarusårbarhetsbedömning"
+      "proLocked": "Logga in för råvarusårbarhetsbedömning"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Hormuz-handelsspårare</strong> Dagliga fraktindex från WTO DataLab för Hormuzsundet: råolja, LNG och gödsel som lämnar Persiska viken samt jordbruksvaror som anländer. Volymbaserat index, genomsnittet för januari–mars 2025 = 100, endast AIS-synliga fartyg. Diagram är dagliga; status är från WTO-kommentarer.",
@@ -2329,25 +2329,25 @@
       "badge": "PRO",
       "headline": "Dagliga AI-briefer via mejl eller Slack",
       "tagline": "plus Panoptes Analyst, varningsregler och MCP för Claude",
-      "cta": "Ange åtkomstkod →",
+      "cta": "Logga in →",
       "dismiss": "Stäng",
       "promoBadge": "ÅTKOMST",
-      "promoHeadline": "Full åtkomst med en åtkomstkod",
-      "promoTagline": "Ange en åtkomstkod som har utfärdats av en superadministratör.",
-      "promoHeadlineYearlyOnly": "Full åtkomst med en åtkomstkod",
-      "promoTaglineYearlyOnly": "Ange en åtkomstkod som har utfärdats av en superadministratör.",
-      "promoCta": "Ange åtkomstkod"
+      "promoHeadline": "Full åtkomst när du loggar in",
+      "promoTagline": "När du loggar in får du åtkomst till alla funktioner.",
+      "promoHeadlineYearlyOnly": "Full åtkomst när du loggar in",
+      "promoTaglineYearlyOnly": "När du loggar in får du åtkomst till alla funktioner.",
+      "promoCta": "Logga in"
     },
     "billingState": {
-      "onHoldDesc": "Din åtkomst är pausad. Ange en åtkomstkod för att återställa åtkomsten.",
-      "onHoldBannerMessage": "Din åtkomst är pausad. Ange en åtkomstkod för att återställa åtkomsten.",
-      "updatePayment": "Ange åtkomstkod",
+      "onHoldDesc": "Din åtkomst är pausad. Logga in för att återställa åtkomsten.",
+      "onHoldBannerMessage": "Din åtkomst är pausad. Logga in för att återställa åtkomsten.",
+      "updatePayment": "Logga in",
       "renewalPendingDesc": "Vi kontrollerar din åtkomst. Åtkomsten återställs automatiskt när den har bekräftats.",
       "refreshStatus": "Uppdatera status",
-      "renewalFailedDesc": "Vi kunde inte verifiera din åtkomst. Ange en åtkomstkod eller kontakta supporten om problemet kvarstår.",
-      "manageBilling": "Ange åtkomstkod",
-      "lapsedDesc": "Din åtkomst till Panoptes har upphört. Ange en åtkomstkod för att få åtkomst igen.",
-      "resubscribe": "Ange åtkomstkod",
+      "renewalFailedDesc": "Vi kunde inte verifiera din åtkomst. Logga in eller kontakta supporten om problemet kvarstår.",
+      "manageBilling": "Logga in",
+      "lapsedDesc": "Din Panoptes-åtkomst har upphört. Logga in för att få tillbaka åtkomsten.",
+      "resubscribe": "Logga in",
       "billingEmailBouncedMessage": "Faktureringsmejl till {{email}} studsar. Uppdatera din faktureringsadress så att du får kvitton och betalningsaviseringar.",
       "fixBillingEmail": "Rätta faktureringsmejl",
       "billingEmailLabel": "Ny e-postadress för fakturering",
@@ -2693,8 +2693,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Logga in för att exportera instrumentpaneldata som CSV, JSON eller PDF.",
-      "upgradeDesc": "Dataexport (CSV, JSON, PDF) kräver en åtkomstkod.",
-      "upgradeCta": "Ange åtkomstkod",
+      "upgradeDesc": "Dataexport (CSV, JSON, PDF) kräver inloggning.",
+      "upgradeCta": "Logga in",
       "lockedAriaLabel": "Exportera data — låst. {{reason}}",
       "unlockedAnnouncement": "Dataexport upplåst.",
       "preparingPdf": "Förbereder PDF…",
@@ -2703,7 +2703,7 @@
     "tabCap": {
       "signedOutDesc": "Utloggade arbetsytor är begränsade till {{cap}} instrumentpanelflikar. Logga in för att lägga till fler.",
       "upgradeDesc": "Du har nått din gräns på {{cap}} instrumentpanelflikar.",
-      "upgradeCta": "Ange åtkomstkod",
+      "upgradeCta": "Logga in",
       "lockedAriaLabel": "Lägg till flik — låst. {{reason}}",
       "unlockedAnnouncement": "Gränsen för instrumentpanelflikar upphävd."
     },
@@ -3090,7 +3090,7 @@
       "countryMethodLabels": "Vinklingsmärkning: {{method}}.",
       "countryMethodNoLabels": "Vinklingsmärkning: ingen ännu.",
       "howBuilt": "Så byggs vyn",
-      "upgrade": "Ange åtkomstkod",
+      "upgrade": "Logga in",
       "gateDescription": "Landsbevakning ingår i Pro. Se hur medier i varje land bevakade vilket land som helst, och varifrån bevakning saknades.",
       "noOutletFromRegion": "Inget medium från {{region}} bevakade {{country}} under perioden.",
       "intlOrganisations": "Internationella organisationer",
@@ -4638,7 +4638,7 @@
     "foodStocksHelp": "USDA Production, Supply and Distribution lagernivåer i förhållande till användning per marknadsår, med världsratio för kontext. FAOSTAT Food Balances tillhandahåller produktion och inhemsk tillgång när Production, Supply and Distribution saknar fullständig landsbalans.",
     "loadingFoodStocks": "Laddar livsmedelslager…",
     "foodStocksUnavailable": "Livsmedelslager otillgängliga.",
-    "foodStocksProLocked": "Ange åtkomstkod för lager i förhållande till förbrukning",
+    "foodStocksProLocked": "Logga in för lager i förhållande till förbrukning",
     "foodStocksCommodity": "Råvara",
     "foodStocksMarketingYear": "Handelsår",
     "foodStocksRatio": "Lager/förbrukning",
@@ -4656,7 +4656,7 @@
       "help": "Åldersstruktur, utbildningsföljd och industriell arbetskraftskapacitet från FN:s World Population Prospects, UNESCO Institute for Statistics och World Banks World Development Indicators, samt ILOSTAT.",
       "loading": "Laddar demografi- och arbetskraftsdata…",
       "unavailable": "Demografi- och arbetskraftsdata otillgänglig.",
-      "proLocked": "Ange åtkomstkod för demografi- och arbetskraftsdata",
+      "proLocked": "Logga in för demografi- och arbetskraftsdata",
       "notAvailable": "Inte tillgänglig",
       "ageStructure": "Åldersstruktur",
       "education": "Utbildningskedja",
@@ -4739,13 +4739,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Ange åtkomstkod för vapenleverantörsberoende och militär kapacitet"
+      "proLocked": "Logga in för vapenleverantörsberoende och militär kapacitet"
     },
     "intelMemory": {
       "title": "Historiskt underrättelsearkiv",
       "help": "180-dagars arkiv över anmärkningsvärda konflikter, militär verksamhet, energi, oroligheter, cyberattacker, maritima händelser, naturkatastrofer och luftfartshändelser, med på-begäran semantisk sökning efter motsvarigheter.",
       "loading": "Läser in historiskt underrättelsearkiv…",
-      "proLocked": "Ange åtkomstkod för 180 dagars historiskt underrättelsearkiv och sökning efter tidigare fall",
+      "proLocked": "Logga in för 180 dagars historiskt underrättelsearkiv och sökning efter tidigare fall",
       "unavailable": "Historiskt underrättelsearkiv är temporärt otillgängligt.",
       "retry": "Försök igen",
       "empty": "Inga arkiverade underrättelsehändelser matchar detta land och denna domän inom 180-dagarsfönstret.",
@@ -4904,8 +4904,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO-widgetagent otillgänglig. Kontrollera PRO_WIDGET_KEY på servern.",
     "preflightInvalidProKey": "PRO-nyckel avvisad. Uppdatera wm-pro-key och ladda om.",
-    "preflightProSubscriptionRequired": "Åtkomst krävs. Om du precis angav en åtkomstkod bör du uppdatera sidan, annars kontaktar du support.",
-    "preflightProRequired": "Widget Builder kräver åtkomst. Ange en åtkomstkod för att låsa upp den.",
+    "preflightProSubscriptionRequired": "Åtkomst krävs. Logga in för att låsa upp den; om du redan är inloggad, uppdatera sidan eller kontakta supporten.",
+    "preflightProRequired": "Widgetbyggaren behöver åtkomst. Logga in för att låsa upp den.",
     "examples": {
       "oilGold": "Visa dagens råoljepris jämfört med guld",
       "cryptoMovers": "Skapa en widget för de bästa kryptorörelserna under de senaste 24 timmarna",
@@ -4929,8 +4929,8 @@
     "lockedDesc": "Kräver en Panoptes-licensnyckel",
     "signInToUnlock": "Logga in för att låsa upp premiumfunktioner",
     "signIn": "Logga in för att låsa upp",
-    "upgradeDesc": "Ange åtkomstkod för fullständig åtkomst till premiumanalys",
-    "upgradeToPro": "Ange åtkomstkod",
+    "upgradeDesc": "Logga in för fullständig åtkomst till premiumanalys",
+    "upgradeToPro": "Logga in",
     "features": {
       "orefSirens1": "Varningar om missiler och raketer från Israel i realtid",
       "orefSirens2": "Sirenzoner med hotklassificering",
@@ -5459,8 +5459,8 @@
     "notFilteredGlobal": "Global data: inte filtrerad efter land",
     "notFilteredYet": "Inte filtrerad efter land än",
     "gateSignedOutDesc": "Logga in för att fokusera en flik på de länder du täcker.",
-    "gateUpgradeDesc": "Att fokusera en flik på valda länder kräver en åtkomstkod.",
-    "gateUpgradeCta": "Ange åtkomstkod",
+    "gateUpgradeDesc": "Att fokusera en flik på valda länder kräver inloggning.",
+    "gateUpgradeCta": "Logga in",
     "tabButton": "Fokus",
     "tabButtonTitle": "Fokusera den här fliken på valda länder",
     "tabButtonTitleActive": "Redigera den här fliken fokus",
@@ -5575,7 +5575,7 @@
     "errOutsideWindow": "{{name}}: datum måste ligga inom resefönstret.",
     "errInvalid": "Utkastet kunde inte byggas från denna resa:",
     "errAuth": "Logga in igen för att bygga utkastet.",
-    "errUpgrade": "Resebedömningen kräver en åtkomstkod.",
+    "errUpgrade": "Resebedömningen kräver inloggning.",
     "errBusy": "För många förfrågningar. Försök igen om en minut.",
     "errUnavailable": "Data bakom utkastet är för närvarande otillgänglig. Försök igen om en minut.",
     "errGeneric": "Utkastet kunde inte byggas. Försök igen.",
@@ -6010,12 +6010,12 @@
       "empty": "Inga inställningar matchar"
     },
     "account": {
-      "intro": "Se din nuvarande åtkomst och ange en åtkomstkod.",
+      "intro": "Se din nuvarande åtkomst och logga in.",
       "planFree": "Gratis",
       "planPremium": "Premium",
       "external": {
         "heading": "Premiumåtkomst",
-        "desc": "Den här åtkomsten kommer från en åtkomstkod eller en gästnyckel."
+        "desc": "Den här åtkomsten kommer från ditt inloggade konto eller en gästnyckel."
       },
       "checking": {
         "heading": "Kontrollerar din åtkomst…",
@@ -6024,20 +6024,20 @@
       "status": {
         "cancelScheduled": "Uppsägning planerad – åtkomst till {{date}}",
         "renews": "Förnyas: {{date}}",
-        "onHold": "Din åtkomst är pausad. Ange en åtkomstkod för att återställa åtkomsten",
+        "onHold": "Pausad -- logga in för att återställa åtkomsten",
         "cancelled": "Uppsagd – åtkomst till {{date}}",
         "expired": "Utgången",
         "unknown": "Se Åtkomst för detaljer om din nuvarande åtkomst.",
         "ownerManaged": "Åtkomsten hanteras av ägaren till ditt konto."
       },
-      "upgradeToBusiness": "Ange åtkomstkod",
+      "upgradeToBusiness": "Logga in",
       "unavailable": {
         "heading": "Planstatus ej tillgänglig",
         "desc": "Vi kunde inte verifiera din aktuella plan. Försök igen eller visa planer i en ny flik."
       },
       "free": {
         "heading": "Panoptes Gratis",
-        "desc": "Din aktuella plan är Gratis. Ange en åtkomstkod för alla paneler, AI-analys och prioriterad datauppdatering."
+        "desc": "Din nuvarande plan är Free. Logga in för alla paneler, AI-analys och prioriterad datauppdatering."
       },
       "portal": {
         "openFailed": "Kunde inte öppna faktureringsportalen. Tillåt popup-fönster och försök igen.",

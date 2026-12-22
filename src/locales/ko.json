@@ -196,7 +196,7 @@
     "foodStocksHelp": "USDA 생산, 공급 및 유통 상품 재고율(마케팅 연도 기준), 세계 평균 비율 포함. FAOSTAT 식량 수급 자료가 생산 및 공급 및 유통에 완전한 국가 통계가 없을 때 생산량 및 국내 공급량을 제공.",
     "loadingFoodStocks": "식량 재고 불러오는 중…",
     "foodStocksUnavailable": "식량 재고 데이터를 사용할 수 없습니다.",
-    "foodStocksProLocked": "원자재 재고율을 보려면 액세스 코드를 입력하세요",
+    "foodStocksProLocked": "원자재 재고율을 보려면 로그인하세요",
     "foodStocksCommodity": "품목",
     "foodStocksMarketingYear": "판매 연도",
     "foodStocksRatio": "재고율",
@@ -214,7 +214,7 @@
       "help": "UN 세계인구전망, UNESCO 통계연구소, 세계은행 세계개발지표, ILOSTAT의 연령 구조, 교육 파이프라인, 산업 인력 수용력.",
       "loading": "인구 및 인력 데이터 불러오는 중…",
       "unavailable": "인구 및 인력 데이터를 사용할 수 없습니다.",
-      "proLocked": "인구 및 인력 데이터를 보려면 액세스 코드를 입력하세요",
+      "proLocked": "인구 및 인력 데이터를 보려면 로그인하세요",
       "notAvailable": "사용할 수 없음",
       "ageStructure": "연령 구조",
       "education": "교육 파이프라인",
@@ -297,13 +297,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "액세스 코드를 입력하여 무기 공급업체 의존성 및 군사 역량 확인"
+      "proLocked": "로그인하여 무기 공급업체 의존성 및 군사 역량 확인"
     },
     "intelMemory": {
       "title": "과거 정보 기록",
       "help": "분쟁, 군사, 에너지, 소요, 사이버, 해상, 자연재해, 항공 사건의 주요 사건에 대한 180일 보관소로, 필요시 의미론적 선례 매칭을 지원합니다.",
       "loading": "과거 정보 기록을 로드하는 중…",
-      "proLocked": "액세스 코드를 입력하여 180일 과거 정보 기록 및 선례 검색 이용",
+      "proLocked": "로그인하여 180일 과거 정보 기록 및 선례 검색 이용",
       "unavailable": "과거 정보 기록을 일시적으로 사용할 수 없습니다.",
       "retry": "다시 시도",
       "empty": "180일 기간 내 이 국가와 분야의 아카이브된 정보 사건이 없습니다.",
@@ -831,8 +831,8 @@
       "shellSearchPlaceholder": "설정 검색...",
       "shellCancel": "취소",
       "shellSaveClose": "저장 및 닫기",
-      "freePanelLimit": "무료 플랜: 최대 {{max}}개 패널. 액세스 코드를 입력하면 무제한.",
-      "freeSourceLimit": "무료 플랜: 최대 {{max}}개 소스. 액세스 코드를 입력하면 무제한."
+      "freePanelLimit": "무료 플랜: 최대 {{max}}개 패널. 로그인하면 무제한.",
+      "freeSourceLimit": "무료 플랜: 최대 {{max}}개 소스. 로그인하면 무제한."
     },
     "countryBrief": {
       "infra": {
@@ -983,7 +983,7 @@
       "stageUnavailable": "이 단계에 대해 공개된 수치가 없습니다",
       "withheldNote": "W 비공개",
       "productionCaption": "실제 생산량의 국가별 점유율입니다. 지도의 매장지 레이어는 자원이 있는 곳을, 이 표는 누가 채굴하거나 정제하는지를 보여줍니다.",
-      "productionProLocked": "액세스 코드를 입력하여 생산 단계별 광산 및 정유소 국가 비중과 집중도(생산업체 집중도 지수)를 확인하세요.",
+      "productionProLocked": "로그인하여 생산 단계별 광산 및 정유소 국가 비중과 집중도(생산업체 집중도 지수)를 확인하세요.",
       "navigationWarningsUnavailable": "항행 경보를 불러올 수 없습니다. AIS 및 통항 데이터 {{total}}/{{total}}곳, 전체 데이터 0곳. 경보 누락으로 점수가 낮아질 수 있습니다.",
       "partialTransitCoverage": "통과 데이터 미제공: {{names}}",
       "oilPipelinesUnavailable": "석유 파이프라인 데이터를 사용할 수 없습니다",
@@ -2459,7 +2459,7 @@
       "stateOk": "현재",
       "stateStale": "오래된 입력",
       "stateInsufficient": "데이터 부족",
-      "proLocked": "액세스 코드를 입력하여 원자재 취약성 점수 확인"
+      "proLocked": "로그인하여 원자재 취약성 점수 확인"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>호르무즈 무역 추적기</strong> WTO DataLab의 호르무즈 해협 일일 해운 지수: 걸프만에서 나가는 원유, LNG, 비료 및 도착하는 농산물. 부피 기준, 2025년 1~3월 평균 = 100, AIS 식별 가능 선박만 포함. 차트는 일별 데이터이며, 상태는 WTO 논평에서 발췌.",
@@ -2729,25 +2729,25 @@
       "badge": "PRO",
       "headline": "매일 이메일 또는 Slack으로 받는 AI 브리핑",
       "tagline": "Panoptes Analyst, 알림 규칙, Claude용 MCP 포함",
-      "cta": "액세스 코드 입력 →",
+      "cta": "로그인 →",
       "dismiss": "닫기",
       "promoBadge": "액세스",
-      "promoHeadline": "액세스 코드로 전체 액세스",
-      "promoTagline": "최고 관리자가 발급한 액세스 코드를 입력하세요.",
-      "promoHeadlineYearlyOnly": "액세스 코드로 전체 액세스",
-      "promoTaglineYearlyOnly": "최고 관리자가 발급한 액세스 코드를 입력하세요.",
-      "promoCta": "액세스 코드 입력"
+      "promoHeadline": "로그인하면 전체 이용 가능",
+      "promoTagline": "로그인하면 모든 기능을 이용할 수 있습니다.",
+      "promoHeadlineYearlyOnly": "로그인하면 전체 이용 가능",
+      "promoTaglineYearlyOnly": "로그인하면 모든 기능을 이용할 수 있습니다.",
+      "promoCta": "로그인"
     },
     "billingState": {
-      "onHoldDesc": "액세스가 일시 중지되었습니다. 액세스를 복원하려면 액세스 코드를 입력하세요.",
-      "onHoldBannerMessage": "액세스가 일시 중지되었습니다. 액세스를 복원하려면 액세스 코드를 입력하세요.",
-      "updatePayment": "액세스 코드 입력",
+      "onHoldDesc": "액세스가 일시 중지되었습니다. 액세스를 복원하려면 로그인하세요.",
+      "onHoldBannerMessage": "액세스가 일시 중지되었습니다. 액세스를 복원하려면 로그인하세요.",
+      "updatePayment": "로그인",
       "renewalPendingDesc": "액세스를 확인하고 있습니다. 확인되면 액세스가 자동으로 복원됩니다.",
       "refreshStatus": "상태 새로고침",
-      "renewalFailedDesc": "액세스를 확인할 수 없습니다. 액세스 코드를 입력하거나 문제가 계속되면 지원팀에 문의하세요.",
-      "manageBilling": "액세스 코드 입력",
-      "lapsedDesc": "Panoptes 액세스가 종료되었습니다. 액세스를 다시 얻으려면 액세스 코드를 입력하세요.",
-      "resubscribe": "액세스 코드 입력",
+      "renewalFailedDesc": "액세스를 확인할 수 없습니다. 문제가 계속되면 로그인하거나 지원팀에 문의하세요.",
+      "manageBilling": "로그인",
+      "lapsedDesc": "Panoptes 액세스가 종료되었습니다. 액세스를 다시 얻으려면 로그인하세요.",
+      "resubscribe": "로그인",
       "billingEmailBouncedMessage": "{{email}}(으)로 보낸 결제 이메일이 반송되고 있습니다. 영수증과 결제 알림을 받으려면 결제 이메일을 업데이트하세요.",
       "fixBillingEmail": "결제 이메일 수정",
       "billingEmailLabel": "새 결제 이메일",
@@ -3084,8 +3084,8 @@
     },
     "exportGate": {
       "signedOutDesc": "대시보드 데이터를 CSV, JSON 또는 PDF로 내보내려면 로그인하세요.",
-      "upgradeDesc": "데이터 내보내기(CSV, JSON, PDF)에는 액세스 코드가 필요합니다.",
-      "upgradeCta": "액세스 코드 입력",
+      "upgradeDesc": "데이터 내보내기(CSV, JSON, PDF)에는 로그인이 필요합니다.",
+      "upgradeCta": "로그인",
       "lockedAriaLabel": "데이터 내보내기 — 잠김. {{reason}}",
       "unlockedAnnouncement": "데이터 내보내기가 잠금 해제되었습니다.",
       "preparingPdf": "PDF 준비 중…",
@@ -3094,7 +3094,7 @@
     "tabCap": {
       "signedOutDesc": "로그아웃된 작업 공간은 {{cap}}개의 대시보드 탭으로 제한됩니다. 더 추가하려면 로그인하세요.",
       "upgradeDesc": "{{cap}}개의 대시보드 탭 한도에 도달했습니다.",
-      "upgradeCta": "액세스 코드 입력",
+      "upgradeCta": "로그인",
       "lockedAriaLabel": "탭 추가 — 잠김. {{reason}}",
       "unlockedAnnouncement": "대시보드 탭 한도가 해제되었습니다."
     },
@@ -3480,7 +3480,7 @@
       "countryMethodLabels": "논조 분류: {{method}}.",
       "countryMethodNoLabels": "논조 분류: 아직 없음.",
       "howBuilt": "이 화면을 만드는 방법",
-      "upgrade": "액세스 코드 입력",
+      "upgrade": "로그인",
       "gateDescription": "국가별 보도는 Pro 기능입니다. 각 나라의 매체가 어떤 나라를 어떻게 보도했는지, 어디에서 보도가 없었는지 확인하세요.",
       "noOutletFromRegion": "이 기간에 {{region}} 매체 중 {{country}}을(를) 보도한 곳이 없습니다.",
       "intlOrganisations": "국제기구",
@@ -4874,8 +4874,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "PRO 위젯 에이전트를 사용할 수 없습니다. 서버의 PRO_WIDGET_KEY를 확인하세요.",
     "preflightInvalidProKey": "PRO 키가 거부되었습니다. wm-pro-key를 업데이트하고 다시 로드하세요.",
-    "preflightProSubscriptionRequired": "접근 권한이 필요합니다. 방금 액세스 코드를 입력했다면 페이지를 새로고침하세요. 그 외에는 지원팀에 문의하세요.",
-    "preflightProRequired": "Widget Builder를 사용하려면 접근 권한이 필요합니다. 액세스 코드를 입력하여 잠금을 해제하세요.",
+    "preflightProSubscriptionRequired": "액세스가 필요합니다. 잠금을 해제하려면 로그인하세요. 이미 로그인했다면 페이지를 새로 고치거나 지원팀에 문의하세요.",
+    "preflightProRequired": "위젯 빌더에는 액세스가 필요합니다. 잠금을 해제하려면 로그인하세요.",
     "examples": {
       "oilGold": "오늘의 원유 가격과 금 가격을 비교해 보세요",
       "cryptoMovers": "지난 24시간 암호화폐 상위 변동 자산에 대한 위젯 생성",
@@ -4899,8 +4899,8 @@
     "lockedDesc": "Panoptes 라이선스 키가 필요합니다",
     "signInToUnlock": "프리미엄 기능을 잠금 해제하려면 로그인하세요",
     "signIn": "로그인하여 잠금 해제",
-    "upgradeDesc": "액세스 코드를 입력하여 프리미엄 분석에 대한 전체 접근 권한을 얻으세요",
-    "upgradeToPro": "액세스 코드 입력",
+    "upgradeDesc": "로그인하여 프리미엄 분석에 대한 전체 접근 권한을 얻으세요",
+    "upgradeToPro": "로그인",
     "features": {
       "orefSirens1": "실시간 이스라엘 미사일 및 로켓 경보",
       "orefSirens2": "경보 영역 지도 및 위협 분류",
@@ -5429,8 +5429,8 @@
     "notFilteredGlobal": "전역 데이터: 국가별 필터링 안 됨",
     "notFilteredYet": "국가별 필터링 아직 안 됨",
     "gateSignedOutDesc": "로그인하여 다루는 국가에 대해 대시보드 탭을 포커스하세요.",
-    "gateUpgradeDesc": "탭을 선택한 국가에 집중하려면 액세스 코드가 필요합니다.",
-    "gateUpgradeCta": "액세스 코드 입력",
+    "gateUpgradeDesc": "탭을 선택한 국가에 집중하려면 로그인이 필요합니다.",
+    "gateUpgradeCta": "로그인",
     "tabButton": "포커스",
     "tabButtonTitle": "이 탭을 선택한 국가에 포커스합니다",
     "tabButtonTitleActive": "이 탭의 포커스를 수정합니다",
@@ -5539,7 +5539,7 @@
     "errOutsideWindow": "{{name}}: 날짜는 여행 기간 내에 있어야 합니다.",
     "errInvalid": "이 여행 정보로 초안을 작성할 수 없습니다:",
     "errAuth": "초안을 작성하려면 다시 로그인하세요.",
-    "errUpgrade": "여행 평가에는 액세스 코드가 필요합니다.",
+    "errUpgrade": "여행 평가에는 로그인이 필요합니다.",
     "errBusy": "요청이 너무 많습니다. 1분 후에 다시 시도하세요.",
     "errUnavailable": "초안의 기반이 되는 데이터를 현재 사용할 수 없습니다. 1분 후에 다시 시도하세요.",
     "errGeneric": "초안을 작성할 수 없습니다. 다시 시도하세요.",
@@ -5966,12 +5966,12 @@
       "empty": "일치하는 설정이 없습니다"
     },
     "account": {
-      "intro": "현재 액세스를 확인하고 액세스 코드를 입력하세요.",
+      "intro": "현재 액세스를 확인하고 로그인하세요.",
       "planFree": "무료",
       "planPremium": "프리미엄",
       "external": {
         "heading": "프리미엄 액세스",
-        "desc": "이 액세스는 액세스 코드 또는 게스트 키에서 제공됩니다."
+        "desc": "이 액세스는 로그인한 계정 또는 게스트 키에서 제공됩니다."
       },
       "checking": {
         "heading": "액세스 확인 중…",
@@ -5980,20 +5980,20 @@
       "status": {
         "cancelScheduled": "취소 예정됨 -- {{date}}까지 액세스 가능",
         "renews": "갱신일: {{date}}",
-        "onHold": "액세스가 일시 중지되었습니다. 액세스를 복원하려면 액세스 코드를 입력하세요",
+        "onHold": "보류 중 -- 액세스를 복원하려면 로그인하세요",
         "cancelled": "취소됨 -- {{date}}까지 액세스 가능",
         "expired": "만료됨",
         "unknown": "현재 액세스 세부 정보는 액세스에서 확인하세요.",
         "ownerManaged": "액세스는 계정 소유자가 관리합니다."
       },
-      "upgradeToBusiness": "액세스 코드 입력",
+      "upgradeToBusiness": "로그인",
       "unavailable": {
         "heading": "요금제 상태를 사용할 수 없음",
         "desc": "현재 요금제를 확인할 수 없습니다. 다시 시도하거나 새 탭에서 요금제를 확인하세요."
       },
       "free": {
         "heading": "Panoptes 무료",
-        "desc": "현재 요금제는 무료입니다. 모든 패널, AI 분석, 우선 데이터 새로고침을 원하면 액세스 코드를 입력하세요."
+        "desc": "현재 요금제는 Free입니다. 모든 패널, AI 분석, 우선 데이터 새로 고침을 이용하려면 로그인하세요."
       },
       "portal": {
         "openFailed": "결제 포털을 열 수 없습니다. 팝업을 허용하고 다시 시도하세요.",

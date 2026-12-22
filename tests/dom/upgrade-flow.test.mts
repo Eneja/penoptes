@@ -11,6 +11,7 @@ const { openExternalUrl, startCheckout, showCheckoutErrorToast } = vi.hoisted(()
   showCheckoutErrorToast: vi.fn((_message: string) => {}),
 }));
 let referral: string | null = null;
+const assigned: string[] = [];
 
 vi.mock('@/services/external-navigation', () => ({ openExternalUrl }));
 vi.mock('@/services/checkout', () => ({ startCheckout }));
@@ -23,6 +24,8 @@ const NO_POPUP = { desktopPopupFallback: false };
 const { openUpgradePlans } = await import('@/services/upgrade-flow');
 
 beforeEach(() => {
+  assigned.length = 0;
+  vi.spyOn(window.location, 'assign').mockImplementation((url: string | URL) => { assigned.push(String(url)); });
   openExternalUrl.mockClear();
   startCheckout.mockClear();
   showCheckoutErrorToast.mockClear();
@@ -35,35 +38,36 @@ afterEach(() => {
 describe('openUpgradePlans', () => {
   it('opens the pricing section on the web and starts no checkout', async () => {
     await openUpgradePlans();
-    expect(openExternalUrl).toHaveBeenCalledWith('http://localhost:3000/access', null, NO_POPUP);
+    expect(assigned).toEqual(['http://localhost:3000/access']);
+    expect(openExternalUrl).not.toHaveBeenCalled();
     expect(startCheckout).not.toHaveBeenCalled();
     expect(showCheckoutErrorToast).not.toHaveBeenCalled();
   });
 
   it('tells the user when the page could not open, without throwing', async () => {
-    openExternalUrl.mockResolvedValueOnce('failed');
+    vi.spyOn(window.location, 'assign').mockImplementation(() => { throw new Error('navigation blocked'); });
     await expect(openUpgradePlans()).resolves.toBeUndefined();
-    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The access page did not open. Please try again.');
+    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The sign-in page did not open. Please try again.');
   });
 
   it('tells the user when the navigation itself throws, without rejecting into the callers', async () => {
     // A rejected lazy import or a throwing opener used to reject out of the
     // helper, where the CTAs' catch fallbacks window.open a raw /pro: no
     // attribution, and inside the desktop WebView a second window.
-    openExternalUrl.mockRejectedValueOnce(new Error('chunk load failed'));
+    vi.spyOn(window.location, 'assign').mockImplementation(() => { throw new Error('navigation blocked'); });
     await expect(openUpgradePlans()).resolves.toBeUndefined();
-    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The access page did not open. Please try again.');
+    expect(showCheckoutErrorToast).toHaveBeenCalledWith('The sign-in page did not open. Please try again.');
   });
 
   it('still resolves when the toast cannot render', async () => {
-    openExternalUrl.mockResolvedValueOnce('failed');
+    vi.spyOn(window.location, 'assign').mockImplementation(() => { throw new Error('navigation blocked'); });
     showCheckoutErrorToast.mockImplementationOnce(() => { throw new Error('no document'); });
     await expect(openUpgradePlans()).resolves.toBeUndefined();
   });
 
   it('carries mission attribution to /pro, which passes it into its checkout', async () => {
     await openUpgradePlans({ missionId: 'crisis-desk', panelKey: 'cii' });
-    const url = new URL(openExternalUrl.mock.calls[0]![0]);
+    const url = new URL(assigned[0]!);
     expect(url.pathname).toBe('/access');
     expect(url.hash).toBe('');
     expect(url.searchParams.get('wm_checkout_mission')).toBeNull();
@@ -73,7 +77,7 @@ describe('openUpgradePlans', () => {
   it('carries the captured affiliate referral to /pro as ?ref=', async () => {
     referral = 'partner42';
     await openUpgradePlans();
-    const url = new URL(openExternalUrl.mock.calls[0]![0]);
+    const url = new URL(assigned[0]!);
     expect(url.searchParams.get('ref')).toBeNull();
     expect(url.hash).toBe('');
   });

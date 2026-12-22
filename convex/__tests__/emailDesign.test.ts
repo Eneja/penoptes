@@ -51,7 +51,7 @@ describe("customer emails use the Panoptes frame", () => {
     expectWorldMonitorFrame(html, "Team access");
     expect(html).toContain("Team access ended");
     expect(html).toContain('href="https://app.panoptes.space/access"');
-    expect(html).toContain(">Enter access code</a>");
+    expect(html).toContain(">Sign in</a>");
   });
 
   test("stuck checkout", () => {

@@ -33,6 +33,9 @@ const LIVE_MEDIA_PANELS_ENABLED = typeof import.meta.env === 'undefined'
 // away via "+ Add panels" / Settings and enabled by Mission presets).
 const FULL_PANELS: Record<string, PanelConfig> = {
   map: { name: 'Global Map', enabled: true, priority: 1 },
+  // Nigeria focus: Nigerian news and Nigerian social media lead the dashboard.
+  nigeria: { name: 'Nigeria', enabled: true, priority: 1 },
+  'nigeria-social': { name: 'Nigeria Social Media', enabled: true, priority: 1 },
   // Starter Row 1-2: core news, AI synthesis, country risk, markets
   politics: { name: 'World News', enabled: true, priority: 1 },
   insights: { name: 'AI Insights', enabled: true, priority: 1 },
@@ -1621,7 +1624,7 @@ const PANEL_CATEGORY_MAP_DEF = {
   },
   regionalNews: {
     labelKey: 'header.panelCatRegionalNews',
-    panelKeys: ['politics', 'us', 'europe', 'middleeast', 'africa', 'latam', 'asia'],
+    panelKeys: ['nigeria', 'nigeria-social', 'politics', 'us', 'europe', 'middleeast', 'africa', 'latam', 'asia'],
     variants: ['full'],
   },
   marketsFinance: {

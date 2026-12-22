@@ -269,7 +269,7 @@ describe('ResilienceWidget entitlement gate (WORLDMONITOR-NY)', () => {
 
     const cta = upgradeCta(widget.getElement());
     expect(cta).not.toBeNull();
-    expect(cta?.textContent).toBe('Enter access code');
+    expect(cta?.textContent).toBe('Sign in');
     widget.destroy();
   });
 
@@ -344,7 +344,7 @@ describe('ResilienceWidget entitlement gate (WORLDMONITOR-NY)', () => {
       // worse than before this PR, while the common pending→ready case is fixed.
       const cta = upgradeCta(widget.getElement());
       expect(cta).not.toBeNull();
-      expect(cta?.textContent).toBe('Enter access code');
+      expect(cta?.textContent).toBe('Sign in');
       widget.destroy();
     });
 

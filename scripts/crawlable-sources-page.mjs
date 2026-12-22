@@ -170,6 +170,9 @@ const SOURCE_DOMAIN_OVERRIDES = new Map([
   ['unstats.un.org', 'news'],
   ['api.scrapecreators.com', 'news'],
   ['api.telegram.org', 'news'],
+  // Public social media posts about Nigeria, converted to RSS by api/nigeria-social-feed.ts.
+  ['api.bsky.app', 'news'],
+  ['mastodon.social', 'news'],
   ['api.tzevaadom.co.il', 'military'],
   ['api.usaspending.gov', 'finance'],
   ['api.windy.com', 'environment'],

@@ -341,7 +341,7 @@ export function teamAccessEndedEmailHtml(): string {
     accent: EMAIL_RED,
     bodyHtml: `${emailHeading("Team access ended")}
       ${emailCard(emailParagraph("Your Panoptes Pro seat on a team Business plan has ended because the plan is no longer active. Your account has returned to the free tier."), { color: EMAIL_RED })}
-      ${emailButton("https://app.panoptes.space/access", "Enter access code", EMAIL_RED)}
+      ${emailButton("https://app.panoptes.space/access", "Sign in", EMAIL_RED)}
       ${emailNote(SEAT_SUPPORT_NOTE)}`,
     footerNote: "You're receiving this because you held a seat on a Panoptes team plan.",
   });

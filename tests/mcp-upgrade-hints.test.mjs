@@ -108,7 +108,7 @@ describe('denial plan hints', () => {
       const { data } = buildMcpStructuredDenial({ reason, upgradeFrom: 'free' });
       void price;
       assert.doesNotMatch(data.nextStep, /\$\d/, reason);
-      assert.match(data.nextStep, /enter an access code/, reason);
+      assert.match(data.nextStep, /sign in/i, reason);
       assert.doesNotMatch(data.nextStep, /start_upgrade|checkout link/, reason);
     }
   });
@@ -224,9 +224,9 @@ describe('denials raised by dispatch carry the hint', () => {
     const travelTool = TOOL_REGISTRY.find((tool) => tool._planFeature === 'travelRiskAssessment');
     const API_PLANS_URL = `${MCP_UPGRADE_URL}#api`;
     const cases = [
-      { tool: FREE_ACCOUNT_CACHE_TOOL, pipelineOpts: { initialCount: 5 }, reason: 'allowance-exhausted', plan: /access code/ },
-      { tool: SUBSCRIPTION_TOOL, reason: 'upgrade-required', plan: /access code/ },
-      { tool: travelTool, reason: 'upgrade-required', plan: /access code/ },
+      { tool: FREE_ACCOUNT_CACHE_TOOL, pipelineOpts: { initialCount: 5 }, reason: 'allowance-exhausted', plan: /sign in/i },
+      { tool: SUBSCRIPTION_TOOL, reason: 'upgrade-required', plan: /sign in/i },
+      { tool: travelTool, reason: 'upgrade-required', plan: /sign in/i },
     ];
     for (const { tool, pipelineOpts, reason, plan } of cases) {
       const label = `${tool.name} ${reason}`;
@@ -250,7 +250,7 @@ describe('denials raised by dispatch carry the hint', () => {
       assert.doesNotMatch(result.content[0].text, /\bPro subscription\b|upgrade to Pro\b|subscribe to Pro\b|Upgrade to Pro Business/, label);
       assert.match(result.content[0].text, plan, label);
       assert.equal(refusal.upgradeUrl, API_PLANS_URL, label);
-      if (refusal.ctaLabel !== undefined) assert.equal(refusal.ctaLabel, 'Enter access code', label);
+      if (refusal.ctaLabel !== undefined) assert.equal(refusal.ctaLabel, 'Sign in', label);
 
       // ChatGPT keeps the inform-only posture: no plan link, no Pro claim.
       const chatGpt = await mcpHandler(
@@ -273,7 +273,7 @@ describe('denials raised by dispatch carry the hint', () => {
     // OAuth free accounts keep the MCP Pro offer unchanged.
     const oauth = await invoke(fixture({ planKey: 'free', kind: 'pro' }).deps, callBody(SUBSCRIPTION_TOOL.name, {}));
     assert.match(oauth.body.error.message, /^This tool requires Panoptes access\./);
-    assert.match(oauth.body.error.message, /access code/);
+    assert.match(oauth.body.error.message, /sign in/i);
     assert.equal(oauth.body.error.data.recommendedPlan, 'pro_monthly_mcp');
   });
 
@@ -354,7 +354,7 @@ describe('2025-11-25+ and 2026-07-28 HTTP 200 isError refusals', () => {
     assert.equal(body2025.error, undefined);
     assert.equal(body2025.result.isError, true);
     assert.equal(body2025.result.structuredContent, undefined);
-    assert.match(body2025.result.content[0].text, /access code/);
+    assert.match(body2025.result.content[0].text, /sign in/i);
     assert.doesNotMatch(body2025.result.content[0].text, /\$\d/);
     assert.match(body2025.result.content[0].text, /https:\/\/app\.panoptes\.space\/access/);
     assert.equal(body2025.result._meta['worldmonitor/refusal'].reason, 'upgrade-required');
@@ -388,7 +388,7 @@ describe('2025-11-25+ and 2026-07-28 HTTP 200 isError refusals', () => {
     const body2026 = await res2026.json();
     assert.equal(body2026.result.isError, true);
     assert.equal(body2026.result.structuredContent, undefined);
-    assert.match(body2026.result.content[0].text, /access code/);
+    assert.match(body2026.result.content[0].text, /sign in/i);
     assert.match(body2026.result.content[0].text, /https:\/\/app\.panoptes\.space\/access/);
   });
 
@@ -469,7 +469,7 @@ describe('2025-11-25+ and 2026-07-28 HTTP 200 isError refusals', () => {
     assert.equal(body.result.isError, true);
     assert.equal(body.result.structuredContent, undefined);
     assert.match(body.result.content[0].text, /already includes MCP access via OAuth/i);
-    assert.match(body.result.content[0].text, /access code/);
+    assert.match(body.result.content[0].text, /sign in/i);
     assert.doesNotMatch(body.result.content[0].text, /cached-data tools only/i);
     assert.equal(body.result._meta['worldmonitor/refusal'].recommendedPlan, 'api_starter');
   });
@@ -575,7 +575,7 @@ describe('2025-11-25+ and 2026-07-28 HTTP 200 isError refusals', () => {
     assert.equal(body.result.isError, true);
     const text = body.result.content[0].text;
     assert.match(text, /Tell the user/i);
-    assert.match(text, /access code/);
+    assert.match(text, /sign in/i);
     assert.doesNotMatch(text, /\$\d/);
     assert.match(text, /https:\/\/app\.panoptes\.space\/access/);
     assert.match(text, /Stop immediately/i);
@@ -590,7 +590,7 @@ describe('2025-11-25+ and 2026-07-28 HTTP 200 isError refusals', () => {
       deps,
     );
     const allowanceBody = await allowanceRes.json();
-    assert.match(allowanceBody.result.structuredContent.upgradeOffer.summary, /access code/);
+    assert.match(allowanceBody.result.structuredContent.upgradeOffer.summary, /sign in/i);
     assert.doesNotMatch(allowanceBody.result.structuredContent.upgradeOffer.summary, /\$\d/);
     assert.doesNotMatch(allowanceBody.result.structuredContent.upgradeOffer.summary, /low or exhausted/i);
 

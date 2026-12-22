@@ -931,6 +931,20 @@
       ]
     },
     {
+      "host": "api.bsky.app",
+      "provider": "api.bsky.app",
+      "kind": "structured",
+      "observed": true,
+      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
+      "attribution": "Credit api.bsky.app and link to the original upstream API/dataset.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "api/nigeria-social-feed.ts"
+        }
+      ]
+    },
+    {
       "host": "api.cammesa.com",
       "provider": "api.cammesa.com",
       "kind": "structured",
@@ -2071,7 +2085,7 @@
     {
       "host": "app.panoptes.space",
       "provider": "Panoptes web app",
-      "kind": "structured",
+      "kind": "feed+structured",
       "observed": true,
       "license": "Excluded: Panoptes own web application",
       "attribution": "Excluded from the external-provider count: first-party web origin.",
@@ -2100,6 +2114,9 @@
         },
         {
           "path": "api/mcp/ui/shell.ts"
+        },
+        {
+          "path": "api/nigeria-social-feed.ts"
         },
         {
           "path": "api/not-found.ts"
@@ -2262,6 +2279,9 @@
         },
         {
           "path": "scripts/seo-indexnow-submit.mjs"
+        },
+        {
+          "path": "scripts/shared/news-catalog.json"
         },
         {
           "path": "scripts/shared/rss-host-headers.cjs"
@@ -3205,6 +3225,20 @@
       "observed": true,
       "license": "Publisher terms apply; verify before redistribution.",
       "attribution": "Burkina24 — headlines and publisher links.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "businessday.ng",
+      "provider": "businessday.ng",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit businessday.ng and link to the original feed publisher.",
       "status": "terms-review",
       "references": [
         {
@@ -8834,6 +8868,20 @@
       ]
     },
     {
+      "host": "leadership.ng",
+      "provider": "leadership.ng",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit leadership.ng and link to the original feed publisher.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
       "host": "lecalame.info",
       "provider": "lecalame.info",
       "kind": "feed",
@@ -9633,6 +9681,20 @@
       ]
     },
     {
+      "host": "mastodon.social",
+      "provider": "mastodon.social",
+      "kind": "structured",
+      "observed": true,
+      "license": "Provider terms for this upstream API/dataset; verify before redistribution",
+      "attribution": "Credit mastodon.social and link to the original upstream API/dataset.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "api/nigeria-social-feed.ts"
+        }
+      ]
+    },
+    {
       "host": "matangitonga.to",
       "provider": "matangitonga.to",
       "kind": "feed",
@@ -10214,6 +10276,20 @@
       "observed": true,
       "license": "Publisher terms apply; verify before redistribution.",
       "attribution": "Credit N1 Slovenia and link to the original item.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "nairametrics.com",
+      "provider": "nairametrics.com",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit nairametrics.com and link to the original feed publisher.",
       "status": "terms-review",
       "references": [
         {
@@ -12076,6 +12152,20 @@
       ]
     },
     {
+      "host": "punchng.com",
+      "provider": "punchng.com",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit punchng.com and link to the original feed publisher.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
       "host": "purl.org",
       "provider": "PURL namespace",
       "kind": "structured",
@@ -12951,6 +13041,20 @@
       "observed": true,
       "license": "Publisher terms apply; verify before redistribution.",
       "attribution": "Sahara Medias — headlines and publisher links.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "saharareporters.com",
+      "provider": "saharareporters.com",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit saharareporters.com and link to the original feed publisher.",
       "status": "terms-review",
       "references": [
         {
@@ -15591,6 +15695,20 @@
       "observed": true,
       "license": "Publisher terms apply; verify before redistribution.",
       "attribution": "Express Tribune — headlines and publisher links.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "tribuneonlineng.com",
+      "provider": "tribuneonlineng.com",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit tribuneonlineng.com and link to the original feed publisher.",
       "status": "terms-review",
       "references": [
         {
@@ -19678,6 +19796,20 @@
       ]
     },
     {
+      "host": "www.icirnigeria.org",
+      "provider": "www.icirnigeria.org",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit www.icirnigeria.org and link to the original feed publisher.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
       "host": "www.idl-reporteros.pe",
       "provider": "www.idl-reporteros.pe",
       "kind": "feed",
@@ -20363,6 +20495,20 @@
       "observed": true,
       "license": "Provider terms for this feed publisher; verify before redistribution",
       "attribution": "Credit www.lefigaro.fr and link to the original feed publisher.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "www.legit.ng",
+      "provider": "www.legit.ng",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit www.legit.ng and link to the original feed publisher.",
       "status": "terms-review",
       "references": [
         {
@@ -22044,6 +22190,20 @@
       "observed": true,
       "license": "Provider terms for this feed publisher; verify before redistribution",
       "attribution": "Credit www.rigzone.com and link to the original feed publisher.",
+      "status": "terms-review",
+      "references": [
+        {
+          "path": "scripts/shared/news-catalog.json"
+        }
+      ]
+    },
+    {
+      "host": "www.ripplesnigeria.com",
+      "provider": "www.ripplesnigeria.com",
+      "kind": "feed",
+      "observed": true,
+      "license": "Provider terms for this feed publisher; verify before redistribution",
+      "attribution": "Credit www.ripplesnigeria.com and link to the original feed publisher.",
       "status": "terms-review",
       "references": [
         {
@@ -23937,6 +24097,9 @@
         },
         {
           "path": "scripts/lib/live-video-channel-live.mjs"
+        },
+        {
+          "path": "scripts/shared/news-catalog.json"
         },
         {
           "path": "server/worldmonitor/aviation/v1/get-youtube-live-stream-info.ts"

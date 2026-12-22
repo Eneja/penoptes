@@ -677,6 +677,28 @@ export class App {
         damagedListFallback = repairDisabledFeedList(this.currentSourceCapLanguage()) ?? [];
       }
       const disabled = new Set(loadDisabledFeedList(damagedListFallback));
+      // Nigeria focus: a cloud row saved before the Nigeria focus can still
+      // list Nigerian sources as disabled. Enable them once.
+      const nigeriaSourcesKey = 'panoptes-nigeria-sources-v1';
+      if (SITE_VARIANT === 'full' && !safeStorageGet(nigeriaSourcesKey)) {
+        const nigeriaSources = [
+          'Premium Times', 'Vanguard Nigeria', 'Channels TV', 'Daily Trust', 'ThisDay',
+          'Punch Newspapers', 'Sahara Reporters', 'Nairametrics', 'BusinessDay Nigeria',
+          'Nigerian Tribune', 'Leadership Nigeria', 'Legit.ng', 'Ripples Nigeria',
+          'ICIR Nigeria', 'Google News Nigeria',
+          'Channels Television (YouTube)', 'Bluesky Nigeria', 'Mastodon #nigeria',
+        ];
+        for (const name of nigeriaSources) {
+          disabled.delete(name);
+          this.state.pendingSourcePreferences?.edits.set(name, false);
+        }
+        if (saveToStorage(STORAGE_KEYS.disabledFeeds, [...disabled])) {
+          if (safeStorageSetChecked(nigeriaSourcesKey, 'done')) {
+            const pending = this.state.pendingSourcePreferences;
+            if (pending) pending.migrationMarkers = pending.migrationMarkers.filter((marker) => marker !== nigeriaSourcesKey);
+          }
+        }
+      }
       for (const [name, value] of this.state.pendingSourcePreferences?.edits ?? []) {
         if (value) disabled.add(name);
         else disabled.delete(name);
@@ -1502,6 +1524,30 @@ export class App {
         }
         localStorage.setItem(LAYOUT_RESET_MIGRATION_KEY, 'done');
       }
+
+      // One-time migration: put the Nigeria and Nigeria Social Media panels
+      // first in a saved panel order, and turn them on.
+      const NIGERIA_FOCUS_MIGRATION_KEY = 'panoptes-nigeria-focus-v1';
+      if (currentVariant === 'full' && !safeStorageGet(NIGERIA_FOCUS_MIGRATION_KEY)) {
+        const nigeriaPanels = ['nigeria', 'nigeria-social'];
+        for (const key of nigeriaPanels) {
+          if (panelSettings[key]) panelSettings[key] = { ...panelSettings[key], enabled: true };
+        }
+        saveToStorage(STORAGE_KEYS.panels, panelSettings);
+        try {
+          const raw = safeStorageGet(PANEL_ORDER_KEY);
+          if (raw) {
+            const order: unknown = JSON.parse(raw);
+            if (Array.isArray(order)) {
+              const rest = order.filter((key) => !nigeriaPanels.includes(key));
+              const mapIndex = rest.indexOf('map');
+              rest.splice(mapIndex === -1 ? 0 : mapIndex + 1, 0, ...nigeriaPanels);
+              safeStorageSetChecked(PANEL_ORDER_KEY, JSON.stringify(rest));
+            }
+          }
+        } catch { /* invalid saved order: the default order applies */ }
+        safeStorageSetChecked(NIGERIA_FOCUS_MIGRATION_KEY, 'done');
+      }
     }
 
     // Desktop key management panel must always remain accessible in Tauri.
@@ -1871,6 +1917,33 @@ export class App {
       // i18next isn't initialized yet here in the constructor — `initI18n()` is
       // called later inside `init()`.
       const localeKey = `worldmonitor-locale-boost-${userLang}`;
+      // Nigeria focus: turn on every Nigerian news and social media source once.
+      const nigeriaSourcesKey = 'panoptes-nigeria-sources-v1';
+      if ((typeof SITE_VARIANT === 'undefined' || SITE_VARIANT === 'full') && !safeStorageGet(nigeriaSourcesKey)) {
+        const nigeriaSources = new Set<string>([
+          'Premium Times', 'Vanguard Nigeria', 'Channels TV', 'Daily Trust', 'ThisDay',
+          'Punch Newspapers', 'Sahara Reporters', 'Nairametrics', 'BusinessDay Nigeria',
+          'Nigerian Tribune', 'Leadership Nigeria', 'Legit.ng', 'Ripples Nigeria',
+          'ICIR Nigeria', 'Google News Nigeria',
+          'Channels Television (YouTube)', 'Bluesky Nigeria', 'Mastodon #nigeria',
+        ]);
+        const current = sessionDisabledSources ?? loadDisabledFeedList(null);
+        if (current !== null) {
+          const updated = current.filter((name) => !nigeriaSources.has(name));
+          if (updated.length === current.length || saveToStorage(STORAGE_KEYS.disabledFeeds, updated)) {
+            if (sessionDisabledSources) sessionDisabledSources = updated;
+            if (!safeStorageSetChecked(nigeriaSourcesKey, 'done')) {
+              pendingSourceMigrationMarkers.push(nigeriaSourcesKey);
+            }
+          }
+        } else {
+          // No local list yet: cloud preferences can still arrive with Nigerian
+          // sources disabled. Replay this migration over them before marking it done.
+          pendingSourceMigrationMarkers.push(nigeriaSourcesKey);
+          if (!sessionDisabledSources) sessionDisabledSources = computeDefaultDisabledSources(userLang);
+          sessionDisabledSources = sessionDisabledSources.filter((name) => !nigeriaSources.has(name));
+        }
+      }
       if (userLang !== 'en' && !settledMigrations.has(localeKey) && !safeStorageGet(localeKey)) {
         const boosted = getLocaleBoostedSources(userLang);
         const stored = safeStorageGet(STORAGE_KEYS.disabledFeeds);
@@ -1903,6 +1976,15 @@ export class App {
           for (const name of sources) {
             if (sessionDisabled.has(name)) sessionSourceEdits.set(name, true);
           }
+        }
+        if (pendingSourceMigrationMarkers.includes('panoptes-nigeria-sources-v1')) {
+          for (const name of [
+            'Premium Times', 'Vanguard Nigeria', 'Channels TV', 'Daily Trust', 'ThisDay',
+            'Punch Newspapers', 'Sahara Reporters', 'Nairametrics', 'BusinessDay Nigeria',
+            'Nigerian Tribune', 'Leadership Nigeria', 'Legit.ng', 'Ripples Nigeria',
+            'ICIR Nigeria', 'Google News Nigeria',
+            'Channels Television (YouTube)', 'Bluesky Nigeria', 'Mastodon #nigeria',
+          ]) sessionDisabled.delete(name);
         }
         for (const name of new Set([...sourceMigrationBaseline, ...sessionDisabled])) {
           if (sourceMigrationBaseline.has(name) !== sessionDisabled.has(name)) {
@@ -3248,6 +3330,8 @@ export class App {
     void geoCoordsPromise.then((mobileGeoCoords) => {
       if (!mobileGeoCoords || this.state.isDestroyed) return;
       if (!this.state.isMobile || this.autoGeoRecenterApplied || urlClaimedCamera) return;
+      // Nigeria focus: the full dashboard keeps the map on Nigeria.
+      if (SITE_VARIANT === 'full') return;
       const map = this.state.map;
       if (!map || map.getViewportAuthorityToken() !== recenterAuthorityToken) return;
       this.autoGeoRecenterApplied = true;
@@ -4178,7 +4262,7 @@ export class App {
     const detail = document.createElement('div');
     detail.className = 'update-toast-detail';
     const countryWord = dropped === 1 ? 'country was' : 'countries were';
-    detail.textContent = `${kept} kept. ${dropped} ${countryWord} not added because accounts without an access code can follow ${FREE_TIER_FOLLOW_LIMIT} countries.`;
+    detail.textContent = `${kept} kept. ${dropped} ${countryWord} not added because visitors who are not signed in can follow ${FREE_TIER_FOLLOW_LIMIT} countries.`;
 
     body.append(title, detail);
 
@@ -4186,7 +4270,7 @@ export class App {
     action.type = 'button';
     action.className = 'update-toast-action';
     action.dataset.action = 'upgrade';
-    action.textContent = 'Enter access code';
+    action.textContent = 'Sign in';
 
     const dismiss = document.createElement('button');
     dismiss.type = 'button';

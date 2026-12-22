@@ -138,7 +138,8 @@ const ACCESS_URL = 'https://app.panoptes.space/access';
 
 function assertOnlyAccessOpened(): void {
   const state = globalThis.__panoptesNoPayments;
-  assert.deepEqual(state.openedUrls, [ACCESS_URL]);
+  assert.deepEqual(state.openedUrls, [], 'the access page must not open in a new tab');
+  assert.deepEqual(state.assignedUrls, [ACCESS_URL], 'the access page opens in the current tab');
   assert.deepEqual(state.fetchUrls, [], 'no payment or other network request is sent');
 }
 

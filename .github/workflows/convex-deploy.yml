@@ -274,13 +274,23 @@ jobs:
         continue-on-error: true
         env:
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      - id: grant_signed_in_enterprise
+        name: Give existing signed-in accounts Enterprise access (idempotent)
+        # Every signed-in account holds Enterprise access. Features that read
+        # the stored entitlements row need that row written for accounts that
+        # existed before this rule. The migration schedules its own later pages.
+        run: npx convex run --prod signedInAccess:grantSignedInEnterprise
+        continue-on-error: true
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
       - name: Verify post-deploy seeds
         if: always() && steps.deploy.outcome == 'success'
         run: |
           if [ "${{ steps.seed_dodo_webhook_failure_summary.outcome }}" != "success" ] \
             || [ "${{ steps.seed_intel_history_append_lock.outcome }}" != "success" ] \
             || [ "${{ steps.seed_followed_countries_shards.outcome }}" != "success" ] \
-            || [ "${{ steps.seed_followed_countries_country_locks.outcome }}" != "success" ]; then
+            || [ "${{ steps.seed_followed_countries_country_locks.outcome }}" != "success" ] \
+            || [ "${{ steps.grant_signed_in_enterprise.outcome }}" != "success" ]; then
             echo "::error::One or more post-deploy repairs/seeds failed; inspect the steps above"
             exit 1
           fi

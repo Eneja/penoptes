@@ -162,6 +162,9 @@ function parsePanelClause(clause: string): PanelCommand | null {
   // "Show Europe" and "Display the Middle East" could ask for the map or for
   // the panel, so they open neither.
   if (!named && SHOW_VERB_RE.test(verb) && isRegionName(bare.replace(LEADING_DETERMINER_RE, ''))) return null;
+  // "Go to Nigeria" names the country. Only "Go to the Nigeria panel" opens
+  // the panel that shares the country's name.
+  if (!named && /^go\s+to$/i.test(verb) && /^nigeria$/i.test(normalizePhrase(bare.replace(LEADING_DETERMINER_RE, '')))) return null;
   const panel = named
     ? lookupWithDeterminer(`${named} panel`) ?? lookupWithDeterminer(named)
     : lookupWithDeterminer(bare);

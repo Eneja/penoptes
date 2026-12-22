@@ -107,7 +107,7 @@ describe('UnifiedSettings panel rows', () => {
     const toggle = locked.querySelector<HTMLElement>('.panel-toggle-item')!;
     expect(toggle.hasAttribute('role')).toBe(false);
     expect(toggle.hasAttribute('aria-checked')).toBe(false);
-    expect(toggle.getAttribute('aria-label')).toBe('Enter an access code to use Stock Analysis');
+    expect(toggle.getAttribute('aria-label')).toBe('Sign in to use Stock Analysis');
     expect(locked.querySelector<HTMLSelectElement>('[data-panel-font-scale]')!.disabled).toBe(true);
     settings.close();
   });

@@ -198,7 +198,7 @@
     "foodStocksHelp": "Hàng tồn kho nông sản theo tỷ lệ sử dụng của USDA Production, Supply and Distribution theo năm tiếp thị, kèm tỷ lệ toàn cầu để tham khảo. FAOSTAT Food Balances cung cấp dữ liệu sản xuất và cung cấp trong nước khi Production, Supply and Distribution không có bảng cân đối hoàn chỉnh của quốc gia.",
     "loadingFoodStocks": "Đang tải dữ liệu dự trữ lương thực…",
     "foodStocksUnavailable": "Dự trữ lương thực không khả dụng.",
-    "foodStocksProLocked": "Nhập mã truy cập để xem tỷ lệ tồn kho trên tiêu thụ hàng hóa",
+    "foodStocksProLocked": "Đăng nhập để xem tỷ lệ tồn kho trên tiêu thụ hàng hóa",
     "foodStocksCommodity": "Hàng hóa",
     "foodStocksMarketingYear": "Niên vụ",
     "foodStocksRatio": "Tồn kho/tiêu thụ",
@@ -216,7 +216,7 @@
       "help": "Cấu trúc tuổi, quy trình đào tạo, và khả năng lực lượng công nghiệp từ UN World Population Prospects, UNESCO Institute for Statistics và World Bank World Development Indicators, cùng ILOSTAT.",
       "loading": "Đang tải dữ liệu nhân khẩu học và lực lượng lao động…",
       "unavailable": "Dữ liệu nhân khẩu học và lực lượng lao động không khả dụng.",
-      "proLocked": "Nhập mã truy cập để xem dữ liệu nhân khẩu học và lực lượng lao động",
+      "proLocked": "Đăng nhập để xem dữ liệu nhân khẩu học và lực lượng lao động",
       "notAvailable": "Không có sẵn",
       "ageStructure": "Cơ cấu tuổi",
       "education": "Nguồn nhân lực giáo dục",
@@ -299,13 +299,13 @@
       }
     },
     "defenseIndustrialBase": {
-      "proLocked": "Nhập mã truy cập để xem phụ thuộc nhà cung cấp vũ khí và năng lực quân sự"
+      "proLocked": "Đăng nhập để xem phụ thuộc nhà cung cấp vũ khí và năng lực quân sự"
     },
     "intelMemory": {
       "title": "Bộ Nhớ Tình Báo Lịch Sử",
       "help": "Kho lưu trữ 180 ngày các sự kiện đáng chú ý về xung đột, quân sự, năng lượng, bất ổn, an ninh mạng, hàng hải, thảm họa thiên nhiên và hàng không, với tìm kiếm tiền lệ ngữ nghĩa theo yêu cầu.",
       "loading": "Đang tải bộ nhớ tình báo lịch sử…",
-      "proLocked": "Nhập mã truy cập để có bộ nhớ tình báo lịch sử 180 ngày và tìm kiếm tiền lệ",
+      "proLocked": "Đăng nhập để có bộ nhớ tình báo lịch sử 180 ngày và tìm kiếm tiền lệ",
       "unavailable": "Bộ nhớ tình báo lịch sử hiện không khả dụng.",
       "retry": "Thử lại",
       "empty": "Không có sự kiện tình báo được lưu trữ nào khớp với quốc gia và lĩnh vực này trong cửa sổ 180 ngày.",
@@ -834,8 +834,8 @@
       "shellSearchPlaceholder": "Tìm kiếm cài đặt...",
       "shellCancel": "Hủy",
       "shellSaveClose": "Lưu & Đóng",
-      "freePanelLimit": "Gói miễn phí: tối đa {{max}} bảng. Nhập mã truy cập để không giới hạn.",
-      "freeSourceLimit": "Gói miễn phí: tối đa {{max}} nguồn. Nhập mã truy cập để không giới hạn."
+      "freePanelLimit": "Gói miễn phí: tối đa {{max}} bảng. Đăng nhập để không giới hạn.",
+      "freeSourceLimit": "Gói miễn phí: tối đa {{max}} nguồn. Đăng nhập để không giới hạn."
     },
     "countryBrief": {
       "infra": {
@@ -986,7 +986,7 @@
       "stageUnavailable": "Không có số liệu công bố cho giai đoạn này",
       "withheldNote": "W bị giữ kín",
       "productionCaption": "Tỷ trọng sản lượng thực tế của các quốc gia. Lớp mỏ trên bản đồ cho thấy tài nguyên nằm ở đâu; bảng này cho thấy ai khai thác hoặc tinh chế chúng.",
-      "productionProLocked": "Nhập mã truy cập để xem tỷ lệ mỏ và nhà máy lọc theo quốc gia với mức tập trung (chỉ số tập trung nhà sản xuất) theo giai đoạn.",
+      "productionProLocked": "Đăng nhập để xem tỷ lệ mỏ và nhà máy lọc theo quốc gia với mức tập trung (chỉ số tập trung nhà sản xuất) theo giai đoạn.",
       "navigationWarningsUnavailable": "Không có dữ liệu cảnh báo hàng hải. Có dữ liệu AIS và lưu thông cho {{total}}/{{total}} điểm, 0 điểm có đủ dữ liệu. Điểm có thể giảm do thiếu cảnh báo.",
       "partialTransitCoverage": "Dữ liệu quá cảnh không khả dụng: {{names}}",
       "oilPipelinesUnavailable": "Dữ liệu đường ống dầu không có sẵn",
@@ -2477,7 +2477,7 @@
       "stateOk": "Hiện tại",
       "stateStale": "Đầu vào cũ",
       "stateInsufficient": "Không đủ dữ liệu",
-      "proLocked": "Nhập mã truy cập để xem điểm số lỗ hổng hàng hóa"
+      "proLocked": "Đăng nhập để xem điểm số lỗ hổng hàng hóa"
     },
     "hormuzTracker": {
       "infoTooltip": "<strong>Theo dõi Thương mại Hormuz</strong> chỉ số lưu lượng hàng ngày từ WTO DataLab cho Eo biển Hormuz: dầu thô, LNG và phân bón rời khỏi Vịnh, hàng nông sản đến. Theo khối lượng, trung bình tháng 1–3 năm 2025 = 100, chỉ các tàu có tín hiệu AIS. Biểu đồ là hàng ngày; trạng thái được lấy từ bình luận của WTO.",
@@ -2748,25 +2748,25 @@
       "badge": "PRO",
       "headline": "Tóm tắt AI hàng ngày qua email hoặc Slack",
       "tagline": "cộng với Panoptes Analyst, quy tắc cảnh báo và MCP cho Claude",
-      "cta": "Nhập mã truy cập →",
+      "cta": "Đăng nhập →",
       "dismiss": "Bỏ qua",
       "promoBadge": "TRUY CẬP",
-      "promoHeadline": "Truy cập đầy đủ bằng mã truy cập",
-      "promoTagline": "Nhập mã truy cập do quản trị viên cấp cao cấp.",
-      "promoHeadlineYearlyOnly": "Truy cập đầy đủ bằng mã truy cập",
-      "promoTaglineYearlyOnly": "Nhập mã truy cập do quản trị viên cấp cao cấp.",
-      "promoCta": "Nhập mã truy cập"
+      "promoHeadline": "Toàn quyền truy cập khi đăng nhập",
+      "promoTagline": "Đăng nhập cho phép bạn truy cập mọi tính năng.",
+      "promoHeadlineYearlyOnly": "Toàn quyền truy cập khi đăng nhập",
+      "promoTaglineYearlyOnly": "Đăng nhập cho phép bạn truy cập mọi tính năng.",
+      "promoCta": "Đăng nhập"
     },
     "billingState": {
-      "onHoldDesc": "Quyền truy cập của bạn đang tạm dừng. Nhập mã truy cập để khôi phục quyền truy cập.",
-      "onHoldBannerMessage": "Quyền truy cập của bạn đang tạm dừng. Nhập mã truy cập để khôi phục quyền truy cập.",
-      "updatePayment": "Nhập mã truy cập",
+      "onHoldDesc": "Quyền truy cập của bạn đang tạm dừng. Đăng nhập để khôi phục quyền truy cập.",
+      "onHoldBannerMessage": "Quyền truy cập của bạn đang tạm dừng. Đăng nhập để khôi phục quyền truy cập.",
+      "updatePayment": "Đăng nhập",
       "renewalPendingDesc": "Chúng tôi đang kiểm tra quyền truy cập của bạn. Quyền truy cập sẽ tự động được khôi phục sau khi xác nhận.",
       "refreshStatus": "Làm mới trạng thái",
-      "renewalFailedDesc": "Chúng tôi không thể xác minh quyền truy cập của bạn. Nhập mã truy cập hoặc liên hệ bộ phận hỗ trợ nếu sự cố vẫn tiếp diễn.",
-      "manageBilling": "Nhập mã truy cập",
-      "lapsedDesc": "Quyền truy cập Panoptes của bạn đã kết thúc. Nhập mã truy cập để lấy lại quyền truy cập.",
-      "resubscribe": "Nhập mã truy cập",
+      "renewalFailedDesc": "Chúng tôi không thể xác minh quyền truy cập của bạn. Hãy đăng nhập hoặc liên hệ bộ phận hỗ trợ nếu sự cố vẫn tiếp diễn.",
+      "manageBilling": "Đăng nhập",
+      "lapsedDesc": "Quyền truy cập Panoptes của bạn đã kết thúc. Đăng nhập để lấy lại quyền truy cập.",
+      "resubscribe": "Đăng nhập",
       "billingEmailBouncedMessage": "Email thanh toán gửi tới {{email}} đang bị trả lại. Hãy cập nhật email thanh toán để nhận biên lai và cảnh báo thanh toán.",
       "fixBillingEmail": "Sửa email thanh toán",
       "billingEmailLabel": "Email thanh toán mới",
@@ -3112,8 +3112,8 @@
     },
     "exportGate": {
       "signedOutDesc": "Đăng nhập để xuất dữ liệu bảng điều khiển dưới dạng CSV, JSON hoặc PDF.",
-      "upgradeDesc": "Xuất dữ liệu (CSV, JSON, PDF) yêu cầu mã truy cập.",
-      "upgradeCta": "Nhập mã truy cập",
+      "upgradeDesc": "Xuất dữ liệu (CSV, JSON, PDF) yêu cầu đăng nhập.",
+      "upgradeCta": "Đăng nhập",
       "lockedAriaLabel": "Xuất dữ liệu — đã khóa. {{reason}}",
       "unlockedAnnouncement": "Xuất dữ liệu đã được mở khóa.",
       "preparingPdf": "Đang chuẩn bị PDF…",
@@ -3122,7 +3122,7 @@
     "tabCap": {
       "signedOutDesc": "Không gian làm việc chưa đăng nhập bị giới hạn ở {{cap}} tab. Đăng nhập để thêm.",
       "upgradeDesc": "Bạn đã đạt giới hạn {{cap}} tab bảng điều khiển.",
-      "upgradeCta": "Nhập mã truy cập",
+      "upgradeCta": "Đăng nhập",
       "lockedAriaLabel": "Thêm tab — đã khóa. {{reason}}",
       "unlockedAnnouncement": "Giới hạn tab bảng điều khiển đã được dỡ bỏ."
     },
@@ -3509,7 +3509,7 @@
       "countryMethodLabels": "Nhãn cách đưa tin: {{method}}.",
       "countryMethodNoLabels": "Nhãn cách đưa tin: chưa có.",
       "howBuilt": "Cách tạo chế độ xem này",
-      "upgrade": "Nhập mã truy cập",
+      "upgrade": "Đăng nhập",
       "gateDescription": "Tin theo quốc gia là một phần của Pro. Xem báo chí ở mỗi nước đã đưa tin về bất kỳ nước nào ra sao, và nơi nào không có tin.",
       "noOutletFromRegion": "Không cơ quan báo chí nào từ {{region}} đưa tin về {{country}} trong khoảng thời gian này.",
       "intlOrganisations": "Tổ chức quốc tế",
@@ -4904,8 +4904,8 @@
     "proBadge": "PRO",
     "preflightProUnavailable": "Đại lý tiện ích PRO không khả dụng. Kiểm tra PRO_WIDGET_KEY trên máy chủ.",
     "preflightInvalidProKey": "Khóa PRO bị từ chối. Cập nhật wm-pro-key và tải lại.",
-    "preflightProSubscriptionRequired": "Cần có quyền truy cập. Nếu bạn vừa nhập mã truy cập, hãy làm mới trang; nếu không, hãy liên hệ hỗ trợ.",
-    "preflightProRequired": "Widget Builder cần quyền truy cập. Nhập mã truy cập để mở khóa.",
+    "preflightProSubscriptionRequired": "Cần có quyền truy cập. Đăng nhập để mở khóa; nếu bạn đã đăng nhập, hãy tải lại trang hoặc liên hệ bộ phận hỗ trợ.",
+    "preflightProRequired": "Trình tạo tiện ích cần quyền truy cập. Đăng nhập để mở khóa.",
     "examples": {
       "oilGold": "Hiển thị giá dầu thô so với vàng hôm nay",
       "cryptoMovers": "Tạo widget cho những tiền điện tử tăng giảm hàng đầu trong 24 giờ qua",
@@ -4929,8 +4929,8 @@
     "lockedDesc": "Yêu cầu khóa giấy phép Panoptes",
     "signInToUnlock": "Đăng nhập để mở khóa các tính năng cao cấp",
     "signIn": "Đăng nhập để mở khóa",
-    "upgradeDesc": "Nhập mã truy cập để có quyền truy cập đầy đủ vào phân tích cao cấp",
-    "upgradeToPro": "Nhập mã truy cập",
+    "upgradeDesc": "Đăng nhập để có quyền truy cập đầy đủ vào phân tích cao cấp",
+    "upgradeToPro": "Đăng nhập",
     "features": {
       "orefSirens1": "Cảnh báo tên lửa và rocket Israel theo thời gian thực",
       "orefSirens2": "Lập bản đồ vùng còi với phân loại mối đe dọa",
@@ -5459,8 +5459,8 @@
     "notFilteredGlobal": "Dữ liệu toàn cầu: không được lọc theo quốc gia",
     "notFilteredYet": "Chưa được lọc theo quốc gia",
     "gateSignedOutDesc": "Đăng nhập để tập trung một tab dashboard vào các quốc gia bạn theo dõi.",
-    "gateUpgradeDesc": "Tập trung một thẻ vào các quốc gia đã chọn yêu cầu mã truy cập.",
-    "gateUpgradeCta": "Nhập mã truy cập",
+    "gateUpgradeDesc": "Tập trung một thẻ vào các quốc gia đã chọn yêu cầu đăng nhập.",
+    "gateUpgradeCta": "Đăng nhập",
     "tabButton": "Tiêu điểm",
     "tabButtonTitle": "Tập trung tab này vào các quốc gia được chọn",
     "tabButtonTitleActive": "Chỉnh sửa tiêu điểm của tab này",
@@ -5575,7 +5575,7 @@
     "errOutsideWindow": "{{name}}: ngày tháng phải nằm trong cửa sổ chuyến đi.",
     "errInvalid": "Không thể xây dựng dự thảo từ chuyến đi này:",
     "errAuth": "Đăng nhập lại để xây dựng dự thảo.",
-    "errUpgrade": "Đánh giá chuyến đi yêu cầu mã truy cập.",
+    "errUpgrade": "Đánh giá chuyến đi yêu cầu đăng nhập.",
     "errBusy": "Quá nhiều yêu cầu. Thử lại trong một phút.",
     "errUnavailable": "Dữ liệu đằng sau dự thảo hiện không khả dụng. Thử lại trong một phút.",
     "errGeneric": "Không thể xây dựng dự thảo. Thử lại.",
@@ -6010,12 +6010,12 @@
       "empty": "Không có cài đặt phù hợp"
     },
     "account": {
-      "intro": "Xem quyền truy cập hiện tại của bạn và nhập mã truy cập.",
+      "intro": "Xem quyền truy cập hiện tại của bạn và đăng nhập.",
       "planFree": "Miễn phí",
       "planPremium": "Premium",
       "external": {
         "heading": "Truy cập Premium",
-        "desc": "Quyền truy cập này đến từ mã truy cập hoặc khóa khách."
+        "desc": "Quyền truy cập này đến từ tài khoản đã đăng nhập của bạn hoặc khóa khách."
       },
       "checking": {
         "heading": "Đang kiểm tra quyền truy cập của bạn…",
@@ -6024,20 +6024,20 @@
       "status": {
         "cancelScheduled": "Đã lên lịch hủy -- truy cập đến {{date}}",
         "renews": "Gia hạn: {{date}}",
-        "onHold": "Quyền truy cập của bạn đang tạm dừng. Nhập mã truy cập để khôi phục quyền truy cập",
+        "onHold": "Tạm dừng -- đăng nhập để khôi phục quyền truy cập",
         "cancelled": "Đã hủy -- truy cập cho đến {{date}}",
         "expired": "Hết hạn",
         "unknown": "Xem mục Truy cập để biết chi tiết quyền truy cập hiện tại của bạn.",
         "ownerManaged": "Quyền truy cập do chủ sở hữu tài khoản của bạn quản lý."
       },
-      "upgradeToBusiness": "Nhập mã truy cập",
+      "upgradeToBusiness": "Đăng nhập",
       "unavailable": {
         "heading": "Trạng thái gói không có sẵn",
         "desc": "Chúng tôi không thể xác minh gói hiện tại của bạn. Thử lại hoặc xem các gói trong tab mới."
       },
       "free": {
         "heading": "Panoptes Miễn phí",
-        "desc": "Gói hiện tại của bạn là Miễn phí. Nhập mã truy cập để có tất cả các panel, phân tích AI và làm mới dữ liệu ưu tiên."
+        "desc": "Gói hiện tại của bạn là Free. Đăng nhập để sử dụng tất cả bảng điều khiển, phân tích AI và làm mới dữ liệu ưu tiên."
       },
       "portal": {
         "openFailed": "Không thể mở cổng thông tin thanh toán. Vui lòng cho phép cửa sổ bật lên và thử lại.",

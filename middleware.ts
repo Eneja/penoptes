@@ -73,6 +73,8 @@ const ACCESS_GATE_PUBLIC_PATHS = new Set([
   '/desktop-sign-in.html',
   '/api/health',
   '/api/version',
+  // Public Nigerian social media posts as RSS, read by the news digest.
+  '/api/nigeria-social-feed',
   '/api/wm-session',
   '/robots.txt',
   '/favicon.ico',

@@ -41,7 +41,6 @@ export function renderVariantNoscriptMainHtml(variant: VariantSeoKey, meta: Vari
             <li><a href="${CANONICAL_ORIGIN}research/">Research reports</a></li>
             <li><a href="${CANONICAL_ORIGIN}blog/">Blog</a></li>
             <li><a href="${CANONICAL_ORIGIN}docs/documentation">Documentation</a></li>
-            <li><a href="https://app.panoptes.space/access">Enter access code</a></li>
             <li><a href="https://github.com/Eneja/panoptes">GitHub</a></li>
           </ul>
         </nav>

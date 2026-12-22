@@ -280,6 +280,20 @@ export async function openExternalUrl(
     }
   }
 
+  // The Panoptes access page is part of the same site. Open it in the
+  // current tab so sign-in links do not leave a duplicate tab behind.
+  try {
+    const target = new URL(targetUrl, window.location.href);
+    if (target.pathname.replace(/\/+$/, '') === '/access'
+      && (target.origin === window.location.origin || target.hostname === 'app.panoptes.space')) {
+      closeWindowQuietly(preopened);
+      window.location.assign(target.href);
+      return 'same-tab';
+    }
+  } catch {
+    // Unparseable URLs continue through the normal external navigation.
+  }
+
   if (preopened) {
     try {
       if (isWindowStillOpen(preopened)) {

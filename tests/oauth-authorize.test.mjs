@@ -65,7 +65,7 @@ describe('consentPage — ChatGPT sign-in carries no plan offer', () => {
 
   it('keeps the access-code note and links for other clients', async () => {
     const html = await renderHtml(BASE_PARAMS, NONCE);
-    assert.match(html, /An access code unlocks the full toolset/);
+    assert.match(html, /Signing in unlocks the full toolset/);
     assert.match(html, /panoptes\.space\/access/);
   });
 });
@@ -77,7 +77,7 @@ describe('consentPage — Pro CTA structure (U4)', () => {
     assert.match(html, /<a id="pc" class="pro-cta"[^>]*>Sign in to Panoptes<\/a>/);
     // The free-account note sits under the CTA in its own readable style
     // (#8a8a8a on the #111 card is about 5.5:1), not the dim .hint (#333).
-    assert.match(html, /<\/a>\n<p class="cta-note">Sign-up is by invitation\. An access code unlocks the full toolset\.<\/p>/);
+    assert.match(html, /<\/a>\n<p class="cta-note">Sign-up is by invitation\. Signing in unlocks the full toolset\.<\/p>/);
     assert.match(html, /\.cta-note\{[^}]*color:#8a8a8a/);
     // Brand blue at the CSS layer (matches existing #4da6ff for the Authorize
     // button family — keeps visual identity consistent with htmlError + logo).

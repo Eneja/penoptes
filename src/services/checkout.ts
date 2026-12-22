@@ -87,7 +87,7 @@ export {
  * but wait.
  */
 export const DESKTOP_CHECKOUT_HANDOFF_MESSAGE =
-  'Open the access page to enter an access code.';
+  'Open the access page to sign in.';
 
 export async function resumePendingCheckout(_options?: {
   openAuth?: () => void;

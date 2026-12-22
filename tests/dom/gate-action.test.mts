@@ -47,6 +47,7 @@ const { PanelGateReason, resolveGateAction } = await import('@/services/panel-ga
 const PRO_ORIGIN = 'https://app.panoptes.space';
 
 let openSpy: MockInstance<typeof window.open>;
+let assignSpy: MockInstance<(url: string | URL) => void>;
 let reloadSpy: MockInstance<() => void>;
 let openAuthModal: Mock<() => void>;
 let tauriInvocations: Array<{ command: string; payload?: Record<string, unknown> }>;
@@ -60,6 +61,7 @@ beforeAll(async () => {
 beforeEach(() => {
   openAuthModal = vi.fn<() => void>();
   openSpy = vi.spyOn(window, 'open').mockReturnValue(reservedTab);
+  assignSpy = vi.spyOn(window.location, 'assign').mockImplementation(() => {});
   reloadSpy = vi.spyOn(window.location, 'reload').mockImplementation(() => {});
   openBillingPortal.mockClear();
   getSubscription.mockReset().mockReturnValue(null);
@@ -110,17 +112,17 @@ describe('resolveGateAction — FREE_TIER', () => {
   it('opens the pricing section on an absolute origin without a panel key', async () => {
     act(PanelGateReason.FREE_TIER)();
 
-    // Absolute, because the desktop webview has no panoptes.space origin —
-    // a relative href there resolves against tauri://localhost.
-    await vi.waitFor(() => expect(openSpy).toHaveBeenCalledWith('https://app.panoptes.space/access', '_blank'));
+    await vi.waitFor(() => expect(assignSpy).toHaveBeenCalledWith('https://app.panoptes.space/access'));
+    expect(openSpy).not.toHaveBeenCalled();
     expect(openAuthModal).not.toHaveBeenCalled();
   });
 });
 
 it('carries the locked panel key into pricing attribution', async () => {
   resolveGateAction(PanelGateReason.FREE_TIER, { openAuthModal, panelKey: 'market-implications' })();
-  await vi.waitFor(() => expect(openSpy).toHaveBeenCalled());
-  const url = new URL(String(openSpy.mock.calls[0]![0]));
+  await vi.waitFor(() => expect(assignSpy).toHaveBeenCalled());
+  const url = new URL(String(assignSpy.mock.calls[0]![0]));
+  expect(openSpy).not.toHaveBeenCalled();
   expect(url.pathname).toBe('/access');
   expect(url.hash).toBe('');
   expect(url.searchParams.get('wm_checkout_panel')).toBeNull();
@@ -165,10 +167,8 @@ describe('resolveGateAction — LAPSED', () => {
   it('lands on the pricing anchor with the caller-supplied plan preselected', () => {
     act(PanelGateReason.LAPSED, 'pro_business_yearly')();
 
-    expect(openSpy).toHaveBeenCalledWith(
-      'https://app.panoptes.space/access',
-      '_blank',
-    );
+    expect(assignSpy).toHaveBeenCalledWith('https://app.panoptes.space/access');
+    expect(openSpy).not.toHaveBeenCalledWith('https://app.panoptes.space/access', '_blank');
   });
 
   it('falls back to the live subscription row when the caller supplies no plan', () => {
@@ -176,10 +176,8 @@ describe('resolveGateAction — LAPSED', () => {
 
     act(PanelGateReason.LAPSED)();
 
-    expect(openSpy).toHaveBeenCalledWith(
-      'https://app.panoptes.space/access',
-      '_blank',
-    );
+    expect(assignSpy).toHaveBeenCalledWith('https://app.panoptes.space/access');
+    expect(openSpy).not.toHaveBeenCalledWith('https://app.panoptes.space/access', '_blank');
   });
 
   it('still reaches the pricing anchor when no plan is known at all', () => {
@@ -187,16 +185,14 @@ describe('resolveGateAction — LAPSED', () => {
     // param — the bare /pro redirect this replaced dropped both.
     act(PanelGateReason.LAPSED, null)();
 
-    expect(openSpy).toHaveBeenCalledWith('https://app.panoptes.space/access', '_blank');
+    expect(assignSpy).toHaveBeenCalledWith('https://app.panoptes.space/access');
   });
 
   it('percent-encodes a plan key so it cannot break out of the query param', () => {
     act(PanelGateReason.LAPSED, 'pro&plan=evil#x')();
 
-    expect(openSpy).toHaveBeenCalledWith(
-      'https://app.panoptes.space/access',
-      '_blank',
-    );
+    expect(assignSpy).toHaveBeenCalledWith('https://app.panoptes.space/access');
+    expect(openSpy).not.toHaveBeenCalledWith('https://app.panoptes.space/access', '_blank');
   });
 });
 

@@ -232,12 +232,14 @@ describe('UnifiedSettings upgrade click (#5911)', () => {
   it('opens the plan picker on the web, not a Pro Monthly checkout', async () => {
     desktopRuntime = false;
     const openSpy = vi.spyOn(window, 'open').mockReturnValue({} as Window);
+    const assignSpy = vi.spyOn(window.location, 'assign').mockImplementation(() => {});
     settings = new UnifiedSettings(config(false));
 
     (settings as unknown as SettingsInternals).handleUpgradeClick();
-    await vi.waitFor(() => expect(openSpy).toHaveBeenCalled());
+    await vi.waitFor(() => expect(assignSpy).toHaveBeenCalled());
 
-    expect(openSpy).toHaveBeenCalledWith(PLANS_URL, '_blank');
+    expect(assignSpy).toHaveBeenCalledWith(PLANS_URL);
+    expect(openSpy).not.toHaveBeenCalled();
     expect(startCheckout).not.toHaveBeenCalled();
     expect(invocations).toEqual([]);
   });
@@ -254,7 +256,7 @@ describe('UnifiedSettings desktop Plan & billing parity (#6108)', () => {
     expect(internal.overlay.querySelector('[data-settings-nav="account"]')).not.toBeNull();
     expect(internal.overlay.querySelector<HTMLElement>('[data-settings-page="account"]')?.hidden).toBe(false);
     expect(internal.overlay.querySelector<HTMLAnchorElement>('.upgrade-pro-cta-link')?.href)
-      .toBe(PRO_URL);
+      .toBe('http://localhost:3000/access');
   });
 
   it.each(RUNTIMES)('renders the canonical reactivation href on %s', (_runtime, isDesktopApp) => {

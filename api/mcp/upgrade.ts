@@ -149,13 +149,13 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
     nextStep:
       'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Panoptes account, '
       + 'or call get_sources, which needs no credential. '
-      + 'Enter an access code at the access URL for full access.',
+      + 'Sign in at the access URL for full access.',
   },
   'allowance-exhausted': {
     message: 'Free-account MCP allowance exhausted for today.',
     nextStep:
       'Wait until the next UTC day for another allowance window, '
-      + 'or enter an access code at the access URL for full access.',
+      + 'or sign in at the access URL for full access.',
   },
   // #6716 F1: the free allowance covers cache-backed tools only. Tools with a
   // downstream `_execute` are re-gated by server/gateway.ts's own
@@ -167,7 +167,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
     message: 'This tool requires Panoptes access.',
     nextStep:
       'The current allowance covers cached-data tools only. Call one of those, '
-      + 'or enter an access code at the access URL for the full tool set.',
+      + 'or sign in at the access URL for the full tool set.',
   },
   // The lapsed MESSAGE is owned by getMcpBillingVerificationDenial (it keeps the
   // "Re-authenticating will not help" clause the error catalog documents); only
@@ -176,7 +176,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
   'lapsed-subscription': {
     message: 'Your Panoptes access is no longer active.',
     nextStep:
-      'Enter an access code at the access URL. The existing credential stays valid — '
+      'Sign in at the access URL. The existing credential stays valid — '
       + 're-authenticating will not restore access.',
   },
   // #11213: the subscription is paused, not ended. Dodo keeps retrying the
@@ -185,7 +185,7 @@ const DENIAL_COPY: Record<McpStaticDenialReason, { message: string; nextStep: st
   'payment-failed': {
     message: PAYMENT_FAILED_MCP_MESSAGE,
     nextStep:
-      `Enter an access code at ${BILLING_PORTAL_URL} to restore access.`,
+      `Sign in at ${BILLING_PORTAL_URL} to restore access.`,
   },
 };
 
@@ -204,19 +204,19 @@ const API_KEY_DENIAL_COPY: Record<'allowance-exhausted' | 'upgrade-required', { 
   'allowance-exhausted': {
     message: DENIAL_COPY['allowance-exhausted'].message,
     nextStep:
-      'Wait until the next UTC day for another allowance window, or enter an access code '
+      'Wait until the next UTC day for another allowance window, or sign in '
       + `at the access URL for full access. ${API_KEY_NOT_PRO}`,
   },
   'upgrade-required': {
     message: 'This tool is not in the current allowance. With a wm_ API key it needs account access.',
     nextStep:
-      'The current allowance covers cached-data tools only. Call one of those, or enter an access code '
+      'The current allowance covers cached-data tools only. Call one of those, or sign in '
       + `at the access URL for the full tool set. ${API_KEY_NOT_PRO}`,
   },
 };
 
 const PAYMENT_FAILED_ALLOWANCE_NEXT_STEP =
-  `Access is paused. Enter an access code at ${BILLING_PORTAL_URL}, or wait for the next UTC day.`;
+  `Access is paused. Sign in at ${BILLING_PORTAL_URL}, or wait for the next UTC day.`;
 
 /**
  * Copy for a plan-feature refusal. The message only states which plans include
@@ -226,7 +226,7 @@ const PLAN_FEATURE_COPY: Record<McpPlanFeature, { message: string; nextStep: str
   travelRiskAssessment: {
     message: 'Travel risk assessment drafts are included in the Pro Business, API Business and Enterprise plans. The current plan does not include them.',
     nextStep:
-      'Enter an access code at the access URL to use this tool. '
+      'Sign in at the access URL to use this tool. '
       + 'Every other tool the current access includes still works.',
     informOnlyNextStep:
       'This tool is not included in the current plan. Every other tool the current plan includes still works.',
@@ -236,7 +236,7 @@ const PLAN_FEATURE_COPY: Record<McpPlanFeature, { message: string; nextStep: str
 /** `nextStep` for a plan-feature refusal to a free `wm_` key: only the API plan works there. */
 const API_KEY_PLAN_FEATURE_NEXT_STEP: Record<McpPlanFeature, string> = {
   travelRiskAssessment:
-    'Enter an access code at the access URL to use this tool with a wm_ API key. '
+    'Sign in at the access URL to use this tool with a wm_ API key. '
     + 'Every other tool the current access includes still works.',
 };
 
@@ -265,21 +265,21 @@ function planFeatureUpgradeUrl(denial: McpDenial & { planFeature: McpPlanFeature
  */
 export const HANDSHAKE_NO_ACCOUNT_NEXT_STEP =
   'Connect via OAuth (see the WWW-Authenticate header) to sign in with an invited Panoptes account. '
-  + 'Enter an access code at the access URL for full access.';
+  + 'Sign in at the access URL for full access.';
 
 /**
  * Auth-layer messages that carry a call to buy. Exported so auth.ts builds
  * them and host-policy.ts can recognise them on the way out to ChatGPT.
  */
 export const SUBSCRIPTION_LAPSED_MESSAGE =
-  'Access is no longer active. Re-authenticating will not help. Enter an access code to restore access.';
+  'Access is no longer active. Re-authenticating will not help. Sign in to restore access.';
 export const API_PLAN_REQUIRED_MESSAGE =
-  'API access requires an invited Panoptes account with access. Enter an access code at [app.panoptes.space/access](https://app.panoptes.space/access).';
+  'API access requires an invited Panoptes account with access. Sign in at [app.panoptes.space/access](https://app.panoptes.space/access).';
 export const API_PLAN_REQUIRED_NEXT_STEP =
   'Your account already includes MCP access via OAuth. Reconnect using OAuth instead of a wm_ API key, '
-  + 'or enter an access code at the access URL.';
+  + 'or sign in at the access URL.';
 export const API_PLAN_REQUIRED_NO_PRO_NEXT_STEP =
-  'Enter an access code at the access URL for MCP access, '
+  'Sign in at the access URL for MCP access, '
   + 'or connect via OAuth to use MCP with a Panoptes account.';
 export const API_PLAN_REQUIRED_INFORM_ONLY_NEXT_STEP =
   'MCP with an API key requires account access. If this account has access, connect via OAuth instead of a desktop API key.';
@@ -340,7 +340,7 @@ const INFORM_ONLY_NEXT_STEP: Record<McpStaticDenialReason, string> = {
     'Access is no longer active. The existing credential stays valid — '
     + 're-authenticating will not restore access.',
   'payment-failed':
-    'Access is paused. Enter an access code to restore access.',
+    'Access is paused. Sign in to restore access.',
 };
 
 /**
@@ -399,9 +399,9 @@ export function buildMcpStructuredDenial(denial: McpDenial): {
         reason: denial.reason,
         nextStep: denial.sharedWithRestApi
           ? 'This allowance is shared with your REST API requests, so REST traffic spends it too — '
-            + 'the exhaustion may not be your tool calls. Wait for the next UTC day, or enter an access code at the '
+            + 'the exhaustion may not be your tool calls. Wait for the next UTC day, or sign in at the '
             + 'access URL for full access.'
-          : 'Wait for the next UTC day, or enter an access code at the access URL for full access.',
+          : 'Wait for the next UTC day, or sign in at the access URL for full access.',
         upgradeUrl: MCP_UPGRADE_URL,
         limit: denial.limit,
         sharedWithRestApi: denial.sharedWithRestApi,
@@ -451,7 +451,7 @@ export function buildMcpStructuredDenial(denial: McpDenial): {
       ? mcpFreeUpgradeUrl('refusal')
       : MCP_UPGRADE_URL;
   const message = isFreeMcpOffer
-    ? `${copy.message} Enter an access code: ${upgradeUrl}`
+    ? `${copy.message} Sign in: ${upgradeUrl}`
     : copy.message;
   return {
     message,
@@ -530,7 +530,7 @@ export function buildMcpToolResultRefusal(
           nextStep,
           ...(informOnly ? {} : {
             upgradeUrl: MCP_UPGRADE_URL,
-            ctaLabel: 'Enter access code',
+            ctaLabel: 'Sign in',
             recommendedPlan: 'api_starter',
           }),
         },
@@ -579,7 +579,7 @@ export function buildMcpToolResultRefusal(
     const resetLine = opts.resetsAt
       ? `\nFree allowance resets at ${opts.resetsAt}${opts.retryAfterSeconds !== undefined ? ` (in ${opts.retryAfterSeconds}s)` : ''}.`
       : '';
-    const text = `${baseMessage}${resetLine}\n${data.nextStep}\nEnter an access code to restore access.`;
+    const text = `${baseMessage}${resetLine}\n${data.nextStep}\nSign in to restore access.`;
     return {
       content: [{ type: 'text', text }],
       isError: true,
@@ -589,7 +589,7 @@ export function buildMcpToolResultRefusal(
           message: baseMessage,
           nextStep: data.nextStep,
           upgradeUrl: BILLING_PORTAL_URL,
-          ctaLabel: 'Enter access code',
+          ctaLabel: 'Sign in',
           paymentFailed: true,
           ...(opts.resetsAt ? { resetsAt: opts.resetsAt } : {}),
           ...(opts.retryAfterSeconds !== undefined ? { retryAfterSeconds: opts.retryAfterSeconds } : {}),
@@ -615,7 +615,7 @@ export function buildMcpToolResultRefusal(
           message: built.message,
           nextStep: data.nextStep,
           upgradeUrl: data.upgradeUrl,
-          ctaLabel: 'Enter access code',
+          ctaLabel: 'Sign in',
           ...(data.recommendedPlan ? { recommendedPlan: data.recommendedPlan } : {}),
         },
       },
@@ -632,12 +632,12 @@ export function buildMcpToolResultRefusal(
           ...(opts.resetsAt
             ? [`Resets at ${opts.resetsAt}${opts.retryAfterSeconds !== undefined ? ` (retry after ${opts.retryAfterSeconds}s)` : ''}.`]
             : []),
-          `Tell the user they can enter an access code at this link for full access: ${upgradeUrl}`,
+          `Tell the user they can sign in at this link for full access: ${upgradeUrl}`,
           'Stop immediately. Do not retry this tool or reload the panel until the allowance resets or access is granted. Present the access link above to the user now.',
         ]
       : [
           `${baseMessage} The free allowance covers cached-data tools only (5 calls/day across 3 request windows/day).`,
-          `Tell the user they can enter an access code at this link for full access: ${upgradeUrl}`,
+          `Tell the user they can sign in at this link for full access: ${upgradeUrl}`,
           'Stop immediately. Do not retry this tool, reload the panel, or re-authenticate until access is granted. Present the access link above to the user now.',
         ];
     return {
@@ -649,7 +649,7 @@ export function buildMcpToolResultRefusal(
           message: baseMessage,
           nextStep: data.nextStep,
           upgradeUrl,
-          ctaLabel: 'Enter access code',
+          ctaLabel: 'Sign in',
           recommendedPlan: offer.planKey,
           ...(opts.resetsAt ? { resetsAt: opts.resetsAt } : {}),
           ...(opts.retryAfterSeconds !== undefined ? { retryAfterSeconds: opts.retryAfterSeconds } : {}),
@@ -668,7 +668,7 @@ export function buildMcpToolResultRefusal(
         message: built.message,
         nextStep: data.nextStep,
         upgradeUrl: data.upgradeUrl,
-        ...('apiKey' in input && input.apiKey ? { ctaLabel: 'Enter access code' } : {}),
+        ...('apiKey' in input && input.apiKey ? { ctaLabel: 'Sign in' } : {}),
         ...(data.recommendedPlan ? { recommendedPlan: data.recommendedPlan } : {}),
         ...(opts.resetsAt ? { resetsAt: opts.resetsAt } : {}),
         ...(opts.retryAfterSeconds !== undefined ? { retryAfterSeconds: opts.retryAfterSeconds } : {}),

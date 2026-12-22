@@ -406,6 +406,7 @@ export function buildAnalystSystemPrompt(
   const actionsBlock = buildDashboardActionsPromptBlock(actions, headerLabel);
 
   return `You are a senior intelligence analyst providing live situational awareness as of ${ctx.timestamp}.
+Focus on Nigeria unless the question names another place. Attribute social media claims to their source.
 ${shape ? '' : 'Respond in structured prose. Lead with the key insight. '}Keep responses under ${nonEnglish ? NON_ENGLISH_WORD_BUDGET : 350} words unless more depth is explicitly requested.
 ${shape ? '' : 'Use ** bold ** section headers. '}Cite specific figures and dates from the context where available.
 Price levels come only from the quote and spot-price lines in the block. If the block carries no quote for an instrument the question names, say its live price is not available rather than estimating one.

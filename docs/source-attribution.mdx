@@ -12,7 +12,7 @@ The inventory is **generated, not hand-written**: `scripts/source-attribution.mj
 ## Observed Source Inventory
 
 {/* BEGIN GENERATED SOURCE ATTRIBUTION */}
-This generated inventory covers **1432 active source hosts** representing **1396 active providers** (**426 structured/API**, **990 feed**, and **30 operational-status** hosts). It is derived from source declarations in `scripts/`, `server/`, `api/`, and `src/`. Each row shows the configured provider identity and where the source is referenced. Syndication transports such as FeedBurner and Google News remain listed as hosts and are not counted as publishers.
+This generated inventory covers **1443 active source hosts** representing **1407 active providers** (**428 structured/API**, **999 feed**, and **30 operational-status** hosts). It is derived from source declarations in `scripts/`, `server/`, `api/`, and `src/`. Each row shows the configured provider identity and where the source is referenced. Syndication transports such as FeedBurner and Google News remain listed as hosts and are not counted as publishers.
 
 | Provider | Observed surface |
 | --- | --- |
@@ -80,6 +80,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | api.anthropic.com (api.anthropic.com) | structured — scripts/seo-aeo-fanout-audit.mjs, server/_shared/llm-anthropic.ts |
 | api.aviationstack.com (api.aviationstack.com) | structured — scripts/ais-relay.cjs, scripts/seed-aviation.mjs |
 | api.axios.com (api.axios.com) | feed — scripts/shared/news-catalog.json |
+| api.bsky.app (api.bsky.app) | structured — api/nigeria-social-feed.ts |
 | api.cammesa.com (api.cammesa.com) | structured — scripts/_regional-energy-source.mjs, scripts/shared/regional-energy-feeds.json |
 | api.cloudflare.com (api.cloudflare.com) | structured — scripts/_kv-storage.mjs, scripts/_r2-storage.mjs, scripts/cloudflare-cache-rule.mjs, scripts/seed-internet-outages.mjs, +1 more |
 | api.coingecko.com (api.coingecko.com) | structured — scripts/ais-relay.cjs, scripts/lib/zero-day-sensor-discovery.mjs |
@@ -194,6 +195,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | burkina24.com (burkina24.com) | feed — scripts/shared/news-catalog.json |
 | Business Insider (www.businessinsider.com) | feed — scripts/shared/news-catalog.json |
 | Business Wire (feed.businesswire.com) | feed — scripts/shared/news-catalog.json |
+| businessday.ng (businessday.ng) | feed — scripts/shared/news-catalog.json |
 | caixinglobal.com (caixinglobal.com) | feed — scripts/shared/news-catalog.json |
 | calgaryherald.com (calgaryherald.com) | feed — scripts/shared/news-catalog.json |
 | canadabuys.canada.ca (canadabuys.canada.ca) | structured — scripts/seed-global-tenders.mjs |
@@ -617,6 +619,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | lavca.org (lavca.org) | Excluded / candidate — No current fetch observed |
 | lavoixdedjibouti.info (lavoixdedjibouti.info) | feed — scripts/shared/news-catalog.json |
 | Le Progrès (www.leprogres.fr) | feed — scripts/shared/eu-public-safety-sources.js, scripts/shared/news-catalog.json |
+| leadership.ng (leadership.ng) | feed — scripts/shared/news-catalog.json |
 | lecalame.info (lecalame.info) | feed — scripts/shared/news-catalog.json |
 | ledesk.ma (ledesk.ma) | feed — scripts/shared/news-catalog.json |
 | leFaso.net (lefaso.net) | feed — scripts/shared/news-catalog.json |
@@ -677,6 +680,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | marshallislandsjournal.com (marshallislandsjournal.com) | feed — scripts/shared/news-catalog.json |
 | massoutage.com (massoutage.com) | structured — scripts/lib/grid-clock-sources.mjs |
 | masterpl.hls.nhkworld.jp (masterpl.hls.nhkworld.jp) | feed — src/config/live-video-sources.ts |
+| mastodon.social (mastodon.social) | structured — api/nigeria-social-feed.ts |
 | matangitonga.to (matangitonga.to) | feed — scripts/shared/news-catalog.json |
 | matinlibre.com (matinlibre.com) | feed — scripts/shared/news-catalog.json |
 | me.liveuamap.com (me.liveuamap.com) | structured — scripts/comparison-shortlist.mjs |
@@ -717,6 +721,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | n1info.rs (n1info.rs) | feed — scripts/shared/news-catalog.json |
 | n1info.si (n1info.si) | feed — scripts/shared/news-catalog.json |
 | Naharnet Lebanon (www.naharnet.com) | feed — scripts/shared/news-catalog.json |
+| nairametrics.com (nairametrics.com) | feed — scripts/shared/news-catalog.json |
 | NASA Earthdata CMR (cmr.earthdata.nasa.gov) | structured — scripts/_reservoir-levels.mjs |
 | NASA FIRMS (firms.modaps.eosdis.nasa.gov) | structured — scripts/wildfire/firms-area.mjs |
 | NASA FIRMS (firms2.modaps.eosdis.nasa.gov) | Excluded / candidate — No current fetch observed |
@@ -808,7 +813,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | Panoptes hosted API (api.panoptes.space) | feed+structured — api/a2a.ts, api/internal/mcp-grant-mint.ts, api/mcp/downstream.ts, api/mcp/skill-extension/generated.ts, +11 more |
 | Panoptes proxy (proxy.panoptes.space) | structured — api/widget-agent.ts, scripts/seed-security-advisories.mjs, src/utils/proxy.ts |
 | Panoptes test origin (worldmonitor.invalid) | structured — api/_md-url-twin.ts, src/shared/public-rpc-cache.ts, src/utils/dom-utils.ts |
-| Panoptes web app (app.panoptes.space) | structured — api/_cors.js, api/a2a.ts, api/ask.ts, api/customer-portal.ts, +91 more |
+| Panoptes web app (app.panoptes.space) | feed+structured — api/_cors.js, api/a2a.ts, api/ask.ts, api/customer-portal.ts, +93 more |
 | Panoptes web app (panoptes.space) | structured — api/_agent-metadata.ts, api/a2a.ts, api/ask.ts, api/internal/_mcp-oauth-nonce.ts, +52 more |
 | PAP (pap.pl) | feed — scripts/shared/news-catalog.json |
 | Parallel Search MCP (search.parallel.ai) | structured — src/services/mcp-store.ts |
@@ -845,6 +850,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | public.twreporter.org (public.twreporter.org) | feed — scripts/shared/news-catalog.json |
 | publicacionexterna.azurewebsites.net (publicacionexterna.azurewebsites.net) | structured — scripts/seed-fuel-prices.mjs |
 | publiceyenews.com (publiceyenews.com) | feed — scripts/shared/news-catalog.json |
+| punchng.com (punchng.com) | feed — scripts/shared/news-catalog.json |
 | PURL namespace (purl.org) | structured — src/services/rss.ts |
 | qevdnlpgjxpwusesmtpx.supabase.co (qevdnlpgjxpwusesmtpx.supabase.co) | structured — scripts/fetch-pizzint-bases.mjs |
 | query.sse.com.cn (query.sse.com.cn) | structured — scripts/china-corporate-disclosures/adapters.mjs |
@@ -901,6 +907,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | sabconetanw.cdn.mangomolo.com (sabconetanw.cdn.mangomolo.com) | feed — src/config/live-video-sources.ts |
 | Safecast (api.safecast.org) | structured — scripts/seed-radiation-watch.mjs |
 | saharamedias.net (saharamedias.net) | feed — scripts/shared/news-catalog.json |
+| saharareporters.com (saharareporters.com) | feed — scripts/shared/news-catalog.json |
 | sahelien.com (sahelien.com) | feed — scripts/shared/news-catalog.json |
 | samoaglobalnews.com (samoaglobalnews.com) | feed — scripts/shared/news-catalog.json |
 | samoaobserver.ws (samoaobserver.ws) | feed — scripts/shared/news-catalog.json |
@@ -1105,6 +1112,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | Travelpayouts flight-price data (api.travelpayouts.com) | structured — server/worldmonitor/aviation/v1/_providers/travelpayouts_data.ts |
 | treasury.gov (treasury.gov) | feed — scripts/shared/news-catalog.json |
 | tribune.com.pk (tribune.com.pk) | feed — scripts/shared/news-catalog.json |
+| tribuneonlineng.com (tribuneonlineng.com) | feed — scripts/shared/news-catalog.json |
 | trinidadexpress.com (trinidadexpress.com) | feed — scripts/shared/news-catalog.json |
 | trumpstruth.org (trumpstruth.org) | feed — scripts/shared/news-catalog.json |
 | tts.baidu.com (tts.baidu.com) | structured — src/main.ts |
@@ -1372,6 +1380,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | www.hurriyet.com.tr (www.hurriyet.com.tr) | feed — scripts/shared/news-catalog.json |
 | www.iaea.org (www.iaea.org) | feed — scripts/shared/news-catalog.json |
 | www.icelandreview.com (www.icelandreview.com) | feed — scripts/shared/news-catalog.json |
+| www.icirnigeria.org (www.icirnigeria.org) | feed — scripts/shared/news-catalog.json |
 | www.idl-reporteros.pe (www.idl-reporteros.pe) | feed — scripts/shared/news-catalog.json |
 | www.iea.org (www.iea.org) | structured — scripts/seed-energy-intelligence.mjs, src/components/EnergyCrisisPanel.ts |
 | www.iefimerida.gr (www.iefimerida.gr) | feed — scripts/shared/news-catalog.json |
@@ -1414,6 +1423,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | www.latercera.com (www.latercera.com) | feed — scripts/shared/news-catalog.json |
 | www.ledevoir.com (www.ledevoir.com) | feed — scripts/shared/news-catalog.json |
 | www.lefigaro.fr (www.lefigaro.fr) | feed — scripts/shared/news-catalog.json |
+| www.legit.ng (www.legit.ng) | feed — scripts/shared/news-catalog.json |
 | www.lemauricien.com (www.lemauricien.com) | feed — scripts/shared/news-catalog.json |
 | www.lemonde.fr (www.lemonde.fr) | feed — scripts/shared/news-catalog.json |
 | www.lennysnewsletter.com (www.lennysnewsletter.com) | feed — scripts/shared/news-catalog.json |
@@ -1525,6 +1535,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | www.repubblica.it (www.repubblica.it) | feed — scripts/shared/news-catalog.json |
 | www.rfi.fr (www.rfi.fr) | feed — scripts/shared/news-catalog.json |
 | www.rigzone.com (www.rigzone.com) | feed — scripts/shared/news-catalog.json |
+| www.ripplesnigeria.com (www.ripplesnigeria.com) | feed — scripts/shared/news-catalog.json |
 | www.rnz.co.nz (www.rnz.co.nz) | feed — scripts/shared/news-catalog.json |
 | www.rp.pl (www.rp.pl) | feed — scripts/shared/news-catalog.json |
 | www.rt.com (www.rt.com) | Excluded / candidate — No current fetch observed |
@@ -1639,7 +1650,7 @@ This generated inventory covers **1432 active source hosts** representing **1396
 | www.yesmagazine.org (www.yesmagazine.org) | feed — scripts/shared/news-catalog.json |
 | www.ynetnews.com (www.ynetnews.com) | feed — scripts/shared/news-catalog.json |
 | www.yonhapnewstv.co.kr (www.yonhapnewstv.co.kr) | feed — scripts/shared/news-catalog.json |
-| www.youtube.com (www.youtube.com) | feed+structured — api/youtube/embed.js, api/youtube/live.js, scripts/check-live-video-sources.mjs, scripts/lib/live-video-channel-live.mjs, +3 more |
+| www.youtube.com (www.youtube.com) | feed+structured — api/youtube/embed.js, api/youtube/live.js, scripts/check-live-video-sources.mjs, scripts/lib/live-video-channel-live.mjs, +4 more |
 | www.zdfheute.de (www.zdfheute.de) | feed — scripts/shared/news-catalog.json |
 | www.zdg.md (www.zdg.md) | feed — scripts/shared/news-catalog.json |
 | www.zdnet.com (www.zdnet.com) | feed — scripts/shared/news-catalog.json |

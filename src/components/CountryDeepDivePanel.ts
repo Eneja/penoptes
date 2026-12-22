@@ -3835,7 +3835,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
       if (evidenceButton.disabled) return;
       if (!this.canRequestPremium()) {
         trackGateHit('evidence-export');
-        showToast('Evidence export requires an access code.');
+        showToast('Evidence export requires signing in.');
         return;
       }
       const signal = this.signal;

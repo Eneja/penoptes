@@ -1067,7 +1067,7 @@ describe('renderBriefMagazine — publicMode', () => {
     const publicHtml = renderBriefMagazine(env, { publicMode: true });
     assert.ok(!publicHtml.includes('Hormuz is roughly a fifth'), 'whyMatters stripped on public');
     assert.ok(
-      publicHtml.includes('Enter a Panoptes access code to see the full editorial on this story.'),
+      publicHtml.includes('Sign in to Panoptes to see the full editorial on this story.'),
       'generic placeholder callout rendered',
     );
   });
@@ -1085,7 +1085,7 @@ describe('renderBriefMagazine — publicMode', () => {
     const html = renderBriefMagazine(env, { publicMode: true });
     assert.ok(html.includes('class="wm-public-strip"'), 'subscribe strip element emitted');
     assert.ok(html.includes('panoptes.space/access'), 'strip links to /pro');
-    assert.ok(html.includes('Enter access code'), 'strip CTA text present');
+    assert.ok(html.includes('Sign in'), 'strip CTA text present');
   });
 
   it('attaches ?ref= to public CTAs when refCode is provided', () => {

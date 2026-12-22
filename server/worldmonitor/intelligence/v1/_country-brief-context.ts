@@ -67,19 +67,21 @@ export function deriveCountryIntelCacheKey(opts: CountryIntelCacheKeyOpts): stri
   const airportTag = opts.airportTag ? `:a${opts.airportTag}` : '';
   // Likewise a newly confirmed satellite imagery change re-keys the brief.
   const imageryTag = opts.imageryTag ? `:o${opts.imageryTag}` : '';
+  // Nigeria briefs now draw on the Nigerian news and social media buckets.
+  const nigeriaTag = opts.countryCode.toUpperCase() === 'NG' ? ':ng-focus' : '';
   // English v13 and non-English v10 (#11217): prompt titles no longer carry the publisher byline.
   const version = opts.lang === 'en' ? 'v13' : 'v10';
   if (!opts.isPremium) {
     // Anonymous tier: caller inputs must not reach the key, or the shared
     // cache degenerates back into a per-caller one (and one caller's
     // context could mint entries served to everyone).
-    return `ci-sebuf:${version}:${opts.countryCode}:${opts.lang}:shared${energyTag}${energyImportTag}${airportTag}${imageryTag}`;
+    return `ci-sebuf:${version}:${opts.countryCode}:${opts.lang}:shared${energyTag}${energyImportTag}${airportTag}${imageryTag}${nigeriaTag}`;
   }
   // Retire premium entries whose parsed sources could differ from their hashed context.
   const premiumVersion = opts.lang === 'en' ? 'v14' : 'v11';
   const fw = opts.frameworkHash ? `:${opts.frameworkHash}` : '';
   const context = opts.lang === 'en' && !opts.frameworkHash ? `sources:${opts.contextHash}` : opts.contextHash;
-  return `ci-sebuf:${premiumVersion}:${opts.countryCode}:${opts.lang}:${context}${fw}${energyTag}${energyImportTag}${airportTag}${imageryTag}`;
+  return `ci-sebuf:${premiumVersion}:${opts.countryCode}:${opts.lang}:${context}${fw}${energyTag}${energyImportTag}${airportTag}${imageryTag}${nigeriaTag}`;
 }
 
 interface DigestItemForBrief {
@@ -91,7 +93,15 @@ interface DigestItemForBrief {
   pubDate?: unknown;
   publishedAt?: unknown;
   date?: unknown;
+  /** Digest bucket the item came from, set when flattening a categorized digest. */
+  category?: string;
 }
+
+// Digest buckets that hold only Nigerian news and Nigerian social media posts.
+const NIGERIA_DIGEST_CATEGORIES = new Set(['nigeria', 'nigeria-social']);
+// Nigerian places and institutions that identify a headline as being about
+// Nigeria even when it never says "Nigeria".
+const NIGERIA_PLACES = /\b(lagos|abuja|kano|ibadan|port harcourt|kaduna|benin city|enugu|maiduguri|ilorin|onitsha|owerri|calabar|uyo|warri|sokoto|borno|zamfara|katsina|niger delta|naira|tinubu|inec|nnpc|boko haram|iswap|efcc)\b/i;
 
 // Local copy of chat-analyst-context's flattenDigest: importing that module
 // here would pull the whole analyst context assembly into this handler's
@@ -102,9 +112,12 @@ function flattenDigest(digest: unknown): DigestItemForBrief[] {
   const d = digest as Record<string, unknown>;
   if (d.categories && typeof d.categories === 'object') {
     const items: DigestItemForBrief[] = [];
-    for (const bucket of Object.values(d.categories as Record<string, unknown>)) {
+    for (const [category, bucket] of Object.entries(d.categories as Record<string, unknown>)) {
       const b = bucket as Record<string, unknown>;
-      if (Array.isArray(b.items)) items.push(...(b.items as DigestItemForBrief[]));
+      if (!Array.isArray(b.items)) continue;
+      for (const item of b.items as DigestItemForBrief[]) {
+        if (item && typeof item === 'object') items.push({ ...item, category });
+      }
     }
     return items;
   }
@@ -181,16 +194,37 @@ export function buildSharedCountryContext(
   const terms = countryMentionTerms(countryCode);
   // Sports, entertainment and awards items mention a country without saying
   // anything about its situation (shared/brief-relevance.js).
-  const countryItems = allItems.filter((item) => {
+  const nigeria = countryCode.toUpperCase() === 'NG';
+  const matched = allItems.filter((item) => {
     const text = `${typeof item.title === 'string' ? item.title : ''} ${typeof item.snippet === 'string' ? item.snippet : ''}`;
-    return mentionsCountry(text, terms) && isBriefRelevantTitle(item.title);
+    if (!isBriefRelevantTitle(item.title)) return false;
+    if (mentionsCountry(text, terms)) return true;
+    // Nigeria's own news and social media buckets are about Nigeria even
+    // when a headline names only a city, a state or an institution.
+    if (nigeria && item.category === 'nigeria-social' && item.source === 'Channels Television (YouTube)') {
+      return NIGERIA_PLACES.test(text) || mentionsCountry(text, terms);
+    }
+    return nigeria && (NIGERIA_DIGEST_CATEGORIES.has(item.category ?? '') || NIGERIA_PLACES.test(text));
   });
+  // Nigerian news leads the Nigeria brief; social media posts follow it so
+  // the brief also reflects what is circulating on social platforms.
+  const countryItems = nigeria
+    ? [
+        ...matched.filter((item) => item.category !== 'nigeria-social'),
+        ...matched.filter((item) => item.category === 'nigeria-social').slice(0, 4),
+      ]
+    : matched;
 
   // No relevant country match → no grounding. The old fallback to top global
   // items produced briefs that read as claims about a country no headline
   // covered; the handler's empty path is the honest answer.
   if (countryItems.length === 0) return EMPTY_CONTEXT;
-  const groundingItems = countryItems.slice(0, MAX_GROUNDING_ITEMS);
+  const groundingItems = nigeria
+    ? [
+        ...countryItems.filter((item) => item.category !== 'nigeria-social').slice(0, MAX_GROUNDING_ITEMS - Math.min(4, countryItems.filter((item) => item.category === 'nigeria-social').length)),
+        ...countryItems.filter((item) => item.category === 'nigeria-social'),
+      ]
+    : countryItems.slice(0, MAX_GROUNDING_ITEMS);
   const sources = collectBriefSources(groundingItems);
   const sourceLines = sources.length > 0 ? ['Brief source articles:', ...briefSourceContextLines(sources)] : [];
   // Digest titles are feed-derived and land one-per-line under a 'Headlines:'

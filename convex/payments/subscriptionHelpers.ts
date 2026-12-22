@@ -27,6 +27,7 @@ import {
   verifyUserId,
 } from "../lib/identitySigning";
 import { DEV_USER_ID, isDev } from "../lib/auth";
+import { hasSignedInEnterpriseAccess, SUPERADMIN_VALID_UNTIL } from "../lib/superadmin";
 import { isChargedEventType, recordUnattributedEvent } from "./unattributedPayments";
 import { normalizeAgentClientSource } from "../../shared/agent-client-source";
 import { MCP_UPGRADE_WEB_ATTRIBUTION_SOURCE, normalizeCheckoutAttributionSource } from "../../shared/mcp-attribution";
@@ -830,7 +831,7 @@ export async function recomputeEntitlementFromAllSubs(
     .query("entitlements")
     .withIndex("by_userId", (q) => q.eq("userId", userId))
     .first();
-  if (hasLegacyCompOfUnknownSource(entitlement, at)) {
+  if (hasLegacyCompOfUnknownSource(entitlement, at) && !hasSignedInEnterpriseAccess(userId)) {
     console.log(
       `[subscriptionHelpers] recompute for ${userId} — legacy comp source unknown; preserving entitlement pending audit`,
     );
@@ -870,7 +871,18 @@ export async function recomputeEntitlementFromAllSubs(
       outlived ? winnerExpiry : Infinity,
       ...addonEnds.filter((end) => end < winnerExpiry),
     );
-    await syncCoverageRecheck(ctx, userId, Number.isFinite(recheckAt) ? recheckAt : null);
+    // Permanent Enterprise coverage, which every signed-in account holds,
+    // lasts until SUPERADMIN_VALID_UNTIL. Other plans beside it stop adding
+    // features at their own end when the row is read (liveAddonPlanKeys), and
+    // none of them changes the Enterprise plan, so no recheck is needed.
+    const permanentEnterprise = hasSignedInEnterpriseAccess(userId)
+      && best.planKey === "enterprise"
+      && best.currentPeriodEnd >= SUPERADMIN_VALID_UNTIL;
+    await syncCoverageRecheck(
+      ctx,
+      userId,
+      Number.isFinite(recheckAt) && !permanentEnterprise ? recheckAt : null,
+    );
     return;
   }
 
@@ -915,6 +927,12 @@ async function coverageCandidatesAt(
     ? { planKey: entitlement.compPlanKey, currentPeriodEnd: entitlement.compUntil }
     : null;
   if (comp) candidates.push(comp);
+
+  // Every signed-in Panoptes account holds Enterprise access, so revoking an
+  // access code or ending a subscription never drops it to the free plan.
+  if (hasSignedInEnterpriseAccess(userId)) {
+    candidates.push({ planKey: "enterprise", currentPeriodEnd: SUPERADMIN_VALID_UNTIL });
+  }
 
   // Paid one-time passes (pro_pass_30d). Only live coverage is pushed: an
   // ended pass must not win through the stale-candidate fallback below.

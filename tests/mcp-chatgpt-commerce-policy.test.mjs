@@ -193,7 +193,7 @@ describe('what ChatGPT is offered', () => {
     }
     // Everyone else gets the pricing link to open in a browser, and no checkout tool.
     for (const text of [SERVER_INSTRUCTIONS, MODERN_SERVER_INSTRUCTIONS]) {
-      assert.match(text, /Access code: give the user https:\/\/app\.panoptes\.space\/access\S* to open in a browser/);
+      assert.match(text, /Sign in: give the user https:\/\/app\.panoptes\.space\/access\S* to open in a browser/);
       assert.doesNotMatch(text, /start_upgrade/);
     }
 
@@ -273,7 +273,7 @@ describe('denials sent to ChatGPT inform without selling', () => {
     const claude = await invoke(fixture().deps, callBody(SUBSCRIPTION_TOOL.name, {}), 'Claude-User');
     assert.equal(claude.body.error.data.recommendedPlan, 'pro_monthly_mcp');
     assert.equal('checkoutTool' in claude.body.error.data, false);
-    assert.match(claude.body.error.data.nextStep, /enter an access code/);
+    assert.match(claude.body.error.data.nextStep, /sign in/i);
   });
 
   it('quota-exceeded keeps its documented message and limit', async () => {
@@ -314,7 +314,7 @@ describe('denials sent to ChatGPT inform without selling', () => {
     assert.equal(paused.error.data.reason, 'payment-failed');
     assertInformsOnly(paused.error, 'payment-failed');
     assert.doesNotMatch(JSON.stringify(paused.error), /https?:\/\//, 'payment-failed: no billing portal link');
-    assert.match(paused.error.data.nextStep, /Enter an access code to restore access/);
+    assert.match(paused.error.data.nextStep, /Sign in to restore access/);
   });
 
   it('leaves non-denial responses byte-identical', async () => {

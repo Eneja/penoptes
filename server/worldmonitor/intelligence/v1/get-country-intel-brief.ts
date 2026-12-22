@@ -556,7 +556,9 @@ Rules:
       // the digest read only on a cache miss (once per country+lang per TTL).
       let promptContext = contextSnapshot;
       let entrySources = sources;
-      if (!isPremium || sharedDefault) {
+      // The Nigeria brief always uses the server digest, which carries the
+      // Nigerian news and Nigerian social media buckets.
+      if (!isPremium || sharedDefault || req.countryCode.toUpperCase() === 'NG') {
         const shared = await fetchSharedCountryContext(req.countryCode.toUpperCase());
         promptContext = shared.contextSnapshot;
         entrySources = shared.sources;
@@ -738,7 +740,7 @@ Rules:
     markUnservedLlmResponse(ctx.request);
     return { ...empty, countryName };
   }
-  if (!isPremium || sharedDefault) {
+  if (!isPremium || sharedDefault || req.countryCode.toUpperCase() === 'NG') {
     // Shared entries carry server-derived sources; never backfill them with
     // this caller's parsed context (the brief text didn't see it).
     return { ...result, sources: Array.isArray(result.sources) ? result.sources : [] };

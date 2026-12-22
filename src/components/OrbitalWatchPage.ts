@@ -950,7 +950,7 @@ export class OrbitalWatchPage {
     if (this.watchedSite.kind === 'none') return null;
     return h('div', { className: 'ies-alert', dataset: { section: 'alert' } },
       h('span', null, t('orbitalWatch.sheet.alert')),
-      h('a', { className: 'ies-alert-cta', href: '/access', target: '_blank', rel: 'noopener' }, t('orbitalWatch.sheet.alertCta')));
+      h('a', { className: 'ies-alert-cta', href: '/access' }, t('orbitalWatch.sheet.alertCta')));
   }
 
   private staleBanner(lookup: PointPassLookup): DomChild {

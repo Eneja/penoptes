@@ -50,7 +50,7 @@ describe('panel toggles are real buttons', () => {
       {
         role: null,
         ariaChecked: null,
-        ariaLabel: 'Enter an access code to use Force posture',
+        ariaLabel: 'Sign in to use Force posture',
       },
     );
     assert.match(
