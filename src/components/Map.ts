@@ -17,7 +17,7 @@ import { countPhrase, countryLabel, lookupLabel } from './map-popup-i18n';
 import { getCSSColor } from '@/utils';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, Geometry } from 'geojson';
-import type { MapLayers, Hotspot, NewsItem, NewsLocationMarker, InternetOutage, RelatedAsset, AssetType, AisDisruptionEvent, AisDensityZone, CableAdvisory, RepairShip, SocialUnrestEvent, MilitaryFlight, MilitaryVessel, MilitaryFlightCluster, MilitaryVesselCluster, NaturalEvent, CyberThreat, CableHealthRecord, MilitaryBase, AIResearchLabSite, AIDataCenter } from '@/types';
+import type { MapLayers, Hotspot, NewsItem, NewsLocationMarker, InternetOutage, RelatedAsset, AssetType, AisDisruptionEvent, AisDensityZone, CableAdvisory, RepairShip, SocialUnrestEvent, MilitaryFlight, MilitaryVessel, MilitaryFlightCluster, MilitaryVesselCluster, NaturalEvent, CyberThreat, CableHealthRecord, MilitaryBase, AIResearchLabSite, AIDataCenter, UcdpGeoEvent } from '@/types';
 import type { AirportDelayAlert, PositionSample } from '@/services/aviation';
 import type { Earthquake } from '@/services/earthquakes';
 import { type IranEvent, getIranEventCssColor, getIranEventSize } from '@/services/conflict';
@@ -298,6 +298,7 @@ export class MapComponent {
   private repairShips: RepairShip[] = [];
   private healthByCableId: Record<string, CableHealthRecord> = {};
   private conflictEvents: AcledConflictEvent[] = [];
+  private ucdpEvents: UcdpGeoEvent[] = [];
   private protests: SocialUnrestEvent[] = [];
   private flightDelays: AirportDelayAlert[] = [];
   private aircraftPositions: PositionSample[] = [];
@@ -764,7 +765,7 @@ export class MapComponent {
     // Variant-aware layer buttons
     const fullLayers: (keyof MapLayers)[] = [
       'iranAttacks',                                      // Iran conflict
-      'conflicts', 'hotspots', 'sanctions', 'protests',  // geopolitical
+      'conflicts', 'ucdpEvents', 'hotspots', 'sanctions', 'protests',  // geopolitical
       'bases', 'nuclear', 'irradiators',                 // military/strategic
       'military',                                         // military tracking (flights + vessels)
       'cables', 'pipelines', 'outages', 'datacenters',   // infrastructure
@@ -2334,6 +2335,7 @@ export class MapComponent {
     aircraft: readonly PositionSample[];
     protests: readonly SocialUnrestEvent[];
     conflictEvents: readonly AcledConflictEvent[];
+    ucdpEvents: readonly UcdpGeoEvent[];
     weather: readonly WeatherAlert[];
     news: readonly MapComponent['newsLocations'][number][];
     naturalEvents: readonly NaturalEvent[];
@@ -2371,6 +2373,8 @@ export class MapComponent {
           .filter((event) => event.sourceType === 'gdelt' || event.eventType === 'riot' || event.severity === 'high')
         : [],
       conflictEvents: withinTimeRange(layers.conflicts ? this.conflictEvents : []),
+      // UCDP is historical. The time-range control would hide every event.
+      ucdpEvents: layers.ucdpEvents ? this.ucdpEvents : [],
       // `centroid` is optional on WeatherAlert and the render loop skips an alert
       // without one, so an alert that can never become a marker must not be
       // budgeted: it would inflate the `weather` group that fairShareCap sizes
@@ -2471,6 +2475,7 @@ export class MapComponent {
       add('conflicts', CONFLICT_ZONES);
       add('conflicts', slices.conflictEvents, { rank: (m) => (m as AcledConflictEvent).fatalities ?? 0 });
     }
+    if (layers.ucdpEvents) add('ucdpEvents', slices.ucdpEvents, { rank: (m) => (m as UcdpGeoEvent).deaths_best ?? 0 });
     // The mobile-trimmed slice, i.e. exactly what the loop iterates. Planning the
     // untrimmed field here would spend this layer's fair share on events the
     // MOBILE_MAX_IRAN_EVENTS cut then discards — the same slice/loop mismatch
@@ -3050,6 +3055,9 @@ export class MapComponent {
         this.appendOverlay(clickArea);
       });
       this.renderConflictEventMarkers(projection, slices.conflictEvents);
+    }
+    if (this.state.layers.ucdpEvents && slices.ucdpEvents.length > 0) {
+      this.renderUcdpEventMarkers(projection, slices.ucdpEvents);
     }
 
     // Iran events (severity-colored circles matching DeckGL layer)
@@ -4489,6 +4497,47 @@ export class MapComponent {
 
       this.appendOverlay(div);
     });
+  }
+
+  private renderUcdpEventMarkers(
+    projection: GeoProjection,
+    ucdpEvents: readonly UcdpGeoEvent[],
+  ): void {
+    const visibleEvents = this.keepBudgetedMarkers(ucdpEvents);
+    const clusters = this.clusterMarkers(
+      visibleEvents
+        .map((event) => ({ event, lat: event.latitude, lon: event.longitude }))
+        .filter((item) => Number.isFinite(item.lat) && Number.isFinite(item.lon) && !(item.lat === 0 && item.lon === 0)),
+      projection,
+      this.state.zoom >= 4 ? 10 : this.state.zoom >= 3 ? 16 : 28,
+      (item) => item.event.country,
+    );
+
+    clusters.forEach((cluster) => {
+      if (cluster.items.length === 0) return;
+      const primary = cluster.items[0]!.event;
+      const fatalities = cluster.items.reduce((sum, item) => sum + (item.event.deaths_best || 0), 0);
+      const isCluster = cluster.items.length > 1;
+      const div = document.createElement('div');
+      div.className = `conflict-event-marker ucdp-event-marker${fatalities > 0 ? ' fatal' : ''}${isCluster ? ' cluster' : ''}`;
+      div.style.left = `${cluster.pos[0]}px`;
+      div.style.top = `${cluster.pos[1]}px`;
+      div.title = isCluster
+        ? `${countryLabel(primary.country)}: ${cluster.items.length} armed-conflict events`
+        : `${countryLabel(primary.country)}${primary.locationName ? `, ${primary.locationName}` : ''}: ${primary.type_of_violence}${fatalities > 0 ? `, ${fatalities} deaths` : ''}`;
+      if (isCluster) {
+        const badge = document.createElement('span');
+        badge.className = 'conflict-event-count';
+        badge.textContent = String(cluster.items.length);
+        div.appendChild(badge);
+      }
+      this.appendOverlay(div);
+    });
+  }
+
+  public setUcdpEvents(events: UcdpGeoEvent[]): void {
+    this.ucdpEvents = events;
+    this.render();
   }
 
   private makeWebcamTooltipShell(): { tooltip: HTMLDivElement; closeBtn: HTMLButtonElement } {

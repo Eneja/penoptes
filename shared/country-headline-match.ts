@@ -48,6 +48,7 @@ export const COUNTRY_ALIASES: Record<string, string[]> = {
   FR: ['france', 'french', 'paris'],
   BR: ['brazil', 'brazilian', 'brasilia', 'lula', 'bolsonaro'],
   AE: ['united arab emirates', 'uae', 'emirati', 'dubai', 'abu dhabi'],
+  NG: ['nigeria', 'nigerian', 'lagos', 'abuja', 'tinubu', 'boko haram', 'maiduguri', 'kano', 'port harcourt'],
 };
 
 const otherCountryTermsCache = new Map<string, string[]>();

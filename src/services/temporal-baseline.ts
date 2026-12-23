@@ -66,19 +66,20 @@ export function consumeServerAnomalies(): { anomalies: TemporalAnomaly[]; tracke
     computedAt?: string;
   } | undefined;
 
-  if (!raw?.anomalies) {
-    if (!isValidComputedAt(raw?.computedAt)) {
-      snapshotAvailable = false;
-      lastKnownGood = null;
-    }
+  // Protobuf JSON omits an empty anomalies array. A computed snapshot with no
+  // current anomalies is still a real observation, not a missing baseline.
+  const anomalies = Array.isArray(raw?.anomalies) ? raw.anomalies : [];
+  if (anomalies.length === 0 && !isValidComputedAt(raw?.computedAt)) {
+    snapshotAvailable = false;
+    lastKnownGood = null;
     return { anomalies: [], trackedTypes: raw?.trackedTypes ?? [] };
   }
 
   const result = {
-    anomalies: raw.anomalies.map(mapServerAnomaly),
-    trackedTypes: raw.trackedTypes ?? [],
+    anomalies: anomalies.map(mapServerAnomaly),
+    trackedTypes: raw?.trackedTypes ?? [],
   };
-  if (!rememberSnapshot(result.anomalies, result.trackedTypes, raw.computedAt)) {
+  if (!rememberSnapshot(result.anomalies, result.trackedTypes, raw?.computedAt)) {
     snapshotAvailable = false;
     lastKnownGood = null;
   }

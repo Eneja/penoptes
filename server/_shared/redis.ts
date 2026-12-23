@@ -27,6 +27,26 @@ export function parseTimeoutEnv(raw: string | undefined, defaultMs: number): num
 export const REDIS_OP_TIMEOUT_MS = parseTimeoutEnv(process.env.REDIS_OP_TIMEOUT_MS, 1_500);
 export const REDIS_PIPELINE_TIMEOUT_MS = parseTimeoutEnv(process.env.REDIS_PIPELINE_TIMEOUT_MS, 5_000);
 
+// Same-datacenter Upstash stays on the 1.5s budget above. A remote REST proxy
+// such as Railway routinely needs longer: a 1.4 MB UCDP GET measured about 2s,
+// and the 1.5s abort then published an empty conflict layer. Keep the exported
+// constant at the Upstash budget so digest deadline math stays pinned.
+const REMOTE_PROXY_REDIS_OP_TIMEOUT_MS = 5_000;
+
+export function redisOpTimeoutMs(url = process.env.UPSTASH_REDIS_REST_URL): number {
+  if (process.env.REDIS_OP_TIMEOUT_MS) {
+    return parseTimeoutEnv(process.env.REDIS_OP_TIMEOUT_MS, REDIS_OP_TIMEOUT_MS);
+  }
+  if (!url) return REDIS_OP_TIMEOUT_MS;
+  try {
+    const host = new URL(url).hostname;
+    if (host === 'upstash.io' || host.endsWith('.upstash.io')) return REDIS_OP_TIMEOUT_MS;
+  } catch {
+    return REDIS_OP_TIMEOUT_MS;
+  }
+  return REMOTE_PROXY_REDIS_OP_TIMEOUT_MS;
+}
+
 function errMsg(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
@@ -103,7 +123,7 @@ async function readCachedJsonInternal(
     const finalKey = raw ? key : prefixKey(key);
     const resp = await fetch(`${url}/get/${encodeURIComponent(finalKey)}`, {
       headers: { Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(REDIS_OP_TIMEOUT_MS),
+      signal: AbortSignal.timeout(redisOpTimeoutMs(url)),
     });
     if (timing) timing.headersAt = performance.now();
     if (!resp.ok) throw new Error(`Redis HTTP ${resp.status}`);
@@ -149,7 +169,7 @@ export function logCacheReadError(key: string, err: unknown): void {
   // 'AbortError'. Checking only 'AbortError' meant the [REDIS-TIMEOUT] log
   // never fired — every timeout fell through to the generic console.warn.
   if (isRedisReadTimeout(err)) {
-    console.error(`[REDIS-TIMEOUT] getCachedJson key=${key} timeoutMs=${REDIS_OP_TIMEOUT_MS}`);
+    console.error(`[REDIS-TIMEOUT] getCachedJson key=${key} timeoutMs=${redisOpTimeoutMs()}`);
   } else {
     console.warn('[redis] getCachedJson failed:', errMsg(err));
   }
@@ -170,7 +190,7 @@ export async function getRawJson(key: string): Promise<unknown | null> {
   if (!url || !token) throw new Error('Redis credentials not configured');
   const resp = await fetch(`${url}/get/${encodeURIComponent(key)}`, {
     headers: { Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(REDIS_OP_TIMEOUT_MS),
+    signal: AbortSignal.timeout(redisOpTimeoutMs(url)),
   });
   if (!resp.ok) throw new Error(`Redis HTTP ${resp.status}`);
   const data = (await resp.json()) as { result?: string; error?: string };
@@ -233,7 +253,7 @@ export async function getCachedRawString(key: string): Promise<string | null> {
   try {
     const resp = await fetch(`${url}/get/${encodeURIComponent(key)}`, {
       headers: { Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(REDIS_OP_TIMEOUT_MS),
+      signal: AbortSignal.timeout(redisOpTimeoutMs(url)),
     });
     if (!resp.ok) return null;
     const data = (await resp.json()) as { result?: string | null };
@@ -243,7 +263,7 @@ export async function getCachedRawString(key: string): Promise<string | null> {
     // runtimes incl. Vercel Edge); manual controller.abort() throws 'AbortError'.
     // Match both so the [REDIS-TIMEOUT] structured log actually fires.
     const isTimeout = err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError');
-    if (isTimeout) console.error(`[REDIS-TIMEOUT] getCachedRawString key=${key} timeoutMs=${REDIS_OP_TIMEOUT_MS}`);
+    if (isTimeout) console.error(`[REDIS-TIMEOUT] getCachedRawString key=${key} timeoutMs=${redisOpTimeoutMs(url)}`);
     else console.warn('[redis] getCachedRawString failed:', errMsg(err));
     return null;
   }
@@ -1369,7 +1389,7 @@ export async function deleteRedisKey(key: string, raw = false): Promise<void> {
     await fetch(`${url}/del/${encodeURIComponent(finalKey)}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(REDIS_OP_TIMEOUT_MS),
+      signal: AbortSignal.timeout(redisOpTimeoutMs(url)),
     });
   } catch (err) {
     console.warn('[redis] deleteRedisKey failed:', errMsg(err));

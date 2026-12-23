@@ -844,7 +844,7 @@ export class App {
   }
 
   private shouldRefreshFirms(): boolean {
-    return this.isPanelNearViewport('satellite-fires');
+    return this.isPanelNearViewport('satellite-fires') || this.state.mapLayers.fires === true;
   }
 
   private shouldRefreshCorrelation(): boolean {
@@ -2085,6 +2085,7 @@ export class App {
     this.dataLoader = new DataLoaderManager(this.state, {
       renderCriticalBanner: (postures) => this.panelLayout.renderCriticalBanner(postures),
       refreshOpenCountryBrief: () => this.countryIntel.refreshOpenBrief(),
+      refreshOpenCountryNews: () => this.countryIntel.refreshOpenCountryNews(),
       refreshOpenCountryMilitary: () => this.countryIntel.refreshOpenMilitaryActivity(),
       refreshOpenCountryTimeline: () => this.countryIntel.refreshOpenTimeline(),
     });

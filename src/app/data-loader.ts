@@ -242,6 +242,7 @@ const TRADE_SURFACE_VARIANTS = ['full', 'finance', 'commodity', 'energy'] as con
 export interface DataLoaderCallbacks {
   renderCriticalBanner: (postures: TheaterPostureSummary[]) => void;
   refreshOpenCountryBrief: () => void;
+  refreshOpenCountryNews?: () => void;
   refreshOpenCountryMilitary?: () => void;
   refreshOpenCountryTimeline?: () => void;
 }
@@ -1531,6 +1532,7 @@ export class DataLoaderManager implements AppModule {
     }
     // Shared displacement links must hydrate the map even with the panel offscreen.
     if ((this.ctx.mapLayers.displacement && runOncePerViewport('displacement-layer'))
+      || (this.ctx.mapLayers.ucdpEvents && runOncePerViewport('ucdp-layer'))
       || shouldLoadAny(['cii', 'strategic-risk', 'strategic-posture', 'climate', 'population-exposure', 'security-advisories', 'radiation-watch', 'displacement', 'ucdp-events', 'satellite-fires', 'oref-sirens', 'ukraine-sirens'])) {
       tasks.push({ name: 'intelligence', task: () => runGuarded('intelligence', () => this.loadIntelligenceSignals()) });
     }
@@ -1541,7 +1543,7 @@ export class DataLoaderManager implements AppModule {
       tasks.push({ name: 'outages', task: () => runGuarded('outages', () => this.loadOutages()) });
     }
 
-    if (this.hydratesPanel('satellite-fires', ['full']) && (shouldLoad('satellite-fires') || this.ctx.mapLayers.natural)) {
+    if (this.hydratesPanel('satellite-fires', ['full']) && (shouldLoad('satellite-fires') || this.ctx.mapLayers.natural || this.ctx.mapLayers.fires)) {
       // Lock under the map-layer key ('fires') so a hydration load and a
       // loadDataForLayer('fires') toggle one-flight each other instead of
       // double-fetching (loadFirmsData has no internal guard). `name` stays
@@ -1633,9 +1635,9 @@ export class DataLoaderManager implements AppModule {
 
     if (!runOncePerViewport('temporal-baseline', ['cii', 'strategic-risk', 'strategic-posture'])) return;
     const bootstrapTemporal = await import('@/services/temporal-baseline')
-      .then(({ consumeServerAnomalies }) => consumeServerAnomalies())
+      .then(async (mod) => ({ ...mod.consumeServerAnomalies(), snapshot: mod.hasTemporalBaselineSnapshot() }))
       .catch(() => null);
-    if (bootstrapTemporal && (bootstrapTemporal.anomalies.length > 0 || bootstrapTemporal.trackedTypes.length > 0)) {
+    if (bootstrapTemporal?.snapshot) {
       await runSignalAggregator(this.ctx.statusPanel, 'bootstrap temporal anomalies', (aggregator) => aggregator.ingestTemporalAnomalies(bootstrapTemporal.anomalies, bootstrapTemporal.trackedTypes));
       this.callbacks.refreshOpenCountryBrief();
     } else {
@@ -2905,6 +2907,7 @@ export class DataLoaderManager implements AppModule {
     }
 
     this.ctx.allNews = collectedNews;
+    this.callbacks.refreshOpenCountryNews?.();
     const committedServedStale = [...categoryServedStale.values()].some(Boolean) || intelServedStale;
     this.commitNewsFreshness(generation, committedServedStale);
     // Record what this run covered — but only when it actually landed something for

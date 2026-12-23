@@ -132,6 +132,21 @@ describe('shared country context from the news digest', () => {
     assert.equal(sources[0].publishedAt, '2026-07-05T08:00:00.000Z');
   });
 
+  it('grounds a Nigeria brief on Nigerian outlet headlines that never name the country', () => {
+    const digest = {
+      categories: {
+        nigeria: {
+          items: [
+            { title: 'Lagos assembly passes 2027 budget', source: 'Punch Newspapers', link: 'https://example.com/lagos-budget', pubDate: '2026-12-20T08:00:00.000Z' },
+          ],
+        },
+      },
+    };
+    const { contextSnapshot, sources } = buildSharedCountryContext(digest, 'NG');
+    assert.ok(contextSnapshot.includes('Lagos assembly passes 2027 budget'));
+    assert.equal(sources.length, 1);
+  });
+
   it('returns empty context when nothing mentions the country (no global fallback)', () => {
     // A brief grounded on top global items reads as a claim about the country
     // it never made; zero mentions must reach the handler's empty path.

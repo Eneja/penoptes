@@ -82,8 +82,8 @@ describe('first-visit full dashboard layout defaults (#11543)', () => {
     );
   });
 
-  it('de-clutters default full desktop and mobile map layers to 5 high-signal layers', () => {
-    const expectedOn = ['conflicts', 'hotspots', 'natural', 'sanctions', 'weather'];
+  it('opens default full desktop and mobile maps with conflict and fire indicators', () => {
+    const expectedOn = ['conflicts', 'fires', 'hotspots', 'natural', 'sanctions', 'ucdpEvents', 'weather'];
     const desktopOn = Object.entries(DEFAULT_MAP_LAYERS)
       .filter(([, enabled]) => enabled)
       .map(([key]) => key)

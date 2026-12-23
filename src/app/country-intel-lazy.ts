@@ -77,6 +77,10 @@ export class CountryIntelLazyManager implements AppModule {
     this.loaded?.refreshOpenBrief();
   }
 
+  refreshOpenCountryNews(): void {
+    this.loaded?.refreshOpenCountryNews();
+  }
+
   refreshOpenMilitaryActivity(): void {
     this.loaded?.refreshOpenMilitaryActivity();
   }

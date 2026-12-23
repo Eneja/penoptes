@@ -197,9 +197,9 @@ const FULL_MAP_LAYERS: MapLayers = {
   natural: true,
   spaceports: false,
   minerals: false,
-  fires: false,
+  fires: true,
   // Data source layers
-  ucdpEvents: false,
+  ucdpEvents: true,
   displacement: false,
   climate: false,
   reservoirLevels: false,
@@ -269,9 +269,9 @@ const FULL_MOBILE_MAP_LAYERS: MapLayers = {
   natural: true,
   spaceports: false,
   minerals: false,
-  fires: false,
+  fires: true,
   // Data source layers
-  ucdpEvents: false,
+  ucdpEvents: true,
   displacement: false,
   climate: false,
   reservoirLevels: false,

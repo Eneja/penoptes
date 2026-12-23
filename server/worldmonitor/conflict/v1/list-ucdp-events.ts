@@ -4,7 +4,7 @@ import type {
   ListUcdpEventsResponse,
   UcdpViolenceEvent,
 } from '../../../../src/generated/server/worldmonitor/conflict/v1/service_server';
-import { getCachedJson } from '../../../_shared/redis';
+import { getLargeRawJson } from '../../../_shared/redis';
 import { markNoStoreFallbackResponse } from '../../../_shared/response-headers';
 import { resolveCountryCode } from '../../../../shared/country-code-resolve';
 
@@ -19,7 +19,10 @@ export async function listUcdpEvents(
   req: ListUcdpEventsRequest,
 ): Promise<ListUcdpEventsResponse> {
   try {
-    const raw = await getCachedJson(CACHE_KEY, true) as { events?: UcdpViolenceEvent[]; candidateVersion?: string | null } | null;
+    // The canonical feed is about 1.4 MB. The ordinary GET deadline is sized
+    // for small keys and was aborting this read, which the map then treated as
+    // an empty conflict layer.
+    const raw = await getLargeRawJson(CACHE_KEY) as { events?: UcdpViolenceEvent[]; candidateVersion?: string | null } | null;
     if (!raw?.events?.length) return markNoStoreFallbackResponse(ctx.request, { events: [], pagination: undefined, candidateVersion: '' });
     let events = raw.events;
     if (req.country) {

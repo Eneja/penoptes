@@ -262,6 +262,49 @@ export function renderEvidenceGroundedCountryBrief(
   };
 }
 
+function briefSafeLine(value: string): string {
+  return value.replace(/[\[\]*\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * When no model can write the brief, still publish the supplied headlines and
+ * measured data points. The sentences repeat those sources; they do not add
+ * causes, impacts, or forecasts.
+ */
+export function renderHeadlineGroundedCountryBrief(
+  sources: CountryIntelBriefSource[],
+  evidence: CountryBriefEvidenceInput[],
+  countryName: string,
+): { text: string; evidence: BriefEvidence[] } | null {
+  const indexed = sources
+    .map((source, index) => ({ index: index + 1, text: briefSafeLine(storyTitle(source)) }))
+    .filter((source) => source.text.length > 0);
+  if (indexed.length === 0) return null;
+
+  const situation = indexed.slice(0, 2);
+  const blocks = [
+    `${briefSectionHeading('situation', countryName)}\n${situation.map((source) => `${source.text} [${source.index}]`).join('\n')}`,
+  ];
+  const cited = evidence
+    .filter((item) => briefSafeLine(item.factText).length > 0 && item.factText.length <= 500)
+    .slice(0, 3);
+  if (cited.length > 0) {
+    blocks.push(
+      `${briefSectionHeading('risks', countryName)}\n${cited.map((item) => `${briefSafeLine(item.factText)} [${item.id}]`).join('\n')}`,
+    );
+  }
+  const watch = indexed.slice(2, 4);
+  if (watch.length > 0) {
+    blocks.push(
+      `${briefSectionHeading('watch', countryName)}\n${watch.map((source) => `${source.text} [${source.index}]`).join('\n')}`,
+    );
+  }
+  return {
+    text: blocks.join('\n\n'),
+    evidence: cited.map((item) => ({ ...item, url: item.url ?? '' })),
+  };
+}
+
 // The prompt and the claim checks read the story without its publisher byline;
 // the returned source keeps it as the publisher credit.
 function storyTitle(source: CountryIntelBriefSource): string {
@@ -676,17 +719,24 @@ Rules:
           : undefined,
       });
 
-      if (!llmResult) return null;
-      const rendered = english
+      const rendered = llmResult && english
         ? renderEvidenceGroundedCountryBrief(llmResult.content, entrySources, evidence, countryName)
         : null;
-      if (english && !rendered) return null;
+      const headlineBrief = (!llmResult || (english && !rendered))
+        ? renderHeadlineGroundedCountryBrief(entrySources, evidence, countryName)
+        : null;
+      if (!llmResult && !headlineBrief) return null;
+      if (english && !rendered && !headlineBrief) return null;
+      if (!english && !llmResult) return null;
       if (rendered && rendered.withheld > 0) {
         // Dropped claims are telemetry, never page text.
         console.warn(`[country-intel] withheld ${rendered.withheld} unsupported claim(s) for ${req.countryCode}`);
       }
-      const briefText = rendered ? rendered.text : llmResult.content;
+      const briefText = rendered ? rendered.text : (headlineBrief?.text || llmResult?.content || '');
       if (!briefText) return null;
+      // A headline brief is useful, but no provider wrote it. Release the
+      // reserved model quota unless a provider already accepted the prompt.
+      if (headlineBrief && !rendered) markUnservedLlmResponse(ctx.request);
 
       // #4921 brief contract: citations are verified mechanically — every
       // [n] must map to a real grounding source; invented indexes are
@@ -715,10 +765,10 @@ Rules:
         countryCode: req.countryCode,
         countryName,
         brief: citationCheck.text,
-        model: llmResult.model,
+        model: rendered || !headlineBrief ? (llmResult?.model ?? '') : 'headline-grounded',
         generatedAt: Date.now(),
         sources: entrySources,
-        evidence: rendered?.evidence ?? [],
+        evidence: rendered?.evidence ?? headlineBrief?.evidence ?? [],
       };
       if (!sharedDefault) return candidate;
       if (await setCachedJsonIfAbsent(cacheKey, candidate, INTEL_CACHE_TTL)) return candidate;

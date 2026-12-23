@@ -1512,6 +1512,8 @@ export class MapContainer {
     if (this.useGlobe) { this.globeMap?.setUcdpEvents(events); return; }
     if (this.useDeckGL) {
       this.deckGLMap?.setUcdpEvents(events);
+    } else {
+      this.svgMap?.setUcdpEvents(events);
     }
   }
 

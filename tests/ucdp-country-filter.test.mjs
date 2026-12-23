@@ -10,8 +10,10 @@ test('UCDP ISO2 filters resolve seeded names and historical aliases', async (t) 
   process.env.UPSTASH_REDIS_REST_TOKEN = 'fixture';
   process.env.VERCEL_ENV = 'production';
   const events = ['Ukraine', 'Russia (Soviet Union)', 'Bosnia-Herzegovina', 'DR Congo (Zaire)', 'Nowhere'].map((country, i) => ({ id: String(i), country }));
-  t.mock.method(globalThis, 'fetch', async (url) => {
-    assert.equal(String(url), 'https://redis.fixture/get/conflict%3Aucdp-events%3Av1');
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    assert.equal(String(url), 'https://redis.fixture/');
+    assert.equal(init?.method, 'POST');
+    assert.deepEqual(JSON.parse(String(init?.body)), ['GET', 'conflict:ucdp-events:v1']);
     return Response.json({ result: JSON.stringify({ events }) });
   });
   const route = createConflictServiceRoutes({ listUcdpEvents }).find(r => r.path.endsWith('/list-ucdp-events'));

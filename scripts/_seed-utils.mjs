@@ -40,6 +40,10 @@ const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 
 const MAX_PAYLOAD_BYTES = 5 * 1024 * 1024; // 5MB per key
 const MAX_REDIS_REQUEST_BYTES = 10_000_000;
 export const SEED_REDIS_COMMAND_TIMEOUT_MS = 15_000;
+// Canonical publishes can approach the 5 MB value cap. JSON-encoding that value
+// into a Redis REST command roughly triples the request, and the Railway proxy
+// needs longer than the ordinary 15 s command budget to accept it.
+export const SEED_PUBLISH_COMMAND_TIMEOUT_MS = 60_000;
 export const SEED_REDIS_RETRY_ATTEMPTS = 3;
 export const SEED_REDIS_RETRY_BASE_MS = 1_000;
 export const SEED_EXTRA_KEY_COMMAND_TIMEOUT_MS = 10_000;
@@ -742,10 +746,14 @@ export async function atomicPublish(canonicalKey, data, validateFn, ttlSeconds, 
       }
 
       // Write to staging key
-      await redisCommand(url, token, ['SET', stagingKey, payload, 'EX', 300]); // 5 min staging TTL
+      await redisCommand(url, token, ['SET', stagingKey, payload, 'EX', 300], {
+        timeoutMs: SEED_PUBLISH_COMMAND_TIMEOUT_MS,
+      }); // 5 min staging TTL
 
       // Overwrite canonical key
-      const canonicalReply = await redisCommand(url, token, canonicalCommand);
+      const canonicalReply = await redisCommand(url, token, canonicalCommand, {
+        timeoutMs: SEED_PUBLISH_COMMAND_TIMEOUT_MS,
+      });
       if (options.lockFence) {
         try {
           assertFenceReply(canonicalReply, options.lockFence.lockKey);
@@ -763,7 +771,8 @@ export async function atomicPublish(canonicalKey, data, validateFn, ttlSeconds, 
     SEED_REDIS_RETRY_ATTEMPTS - 1,
     SEED_REDIS_RETRY_BASE_MS,
           // cumulative wait between attempts. Plus per-attempt fetch time
-          // (15s timeout each) means total worst-case before propagating ≈ 48s.
+          // (60s publish timeout each) means a large canonical write can wait
+          // through the retries before the failure propagates.
   );
 }
 

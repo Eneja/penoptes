@@ -24,6 +24,7 @@ import type {
 import { reverseGeocode } from '@/utils/reverse-geocode';
 import { yieldToMain } from '@/utils/after-paint';
 import { effectivePubDateMs } from '@/services/feed-date';
+import { NIGERIA_FOCUS_SOURCES, NIGERIA_SOCIAL_SOURCES } from '@/config/feeds-meta';
 import type { CountryCoverageEvent } from '@/services/country-coverage';
 import { resolveCountryCode } from '../../shared/country-code-resolve';
 import { reconcileCountryTimelineIncidents } from '../../shared/country-timeline-events';
@@ -92,6 +93,8 @@ import { showToast as showGlobalToast } from '@/utils/toast';
 import { vesselTypeLabel } from '@/utils/vessel-type-label';
 import { watchOrbitalEvidence, watchOrbitalRoute } from '@/app/orbital-route';
 import { orbitalMapViewFor, setOrbitalMapView } from '@/app/orbital-map-focus';
+
+const NIGERIA_NEWS_SOURCES = new Set<string>([...NIGERIA_FOCUS_SOURCES, ...NIGERIA_SOCIAL_SOURCES]);
 
 // Iran-events domain sunset (war ended 2026-07). Default OFF: no strikes in the
 // country deep-dive or the AI brief. Set VITE_ENABLE_IRAN_ATTACKS=true to restore.
@@ -214,6 +217,7 @@ export class CountryIntelManager implements AppModule {
   private countryControllerPage: AppContext['countryBriefPage'] = null;
   private countryBriefPageLoading: Promise<boolean> | null = null;
   private currentCoverageEvents: CountryCoverageEvent[] = [];
+  private currentCoverageHeadlines: NewsItem[] = [];
   private coverageAbortController: AbortController | null = null;
 
   constructor(ctx: AppContext) {
@@ -686,6 +690,7 @@ export class CountryIntelManager implements AppModule {
       this.currentCountryPresentation = presentation;
       const signalGeneration = presentation.refreshGeneration;
       this.currentCoverageEvents = [];
+      this.currentCoverageHeadlines = [];
       this.visibleBriefOwner = request.owner;
       this.clearBriefRequest(request);
       // Agent selection needs to acknowledge the visible UI transition, not
@@ -772,13 +777,7 @@ export class CountryIntelManager implements AppModule {
       if (!this.isCurrentPresentation(presentation)) return;
       this.renderCountryEconomics(presentation);
 
-      const filteredNews = this.ctx.allNews.filter((item) => (
-        CountryIntelManager.isCountryHeadline(item.title, country, code)
-      )).sort((a, b) => {
-        const severityDelta = this.newsSeverityRank(b) - this.newsSeverityRank(a);
-        if (severityDelta !== 0) return severityDelta;
-        return effectivePubDateMs(b) - effectivePubDateMs(a);
-      });
+      const filteredNews = this.countryHeadlinesFromDashboard(country, code);
       page.updateNews(filteredNews);
       const countrySearchTerms = CountryIntelManager.getCountrySearchTerms(country, code);
       const hasCountryTerm = (headline: string): boolean => (
@@ -794,9 +793,12 @@ export class CountryIntelManager implements AppModule {
             || this.ctx.countryBriefPage?.getCode() !== code
           ) return;
           const countryHeadlines = coverage.headlines.filter(item => (
-            CountryIntelManager.isCountryHeadline(item.title, country, code)
+            this.isCountryNewsItem(item, country, code)
           ));
-          if (countryHeadlines.length > 0) page.updateNews([...filteredNews, ...countryHeadlines]);
+          this.currentCoverageHeadlines = countryHeadlines;
+          if (countryHeadlines.length > 0) {
+            page.updateNews([...this.countryHeadlinesFromDashboard(country, code), ...countryHeadlines]);
+          }
           this.currentCoverageEvents = coverage.timelineEvents.filter(event => hasCountryTerm(event.label));
           void this.mountCountryTimeline(code, country, this.currentCoverageEvents);
         })
@@ -1088,6 +1090,17 @@ export class CountryIntelManager implements AppModule {
     if (!code || code === '__loading__' || code === '__error__') return;
     const country = page.getName() ?? TIER1_COUNTRIES[code] ?? CountryIntelManager.resolveCountryName(code);
     page.updateMilitaryActivity?.(this.buildMilitarySummary(code, country));
+  }
+
+  refreshOpenCountryNews(): void {
+    const presentation = this.currentCountryPresentation;
+    if (!presentation || !this.isCurrentPresentation(presentation)) return;
+    const { page, code } = presentation;
+    const country = page.getName() ?? TIER1_COUNTRIES[code] ?? CountryIntelManager.resolveCountryName(code);
+    const filteredNews = this.countryHeadlinesFromDashboard(country, code);
+    page.updateNews(filteredNews.length > 0 || this.currentCoverageHeadlines.length === 0
+      ? [...filteredNews, ...this.currentCoverageHeadlines]
+      : this.currentCoverageHeadlines);
   }
 
   refreshOpenTimeline(): Promise<void> {
@@ -1635,6 +1648,23 @@ export class CountryIntelManager implements AppModule {
     const hasGeoShape = hasCountryGeometry(code) || !!CountryIntelManager.COUNTRY_BOUNDS[code];
     return delays.filter(d => isBriefAviationDisruption(d)
       && (hasGeoShape ? this.isInCountry(d.lat, d.lon, code) : d.country?.toLowerCase() === countryLower));
+  }
+
+  private countryHeadlinesFromDashboard(country: string, code: string): NewsItem[] {
+    return this.ctx.allNews.filter((item) => (
+      this.isCountryNewsItem(item, country, code)
+    )).sort((a, b) => {
+      const severityDelta = this.newsSeverityRank(b) - this.newsSeverityRank(a);
+      if (severityDelta !== 0) return severityDelta;
+      return effectivePubDateMs(b) - effectivePubDateMs(a);
+    });
+  }
+
+  private isCountryNewsItem(item: NewsItem, country: string, code: string): boolean {
+    if (CountryIntelManager.isCountryHeadline(item.title, country, code)) return true;
+    // Nigerian outlets often name a city, official or institution and never
+    // the country. Those stories still belong on the Nigeria brief.
+    return code.toUpperCase() === 'NG' && NIGERIA_NEWS_SOURCES.has(item.source);
   }
 
   private newsSeverityRank(item: NewsItem): number {

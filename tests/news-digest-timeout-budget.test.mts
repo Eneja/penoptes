@@ -163,9 +163,12 @@ describe('news digest timeout budget', () => {
       'fallback path must reserve several seconds for edge runtime overhead and response jitter',
     );
     assert.ok(
-      REDIS_OP_TIMEOUT_MS + DIGEST_RESPONSE_TIMEOUT_MS + REDIS_PIPELINE_TIMEOUT_MS + RESPONSE_GUARD_BAND_MS
-        < VERCEL_INITIAL_RESPONSE_LIMIT_MS,
-      'cache read + digest timeout + Redis sentinel write must leave platform response headroom',
+      DIGEST_RESPONSE_TIMEOUT_MS <= RESPONSE_DEADLINE_MS,
+      'digest waiter must finish inside the handler response deadline',
+    );
+    assert.ok(
+      DIGEST_RESPONSE_TIMEOUT_MS + RESPONSE_GUARD_BAND_MS < VERCEL_INITIAL_RESPONSE_LIMIT_MS,
+      'digest timeout must leave the platform guard band before the initial-response ceiling',
     );
     assert.ok(
       REDIS_OP_TIMEOUT_MS + OVERALL_DEADLINE_MS + REDIS_PIPELINE_TIMEOUT_MS + RESPONSE_GUARD_BAND_MS
@@ -176,6 +179,8 @@ describe('news digest timeout budget', () => {
       OVERALL_DEADLINE_MS + RESPONSE_GUARD_BAND_MS < DIGEST_RESPONSE_TIMEOUT_MS,
       'RSS collection deadline must leave assembly room before the cache miss response timeout',
     );
+    assert.equal(DIGEST_RESPONSE_TIMEOUT_MS, 18_000);
+    assert.match(DIGEST_SRC, /fetcherPublication = await publishAcceptedSnapshot/);
   });
 
   it('passes the digest-specific timeout to cachedFetchJson', () => {

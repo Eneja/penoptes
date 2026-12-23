@@ -2922,9 +2922,15 @@ describe('country intel brief caching behavior', { concurrency: 1 }, () => {
         makeCtx(`https://example.com/api/intelligence/v1/get-country-intel-brief?country_code=FI&context=${encodeURIComponent(context)}`),
         { countryCode: 'FI' },
       );
-      assert.equal(out.brief, '');
-      assert.equal(setKeys.length, 1);
-      assert.equal(JSON.parse(store.get(setKeys[0])), '__WM_NEG__', 'only a failure sentinel may be cached');
+      assert.match(out.brief, /Finland completes border fence \[1\]/);
+      assert.doesNotMatch(out.brief, /Tamar output increases 30%/);
+      assert.equal(out.model, 'headline-grounded');
+      assert.ok(setKeys.length >= 1);
+      assert.equal(
+        setKeys.some((key) => String(store.get(key) ?? '').includes('Tamar output increases 30%')),
+        false,
+        'the rejected model brief must not be cached',
+      );
     } finally {
       globalThis.fetch = originalFetch;
       restoreEnv();

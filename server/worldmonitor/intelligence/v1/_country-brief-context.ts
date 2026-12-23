@@ -21,6 +21,9 @@ import { isBriefRelevantTitle } from '../../../../shared/brief-relevance.js';
 import { headlineWithoutPublisher } from '../../../../shared/headline-publisher.js';
 
 const DIGEST_KEY_EN = 'news:digest:v1:full:en';
+// Written with the canonical digest. The country brief still needs headlines
+// when a timed-out rebuild has not yet restored the 15-minute canonical key.
+const DIGEST_LASTGOOD_KEY_EN = 'news:digest:lastgood:v1:full:en';
 const MAX_GROUNDING_ITEMS = 15;
 const MAX_SOURCES = 6;
 const MAX_CONTEXT_CHARS = 4000;
@@ -245,12 +248,18 @@ export function buildSharedCountryContext(
 /** Read the shared digest and build country grounding. Failure → empty context (brief still generates). */
 export async function fetchSharedCountryContext(countryCode: string): Promise<SharedCountryContext> {
   try {
-    const [digest, revoked] = await Promise.all([
+    const [canonical, lastGood, revoked] = await Promise.all([
       getCachedJson(DIGEST_KEY_EN, true),
+      getCachedJson(DIGEST_LASTGOOD_KEY_EN, true),
       // Fresh, not memoized: the brief is cached for 6h and never re-checks
       // its sources, so a set from before a new SADD would outlive the memo.
       readRevokedUrlSet({ fresh: true }),
     ]);
+    const digest = canonical ?? (
+      lastGood && typeof lastGood === 'object' && 'data' in lastGood
+        ? (lastGood as { data?: unknown }).data
+        : lastGood
+    );
     // Fail CLOSED on an unreadable suppression set, matching the digest
     // endpoint's own replay tiers: this brief is cached for 6h, so grounding it
     // on content we could not check would outlive the incident that caused it.

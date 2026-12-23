@@ -6,8 +6,10 @@ import {
   PIPELINES,
 } from '@/config';
 import { preloadMilitaryBases } from '@/services/military-base-config';
+import { resolveCountryCode } from '../../shared/country-code-resolve';
 
-type AssetIndexEntry = { id: string; name: string; lat: number; lon: number };
+type AssetIndexEntry = { id: string; name: string; lat: number; lon: number; country?: string };
+type CableLandingEntry = AssetIndexEntry & { country: string };
 
 // The ~86KB ai-datacenters table is lazy-loaded (not statically imported) so it
 // stays off the eager dashboard critical path; related-assets is reached eagerly
@@ -20,7 +22,13 @@ export function preloadDatacenterIndex(): Promise<void> {
   if (!datacenterIndexPromise) {
     datacenterIndexPromise = import('@/config/ai-datacenters')
       .then(({ AI_DATA_CENTERS }) => {
-        datacenterIndex = AI_DATA_CENTERS.map(dc => ({ id: dc.id, name: dc.name, lat: dc.lat, lon: dc.lon }));
+        datacenterIndex = AI_DATA_CENTERS.map(dc => ({
+          id: dc.id,
+          name: dc.name,
+          lat: dc.lat,
+          lon: dc.lon,
+          country: resolveCountryCode(dc.country) ?? undefined,
+        }));
       })
       .catch((error) => {
         datacenterIndexPromise = null;
@@ -72,6 +80,7 @@ function ensureDatacenterIndex(): void {
 // entry chunk. Lazy-cache + return empty until loaded; a failed import leaves the
 // cache null so the next query retries (no permanent suppression).
 let cableIndex: AssetIndexEntry[] | null = null;
+let cableLandingIndex: CableLandingEntry[] | null = null;
 let cableIndexPromise: Promise<void> | null = null;
 
 export function preloadCableIndex(): Promise<void> {
@@ -83,6 +92,11 @@ export function preloadCableIndex(): Promise<void> {
           const mid = midpoint(cable.points);
           return mid ? { id: cable.id, name: cable.name, lat: mid.lat, lon: mid.lon } : null;
         }).filter((entry): entry is AssetIndexEntry => entry !== null);
+        cableLandingIndex = UNDERSEA_CABLES.flatMap((cable) => (cable.landingPoints ?? []).flatMap((landing) => {
+          const country = resolveCountryCode(landing.country);
+          if (!country) return [];
+          return [{ id: cable.id, name: cable.name, lat: landing.lat, lon: landing.lon, country }];
+        }));
       })
       .catch((error) => {
         cableIndexPromise = null;
@@ -129,7 +143,13 @@ export function preloadBaseIndex(): Promise<void> {
   if (!baseIndexPromise) {
     baseIndexPromise = preloadMilitaryBases()
       .then((bases) => {
-        baseIndex = bases.map(base => ({ id: base.id, name: base.name, lat: base.lat, lon: base.lon }));
+        baseIndex = bases.map(base => ({
+          id: base.id,
+          name: base.name,
+          lat: base.lat,
+          lon: base.lon,
+          country: resolveCountryCode(base.country) ?? undefined,
+        }));
       })
       .catch((error) => {
         baseIndexPromise = null;
@@ -313,11 +333,90 @@ export function getNearbyInfrastructure(
  * Uses country field/operator when available, falls back to proximity.
  * If the country has zero facilities of a type, shows nearby ones instead.
  */
+function matchesCountry(value: string | undefined, countryCode: string): boolean {
+  if (!value) return false;
+  return resolveCountryCode(value) === countryCode;
+}
+
+function countryAsset(
+  asset: { id: string; name: string; lat: number; lon: number },
+  type: AssetType,
+  lat: number,
+  lon: number,
+): RelatedAsset {
+  return {
+    id: asset.id,
+    name: asset.name,
+    type,
+    distanceKm: haversineDistanceKm(lat, lon, asset.lat, asset.lon),
+  };
+}
+
+function assetsInCountry(
+  type: AssetType,
+  countryCode: string,
+  lat: number,
+  lon: number,
+): RelatedAsset[] {
+  if (type === 'pipeline') {
+    return PIPELINES.flatMap((pipeline) => {
+      const countries = [
+        ...(pipeline.countries ?? []),
+        pipeline.origin?.country,
+        pipeline.destination?.country,
+      ];
+      if (!countries.some((country) => matchesCountry(country, countryCode))) return [];
+      const mid = midpoint(pipeline.points);
+      if (!mid) return [];
+      return [countryAsset({ id: pipeline.id, name: pipeline.name, ...mid }, type, lat, lon)];
+    }).sort((a, b) => a.distanceKm - b.distanceKm);
+  }
+
+  if (type === 'cable') {
+    ensureCableIndex();
+    const nearestByCable = new Map<string, CableLandingEntry>();
+    for (const landing of cableLandingIndex ?? []) {
+      if (landing.country !== countryCode) continue;
+      const current = nearestByCable.get(landing.id);
+      if (!current || haversineDistanceKm(lat, lon, landing.lat, landing.lon) < haversineDistanceKm(lat, lon, current.lat, current.lon)) {
+        nearestByCable.set(landing.id, landing);
+      }
+    }
+    return [...nearestByCable.values()]
+      .map((landing) => countryAsset(landing, type, lat, lon))
+      .sort((a, b) => a.distanceKm - b.distanceKm);
+  }
+
+  if (type === 'datacenter') {
+    ensureDatacenterIndex();
+    return (datacenterIndex ?? [])
+      .filter((asset) => asset.country === countryCode)
+      .map((asset) => countryAsset(asset, type, lat, lon))
+      .sort((a, b) => a.distanceKm - b.distanceKm);
+  }
+
+  if (type === 'base') {
+    ensureBaseIndex();
+    return (baseIndex ?? [])
+      .filter((asset) => asset.country === countryCode)
+      .map((asset) => countryAsset(asset, type, lat, lon))
+      .sort((a, b) => a.distanceKm - b.distanceKm);
+  }
+
+  return [];
+}
+
+/**
+ * Country-aware infrastructure search for Country Deep Dive.
+ * Uses country field/operator when available, falls back to proximity.
+ * If the country has zero facilities of a type, shows nearby ones instead.
+ */
 export function getCountryInfrastructure(
   lat: number, lon: number, countryCode: string, types: AssetType[]
 ): RelatedAsset[] {
   const results: RelatedAsset[] = [];
-  const codeLower = countryCode.toLowerCase();
+  const code = countryCode.toUpperCase();
+  const codeLower = code.toLowerCase();
 
   for (const type of types) {
     let countryAssets: RelatedAsset[] = [];
@@ -330,6 +429,8 @@ export function getCountryInfrastructure(
       if (byOperator.length > 0) {
         countryAssets = byOperator.sort((a, b) => a.distanceKm - b.distanceKm);
       }
+    } else {
+      countryAssets = assetsInCountry(type, code, lat, lon);
     }
 
     if (countryAssets.length > 0) {

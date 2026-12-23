@@ -82,6 +82,15 @@ describe('shared default accepted country assessment', () => {
     expect(harness.llm).toHaveBeenCalledTimes(generations);
   });
 
+  it('publishes a headline brief when no model is configured', async () => {
+    harness.llm.mockResolvedValue(null);
+    const result = await request();
+    expect(result.brief).toContain(source.title);
+    expect(result.brief).toContain('[1]');
+    expect(result.model).toBe('headline-grounded');
+    expect(result.sources).toEqual([source]);
+  });
+
   it('does not generate an ungrounded non-English default when shared context is unavailable', async () => {
     harness.context.mockResolvedValue({ contextSnapshot: '', sources: [] });
     const result = await request('fr');

@@ -472,7 +472,10 @@ const FEED_TIMEOUT_MS = 8_000;
 // Vercel Edge functions have a 25s initial-response ceiling. The digest
 // must fail closed to the warmed in-isolate fallback before the platform does.
 const VERCEL_INITIAL_RESPONSE_LIMIT_MS = 25_000;
-const DIGEST_RESPONSE_TIMEOUT_MS = 14_000;
+// The full edition now carries the Nigeria feeds and finishes just after the
+// old 14s waiter. Production builds were completing around 16s, then the
+// timeout discarded them and the last-good snapshot stayed hours old.
+const DIGEST_RESPONSE_TIMEOUT_MS = 18_000;
 const POST_FETCH_HEADROOM_MS = 15_000;
 const RESPONSE_GUARD_BAND_MS = 3_000;
 const RESPONSE_DEADLINE_MS = VERCEL_INITIAL_RESPONSE_LIMIT_MS - RESPONSE_GUARD_BAND_MS;
@@ -3293,7 +3296,7 @@ async function listWholeFeedDigest(
   const attemptedAt = new Date(requestStart).toISOString();
   const responseDeadlineAt = requestStart + RESPONSE_DEADLINE_MS;
   // Wall-clock budget for optional tail work. The build alone can consume
-  // ~19s worst case (14s fetcher timeout + a 5s sentinel write inside the
+  // ~23s worst case (18s fetcher timeout + a 5s sentinel write inside the
   // cache wrapper); every awaited Redis op after it must fit inside the 25s
   // Edge response ceiling minus a guard band.
   // ONE revocation read per request, started at t=0 so its worst case
@@ -3465,6 +3468,7 @@ async function listWholeFeedDigest(
 
   let leaderSlot: ReturnType<typeof beginDigestAttempt> | null = null;
   let leaderFailure: FailedDigestAttempt | null = null;
+  let fetcherPublication: 'accepted' | 'rejected' | 'unavailable' | null = null;
 
   try {
     // cachedFetchJsonWithMeta reports whether the fetcher actually ran, which
@@ -3484,6 +3488,18 @@ async function listWholeFeedDigest(
             const totalItems = Object.values(result.categories).reduce((sum, b) => sum + b.items.length, 0);
             if (totalItems > 0) {
               leaderSlot = finishSuccessfulDigestAttempt(variant, lang, leaderSlot);
+              // The cache waiter gives up at DIGEST_RESPONSE_TIMEOUT_MS, but this
+              // build keeps running. Publish here so a late finish still replaces
+              // last-good and the canonical digest the country brief reads.
+              digestTrace()?.mark('publish');
+              fetcherPublication = await publishAcceptedSnapshot(
+                variant,
+                lang,
+                result,
+                digestCacheKey,
+                digestGateProfile(variant),
+              );
+              if (fetcherPublication === 'unavailable') deferDigestAttempt(digestCacheKey, 30);
               return result;
             }
             leaderFailure = publishFailedAttempt(
@@ -3519,6 +3535,10 @@ async function listWholeFeedDigest(
           cacheFailures: false,
           cachePositiveResult: false,
           onPositiveResult: async (result) => {
+            if (fetcherPublication === 'accepted') {
+              await publishAcceptedLabelCounts(result, responseDeadlineAt);
+              return;
+            }
             if (Date.now() - requestStart <= PUBLISH_DEADLINE_CUTOFF_MS) {
               digestTrace()?.mark('publish');
               const publication = await settleBeforeDeadline(
